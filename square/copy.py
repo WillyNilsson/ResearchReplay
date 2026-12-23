@@ -15,3 +15,26 @@ for q in range(2,30):
         if q==2:assert s==m+1
         r,s=s,q*s-r
 print('Common labels through 20 and 2772 recurrence steps passed')
+
+# Recover the selected coefficient on a monomial basis, without rounding.
+from fractions import Fraction
+
+def weight(nodes, j, degree):
+    coeff = [Fraction(1)]
+    for i in nodes:
+        if i == j:
+            continue
+        out = [Fraction(0)] * (len(coeff) + 1)
+        for k, a in enumerate(coeff):
+            out[k] -= i * a / (j - i)
+            out[k+1] += a / (j - i)
+        coeff = out
+    return coeff[degree]
+
+for C in range(1, 10):
+    nodes = range(4*C-3)
+    degree = 2*C-2
+    w = [weight(nodes, j, degree) for j in nodes]
+    for k in nodes:
+        assert sum(w[j]*j**k for j in nodes) == int(k == degree)
+print("Exact Lagrange coefficient extraction passed for label sizes 1 through 9")
