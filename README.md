@@ -1,6 +1,6 @@
-# Finite checks for five mathematical manuscripts
+# Finite checks for seven mathematical manuscripts
 
-Willy Nilsson, with AI assistance from ChatGPT and Codex. The repository contains finite diagnostics supporting five written proofs. Each folder corresponds to one paper. The root manifest runs all folders. No GitHub Actions are needed.
+Willy Nilsson, with AI assistance from ChatGPT and Codex. The repository contains finite diagnostics supporting seven written proofs. The two latest papers share a folder with a separate script for each. The root manifest runs all folders. No GitHub Actions are needed.
 
 | Directory | Manuscript | What the scripts check |
 |---|---|---|
@@ -9,6 +9,10 @@ Willy Nilsson, with AI assistance from ChatGPT and Codex. The repository contain
 | square | Crossing wires on a square | Signed gate identities, rectangular covers, label copying and dimension recurrences |
 | turan | Adding vertices to the cyclic Turán triple system | Optimal links for m through 3, sampling and integer rounding |
 | currents | Comparing endpoint laws by preserving probability currents | Exact flow constraints and numerical entropy bounds |
+| [proofatlas/pisot](proofatlas/pisot) | Boundary dimensions of Pisot substitution windows from a pair of words | Discrepancy graphs, exact characteristic polynomials, Perron roots and counts through depth 14 |
+| [proofatlas/causal](proofatlas/causal) | The two-atom threshold for identification in hierarchical causal models | Rational measurement identities, mixing weights and examples |
+
+[The two new checks](proofatlas/README.md) run on their own with the Python standard library. Run `python3 proofatlas/replay.py` to compare the outputs to the recorded results.
 
 Use Python 3.12 with assertions enabled and NumPy 2.2.6. From a clean checkout run
 
