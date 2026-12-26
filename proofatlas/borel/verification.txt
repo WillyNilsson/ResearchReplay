@@ -1,0 +1,261 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Borel/Duality.lean
+'BorelDuality.finite_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Repair.lean
+'BorelRepair.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Folding.lean
+'BorelRepair.Grid.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Slots.lean
+Checking Borel/Packing.lean
+'BorelRepair.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/GridCover.lean
+'BorelRepair.Grid.folds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.Grid.rescale' depends on axioms: [propext, Quot.sound]
+Checking Borel/Scale.lean
+Checking Borel/Balls.lean
+Checking Borel/Saturation.lean
+'BorelRepair.OffNull.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Combine.lean
+'BorelRepair.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Tower.lean
+Checking Borel/Cores.lean
+Checking Borel/Countable.lean
+'BorelRepair.OffNull.countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Cube.lean
+'BorelRepair.cubeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.isBounded_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Rigidity.lean
+'BorelRepair.NullRigidity.noConcentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Euclidean.lean
+'BorelRepair.problem466_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/WordDigits.lean
+Checking Borel/WordLower.lean
+Checking Borel/WordUpper.lean
+'WordUpper.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/WordUpperScale.lean
+'WordUpper.Cost.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/WordUpperBound.lean
+'WordUpper.family_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Stable.lean
+'BorelRepair.indicator_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.Valuation.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Traffic.lean
+'BorelRepair.layered_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.traffic_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.folded_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorelRepair.traffic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Uniform.lean
+'BorelRepair.Grid.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Shear.lean
+'Shear.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/Unipotent.lean
+'SmallCell.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Borel/SignBalance.lean
+Checking Borel/RealFlow.lean
+Checking Borel.lean
+def BorelRepair.MeasurableInput : ℕ → Prop :=
+fun d =>
+  ∀ (A B : Set (BorelRepair.Space d)),
+    MeasurableSet A →
+      MeasurableSet B →
+        Bornology.IsBounded A →
+          Bornology.IsBounded B →
+            (interior A).Nonempty →
+              (interior B).Nonempty →
+                MeasureTheory.volume A = MeasureTheory.volume B →
+                  BorelRepair.LebesgueEquidecomp (BorelRepair.properMotions (BorelRepair.Space d)) MeasureTheory.volume
+                    A B
+def BorelRepair.RigidityInput : ℕ → Prop :=
+fun d =>
+  ∃ S,
+    S.Finite ∧
+      (∀ f ∈ S, (BorelRepair.properMotions (BorelRepair.Space d)).allow f) ∧
+        BorelRepair.NullRigidity S MeasureTheory.volume
+def BorelRepair.NullRigidity : {d : ℕ} →
+  Set (EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)) → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)) → Prop :=
+fun {d} S μ =>
+  ∀ (ν : Set (EuclideanSpace ℝ (Fin d)) → ℝ),
+    ν (BorelRepair.closedCube d) = 1 →
+      (∀ (E : Set (EuclideanSpace ℝ (Fin d))), Bornology.IsBounded E → MeasurableSet E → 0 ≤ ν E) →
+        (∀ (E F : Set (EuclideanSpace ℝ (Fin d))),
+            Bornology.IsBounded E →
+              Bornology.IsBounded F → MeasurableSet E → MeasurableSet F → Disjoint E F → ν (E ∪ F) = ν E + ν F) →
+          (∀ g ∈ S,
+              ∀ (E : Set (EuclideanSpace ℝ (Fin d))), Bornology.IsBounded E → MeasurableSet E → ν (g '' E) = ν E) →
+            ∀ (N : Set (EuclideanSpace ℝ (Fin d))), Bornology.IsBounded N → MeasurableSet N → μ N = 0 → ν N = 0
+def BorelRepair.Equidecomp.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → BorelRepair.Motions X → Set X → Set X → Prop :=
+fun {X} [MeasurableSpace X] G A B =>
+  ∃ I,
+    ∃ (_ : Finite I),
+      ∃ s u, (∀ (i : I), G.allow (u i)) ∧ BorelRepair.Tiles A s ∧ BorelRepair.Tiles B fun i => u i '' s i
+structure BorelRepair.Tiles.{u_1} {X : Type u_1} [MeasurableSpace X] {I : Type} (A : Set X) (s : I → Set X) : Prop
+number of parameters: 5
+fields:
+  BorelRepair.Tiles.borel : ∀ (i : I), MeasurableSet (s i)
+  BorelRepair.Tiles.sub : ∀ (i : I), s i ⊆ A
+  BorelRepair.Tiles.covers : ∀ x ∈ A, ∃ i, x ∈ s i
+  BorelRepair.Tiles.unique : ∀ ⦃i j : I⦄ ⦃x : X⦄, x ∈ s i → x ∈ s j → i = j
+constructor:
+  BorelRepair.Tiles.mk.{u_1} {X : Type u_1} [MeasurableSpace X] {I : Type} {A : Set X} {s : I → Set X}
+    (borel : ∀ (i : I), MeasurableSet (s i)) (sub : ∀ (i : I), s i ⊆ A) (covers : ∀ x ∈ A, ∃ i, x ∈ s i)
+    (unique : ∀ ⦃i j : I⦄ ⦃x : X⦄, x ∈ s i → x ∈ s j → i = j) : BorelRepair.Tiles A s
+BorelRepair.problem466_of_inputs (gmp : BorelRepair.MeasurableInput 3) (rigid : BorelRepair.RigidityInput 3)
+  (A B : Set (BorelRepair.Space 3)) (ma : MeasurableSet A) (mb : MeasurableSet B) (ba : Bornology.IsBounded A)
+  (bb : Bornology.IsBounded B) (ia : (interior A).Nonempty) (ib : (interior B).Nonempty)
+  (vol : MeasureTheory.volume A = MeasureTheory.volume B) :
+  BorelRepair.Equidecomp (BorelRepair.properMotions (BorelRepair.Space 3)) A B
+'BorelRepair.problem466_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordDigits.shortExpansion (n : ℕ) (x y : ℤ) :
+  ∃ u v, WordDigits.Expansion n x y u v ∧ 5 ^ n * |u| ≤ |x| + 8 * ↑n * 5 ^ n ∧ 5 ^ n * |v| ≤ |y| + 8 * ↑n * 5 ^ n
+'WordDigits.shortExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordLower.partition_lower.{u_1} {d L : ℕ} {I : Type u_1} (s : I → Set (WordLower.Space d))
+  (u : I → WordLower.Space d → WordLower.Space d) {r : ℝ} (hd : 0 < d) (hr : 0 < r)
+  (hw : ∀ (i : I), ∃ n ≤ L, WordLower.Word d n (u i))
+  (hcover : ∀ x ∈ Metric.ball (WordLower.centre d (1 / 5)) r, ∃ i, x ∈ s i)
+  (ht : ∀ (i : I), Set.MapsTo (u i) (s i) (Metric.ball (WordLower.centre d (1 / 2)) r)) :
+  Real.log (√↑d / (2 * r)) / Real.log 5 - 1 < ↑L
+'WordLower.partition_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordUpper.translation {d : ℕ} (hd : 2 ≤ d) (k : ℕ) (v : WordUpper.Space d)
+  (hv : ∀ (i : Fin d), ∃ z, v.ofLp i = ↑z / 5 ^ k) :
+  ∃ n, (WordUpper.Cost d n fun x => x + v) ∧ ↑n ≤ ↑d * (‖v‖ + 28 * ↑k)
+'WordUpper.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordUpper.Cost.rescale {d n : ℕ} {f : WordUpper.Space d → WordUpper.Space d} (hd : 2 ≤ d) (hf : WordUpper.Cost d n f)
+  (k : ℕ) : ∃ l, (WordUpper.Cost d l fun x => (5 ^ k)⁻¹ • f (5 ^ k • x)) ∧ ↑l ≤ ↑n + ↑d * (29 * ↑n + 28 * ↑k)
+'WordUpper.Cost.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+WordUpper.family_upper.{u_1} {d k M : ℕ} {I : Type u_1} (u : I → WordUpper.Space d → WordUpper.Space d) {r t : ℝ}
+  (hd : 2 ≤ d) (hr : 0 < r) (hk : r * 5 ^ k ≤ t) (hu : ∀ (i : I), WordUpper.Move d k M (u i)) :
+  ∃ L, ↑L ≤ ↑(WordUpper.coeff d M) * (Real.log (t / r) / Real.log 5 + 1) ∧ ∀ (i : I), WordUpper.Cost d L (u i)
+'WordUpper.family_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.Grid.logarithmic.{u_1, u_2} {X : Type u_1} {K : Type u_2} [MeasurableSpace X] {G : BorelRepair.Motions X}
+  {Q : Set X} {Bdd : Set X → Prop} (μ : MeasureTheory.Measure X) (T : BorelRepair.Grid G ∅ Q Bdd K)
+  (charge : ∀ (Y : Set X), MeasurableSet Y → μ Y = 0 → BorelRepair.NoConcentration G Y Q Bdd) (w : (X → X) → ℕ)
+  (hi : w id = 0) (hm : ∀ {g f : X → X}, G.allow g → G.allow f → w (g ∘ f) ≤ w g + w f) :
+  ∃ d C,
+    0 < d ∧
+      ∀ (Y : Set X),
+        BorelRepair.Exceptional G μ Y →
+          ∀ (j m : ℕ), m ≤ d * 2 ^ j → Slots.Reduces (Y ∩ Q) (BorelRepair.Priced G w (C * j)) (Fin m) (Fin d)
+'BorelRepair.Grid.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.stable {d : ℕ} [NeZero d] {A B : Set (BorelRepair.Space d)} (gmp : BorelRepair.MeasurableInput d)
+  (rigid : BorelRepair.RigidityInput d) (ma : MeasurableSet A) (mb : MeasurableSet B) (ba : Bornology.IsBounded A)
+  (bb : Bornology.IsBounded B) (v : MeasureTheory.volume A = MeasureTheory.volume B) :
+  ∃ z,
+    Disjoint A (Metric.ball z 1) ∧
+      Disjoint B (Metric.ball z 1) ∧
+        BorelRepair.Equidecomp (BorelRepair.properMotions (BorelRepair.Space d)) (A ∪ Metric.ball z 1)
+          (B ∪ Metric.ball z 1)
+'BorelRepair.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.indicator_transfer {d : ℕ} [NeZero d] {A B : Set (BorelRepair.Space d)}
+  (gmp : BorelRepair.MeasurableInput d) (rigid : BorelRepair.RigidityInput d) (ma : MeasurableSet A)
+  (mb : MeasurableSet B) (ba : Bornology.IsBounded A) (bb : Bornology.IsBounded B)
+  (v : MeasureTheory.volume A = MeasureTheory.volume B) :
+  ∃ I x s g,
+    (∀ (i : I), MeasurableSet (s i) ∧ Bornology.IsBounded (s i)) ∧
+      (∀ (i : I), (BorelRepair.properMotions (BorelRepair.Space d)).allow (g i)) ∧
+        ∀ (x_1 : BorelRepair.Space d),
+          A.indicator (fun x => 1) x_1 - B.indicator (fun x => 1) x_1 =
+            ∑ i, ((s i).indicator (fun x => 1) x_1 - (g i '' s i).indicator (fun x => 1) x_1)
+'BorelRepair.indicator_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.Valuation.equal.{u_1} {d : ℕ} [NeZero d] {A B : Set (BorelRepair.Space d)} {V : Type u_1} [AddCommGroup V]
+  (q : BorelRepair.Valuation d V) (gmp : BorelRepair.MeasurableInput d) (rigid : BorelRepair.RigidityInput d)
+  (ma : MeasurableSet A) (mb : MeasurableSet B) (ba : Bornology.IsBounded A) (bb : Bornology.IsBounded B)
+  (v : MeasureTheory.volume A = MeasureTheory.volume B) : q.val A = q.val B
+'BorelRepair.Valuation.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.layered_flow.{u_1} {X : Type u_1} {I : Type} [MeasurableSpace X] [Fintype I] {J : Type} [Fintype J]
+  (A B : J → Set X) (g : I → X ≃ X) (p : J → J → I → Set X)
+  (hs : ∀ (a : J), BorelRepair.Tiles (A a) fun z => p a z.1 z.2)
+  (ht : ∀ (b : J), BorelRepair.Tiles (B b) fun z => ⇑(g z.2) '' p z.1 b z.2) :
+  ∃ h,
+    (∀ (i : I), Measurable (h i)) ∧
+      (∀ (i : I) (x : X), 0 ≤ h i x) ∧
+        (∀ (x : X), BorelRepair.outflow h x = ∑ a, BorelRepair.hit (A a) x) ∧
+          ∀ (x : X), BorelRepair.inflow g h x = ∑ b, BorelRepair.hit (B b) x
+'BorelRepair.layered_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.folded_flow.{u_1} {X : Type u_1} {I : Type} [MeasurableSpace X] [Fintype I] {A B Q : Set X} (g : I → X ≃ X)
+  (p : Fin 2 → Fin 2 → I → Set X) (hs : ∀ (a : Fin 2), BorelRepair.Tiles (if a = 0 then A else Q) fun z => p a z.1 z.2)
+  (ht : ∀ (b : Fin 2), BorelRepair.Tiles (if b = 0 then B else Q) fun z => ⇑(g z.2) '' p z.1 b z.2) :
+  ∃ h,
+    (∀ (i : I), Measurable (h i)) ∧
+      (∀ (i : I) (x : X), 0 ≤ h i x) ∧
+        (∀ (x : X), BorelRepair.outflow h x = BorelRepair.hit A x + BorelRepair.hit Q x) ∧
+          ∀ (x : X), BorelRepair.inflow g h x = BorelRepair.hit B x + BorelRepair.hit Q x
+'BorelRepair.folded_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.traffic_obstruction.{u_1} {X : Type u_1} {I : Type} [Fintype I] (g : I → X ≃ X) (h : I → X → ℤ)
+  (hn : ∀ (i : I) (x : X), 0 ≤ h i x) (x : X) (atx : BorelRepair.outflow h x - BorelRepair.inflow g h x = 1)
+  (atdest : ∀ (i : I), 0 < h i x → BorelRepair.outflow h ((g i) x) - BorelRepair.inflow g h ((g i) x) = 1) :
+  ∃ i, 2 ≤ BorelRepair.outflow h ((g i) x)
+'BorelRepair.traffic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BorelRepair.traffic_card.{u_1} {X : Type u_1} {I : Type} [Fintype I] (g : I → X ≃ X) (h : I → X → ℝ)
+  (hn : ∀ (i : I) (x : X), 0 ≤ h i x) (x : X) {ε : ℝ} (he : 0 ≤ ε) (atx : ∑ i, h i x - ∑ i, h i ((g i).symm x) = 1)
+  (atdest : ∀ (i : I), 0 < h i x → ∑ j, h j ((g i) x) - ∑ j, h j ((g j).symm ((g i) x)) = 1)
+  (bound : ∀ (y : X), ∑ i, h i y ≤ 1 + ε) : 1 ≤ ↑(Fintype.card I) * ε
+'BorelRepair.traffic_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignBalance.convexSigns.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (hc : SignBalance.Cuts μ) {f : X → ℝ} (hf : SignBalance.Balanced μ f) :
+  ∃ a b R,
+    (∀ (n : ℕ), 0 ≤ a n) ∧
+      HasSum a 1 ∧
+        (∀ (n : ℕ), SignBalance.Sign μ (b n)) ∧
+          (∀ (x : X), HasSum (fun n => a n * b n x) (f x)) ∧
+            Filter.Tendsto R Filter.atTop (nhds 0) ∧ ∀ (n : ℕ) (x : X), |f x - ∑ i ∈ Finset.range n, a i * b i x| ≤ R n
+'SignBalance.convexSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignBalance.cuts_of_coordinate.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsFiniteMeasure μ] {p : X → ℝ} (hp : Measurable p) (hbound : ∀ (x : X), p x ∈ Set.Ico 0 1)
+  (hnull : ∀ (r : ℝ), μ {x | p x = r} = 0) : SignBalance.Cuts μ
+'SignBalance.cuts_of_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shear.inequality.{u_1} {X : Type u_1} [AddCommMonoid X] [MeasurableSpace (X × X)] [DiscreteMeasurableSpace (X × X)]
+  (D : Shear.Digits X) (ρ : MeasureTheory.Measure (X × X)) [MeasureTheory.IsFiniteMeasure ρ] (M : ℝ)
+  (e : Shear.Errors D ρ M) (unit : ρ.real {p | p ≠ 0} = 1) : 1 ≤ 4 * M + 4 * M ^ 2
+'Shear.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shear.gap.{u_1} {X : Type u_1} [AddCommMonoid X] [MeasurableSpace (X × X)] [DiscreteMeasurableSpace (X × X)]
+  (D : Shear.Digits X) (ρ : MeasureTheory.Measure (X × X)) [MeasureTheory.IsFiniteMeasure ρ] (M : ℝ)
+  (e : Shear.Errors D ρ M) (unit : ρ.real {p | p ≠ 0} = 1) (hm : 0 ≤ M) : 1 / 5 < M
+'Shear.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignBalance.realTraffic.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [Fintype I]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] {g : I → PartialEquiv X X} {c : ℝ} {f : X → ℝ}
+  (hc : 0 ≤ c) (hcut : SignBalance.Cuts μ) (hs : ∀ (b : X → ℝ), SignBalance.Sign μ b → ∃ k, SignBalance.Traffic g c b k)
+  (hf : SignBalance.Balanced μ f) : ∃ k, SignBalance.Traffic g c f k ∧ ∀ (i : I) (x : X), k i x ≤ c + 1
+'SignBalance.realTraffic' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignBalance.Traffic.divergence.{u_1, u_2} {X : Type u_1} {I : Type u_2} [MeasurableSpace X] [Fintype I]
+  {g : I → PartialEquiv X X} {c : ℝ} {f : X → ℝ} {h : I → X → ℝ} (hh : SignBalance.Traffic g c f h) (x : X) :
+  ∑ i, h i x - ∑ i, SignBalance.incoming (g i) (h i) x = f x
+'SignBalance.Traffic.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallCell.factor.{u_1} {K : Type u_1} [Field K] (a b c d : K) (det : a * d - b * c = 1) (hd : d ≠ 0) (hs : c + d ≠ 0) :
+  have v := c + d - 1;
+  have w := (d - 1) / (c + d);
+  have u := (b - w) / d;
+  !![a, b; c, d] = SmallCell.upper u * SmallCell.lower v * SmallCell.lower 1 * SmallCell.upper w * SmallCell.lower (-1)
+'SmallCell.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying project declarations using the Lean kernel.
+replaying Borel.Balls
+replaying Borel.Countable
+replaying Borel.Traffic
+replaying Borel.Euclidean
+replaying Borel.Unipotent
+replaying Borel.RealFlow
+replaying Borel.Tower
+replaying Borel.GridCover
+replaying Borel.SignBalance
+replaying Borel.Slots
+replaying Borel.Cores
+replaying Borel.WordUpper
+replaying Borel.Repair
+replaying Borel.WordUpperBound
+replaying Borel.Rigidity
+replaying Borel.Stable
+replaying Borel.Saturation
+replaying Borel.Combine
+replaying Borel.Scale
+replaying Borel.Folding
+replaying Borel.WordLower
+replaying Borel.WordDigits
+replaying Borel.Duality
+replaying Borel.Uniform
+replaying Borel.WordUpperScale
+replaying Borel.Shear
+replaying Borel.Cube
+replaying Borel.Packing
+replaying Borel
+All 29 local modules built and replayed.
+The Euclidean theorem retains two hypotheses. See the printed types for the other assumptions.

@@ -1,6 +1,13 @@
-# Finite checks for seven mathematical manuscripts
+# Mathematical manuscripts and reproducible checks
 
-Willy Nilsson, with AI assistance from ChatGPT and Codex. The repository contains finite diagnostics supporting seven written proofs. The two latest papers share a folder with a separate script for each. The root manifest runs all folders. No GitHub Actions are needed.
+Willy Nilsson, with AI assistance from ChatGPT and Codex. The [Borel equidecomposition project](proofatlas/borel) contains two research manuscripts and a Lean 4 project with its own [reproduction instructions](proofatlas/borel/README.md#reproduce). The main theorem in Lean proves a conditional deduction from the measurable matching and null-charge hypotheses. The analytic inputs and the full manuscripts have not been formally verified.
+
+- [Exact Borel equidecompositions by null-set compression](proofatlas/borel/paper.pdf) addresses ProofAtlas 466 and develops applications to flows and group actions.
+- [Exact Borel equidecompositions over local fields](proofatlas/borel/fields.pdf) uses Hall matchings on finite residue quotients.
+
+## Finite checks for seven other manuscripts
+
+The root manifest runs the Python checks below. The Lean project runs separately. No GitHub Actions are needed.
 
 | Directory | Manuscript | What the scripts check |
 |---|---|---|
@@ -12,7 +19,7 @@ Willy Nilsson, with AI assistance from ChatGPT and Codex. The repository contain
 | [proofatlas/pisot](proofatlas/pisot) | Boundary dimensions of Pisot substitution windows from a pair of words | Discrepancy graphs, exact characteristic polynomials, Perron roots and counts through depth 14 |
 | [proofatlas/causal](proofatlas/causal) | The two-atom threshold for identification in hierarchical causal models | Rational measurement identities, mixing weights and examples |
 
-[The two new checks](proofatlas/README.md) run on their own with the Python standard library. Run `python3 proofatlas/replay.py` to compare the outputs to the recorded results.
+[The Pisot and causal checks](proofatlas/README.md) run on their own with the Python standard library. Run `python3 proofatlas/replay.py` to compare the outputs to the recorded results.
 
 Use Python 3.12 with assertions enabled and NumPy 2.2.6. From a clean checkout run
 
