@@ -2,6 +2,7 @@ import Borel.Euclidean
 import Borel.WordUpperBound
 import Borel.Traffic
 import Borel.Uniform
+import Borel.Orbit
 import Borel.Shear
 import Borel.Unipotent
 import Borel.SignBalance
@@ -56,3 +57,7 @@ declarations listed here check the stated parts of the extensions. -/
 #print axioms SignBalance.Traffic.divergence
 #check SmallCell.factor
 #print axioms SmallCell.factor
+#check BorelRepair.traffic_orbit
+#print axioms BorelRepair.traffic_orbit
+#check BorelRepair.traffic_orbit_unit
+#print axioms BorelRepair.traffic_orbit_unit

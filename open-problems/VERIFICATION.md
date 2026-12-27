@@ -13,7 +13,7 @@ The first command verifies the two SHA-256 manifests, counts PDF and source pair
 
 ## Replay a formal proof
 
-The 18 packages below have 412 local modules counted by package. Some projects share code. A paper and its companion may use the same project. Each row links to the scope notes and the recorded kernel replay.
+The 18 packages below have 413 local modules counted by package. Some projects share code. A paper and its companion may use the same project. Each row links to the scope notes and the recorded kernel replay.
 
 | Project | Modules | What the formal result covers |
 |---|---:|---|
@@ -34,7 +34,7 @@ The 18 packages below have 412 local modules counted by package. Some projects s
 | [Separable bidual](universal/) | [29](universal/lean/replay.txt) | Existence and sharp coarse distortion for c₀ in Problem 27. The longer strings of duals and the general metric theorems are written. |
 | [Borsuk covers](wheels/) | [30](wheels/lean/replay.txt) | The finite version of Hujter–Lángi Problem 1. The Problem 3 constructions are written. |
 | [Weak completeness](wsc/) | [23](wsc/lean/replay.txt) | Both implications in Kalton 6.4 and quantitative upper estimates. The property Q and Schur applications are written. |
-| [Borel decompositions](../proofatlas/borel/) | [29](../proofatlas/borel/verification.txt) | The Euclidean deduction assumes measurable matching and null-charge rigidity. The other results, including local-field applications, have selected formal lemmas. |
+| [Borel decompositions](../proofatlas/borel/) | [30](../proofatlas/borel/verification.txt) | The Euclidean deduction assumes measurable matching and null-charge rigidity. Lean also checks the orbit bound for pointwise flows and selected lemmas for local fields. |
 
 For example, to replay the coarse and uniform embedding result from the repository root, install [Lean with elan](https://lean-lang.org/install/) and run
 

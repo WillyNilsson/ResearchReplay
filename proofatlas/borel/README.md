@@ -15,11 +15,13 @@ Li's classification includes five geometric actions. [Akihiro Koide's counterexa
 
 For a quick reading start with the first four pages of the first paper. A matching theorem leaves a Borel null set of points. We keep several labelled copies of the exceptional set, compress the number of copies, then fit them into smaller cells in the target. Dilation is a tool for changing scale in the proof. Only rigid motions move the pieces.
 
+The fixed group in §3 has a sharp limitation. A bounded Borel set of unit volume is equidecomposable with the unit cube by this group exactly when finitely many of its images under the group cover a nonempty open set. Removing one countable orbit shows why permitting arbitrary isometries in the covering test would give a false criterion.
+
 ### A second use of the method
 
 On the half-open unit cube, prescribe a bounded Borel function of integral zero. Regard positive values as units to send and negative values as units to receive. A fixed finite list of rigid motions gives permitted destinations. Theorem 11 constructs bounded nonnegative Borel flows with exactly that net outflow at **every** point, including points invisible to integration. Integer demands can be met by integer flows.
 
-For absolute demand at most one, Theorem 13 bounds incoming and outgoing traffic separately by 1 + ε for real flows. Measured in the specific rational generators in §3, the least word radius of a list working for all such demands grows as Θ(log(1/ε)). The lower bound forces a point and all its possible destinations to be net senders. The upper bound shares one auxiliary sheet among many copies of the demand. The cardinality and word radius of a list are distinct.
+For absolute demand at most one, Theorem 13 bounds incoming and outgoing traffic separately by 1 + ε for real flows. Measured in the specific rational generators in §3, the least word radius of a list working for all such demands grows as Θ(log(1/ε)). The lower bound places a countable orbit entirely on the sending side. Taking the supremum of incoming traffic on that orbit forces at least 1 + ⌈1/ε⌉ available motions. The upper bound shares one auxiliary sheet among many copies of the demand. The cardinality and word radius of a list are distinct.
 
 The local-field paper shows a different application. The finite residue quotients let us construct the compressor directly by finite Hall matchings. The proof credits earlier affirmative arguments for Orzechowski’s expansion questions. We claim no priority for those answers. Our further assertion is an exact Borel matching under the hypotheses of the paper. We make no such assertion for the special linear action on the two-coordinate sphere in characteristic zero.
 
@@ -42,7 +44,7 @@ The distinction between Lebesgue and Borel measurability is central. Inspect [Co
 
 ## Proof guide
 
-The Lean source comprises **4,200 lines across 29 modules** including imports, comments and blank lines. [Borel.lean](Borel.lean) lists the key declarations and prints their exact types and axiom dependencies.
+The Lean source comprises **4,280 lines across 30 modules** including imports, comments and blank lines. [Borel.lean](Borel.lean) lists the key declarations and prints their exact types and axiom dependencies.
 
 | Files | What they establish |
 |---|---|
@@ -57,23 +59,28 @@ The Lean source comprises **4,200 lines across 29 modules** including imports, c
 | [WordUpper](Borel/WordUpper.lean), [WordUpperScale](Borel/WordUpperScale.lean), [WordUpperBound](Borel/WordUpperBound.lean) | Construct short words for grid translations, bound conjugation of an entire word and combine the bounds. The last theorem assumes the product form and scale inequality for the motions used. It does not construct the expansion matching or choose the scale. |
 | [Stable](Borel/Stable.lean) | Adjoin a common ball, prove the pointwise indicator identity and prove equality for abelian-group-valued valuations invariant under all proper motions, under the two Euclidean hypotheses. The fixed-subgroup statement is in the paper. |
 | [Traffic](Borel/Traffic.lean) | Fold any finite family of already matched sheets, and prove the integer obstruction and the real list bound 1 ≤ size × ε given the local sign pattern. |
+| [Orbit](Borel/Orbit.lean) | For divergence M on a nonempty set closed under positive arrows, an incoming cap ε implies M ≤ (number of moves − 1) × ε. The choice of an orbit and balanced sign is in the written proof. |
 | [SignBalance](Borel/SignBalance.lean), [RealFlow](Borel/RealFlow.lean) | On a probability space with measurable cuts, represent every balanced unit function by a pointwise convex sign series. Produce the real flow from the sign-flow hypothesis for a fixed family of partial bijections. Measurable cuts are proved from a measurable coordinate with null levels. |
 | [Shear](Borel/Shear.lean) | Prove the two-shear inequality and gap greater than 1/5 from the height laws, translation estimates and near-invariance inequalities on dual mass. The Fourier reduction is written mathematics. |
 | [Unipotent](Borel/Unipotent.lean) | Verify the three-parameter matrix factorization in §9 of the local-field paper over any field under the determinant and denominator conditions. |
 
 Joint dependence on a Borel parameter, rank control, the passage from geometric matching to the indexed sheet hypotheses, the entire flow existence theorem, the free-action construction, and the full local-field classification remain written proofs.
 
-Lean 4.28.0 compiled all 29 modules. The bundled `leanchecker` replayed their declarations against the imports. The [transcript](verification.txt) prints the final theorem type, both hypotheses and the standard axioms used. The theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. Its two mathematical hypotheses are arguments in its type and therefore are absent from this axiom list. The local sources contain no `sorry`, extra axiom declarations or `native_decide`. This was a kernel replay of this project's declarations with the mathlib imports supplied. It did not rebuild the foundations of mathlib or use a separate proof assistant.
+Lean 4.28.0 compiled all 30 modules. The bundled `leanchecker` replayed their declarations against the imports. The [transcript](verification.txt) prints the final theorem type, both hypotheses and the standard axioms used. The theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. Its two mathematical hypotheses are arguments in its type and therefore are absent from this axiom list. The local sources contain no `sorry`, extra axiom declarations or `native_decide`. This was a kernel replay of this project's declarations with the mathlib imports supplied. It did not rebuild the foundations of mathlib or use a separate proof assistant.
 
 ## Reproduce
 
-Use the pinned toolchain in [lean-toolchain](lean-toolchain) and the [pinned mathlib revision](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365). With Lean via elan, Git, Python 3 and network access to the dependency repositories, run from the extracted directory.
+The executable artifact is the Lean project in this directory. The PDFs, LaTeX files, Lean sources, build records and replay script match [BorelCompression at b8a9e2b04](https://github.com/WillyNilsson/BorelCompression/tree/b8a9e2b040dd501c06271d15eb9359440f3bb1ae). The [earlier command](verify.py) also runs the current verifier. Its default target is `Borel`. The [local replay script](replay_lean.py) is an optional additional check that requires a configured Lean and Lake environment. A standalone Python interpreter cannot run the proofs.
+
+For the Euclidean manuscript, inspect `BorelRepair.problem466_of_inputs` with its two hypotheses and `BorelRepair.traffic_orbit_unit` with its flow assumptions. For the local-field manuscript, inspect `Shear.inequality`, `Shear.gap` and `SmallCell.factor`. The [transcript](verification.txt) gives the full statements. These declarations cover specific parts of the two papers.
+
+Use the pinned toolchain in [lean-toolchain](lean-toolchain) and the [pinned mathlib revision](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365). With Lean via elan, Git, Python 3 and network access to the dependency repositories, run in this directory.
 
 ~~~sh
 sha256sum -c SHA256SUMS
 MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4-master lake exe cache get
 lake build
-lake env python3 -I verify.py
+lake env python3 -I replay_lean.py
 ~~~
 
 The cache command uses mathlib's public cache host. The last command builds the local sources again in a temporary directory, treats warnings as errors, checks the axiom reports and runs `leanchecker --verbose Borel`. It exits on a failed check. The order of module replay can vary. The archive excludes binary build products. In this workspace the dependencies were staged from the pinned source archives and official compiled cache. [Lake's build](lake-build.txt) used local path overrides to these copies. The [separate rebuild](verification.txt) used the same dependencies and a clean copy of all project sources.
