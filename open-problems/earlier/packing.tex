@@ -1,0 +1,219 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.90in,bottom=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{006B66}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Exact packing on the sphere and compact semialgebraic sets},
+pdfauthor={Research note for review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Packing on compact semialgebraic sets}
+\fancyhead[R]{\small\color{navy}Research note for review}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlist{itemsep=1pt,topsep=2pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\disc}{disc}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} DISCRETE GEOMETRY \quad / \quad RESEARCH NOTE FOR REVIEW\par}
+\vspace{7pt}
+{\noindent\huge\bfseries\color{navy} Exact packing on the sphere and compact semialgebraic sets\par}
+\vspace{4pt}
+{\noindent\large A root selection rule for the optimum and an attaining configuration\par}
+\vspace{8pt}
+
+\noindent For $N\ge 2$, what is the greatest possible minimum angular separation of $N$ points on the unit sphere $S^2$? This is the question of Tammes~\cite{musin}, listed as \href{https://www.proofatlas.ai/open-problems/\#problem-best-packing-of-n-equal-circles-on-the-2-sphere-for-general-n}{ProofAtlas problem 473}. Write $s_N$ for the largest possible minimum \emph{squared chord length}. It exists by compactness.
+
+\begin{theorem}
+The construction in Sections 1--3 returns a real algebraic number $\rho_N=s_N$ and the algebraic coordinates of one attaining configuration. The optimal angle is
+\[
+  \boxed{\displaystyle \theta_N=\arccos(1-\rho_N/2).}
+\]
+The rule uses integer arithmetic and univariate real root isolation in $2^{O(N)}$ bit operations. Algebraic numbers are specified by polynomials and rational isolating intervals.
+\end{theorem}
+
+Section 5 extends the construction to compact semialgebraic sets of fixed format in a unit cube with coefficient bit length $\tau$, in $2^{O(N)}(1+\tau)^{O(1)}$ bit operations. The construction has two parts. A grid reduces all separation constraints to a linear number of neighboring pairs. A determinant and a finite sign test then select the global optimum, even if the maximizing configurations form a continuum. The dimensions of the matrices make the formula impractical for computing new entries in packing tables. Even for $N=2$, the grid uses $216$ cells and the main matrix has at least $5^{864}$ rows.
+
+\section{A grid with only linearly many relevant pairs}
+
+On $S^2$, a cap of chord radius $r\le 2$ has height $r^2/2$ and area $\pi r^2$. Starting with any point, after $k<N$ choices the union of closed caps of radius $2/\sqrt N$ has area at most $4\pi k/N<4\pi$. We can choose the next point outside it. Conversely, open caps of radius half the minimum chord length are disjoint by the triangle inequality. Hence
+\begin{equation}\label{bounds}
+  4/N\le s_N\le \min(4,16/N).
+\end{equation}
+
+Set $q=\lceil 4\sqrt N\rceil$. Subdivide each face of $[-1,1]^3$ into $q^2$ closed squares of side $2/q$. Index the $6q^2$ squares by $i$, and let $c_i\in\mathbb Z^3$ denote $q$ times the center of the $i$th square. Radially project each square to a cell $C_i$ of the sphere by $\pi(u)=u/\norm u$. Here $\norm{\cdot}$ denotes Euclidean length. Since
+\[
+ \norm{u-v}^2=(\norm u-\norm v)^2+\norm u\norm v\,\norm{\pi(u)-\pi(v)}^2,
+\]
+projection cannot increase distances on the cube surface. Each cell has diameter at most $2\sqrt 2/q<2/\sqrt N$. Thus points meeting the lower bound in~\eqref{bounds} occupy distinct cells, with any incident cell allowed on a boundary.
+
+\newpage
+\noindent Call a pair of distinct indices \emph{neighbors} if $\norm{c_i-c_j}\le110$. There are $O(N)$ such pairs since the scaled centers are distinct integer vectors and each has at most $221^3$ neighbors. To see why this test suffices, the inverse projection $L(x)=x/\norm x_\infty$ satisfies
+\[
+ \norm{L(x)-L(y)}\le(\sqrt3+3)\norm{x-y},\qquad x,y\in S^2,
+\]
+by subtracting fractions and using $\norm x_\infty,\norm y_\infty\ge1/\sqrt3$. If $x\in C_i$, $y\in C_j$ and $\norm{x-y}\le4/\sqrt N$, then
+\[
+ \norm{c_i-c_j}\le2\sqrt2+4q(\sqrt3+3)/\sqrt N<110 .
+\]
+Thus nonneighbors already exceed the required separation for every candidate in~\eqref{bounds}.
+
+\paragraph{The polynomial.}
+Introduce a real variable $s$ satisfying the bounds in~\eqref{bounds}, a point $x_i\in C_i$ and a variable $b_i$ for each cell. If the face has fixed coordinate $u_k=\sigma\in\{-1,1\}$, cell membership means
+\[
+ \norm{x_i}^2=1,\quad h_i=\sigma x_{i,k}\ge0,\quad
+ (c_{i,l}-1)h_i\le q x_{i,l}\le(c_{i,l}+1)h_i\quad(l\ne k),
+\]
+where $h_i$ abbreviates a linear form. The constraints force $h_i>0$, so $x_i/h_i$ is in the square. Impose
+\begin{align*}
+ b_i^2-b_i&=0,\qquad \sum_i b_i=N,\\
+ \norm{x_i-x_j}^2-s+4(2-b_i-b_j)&\ge0 \qquad\text{for every neighboring pair.}
+\end{align*}
+When a cell is inactive ($b_i=0$), its point may be arbitrary in that cell since $s\le4$. These conditions are equivalent to feasibility of the proposed lower bound $s$ on squared chord length. For one direction take the active points. For the other, assign each given point to one incident cell and fill the remaining cells arbitrarily.
+
+Clear denominators by positive multipliers. Replace each inequality $p\ge0$ by $p-w^2=0$ with its own new real variable $w$. List all variables as $X=(X_1,\ldots,X_m)$, including $s$, and let $F(X)$ be the sum of the squares of all equation residuals. Then $m=O(N)$, $\deg F\le4$ and $s_N$ is the greatest $s$ on $F=0$. All sublevel sets of $F$ are compact. Indeed, bounded residuals bound the $b_i$ and $x_i$ by their quadratic equations, then $s$ by its two bounds with squared slacks, and finally every slack by its equation.
+
+\section{One matrix whose spectrum separates critical points}
+
+Let $z$ be an indeterminate. Define
+\begin{equation}\label{G}
+ H=\sum_{i=1}^{m}4^i(X_i^6/6-X_i),\qquad G=F-zs+z^2 H .
+\end{equation}
+Use the $D=5^m$ monomials $X^\alpha$ with $0\le\alpha_i<5$ as a basis. For any polynomial $U$ in $X$ with coefficients in $\QQ[z,z^{-1}]$, compute the columns of $M_U$ by multiplying these monomials by $U$ and repeatedly applying
+\begin{equation}\label{reduce}
+ X_i^5\longmapsto 1-\frac{\partial_i F-z\,\partial_i s}{4^i z^2}.
+\end{equation}
+
+\newpage
+\noindent This gives the multiplication matrix modulo the gradient equations $\partial_iG=0$. Indeed, in a graded monomial order their leading monomials $X_i^5$ are pairwise coprime. Buchberger's product criterion makes these equations a Gr\"obner basis. The basis and reductions hold at every nonzero specialization of $z$.
+
+Write $M=M_{-G/z}$. For an auxiliary variable $T$, put
+\[
+ \chi(z,T)=\det(TI-M),\qquad \chi_j(z,T)=\det(TI-M_{X_j})\quad(1\le j\le m).
+\]
+Each polynomial in $T$ has Laurent polynomial coefficients in $z$. Its roots over $\CC$, for fixed real $z\ne0$, are precisely the values of the corresponding multiplier on complex critical points. Indeed, in the finite-dimensional quotient over $\CC$, multiplication by $T-U$ at a scalar $T$ is singular exactly when $T-U$ belongs to a maximal ideal, that is, vanishes at one of the solutions.
+
+\paragraph{Distinct critical values.}
+The discriminant in $T$ of $\chi$ is not identically zero. As $z\to+\infty$, the gradient equations for $G/z^2$ approach those of $H$, whose $D$ solutions are all tuples of fifth roots of unity. Each solution is simple, so each persists under small perturbations by the implicit function theorem. At these tuples $H$ takes distinct values $-(5/6)\sum_i 4^i X_i$. In two different tuples the largest differing index $k$ contributes a difference of modulus greater than $4^k$ before the common factor, since distinct fifth roots differ by more than one. The lower terms contribute at most $2\sum_{i<k}4^i<4^k$. For sufficiently large $z$ the $D$ critical values stay distinct, proving the assertion.
+
+Consequently, for all sufficiently small $z>0$ the $D$ eigenvalues of $M$ are distinct. Each comes from a unique critical point, since a quotient of dimension $D$ has at most $D$ distinct points by the Chinese remainder theorem. Any real eigenvalue comes from a real point by conjugation. Since $G$ is coercive for $z>0$, its real minimum occurs at a critical point. Thus the largest real eigenvalue $\lambda(z)$ is $-\min_{\RR^m}G/z$.
+
+\paragraph{Which limit is selected?}
+Choose $X^*$ with $F(X^*)=0$ and $s(X^*)=s_N$. Write $X(z)$ for the point giving $\lambda(z)$. For $0<z\le1$ it satisfies
+\[
+ 0\le F(X(z))\le z\big(s(X(z))-s_N\big)+z^2\big(H(X^*)-H(X(z))\big).
+\]
+The right side is at most $z(C+\norm{X(z)})$ for some constant $C$, since $H$ is bounded below. Put $R=\sqrt{F(X)}$. The residual bounds give $b_i,x_i=O(1+\sqrt R)$, $|s|=O(1+R)$ and $w^2=O(1+R)$ for every slack, with $N$ fixed. Thus $\norm X=O(1+\sqrt{F(X)})$. It follows that $X(z)$ stays bounded and $F(X(z))\to0$. Every cluster point is feasible, and
+\[
+ s_N-zH(X^*)\le\lambda(z)\le s(X(z))-zH(X(z)).
+\]
+Hence $\lambda(z)\to s_N$ and every cluster point attains $s_N$.
+
+\newpage
+\section{A finite rule for choosing the roots}
+
+For each of $\chi,\chi_1,\ldots,\chi_m$ divide out the lowest power of $z$ occurring with nonzero polynomial coefficient, and clear rational denominators. Denote the results by $P,P_1,\ldots,P_m$. Their specializations at $z=0$ are nonzero polynomials. By boundedness and the preceding proof each has at least one real root there.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.65em]
+\item For each $Q$ on this list, isolate the distinct real roots of $Q(0,T)$ in order. Choose one rational separator between each two consecutive roots, forming a set $A_Q$. Each component of $\RR\setminus A_Q$ contains just one root.
+\item Form the nonzero polynomial
+\[
+ B(z)=\disc_T P(z,T)\prod_Q\ \prod_{a\in A_Q} Q(z,a).
+\]
+Remove its initial power of $z$, obtaining $\sum_{i=0}^r d_i z^i$ with $d_0\ne0$. Take
+\[
+ z_0=\frac{|d_0|}{2\sum_{i=0}^r |d_i|}.
+\]
+The constant term dominates throughout $0<z\le z_0$, so no factor vanishes there.
+\item Take $\lambda$ to be the largest real root of $P(z_0,T)$. Return as $\rho_N$ the sole root of $P(0,T)$ in the component of $\RR\setminus A_P$ containing $\lambda$.
+\item To obtain coordinates, evaluate at $z_0$ and compute for every $j$
+\[
+ a_j=\frac{\tr\big(M_{X_j}\adj(\lambda I-M)\big)}{\partial_T\chi(z_0,\lambda)}.
+\]
+Return the root of $P_j(0,T)$ in the component of $\RR\setminus A_{P_j}$ containing $a_j$. Read the $N$ active points from these coordinates.
+\end{enumerate}
+
+\noindent\textbf{Justification.}
+The eigenvalues remain simple on $(0,z_0]$, so the largest real one is continuous and never crosses a separator. Its limit is therefore the selected root. The adjugate divided by the derivative is the rank-one spectral projector for $\lambda$. The multiplication matrices commute and act on its line by evaluation at the same critical point, as follows also by identifying the quotient with $\CC^D$ by evaluation. Thus $a_j=X_j(z_0)$. The same expression varies continuously for $0<z\le z_0$ and cannot cross a separator for $P_j$. Every cluster value of the coordinate is a root of $P_j(0,T)$, and no separator is such a root. Boundedness therefore forces a unique limit for each coordinate, even if $\chi_j$ has repeated roots. The resulting tuple is an attaining configuration with its auxiliary variables. This proves correctness using finitely many univariate root and sign tests.
+
+\newpage
+\section{Size, checks and scope}
+
+\paragraph{Bit complexity.}
+The grid and the neighbor list have size $O(N)$. The polynomial $F$ has polynomially many terms and integer coefficients of $O(\log N)$ bits. The weights in $H$ require $O(m)$ bits. The following bounds refer to the numerical parameter $N$, with constants independent of $N$.
+
+To build the matrices, cache the reductions of all monomials of total degree at most $4m+6$, in increasing degree. Their number is $\binom{5m+6}{m}=2^{O(m)}$. Each substitution in~\eqref{reduce} lowers the degree by at least two, has polynomially many terms, and shifts the exponent of $z$ by at most two in absolute value. Each reduction thus uses previously computed vectors with $D$ entries and $O(m)$ Laurent coefficients per entry. Along any expansion path, at most $O(m)$ factors occur with denominators powers of two of $O(m)$ bits each, apart from the fixed factor six in~\eqref{G}. Even counting all paths adds only $O(m\log m)$ bits. Thus initial matrix entries have polynomial bit size and can be found in $2^{O(m)}$ bit operations.
+
+After clearing Laurent powers and denominators, determinants, adjugates and discriminants have degrees and coefficient bit lengths polynomial in $D$ and $m$. This follows by the determinant expansion and the resultant formula, or by integer evaluation and interpolation in a fixed number of variables. They can be computed in that polynomial bound by interpolation using fraction-free linear algebra. Standard univariate real root isolation, separation and sign evaluation use polynomial bit complexity in degree and coefficient bit length~\cite{bpr}. Hence the separators, the product $B$, the rational $z_0$, the specialized polynomials and the signs of $a_j-a$ for rational separators $a$ all cost at most $2^{O(N)}$ bits of work in total. For the last comparisons one evaluates numerator and denominator signs at the isolated root $\lambda$. This proves the claimed complexity.
+
+\paragraph{Checks on the scale.}
+For $2\le N\le4$ the identity $\sum_{i<j}\norm{x_i-x_j}^2=N^2-\norm{\sum_i x_i}^2$ gives $s_N\le 2N/(N-1)$, attained by a regular simplex in $\RR^3$. For example, the rule must return $\rho_4=8/3$ and $\theta_4=\arccos(-1/3)$. This is an independent geometric check of the normalization. No large determinant has been evaluated here.
+
+\paragraph{Scope.}
+General real quantifier elimination already implies exact computability. The formula here makes the matrices and the selection of an attaining real branch explicit. The perturbation and critical-point method have standard precedents in real algebraic geometry, including the discussion after Theorem 2.27 in Basu's survey~\cite{bpr}. It does not classify optimal contact graphs or yield a simple pattern in $N$. A recent manuscript~\cite{hen} is relevant to priority. Its full text was unavailable for comparison, and no priority claim is made.
+
+\clearpage
+\section{Exact packing on compact semialgebraic sets}
+
+The grid argument extends to sets of varying size, dimension and shape. We use the quantifier elimination bound of Basu, Pollack and Roy~\cite[Ch.~14]{bpr}, in the form stated in \href{https://arxiv.org/pdf/1409.1534v1\#page=16}{S.~Basu, \emph{Algorithms in Real Algebraic Geometry: A Survey}, arXiv:1409.1534v1, Theorem~2.27, p.~16}. For one existential block of $k$ variables, one polynomial of bounded degree, and at most two free variables, this bound is $2^{O(k)}$ arithmetic operations, with degrees $2^{O(k)}$ and coefficient bit lengths at most $2^{O(k)}$ times the input bit length. In particular, after Section~1, elimination applied to $\exists X_{\ne s}\ F(X)=0$ already gives the optimal squared chord length within the stated bit bound by univariate root isolation. Sections~2--3 also select a simultaneous attaining tuple.
+
+\begin{theorem}
+Fix an ambient dimension $p\ge1$ and bounds on the length and polynomial degrees of a Boolean formula of sign tests. Let such a formula with integer coefficients of at most $\tau$ bits specify a compact set $K\subset[0,1]^p$ containing at least $N\ge2$ points. The maximum minimum squared Euclidean distance among $N$ points of $K$, and the coordinates of an attaining configuration, are computable as real algebraic numbers in
+\[
+  2^{O(N)}(1+\tau)^{O(1)}
+\]
+bit operations. Constants depend only on the fixed bounds and $p$.
+\end{theorem}
+
+\begin{proof}
+Write $\delta$ for the optimal distance. Use the grid of $q^p$ closed cells in the unit cube of side $1/q$ for $q=1,2,4,\ldots$, marking those meeting $K$ by fixed-dimensional quantifier elimination. At each level greedily choose a maximal set of marked cells with pairwise index differences of sup norm at least two. Stop at the first $q$ with at least $N$ chosen. Distinct chosen cells are separated by at least $1/q$. At the previous level, every marked cell is within one index step in sup norm of a chosen cell. Each resulting cluster has diameter at most $6\sqrt p/q$. Fewer than $N$ clusters cover $K$, so
+\[
+  1/q\le\delta\le6\sqrt p/q.
+\]
+At each nonfinal level fewer than $3^pN$ cells are marked. Start with the entire unit cube. Testing only the children of marked cells keeps the cost per level polynomial in $N,\tau,\log q$.
+
+There are $O(1+\tau+\log N)$ levels. If $K$ is finite, all nonzero squared distances are at least $2^{-O(1+\tau)}$ by fixed-dimensional elimination on two points and a univariate root bound. Indeed a finite definable set in one real variable lies among the roots of the nonzero output polynomials. If $K$ is infinite, some coordinate projection contains an interval. Its length can be taken at least $2^{-O(1+\tau)}$ by the same elimination and root separation applied to projection endpoints, including $0,1$. Lifting $N$ equally spaced positions gives $\delta\ge2^{-O(1+\tau)}/N$. In either case the procedure must stop once $3\sqrt p/q<\delta$, by the cluster argument at that level.
+
+Refine the final marked cells by a factor $p+1$ per coordinate. There remain $O(N)$ marked subcells, each of diameter less than $1/q$. Any two points at distance at most $6\sqrt p/q$ have subcell indices differing in sup norm by at most $1+6p(p+1)$. Thus only $O(N)$ pairs need testing. As in Section~1, use one point in $K$ in each marked subcell, binary selection variables summing to $N$, and the bounds
+\[
+  q^{-2}\le s\le \min(p,36p/q^2).
+\]
+In each pair inequality add $p(2-b_i-b_j)$ to the squared distance to allow inactive cells. Every optimizer is representable since no two of its points fit into a single subcell.
+
+\paragraph{A common margin for strict inequalities.}
+Put the formula for $K$ in disjunctive normal form with atoms $f=0$, $f\ge0$, $f>0$, changing signs as necessary. Replace each strict atom by $f\ge\eta$ for a common $0<\eta\le1$. For any finite tuple satisfying the original formula there is a positive such margin, by choosing one true clause per point. This applies also to the arbitrary points of inactive cells.
+
+Use one binary selector per clause of each point, with exactly one chosen. Evaluate each polynomial by a fixed acyclic list of additions and multiplications with one variable per gate. For a selector $e$ and gate output $y$ impose $ey=0$ for an equality and $e(y-a)=w^2$ for an inequality with threshold $a=0$ or $\eta$. Impose the grid, selection and distance constraints as before, using squared slacks. Clearing denominators and summing squared residuals gives a single quartic equation $F(s,\eta,X)=0$ in $O(N)$ variables with coefficients of $O(1+\tau+\log N)$ bits.
+
+Eliminate $X$ and conjoin $0<\eta\le1$ in the two free variables. This gives a quantifier-free formula $\Psi(s,\eta)$ for feasibility. In particular, the strict lower bound on $\eta$ need not be encoded by a slack in $F$. After renaming bound variables and putting the formula in prenex form, apply the same theorem again to
+\[
+ \exists s\ \big(\Psi(s,\eta)\ \land\
+  \neg\exists s',\eta'\,(\Psi(s',\eta')\land s'>s)\big).
+\]
+This time all variable counts are fixed, so the cost is polynomial in the preceding formula size, degree and coefficient bit length. The universal test for a better value ranges over all allowed positive margins. The resulting univariate condition holds for every sufficiently small positive $\eta$, by attainment and the common-margin observation. Choose a rational $\eta$ below every positive root of its nonzero polynomials. For example, remove the initial power of the variable from each such polynomial and take the minimum of $1/2$ and the constant-term bounds in Section~3. Its bit length is at most $2^{O(N)}(1+\tau)^{O(1)}$.
+
+\paragraph{Recovering an optimizer.}
+Fix this rational margin and clear denominators again. Sublevel sets of $F$ are compact. Bounded residuals bound the point coordinates via the cell inequalities, bound $s$ by its interval constraints, and bound the selectors by their binary equations. Acyclic evaluation then bounds all gates and hence the remaining slacks. For the minimizer of the perturbed objective in Section~2 write $R=\sqrt F$. The interval residuals alone give $|s|\le C(1+R)$ for a fixed instance. Comparison with an attaining tuple gives $R^2\le C'z(1+R)$ for $0<z\le1$, because $H$ is bounded below. Thus $F\to0$, and compact sublevels give the boundedness needed in the root-selection proof. That proof now supplies coordinates of one common attaining tuple. The matrix calculations of Section~4 cost polynomial time in $5^{O(N)}$ and in the new coefficient bit size, yielding the asserted bound.
+\end{proof}
+
+\noindent\small Prepared for Willy Nilsson with OpenAI Codex. Model-assisted derivation and internal review. The general upper bound uses standard elimination theorems. We make no claim of priority. Literature searches are incomplete.
+\begin{thebibliography}{9}\small
+\bibitem{musin} O. R. Musin, \emph{Five Essays on the Geometry of L\'aszl\'o Fejes T\'oth}, \S1.1, 2016.
+\href{https://arxiv.org/abs/1604.02776}{arXiv:1604.02776}.
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006, Chs.~10 and 14. See also \href{https://arxiv.org/abs/1409.1534}{Basu's survey}, \S2.5.
+\bibitem{hen} A. Henriksson, \emph{Tammes-v1-revised}, Zenodo, December 17, 2026.
+\href{https://doi.org/10.5281/zenodo.25361237}{doi:10.5281/zenodo.25361237}.
+\end{thebibliography}
+\end{document}

@@ -27,6 +27,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Ferenczi, Louveau and Rosendal, Problem 23](https://arxiv.org/abs/math/0610289v1), p. 19 | [Uniform homeomorphism of separable Banach spaces is a complete analytic equivalence relation](uniform/uniform.pdf) | Written reduction within a family of reflexive spaces with unconditional bases. This problem has different numbering from Baudier–Lancien. [Files](uniform/) |
 | [Baudier and Lancien, Problem 33](https://arxiv.org/abs/2512.00817v1) and [Kalton, Problem 6.5](https://doi.org/10.1093/qmath/ham018) | [Optimal property Q without reflexive embeddability](layers/layers.pdf) | Lean checks the countable metric counterexample at constant one and both distortion formulae. The Schur example in prose has infimum one without attainment. [Files](layers/) |
 | [Kalton, Problems 6.4 and 6.5](https://doi.org/10.1093/qmath/ham018) and [Baudier–Lancien, Problems 33–34](https://arxiv.org/abs/2512.00817v1) | [Weak sequential completeness and nonlinear embeddings](wsc/weak.pdf) | Lean covers the two necessity results in Problem 6.4 and quantitative upper estimates. The property Q consequences and the Schur dual construction are in prose. [Files](wsc/) |
+| [Braga and Swift, Problem 1.3](https://arxiv.org/abs/1704.04468v2) and [Braga, Problems 7.1–7.2](https://arxiv.org/abs/1607.06127v2) | [One separated sphere in a superstable Banach space](superstable/superstable.pdf) | Written proof including the ℓ₁ endpoint. The literal wording of Kalton 6.6 excludes this necessary case. [Files](superstable/) |
 
 ### Large-scale geometry and groups
 
@@ -44,6 +45,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof and an [alternative argument](relay/alternative.pdf) with numerical checks. The best general error rate remains open here. [Files](relay/) |
 | [Esperet and Stehlík](https://arxiv.org/abs/1509.07716v2), projective quadrangulations | [Odd cycle transversals above the square root](projective/width.pdf) | Counterexamples for every k ≥ 7. Lean checks the graph statements for the 48-vertex example. The embedding and infinite family are written proofs. [Files](projective/) |
 | [Nakamoto and Ozeki, Questions 16–18](https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p101.pdf) | [Small color classes on nonorientable surfaces](smallclasses/small.pdf) | Three positive and one negative conclusion, with the small-class convention explained in the guide. Lean checks the cylinder estimate under explicit hypotheses. [Files](smallclasses/) |
+| [Aldous and Fill, Open Problem 14.8](https://www.stat.berkeley.edu/~aldous/RWG/book.pdf#page=463) | [The sharp loss in the harmonic bound for meeting times](harmonic/harmonic.pdf) | Quantitative orders in five classes. Prior negative answers are credited. The extent of overlap with Cao is uncertain. [Files](harmonic/) |
 
 ### Consensus times on graphs
 
@@ -73,6 +75,17 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 |---|---|---|
 | Brass's conjecture in [Swanepoel, Conjecture 10](https://arxiv.org/abs/1702.00066v2) | [Unit distances in normed three-space](brass/brass.pdf) | Written proof for dimension three and sufficiently large sets, using [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1). [Files](brass/) |
 | [Hujter and Lángi, Problems 1 and 3](https://arxiv.org/abs/1206.0892v2) | [Multiple Borsuk covers in three dimensions](wheels/wheels.pdf) | Lean checks the finite positive answer to Problem 1. The counterexamples to Problem 3 have a written proof and a finite diagnostic. [Files](wheels/) |
+| [Damian and O’Rourke (2003)](https://arxiv.org/abs/cs/0304023v2) | [Circular partitions of polygons and the tangent indisk conjecture](partitions/round.pdf) | Written proof with finite interval checks. The tangent-indisk conjecture fails. [Kish](https://hexagonmath.org/abs/2612.06099v1) already treated the unrestricted finite square. [Files](partitions/) |
+| Growth-rate question related to [Erdős Problem 706](https://erdosledger.com/problems/706) | [The exponential rate of chromatic numbers with several forbidden distances](rate/rate.pdf) | Written proof of the exponential base using an earlier lower bound. The original polynomial question was already resolved. [Files](rate/) |
+
+### Earlier ProofAtlas studies
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| Rank 485, identification under stated positivity assumptions | [The two-atom threshold for identification in hierarchical causal models](earlier/causal.pdf) | Complexity of a fixed-law problem. Finite rational checks only. [Sun](https://hexagonmath.org/abs/2612.07836v1) has related identification results. [Files](earlier/) |
+| Rank 293, geometric consequences for substitution windows | [Boundary dimensions of Pisot substitution windows from a pair of words](earlier/pisot.pdf) | The original spectral result has earlier proofs. The extension to boundary dimension has finite checks. The entropy argument is in prose. [Files](earlier/) |
+| Rank 473, Tammes problem | [Exact packing on the sphere and compact semialgebraic sets](earlier/packing.pdf) | Technical note about an algorithm and its complexity. No new optimal configuration is claimed. [Files](earlier/) |
+| Rank 96, arithmetic quantum limits | [Arithmetic quantum limits on products](earlier/product.pdf) | Explanatory scope correction with [precedent](https://arxiv.org/abs/2202.04379). The irreducible case is outside this note. [Files](earlier/) |
 
 ## Which numbering system?
 
