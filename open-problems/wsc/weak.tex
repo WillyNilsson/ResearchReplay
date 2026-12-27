@@ -1,0 +1,538 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Weak sequential completeness and nonlinear embeddings},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Weak sequential completeness and embeddings}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\st}{\mathsf s}
+\newcommand{\wk}{\mathsf w}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\limu}{\lim_{i\to\U}}
+\newcommand{\limv}{\lim_{j\to\V}}
+\newcommand{\weak}{\mathrm{w}}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\seq}{\mathrm{seq}}
+\DeclareMathOperator{\dist}{dist}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} NONLINEAR GEOMETRY OF BANACH SPACES\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Weak sequential completeness\\and nonlinear embeddings\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+A Banach space that embeds coarsely into a reflexive space is weakly sequentially complete. The same conclusion holds if its closed unit ball embeds uniformly into a reflexive space. This answers both parts of Kalton's Problem 6.4. The proof uses two copies of a variable-length convex average of a weakly Cauchy sequence. Sampling them in succession separates them. Advancing the average with less accumulated mass makes them arbitrarily close. Commutation of iterated limits rules out both embeddings. We obtain sharp separation constants of one for stable targets and two for reflexive targets. A quasi-reflexive example then answers Kalton's Problem 6.5 and Problems 33 and 34 of Baudier and Lancien negatively. Lean proofs accompany the weak sequential completeness theorem and the quantitative upper bounds.
+
+We also construct a Schur dual of an asymptotic-$c_0$ space for which every uniformly continuous map of the sphere into a reflexive space collapses pairs arbitrarily closely at each prescribed distance, even at the diameter.
+
+\section{The questions}
+
+A Banach space $X$ is \emph{weakly sequentially complete} if every weakly Cauchy sequence in $X$ converges weakly to a point of $X$. Kalton \cite{K} proved that $c_0$ and certain quasi-reflexive spaces, including James' space, do not embed coarsely into reflexive spaces. He also excluded uniform embeddings of their unit balls into reflexive spaces. Problem 6.4 of \cite{K} asks whether failure of weak sequential completeness alone always gives both obstructions.
+
+\begin{thm}\label{wsc}
+Let $X$ be a Banach space. If $X$ embeds coarsely into a reflexive Banach space, or if $B_X$ embeds uniformly into one, then $X$ is weakly sequentially complete. The assertion holds at every density, and also holds with a stable metric space as target.
+\end{thm}
+
+For a map $f$ of metric spaces put
+\[
+  \omega_f(t)=\sup_{d(x,y)\le t}d(f(x),f(y)),\qquad
+  \kappa_f(t)=\inf_{d(x,y)\ge t}d(f(x),f(y)).
+\]
+A coarse embedding has $\omega_f(t)<\infty$ for each finite $t>0$ and $\kappa_f(t)\to\infty$ at infinity. A uniform embedding has $\omega_f(t)\to0$ at zero and $\kappa_f(t)>0$ for every $t>0$. Stability of a metric means that the two iterated ultrafilter limits of the distances between two bounded sequences always coincide.
+
+We prove the following quantitative version. In particular, continuity and injectivity play no role in the estimate.
+
+\begin{thm}\label{ratio}
+If $X$ fails weak sequential completeness then there exists $\delta>0$ such that for every $R>0$, every map $f:RB_X\to Y$, and every $\eps>0$,
+\begin{equation}\label{ineq}
+ \inf_{\n{x-y}\ge\delta R}d_Y(f(x),f(y))
+ \ \le\ C \sup_{\n{x-y}<\eps}d_Y(f(x),f(y)),
+ \quad
+ C=\begin{cases}
+ 1&\text{for stable $Y$},\\
+ 2&\text{for reflexive Banach $Y$}.
+ \end{cases}
+\end{equation}
+All pairs are taken inside $RB_X$. Both constants are optimal.
+\end{thm}
+
+Taking $R=1$ and letting $\eps\downarrow0$, or fixing $\eps$ and letting $R\to\infty$, proves Theorem~\ref{wsc}. For the same $X$ and any $f:X\to Y$ we get
+\begin{equation}\label{rosendal}
+  \kappa(f):=\lim_{t\to\infty}\kappa_f(t)
+    \ \le\ C\lim_{t\downarrow0}\omega_f(t)=: C\,\omega(f).
+\end{equation}
+This extends the estimates for $c_0$ in \cite[Corollaries 3.8 and 3.9]{Das}. We discuss Rosendal's separation ratios \cite{Ros} and sharpness in Section~\ref{sharp}.
+
+\subsection{Consequences for property Q}
+
+For $k\ge1$ put the graph metric on the strictly increasing $k$-tuples of natural numbers by joining distinct tuples satisfying
+\[
+  m_1\le n_1\le m_2\le n_2\le\cdots\le m_k\le n_k
+\]
+or the reversed condition. A metric space has \emph{property Q} if there is a constant $A$ such that for every $k$ and every Lipschitz map from this graph to the space, the image of all tuples from some infinite subset of $\N$ has diameter at most $A$ times the Lipschitz constant.
+
+\begin{cor}\label{Q}
+There is a separable asymptotic-$c_0$ Banach space $Z$ such that $Z^*$ has property Q, yet $Z^*$ does not embed coarsely into any reflexive Banach space and $B_{Z^*}$ does not embed uniformly into one.
+\end{cor}
+
+\begin{proof}
+Take the Jamesification of the unit vector basis of $T^*$ in the proof of \cite[Corollary 5.2]{BLMS}. By that construction $Z$ is separable, asymptotic-$c_0$ and quasi-reflexive of order one. Its dual has property Q by \cite[Theorem 4.1 and Remark 4.2]{BLPP}, also \cite[Corollary 11.6.5 and Remark 11.6.6]{Book}.
+
+For clarity, $Z^{**}$ is separable since it is a one-dimensional extension of $Z$. Thus $Z^*$ is separable. The space $Z^*$ cannot be reflexive since $Z$ is not. Choose $z^{***}\in B_{Z^{***}}$ outside the canonical copy of $Z^*$. Goldstine's theorem and weak-star metrizability of this ball give a sequence in $B_{Z^*}$ converging weak-star to $z^{***}$. It is weakly Cauchy with no weak limit in $Z^*$. Apply Theorem~\ref{wsc}.
+\end{proof}
+
+Corollary~\ref{Q} gives negative answers to both proposed equivalences in \cite[Problem 6.5]{K}, to the metric version in \cite[Problem 33]{Book}, and to its special case on duals in \cite[Problem 34]{Book}. The example and its property Q are known. The conclusion about its embeddings follows here from weak sequential incompleteness.
+
+\begin{cor}\label{noell}
+For a Banach space $X$ containing no isomorphic copy of $\ell_1$, the following are equivalent.
+\begin{enumerate}
+\item $X$ is reflexive.
+\item $X$ embeds coarsely into some reflexive Banach space.
+\item $B_X$ embeds uniformly into some reflexive Banach space.
+\end{enumerate}
+At any density the same list can include either embedding into a stable metric space, or bi-Lipschitz embeddability of $X$ into a stable metric space.
+\end{cor}
+
+\begin{proof}
+Rosenthal's $\ell_1$ theorem \cite{Rosenthal} gives a weakly Cauchy subsequence of every bounded sequence. Weak sequential completeness now implies reflexivity by Eberlein--\v Smulian. Apply Theorem~\ref{wsc} and, for the last assertion, the stable metrization theorem of \cite{Comp}.
+\end{proof}
+
+\section{An averaging lemma}\label{plans}
+
+Let $K$ be a compact Hausdorff space, and $a_n:K\to[-1,1]$ continuous functions such that $(a_n(p))_n$ is Cauchy for every $p\in K$. Fix $\eta>0$. We will choose indices and nonnegative weights without knowing the future indices. The length of the resulting list need not be bounded.
+
+A \emph{plan} is a well-founded rooted tree. At a nonterminal node we specify a weight, then choose a natural number above a prescribed cutoff, and go to the corresponding child. All choices larger than the cutoff are available. Cutoffs may depend on the past, and may always be increased. We require successive indices to increase. A branch gives a finite list
+\[
+  \sigma=((i_1,w_1),\ldots,(i_m,w_m)),\qquad i_1<\cdots<i_m.
+\]
+We allow nonnegative rational weights. For a test $p$ charge $w_l$ if $l=m$, or if some $j\in[i_l,i_{l+1}]$ satisfies
+\[
+                  |a_{i_l}(p)-a_j(p)|\ge\eta .
+\]
+Write $c_p(\sigma)$ for the sum of charges. The charge of a concatenation is at most the sum of the charges of its parts, since the last weight of each part was reserved in full.
+
+\begin{lem}\label{average}
+Given $e>0$ and positive rational $q$, there is a plan for which on every allowed branch the mass is $q$, the last weight is at most $e$, and $c_p(\sigma)\le e$ simultaneously for all $p\in K$.
+\end{lem}
+
+\begin{proof}
+Call a closed set $L\subset K$ good if the assertion holds with tests from $L$ for every $q,e$ and every initial cutoff. The empty set is good, using two steps with a sufficiently small last weight. We show that for any fixed integer $b$, goodness of every
+\[
+  L_t=L\cap\{p:\exists\, b<i,j\le t,\ \abs{a_i(p)-a_j(p)}\ge\eta\},
+  \qquad t\ge b,
+\]
+implies goodness of $L$. These sets are closed by finiteness of the intervals.
+
+Indeed, choose $m$ with $q/m<e/2$ and set $e'=e/(2m)$. Use $m$ consecutive plans of mass $q/m$ each. Start above $b$ and the requested initial cutoff. Before each part let $t$ be the last index so far, or the starting cutoff if no index has been chosen. For this part take the plan given by goodness of $L_t$, with cutoff $t$ and error $e'$. The plans can depend on previous indices. Their concatenation is well founded since there are finitely many parts and each terminates.
+
+For $1\le k\le m$ every test in $L$ pays at most $q/m+k e'$ on the first $k$ parts. For the first part its whole mass suffices. At the $k$th part, if $p\in L_t$, use the inductive bound and add at most $e'$. If $p\notin L_t$, the entire earlier list charged only its last weight, at most $e'$, and the new part costs at most $q/m$. This proves the claimed bound, hence goodness of $L$.
+
+If $K$ were bad, starting with $L=K$ and using $b=1,2,\ldots$ in turn, we could repeatedly pass to a bad $L_t$. The resulting nested closed sets are nonempty and have a common point by compactness. Its scalar sequence oscillates by at least $\eta$ past every cutoff. This contradicts the Cauchy assumption.
+\end{proof}
+
+\begin{lem}[Balancing two copies]\label{pair}
+Run two copies of a plan as in Lemma~\ref{average}, with $q=1$. At each step advance a copy with smaller accumulated mass, breaking ties arbitrarily among unfinished copies. Require every new index to exceed all previous indices on either side. For the resulting lists $\sigma,\tau$ we have
+\[
+  \sup_{p\in K}
+  \left|\sum_{(i,w)\in\sigma}w a_i(p)
+       -\sum_{(j,v)\in\tau}v a_j(p)\right| \le \eta+4e .
+\]
+\end{lem}
+
+\begin{proof}
+An infinite run would have an infinite branch on one side. For each of the two resulting lists partition $[0,1)$ into consecutive half-open intervals with the indicated lengths. Ignore empty intervals. The schedule has merged the two lists in nondecreasing order of left endpoints. Couple the two lists with the lengths of intersections of their intervals.
+
+Fix a test $p$. A pair $(i,j)$ with $\abs{a_i(p)-a_j(p)}\ge\eta$ and positive overlap is charged to the earlier index. Suppose it is $i$. The left endpoint of the interval at $j$ is strictly less than the right endpoint of that at $i$. Thus $j$ was chosen before the next index on the side of $i$, if any. Consequently $i$ pays its weight in $c_p(\sigma)$. The total overlap charged to it is at most that weight. The same holds on the other side. The exceptional overlaps have total length at most $2e$, each with discrepancy at most two. The rest contribute at most $\eta$.
+\end{proof}
+
+\section{Independent limits and adaptive choices}\label{indep}
+
+Fix a free ultrafilter $\U$ on $\N$. Give the countable set of leaves of a plan its \emph{leaf law}. At a terminal node this is the principal ultrafilter there. At any earlier node a subset of leaves is large if it is large for the child law at $\U$-many choices of the next index. This defines an ultrafilter by well-founded recursion. Each prescribed finite cutoff is respected since cofinite sets belong to $\U$.
+
+We isolate the point at which stability enters. Call a bounded real kernel $D$ on two countable sets commuting if the two iterated limits agree for every pair of ultrafilters on the sets. Stable distances between bounded images give commuting kernels by enumeration.
+
+\begin{lem}\label{switch}
+Let $D$ be a commuting kernel on the leaf sets of two plans. At each pair of nodes let a rule specify one unfinished plan to advance, and any extra finite lower bound on its next index, both depending arbitrarily on the history. If $D\le r$ at all terminal pairs obtainable under this rule, then the iterated limit of $D$ under the two independent leaf laws is at most $r$.
+\end{lem}
+
+\begin{proof}
+At any current pair of nodes the independently iterated value is the $\U$-limit of the corresponding child values on the chosen side. Indeed put that side outermost by commutation, then use the recursion for its law. If the initial value exceeded $r$, we could preserve this strict inequality at each step while imposing the extra finite cutoff. The run must terminate. This contradicts the bound at the resulting pair of leaves.
+\end{proof}
+
+\begin{lem}\label{target}
+Given a bounded sequence $(y_i)$ in a reflexive Banach space $Y$, there is a commuting kernel $D(i,j)\le\n{y_i-y_j}$ such that for every ultrafilter $\V$ on its index set
+\begin{equation}\label{diagonal}
+    \lim_{i\to\V}\lim_{j\to\V}\n{y_i-y_j}
+     \le 2\lim_{i\to\V}\lim_{j\to\V}D(i,j).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use the stable metric from \cite[Sections 2--3]{Comp} on the separable closed span of the sequence, and let $D$ be its distance on the given points. We recall the formula needed for the factor two. Write $z$ for the weak $\V$-limit of $y_i$. At level $n$ a finite cover $\A_n$ of the dual unit ball is supplied with representatives $g_A\in A$. Put
+\[
+       a_n(y_i,z)=\max_{A\in\A_n}\ \sup_{f\in A}|f(y_i)-g_A(z)|.
+\]
+The two-index formula of \cite{Comp} with the same sequence and law in both places gives
+\[
+    \lim_{i\to\V}\lim_{j\to\V}D(i,j)
+      =\inf_n\lim_{i\to\V}a_n(y_i,z).
+\]
+For each $f$ in the dual ball choose a cell containing it. Inserting $g_A(z)$ between $f(y_i)$ and $f(y_j)$ shows
+\[
+       \n{y_i-y_j}\le a_n(y_i,z)+a_n(y_j,z).
+\]
+Take the two limits, then the infimum in $n$. The common law is what permits use of one and the same $z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ratio}, upper bounds]
+Use real scalars, realifying complex spaces if necessary. By uniform boundedness a weakly Cauchy sequence with no weak limit can be scaled into $B_X$. Call it $(x_i)$. Let $w\in B_{X^{**}}$ be its weak-star limit, given by $w(f)=\lim_i f(x_i)$. Since $w\notin X$ and $X$ is complete, we may fix
+\[
+                        0<\delta<\dist(w,X).
+\]
+For every $v\in X$ there is $p\in B_{X^*}$ with $w(p)-p(v)>\delta$. Thus
+\begin{equation}\label{far}
+       \n{v-u}>\delta\quad\text{for every convex combination $u$ of a sufficiently late tail of $(x_i)$.}
+\end{equation}
+
+Fix $R,\eps,f$ as in the theorem. Let $s$ be the infimum on the left of \eqref{ineq} and $r$ the supremum on the right, before multiplication by $C$. We may take $r<\infty$. Subdividing each segment from the origin into a fixed number of steps of length less than $\eps$ shows that the image is bounded.
+
+Apply Lemma~\ref{average} to $K=B_{X^*}$ with its weak-star topology and $a_i(p)=p(x_i)$, with $q=1$ and $R(\eta+4e)<\eps$. At each leaf $\sigma$ let
+\[
+              v_\sigma=\sum_{(i,w_i)\in\sigma}w_i x_i,\qquad
+              y_\sigma=f(Rv_\sigma).
+\]
+Write $\V$ for the leaf law. Fixing $\sigma$ first and using \eqref{far} for $v_\sigma$ gives
+\[
+       s\le \lim_{\sigma\to\V}\lim_{\tau\to\V}d_Y(y_\sigma,y_\tau),
+\]
+since the first index of $\tau$ exceeds any given bound on a large set.
+
+For a stable target take $D(\sigma,\tau)=d_Y(y_\sigma,y_\tau)$, and for a reflexive target take $D$ from Lemma~\ref{target}. Run the schedule of Lemma~\ref{pair}. On every resulting terminal pair the norming property of $K$ gives $\n{Rv_\sigma-Rv_\tau}<\eps$, so $D(\sigma,\tau)\le r$. Lemma~\ref{switch} gives the same upper bound for the independently iterated value of $D$. This proves $s\le r$ for the stable target and, by \eqref{diagonal}, $s\le 2r$ for the reflexive target.
+\end{proof}
+
+\subsection{Bounded convex sets}
+
+The proof gives a local criterion. It recovers weak compactness from the uniform geometry of a convex set whenever sequences have enough weakly Cauchy subsequences.
+
+\begin{cor}\label{convex}
+Let $B$ be a nonempty norm-closed bounded convex subset of a Banach space, containing no sequence equivalent to the unit vector basis of $\ell_1$. Then $B$ is weakly compact if and only if $B$ embeds uniformly into a reflexive space. For separable $B$, these conditions are also equivalent to bi-Lipschitz embeddability into a stable metric space.
+\end{cor}
+
+\begin{proof}
+If $B$ is not weakly compact, weak closedness, Eberlein--\v Smulian and Rosenthal's theorem yield a weakly Cauchy sequence in $B$ with no weak limit. Rescale $B$ into the unit ball. The preceding proof uses only convex averages in $B$ and boundedness of the image, the latter following from uniform continuity by subdividing segments in $B$. Thus neither uniform embedding is possible.
+
+Conversely, a weakly compact set factors through a reflexive space by the Davis--Figiel--Johnson--Pe\l czy\'nski construction \cite{DFJP}. We explain the needed uniform assertion. Put $W=\overline{\operatorname{aconv}}(B)$, the closed absolutely convex hull, which is weakly compact. For $n\ge 1$ let $p_n$ be the gauge of $2^n W+2^{-n} B_X$. The space with norm $(\sum_n p_n^2)^{1/2}$ on the domain of finiteness is reflexive by \cite{DFJP} and includes continuously into $X$. On $B-B$ we have $p_n(u)\le\min\{2^{1-n},2^n\n u\}$. This gives uniform continuity of the other direction by summable domination of the squares. For separable $B$ the bi-Lipschitz assertion follows from \cite[Section 5]{Comp}.
+\end{proof}
+
+\subsection{Separation on a single interval}
+
+One can also demand separation only on a thin annulus. This addresses maps far weaker than embeddings.
+
+\begin{cor}\label{solvent}
+If $X$ fails weak sequential completeness and $Y,C$ are as in Theorem~\ref{ratio}, every $f:X\to Y$ satisfies, for $0<a<b<\infty$,
+\begin{align}
+  \inf_{a<\n{x-y}<b}d_Y(f(x),f(y))&\le C\,\omega(f),\label{ann}\\
+  \inf_{\n{x-y}=a}d_Y(f(x),f(y))&\le (C+1)\,\omega(f).\label{ann2}
+\end{align}
+In particular there is no uniformly continuous almost uncollapsed map and no coarse solvent map from $X$ to $Y$ in the sense of Braga \cite{Br}.
+\end{cor}
+
+\begin{proof}
+Fix $\eps>0$ with $\omega_f(\eps)<\infty$, the case of infinite $\omega(f)$ being trivial. Choose the plan in the proof of Theorem~\ref{ratio} so that $b(\eta+4e)<\eps\delta$. Now let
+\[
+  t=\lim_{\sigma\to\V}\lim_{\tau\to\V}\n{v_\sigma-v_\tau}\ \ge\ \delta,
+  \qquad R=(a+b)/(2t).
+\]
+The independently sampled distances after scaling by $R$ lie in $(a,b)$ in the iterated large-set sense. The balanced schedule still gives distances less than $\eps$. The same proof bounds the infimum in \eqref{ann} by $C\omega_f(\eps)$. Let $\eps\downarrow0$. For \eqref{ann2} use \eqref{ann} on $(a,a+\eps)$ and shorten each segment to length $a$ at cost at most $\omega_f(\eps)$ in the image. Let $\eps\downarrow0$ again.
+
+An almost uncollapsed map has a positive infimum on some exact sphere. A coarse solvent map has finite expansion at every finite radius and image distances at least $n$ on some interval of input distances of length $n$, for each positive integer $n$. These conditions, with uniform continuity in the first case, contradict the inequalities.
+\end{proof}
+
+\section{Sharpness and exact values of separation ratios}\label{sharp}
+
+Following Rosendal \cite{Ros} define
+\[
+      \CR(X,Y)=\sup_{f:X\to Y}\frac{\kappa(f)}{\omega(f)},
+\]
+where $0/0=\infty/\infty=0$ and positive numbers divided by zero give infinity. For separable $X$ and infinite-dimensional Banach $Y$ the ratio is at least one \cite[Proposition 2.7]{Das}. Indeed, an infinite bounded separated sequence in $Y$ contains an infinite subset on which the distances lie between $s$ and $(1+\eps)s$ for some $s>0$, by the infinite Ramsey theorem. Partition $X$ into countably many sets of diameter at most one and map different sets to different points of this subset. Let $\eps\downarrow0$. In particular \eqref{rosendal} gives $\CR(X,Y)=1$ for every infinite-dimensional stable Banach $Y$ when $X$ is separable and fails weak sequential completeness.
+
+Das \cite[Theorem 6.6]{Das} used a graph norm on $\ell_1$ to disprove Rosendal's conjectured dichotomy \cite[Problem 13]{Ros}. We center the allowed functions in that norm to control its distortion, and give a second construction on Hilbert space. One target works for all the domains in each assertion.
+
+\begin{thm}\label{realize}
+For each real $\lambda\ge1$ there is an equivalent norm on $\ell_1$ giving a space $Y_\lambda$ such that
+\[
+      \CR(X,Y_\lambda)=\lambda
+\]
+for every separable Banach space $X$ failing weak sequential completeness. If $1\le\lambda\le2$, the same holds with $\ell_2$ in place of $\ell_1$. In both cases the ratio is attained by a bounded map. Both norms can be taken within distortion $\lambda$ of the standard norm.
+\end{thm}
+
+\begin{proof}
+Put $A=\{1,\ldots,\lfloor\lambda\rfloor\}\cup\{\lambda\}$. There is a countably infinite metric space $(I,D)$ universal for countable metrics with nonzero distances in $A$. Here is the construction. For a finite subset $F$ of a space $H$ built so far, realize a prescribed consistent one-point extension over $F$ by putting
+\[
+       D(p,y)=\min\left(\{\lambda\}\cup
+           \{D(p,z)+D(z,y):z\in F\}\right),\qquad y\in H .
+\]
+This agrees on $F$, is $1$-Lipschitz in $y$, and takes values in $A$ by closure under truncated addition. For the other triangle inequality, $D(y,y')\le D(y,p)+D(p,y')$, use $D(y,y')\le\lambda$ when either term is clipped. Otherwise use the two minimizers in $F$ and triangle inequalities there and in $H$. Starting from one point, in each round realize in succession every one-point extension over every subset of the finite space at the beginning of that round. The union realizes every finite request, hence is universal by enumeration.
+
+Partition $X$ into countably many nonempty cells of diameter at most one. Put an edge between distinct cells if some pair across them has distance at most one. Truncate the shortest-path distance at $\lambda$, using $\lambda$ across components. This metric embeds into $(I,D)$. Write $i(x)$ for the label in $I$ of the cell of $x$. Then
+\[
+   \n{x-y}\le1\ \Longrightarrow\ D(i(x),i(y))\le1,\qquad
+   \n{x-y}\ge 3\lceil\lambda\rceil\ \Longrightarrow\ D(i(x),i(y))=\lambda.
+\]
+Indeed a path with $m<\lambda$ edges would give $\n{x-y}\le 2m+1<3\lceil\lambda\rceil$.
+
+On $\ell_1(I)$ take the norm
+\[
+  N_1(u)=\max\left\{\tfrac12\n u_1,\
+       \sup_t\Big|\sum_{i\in I}t_i u_i\Big|\right\},
+       \quad t:I\to[-\lambda/2,\lambda/2]\text{ $1$-Lipschitz}.
+\]
+It is between $\n u_1/2$ and $\lambda\n u_1/2$. For $i\ne j$ it satisfies $N_1(e_i-e_j)=D(i,j)$ by taking $t_k=D(k,j)-\lambda/2$. For $1\le\lambda\le2$ on $\ell_2(I)$ take
+\[
+  N_2(u)=\max\left\{\tfrac1{\sqrt2}\n u_2,\
+       \sup_{i\ne j}\tfrac12 D(i,j)|u_i-u_j|\right\}.
+\]
+It is between $\n u_2/\sqrt2$ and $\lambda\n u_2/\sqrt2$. Again $N_2(e_i-e_j)=D(i,j)$ because all other unordered pairs contribute at most $\lambda/2\le1$. In either case $x\mapsto e_{i(x)}$ gives separation ratio at least $\lambda$.
+
+Both standard norms are stable. For the Hilbert norm expand the squared distance and take weak limits. For $\ell_1$, along an ultrafilter a bounded family $u_i$ has a coordinatewise limit $u\in\ell_1$, and for each fixed $v$,
+\[
+      \lim_i\n{u_i-v}_1=\lim_i\n{u_i-u}_1+\n{u-v}_1.
+\]
+This follows by dominated convergence of the differences of coordinate contributions, dominated by $|u_k-v_k|$ in coordinate $k$, or directly by finite truncation. Applying the formula twice gives a symmetric answer. Finally \eqref{rosendal} for the standard norms and the two norm comparisons give the upper bound $\lambda$.
+\end{proof}
+
+Taking $X=c_0$ and the endpoint examples $\lambda=1$ and $\lambda=2$ proves optimality in Theorem~\ref{ratio}, since any improvement there would improve \eqref{rosendal}. The same examples show sharpness in \eqref{ann}. We make no optimality claim for \eqref{ann2}.
+
+\section{A Schur dual with collapse at every exact distance}\label{schur}
+
+One might try to repair the implications in Problems~33 and~34 of
+\cite{Book} by adding weak sequential completeness. In fact one can
+impose the Schur property, which means that weak convergence of
+sequences implies norm convergence. The construction below also
+removes the loss in passing from an annulus to a sphere.
+
+\begin{thm}\label{schurdual}
+For every $A>1$ there is a separable $A$-asymptotic-$c_0$ Banach
+space $Z$ such that $X=Z^*$ is separable, has the Schur property
+and has property Q. For every $R>0$, $0<t\le2R$, $\eps>0$ and every
+map $f:RS_X\to Y$, where $S_X$ is the unit sphere,
+\begin{equation}\label{diameter}
+ \inf_{\n{x-y}=t}d_Y(f(x),f(y))
+ \ \le\ C \sup_{\n{x-y}<\eps}d_Y(f(x),f(y))
+ \qquad(x,y\in RS_X),
+\end{equation}
+with $C=1$ for stable metrics and $C=2$ for reflexive Banach spaces.
+Both coefficients are best possible, even for $R=1$, $t=2$.
+In particular $X$ does not embed coarsely, and even $S_X$ does
+not embed uniformly, into any such target.
+\end{thm}
+
+\subsection{Interval tests}
+
+Fix $1/A<\theta<1$. We use the successive-block operation familiar
+from Tsirelson space \cite[\S6.7]{Book}, with the following initial
+tests on the positive integers. Include the zero function, both signs
+of every finite interval indicator, and both signs of
+\[
+             \mathbf 1_{[a,b]}-\mathbf 1_{[b+1,c]},
+             \qquad 1\le a\le b<c.
+\]
+Let $\mathcal T$ be the smallest family containing these and closed
+under the operation
+\[
+ (u_1,\ldots,u_m)\ \longmapsto\ \theta\sum_{j=1}^m u_j
+\]
+when the $u_j$ have successive nonempty supports and
+$m\le\min\operatorname{supp}u_1$. All tests have absolute value at
+most one. Restricting to an interval preserves the family, by induction
+and deletion of empty terms. Let $K$ be the closure in the compact
+metric product $[-1,1]^\N$.
+
+\begin{lem}
+For every $u\in K$, the sequence $(u(i))_i$ converges.
+\end{lem}
+\begin{proof}
+Let $D\le2$ be the supremum over $K$ of the oscillation at infinity,
+that is, the limit superior minus the limit inferior. Take tests
+converging pointwise to $u$. If infinitely many are initial tests,
+the limit has bounded variation, since their total variations are
+uniformly bounded. Otherwise the tests arise by the operation above.
+If their first supports start arbitrarily late, then $u=0$. Otherwise
+the numbers of terms are bounded. Pass to a subsequence with a fixed
+number $m$ and pointwise limits $v_1,\ldots,v_m\in K$ of the terms.
+If $v_j\ne0$, all earlier limits are supported before any fixed
+nonzero coordinate of $v_j$. Hence only the last nonzero limit can
+contribute to the oscillation at infinity, which is at most $\theta D$.
+Taking the supremum gives $D=0$.
+\end{proof}
+
+For $k\ge1$ put an equivalent norm on $\ell_1(\{i:i\ge k\})$ by
+\[
+ P(x)=\sup_{u\in K}\left|\sum_i x_i u(i)\right|,\qquad
+ N_k(x)=\frac{P(x)+k^{-1}\n x_1}{1+k^{-1}} .
+\]
+Call this Banach space $Y_k$. Denote by $Z_k$ the closed span in
+$Y_k^*$ of the coordinate functionals. We have $Z_k^*=Y_k$
+isometrically. In fact interval projections are contractive for $N_k$,
+and finite coordinate tests norm each finite restriction by Hahn--Banach.
+A functional on $Z_k$ therefore has coordinate values whose truncations
+are uniformly bounded for $N_k$. These values belong to $\ell_1$,
+by norm equivalence for fixed $k$, and represent the functional by
+density, with the same norm.
+
+\subsection{The predual}
+
+Take $Z=(\bigoplus_{k\ge1} Z_k)_{c_0}$, so
+$X=Z^*=(\bigoplus_{k\ge1}Y_k)_{\ell_1}$. These spaces are separable.
+Each $Y_k$ has the Schur property and so does their $\ell_1$ sum.
+Indeed, a weakly null sequence tends to zero on any finite set of
+summands in norm. If its norms stay bounded below on a subsequence,
+pass to a further subsequence approximated with errors tending to
+zero by vectors on successive disjoint finite sets of summands.
+Their norming functionals combine into one bounded functional, a
+contradiction.
+
+For successive finite intervals $I_1,\ldots,I_n$ starting at or
+after $n$, restriction of the tests and the defining operation give
+\[
+       N_k(x)\ \ge\ \theta\sum_{j=1}^n N_k(x|_{I_j}).
+\]
+Indeed use near norming tests for $P$ with suitable signs, omit
+zeros, and add the corresponding $\ell_1$ estimate. Group the
+coordinates $(k,i)$ of $Z$ by $i$. Each group is finite since
+$k\le i$, and projections onto initial groups converge strongly
+to the identity by density. Thus if $z_j\in B_Z$ is supported over
+$I_j$, duality in each summand gives
+$\n{\sum_j a_jz_j}\le\theta^{-1}\max_j |a_j|$.
+In the length $n$ game of \cite[Definition~6.7.3]{Book}, first
+suppress all groups before $n$. After each chosen unit-ball vector,
+truncate to a finite interval with error less than
+$(A-\theta^{-1})/n$ and suppress all groups through its endpoint
+at the next move. These restrictions have finite codimension.
+The block estimate and the sum of the errors prove the required
+$A$-asymptotic-$c_0$ property. As in Corollary~\ref{Q}, its dual
+has property Q.
+
+\subsection{Separation and balancing}
+
+We prove \eqref{diameter}. Put $r=t/2$ and assume the supremum
+on the right is finite. Choose $k$ large and $\eta,e>0$ small so that
+\[
+           r(\eta+4e+2/k)<\eps .
+\]
+Apply Lemma~\ref{average} to $a_i(u)=u(i)$ on $K$, with mass one
+and indices strictly greater than $k$. For each leaf $\sigma$ set
+\[
+     v_\sigma=\sum_{(i,w)\in\sigma}w e_i,\qquad
+     x_\sigma=(R-r)e_k+r v_\sigma\in Y_k\subset X .
+\]
+Every nonnegative finitely supported vector has $N_k$ equal to its
+$\ell_1$ norm by a single interval test. Hence all $x_\sigma$ belong
+to $RS_X$ and their convex hull stays there. The image of this hull
+is bounded, by subdividing segments and using the finite local bound.
+
+When every index of $\tau$ follows every index of $\sigma$, an initial
+test with one sign change gives $P(v_\sigma-v_\tau)=2$. Thus
+$\n{x_\sigma-x_\tau}=2r=t$ on a large set for the independent
+iterated leaf laws. On every terminal pair obtained by balancing,
+Lemma~\ref{pair} gives $P(v_\sigma-v_\tau)\le\eta+4e$, so
+$\n{x_\sigma-x_\tau}<\eps$. Apply Lemma~\ref{switch} to the stable
+distance of the images, or to the kernel of Lemma~\ref{target} and
+then \eqref{diagonal}. This proves \eqref{diameter}. Taking $t=2R$
+and varying either $\eps$ or $R$ proves the two nonembedding statements.
+
+For sharpness take $\lambda=1,2$ in the construction of
+Theorem~\ref{realize}, partitioning the sphere with its distances
+multiplied by a constant $b$ such that $bt\ge6$. Take $\eps=1/b$.
+Then every pair at distance $t$ has image distance $\lambda$ and
+all pairs at distance less than $\eps$ have image distance at most
+one. The image metric for $\lambda=1$ is discrete and stable, and the
+target for $\lambda=2$ can be taken to be a renormed Hilbert space.
+This finishes the proof of Theorem~\ref{schurdual}. \hfill$\square$
+
+
+\section{Formal verification}
+
+The accompanying Lean 4.28.0 project proves Theorem~\ref{wsc} and the upper bounds in Theorem~\ref{ratio} and both inequalities of Corollary~\ref{solvent} for real Banach spaces. It uses surjectivity of the canonical map to the continuous bidual for reflexivity. It defines weak sequential completeness using all continuous real linear functionals. Separability is unnecessary. The metrization and the same-law estimate needed from \cite{Comp} are included with proofs.
+
+The declarations \texttt{WSC.kalton\_6\_4} and \texttt{WSC.stable\_wsc} state the two conclusions for the respective targets. The declaration \texttt{WSC.obstruction} uses upper and lower bounds on pairs in a ball, equivalently allowing the map to be extended arbitrarily off the ball. The averaging and switching arguments are in \texttt{WSC.all\_good} and \texttt{WSC.adaptive}. In place of interval overlap the formal proof tracks the unmatched mass against every future value of a test. It charges discrepancies to exactly the older weights used in Lemma~\ref{pair}.
+
+The declarations \texttt{WSC.annulus} and \texttt{WSC.sphere} use arbitrary positive thresholds for the small-scale test. The applications to property Q, the criteria in Corollaries~\ref{noell} and~\ref{convex}, and the realization of the constants in Section~\ref{sharp} are written arguments. The Schur dual construction of Section~\ref{schur} is also a written proof. The Lean project does not assume these results. Its verification script rebuilds and replays the local declarations and checks that the listed theorems depend only on propositional extensionality, classical choice and quotient soundness.
+
+\paragraph{Provenance.}
+This manuscript and the formalization were developed with AI assistance in a project initiated by Willy Nilsson. This is a research draft without independent journal review. We make no claim of priority. Literature searches are incomplete.
+
+\begin{thebibliography}{99}\small
+\bibitem{Book}
+F.~P. Baudier and G. Lancien,
+\href{https://arxiv.org/abs/2512.00817v1}{Asymptotic and nonlinear geometries of Banach spaces and their interactions},
+arXiv:2512.00817v1 (2025), Chapter~11, pp.~267--268.
+\bibitem{BLMS}
+F.~P. Baudier, G. Lancien, P. Motakis and Th. Schlumprecht,
+\href{https://doi.org/10.1017/S1474748019000732}{A new coarsely rigid class of Banach spaces},
+\emph{J. Inst. Math. Jussieu} \textbf{20} (2021), 1729--1747.
+See \href{https://arxiv.org/abs/1806.00702v3}{arXiv:1806.00702v3}.
+\bibitem{Br}
+B.~M. Braga,
+\href{https://doi.org/10.1016/j.jfa.2017.09.009}{On weaker notions of nonlinear embeddings between Banach spaces},
+\emph{J. Funct. Anal.} \textbf{274} (2018), 3149--3169.
+\bibitem{BLPP}
+B.~M. Braga, G. Lancien, C. Petitjean and A. Proch\'azka,
+\href{https://doi.org/10.1142/S1793525321500345}{On Kalton's interlaced graphs and nonlinear embeddings into dual Banach spaces},
+\href{https://arxiv.org/abs/1909.12132v2}{arXiv:1909.12132v2}, Theorem~4.1.
+\bibitem{Das}
+A. Das, \href{https://arxiv.org/abs/2606.30909v1}{Coarse embeddability ratios of Banach spaces},
+arXiv:2606.30909v1 (2026).
+\bibitem{DFJP}
+W.~J. Davis, T. Figiel, W.~B. Johnson and A. Pe\l czy\'nski,
+Factoring weakly compact operators,
+\emph{J. Funct. Anal.} \textbf{17} (1974), 311--327.
+\bibitem{K}
+N.~J. Kalton,
+\href{https://doi.org/10.1093/qmath/ham018}{Coarse and uniform embeddings into reflexive spaces},
+\emph{Q. J. Math.} \textbf{58} (2007), 393--414, especially p.~412.
+\bibitem{Ros}
+C. Rosendal,
+\href{https://doi.org/10.5802/crmath.522}{Separation ratios of maps between Banach spaces},
+\emph{C. R. Math.} \textbf{361} (2023), 1663--1672.
+\bibitem{Rosenthal}
+H.~P. Rosenthal, A characterization of Banach spaces containing $\ell_1$,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{71} (1974), 2411--2413.
+\bibitem{Comp}
+\emph{Stable metrics at arbitrary density and weak compactness},
+companion research manuscript (December 2026), supplied with this draft.
+\end{thebibliography}
+\end{document}
