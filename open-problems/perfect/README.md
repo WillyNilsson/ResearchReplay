@@ -36,3 +36,5 @@ The enclosed [replay record](lean/replay.txt) records a fresh build of all 17 mo
 Both companions are written proofs. The Lean project is for the main paper. The analytic result explains why prescribing the regularity of the derivative changes the answer for Cantor sets. Compile the individual manuscripts with three pdfLaTeX passes.
 
 The original similarity question is [Erdős Problem 120](https://www.erdosproblems.com/120). Rank 453 is a separate ProofAtlas label for the general problem. The [geometric sequences paper](../orbits/) tackles another special case.
+
+See also [Splitting scales and bi-Lipschitz universality](../splits/), which gives a sufficient condition for a compact null set to admit a continuously differentiable image in every set of positive measure, and a separate obstruction to bi-Lipschitz universality.

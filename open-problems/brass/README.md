@@ -10,3 +10,6 @@ The [manuscript](brass.pdf) gives a proposed proof of the three-dimensional case
 
 The proof invokes the finite strict antipodality obstruction from [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1), a very recent preprint. The propositions concerning lines, templates and unit-distance counts have been checked in a separate agent review. This is a research manuscript, without journal peer review. See [the literature notes](LITERATURE.md) for scope and priority checks.
 
+## Supplement on strict antipodal pairs
+
+The [supplement](obstruction.pdf) gives a direct minimum-volume proof of the exclusion of a complete four-partite graph with two vertices per part. This is a consequence of [A. S. Ziegler's Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1). His proposition also describes the links of four-cycles. Only the exclusion is proved in the [supplement source](obstruction.tex). The proof is written, including the comparison of five affine coefficients and the cases for orientation changes. It is not counted as a separate conjecture.

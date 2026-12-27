@@ -42,10 +42,11 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | Source question or subject | Manuscript | Evidence and scope |
 |---|---|---|
 | [Van den Berg, Häggström and Kahn](https://doi.org/10.1002/rsa.20102), conjecture following Theorem 3.6 | [Disjoint forward clusters in mixed percolation](bhk/mixed.pdf) | A six-vertex counterexample in Lean and an exact enumeration of 128 states. Further bounds are in prose. [Files](bhk/) |
-| [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof and an [alternative argument](relay/alternative.pdf) with numerical checks. The best general error rate remains open here. [Files](relay/) |
+| [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof with numerical checks. The best general error rate remains open here. [Files](relay/) |
 | [Esperet and Stehlík](https://arxiv.org/abs/1509.07716v2), projective quadrangulations | [Odd cycle transversals above the square root](projective/width.pdf) | Counterexamples for every k ≥ 7. Lean checks the graph statements for the 48-vertex example. The embedding and infinite family are written proofs. [Files](projective/) |
 | [Nakamoto and Ozeki, Questions 16–18](https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p101.pdf) | [Small color classes on nonorientable surfaces](smallclasses/small.pdf) | Three positive and one negative conclusion, with the small-class convention explained in the guide. Lean checks the cylinder estimate under explicit hypotheses. [Files](smallclasses/) |
 | [Aldous and Fill, Open Problem 14.8](https://www.stat.berkeley.edu/~aldous/RWG/book.pdf#page=463) | [The sharp loss in the harmonic bound for meeting times](harmonic/harmonic.pdf) | Quantitative orders in five classes. Prior negative answers are credited. The extent of overlap with Cao is uncertain. [Files](harmonic/) |
+| [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) | [Reaching a boundary vertex whose increasing event occurs, alternative proof](relay/alternative.pdf) | Second written argument for independent edges. Both papers address the same question. [Files](relay/) |
 
 ### Consensus times on graphs
 
@@ -68,6 +69,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Jung and Lai, Conjecture 4.8](https://arxiv.org/abs/2410.01275v2) and [Jung, Lai and Mooroogen, Conjectures 3.1 and 3.4](https://arxiv.org/abs/2412.11062v2) | [One null set for all dilates of a perfect set](perfect/perfect.pdf) | Lean checks the core results, including the case of patterns with uncountable closure. Countable patterns in general remain outside this result. [Files](perfect/) |
 | Extension to arbitrary dimensions and a prescribed locally finite measure | [A null set for analytic images of a fixed set](perfect/analytic.pdf) | Written proof for uncountable real analytic images and a separate derivative-modulus theorem. [Files](perfect/) |
 | [Feng, Lai and Xiong, after Theorem 1.4](https://arxiv.org/abs/2312.01319v1) | [A Cantor set inside every set of positive measure](perfect/smooth.pdf) | Written proof for a Cantor set and for finite sums of sparse infinite sequences. The C¹ change of coordinates can depend on the target. [Files](perfect/) |
+| [Feng, Lai and Xiong, after Theorem 1.4](https://arxiv.org/abs/2312.01319v1) | [Splitting scales and bi-Lipschitz universality](splits/splits.pdf) | Written proof of a sufficient condition, an obstruction and a necessary packing bound. The two conditions leave a gap. [Files](splits/) |
 
 ### Discrete and convex geometry
 
@@ -77,6 +79,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Hujter and Lángi, Problems 1 and 3](https://arxiv.org/abs/1206.0892v2) | [Multiple Borsuk covers in three dimensions](wheels/wheels.pdf) | Lean checks the finite positive answer to Problem 1. The counterexamples to Problem 3 have a written proof and a finite diagnostic. [Files](wheels/) |
 | [Damian and O’Rourke (2003)](https://arxiv.org/abs/cs/0304023v2) | [Circular partitions of polygons and the tangent indisk conjecture](partitions/round.pdf) | Written proof with finite interval checks. The tangent-indisk conjecture fails. [Kish](https://hexagonmath.org/abs/2612.06099v1) already treated the unrestricted finite square. [Files](partitions/) |
 | Growth-rate question related to [Erdős Problem 706](https://erdosledger.com/problems/706) | [The exponential rate of chromatic numbers with several forbidden distances](rate/rate.pdf) | Written proof of the exponential base using an earlier lower bound. The original polynomial question was already resolved. [Files](rate/) |
+| Consequence of [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1) | [A minimum-volume proof of the strict antipodal obstruction in three dimensions](brass/obstruction.pdf) | Alternative written proof of the exclusion of K₂,₂,₂,₂. Ziegler proves a stronger result about links of four-cycles. [Files](brass/) |
 
 ### Earlier ProofAtlas studies
 
