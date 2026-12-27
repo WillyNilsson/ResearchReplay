@@ -23,7 +23,7 @@ The root manifest runs the Python checks below. The Lean project runs separately
 | [proofatlas/pisot](proofatlas/pisot) | Boundary dimensions of Pisot substitution windows from a pair of words | Discrepancy graphs, exact characteristic polynomials, Perron roots and counts through depth 14 |
 | [proofatlas/causal](proofatlas/causal) | The two-atom threshold for identification in hierarchical causal models | Rational measurement identities, mixing weights and examples |
 
-[The Pisot and causal checks](proofatlas/README.md) run on their own with the Python standard library. Run `python3 proofatlas/replay.py` to compare the outputs to the recorded results.
+The [four earlier ProofAtlas studies](open-problems/earlier/) include the papers corresponding to the Pisot and causal checks. [The Pisot and causal checks](proofatlas/README.md) run on their own with the Python standard library. Run `python3 proofatlas/replay.py` to compare the outputs to the recorded results.
 
 Use Python 3.12 with assertions enabled and NumPy 2.2.6. From a clean checkout run
 
