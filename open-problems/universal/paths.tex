@@ -1,0 +1,365 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A sharp coarse embedding of c0 into a space with separable bidual},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}A sharp embedding of $c_0$}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\st}{\mathsf s}
+\newcommand{\wk}{\mathsf w}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\limu}{\lim_{i\to\U}}
+\newcommand{\limv}{\lim_{j\to\V}}
+\newcommand{\weak}{\mathrm{w}}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\CR}{\operatorname{CR}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\seq}{\mathrm{seq}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\T}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wstar}{\mathrm{w}^*}
+\newcommand{\aconv}{\operatorname{aconv}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cnull}{c_0}
+\newcommand{\obs}{\mathcal R}
+\newcommand{\wt}{\omega}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} NONLINEAR GEOMETRY OF BANACH SPACES\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright A sharp coarse embedding of $c_0$ into a space with separable bidual\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+We answer Problem~27 of Baudier and Lancien affirmatively. A single uniform embedding into a real Banach space with norm-separable bidual has a Lipschitz inverse and attains coarse Lipschitz distortion three. An inequality on two families of finite sequences shows that no smaller distortion is possible, even for discontinuous maps. The construction uses a weighted quadratic variation norm. The observations at each resolution record the first time a tail of a null sequence becomes small. Differences between resolutions remove the rounding error. The existence theorem and the sharp lower bound have proofs in Lean~4.
+
+\section{The embedding problem}
+
+Kalton \cite{Kalton} showed that if a Banach space contains a coarse copy of $c_0$, some iterated dual must be nonseparable. How early must this happen? Baudier and Lancien \cite[Chapter~11, Problem~27]{BL} ask whether a Banach space with separable bidual can contain a coarse copy of $c_0$. They mention the coarse Lipschitz and uniform variants immediately afterwards. See also \cite[Problem~5.15]{BLMS} and the general question in \cite[Problem~1.1]{BLPP}.
+
+We use the supremum distance $d$ on real $c_0$. All duals are continuous duals with their operator norms.
+
+\begin{thm}\label{main}
+There are a real Banach space $Y$ with separable $Y^{**}$ and a map $F:c_0\to Y$ such that, writing $D=d(x,y)$,
+\begin{equation}\label{eq:bounds}
+       D/3\ \le\ \n{F(x)-F(y)}\ \le\ \max\{D,\sqrt D\}.
+\end{equation}
+Conversely, if a map $f:c_0\to E$ into a real normed space with separable $E^{**}$ satisfies
+\[
+ aD-C\le\n{f(x)-f(y)}\le bD+C
+ \qquad(x,y\in c_0),\qquad b\ge0,
+\]
+then $3a\le b$.
+\end{thm}
+
+The upper control in \eqref{eq:bounds} is at most $D+1/4$. Thus the minimum coarse Lipschitz distortion $b/a$ with $a>0$ is three. The same map gives a uniform embedding, since both it and its inverse on the image are uniformly continuous. Replacing $F(x)$ by $\eta^2 F(x/\eta^2)$ gives upper control $\max\{D,\eta\sqrt D\}$ for any $\eta>0$. In particular, on every uniformly discrete subset the additive errors can be removed.
+
+Sar{\i} \cite{Sari} obtained a coarse Lipschitz embedding of $c_0$ into a separable dual and the sharp infimum two for that target class. Here the hypothesis concerns the bidual of the target. We adapt the sign method of \cite{Sari} to get an obstruction for this class. For existence, we construct the target and prove separability of its bidual directly. A separate paper treats all separable metric spaces and longer strings of duals by a different method \cite{Metric}.
+
+\section{A test on two sequences of signs}\label{s:sharp}
+
+For $t\ge0$ put
+\[
+ U(t)=\sup_{d(x,y)\le t}\n{f(x)-f(y)},\qquad
+ L(t)=\inf_{d(x,y)=t}\n{f(x)-f(y)} .
+\]
+\begin{prop}\label{weight}
+If $E^{**}$ is separable, $f:c_0\to E$ takes bounded sets to bounded sets and $r\ge s\ge0$, then
+\begin{equation}\label{W}
+                   L(r+5s)\le U(r)+U(s).
+\end{equation}
+\end{prop}
+\begin{proof}
+Assume the right hand side is finite. Fix a free ultrafilter $\U$ on $\N=\{0,1,\ldots\}$. For $\sigma\in\{-1,1\}^{\N}$ put
+\[
+ h_m^\sigma=2s\sum_{j\le m}\sigma_j e_j,\qquad
+ z_\sigma=\wstar\text{-}\lim_{m\to\U}\big(f(h_m^\sigma)-f(0)\big)
+                   \quad\text{in } E^{**}.
+\]
+The limit exists by weak-star compactness on bounded balls. By norm separability, for any $\eps>0$ there are distinct $\sigma,\tau$ with $\n{z_\sigma-z_\tau}<\eps$. Choose $i$ where their signs differ. For $n\ge i$ put
+\[
+ x_n=(2s+r)\sum_{j\le i}\sigma_j e_j+
+                 s\sum_{i<j\le n}\sigma_j e_j,\qquad
+ y_n=3s\sum_{j\le i}\tau_j e_j+
+                 s\sum_{i<j\le n}\tau_j e_j.
+\]
+At coordinate $i$ the difference has magnitude $r+5s$, the largest possible. For every $i\le m\le n$,
+\[
+               d(x_n,h_m^\sigma)\le r,\qquad d(y_n,h_m^\tau)\le s.
+\]
+Choose $g_n$ in the unit ball of $E^*$ norming $f(x_n)-f(y_n)$ with the positive sign, and let $g$ be its weak-star limit along $\U$. Then
+\[
+ L(r+5s)-U(r)-U(s)\le g_n\big(f(h_m^\sigma)-f(h_m^\tau)\big).
+\]
+First let $n\to\U$ for fixed $m\ge i$, then $m\to\U$. The right hand side becomes $(z_\sigma-z_\tau)(g)<\eps$. Let $\eps\downarrow0$.
+\end{proof}
+Taking $r=s$ gives $6as-C\le 2bs+2C$ for every $s>0$ in Theorem~\ref{main}. This proves its converse. For an isometry of $(c_0,d^\alpha)$ the same test gives $6^\alpha\le2$. Attainment for the snowflake problem is treated in \cite{Metric}.
+
+
+\section{Scalar observations of a null sequence}\label{sec:obs}
+
+The scalar tests below already have the desired lower and upper estimates. The main work will be to realize them as bounded linear observations in a space with separable bidual.
+
+For $x\in c_0$, write $T_n=T_n(x)=\sup_{j\ge n}|x_j|$ and $T_{-1}=T_0$. To localize the size of $x$ put $v=\max\{1,\n{x}\}$, $R_m=2^m$ and
+\[
+  B_m(x)=\big(\min\{v-R_m/2,4R_m-v\}\big)_+,\qquad m\in\N ,
+\]
+where $u_+=\max\{0,u\}$. At most three windows $B_m$ are positive. Indeed $v/4<R_m<2v$ for each such $m$. If $R_m\le v<2R_m$ then $B_m(x)\ge v/2$. Each $T_n$ and $B_m$ is $1$-Lipschitz.
+
+For $m,i,n\in\N$, a sign $\sigma=\pm1$, a threshold $q\ge0$ and a cutoff $\delta\ge0$ define
+\begin{equation}\label{G}
+ G_{m,i,\sigma,n}(x,\delta;q)=
+ \left(\min\left\{B_m(x),T_{n-1}(x),
+          \frac{\sigma x_i-q-T_n(x)}2\right\}-\delta\right)_+.
+\end{equation}
+An observation is zero unless $i<n$. It is $1/2$-Lipschitz in $q$, and its change between $(x,\delta)$ and $(y,\gamma)$ is at most
+\[
+                          D=d(x,y)+|\delta-\gamma|.
+\]
+We will use positive cutoffs only to obtain finite arrays.
+
+\begin{lem}\label{detect}
+Take the family of functions $x\mapsto G_{m,i,\sigma,n}(x,0;q)$ for all nonnegative $q$ of the form $r/16^k$, with $r,k\in\N$. Include all differences of two such functions with the same $i$ and opposite signs. The supremum of absolute increments between any two points $x,y$ is between $d(x,y)/3$ and $d(x,y)$.
+\end{lem}
+\begin{proof}
+For a paired test, if $x_i,y_i$ have the same weak sign, one of the terms vanishes at both points. If they have opposite signs the sum of the magnitudes of the two relevant terms is at most $(|x_i|+|y_i|)/2$. This gives the upper estimate.
+
+Fix $i$ and suppose $\sigma x_i=A>q\ge0$. Use a window with $B_m(x)\ge\n{x}/2$ and let $n$ be the first index with $T_n(x)\le(A-q)/3$. This index exists, is positive and has $T_{n-1}(x)>(A-q)/3$. Hence
+\begin{equation}\label{hit}
+                       G_{m,i,\sigma,n}(x,0;q)\ge(A-q)/3 .
+\end{equation}
+If $x_i$ and $y_i$ have the same weak sign with $|x_i|>|y_i|$, approximate $q=|y_i|$ from above by mesh points below $|x_i|$. Each test from \eqref{hit} vanishes at $y$. Interchange $x,y$ if necessary. If the signs are strictly opposite, choose tests from \eqref{hit} for each point with $q=0$, and take their difference. The increment is at least $(|x_i|+|y_i|)/3$. Take the supremum over $i$.
+\end{proof}
+
+Why do we use both $T_{n-1}$ and $T_n$? The former is still large at the first crossing, and the latter is already small. This gives \eqref{hit} even if the tail drops from its maximum to zero in one step. The two tails are monotone in $n$, which will pay for changes of the observations in a variation norm.
+
+\section{An array space with separable bidual}\label{sec:array}
+
+Write $p=(M,i,r,\sigma)$ for a label in $\N^3\times\{-1,1\}$. A real array $z_p(t)$, $t\in\N$, is required to vanish unless $M,i,r<t$. In particular $z_p(0)=0$ and only finitely many entries are available up to each time.
+
+A jump $e=(p,a,b)$ with $0\le a<b$ has value
+\[
+   J_e(z)=w_e\big(z_p(b)-z_p(a)\big),\qquad
+   w_e=\begin{cases}1 & a=0,\\ 2^{-M}&a>0.\end{cases}
+\]
+A test $S$ is a finite collection of jumps whose intervals $[a,b)$ are pairwise disjoint within each fixed $M$. The other label components may change from one jump to the next. Set
+\[
+ \mathcal E(z)=\sup_S\sum_{e\in S}|J_e(z)|^2.
+\]
+On finite arrays let $\n z_H$ be the maximum of the following three numbers.
+\begin{enumerate}
+\item The supremum of $|z_p(t)|$.
+\item The supremum of $|z_p(t)-z_{p'}(t')|$ over labels with the same $i$ and opposite signs.
+\item $\sqrt{\mathcal E(z)}/64$.
+\end{enumerate}
+Let $H$ be the completion. For a finite array the energy is finite, since each nonzero jump uses a nonzero endpoint and at most two jumps use a given time at a fixed $M$. The jumps from zero control individual entries, so
+\begin{equation}\label{compare}
+       \sqrt{\mathcal E(z)}/64\le\n z_H\le2\sqrt{\mathcal E(z)} .
+\end{equation}
+The definition agrees with taking the closure in the bounded functions on all scalar tests. For the third term take all Euclidean unit-ball combinations of the $J_e$ for one $S$, divided by $64$.
+
+\begin{lem}\label{bidual}
+The space $H^{**}$ is norm separable.
+\end{lem}
+\begin{proof}
+\emph{Projections.} Write $P_T$ for erasing times after $T$. Then
+\begin{equation}\label{project}
+       \mathcal E(P_T z)\le2\mathcal E(z),\qquad
+       \n{P_T z}_H^2\le8\mathcal E(z).
+\end{equation}
+Jumps ending at or before $T$ cost at most $\mathcal E(z)$ in total. For each $M$ at most one jump crosses the cut. For $0<a\le T<b$ its squared value after truncation is bounded by the cost of the jump $[0,a)$ with the same label. The latter jumps form a test as $M$ varies, and a crossing starting at zero contributes nothing. In particular $\n{P_T}\le256$ on $H$.
+
+\emph{Shrinking.} For finite arrays $z_1,\ldots,z_l$ supported on mutually disjoint intervals of times, each $J_e$ sees at most two summands. Consequently
+\[
+ \mathcal E\Big(\sum_j z_j\Big)\le2\sum_j\mathcal E(z_j).
+\]
+For $f\in H^*$ the supremum of $|f(z)|$ on finite unit vectors supported strictly after $T$ tends to zero. Otherwise we could choose arbitrarily many successive such blocks with $f(z_j)\ge\eps>0$, whereas the norm of their sum is $O(\sqrt l)$ by \eqref{compare}. Since $\n{I-P_T}\le257$, density gives $\n{f-fP_T}\to0$.
+
+
+\emph{The bidual as arrays.} For $u\in H^{**}$ evaluate $u$ on each coordinate functional to form its array $z$. Then $\sqrt{\mathcal E(z)}\le64\n u$, by applying $u$ to the same Euclidean combinations used in the norm. Conversely
+\begin{equation}\label{recover}
+  u(f)=\lim_{T\to\infty}u(fP_T)=\lim_{T\to\infty} f(P_T z),
+  \qquad \n u^2\le8\mathcal E(z).
+\end{equation}
+Indeed $P_T$ has a finite coordinate expansion, and \eqref{project} bounds its application to $z$. This proves that the array determines $u$.
+
+\emph{Countable approximations.} For every finite-energy array and $\eps>0$, choose a test within $\eps$ of the supremum. If $N$ bounds its bands $M$ and end times $b$, every test consisting entirely of jumps with $M>N$ or $a\ge N$ has energy at most $\eps$, since it can be adjoined to the chosen test. Call this the tail bound at $N$.
+
+Given $\lambda>0$ choose $K$ with tail bound $\lambda/4$ and then $T\ge K$ with tail bound $2^{-2K}\lambda/4$. Record $K,T$ and all coordinates up to time $T$ rounded down to multiples of
+\[
+                        \sqrt{\lambda/(1+(K+1)T)} .
+\]
+There are only countably many records. For the difference $w$ of two arrays with the same record the two tail bounds are $\lambda$ and $2^{-2K}\lambda$, by $(a-b)^2\le2a^2+2b^2$.
+
+In any test on $w$, the part with $M>K$ or $a\ge T$ costs at most $\lambda$. At most $(K+1)T$ jumps remain since their starts within a band are distinct. Clip their endpoints $b$ to $T$. The squared sum of the clipped values is at most $4\lambda$ by the rounding. For the crossings $a<T<b$, the remaining differences from $T$ to $b$ form a test at $T$ and changing their weights back to $w_e$ costs at most a factor $2^{2K}$ in squared sum. Thus the remainder costs at most $\lambda$. Splitting each crossing into the two parts gives
+\[
+                 \mathcal E(w)\le\lambda+2(4\lambda+\lambda)=11\lambda .
+\]
+By \eqref{recover} each record has bidual diameter at most $\sqrt{88\lambda}$. Taking one representative of every nonempty record for a sequence $\lambda\downarrow0$ proves the assertion.
+\end{proof}
+
+\section{Encoding all thresholds}\label{sec:encode}
+
+Storing all real thresholds at one time would violate the finite-dimensional condition in Section~\ref{sec:array}. Instead, we store one mesh in each of countably many bands. The finer meshes record only changes from the preceding resolution.
+
+Choose distinct integers $M=M(k,m)$ for $(k,m)\in\N^2$ with
+\begin{equation}\label{band}
+                    2^M\ge16^{k+1}R_m .
+\end{equation}
+For instance one may use the natural-number pairing of $4k+4$ and $m$ in Lean. Set $l_M=M+4\cdot 2^M$ and $n=(t-l_M)_+$. At resolution $k$ put $u=2^k$, $q=r/u^4$ and $q'=16\lfloor r/16\rfloor/u^4$. Form the array
+\begin{equation}\label{part}
+ (Z_k(x,\delta))_{M,i,r,\sigma}(t)
+      =u\big(G_{m,i,\sigma,n}(x,\delta;q)
+          -{\bf1}_{k>0}G_{m,i,\sigma,n}(x,\delta;q')\big)
+\end{equation}
+on the bands $M=M(k,m)$ and set it to zero elsewhere. A nonzero raw term requires $i<n$ and $\n{x}<4R_m$. For the term at $q'$, $r<4R_m u^4+16$, and for $q$ we have $r<4R_m u^4$. Hence $M,i,r<t$ by \eqref{band}. If $\delta>0$ these arrays are finite. Only three windows can be active, and $T_{n-1}>\delta$ is necessary.
+
+\begin{lem}\label{bound}
+For $\delta,\gamma\ge0$, let $D=d(x,y)+|\delta-\gamma|$ and $h=\max\{D,\sqrt D\}$. Then
+\begin{equation}\label{boundE}
+      \mathcal E\big(Z_k(x,\delta)-Z_k(y,\gamma)\big)
+                   \le(64h/u)^2.
+\end{equation}
+In particular $Z_k(x,0)\in H$ and
+\[
+ \n{Z_k(x,0)-Z_k(y,0)}_H
+                \le128\cdot2^{-k}\max\{d(x,y),\sqrt{d(x,y)}\}.
+\]
+\end{lem}
+\begin{proof}
+Write $w$ for the array difference. Each coordinate has magnitude at most $2uD$. For $k>0$ it also has magnitude at most $16/u^3$ since $|q-q'|\le16/u^4$ and $G$ is $1/2$-Lipschitz in the threshold. Multiplying the two bounds gives $|w_p(t)|\le 8h/u$, also true for $k=0$ by the first bound.
+
+Fix $M=M(k,m)$ and put
+\[
+ V_x(t)={\bf1}_{B_m(x)>0}\,
+             \frac{T_{n-1}(x)+T_n(x)}{R_m},\qquad n=(t-l_M)_+ .
+\]
+This is nonincreasing and lies in $[0,8]$. The change of either $G$ in \eqref{part} between times $a<b$ is bounded by $R_m(V_x(a)-V_x(b))$, by the formula for $G$ with $q$ held fixed. Write
+\[
+       c=V_x(a)-V_x(b)+V_y(a)-V_y(b).
+\]
+When $a>0$, we have both
+\[
+ |J_e(w)|\le4uD,\qquad
+ |J_e(w)|\le 2^{-M}\,2uR_m c\le2c/u^3.
+\]
+Their product is at most $8c(h/u)^2$. When $a=0$, the point estimate gives $|J_e(w)|^2\le64(h/u)^2$. Thus in either case the squared jump is bounded by $(h/u)^2$ times the drop over $[a,b]$ of
+\[
+                      8\big(V_x(t)+V_y(t)\big)+64{\bf1}_{t=0}.
+\]
+The drops telescope over disjoint intervals and the initial value is at most $192$. At most six bands contribute, giving \eqref{boundE} as $6\cdot192\le64^2$.
+
+For fixed $x$, let positive cutoffs tend to zero. By \eqref{compare} and \eqref{boundE} the finite arrays are Cauchy in $H$. Coordinatewise convergence identifies the limit with \eqref{part} at $\delta=0$, and \eqref{compare} gives the stated norm estimate.
+\end{proof}
+
+
+\section{Recovering the sharp constants}
+
+Since $Z_k(0,0)=0$, Lemma~\ref{bound} gives a convergent series $Z(x)=\sum_{k\ge0}Z_k(x,0)$ in $H$ with
+\begin{equation}\label{series}
+             \n{Z(x)-Z(y)}_H\le256\max\{D,\sqrt D\},
+                  \qquad D=d(x,y).
+\end{equation}
+
+For $m,i,\sigma,n,k,r$ as in Lemma~\ref{detect} set $r_j=\lfloor r/16^{k-j}\rfloor$ for $0\le j\le k$. Define the following linear functional on $H$:
+\[
+   z\longmapsto
+     \sum_{j=0}^k 2^{-j} z_{M(j,m),i,r_j,\sigma}
+                                  \big(n+l_{M(j,m)}\big).
+\]
+Its norm is at most two. On $Z(x)$ the sum telescopes, since the parent of the threshold $r_j/16^j$ is $r_{j-1}/16^{j-1}$. The resulting value is exactly
+\[
+                        G_{m,i,\sigma,n}(x,0;r/16^k).
+\]
+Let $\obs$ consist of these functionals and all differences with the same $i$ and opposite signs. The evaluation map $A:H\to\ell_\infty(\obs)$ has norm at most four. By Lemma~\ref{detect},
+\[
+                   D/3\le\n{AZ(x)-AZ(y)}_\infty\le D.
+\]
+
+Take $Y$ to be the graph of $256 A$ in $H\oplus_\infty\ell_\infty(\obs)$ and set
+\[
+                     F(x)=\big(Z(x)/256,AZ(x)\big).
+\]
+The graph is closed and isomorphic to $H$ by the first projection. Its bidual is therefore separable by Lemma~\ref{bidual}. The maximum norm and \eqref{series} prove \eqref{eq:bounds}, completing Theorem~\ref{main}.
+
+\section{Formal verification and scope}
+The accompanying Lean~4 project proves Theorem~\ref{main} in \texttt{Bidual/Optimal.lean}. The source type is mathlib's continuous real-valued functions on the discrete natural numbers vanishing at infinity. The target is existentially quantified over real normed spaces, with completeness and norm separability of the continuous bidual in the conclusion. The two metric conditions in \texttt{Bidual.Coarse} say that bounded distances have bounded images and that distances tending to infinity have images tending to infinity, uniformly over pairs.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Main assertion & Lean declaration\\
+\midrule
+Embedding with \eqref{eq:bounds} & \texttt{Bidual.exact\_problem27}\\
+Optimal coarse Lipschitz distortion & \texttt{Bidual.optimality}\\
+Two-scale inequality \eqref{W} & \texttt{Bidual.Obstruction.weighted}\\
+Separable bidual for $H$ & \texttt{Bidual.bidual\_separable}\\
+Separable bidual for $Y$ & \texttt{Bidual.Exact.sep}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \eqref{W} Lean accepts explicit upper and lower bounds at the stated distances and a bound on the ball of radius $2s$. The proofs do not assume any nonlinear embedding theorem. The project also gives a shorter construction at a single resolution, with an additive error for general inputs. The results on all separable metric spaces, higher duals and the sufficiency of the snowflake condition in \cite{Metric} are outside this verification.
+
+\paragraph{Provenance.}
+This research draft and its formal proofs were generated with AI assistance for Willy Nilsson. Kernel checking verifies the statements as formalized. We make no claim of priority. Literature searches are incomplete, and agreement with the intended questions requires separate assessment. The manuscript has not undergone external peer review.
+
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{BL}
+F.~P. Baudier and G. Lancien,
+\href{https://arxiv.org/abs/2512.00817v1}{Asymptotic and nonlinear geometries of Banach spaces and their interactions},
+arXiv:2512.00817v1 (2025), Chapter~11, p.~256.
+\bibitem{BLMS}
+F.~P. Baudier, G. Lancien, P. Motakis and Th. Schlumprecht,
+\href{https://doi.org/10.4064/fm956-9-2020}{Coarse and Lipschitz universality},
+\emph{Fund. Math.}, see \href{https://arxiv.org/abs/2004.04806v1}{arXiv:2004.04806v1}, Problem~5.15.
+\bibitem{BLPP}
+B.~M. Braga, G. Lancien, C. Petitjean and A. Proch\'azka,
+\href{https://doi.org/10.1142/S1793525321500345}{On Kalton's interlaced graphs and nonlinear embeddings into dual Banach spaces},
+\emph{J. Topol. Anal.} \textbf{15} (2023), 467--494. See also \href{https://arxiv.org/abs/1909.12132v1}{arXiv:1909.12132v1}, Problem~1.1.
+\bibitem{Kalton}
+N.~J. Kalton,
+\href{https://doi.org/10.1093/qmath/ham018}{Coarse and uniform embeddings into reflexive spaces},
+\emph{Q. J. Math.} \textbf{58} (2007), 393--414.
+\bibitem{Sari}
+B. Sar{\i},
+\href{https://arxiv.org/abs/2608.04117v2}{A coarse-Lipschitz embedding of $c_0$ into a separable dual Banach space},
+arXiv:2608.04117v2 (2026).
+\bibitem{Metric} \emph{Sharp metric universality with finitely many separable duals}, companion research manuscript, December 2026.
+\end{thebibliography}
+\end{document}

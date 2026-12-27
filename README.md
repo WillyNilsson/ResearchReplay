@@ -1,5 +1,9 @@
 # Mathematical manuscripts and reproducible checks
 
+**[Open problems and related results](open-problems/)** · [Public version history and private working dates](open-problems/HISTORY.md)
+
+These are AI-assisted research drafts for independent review. **We make no claim of priority for any result.** Literature searches are incomplete. Each project distinguishes formal proofs from written arguments and finite checks.
+
 Willy Nilsson, with AI assistance from ChatGPT and Codex. The [Borel equidecomposition project](proofatlas/borel) contains two research manuscripts and a Lean 4 project with its own [reproduction instructions](proofatlas/borel/README.md#reproduce). The main theorem in Lean proves a conditional deduction from the measurable matching and null-charge hypotheses. The analytic inputs and the full manuscripts have not been formally verified.
 
 - [Exact Borel equidecompositions by null-set compression](proofatlas/borel/paper.pdf) addresses ProofAtlas 466 and develops applications to flows and group actions.

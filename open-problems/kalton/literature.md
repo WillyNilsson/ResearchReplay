@@ -1,0 +1,12 @@
+# Source map and literature check
+
+Checked 27 December 2026. **No priority claim is made.** A search can miss earlier work, especially recent manuscripts or versions using different terminology.
+
+* [N. J. Kalton (2007), pp. 412–413](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2. The former places “separable” in parentheses. The latter asks about the unit ball of a separable reflexive space.
+* [F. Baudier, T. Schlumprecht and A. Zsák, arXiv:2309.11391v1, p. 2](https://arxiv.org/abs/2309.11391v1), Problems A and B. The second sentence of A asks for a single embedding that is simultaneously coarse and uniform, for every reflexive space. Published as [Q. J. Math. 75 (2024), 1375–1391](https://doi.org/10.1093/qmath/haae050).
+* [F. Baudier and G. Lancien, arXiv:2512.00817v1](https://arxiv.org/abs/2512.00817v1), Chapter 11, Problems 31 and 32. These ask the separable versions. Their Problem 27 concerns a different question about c₀ and a separable bidual.
+* [W. Li, Hexagon 2612.09246v1](https://hexagonmath.org/abs/2612.09246v1), publicly posted 27 December 2026. Theorem A states both bounds and optimality for separable reflexive spaces. The lower bound holds already on a unit ball of a renormed Hilbert space. Section 5 establishes a separable embedding equivalence and sharp cut stability with two maps. The paragraph following Corollary 5.2 on p. 12 explicitly distinguishes a single metric in arbitrary density. The preprint reports Lean verification of Theorem A. This comparison concerns the public statement, not an audit of its code.
+* [O. Kalenda, arXiv:1805.11901v3](https://arxiv.org/abs/1805.11901v3), Theorem 1.2, supplies background for the block lemma. Our manuscript and Lean project include a construction.
+* The arbitrary-density proof compares distances to subspaces and to larger subspaces. Section 6 also uses the classical Davis–Figiel–Johnson–Pełczyński theorem and Grothendieck's double-limit criterion, cited in the manuscript.
+
+Targeted checks used the original problem texts, arXiv, Hexagon, certXiv, zbMATH and DataCite, including searches for Kalton, stable metrization, stable metric spaces, weak compactness and coarse embeddings. Indexing and service availability vary. Li's paper appeared during this project and was included in the comparison before the first public version here. The substantive distinction is scope. We have no basis for asserting first discovery.
