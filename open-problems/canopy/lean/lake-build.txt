@@ -1,0 +1,47 @@
+✔ [1504/1515] Built Skew.Imports (2.9s)
+✔ [1505/1515] Built Skew.Mean (3.9s)
+✔ [1506/1515] Built Skew.Canopy (4.2s)
+✔ [1507/1515] Built Skew.Tree (5.1s)
+✔ [1508/1515] Built Skew.Moments (4.0s)
+✔ [1509/1515] Built Skew.Group (4.9s)
+✔ [1510/1515] Built Skew.Layer (4.1s)
+✔ [1511/1515] Built Skew.Walsh (4.6s)
+✔ [1512/1515] Built Skew.Orbits (4.1s)
+✔ [1513/1515] Built Skew.Walk (4.8s)
+ℹ [1514/1515] Built Skew (6.6s)
+info: Skew.lean:6:0: 'Skew.skew_of_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:7:0: 'Skew.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:8:0: 'Skew.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:9:0: 'Skew.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:10:0: 'Canopy.walsh_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:11:0: 'Canopy.walsh_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:12:0: 'Canopy.two_orbit_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:13:0: 'Canopy.independent_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:14:0: 'Canopy.occupancy_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:15:0: 'Canopy.layer_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:16:0: 'Canopy.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Skew.lean:18:0: Canopy.layer_pin {α I : Type} [Fintype α] [Fintype I] {B : I → Type} [(i : I) → Fintype (B i)]
+  [(i : I) → DecidableEq (B i)] (v : Equiv.Perm α) (δ p f g r : α → ℝ) (R E u w : ℝ) (a : (i : I) → B i → ℝ)
+  (X : (i : I) → B i → α → ℝ) (m d o : I → ℝ) (hR : 0 ≤ R) (hE : 0 ≤ E) (hu : 0 ≤ u) (hw : 0 ≤ w)
+  (hp : ∀ (x : α), 0 ≤ p x ∧ p x ≤ 1) (hf : Canopy.sq f ≤ 1) (hg : Canopy.sq g ≤ 1)
+  (hfg : (Canopy.sq fun x => f x - g x) ≤ u ^ 2) (hvf : (Canopy.sq fun x => f (v x) - f x) ≤ w ^ 2)
+  (hδ : ∀ (x : α), δ (v x) = -δ x) (hdecomp : ∀ (x : α), δ x * g x = r x + ∑ i, Canopy.lin (a i) (X i) x)
+  (hr : Canopy.sq r ≤ R ^ 2) (hrm : Canopy.dot r g = -∑ x, p x * g x ^ 2) (ha : ∀ (i : I), ∑ j, a i j = 0)
+  (haE : ∑ i, Canopy.sq (a i) ≤ E ^ 2) (hm : ∀ (i : I) (j : B i), Canopy.dot (X i j) g = m i) (hd : ∀ (i : I), d i ≤ 1)
+  (hgram : ∀ (i : I) (j k : B i), Canopy.dot (X i j) (X i k) = o i + if j = k then d i else 0)
+  (hortho : ∀ (i j : I), i ≠ j → Canopy.dot (Canopy.lin (a i) (X i)) (Canopy.lin (a j) (X j)) = 0) :
+  ∑ x, p x * f x ^ 2 ≤ (2 * (R + E) + 2) * u + (R + E) * w
+info: Skew.lean:20:0: Skew.counterexample : ∃ H x x_1, T2Space H ∧ IsTopologicalGroup H ∧ Skew.SkewAmenable H ∧ Skew.ExponentialReturns H
+info: Skew.lean:21:0: def Skew.SkewAmenable : (G : Type) → [Group G] → [TopologicalSpace G] → Prop :=
+fun G [Group G] [TopologicalSpace G] =>
+  ∃ M,
+    (∀ (a : ℝ), (M fun x => a) = a) ∧
+      (∀ (f : G → ℝ), Skew.Bounded f → (∀ (x : G), 0 ≤ f x) → 0 ≤ M f) ∧
+        (∀ (f h : G → ℝ), Skew.Bounded f → Skew.Bounded h → (M fun x => f x + h x) = M f + M h) ∧
+          (∀ (a : ℝ) (f : G → ℝ), Skew.Bounded f → (M fun x => a * f x) = a * M f) ∧
+            ∀ (g : G) (f : G → ℝ), Skew.Bounded f → Skew.LeftUniform f → (M fun x => f (g * x)) = M f
+info: Skew.lean:22:0: def Skew.ExponentialReturns : (H : Type) → [Group H] → [TopologicalSpace H] → Prop :=
+fun H [Group H] [TopologicalSpace H] =>
+  ∃ s U,
+    (∀ (c : Skew.Color), s c * s c = 1) ∧ IsOpen U ∧ 1 ∈ U ∧ ∀ (n : ℕ), Skew.probability s (U ^ n) n 1 ≤ (7 / 8) ^ n
+Build completed successfully (1515 jobs).

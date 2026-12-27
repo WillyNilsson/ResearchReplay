@@ -1,0 +1,61 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Skew/Imports.lean
+Checking Skew/Tree.lean
+Checking Skew/Mean.lean
+Checking Skew/Group.lean
+Checking Skew/Walk.lean
+Checking Skew/Canopy.lean
+Checking Skew/Moments.lean
+Checking Skew/Layer.lean
+Checking Skew/Orbits.lean
+Checking Skew/Walsh.lean
+Checking Skew.lean
+'Skew.skew_of_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skew.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skew.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skew.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.walsh_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.walsh_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.two_orbit_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.independent_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.occupancy_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.layer_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canopy.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Canopy.layer_pin {α I : Type} [Fintype α] [Fintype I] {B : I → Type} [(i : I) → Fintype (B i)]
+  [(i : I) → DecidableEq (B i)] (v : Equiv.Perm α) (δ p f g r : α → ℝ) (R E u w : ℝ) (a : (i : I) → B i → ℝ)
+  (X : (i : I) → B i → α → ℝ) (m d o : I → ℝ) (hR : 0 ≤ R) (hE : 0 ≤ E) (hu : 0 ≤ u) (hw : 0 ≤ w)
+  (hp : ∀ (x : α), 0 ≤ p x ∧ p x ≤ 1) (hf : Canopy.sq f ≤ 1) (hg : Canopy.sq g ≤ 1)
+  (hfg : (Canopy.sq fun x => f x - g x) ≤ u ^ 2) (hvf : (Canopy.sq fun x => f (v x) - f x) ≤ w ^ 2)
+  (hδ : ∀ (x : α), δ (v x) = -δ x) (hdecomp : ∀ (x : α), δ x * g x = r x + ∑ i, Canopy.lin (a i) (X i) x)
+  (hr : Canopy.sq r ≤ R ^ 2) (hrm : Canopy.dot r g = -∑ x, p x * g x ^ 2) (ha : ∀ (i : I), ∑ j, a i j = 0)
+  (haE : ∑ i, Canopy.sq (a i) ≤ E ^ 2) (hm : ∀ (i : I) (j : B i), Canopy.dot (X i j) g = m i) (hd : ∀ (i : I), d i ≤ 1)
+  (hgram : ∀ (i : I) (j k : B i), Canopy.dot (X i j) (X i k) = o i + if j = k then d i else 0)
+  (hortho : ∀ (i j : I), i ≠ j → Canopy.dot (Canopy.lin (a i) (X i)) (Canopy.lin (a j) (X j)) = 0) :
+  ∑ x, p x * f x ^ 2 ≤ (2 * (R + E) + 2) * u + (R + E) * w
+Skew.counterexample : ∃ H x x_1, T2Space H ∧ IsTopologicalGroup H ∧ Skew.SkewAmenable H ∧ Skew.ExponentialReturns H
+def Skew.SkewAmenable : (G : Type) → [Group G] → [TopologicalSpace G] → Prop :=
+fun G [Group G] [TopologicalSpace G] =>
+  ∃ M,
+    (∀ (a : ℝ), (M fun x => a) = a) ∧
+      (∀ (f : G → ℝ), Skew.Bounded f → (∀ (x : G), 0 ≤ f x) → 0 ≤ M f) ∧
+        (∀ (f h : G → ℝ), Skew.Bounded f → Skew.Bounded h → (M fun x => f x + h x) = M f + M h) ∧
+          (∀ (a : ℝ) (f : G → ℝ), Skew.Bounded f → (M fun x => a * f x) = a * M f) ∧
+            ∀ (g : G) (f : G → ℝ), Skew.Bounded f → Skew.LeftUniform f → (M fun x => f (g * x)) = M f
+def Skew.ExponentialReturns : (H : Type) → [Group H] → [TopologicalSpace H] → Prop :=
+fun H [Group H] [TopologicalSpace H] =>
+  ∃ s U,
+    (∀ (c : Skew.Color), s c * s c = 1) ∧ IsOpen U ∧ 1 ∈ U ∧ ∀ (n : ℕ), Skew.probability s (U ^ n) n 1 ≤ (7 / 8) ^ n
+Replaying project declarations using the Lean kernel.
+replaying Skew
+replaying Skew.Canopy
+replaying Skew.Layer
+replaying Skew.Walsh
+replaying Skew.Moments
+replaying Skew.Walk
+replaying Skew.Tree
+replaying Skew.Imports
+replaying Skew.Group
+replaying Skew.Orbits
+replaying Skew.Mean
+All 11 local modules built and replayed.
+Theorem dependency audit passed.

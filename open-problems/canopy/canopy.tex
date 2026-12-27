@@ -1,0 +1,525 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,enumitem}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Small Schreier graphs and failure of extensive amenability},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Extensive amenability and small Schreier graphs}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=1pt,topsep=4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\wh}{\widehat}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\BM}{\mathrm{BM}}
+\newcommand{\weak}{\mathcal W}
+\newcommand{\Fin}{\mathcal P_{\mathrm{f}}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newtheorem{major}{Theorem}
+\renewcommand{\themajor}{\Alph{major}}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{cor}[lem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[lem]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} GROUP ACTIONS AND RANDOM WALKS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Small Schreier graphs and failure of\\extensive amenability\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+A transitive action can fail to be extensively amenable even when every fixed root has ball growth $O(r^2\log^{1+\delta}r)$, for any $\delta>0$. We characterize the nondecreasing upper bounds on rooted growth that force extensive amenability. We also construct an ergodic hyperfinite probability-preserving action whose orbits all fail extensive amenability, with one exponential estimate on inverted orbits valid at every point. The associated measurable lamplighter is an amenable contractible Polish group that fails both skew-amenability and the Kesten property. A modification makes both inverted-orbit rates depend on the starting point. Separately, a Polish group can be both amenable and skew-amenable and fail the Kesten property. We prove that local generation rules out this last phenomenon.
+
+\section{Results and conventions}
+
+Write $\Fin(X)$ for the finite subsets of $X$. An action $G\curvearrowright X$ is
+\emph{extensively amenable} if there is a $G$-invariant mean on $\Fin(X)$ giving mass one to
+$\{F\colon K\subseteq F\}$ for every finite $K\subseteq X$. Every action of an amenable group has this property. So does every recurrent transitive action with a finite generating set \cite{JNdS,JMMS}.
+
+We use a finite symmetric generating set $S$ and left actions. The Schreier graph has edges $x\longrightarrow sx$, $s\in S$. By a \emph{rooted} ball bound $V$ we mean
+$|B(x,r)|\le C_x V(r)$ for integers $r\ge1$. A \emph{uniform} bound requires a common $C$. These conventions differ substantially, even for transitive actions, since the maps $x\mapsto gx$ need not be graph automorphisms.
+
+\begin{major}\label{main:root}
+Let $V\colon\N_{\ge1}\to[1,\infty)$ be nondecreasing. All transitive actions with rooted ball bound $V$ are extensively amenable if and only if
+\begin{equation}\label{eq:threshold}
+\sum_{j\ge0}\frac{4^j}{V(2^j)}=\infty .
+\end{equation}
+When the series converges there is a counterexample with a uniform spectral gap for the affine actions on finite subsets described below.
+\end{major}
+
+This gives a negative answer to the rooted polynomial growth question of Juschenko, Matte Bon, Monod and de la Salle \cite[Question 1.11]{JMMS}. In particular the boundary between the sufficient and insufficient powers in $V(r)=r^2\log^\alpha(2+r)$ is $\alpha=1$. The constructions contain arbitrarily large finite expanders at remote roots. As explained by Juschenko and de la Salle \cite[Theorem 4.1]{JdS}, an infinite Kazhdan subgroup of the wobbling group already prevents uniform subexponential growth. These examples leave the \emph{uniform} polynomial and uniform subexponential problems open, including the question about wobbling groups of $\Z^d$, $d\ge3$, in \cite[Question 1.9]{Garban}. They give no conclusion on interval exchanges.
+
+For independent increments $s_i$ of a symmetric walk, use the inverted orbit
+\[
+ O_n(x)=\{x,s_n x,s_ns_{n-1}x,\ldots,s_n\cdots s_1x\}.
+\]
+Applying $(s_n\cdots s_1)^{-1}$ gives the equal-size set $\{x,s_1^{-1}x,\ldots,(s_n\cdots s_1)^{-1}x\}$. Define
+\[
+ \rho_x=\lim_n(\E 2^{-|O_n(x)|})^{1/n},
+ \qquad p_\eps(x)=\lim_n\PP(|O_n(x)|\le\eps n)^{1/n}.
+\]
+The first limit exists by supermultiplicativity. For the second, the same argument applies when the probabilities are eventually positive, as for the lazy walks below. Concatenation makes the new orbit a union of one inverted orbit with an injective image of the other.
+
+\begin{major}\label{main:pmp}
+There is a finitely generated group acting by Borel probability-preserving permutations of a nonatomic standard probability space $(X,\mu)$ with the following properties.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The orbit relation $\cR$ is ergodic and hyperfinite. Every orbit action fails extensive amenability.
+\item For a single symmetric finitely supported generating law there are $q<1$ and $\eps>0$ such that at \emph{every} $x$ and $n\ge1$,
+\[
+ \E 2^{-|O_n(x)|}\le q^n,\qquad
+ \PP(|O_n(x)|\le\eps n)\le(2^\eps q)^n,\qquad 2^\eps q<1 .
+\]
+\item Rooted ball bounds can be prescribed by any nondecreasing $V$ with
+$\sum_{j\ge0}2^j/\sqrt{V(2^j)}<\infty$.
+In particular one can take $V(r)=r^2\log^{2+\delta}(2+r)$ for any $\delta>0$.
+\item The measurable lamplighter $C_\mu(\cR)\rtimes[\cR]$ is amenable, contractible and Polish. It has a compatible complete left-invariant metric and fails both skew-amenability and the Kesten property. The two failures also hold with $[\cR]$ replaced by a suitable countable dense subgroup.
+\end{enumerate}
+\end{major}
+
+This answers Questions 5.5, 5.6 and 6.2 of Chaudkhari, Juschenko and Schneider \cite{CJS} negatively, and settles the probability-preserving case of their Kesten problem for the measurable lamplighter. Their earlier example of an amenable contractible Polish group without the Kesten property uses a quasi-invariant measure on the boundary of a free group \cite[Corollary 6.5]{CJS}. Here the probability measure is invariant. Statements of questions in \cite{CJS} refer throughout to version 3.
+
+\begin{major}\label{main:rates}
+In a modification preserving the hypotheses and conclusions (i) and (iii) of Theorem~\ref{main:pmp}, each orbit has
+\[
+ \rho_x<1\ \text{at each point},\qquad \sup_x\rho_x=1 .
+\]
+For a single $\eps>0$, $p_\eps$ takes both the value one and values uniformly bounded away from one in each orbit. Both rates are essentially nonconstant. Both averages in Question 5.6 of \cite{CJS} now decay at most subexponentially.
+\end{major}
+
+In particular Question 6.7(1) and the amenable-graph case of Question 6.7(2) in \cite{CJS} have negative answers even for a lazy symmetric finitely supported generating law. The orbit graphs are amenable and can have the indicated near-quadratic growth. The uniform polynomial clause remains separate.
+
+Recall that a topological group is \emph{skew-amenable} if there is a left-invariant mean on its bounded real left-uniformly continuous functions. It has the \emph{Kesten property} of \cite[Definition 4.3]{CJS} if for every open identity neighborhood $U$ and every symmetric regular Borel probability law $\nu$ of countable support,
+\[
+ \limsup_n \nu^{*n}(U^n)^{1/n}=1.
+\]
+It is \emph{locally generated} if every such $U$ generates the group.
+
+\begin{major}\label{main:skew}
+A topologically finitely generated Polish group can be both amenable and skew-amenable and fail the Kesten property. Every locally generated skew-amenable group has the Kesten property. In every skew-amenable group the displayed limit superior equals one for laws as above whose atoms generate a dense subgroup.
+\end{major}
+
+The first assertion answers Question 4.14 of \cite{CJS} negatively. The final section proves Theorem~\ref{main:skew} independently.
+
+\subsection*{Mechanism}
+The main example uses horizontal finite sets carrying a common action of a Kazhdan group. A single extra involution links successive sets along a ray or a tree. We put a potential on finite configurations using the electrical resistance of the successive links. On horizontally invariant probabilities its increment has a negative mean determined by one block, and a uniformly bounded second moment. The involution reverses the increment. Cauchy--Schwarz then gives a spectral gap. To reach the growth thresholds we reuse a horizontal action on many consecutive blocks, choosing orthogonal sign patterns to cancel the resulting covariances.
+
+\section{An action on finite blocks}\label{sec:blocks}
+
+\subsection{Blocks and links}
+Let a countable connected tree have levels $n\ge0$. Every vertex has one parent one level higher and $b_{n-1}$ children one level lower when $n\ge1$. Vertices at level zero have no children. Assume $1\le b_n\le64$ and allow $b_{n-1}>1$ only when $n$ is a power of two. The ray has $b_n=1$ throughout. A measured forest of such trees will be constructed in Section~\ref{sec:growth}.
+
+Set $I_j=[2^j,2^{j+1})\cap\Z$ for $j\ge0$. Choose nondecreasing powers of four $M_j$ with
+\begin{equation}\label{eq:width}
+ M_j\ge 4\cdot 2^j,\qquad
+ \sum_{j\ge0}2^j/M_j<\infty .
+\end{equation}
+Set $m_0=1$, and $m_n=M_j$ on $I_j$. For each distinct value $M$ choose by Bertrand's postulate a prime
+$16\sqrt M<p(M)<32\sqrt M$. These primes are distinct for distinct values of $M$.
+
+Replace each vertex $u$ at level $n$ by a block $D_u$, a singleton if $n=0$, otherwise a copy of the projective plane over $\mathbb F_{p(m_n)}$. Write $X_T$ for the union of the blocks. A single group $\Gamma=\SL_3(\Z)$ acts on all blocks by reduction followed by the projective action. Fix a symmetric finite generating set $S$ of $\Gamma$, for example the elementary matrices $I\pm E_{ij}$ with $i\ne j$. We use three properties.
+\begin{enumerate}
+\item On a block of positive level, the action is doubly transitive. Two distinct projective points have independent representatives, and one can complete these to a basis of determinant one.
+\item On blocks with distinct primes, a uniform element of the joint finite image has independent components. Indeed reduction maps onto the product of the $\SL_3(\mathbb F_p)$ for any finite list of distinct primes. The elementary matrices generate each group and their coefficients lift simultaneously by the Chinese remainder theorem.
+\item There is a constant $\kappa>0$ depending only on $S$ such that in every unitary representation with orthogonal projection $P$ onto the $\Gamma$-fixed subspace,
+\begin{equation}\label{eq:kazhdan}
+ \|f-Pf\|\le\kappa^{-1}\max_{s\in S}\|sf-f\| .
+\end{equation}
+This is Kazhdan's property (T) for $\SL_3(\Z)$ \cite{BHV}, applied to the orthogonal complement of the fixed vectors.
+\end{enumerate}
+
+At every $u$ of level $n$ choose an upward port $U_u\subset D_u$ of size $m_n$ and a separate downward port $L_{u,w}\subset D_u$ of size $m_{n-1}$ for each child $w$. All ports in a block are disjoint. At positive levels the block size is
+$p^2+p+1>256m_n$, so there is room. For each child $w$ of $u$, pair $U_w$ bijectively with $L_{u,w}$. Let $v$ interchange every paired pair and fix the other points. This is a single involution. Together with $\Gamma$ it acts transitively on $X_T$.
+
+\subsection{Choosing the ports}\label{sec:walsh}
+Call a positive level a \emph{seam} if it is the first level of some $I_j$. At a nonseam level $n$ the unique child $w$ has $m_{n-1}=m_n=M$. Use identical coordinate labels on all copies of the projective plane for this $M$. On a common set of $2M$ coordinates use a row of a Walsh matrix, with $M$ plus signs for $L_{u,w}$ and $M$ minus signs for $U_u$. Use the same row for all vertices at level $n$ and distinct rows for different nonseam levels having the same $M$. Off this common set both indicators vanish.
+
+Here are details ensuring availability, including a convenient choice for distances. Index the $2M$ coordinates by $\mathbb F_2^k$, with $2^k=2M$. The rows $z\mapsto(-1)^{a\cdot z}$ with $a_1=1$ are balanced and mutually orthogonal by summing a nonconstant character. They have signs $+,-$ at $0,e_1$ respectively. There are $M$ such rows. If $j_*$ is the last index with $M_{j_*}=M$, then $2^{j_*+1}\le M/2$, so there are enough. Assign $0,e_1$ to two projective points related by an elementary generator. Use these two points as the distinguished down and up points in each nonseam block. In the remaining blocks choose one distinguished point per port arbitrarily. We pair distinguished points across every link. These choices can be made entirely by level and child index.
+
+\subsection{Potential along one ancestral ray}
+Fix a block $D_{u_l}$ of level $l$, and let $u_l,u_{l+1},\ldots$ be its successive ancestors. Set $h_n=\sum_{i\ge n}1/m_i$ for $n\ge l$, finite by \eqref{eq:width}. Assign height $h_n$ to every point in $D_{u_n}$. Each component of the tree off this ray is attached to one ray vertex. Give the component the same height as that vertex. Write
+\[
+ H(F)=\sum_{y\in F}h(y),\qquad \Delta(F)=H(vF)-H(F)
+ \qquad (F\in\Fin(X_T)).
+\]
+Only edges of the chosen ray contribute. With $\langle a,\ind_F\rangle=\sum_y a(y)\ind_F(y)$ this gives
+\begin{align}
+ \Delta(F)&=-\frac{|F\cap U_{u_l}|}{m_l}
+       +\sum_{n>l}\langle a_n,\ind_F\rangle,\label{eq:increment}\\
+ a_n&=\frac{\ind_{L_{u_n,u_{n-1}}}}{m_{n-1}}-
+             \frac{\ind_{U_{u_n}}}{m_n} .\nonumber
+\end{align}
+Each $a_n$ has sum zero. We require no uniform bound on $H$.
+
+\begin{lem}\label{lem:variance}
+For any $\Gamma$-invariant probability $\lambda$ on $\Fin(X_T)$ and any $x\in D_{u_l}$,
+\[
+ \E_\lambda\Delta=-\lambda\{F:x\in F\},
+ \qquad
+ \|\Delta\|_{L^2(\lambda)}\le
+ C:=1+\Big(2\sum_{j\ge0}2^j/M_j\Big)^{1/2}
+        +\sqrt 2\big(1+\sum_{j\ge0} M_j^{-1/2}\big).
+\]
+The bound does not depend on the starting level, vertex, or tree.
+\end{lem}
+
+\begin{proof}
+Every $\Gamma$-orbit of a finite subset is finite, since $\Gamma$ preserves each finite block. It suffices to prove both assertions for the uniform law on a single orbit. In that case only finitely many blocks enter \eqref{eq:increment}. Transitivity gives the first assertion.
+
+For the second, fix the initial subset $F_0$ and use a uniform element $\gamma$ of the finite image on the relevant blocks. Put $Z_n=\langle a_n,\ind_{\gamma F_0}\rangle$. In a block with $N$ coordinates and $k$ initial selected points, double transitivity gives
+\[
+ \E Z_n^2=\left(\frac{k}{N}-\frac{k(k-1)}{N(N-1)}\right)\|a_n\|_2^2
+       \le \frac1{m_{n-1}}+\frac1{m_n}.
+\]
+Distinct nonseam terms have zero covariance. For distinct primes this follows from independence. For equal primes identify the coordinates as in Section~\ref{sec:walsh}. For $n\ne n'$ the expectation of the product of the two occupation indicators at coordinates $i,i'$ depends only on whether $i=i'$, by double transitivity of the common action. Thus $\E Z_nZ_{n'}$ is a multiple of $\langle a_n,a_{n'}\rangle=0$.
+
+The $L^2$ norm of the sum of the nonseam terms is at most the square root in the statement. Bound the seam terms by the triangle inequality, using $\|Z_n\|_2\le\sqrt{2/m_{n-1}}$ at $n=2^j$. The first term of \eqref{eq:increment} has absolute value at most one. This proves the claimed bound, with convergence following from \eqref{eq:width}. Mixtures of the finite orbit laws preserve it.
+\end{proof}
+
+\subsection{Uniform spectral gap at every point}
+For a permutation $s$ use the same letter for the permutation operator on $\ell^2(\Fin(X_T))$. Write $T_x$ for the involution $F\mapsto F\triangle\{x\}$ and set $P_x=(I+T_x)/2$. The set of horizontal and vertical generators is $S_*=S\cup\{v\}$.
+
+\begin{prop}\label{prop:pin}
+There exists $D<\infty$ independent of $x$ and $T$ such that every unit vector $f\in\ell^2(\Fin(X_T))$ satisfies
+\begin{equation}\label{eq:pin}
+ \sum_{F\ni x}|f(F)|^2\le D\max_{s\in S_*}\|sf-f\| .
+\end{equation}
+In particular the action on $X_T$ fails extensive amenability, and the affine action generated by $S_*$ and $T_x$ has a uniform spectral gap.
+\end{prop}
+
+\begin{proof}
+Let $g=Pf$, where $P$ is the projection in \eqref{eq:kazhdan}. Apply Lemma~\ref{lem:variance} with the ray starting at the block containing $x$ and weights $|g(F)|^2$ normalized to total mass one if $g\ne0$. Since $\Delta(vF)=-\Delta(F)$,
+\begin{align*}
+ \sum_{F\ni x}|g(F)|^2
+ &=\frac12\sum_F\Delta(F)\left(|g(vF)|^2-|g(F)|^2\right)\\
+ &\le C\|g\|\,\|vg-g\|.
+\end{align*}
+Indeed, factor the difference of the squares and use Cauchy--Schwarz with each of $|g(vF)|$ and $|g(F)|$. Their squared $\Delta$-weighted norms coincide by the involution. The inequality includes $g=0$. Replacing $g$ by $f$ on the left costs at most $2\|f-g\|$, and $\|vg-g\|\le\|vf-f\|+2\|f-g\|$. Thus \eqref{eq:pin} follows with
+$D=C+(2C+2)/\kappa$.
+
+An extensive invariant mean would give unit vectors almost invariant under $S_*$ with the left side of \eqref{eq:pin} tending to one. Indeed, approximate the mean weak-* by finitely supported probabilities concentrated on $\{F:x\in F\}$. The tuples of $\ell^1$ differences from their $S_*$-translates tend weakly to zero. Convex combinations therefore have arbitrarily small norm, and taking square roots gives the asserted vectors. Alternatively, if $T_x f$ is close to $f$, the left side of \eqref{eq:pin} is close to $1/2$, since $T_x$ interchanges membership and nonmembership. Quantitatively,
+\[
+ \frac12 \le D\max_{s\in S_*}\|sf-f\|+\|T_x f-f\|.
+\]
+This gives the last assertion.
+\end{proof}
+
+\begin{rem}\label{rem:add}
+All the estimates remain valid if $X_T$ is enlarged by additional points fixed by $S_*$, when $x$ belongs to the original tree. Give the new points height zero and repeat the proof. More generally one can take a disjoint union of trees with the same parameters.
+\end{rem}
+
+\section{Growth and the measured canopy}\label{sec:growth}
+
+\subsection{The exact rooted threshold}
+Suppose \eqref{eq:threshold} holds. In an infinite connected graph of degree bounded by $d$ and ball bound $C_x V(r)$, use the disjoint edge cutsets between successive spheres about $x$. Between radii $2^{j-1}$ and $2^j$ their sizes sum to at most $d C_x V(2^j)$. Cauchy--Schwarz bounds the sum of their reciprocal sizes below by $4^{j-1}/(d C_x V(2^j))$. The Nash--Williams criterion \cite{NW} gives recurrence. This argument counts parallel edges, and loops do not change recurrence. Extensive amenability now follows from \cite[Theorem 4.2]{JMMS}. The finite case is immediate.
+
+Suppose the series converges. For arbitrary nondecreasing $V$ put
+\[
+ V_j=V(2^j),\qquad W_j=\min_{0\le i\le j}64^{j-i}V_i .
+\]
+Then $W_j$ is nondecreasing, $W_{j+1}\le64W_j$, $W_j\le V_j$, and
+\[
+ \sum_j 4^j/W_j
+ \le\sum_i(4^i/V_i)\sum_{k\ge0}16^{-k}<\infty .
+\]
+Set $t_j=\inf_{i\ge j} W_i/2^i$. This is positive, nondecreasing, and at most $W_j/2^j$. Further,
+\[
+ \sum_j 2^j/t_j
+ \le\sum_{i\ge0}(2^i/W_i)\sum_{j=0}^i2^j<\infty .
+\]
+Choose $M_j$ to be the smallest power of four at least $\max(4\cdot 2^j,t_j)$. Since $4^j/W_j$ is bounded, $M_j\le C W_j/2^j$, and \eqref{eq:width} holds.
+
+Use the ray in Section~\ref{sec:blocks}. The total size through level $2^{j+1}-1$ is at most
+$1+C' 2^{j+1}M_j=O(W_j)$ by monotonicity of the widths. A radius $r$ ball from level $l$ does not go above $r+l$. For $r\ge\max(l,1)$, the bound $W_{j+1}\le64 W_j$ gives volume $O(V(r))$ by taking $2^j\le r<2^{j+1}$. Smaller radii are absorbed in the root constant. Proposition~\ref{prop:pin} completes Theorem~\ref{main:root}.
+
+\subsection{A probability-preserving canopy}
+Now assume $\sum_j2^j/\sqrt{V_j}<\infty$. Use the same $W_j$. We have
+\[
+ \sum_j 2^j/\sqrt{W_j}
+ \le\sum_i(2^i/\sqrt{V_i})\sum_{k\ge0}4^{-k}<\infty .
+\]
+Let $B_j$ be the largest power of two at most $W_j/W_0$. Thus $B_0=1$, $B_j\asymp W_j$, and $B_{j+1}/B_j$ is an integer at most 64. Use
+\[
+ b_{2^{j+1}-1}=B_{j+1}/B_j\quad (j\ge0),\qquad b_n=1\quad\text{otherwise}.
+\]
+In particular $b_0=1$. Put $c_n=\prod_{i<n}b_i$, so $c_n=B_j$ for $n\in I_j$. Choose $M_j$ to be the smallest power of four at least $\max(4\cdot 2^j,\sqrt{B_j})$. Since $2^j/\sqrt{B_j}$ is bounded, $M_j\asymp\sqrt{B_j}$. We have \eqref{eq:width}. If $D_n$ denotes the coordinate set for a block at level $n$, then
+\begin{equation}\label{eq:normal}
+ Z:=\sum_{n\ge0}\frac{|D_n|}{c_n}
+ \le 1+C\sum_j 2^j M_j/B_j<\infty .
+\end{equation}
+
+For $n\ge0$ put $\Omega_n=\prod_{i\ge n}\{1,\ldots,b_i\}$ with product uniform probability $\sigma_n$. A vertex $(n,\omega)$ has parent $(n+1,\mathrm{shift}(\omega))$ obtained by dropping its first digit. This is a forest of the desired trees. Indeed, each vertex has one parent, and a hypothetical undirected cycle would have a lowest vertex with two parents. Two vertices are connected exactly when their ancestral lines eventually agree. The probability space is
+\[
+ X=\bigsqcup_{n\ge0}\{n\}\times\Omega_n\times D_n,\qquad
+ \mu\big|_{\{n\}\times\Omega_n\times\{z\}}=(Zc_n)^{-1}\sigma_n .
+\]
+It is standard and nonatomic since $c_n\to\infty$. Use the actions in Section~\ref{sec:blocks}, labeling the children by the deleted digit. They are Borel. Horizontal generators preserve $\mu$. Each vertical pairing also preserves $\mu$, since restricting the lower cylinder to one specified digit multiplies its weight by $1/b_n$ and $c_{n+1}=b_n c_n$. This proves invariance under the generated group. One may use the countable abstract group $\Gamma*(\Z/2\Z)$ throughout.
+
+The orbit relation $\cR$ agrees with eventual agreement of ancestral lines, ignoring block coordinates. It is hyperfinite, meaning an increasing union of Borel equivalence relations with finite classes. At cutoff $N$ group together the blocks at levels $\le N$ having a common ancestor at $N$, leaving all higher points single. It is ergodic because an invariant set at level zero is saturated for tail equivalence and hence null or conull by the zero-one law. Dropping finitely many digits sends $\sigma_0$ to $\sigma_n$, so the same alternative holds simultaneously at all levels. Invariance up to null sets causes no change since the acting group is countable. In particular $\cR$ is $\mu$-amenable \cite{CFW}.
+
+For a fixed vertex at level $N$, the union of blocks descended from it, including its own, has cardinality
+\begin{equation}\label{eq:subtree}
+ c_N\sum_{n=0}^N |D_n|/c_n\ \le Z c_N .
+\end{equation}
+The radius $r$ ball from level $l$ is inside this union for its ancestor at $N=l+r$. Since $c_N=B_j$ on $I_j$, the same doubling argument with $W_j$ gives the desired rooted bound. All orbit graphs are amenable, even for a very large chosen envelope $V$, because $B_{j+1}\le64B_j$ gives a polynomial bound. Indeed, if the vertex boundary were always a fixed positive fraction of the volume, balls would grow exponentially. This completes the construction for Theorem~\ref{main:pmp}(i),(iii), using Proposition~\ref{prop:pin} on every component.
+
+\subsection{Growth at fixed and varying roots}
+For the stated logarithmic examples the orders given are exact. Here are details, also clarifying the obstruction to uniformity. On each horizontal block the $S$-graph has diameter $O(1+\log |D_n|)$ by \eqref{eq:kazhdan}. In fact for a set of size $k\le |D_n|/2$ its indicator has squared distance at least $k/2$ to the constants, and some generator moves at least $\kappa^2 k/4$ of its points outside it. Thus balls grow by a fixed factor until they contain more than half the block. This proves the diameter claim and also precludes a uniform subexponential upper bound, since $|D_n|$ is unbounded.
+
+In the ray and canopy constructions $|D_n|$ grows at most polynomially in $n$ since $W_j\le64^j V_0$. Distinguished points on a nonseam block let one traverse it in one horizontal step. On a path through levels up to $N$, at most $O(1+\log N)$ seams occur in either direction, at a cost of $O(1+\log N)$ steps each. Hence an entire descendant set as in \eqref{eq:subtree} is within distance $O(N+1)$ of each of its points. For the canopy with $V(r)=r^2\log^{2+\delta}(2+r)$ one has $B_j\asymp V_j$, and \eqref{eq:subtree} is at least $c_N$. For the ray with $V(r)=r^2\log^{1+\delta}(2+r)$ one has $W_j\asymp V_j$, $M_j\asymp V_j/2^j$, and the volume through level $2^{j+1}-1$ is at least a constant times $2^j M_j$. These estimates give the matching lower bounds at each fixed root.
+
+\section{Inverted orbits and the measurable lamplighter}\label{sec:measured}
+
+\subsection{Exponential estimates}
+Choose a symmetric law $\nu$ supported on $S_*$ and the identity with mass at least $1/2$ at the identity and positive mass on every generator. On $\ell^2(\Fin(X_T))$ let $A=\sum_s\nu(s)s$. It is a positive semidefinite contraction by laziness. The operator $P_x A P_x$ is the transition operator of the following walk. Toggle the lamp at $x$ with probability $1/2$, apply an increment of the base walk to the configuration, and toggle at $x$ independently again. As in \cite[Proposition 4.1]{JMMS},
+\begin{equation}\label{eq:return}
+ \E 2^{-|O_n(x)|}=
+ \big\langle(P_x A P_x)^n\delta_{\varnothing},\delta_{\varnothing}\big\rangle .
+\end{equation}
+Indeed, given the base increments, the final configuration started at $\varnothing$ has independent fair bits on $O_n(x)$ and no other lamps. Each fair switch is transported to one point, and each orbit point receives at least one such switch.
+
+If $f$ is a unit vector in the range of $P_x$, then $\sum_{F\ni x}|f(F)|^2=1/2$. Consequently, by \eqref{eq:pin},
+\[
+ 1-\langle Af,f\rangle
+   =\tfrac12\sum_s\nu(s)\|sf-f\|^2
+   \ \ge\ \frac{\min_{s\in S_*}\nu(s)}{8D^2}.
+\]
+It follows from positivity that $\|P_x A P_x\|\le q<1$ uniformly over all points. Equation~\eqref{eq:return} proves the first bound of Theorem~\ref{main:pmp}(ii). Markov's inequality proves the second for any $\eps>0$ with $2^\eps q<1$. This argument continues to hold if one adds generators and changes the law while keeping laziness and a common positive lower bound on the masses of $S_*$.
+
+\subsection{A probability-preserving measurable lamplighter without the Kesten property}
+Recall the group of \cite[Section 6]{CJS}. For a Borel subset $C\subseteq\cR$ write $C_x=\{y:(x,y)\in C\}$ and $\|C\|_1=\int |C_x|\,d\mu(x)$. Put
+\[
+ C_\mu(\cR)=\{C\subseteq\cR\text{ Borel}:\|C\|_1<\infty\}/\!\sim ,
+ \qquad C\sim C'\ \Longleftrightarrow\ \|C\triangle C'\|_1=0 .
+\]
+Addition is symmetric difference and the metric is $d(C,C')=\|C\triangle C'\|_1$. The full group $[\cR]$ consists of Borel orbit-preserving permutations modulo almost everywhere agreement, with the uniform metric $d_u(g,h)=\mu\{x:gx\ne hx\}$. It acts isometrically by $(gC)_x=g(C_x)$. The group
+\[
+ \cL=C_\mu(\cR)\rtimes[\cR]
+\]
+has the product topology. By \cite[Theorem 6.1]{CJS} it is amenable, contractible and Polish, and $d+d_u$ is a compatible complete left-invariant metric. Here the probability measure is invariant, ergodic and nonatomic, and $\cR$ is amenable.
+
+Denote the diagonal by $I$, and regard the preceding generators as elements of $[\cR]$. Use the symmetric law $\wh\nu$ obtained from $\nu$ by a fair switch of $I$ before and after each step. For its left walk let $C_n$ be the lamp component. For each fixed $x$, conditionally on the base walk, $|(C_n)_x|$ has law $\operatorname{Bin}(|O_n(x)|,1/2)$ by the same switch calculation. All representatives can be fixed on a common invariant conull set for the countable generated group. Taking $\eps$ as above, a binomial lower-tail bound gives
+\[
+ \PP\{|(C_n)_x|\le\eps n/4\}
+ \le (2^\eps q)^n+\exp(-\eps n/16).
+\]
+If $\|C_n\|_1<\eps n/8$, at least half the points have $|(C_n)_x|\le\eps n/4$. For the open identity neighborhood $U=\{(C,g):\|C\|_1<\eps/8\}$, isometry of the action and the triangle inequality give
+\[
+ \wh\nu^{*n}(U^n)\le\PP\{\|C_n\|_1<\eps n/8\}
+ \le 2\big((2^\eps q)^n+\exp(-\eps n/16)\big).
+\]
+This is the implication in \cite[Theorem 6.3(2)]{CJS} with explicit exponential bounds. The Kesten property fails.
+
+\subsection{No skew-invariant mean}
+Let $Y=\{(x,F):x\in X,\ F\in\Fin([x]_{\cR})\}$ with measure $\eta$ given by counting in the fiber and integrating against $\mu$. It is a standard Borel space with a $\sigma$-finite measure. For example, countably many Borel sections given by finite lists of elements of the acting group cover $Y$. The maps
+\[
+ (x,F)\mapsto (x,sF)\quad(s\in S_*),\qquad
+ (x,F)\mapsto(x,F\triangle\{x\})
+\]
+preserve this measure. Their action on $L^2(Y,\eta)$ has a spectral gap. In detail the last estimate in Proposition~\ref{prop:pin}, after squaring, gives
+\[
+ \|f\|_2^2\le 8D^2\sum_{s\in S_*}\|sf-f\|_2^2+8\|T f-f\|_2^2
+\]
+by applying its homogeneous form in each fiber and integrating. Here $T$ denotes the second map.
+
+For $f\in L^\infty(Y,\eta)$ define
+\[
+ \Phi f(C,g)=\int f(x,C_x)\,d\mu(x).
+\]
+This is well defined, positive, linear and unital, and
+$|\Phi f(C,g)-\Phi f(C',g')|\le 2\|f\|_\infty d(C,C')$.
+Hence it takes values in bounded left-uniformly continuous functions on $\cL$. Left translation of the argument by $(\varnothing,s)$ or $(I,e)$ acts under $\Phi$ by the corresponding fiber permutation above.
+
+If $\cL$ were skew-amenable, composing its mean with $\Phi$ would give an invariant mean on $L^\infty(Y,\eta)$ for these permutations. Probability densities in $L^1(Y,\eta)$ are weak-* dense in the set of means viewed in $(L^\infty)^*$, since their supremum on any bounded real function is its essential supremum. As in Proposition~\ref{prop:pin}, the differences of a net of approximating densities from its translates converge weakly to zero in a finite product of $L^1$ spaces. Convexification and the inequality $(\sqrt a-\sqrt b)^2\le|a-b|$ would give almost invariant unit vectors in $L^2(Y,\eta)$, a contradiction.
+
+Both obstructions use only the horizontal and vertical generators and the diagonal switch. They therefore apply to $C_\mu(\cR)\rtimes G$ whenever $G\le[\cR]$ contains these base generators. One can adjoin a countable dense set to their generating set since $[\cR]$ is separable. This finishes Theorem~\ref{main:pmp}.
+
+\begin{rem}
+By the uniqueness theorem for ergodic hyperfinite probability-preserving equivalence relations on nonatomic standard probability spaces \cite{Dye}, the failure for the \emph{full} measurable lamplighter transfers to any such relation. Indeed, after restriction to conull invariant sets an isomorphism transports the two metrics and the semidirect product action. This conclusion about the full group does not impose the failure on every dense subgroup.
+\end{rem}
+
+\begin{cor}\label{cor:all}
+For every ergodic probability-preserving countable Borel equivalence relation $\mathcal S$ on a nonatomic standard probability space, its full measurable lamplighter fails both the Kesten property and skew-amenability.
+\end{cor}
+\begin{proof}
+Such a relation contains, modulo null sets, an ergodic hyperfinite probability-preserving subrelation $\mathcal R_0$. We recall an argument. Between two sets of equal measure one can match points by a partial isomorphism in $\mathcal S$ modulo null sets. Enumerate a countable generating group for the relation by Feldman--Moore \cite{KM}. At each step match as many still available points as possible by that group element. Any two positive-measure remainders would meet after some translation by ergodicity.
+
+Start with a tower of height one, and maintain a partition into $m$ equal-measure levels, each parametrized from the base by a measure-preserving partial isomorphism in $\mathcal S$. Partition the base into $k$ pieces of equal measure and match them to the first piece by the preceding observation. Transport these cuts to the other levels. This produces a tower of height $km$ whose finite equivalence relation, grouping together points with the same base parameter, contains the old one. At step $j$ choose $k\ge2$ large and the cuts so the first $j$ sets in a countable generating family of measurable sets are each approximated in measure to $2^{-j}$ by unions of the new levels. To do so, take their finitely many pullbacks to the base from every level, form the finite partition they generate and cut as many pieces of the required size as possible within each atom. The leftover fraction is at most the number of atoms divided by $k$. Nonatomicity allows all these cuts. The increasing union is ergodic since every invariant set has the same relative measure on every level, hence is independent of every finite stage partition, and those partitions generate modulo null sets.
+
+Transport the construction for $\cR$ to $\mathcal R_0$ by Dye's theorem. For the Kesten obstruction, use the same increments and diagonal switch, now in $C_\mu(\mathcal S)\rtimes[\mathcal S]$. The switches stay inside $\mathcal R_0$ and all norms are unchanged. For skew-amenability use $\Phi f(C,g)=\int f(x,C_x\cap[x]_{\mathcal R_0})\,d\mu(x)$. The same Lipschitz bound and intertwining identities hold for the chosen translations. Thus both contradictions persist.
+\end{proof}
+
+\section{Dependence of the rates on the starting point}\label{sec:variation}
+
+We prove Theorem~\ref{main:rates}. Attach to every block of level $n$ a cycle with $4L_n$ new vertices, where $L_n=n+1$. Label the cycle by $\Z/(4L_n)\Z$. Extend all old generators by the identity there. Add one generator $b$ rotating each cycle by one and fixing the old vertices, and an involution $w$ interchanging coordinate zero of each cycle with a single chosen point of its block. These permutations preserve the revised measure given by the same construction, assigning the same mass to each new coordinate as to each old coordinate of that block before renormalizing. Indeed $4L_n=O(|D_n|)$ by \eqref{eq:width}, so \eqref{eq:normal} still holds. The proof of hyperfiniteness, ergodicity and the rooted upper bound is unchanged. Choose a lazy symmetric law with positive mass on every generator and inverse.
+
+Write $X_{\rm old}$ for the original points. By Remark~\ref{rem:add} and Section~\ref{sec:measured} there is $q<1$ with $\rho_x\le q$ for all $x\in X_{\rm old}$. This already ensures failure of extensive amenability on every orbit. Fix $\eps>0$ with $2^\eps q<1$, so $p_\eps(x)\le 2^\eps q$ there.
+
+For any point $y$, let $d_y$ be its graph distance to $X_{\rm old}$. There is $c>0$ independent of $y$ with
+\begin{equation}\label{eq:gapdist}
+ 1-\rho_y\ge c/(1+d_y)^2 .
+\end{equation}
+Indeed, for a unit vector $f$ in the range of $P_y$, membership at $y$ has mean $1/2$ under $|f|^2$. If a word of length $d_y$ takes $y$ to $x\in X_{\rm old}$ then membership at $x$ has mean at least $1/2-2d_y\max_s\|sf-f\|$, by the triangle inequality and Cauchy--Schwarz. Here the maximum includes the new generators. Apply \eqref{eq:pin} at $x$ and repeat the energy estimate from Section~\ref{sec:measured}.
+
+Conversely, from a cycle point $y$ at cyclic distance $d\ge3$ from coordinate zero, put $R=\lfloor d/3\rfloor$. Consider the ordinary integer walk of accumulated exponents of $b$, counting $b^{-1}$ as $-1$ and all other increments as zero. If all partial sums through time $N$ lie in $[-R,R]$, then all consecutive subsums have absolute value at most $2R<d$. Thus every suffix of the word acts from $y$ as an ordinary rotation and $|O_N(y)|\le 2R+1$. The confinement event has probability at least
+\[
+ \left(1-2\nu(b)+2\nu(b)\cos\left(\frac{\pi}{2R+2}\right)\right)^N .
+\]
+Indeed the killed transition matrix on $[-R,R]$ has the nonnegative eigenvector $j\mapsto\cos(\pi j/(2R+2))$, bounded by one and equal to one at zero. Consequently $1-\rho_y=O((1+d_y)^{-2})$. Together with \eqref{eq:gapdist} this gives the precise order.
+
+To see that $p_\eps(y)=1$ far along a cycle, let $\tau_y^+$ be the first positive return time of the ordinary base walk from $y$. Then
+\begin{equation}\label{eq:escape}
+ \E|O_N(y)|=1+\sum_{j=1}^N\PP_y(\tau_y^+>j).
+\end{equation}
+One way to check this identity is to use the equal-law inverted orbit
+$\{y,s_1^{-1}y,\ldots,(s_N\cdots s_1)^{-1}y\}$. The term at time $j$ is new if no suffix of $s_j\cdots s_1$ of positive length fixes $y$. Inverting the suffixes and using symmetry identifies this event with avoidance of $y$ by the first $j$ steps of a walk from $y$.
+
+Escape from $y$ requires reaching coordinate zero before returning to $y$. On each side the probability from the first neighboring point is at most $1/d$, by the ordinary interval hitting formula for a lazy symmetric walk. Thus the limit of $\E|O_N(y)|/N$ is at most $1/d$. For $d>2/\eps$, Markov's inequality gives $p_\eps(y)=1$.
+
+Every orbit contains cycles at arbitrarily large levels and all coordinates of each such cycle. Every specified level and coordinate has positive measure. Accordingly both rates vary within every orbit and are essentially nonconstant. For the integrated first moment, use any one positive-measure collection of points at the same large distance $d$. The confinement estimate gives a lower bound equal to its mass times $2^{-(2R+1)}$ times the displayed exponential. Taking $N$th roots and then $d\to\infty$ gives limit one. For the integrated small-orbit probability, \eqref{eq:escape} and Markov's inequality give a positive lower limit on integrating over a fixed positive-measure collection with $d>2/\eps$.
+
+\section{Skew-amenability and the Kesten property}\label{sec:skew}
+
+We prove Theorem~\ref{main:skew}. All topological groups are understood to be Hausdorff. A bounded function $f$ is left-uniformly continuous when $\sup_x|f(xv)-f(x)|\to0$ as $v\to e$.
+
+\subsection{An elementary example with a direct exponential bound}
+Here is another negative example, also giving a small formalization of Question 4.14. Let $\mathcal W$ be the set of words on four colors with no adjacent repeats, including the empty word $o$. Let $H$ consist of permutations of $\Z\times\mathcal W$ fixing every point whose first coordinate is sufficiently large, with the bound allowed to depend on the permutation. Use the topology of pointwise convergence on the discrete set.
+
+Let $p_n$ reflect the integer interval $[-n,3n]$ about $n$, preserving the second coordinate and fixing all other points. For every $g\in H$ one has $p_n^{-1}g p_n\to e$ since each fixed point is sent by $p_n$ to increasingly high levels. Thus for every bounded left-uniformly continuous $f$ one has $f(gp_n)-f(p_n)\to0$. An ultralimit of evaluation at $p_n$ along a free ultrafilter is a left-invariant mean on this space. This proves skew-amenability.
+
+Let $U$ be the open subgroup fixing $(0,o)$. On level zero the involution of color $i$ erases a leading $i$ when present, and otherwise inserts $i$ at the front. It fixes all other levels. For the uniform walk on these four involutions the conditional expectation of $2^{-|w|}$ after one step from word $w$ is at most $(7/8)2^{-|w|}$. At a nonempty word there is one shortening and three lengthenings, while at the empty word all steps lengthen. Starting at $o$ and iterating gives $\nu^{*n}(U^n)\le(7/8)^n$ since $U^n\subseteq U$.
+
+\subsection{A Polish counterexample}
+Let $K=\Sym(\N)$ in the pointwise topology and let $d_0\le1$ be a compatible left-invariant metric, for example
+\[
+ d_0(g,h)=\sum_{i\ge0}2^{-i-1}\ind_{\{g(i)\ne h(i)\}}
+\]
+with $\N=\{0,1,\ldots\}$. Put $w_j=(1+|j|)^{-1/2}$ for $j\in\Z$ and let
+\[
+ A=\left\{a\in K^\Z:\sum_jw_j d_0(e,a_j)<\infty\right\},
+ \qquad D(a,b)=\sum_j w_j d_0(a_j,b_j).
+\]
+The triangle inequality and $d_0(e,k^{-1})=d_0(e,k)$ show that $A$ is a group and $D$ is a left-invariant metric. It is a group topology. In fact, for fixed $h\in A$,
+\[
+ d_0(e,h_j^{-1}a_jh_j)\le d_0(e,a_j)+2d_0(e,h_j).
+\]
+This handles the tails in continuity of conjugation at $e$, and each finite list of coordinates causes no problem. Together with the length triangle inequality and inversion at $e$, this proves the claim.
+
+The topology is Polish. Finite sequences of finitary permutations form a countable dense subgroup. The metric $D(a,b)+D(a^{-1},b^{-1})$ is complete. A Cauchy sequence has coordinate limits because the analogous two-sided metric on $K$ is complete, by stabilization on each finite set for both the permutations and their inverses. Fatou's lemma first puts the limit in $A$ by boundedness of the lengths, then gives convergence by applying it to the distances from each sufficiently late term.
+
+Let $(Ta)_j=a_{j-1}$. The adjacent weight ratios are bounded in both directions. Thus $T$ acts by a topological automorphism, and $G=A\rtimes_T\Z$ is Polish in the product topology. It is amenable because the restricted direct sum of finitary permutation groups, extended by the shift, is an amenable dense subgroup. It is topologically generated by the shift and two elements in coordinate zero. Indeed, after identifying $\N$ with $\Z$, a bilateral shift and the transposition of two adjacent integers generate a subgroup containing all finitary permutations.
+
+To prove skew-amenability let $t=(e,1)$ and average point masses at $t,t^2,\ldots,t^N$. For every fixed $a\in A$ we have
+\begin{equation}\label{eq:average}
+ \frac1N\sum_{n=1}^N D(T^{-n}a,e)\ \longrightarrow\ 0 .
+\end{equation}
+The coefficient of $d_0(e,a_j)$ on the left is $N^{-1}\sum_{n\le N}w_{j-n}$. This tends to zero for fixed $j$ and is bounded by $Cw_j$ uniformly. For $|j|>2N$ the bound follows term by term. Otherwise the sum is $O(\sqrt N)$, and $w_j\ge(1+2N)^{-1/2}$. Dominated convergence gives \eqref{eq:average}.
+
+For any $g=(a,k)$ we have
+$t^{-(n+k)}g t^n=(T^{-(n+k)}a,0)$.
+By \eqref{eq:average} with $T^{-k}a$, a bounded left-uniformly continuous $f$ has
+\[
+ \frac1N\sum_{n=1}^N |f(gt^n)-f(t^{n+k})|\longrightarrow0.
+\]
+Indeed the fraction of terms outside any fixed identity neighborhood tends to zero. Shifting the averaging interval by $k$ changes the average by $o(1)$, so every weak-* cluster mean is left-invariant.
+
+Finally take the open subgroup $U=\{(a,0):a_0(0)=0\}$. In coordinate zero put a copy of the free group on two generators acting regularly on $\N$. For its simple random walk, $\nu^{*n}(U^n)=\nu^{*n}(\{e\})$ because $U^n=U$. This decays exponentially. For example, the distance from the identity dominates a walk with independent $+1,-1$ steps of probabilities $3/4,1/4$, whose probability of being nonpositive at time $n$ is at most $(\sqrt 3/2)^n$. This proves the claimed failure.
+
+\subsection{Two positive results}
+Let $G$ be skew-amenable, $U$ an open identity neighborhood and $V$ a symmetric open identity neighborhood with $V^2\subseteq U$. For any finitely supported symmetric law $\lambda$ and $0<\delta<1$, the skew Følner matching criterion \cite[Theorem 5.5]{JS} gives a finite nonempty $F\subset G$ and, for each $s\in\supp\lambda$, a partial bijection $\alpha_s$ of $F$ with domain of size at least $(1-\delta)|F|$ such that
+\[
+ \alpha_s(h)\in shV
+\]
+on its domain. Indeed, for the matching $\phi_s$ from $F$ to $sF$ use $\alpha_s(h)=\phi_s^{-1}(sh)$. Inverting the partial bijection gives one for $s^{-1}$, since $V$ is symmetric. On a step with label $s$, use either $\alpha_s$ or $\alpha_{s^{-1}}^{-1}$ with equal probability, killing the process if undefined. The transition matrix $Q$ on $F$ is symmetric and substochastic. For $u=|F|^{-1/2}\ind_F$ one has $\langle Qu,u\rangle\ge1-\delta$. By convexity of $r\mapsto r^{2n}$ and the spectral theorem,
+\[
+ \langle Q^{2n}u,u\rangle\ge(1-\delta)^{2n}.
+\]
+This is the survival probability starting uniformly. Every surviving word $z=s_{2n}\cdots s_1$ satisfies $z\in F V^{2n}F^{-1}$, since the successive errors multiply on the right. Consequently
+\begin{equation}\label{eq:finite}
+ \lambda^{*2n}(F V^{2n}F^{-1})\ge(1-\delta)^{2n}.
+\end{equation}
+
+Take a symmetric probability law $\nu$ of countable support as in the definition and restrict to a finite symmetric set of atoms of mass $a>1-\delta$, normalizing to get $\lambda$. With $\nu$ on the left of \eqref{eq:finite} the lower bound becomes $[a(1-\delta)]^{2n}$.
+
+If $G$ is locally generated there is $L<\infty$ with $F\cup F^{-1}\subseteq U^L$. Thus $F V^{2n} F^{-1}\subseteq U^{n+2L}\subseteq U^{2n}$ for $n\ge2L$. Taking roots and letting $\delta$ decrease to zero proves the Kesten property.
+
+If the atoms of $\nu$ generate a dense subgroup, choose for each $h\in F$ a fixed word $w_h$ in atoms with $h^{-1}w_h\in V$. For each $n$ some $x,y\in F$ give
+\[
+ \nu^{*2n}(yV^{2n}x^{-1})\ge |F|^{-2}[a(1-\delta)]^{2n}.
+\]
+Along a subsequence one pair works. Insert the fixed words $w_y^{-1}$ and $w_x$ to the left and right respectively. This costs a fixed positive probability factor by symmetry, adds a fixed number $k$ of steps, and puts the product in $V^{2n+2}\subseteq U^{2n+k}$. Taking roots along that subsequence and then letting $\delta$ decrease to zero finishes the proof.
+\paragraph{Provenance.} This research draft was developed with AI assistance for Willy Nilsson and is open for independent review. We make no claim of priority. Literature searches are incomplete.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BHV}
+B.~Bekka, P.~de la Harpe and A.~Valette,
+\emph{Kazhdan's Property (T)}, Cambridge University Press, 2008.
+\bibitem{CJS}
+M.~Chaudkhari, K.~Juschenko and F.~M.~Schneider,
+\emph{Amenable equivalence relations, Kesten's property, and measurable lamplighters},
+\href{https://arxiv.org/abs/2212.00348v3}{arXiv:2212.00348v3}, 2026.
+\bibitem{CFW}
+A.~Connes, J.~Feldman and B.~Weiss,
+\emph{An amenable equivalence relation is generated by a single transformation},
+Ergodic Theory Dynam.\ Systems \textbf{1} (1981), 431--450.
+\bibitem{Dye}
+H.~A.~Dye,
+\emph{On groups of measure preserving transformations. I},
+Amer.\ J.\ Math.\ \textbf{81} (1959), 119--159.
+\bibitem{Garban}
+C.~Garban, \emph{Inverted orbits of exclusion processes, diffuse-extensive-amenability and (non-?)amenability of the interval exchanges},
+Groups Geom.\ Dyn.\ \textbf{14} (2020), 871--897,
+\href{https://arxiv.org/abs/1804.01981v4}{arXiv:1804.01981v4}.
+\bibitem{JdS}
+K.~Juschenko and M.~de la Salle,
+\emph{Invariant means for the wobbling group},
+\href{https://arxiv.org/abs/1301.4736v4}{arXiv:1301.4736v4}.
+\bibitem{JMMS}
+K.~Juschenko, N.~Matte Bon, N.~Monod and M.~de la Salle,
+\emph{Extensive amenability and an application to interval exchanges},
+Ergodic Theory Dynam.\ Systems \textbf{38} (2018), 195--219,
+\href{https://arxiv.org/abs/1503.04977v1}{arXiv:1503.04977v1}.
+\bibitem{JNdS}
+K.~Juschenko, V.~Nekrashevych and M.~de la Salle,
+\emph{Extensions of amenable groups by recurrent groupoids},
+\href{https://arxiv.org/abs/1305.2637}{arXiv:1305.2637}.
+\bibitem{JS}
+K.~Juschenko and F.~M.~Schneider,
+\emph{Skew-amenability of topological groups}, Comment.\ Math.\ Helv.\ \textbf{96} (2021), 805--851, \href{https://arxiv.org/abs/2012.09504v2}{arXiv:2012.09504v2}.
+\bibitem{KM}
+A.~S.~Kechris and B.~D.~Miller, \emph{Topics in Orbit Equivalence},
+Lecture Notes in Mathematics \textbf{1852}, Springer, 2004.
+\bibitem{NW}
+C.~St.~J.~A.~Nash-Williams, \emph{Random walk and electric currents in networks},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{55} (1959), 181--194.
+\end{thebibliography}
+\end{document}

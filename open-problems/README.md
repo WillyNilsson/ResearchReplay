@@ -14,6 +14,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Braga et al., Problem 1.1](https://arxiv.org/abs/1909.12132v1) and [Baudier et al., Problem 5.15](https://arxiv.org/abs/2004.04806v1) | [Sharp metric universality with finitely many separable duals](universal/metrics.pdf) | Written proof for all separable metric spaces, with exact constants and an isometry criterion. [Files](universal/) |
 | Baudier–Lancien, Problem 27 and variants for c₀ | [Sharp embeddings of c₀ with finitely many separable duals](universal/duals.pdf) | Written proof using tail suprema. Prescribing an odd number of separable duals is cheaper for c₀ than for all separable metrics. [Files](universal/) |
 | Lipschitz-free spaces and [Sarı, Remark 9](https://arxiv.org/abs/2608.04117v2) | [Sharp universal embeddings into a separable dual](universal/gauges.pdf) | Written proof including the linear version. The universal square-root case is isometric. [Files](universal/) |
+| [Haller, §3, item 3](https://arxiv.org/abs/2609.16230v1) | [The size of finite Lipschitz-free models](cardinal/cardinal.pdf) | Sharp growth on a logarithmic scale. The Lean upper bound is unconditional. The main formal lower bound takes three estimates from Xie as hypotheses. The paper also gives an independent Gaussian bound. [Files](cardinal/) |
 
 ### Large-scale geometry and groups
 
@@ -21,6 +22,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 |---|---|---|
 | [Dranishnikov and Sapir, Question 1.8](https://arxiv.org/abs/1008.3868v4) and [Bedwell, Problem 8.6](https://arxiv.org/abs/1404.0421) | [Exponential controlled dimension growth](control/diameter.pdf) | Two Lean-checked constructions of groups with prescribed growth and oscillation. The guide separates consequences of earlier work. [Files](control/) |
 | [Dranishnikov and Sapir, Question 3.9](https://arxiv.org/abs/1008.3868v4) | [Polylogarithmic dimension of integer lattices at fixed scale](lattice/lattice.pdf) | Lean covers the coloring estimates and small ranks. Two subquestions answered. Boundedness in all ranks remains open here. [Files](lattice/) |
+| [Juschenko et al., Question 1.11](https://arxiv.org/abs/1503.04977v1) and [Chaudkhari et al.](https://arxiv.org/abs/2212.00348v3) | [Small Schreier graphs and failure of extensive amenability](canopy/canopy.pdf) | Sharp threshold for rooted growth. Uniform growth remains separate. Lean checks the counterexample to Question 4.14 and a finite estimate with hypotheses. [Files](canopy/) |
 
 ### Probability, graphs and percolation
 
@@ -39,6 +41,20 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | Exact integer maximization for the voter model | [Which barbell maximizes voter consensus time?](extremal/voter/optimal.pdf) | Written proof of eventual uniqueness, using the preceding asymptotic bound for the global conclusion. No effective threshold. [Files](extremal/voter/) |
 | Exchangeable initial laws | [Which initial colors change the optimal voter graph?](extremal/voter/exchangeable.pdf) | Written reduction to three candidate sizes with a transition estimate. The exact critical window is unresolved. [Files](extremal/voter/) |
 | [Iwamasa and Masuda (2014)](https://arxiv.org/abs/1404.6360v2), uniform edge | [The lollipop profile for voter consensus under link dynamics](extremal/link/link.pdf) | Lollipops and related graph sequences, with interval arithmetic. The unrestricted graph question remains open here. [Files](extremal/link/) |
+
+### Analysis and geometric measure theory
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| Hardy–Littlewood maximal operators | [Weak maximal inequalities on cubes, power sums and nearly Euclidean balls](maximal/maximal.pdf) | Lean checks qualitative unboundedness from failure of negative type. The Euclidean problem and prior cube exponent are credited separately. [Files](maximal/) |
+| Geometric case of [Erdős Problem 120](https://www.erdosproblems.com/120) | [Long missed blocks at every geometric ratio](orbits/orbits.pdf) | Quantitative and perturbation results in prose. [Zhang](https://doi.org/10.5281/zenodo.23305280) already treated simultaneous avoidance. The general similarity question remains open here. [Files](orbits/) |
+
+### Discrete and convex geometry
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| Brass's conjecture in [Swanepoel, Conjecture 10](https://arxiv.org/abs/1702.00066v2) | [Unit distances in normed three-space](brass/brass.pdf) | Written proof for dimension three and sufficiently large sets, using [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1). [Files](brass/) |
+| [Hujter and Lángi, Problems 1 and 3](https://arxiv.org/abs/1206.0892v2) | [Multiple Borsuk covers in three dimensions](wheels/wheels.pdf) | Lean checks the finite positive answer to Problem 1. The counterexamples to Problem 3 have a written proof and a finite diagnostic. [Files](wheels/) |
 
 ## Which numbering system?
 

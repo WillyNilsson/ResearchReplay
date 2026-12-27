@@ -1,0 +1,11 @@
+import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Ultrafilter
+import Mathlib.Topology.Compactness.Compact
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Pointwise.Set.Basic

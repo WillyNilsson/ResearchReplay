@@ -1,0 +1,667 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,enumitem}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The size of finite Lipschitz-free models},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Finite Lipschitz-free models}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=1pt,topsep=4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathsf T}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{major}{Theorem}
+\renewcommand{\themajor}{\Alph{major}}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{cor}[lem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[lem]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY AND TRANSPORTATION COST\par}
+\vspace{11pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright The size of finite Lipschitz-free models\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+Let $m(n)$ be the minimum cardinality of a metric space whose Lipschitz-free space contains a linear isometric copy of $\ell_\infty^n$. We prove $\log_2 m(n)=n^2-\Theta(n\log n)$, answering the growth question of Haller on the logarithmic scale. A lower bound comes from covering the sign hyperplane arrangement by the chambers incident to prescribed rays. Elementary Gaussian estimates suffice for the stated asymptotic. Using results of Xie on random sign matrices, we obtain the stronger lower bound $(c2^n/n)^n$. An elementary dyadic variant of Haller's construction gives an upper bound $(C2^n/\sqrt n)^n$.
+
+We also determine which real normed spaces occur isometrically as ranges of contractive projections on finite Lipschitz-free spaces. Their unit balls are precisely the centrally symmetric polytopes whose vertex directions admit algebraic coordinates after a linear change of basis and individual rescalings. For a model on $p$ points in dimension $d$, there are at most $pd/2$ opposite pairs of vertices. We classify equality and prove a sharp bound on planar cross-ratios. Arithmetic obstructions give planar examples requiring exponentially many points in the number of directions.
+
+\section{The questions and answers}
+
+All spaces are real. For a finite metric space $(M,d)$ we realize $\F(M)$ as the signed measures on $M$ of total mass zero. Its norm is the minimum cost of moving the negative part to the positive part. Equivalently, the unit ball is the convex hull of
+\[
+  \frac{\delta_y-\delta_x}{d(x,y)}\qquad (x,y\in M,\ x\ne y).
+\]
+Indeed, a nonnegative transport along oriented edges can be decomposed into paths from suppliers to recipients and cycles. Deleting the cycles and replacing each path by its direct edge never increases the cost. The dual unit ball thus consists of the $1$-Lipschitz functions modulo constants.
+
+Khan, Mim and Ostrovskii \cite{KMO} asked whether, for each $n$, there exists a finite $M$ with $\ell_\infty^n$ linearly isometric to a subspace of $\F(M)$. Haller \cite{H} gave an affirmative answer and asked how fast the least such cardinality $m(n)$ grows. The previously recorded bounds are $2^{n-1}\le m(n)\le(2^{n-1}+4)^n$ \cite[Section 3, item 3]{H}. The lower bound comes from disjoint optimal transports, as studied in \cite{OO}.
+
+\begin{major}\label{main}
+There are absolute constants $c,C>0$ such that
+\[
+ \left(\frac{c\,2^n}{n}\right)^n\le m(n)\le
+ \left(\frac{C\,2^n}{\sqrt n}\right)^n .
+\]
+In particular $\log_2 m(n)=n^2-\Theta(n\log n)$.
+\end{major}
+
+The coefficient of $n\log_2 n$ in the deficit remains between $1/2-o(1)$ and $1+o(1)$. The proof of the stronger lower bound uses Xie's recent preprint \cite{X}. In Section~\ref{gauss} we give an independent proof of the logarithmic asymptotic, with $n^{5/2}$ in place of $n$ in the lower bound. We also give short explicit constructions for dimensions five and six.
+
+\medskip
+Every finite-dimensional polyhedral space embeds linearly isometrically into some $\ell_\infty^n$, so Haller's theorem also characterizes the spaces that admit a linear isometric embedding into some finite $\F(M)$. We ask when one can require a projection of norm one onto the copy. A space $X$ is said here to have \emph{algebraic vertex directions} if its unit ball is a polytope and, in some linear coordinates on $X$, every line through a vertex and the origin contains a nonzero vector with real algebraic entries. There is no arithmetic condition on the length of the vertex vector.
+
+\begin{major}\label{algebraic}
+For a nonzero finite-dimensional normed space $X$ the following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+ \item There are a finite metric space $M$ and linear contractions $T:X\to\F(M)$ and $P:\F(M)\to X$ with $PT=\id_X$.
+ \item There is such a factorization with $M$ a finite subset of $X$ and $P$ the barycentre map $\beta\mu=\sum_{x\in M}\mu(x)x$.
+ \item $X$ has algebraic vertex directions.
+\end{enumerate}
+For fixed $p=|M|$, only finitely many configurations of vertex directions occur up to linear equivalence.
+\end{major}
+
+In particular the existence of an isometric lifting through the barycentre of the whole space, known in much greater generality \cite{GK}, can be a different question from the existence of a finitely supported one. In dimension two, a centrally symmetric polygon with four diameters through opposite vertices has a finite lifting exactly when the cross-ratio of their directions is algebraic. Even among rational cross-ratios the required number of points is unbounded.
+
+\begin{major}\label{directions}
+Suppose Theorem~\ref{algebraic}\textnormal{(i)} holds, with $p=|M|$, $d=\dim X\ge2$ and $k$ opposite pairs of vertices of the unit ball of $X$. Then
+\[
+  2k\le pd .
+\]
+Equality is possible precisely when the vertex lines, up to linear equivalence, are all the chord directions of a $p$-point set of one of these three kinds in $\R^d$.
+\begin{itemize}
+\item the vertices of a regular simplex, $p=d+1$,
+\item the vertices of a regular cross-polytope, $p=2d$,
+\item the vertices of a regular polygon, $d=2$.
+\end{itemize}
+In the plane, every cross-ratio of four distinct vertex lines satisfies
+\[
+  |\gamma|\le \csc^2(\pi/p).
+\]
+The cross-ratio bound is attained for every even $p\ge4$.
+\end{major}
+
+Here a chord joins two distinct points, and directions differing by a sign count as one. In particular a planar model requires at least as many points as the unit ball has opposite vertex pairs. It needs exactly that many if and only if the directions are projectively equivalent to equally spaced lines. The cross-ratio estimate also detects the crowding of just four lines in a larger configuration. We prove Theorem~\ref{directions} in Sections~\ref{chords} and~\ref{csc}.
+
+
+Our cardinality result concerns exact isometries with the ground metric allowed to vary. Bourgain's problem concerning finite cotype of the transportation-cost space over the Euclidean plane \cite[Section 1.2.2]{N} remains open here.
+
+\section{Supporting functionals and sign chambers}\label{geom}
+
+For a polyhedral $X$, choose one vector on each line through a vertex, with arbitrary orientation and positive length. Denote the resulting collection by $V$. Given contractions as in Theorem~\ref{algebraic}(i), put
+\[
+ x_z=P(\delta_z-\delta_{z_0}),\qquad
+ a_z(u)=(Tu)(z)\quad (z\in M,\ u\in X)
+\]
+for a fixed $z_0\in M$. Thus $x_z\in X$, the map $z\mapsto x_z$ is $1$-Lipschitz and $a_z\in X^*$. Call $z$ active if $a_z\ne0$.
+
+\begin{lem}\label{extreme}
+For $v\in V$, take any optimal plan for $Tv$ from suppliers directly to recipients. On every oriented edge $z\to w$ carrying positive mass,
+\[
+ x_w-x_z=\frac{d(z,w)}{\|v\|}v .
+\]
+For any $h\in X^*$, if $z$ maximizes $h(x_z)$ over the active points, then
+\begin{equation}\label{support}
+ a_z(v)h(v)\ge0 \qquad(v\in V).
+\end{equation}
+\end{lem}
+\begin{proof}
+Applying $P$ to the plan and dividing by $\|v\|=\|Tv\|$ expresses the extreme point $v/\|v\|$ as a convex combination of $(x_w-x_z)/d(z,w)$ in the unit ball. Each term of positive weight must be that point. If $a_z(v)>0$, an incoming edge from an active point forces $h(v)\ge0$. If $a_z(v)<0$, use an outgoing edge.
+\end{proof}
+
+For $X=\ell_\infty^n$, any isometric embedding $T$ admits such a $P$ by extending the coordinate functionals on its range by Hahn--Banach. We take
+\[
+ V=\{1\}\times\{-1,1\}^{n-1},\qquad N=|V|=2^{n-1}.
+\]
+The chambers of the central arrangement $\A=\{v^\perp:v\in V\}$ are precisely the nonempty sets determined by strict signs of the $N$ scalar products. The inequalities \eqref{support} say that every chamber contains some $a_z\ne0$ in its closure. This is the covering property we use. The possibility of ties at $a_z$ is essential. For example, $(1,1,0,\ldots,0)$ lies on half of the hyperplanes.
+
+\section{An elementary lower bound}\label{gauss}
+
+A random Gaussian direction usually lies in a chamber with very small angular diameter. We give a second-moment proof adapted to the need to control the entire closure.
+
+\begin{prop}\label{G}
+For all sufficiently large $n$, if $\mathcal D$ is a set of unit vectors meeting the closure of every chamber of $\A$, then
+\[
+ |\mathcal D|\ \ge\ (c\,2^n/n^{5/2})^n
+\]
+for an absolute $c>0$.
+\end{prop}
+\begin{proof}
+Write $S=\{-1,1\}^n$ and let $g$ be a standard Gaussian vector in $\R^n$. Fix a large absolute constant $D$ and choose $\delta>0$ so that
+\[
+ p=\PP(0<g_1<\delta)=Dn^2 2^{-n},
+ \qquad K=2^n p.
+\]
+Thus $\delta\asymp Dn^2 2^{-n}$. Form the band
+$\B=\{s\in S:0<g\cdot s<\delta\sqrt n\}$ and set
+\[
+ Y=\frac{|\B|}{K},\qquad b=\frac1K\sum_{s\in\B}s,\qquad
+ M=\frac1K\sum_{s\in\B}ss^\T .
+\]
+We first establish the moment estimates
+\begin{align}
+ \E Y&=1,\quad \E Y^2=1+\frac1{2n}+O(n^{-2}+K^{-1}),\label{Y}\\
+ \E\|b\|_2^2&=O(n/K),\qquad
+ \E\tr M^2=n+\frac32+O(n^{-1}+n^2/K).\label{M}
+\end{align}
+Here and below constants in the error terms are absolute, with $n$ sufficiently large depending on $D$.
+
+To check them, take independent uniform $s,t\in S$ and put $\rho=s\cdot t/n$. Write $q(\rho)$ for the probability that both belong to the band for Gaussian $g$, divided by $p^2$. The moments $\E Y^2,\E\|b\|_2^2,\E\tr M^2$ equal the expectations of $q(\rho),n\rho q(\rho),n^2\rho^2q(\rho)$ respectively. The endpoints have $q(1)=1/p$, $q(-1)=0$, each with probability $2^{-n}$. For $|\rho|<1$ we have $1-|\rho|\ge 2/n$. Integrating the bivariate Gaussian density over $(0,\delta)^2$ gives uniformly
+\[
+ q(\rho)=(1-\rho^2)^{-1/2}\bigl(1+O(n\delta^2)\bigr).
+\]
+Indeed the exponential in the density differs from one by $O(\delta^2/(1-|\rho|))$ there. The leading expression is even, giving the required cancellation for $\E\|b\|_2^2$. Away from the endpoints, the contribution of $|\rho|>1/2$ is exponentially small by the usual sign-sum tail bound. On $|\rho|\le1/2$, use $1+\rho^2/2+O(\rho^4)$ for the leading expression. Expanding moments of the independent signs gives
+$\E\rho^2=1/n$, $\E\rho^4=3/n^2-2/n^3$ and $\E\rho^6=O(n^{-3})$. This proves \eqref{Y}--\eqref{M}.
+
+Let $h=g/\|g\|_2$, $P=I-hh^\T$ and $\lambda=nY/(n-1)$. Since $\tr M=nY$,
+\begin{equation}\label{cov}
+ \|M-\lambda P\|_{\mathrm F}^2
+  =\tr M^2-\frac{n^2Y^2}{n-1}+2\lambda h^\T M h .
+\end{equation}
+The last term has negligible expectation. On $\|g\|_2\ge\sqrt n/20$ it is $O(\delta^2Y^2)$. On the complementary event, which has probability at most $(\sqrt e/20)^n$ by the Gaussian Laplace transform, it is $O(nY^2)=O(n4^n)$. The terms of size $n+3/2$ cancel in expectation in \eqref{cov}, so that
+\[
+ \E\|M-\lambda P\|_{\mathrm F}^2=O(1/n+1/D).
+\]
+Consequently for fixed sufficiently large $D$, the event
+\[
+ \|g\|_2\ge\sqrt n/20,\qquad
+ |Y-1|\le1/4,\qquad
+ \|b\|_2\le\frac{1}{16\sqrt n},\qquad
+ \|M-\lambda P\|_{\mathrm F}\le1/4
+\]
+has probability at least $1/2$ by \eqref{Y}, \eqref{M} and Markov's inequality.
+
+On this event, for every unit vector $w\perp h$ we have $w^\T Mw\ge1/2$. Since $|w\cdot s|\le\sqrt n$, the sum of $|w\cdot s|$ over the band is at least $K/(2\sqrt n)$, whereas the signed sum has modulus at most $K/(16\sqrt n)$. Thus some band vector satisfies $w\cdot s\le-1/(8\sqrt n)$.
+
+Write $a=t h+u$ for a unit vector in the closure of the chamber containing $h$, where $u\perp h$. The exceptional $g$ on the hyperplanes have probability zero. If $u\ne0$, apply the preceding observation to $u/\|u\|_2$. For the resulting $s$,
+\[
+ 0\le a\cdot s=t h\cdot s+u\cdot s
+ \le 20\delta\max(t,0)-\frac{\|u\|_2}{8\sqrt n}.
+\]
+It follows that $t>0$ and $\|a-h\|_2\le C\sqrt n\,\delta$. When $u=0$ we have $a=h$ directly. As $h$ is uniform on the sphere, the spherical caps of this radius centered at $\mathcal D$ cover at least half the sphere. A cap of Euclidean radius $r<1/2$ has relative area at most $(Cr)^{n-1}$, by projection onto its tangent hyperplane at the center. This gives
+$|\mathcal D|\ge\frac12(c\,2^n/n^{5/2})^{n-1}$, which implies the assertion after decreasing $c$.
+\end{proof}
+
+\section{A stronger estimate using random sign matrices}\label{dense}
+
+We next show that almost all chambers avoid rays lying on more than a constant times $n$ hyperplanes. The issue here is incidence. A small number of rays can in principle touch many chambers.
+
+For a subset $A\subseteq V$ write
+\[
+ q(A)=|V\cap\spn_{\R}A|.
+\]
+For an integer $j\le n-1$, let $P_j(L)$ be the probability that a uniformly chosen $j$-element subset $A$ of $V$ is linearly independent and has $q(A)>Ln$.
+
+\begin{lem}\label{small}
+For each $\alpha>0$ and $H>0$ there is $L$ such that, for all sufficiently large $n$ and $j\le(1-\alpha)n$, we have $P_j(L)\le e^{-Hn}$.
+\end{lem}
+\begin{proof}
+It suffices to study an $n$ by $j$ matrix $A$ of independent uniform signs. One can flip each column to make its first entry positive. Conditioning these normalized columns to be distinct costs at most a factor two in probability. We may therefore increase $H$ and work with the independent columns. Restrict attention to full column rank.
+
+First exclude solutions of $Az\in S=\{-1,1\}^n$ with at least $d$ nonzero entries of $z$, where $d$ is a large constant. Choose a set of $j$ rows witnessing the rank and expose those rows. This step takes a union bound over all possible fixed row sets, keeping only outcomes with the selected minor invertible. There are then at most $2^j$ candidates for $z$. A remaining row takes scalar product $\pm1$ with any one candidate of support size at least $d$ with probability at most $C/\sqrt d$. Indeed, absorb the signs of its nonzero coefficients into the random signs. The subsets giving a fixed sum of these positive coefficients form an antichain, of size at most the middle binomial coefficient by counting maximal chains. The total probability is thus bounded by
+\[
+ 4^n(C/\sqrt d)^{\alpha n},
+\]
+as small as required for large enough fixed $d$.
+
+For the other solutions the nonzero coefficients belong to a finite list depending only on $d$. To see this, on a support of size $k<d$ take any $k$ rows giving a nonsingular minor there and solve the resulting sign system. Hence the number of candidate vectors, specified independently of $A$, is at most $C_d n^d$.
+
+Consider a sequence of $t$ such candidates, each bringing at least two coordinates outside the union of preceding supports. The probability that a single random row gives scalar products $\pm1$ on all $t$ candidates is at most $(3/4)^t$. Expose its coordinates in order of first appearance. With two new nonzero coefficients, the four choices of their signs give at least three distinct sums, so at most three choices can work. A union bound over sequences gives
+\[
+ (C_d n^d)^t(3/4)^{nt},
+\]
+again as small as required by choosing $t$ large and fixed, then $n$ large.
+
+Outside these exceptional events choose a maximal sequence of solutions with that support property. Its union of supports has size at most $dt$. Every solution uses at most one coordinate outside this union. A subspace of dimension $k$ meets the sign cube in at most $2^k$ points, by an injective projection on $k$ coordinates. Hence the number of sign vectors in the column span is at most $n2^{dt+1}$, proving the lemma.
+\end{proof}
+
+\begin{lem}\label{sum}
+For a sufficiently large absolute $L$ we have
+\[
+ \sum_{j=0}^{n-1}\binom{n-1}{j}P_j(L)=o(1).
+\]
+\end{lem}
+\begin{proof}
+We use two estimates from Xie \cite[Theorems 3 and 7]{X}. Theorem 3 gives $P_{n-1}(L)=O(n^{-99})$ for $L\ge1$. For $1\le j\le n-2$, Theorem 7 gives the probability of linear dependence of $j+1$ independent uniform sign vectors as
+\[
+ \binom{j+1}{2}2^{1-n}+O(2^{-n}e^{-c_0 n})
+\]
+with absolute $c_0>0$. The probability of an equal or antipodal pair is $\binom{j+1}{2}2^{1-n}+O(n^4 4^{-n})$ by the union bound with the first correction. Thus after normalizing the first signs and conditioning on distinctness, the probability of dependence is $O(2^{-n} e^{-c_1 n})$ for some $c_1>0$. A $j$-set counted by $P_j(L)$ has at least one further member of $V$ in its span. An additional uniformly chosen unused vector lands there with probability at least $1/N$. This gives $P_j(L)\le C e^{-c_1 n}$.
+
+Choose $\alpha>0$ so small that $\sum_{k\le\alpha n}\binom nk\le e^{c_1 n/2}$ for large $n$, using $\binom nk\le(en/k)^k$. This controls all terms with $j>(1-\alpha)n$. For the others apply Lemma~\ref{small} with $H=2$.
+\end{proof}
+
+\begin{prop}\label{sharp}
+For an absolute $K$, the proportion of chambers with a nonzero point in their closure lying in at least $Kn$ hyperplanes tends to zero.
+\end{prop}
+\begin{proof}
+Put $r=n-1$ and $K=L+2$ with $L$ from Lemma~\ref{sum}. Each chamber closure is a full-dimensional pointed polyhedral cone since the normals span $\R^n$. If a nonzero point in it lies on at least $Kn$ hyperplanes, their intersection with the cone is a nonzero face. An extreme ray of this face is an extreme ray of the cone, and the normals vanishing on that ray have rank $r$.
+
+Consider all distinct sets $B=V\cap H$ where $H$ is a linear hyperplane spanned by members of $V$ and $|B|\ge Kn$. There are two rays orthogonal to each such $B$. For one of them the chamber signs on $V\setminus B$ are fixed. The number of possible signs on $B$ is at most
+\[
+ \sum_{j=0}^r I_j(B),\qquad
+ I_j(B)=|\{A\subseteq B: |A|=j,\ A\text{ linearly independent}\}|.
+\]
+For completeness, a family of sign patterns on a finite ground set has cardinality at most the number of subsets on which it realizes every sign pattern. This follows by induction after deleting one coordinate and considering the union and intersection of the two projected families. Subsets realized in the intersection can also be counted with the deleted coordinate restored. Every subset on which linear functionals realize all strict sign patterns is independent, by testing the signs of a putative dependence.
+
+Set $J_j=\sum_B I_j(B)$. Write $D_j$ for the part of this count with $q(A)>Ln$. We have $J_r=D_r$. For $j<r$, each remaining pair $(B,A)$ admits at least $2n$ choices of an extra vector in $B$ outside $\spn A$, and a resulting $(j+1)$-set has at most $j+1$ predecessors. Hence
+\[
+ J_j\le D_j+\frac{j+1}{2n}J_{j+1},
+ \qquad
+ \sum_{j=0}^r J_j\le 2\sum_{j=0}^r D_j .
+\]
+Extend $A$ to any basis of $H$ drawn from $B$. This basis determines $B$ uniquely. Counting all pairs consisting of an $r$-set and a $j$-subset of it therefore gives
+\[
+ D_j\le\binom Nr\binom rj P_j(L).
+\]
+It follows from Lemma~\ref{sum} that all the rays under consideration together touch $o(\binom Nr)$ chambers.
+
+Finally, the number of chambers is the number of Boolean threshold functions on $n-1$ variables, using the first coordinate as the constant term. By \cite[Theorem 1]{X} it is $(2+o(1))\binom{N-1}{r}$. This proves the proposition.
+\end{proof}
+
+Each nonzero $a_z$ on fewer than $Kn$ hyperplanes accounts for at most $2^{Kn}$ chambers by fixing the other signs. Proposition~\ref{sharp} and Lemma~\ref{extreme} now give
+\[
+ m(n)\ge (2-o(1))2^{-Kn}\binom{N-1}{n-1}
+       \ge (c\,2^n/n)^n ,
+\]
+where the factor implicit in decreasing $c$ absorbs the missing power of $2^n$.
+
+\section{Upper bounds and small examples}
+
+\subsection{Dyadic rounding in prescribed directions}
+
+Haller's construction \cite[Section 2]{H} uses directional averages of a product of coordinate tent functions. We give an elementary discrete variant. Two copies of each coordinate vector allow us to damp all second differences while preserving first differences in the desired directions.
+
+Let $D$ be a list of integral vectors in $\Z^d$, including at least two copies of each coordinate vector $e_i$. Write $\lfloor x/2\rfloor$ for coordinatewise rounding down. Call a finite set $Q\subset\Z^d$ stable for $D$ if it contains $0$ and all the vectors of $D$ and if, for every sublist $E$ and $x\in Q$,
+\[
+ \left\lfloor\frac{x+\sum_{a\in E}a}{2}\right\rfloor\in Q.
+\]
+There always is such a $Q$. For example take a sufficiently large integer cube. For a test function $f$ put $\Delta_a f(x)=f(x+a)-f(x)$.
+
+\begin{lem}\label{box}
+Let $Q$ be stable for $D$. There exists a linear map $U$ from $\R^d$ to the zero-mass signed measures on $Q$ such that for each $a\in D$ and each $f:Q\to\R$,
+\[
+  \min_{x,x+a\in Q}\Delta_a f(x)
+   \ \le\ \langle Ua,f\rangle\
+   \le\ \max_{x,x+a\in Q}\Delta_a f(x).
+\]
+In particular $\beta U=\id_{\R^d}$. For any linear map $P:\R^d\to X$ the pushforward $P_*U$ has $\beta P_*U=P$ and $\|P_*Ua\|_{\F(PQ)}\le\|Pa\|$ on all the listed directions.
+\end{lem}
+\begin{proof}
+For a bounded function on the lattice define
+\[
+  M_a f(x)=\tfrac12\big(f(x)+f(x+a)\big),\quad
+  Rf(x)=f(\lfloor x/2\rfloor),\qquad
+  L_D f=\Big(\prod_{a\in D}M_a\Big) Rf .
+\]
+The means commute with one another and with all differences. Write $D-a$ for the list with one occurrence removed. From $\Delta_a M_a=\tfrac12\Delta_{2a}$ and $\Delta_{2a} R=R\Delta_a$ we get
+\begin{equation}\label{dyadic}
+ \Delta_a L_D=\tfrac12 L_{D-a}\Delta_a .
+\end{equation}
+Set $W_m=2^m L_D^m$. At $x,x+a\in Q$ the value $\Delta_a W_m f(x)$ is an average of values of $\Delta_a f$ on pairs in $Q$. Indeed, the terms after one rounding are evaluated at $y=\lfloor(x+\sum_{b\in E}b)/2\rfloor$ for sublists $E$ of $D-a$. Both $y$ and $y+a$ are in $Q$, the second by starting at $x+a$ and including the removed $a$ in the sublist. Iterate \eqref{dyadic}.
+
+Applying \eqref{dyadic} twice, including when $i=j$, gives
+\[
+ \|\Delta_{e_j}\Delta_{e_i}W_m f\|_\infty
+ \le 2^{-m}\|\Delta_{e_j}\Delta_{e_i} f\|_\infty
+ \le 4\cdot 2^{-m}\|f\|_\infty .
+\]
+Extend functions on $Q$ by zero. Pass to a common subsequence along which $\Delta_{e_i}W_m\ind_{\{z\}}(0)$ converges for each $i$ and $z\in Q$. The limits give the weights of $Ue_i$ at $z$. The first-difference bound for constant functions gives zero total mass, and testing coordinate functions gives $\beta U=\id_{\R^d}$. The second-difference bound and telescoping along lattice paths give
+\[
+  \lim_m\Delta_{e_i}W_m f(x)=\langle Ue_i,f\rangle
+\]
+on the chosen subsequence for every fixed $x$. Telescoping once more gives $\Delta_aW_m f(0)\to\langle Ua,f\rangle$ for every integral vector $a$. The stated interval follows by the first-difference bound on the listed directions. Test against $1$-Lipschitz functions composed with $P$ to obtain the last assertion.
+\end{proof}
+
+\subsection{Counting states for the cube}
+
+Take $d=n$, $P=\id$ into $\ell_\infty^n$, and list all $2^n$ signs along with two copies of each $e_i$. The preceding lemma ensures that $\|U\sigma\|\le1$ at every cube vertex $\sigma$. By convexity and the contractivity of $\beta$, the map $U$ is isometric.
+
+For any sign vector $w$,
+\[
+ \sum_\sigma|w\cdot\sigma|
+ \le\left(2^n\sum_\sigma(w\cdot\sigma)^2\right)^{1/2}
+ =2^n\sqrt n .
+\]
+Thus every sublist sum has one-norm at most $2^n\sqrt n+2n$. Put
+\[
+ k=\left\lceil2^n/\sqrt n\right\rceil+3,\qquad
+ Q=\{z\in\Z^n:\|z\|_1\le nk\}.
+\]
+This set is stable since rounding costs at most $n/2$ in one-norm after halving.
+
+To count the states put $q=1-1/(2k)$. Bernoulli's inequality gives $q^k\ge1/2$, so
+\[
+  2^{-n}|Q|\le\sum_{z\in Q}q^{\|z\|_1}
+   \le\left(\sum_{j\in\Z}q^{|j|}\right)^n\le (4k)^n .
+\]
+This gives the upper bound in Theorem~\ref{main} with $C=40$.
+
+\subsection{Five and six coordinates}
+
+Haller also asks for simpler constructions starting in dimension five. The following two use only half-cube points and vectors supported on one or two coordinates. They give
+\[
+ m(5)\le58,\qquad m(6)\le136.
+\]
+Write $b=(1,1,1,1,0)$ for $n=5$ and $b=(1,\ldots,1)$ for $n=6$. Put $B=\sum b_i$ and $c_J=B-2\sum_{i\in J} b_i$. These numbers are nonnegative for $|J|\le2$. In $\ell_\infty^n$ take the following points $x$ with vector coefficients $a_x$.
+\begin{enumerate}
+ \item For every sign vector $s$, take $x=s/2$ and $a_x=(b_i s_i)_{i=1}^n$.
+ \item For $J$ of size one or two with $c_J>0$, take all $x$ supported exactly on $J$ with nonzero entries $\pm1$, and $a_x=c_J x/|J|$.
+\end{enumerate}
+Define $Tu=\sum_x (u\cdot a_x)\delta_x$. This is balanced by symmetry. For a sign vector $\sigma$, supply the point $\sigma/2$ from $-\sigma/2$ with mass $B$. For each nonempty $J$ in the second item let $s$ be $\sigma$ flipped on $J$. Supply $s/2$ from $(s-\sigma)/2$ with mass $c_J$, and transport the same mass from $-s/2$ to $(\sigma-s)/2$. These transfers account for all charges. At a mixed two-coordinate point the coefficient paired with $\sigma$ vanishes. At a half-cube point the pairing is $c_J$ for its set of flips, changing sign for the complementary set. When $n=6$ and $|J|=3$ it is zero.
+
+All displacements are positive multiples of $\sigma$. Consequently the cost and the scalar in $\beta T\sigma=C\sigma$ are both $C=B+\sum_{1\le|J|\le2}c_J$. Dividing $T$ by $C$ gives an isometric lifting. For $n=5$ only pairs involving the fifth coordinate are needed, giving $32+10+16$ points. For $n=6$ all pairs occur, giving $64+12+60$.
+
+
+\section{An arithmetic obstruction to finite liftings}\label{arith}
+
+Assume Theorem~\ref{algebraic}(i) and write $p=|M|$, $d=\dim X$. The unit ball of $X$ is the image under $P$ of the unit ball of $\F(M)$ and hence a polytope. There are at most $\binom p2$ pairs of opposite vertices. Choose $d$ independent vertex directions as coordinate axes, and choose a representative vector $v_j$ for each remaining direction. Let $A$ be the matrix with these $v_j$ as columns.
+
+Make a bipartite graph on its rows and columns, recording the nonzero entries. Choose a spanning forest. By rescaling the rows and columns by nonzero real factors one may make each entry on the forest equal to $1$, solving outwards from a root in each component. These rescalings are allowed because we choose both the coordinates on $X$ and the representatives of the lines. We continue to write $A$ for the resulting matrix and $v_j$ for its columns.
+
+\begin{prop}\label{height}
+Let $\gamma$ be a nonzero entry outside the forest. Suppose the cycle obtained by adding that entry has length $2s$. Then $\gamma$ is a root of a nonzero polynomial in $\Z[t]$ of degree at most $p-1$ with all coefficients of modulus at most $2^{s(p-1)}$.
+\end{prop}
+\begin{proof}
+Order the row and column indices of the cycle as $i_1,\ldots,i_s$ and $j_1,\ldots,j_s$ so that
+\[
+ A_{i_\ell j_\ell}=A_{i_{\ell+1} j_\ell}=1\quad(1\le\ell<s),
+ \qquad
+ A_{i_1 j_s}=1,\quad A_{i_s j_s}=\gamma .
+\]
+Fix a direct optimal transport plan for each $Te_k$ and each $Tv_j$, where $e_k$ is the new coordinate vector. On an oriented edge of any of these plans, write $\Delta f$ for the terminal minus initial value of a function $f$.
+
+For a real parameter $t$ consider a homogeneous linear system on $s$ functions $f_{i_\ell}$ on $M$, each vanishing at $z_0$. Impose the following equations.
+\begin{enumerate}
+ \item For each selected row $i$, impose $\Delta f_i=0$ on the edges of every $Te_k$ with $k\ne i$.
+ \item On the edges of $Tv_{j_\ell}$ for $\ell<s$, impose
+ $\Delta f_{i_\ell}=\Delta f_{i_{\ell+1}}$.
+ \item On the edges of $Tv_{j_s}$, impose $\Delta f_{i_s}=t\Delta f_{i_1}$.
+\end{enumerate}
+Only edges of strictly positive mass are used. We claim that $t=\gamma$ is the unique parameter for which the system has a solution with $\Delta f_{i_1}>0$ on all the edges in the third item. At $t=\gamma$ the coordinate functions of $x_z$ from Lemma~\ref{extreme} work. Conversely the first item gives
+\[
+ \langle Te_k,f_i\rangle=0\quad(k\ne i).
+\]
+Thus $\langle Tv_j,f_i\rangle=A_{ij}\langle Te_i,f_i\rangle$. By applying the second item with the weights of the corresponding plans, all $\langle Te_i,f_i\rangle$ for the selected rows are equal. Their common value is strictly positive by the test on $Tv_{j_s}$ against $f_{i_1}$. The final equations now give $\gamma=t$.
+
+Let $B(t)$ be the matrix of the system, with $s(p-1)$ columns. Its rank at $\gamma$ is smaller than its maximum rank over the real line. Otherwise the rank is locally constant, as a nonzero minor remains nonzero nearby. One could keep the free coordinates of the solution fixed and vary the pivot coordinates continuously, preserving all the strict inequalities. This would contradict uniqueness.
+
+Take a nonzero maximal-rank minor as a polynomial in $t$. It vanishes at $\gamma$ and has integer coefficients. Only $p-1$ columns involve $t$, and on $|t|=1$ the complex Euclidean norm of each row is at most two. Hadamard's bound and the coefficient formula on the unit circle give the assertion.
+\end{proof}
+
+All entries of the normalized matrix are therefore algebraic. For fixed $p$ there are only finitely many possible matrices, since $d\le p-1$, the number of columns is bounded and Proposition~\ref{height} limits each entry to a finite set. This proves necessity and the finiteness statement of Theorem~\ref{algebraic}.
+
+For example, consider the plane with unit ball the convex hull of the Euclidean unit vectors and their negatives along
+\[
+ (1,0),\qquad (0,1),\qquad(1,1),\qquad(1,\gamma)
+\]
+for $\gamma>1$. Strict convexity of the auxiliary Euclidean ball ensures that all eight points are vertices. If $\gamma=a/b$ for positive coprime integers $a,b$, the rational root theorem applied after removing any factor $t^k$ gives
+\[
+  \max(a,b)\le 2^{2(p-1)}.
+\]
+If $\gamma$ is transcendental no finite lifting exists. In particular every dimension-two classification by the number of vertices alone would miss this obstruction.
+
+\subsection{The degree of the whole field}
+
+The determinant bound controls individual entries. For the degree of the field they generate together we obtain a different bound. In each connected component $C$ of the bipartite graph, let $d_C$ be the number of row vertices and $K_C$ the field generated over $\Q$ by all the entries in the component. An isolated row contributes $d_C=1$ and $K_C=\Q$.
+
+\begin{prop}\label{degree}
+Every realization as above satisfies
+\[
+  p\ \ge\ 1+\sum_C d_C [K_C:\Q].
+\]
+\end{prop}
+\begin{proof}
+For each rational-linear map $\phi:\R\to\Q$ define
+\[
+  F_i(\phi)=\sum_{z\in M} (Te_i)(z)\,\phi\big((x_z)_i\big).
+\]
+Its range $U_i$ is a rational vector space. It is nonzero. Indeed, expand the finitely many coordinates $(x_z)_i$ in a rational basis of their span. Applying the coordinate functionals, extended rational-linearly to $\R$, would otherwise give
+$\sum_z(Te_i)(z)(x_z)_i=0$, whereas $PT=\id$ makes this sum one.
+
+On an edge of $Te_k$ with $k\ne i$, the $i$th coordinate is unchanged. Therefore
+\[
+  \sum_z (Tv_j)(z)\,\phi\big((x_z)_i\big)= A_{ij}F_i(\phi).
+\]
+Whenever $A_{ij}=A_{hj}=1$, the increments of the two coordinates on every edge of $Tv_j$ agree. Rational linearity then gives $F_i=F_h$. Following the forest shows that $F_i$ is a common map on the rows of each component $C$. Denote its range by $U_C$.
+
+For any other nonzero entry $A_{ij}=\alpha$, take a forest neighbor $h$ of $j$, so that $A_{hj}=1$. On an edge of $Tv_j$ the two increments are $\alpha t$ and $t$. Hence
+\[
+   \alpha F_i(\phi)=F_h(\phi\circ m_\alpha),\qquad m_\alpha(t)=\alpha t .
+\]
+Thus $\alpha U_C\subseteq U_C$. The dimension of $U_C$ over $\Q$ is finite since $F_i$ depends only on finitely many evaluations. Multiplication by a nonzero $\alpha$ therefore maps $U_C$ onto itself. This makes $U_C$ a nonzero $K_C$-space, so $\dim_\Q U_C\ge [K_C:\Q]$.
+
+Finally let $H_i$ be the rational span of all the scalar lengths $t$ in the displacements $t e_i$ used by the plan of $Te_i$. Evaluating $F_i$ through the plan shows that it factors through restriction to $H_i$. Thus $\dim_\Q H_i\ge\dim_\Q U_C$ for each row in $C$. The direct sum $\bigoplus_i H_i e_i$ lies in the rational span of the $x_z$ by construction, and $x_{z_0}=0$. This proves the bound.
+\end{proof}
+
+For instance, take planar vertex lines with slopes $0,\infty,1,\sqrt{p_1},\ldots,\sqrt{p_k}$ for distinct primes $p_i$, again choosing unit representatives on the Euclidean circle. These spaces have finite liftings by Theorem~\ref{algebraic}, yet every lifting needs at least $1+2^{k+1}$ points. Indeed the generated field has degree $2^k$. Inductively the products of subsets of the preceding square roots form a basis, with distinct characters under independent sign changes. If the next square root belonged to the preceding field, its conjugates would be its two signs, forcing it to be a rational multiple of one basis monomial. Squaring contradicts unique factorization.
+
+\section{Lifting algebraic directions}\label{field}
+
+Conversely, suppose $X$ has algebraic vertex directions and write $v_1,\ldots,v_k\in\R^d$ for algebraic representatives. Their coordinates generate a finite extension $K\subset\R$ of $\Q$, of degree $m$. We need an elementary fact ensuring that all the displacements in the construction have the correct orientation.
+
+\begin{lem}\label{basis}
+There is a rational basis $b_1,\ldots,b_m$ of $K$ with $b_\ell>0$, and a column $c\in\R^m$ with $c_\ell>0$, such that
+\[
+ \sum_\ell b_\ell c_\ell=1,\qquad M_\alpha c=\alpha c\quad(\alpha\in K),
+\]
+where $M_\alpha$ represents multiplication by $\alpha$ in this basis, acting on columns.
+\end{lem}
+\begin{proof}
+Take the real vector space obtained from $K$ by extending scalars from $\Q$ to $\R$. The given embedding into $\R$ extends to a real-linear functional $b$ on this space. There is a simultaneous eigenvector $c$ of the asserted eigenvalues with $b(c)=1$. Indeed write $K=\Q(\theta)$ by the primitive element theorem. If $f$ is the minimal polynomial, the extended algebra is $\R[t]/(f)$. Since $f$ has a simple root at $\theta$, evaluation there splits off an $\R$ factor by the Chinese remainder theorem. Take $c$ equal to one on that factor and zero on the other.
+
+Choose a real basis $w_1,\ldots,w_m$ with $b(w_\ell)>0$ in which all coordinates of $c$ are positive. One can take $w_\ell=c+z_\ell$, where $z_1,\ldots,z_{m-1}$ are a basis of $\ker b$ and $z_m=-\sum_{\ell<m} z_\ell$. These strict inequalities and independence persist under small perturbations. Approximate the basis by vectors of $K$, dense in the extended space by rational approximation of the coordinates in any rational basis. Their images under $b$ give the required $b_\ell$.
+\end{proof}
+
+In the resulting coordinates, let $P:\R^{dm}\to X$ apply the row $(b_1,\ldots,b_m)$ to each of $d$ successive blocks. Let $S:X\to\R^{dm}$ replace each scalar coordinate $x_i$ by the block $x_i c$. Thus $PS=\id$. For each $j,\ell$, let $a_{j\ell}\in\Q^{dm}$ be the vector whose $i$th block gives the rational coordinates of $b_\ell (v_j)_i$. We have
+\[
+ P a_{j\ell}=b_\ell v_j,\qquad
+ \sum_\ell c_\ell a_{j\ell}=S v_j .
+\]
+The second equation is exactly the eigenvector identity on each block. 
+
+Clear a common denominator and use these integral multiples together with two copies of each coordinate vector in Lemma~\ref{box}. By homogeneity, after pushing forward by $P$ we obtain a finite $M\subset X$ and a linear $U:\R^{dm}\to\F(M)$ with
+\[
+ \beta U=P,\qquad \|U a_{j\ell}\|\le b_\ell\|v_j\| .
+\]
+Now $T=US$ satisfies $\beta T=\id$ and
+\[
+ \|Tv_j\|\le\sum_\ell c_\ell b_\ell\|v_j\|=\|v_j\|.
+\]
+As the normalized representatives and their negatives are exactly the vertices, $T$ is a contraction. This proves (iii) implies (ii). The barycentre is contractive by the molecule description of the norm, giving (ii) implies (i) and completing Theorem~\ref{algebraic}.
+
+\section{How many vertex lines fit?}\label{chords}
+
+We now prove the first part of Theorem~\ref{directions}. Use on $X$ the auxiliary Euclidean structure induced by $T$ from the ordinary sum of squares on $\R^M$. Thus each $a_z$ in Section~\ref{geom} is represented by a vector, still called $a_z$. We have
+\[
+  \sum_z a_z=0,\qquad \sum_z a_z a_z^\T=I_d.
+\]
+Write $|\,\cdot\,|_2$ for the Euclidean norms and take the representatives $v\in V$ to have $|v|_2=1$.
+
+For each $v$, fix a direct optimal plan for $Tv$ and denote its set of positive edges by $E_v$, oriented from supplier to recipient. These sets use disjoint unordered pairs by Lemma~\ref{extreme}. On an edge $z\to w$ with mass $b_{zw}$,
+\[
+  2b_{zw}\le (a_w-a_z)\cdot v
+\]
+since the supplier and the recipient have respective charges at most $-b_{zw}$ and at least $b_{zw}$. Pairing the plan with $Tv$ itself gives
+\[
+ 1=|Tv|_2^2=\sum_{E_v} b_{zw}(a_w-a_z)\cdot v
+ \le \frac12\sum_{E_v}\big((a_w-a_z)\cdot v\big)^2
+ \le \frac12\sum_{E_v}|a_w-a_z|_2^2 .
+\]
+Summing yields $2k\le\sum_{\{z,w\}}|a_w-a_z|_2^2=p\sum_z|a_z|_2^2=pd$.
+
+In equality each plan is a matching, since each endpoint has absolute charge exactly the mass of its edge. Every edge in $E_v$ has $a_w-a_z$ a positive multiple of $v$, and $a_w\cdot v=-a_z\cdot v$. Unmatched sites have $a_z\cdot v=0$. Hence reflection with normal $v$ preserves the configuration of vectors $a_z$. Further, every pair with $a_z\ne a_w$ occurs. In fact all vectors are distinct. If two coincided, pairing each with a third, different vector would force two edges of the same matching at that third site.
+
+Consequently $A=\{a_z:z\in M\}$ spans affinely, the vertex lines are exactly its chord directions, and reflection in the perpendicular bisector of any chord preserves $A$. We give the short classification argument for completeness.
+
+\begin{lem}\label{reflection}
+Let $A$ be a finite affinely spanning set in Euclidean space of dimension $d\ge2$. Suppose reflection in the perpendicular bisector of every chord preserves $A$. Then $A$ is a regular simplex, the vertex set of a regular cross-polytope, or the vertex set of a regular polygon.
+\end{lem}
+\begin{proof}
+Center $A$ at its centroid. Every indicated reflection fixes the origin. They act transitively since any two points are swapped by one of them. Thus the points lie on a sphere. In dimension two, reflection interchanging the ends of an arc containing just one further point preserves that arc and hence fixes the intervening point. Thus adjacent angular gaps are equal. This gives a regular polygon.
+
+Write $H$ for the group generated by these reflections. It is finite and acts irreducibly. Indeed an invariant subspace and its orthogonal complement would partition the chord vectors between the two spaces. If chords from one fixed point were in both spaces, a difference of two of them would be in neither. Since these chords span, one space is the whole space. The symmetric matrix $\sum_{a\in A}aa^\T$ commutes with $H$ and thus equals $\alpha I$ for $\alpha>0$ by considering its eigenspaces.
+
+For a unit chord direction $v$, reflection pairs the points with $a\cdot v\ne0$, producing all chords of this direction. The sum of their squared lengths is $2\sum_{a\in A}(a\cdot v)^2=2\alpha$. The total for all chords is $|A|d\alpha$, so there are $|A|d/2$ distinct directions.
+
+In dimension three put $G=\{(\det h)h:h\in H\}\subset SO(3)$. This is an irreducible rotation group with at least $3|A|/2$ distinct half-turns, one from each chord direction. Here is the elementary pole count. Let $g=|G|$, and let $n_j$ be the stabilizer orders for representatives of the orbits on the unit sphere with nontrivial stabilizer. These stabilizers are cyclic. Counting pairs of nonidentity rotations and their fixed poles gives
+\[
+  \sum_j(1-1/n_j)=2-2/g.
+\]
+There are at most three terms. Since $g\ge 1+3|A|/2\ge7$, one term is insufficient. Two would force both stabilizers to be all of $G$. No orbit has size one or two by irreducibility. With three terms the sorted orders must be $(2,3,m)$ for $m=3,4,5$, since $(2,2,m)$ gives an orbit of size two. Thus $g=12,24,60$ respectively. The number of half-turns is $\tfrac12\sum_{2\mid n_j} g/n_j$, respectively $3,9,15$.
+
+The case $g=12$ is impossible. If $g=60$, then $|A|\le10$. If $-I\in H$, then $G\subset H$ and every orbit on the sphere has size at least $12$, a contradiction. Otherwise $H\to G$ is an isomorphism, and the determinant gives a nontrivial homomorphism $G\to\{\pm1\}$. Its kernel of size $30$ must contain all $20$ order-three and $24$ order-five rotations, counted by the same pole orbits. This is impossible.
+
+For $g=24$, we have $|A|=4$ or $6$ since $3|A|/2$ is integral. Four points with the stated centering and frame matrix form a regular tetrahedron. Indeed the Gram matrix divided by $\alpha$ is the orthogonal projection onto the complement of the constants. For six points all nine half-turns come from reflections. If $-I\notin H$, the determinant homomorphism just considered would map each half-turn to $-1$, impossible for the square of a rotation of order four. Hence $-I\in H$. The six points form three opposite pairs whose representatives are orthogonal by the frame identity. This is the regular octahedron.
+
+Finally let $d>3$. Each three-dimensional affine span of four affinely independent points inherits the reflection property on intersection with $A$, since each relevant perpendicular bisector reflection preserves that span. Normalize the shortest chord length to one. Any three points lie in such a span containing a shortest chord. Indeed, by transitivity one can add a neighbor at distance one from the first point, extending further by points of $A$ if needed. The three-dimensional classification now shows that all distances between distinct points are $1$ or $\sqrt2$, and the long chords are disjoint.
+
+If all distances are one, $A$ is a regular simplex. Otherwise transitivity gives a partition into long pairs. Two such pairs have a common midpoint and orthogonal directions, since all four cross distances are one. Thus $A$ is the vertex set of a regular cross-polytope.
+\end{proof}
+
+Conversely take any of the listed configurations centered at zero in suitable linear coordinates, and write $\sum_{a\in A}aa^\T=\alpha I$. For a norm with these vertex lines use $M=A$ in that norm, and put
+\[
+   Tu=\alpha^{-1}\sum_{a\in A}(a\cdot u)\delta_a .
+\]
+Then $\beta T=\id$. For a unit Euclidean chord direction $v$, reflection with normal $v$ preserves $A$ in each of the listed configurations. Transport the charges of $Tv$ along its reflected pairs. All displacements are positive multiples of $v$, so the cost is $\|v\|$ by the barycentre identity. This proves contractivity on the unit ball by convexity. The count in the lemma's proof gives equality.
+
+
+\section{A sharp bound on cross-ratios}\label{csc}
+
+Take $p\ge3$ and put $\theta=\pi/p$. Use the ordinary $\ell_2$ norm on signed measures, independently of the transportation-cost norm. Choose coordinate axes along independent vertex lines, as in Section~\ref{arith}, and write $u_i$ for the $i$th coordinate of $u\in X$.
+
+\begin{lem}\label{ratio}
+For any two representatives $v,w$ of vertex lines and any $i$ with $v_i w_i\ne0$,
+\[
+   \frac{|Tw|_2}{|w_i|}\ \le\ \csc\theta\,\frac{|Tv|_2}{|v_i|}.
+\]
+\end{lem}
+\begin{proof}
+Write $D=T(v/v_i)$ and $S=T(w/w_i)$. Group the sites $z\in M$ by the value of $(x_z)_i$, in increasing order, with group sizes $m_1,\ldots,m_r$. There are at least two groups by $PT=\id$. On each group the total charge is the same for $D$ and $S$. Indeed their difference is a combination of $Te_h$ for $h\ne i$, whose transports stay within the groups by Lemma~\ref{extreme}.
+
+Let $A_j$ be minus the total charge up to and including group $j$. Thus $A_0=A_r=0$. The direct transports for $D,S$ strictly increase the coordinate, so $A_j\ge0$ is their common mass across cut $j$. In group $j$ write $a=A_{j-1}$, $b=A_j$, $m=m_j$. The sum of squares for $D$ in the group is at least $(a-b)^2/m$. For $S$, the total positive charge is at most $a$, and the absolute negative charge at most $b$. Thus the sum of squares is at most
+\[
+  Q_m(a,b)=
+  \begin{cases}
+     (a-b)^2 & m=1,\\
+     a^2+b^2 & m\ge2.
+  \end{cases}
+\]
+
+The key comparison for $1\le m<p$ and $a,b\ge0$ is
+\begin{equation}\label{interval}
+  \frac{(a-b)^2}{m}-\sin^2\theta\, Q_m(a,b)
+  \ \ge\ 
+  \sin\theta\cos\theta\,\frac{\cos(m\theta)(a^2+b^2)-2ab}{\sin(m\theta)} .
+\end{equation}
+For $m=1$ the difference is $2\cos\theta(1-\cos\theta)ab$. For $m\ge2$, comparison of the mixed terms follows from
+$\sin(m\theta)/m\le\sin(2\theta)/2$ by monotonicity of $\sin t/t$ on $(0,\pi)$. For the diagonal terms we need
+\[
+ m\sin\theta\cos((m-1)\theta)\le\sin(m\theta),
+\]
+which follows by writing $\sin(m\theta)/\sin\theta$ as the sum of $\cos((m-1-2l)\theta)$ for $0\le l<m$.
+
+To sum the right side of \eqref{interval}, set $t_j=\theta\sum_{l\le j}m_l$ and $u_j=\sin t_j$. For an interior interval $0<t_{j-1}<t_j<\pi$,
+\[
+ \frac{\cos(m_j\theta)(a^2+b^2)-2ab}{\sin(m_j\theta)}
+ =-\cot t_{j-1}\,a^2+\cot t_j\, b^2
+  +\frac{(u_j a-u_{j-1}b)^2}{u_j u_{j-1}\sin(m_j\theta)} .
+\]
+On the first and last intervals the terms involving undefined cotangents and the last fraction drop out, as $A_0=A_r=0$. The remaining cotangent terms telescope. Thus $|D|_2^2-\sin^2\theta\,|S|_2^2\ge0$, as desired.
+\end{proof}
+
+Multiplying Lemma~\ref{ratio} along the cycle of Proposition~\ref{height} cancels all norms. At each row use the two incident columns, in cyclic order. This yields
+\[
+ \max\{|\gamma|,|\gamma|^{-1}\}\le\csc^s\theta .
+\]
+In the plane, any ordered four lines can be put in coordinates with slopes $0,\infty,1,\gamma$, so $s=2$ gives the bound in Theorem~\ref{directions} for every cross-ratio. In particular a configuration with $\gamma>1$ requires
+\[
+    p\ \ge\ \frac{\pi}{\arcsin(1/\sqrt\gamma)} .
+\]
+
+For sharpness let $p\ge4$ be even. The chord directions of a regular $p$-gon are equally spaced at angular steps of $\theta$, by the formula for the direction of a chord of a circle. They include lines at angles $0,\pi/2,\theta,\pi/2+\theta$ after rotation. The last two slopes have ratio $-\cot^2\theta$ in one order. Interchanging lines also gives the cross-ratio $1+\cot^2\theta=\csc^2\theta$. Section~\ref{chords} constructs a lifting with $p$ sites. The same reflection construction works with only these four lines as vertex directions, since it suffices to check contractivity on the actual vertices. This proves sharpness already for planar octagons.
+
+
+\medskip
+There remains a quantitative gap. Already for the cube it would be interesting to determine whether
+\[
+ \frac{n^2-\log_2 m(n)}{n\log_2 n}
+\]
+has a limit. For a fixed number of algebraic directions in the plane, one can instead ask how the smallest finite lifting grows with the arithmetic height of their cross-ratios.
+
+
+\paragraph{Provenance.}
+This research draft was prepared with AI assistance for Willy Nilsson. The accompanying Lean project verifies the explicit upper bound, derives the stronger lower bound from three explicit inputs from \cite{X}, and proves the two numerical inequalities of Theorem~\ref{directions}. The project notes give the precise scope. The manuscript has not undergone independent journal review. We make no claim of priority. Literature searches are incomplete.
+
+\small\begin{thebibliography}{99}
+\raggedright
+\bibitem{GK}
+G. Godefroy and N. J. Kalton,
+Lipschitz-free Banach spaces,
+\emph{Studia Math.} \textbf{159} (2003), 121--141.
+
+\bibitem{H}
+R. Haller,
+Isometric copies of $\ell_\infty^n$ in Lipschitz-free spaces over finite metric spaces,
+\href{https://arxiv.org/abs/2609.16230v1}{arXiv:2609.16230v1}, 2026.
+
+\bibitem{KMO}
+S. S. Khan, M. Mim and M. I. Ostrovskii,
+Isometric copies of $\ell_\infty^n$ and $\ell_1^n$ in transportation cost spaces on finite metric spaces,
+in \emph{The Mathematical Legacy of Victor Lomonosov}, De Gruyter, 2020, 189--204.
+\href{https://arxiv.org/abs/1907.01155v2}{arXiv:1907.01155v2}.
+
+\bibitem{N}
+A. Naor,
+Metric dimension reduction: a snapshot of the Ribe program,
+\emph{Proc. Int. Congr. Math.} (Rio de Janeiro, 2018), Vol.~1, 759--838.
+
+\bibitem{OO}
+S. Ostrovska and M. I. Ostrovskii,
+Isometric structure of transportation cost spaces on finite metric spaces,
+\emph{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM} \textbf{116} (2022), Paper 153.
+\href{https://arxiv.org/abs/2112.02689v1}{arXiv:2112.02689v1}.
+
+\bibitem{X}
+X. Xie,
+Boolean threshold functions, neuron capacity, and memory retrieval,
+\href{https://arxiv.org/abs/2609.29756v2}{arXiv:2609.29756v2}, 2026.
+\end{thebibliography}
+\end{document}

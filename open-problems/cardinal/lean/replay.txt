@@ -1,0 +1,225 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Cube/Imports.lean
+Checking Cube/Chamber.lean
+Checking Cube/Ray.lean
+Checking Cube/Independent.lean
+Checking Cube/Density.lean
+Checking Cube/CoverBound.lean
+Checking Cube/Dual.lean
+Checking Cube/Support.lean
+Checking Cube/Normals.lean
+Checking Cube/Sperner.lean
+Checking Cube/Minor.lean
+Checking Cube/Central.lean
+Checking Cube/Certificate.lean
+Checking Cube/Rounding.lean
+Checking Cube/Stable.lean
+Checking Cube/Gradient.lean
+Checking Cube/Lift.lean
+Checking Cube/SupLift.lean
+Checking Cube/Frame.lean
+Checking Cube/Fresh.lean
+Checking Cube/Greedy.lean
+Checking Cube/Exposure.lean
+Checking Cube/TableCount.lean
+Checking Cube/Enumerate.lean
+Checking Cube/Incidences.lean
+Checking Cube/HighRank.lean
+Checking Cube/Interpolation.lean
+Checking Cube/SparseBound.lean
+Checking Cube/DensityEstimate.lean
+Checking Cube/ChannelList.lean
+Checking Cube/States.lean
+Checking Cube/Weight.lean
+Checking Cube/Upper.lean
+Checking Cube/Lower.lean
+Checking Cube/Chord.lean
+Checking Cube/Plan.lean
+Checking Cube/Directions.lean
+Checking Cube/Exposed.lean
+Checking Cube/Vertices.lean
+Checking Cube/Cut.lean
+Checking Cube/Angles.lean
+Checking Cube/Compare.lean
+Checking Cube/Telescope.lean
+Checking Cube/Group.lean
+Checking Cube/Slice.lean
+Checking Cube/Flux.lean
+Checking Cube/Rays.lean
+Checking Cube/Ratio.lean
+Checking Cube.lean
+'Cube.Isometric.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Isometric.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Ray.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.half_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Isometric.chamber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Table.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.eventual_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Rounding.Stable.lifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Rounding.Stable.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Rounding.states_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Rounding.card_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.lattice_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.minCard_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Cube.Isometric.{u_1, u_2} : {ι : Type u_1} →
+  {M : Type u_2} → [Fintype ι] → [Fintype M] → [MetricSpace M] → (M → ι → ℝ) → Prop :=
+fun {ι} {M} [Fintype ι] [Fintype M] [MetricSpace M] a =>
+  ∑ z, a z = 0 ∧ ∀ (u : ι → ℝ), IsLUB (Cube.value a u '' {f | Cube.UnitLip f}) ‖u‖
+def Cube.Feasible : (ι : Type) → [Fintype ι] → ℕ → Prop :=
+fun ι [Fintype ι] m => ∃ M _d _F, ∃ (_ : Nonempty M), Fintype.card M = m ∧ ∃ A, Cube.Isometric A
+def Cube.minCard : (ι : Type) → [Fintype ι] → [Nonempty ι] → ℕ :=
+fun ι [Fintype ι] [Nonempty ι] => Nat.find ⋯
+Cube.minCard_upper (ι : Type) [Fintype ι] [Nonempty ι] :
+  ↑(Cube.minCard ι) ≤ (40 * Cube.scale (Fintype.card ι)) ^ Fintype.card ι
+Cube.Isometric.chamber_bound.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype M]
+  [MetricSpace M] [Nonempty M] {a : M → ι → ℝ} (ha : Cube.Isometric a) (o : ι) (t : ℕ) :
+  (Cube.chambers (Cube.normals o)).card ≤
+    Fintype.card M * 2 ^ (t + 2 * Fintype.card ι) + 4 * Cube.densePairs (Cube.normals o) t
+Cube.Table.sparse_bound.{u_1} {R : Type u_1} [Fintype R] [DecidableEq R] (o : R) {j m t : ℕ} {ρ : ℝ} (hρ : 0 < ρ)
+  (hm : Cube.Table.SmallChance ρ m) (hp : (3 / 4) ^ t ≤ ρ) (hj : j < Fintype.card R) :
+  ↑(Cube.Table.Family o (Cube.Table.threshold m t) j).card ≤
+    ↑((Cube.normals o).card.choose j) *
+      (16 ^ Fintype.card R * (2 * ↑(Fintype.card R)) ^ (2 * m * t) * ρ ^ (Fintype.card R - j))
+structure Cube.SignEstimates.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [DecidableEq E] (V : Finset E) (n : ℕ)
+  (η : ℝ) : Prop
+number of parameters: 7
+fields:
+  Cube.SignEstimates.total : V.card.choose (n - 1) ≤ (Cube.chambers V).card
+  Cube.SignEstimates.top : 16 * (Cube.extra V (n - 1)).card ≤ V.card.choose (n - 1)
+  Cube.SignEstimates.dep : ∀ j ≤ n - 1, ↑V.card * ↑(Cube.dependent V j).card ≤ η ^ n * ↑(V.card.choose j)
+constructor:
+  Cube.SignEstimates.mk.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [DecidableEq E] {V : Finset E} {n : ℕ}
+    {η : ℝ} (total : V.card.choose (n - 1) ≤ (Cube.chambers V).card)
+    (top : 16 * (Cube.extra V (n - 1)).card ≤ V.card.choose (n - 1))
+    (dep : ∀ j ≤ n - 1, ↑V.card * ↑(Cube.dependent V j).card ≤ η ^ n * ↑(V.card.choose j)) : Cube.SignEstimates V n η
+def Cube.SignInput : Prop :=
+∃ η,
+  0 < η ∧
+    η < 1 ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (I : Type) [inst : Fintype I] [inst_1 : DecidableEq I] (x : I),
+          Fintype.card I = n → Cube.SignEstimates (Cube.normals x) n η
+Cube.sizes (h : Cube.SignInput) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (I : Type) [inst : Fintype I] [inst_1 : Nonempty I],
+          Fintype.card I = n → (c * 2 ^ n / ↑n) ^ n ≤ ↑(Cube.minCard I) ∧ ↑(Cube.minCard I) ≤ (40 * (2 ^ n / √↑n)) ^ n
+'Cube.Chord.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Chord.vertex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Flux.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cube.Flux.cross_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Cube.Chord.Plan.{u_1} {M : Type u_1} [Fintype M] (u : M → ℝ) (p : M → M → ℝ) : Prop
+number of parameters: 4
+fields:
+  Cube.Chord.Plan.nonneg : ∀ (x y : M), 0 ≤ p x y
+  Cube.Chord.Plan.out : ∀ (x : M), ∑ y, p x y = max (-u x) 0
+  Cube.Chord.Plan.recv : ∀ (y : M), ∑ x, p x y = max (u y) 0
+constructor:
+  Cube.Chord.Plan.mk.{u_1} {M : Type u_1} [Fintype M] {u : M → ℝ} {p : M → M → ℝ} (nonneg : ∀ (x y : M), 0 ≤ p x y)
+    (out : ∀ (x : M), ∑ y, p x y = max (-u x) 0) (recv : ∀ (y : M), ∑ x, p x y = max (u y) 0) : Cube.Chord.Plan u p
+structure Cube.Chord.Exposes.{u_2} {X : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] (f : X →ₗ[ℝ] ℝ) (v : X) :
+  Prop
+number of parameters: 5
+fields:
+  Cube.Chord.Exposes.unit : ‖v‖ = 1
+  Cube.Chord.Exposes.top : f v = 1
+  Cube.Chord.Exposes.bound : ∀ (u : X), ‖u‖ ≤ 1 → f u ≤ 1
+  Cube.Chord.Exposes.unique : ∀ (u : X), ‖u‖ ≤ 1 → f u = 1 → u = v
+constructor:
+  Cube.Chord.Exposes.mk.{u_2} {X : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X] {f : X →ₗ[ℝ] ℝ} {v : X}
+    (unit : ‖v‖ = 1) (top : f v = 1) (bound : ∀ (u : X), ‖u‖ ≤ 1 → f u ≤ 1)
+    (unique : ∀ (u : X), ‖u‖ ≤ 1 → f u = 1 → u = v) : Cube.Chord.Exposes f v
+structure Cube.Chord.Realizes.{u_1, u_2, u_3} {M : Type u_1} {X : Type u_2} {J : Type u_3} [Fintype M] [MetricSpace M]
+  [NormedAddCommGroup X] [NormedSpace ℝ X] (v : J → X) (P : M → X) (T : X →ₗ[ℝ] EuclideanSpace ℝ M) : Prop
+number of parameters: 10
+fields:
+  Cube.Chord.Realizes.lip : ∀ (x y : M), ‖P y - P x‖ ≤ dist x y
+  Cube.Chord.Realizes.mass : ∀ (u : X), ∑ x, (T u).ofLp x = 0
+  Cube.Chord.Realizes.moments : ∀ (u : X), ∑ x, (T u).ofLp x • P x = u
+  Cube.Chord.Realizes.cost : ∀ (i : J), ∃ p, Cube.Chord.Plan (T (v i)).ofLp p ∧ ∑ x, ∑ y, p x y * dist x y ≤ 1
+constructor:
+  Cube.Chord.Realizes.mk.{u_1, u_2, u_3} {M : Type u_1} {X : Type u_2} {J : Type u_3} [Fintype M] [MetricSpace M]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] {v : J → X} {P : M → X} {T : X →ₗ[ℝ] EuclideanSpace ℝ M}
+    (lip : ∀ (x y : M), ‖P y - P x‖ ≤ dist x y) (mass : ∀ (u : X), ∑ x, (T u).ofLp x = 0)
+    (moments : ∀ (u : X), ∑ x, (T u).ofLp x • P x = u)
+    (cost : ∀ (i : J), ∃ p, Cube.Chord.Plan (T (v i)).ofLp p ∧ ∑ x, ∑ y, p x y * dist x y ≤ 1) :
+    Cube.Chord.Realizes v P T
+Cube.Chord.count.{u_1, u_3} {M : Type u_1} {J : Type u_3} [Fintype M] [Fintype J] {W : Submodule ℝ (EuclideanSpace ℝ M)}
+  {v : J → ↥W} {p : J → M → M → ℝ} (hv : ∀ (i : J), v i ≠ 0) (hp : ∀ (i : J), Cube.Chord.Plan (↑(v i)).ofLp (p i))
+  (hs : Cube.Chord.Separate p) : 2 * Fintype.card J ≤ Fintype.card M * Module.finrank ℝ ↥W
+Cube.Chord.vertex_bound.{u_1, u_2, u_3} {M : Type u_1} {X : Type u_2} {J : Type u_3} [Fintype M] [MetricSpace M]
+  [Fintype J] [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {v : J → X} {P : M → X}
+  {T : X →ₗ[ℝ] EuclideanSpace ℝ M} (h : Cube.Chord.Realizes v P T) (he : ∀ (i : J), ∃ f, Cube.Chord.Exposes f (v i))
+  (hd : ∀ (i j : J), v i = v j ∨ v i = -v j → i = j) : 2 * Fintype.card J ≤ Fintype.card M * Module.finrank ℝ X
+def Cube.Flux.Vertex.{u_1, u_2} : {M : Type u_1} →
+  {X : Type u_2} →
+    [inst : Fintype M] →
+      [inst_1 : NormedAddCommGroup X] →
+        [inst_2 : NormedSpace ℝ X] → [MetricSpace M] → (X →ₗ[ℝ] EuclideanSpace ℝ M) → X → Prop :=
+fun {M} {X} [Fintype M] [NormedAddCommGroup X] [NormedSpace ℝ X] [MetricSpace M] T v =>
+  ∃ r,
+    0 < r ∧
+      (∃ f, Cube.Chord.Exposes f (r • v)) ∧ ∃ p, Cube.Chord.Plan (T (r • v)).ofLp p ∧ ∑ x, ∑ y, p x y * dist x y ≤ 1
+Cube.Flux.compare.{u_1} {M : Type u_1} [Fintype M] {h D S : M → ℝ} {θ : ℝ} (ht : Cube.Flux.Angle θ)
+  (hc : ↑(Fintype.card M) * θ = Real.pi) (hs : Cube.Flux.Ascends h S)
+  (hd : ∀ (s : Finset M), Cube.Flux.Upper h s → ∑ z ∈ s, D z = ∑ z ∈ s, S z) :
+  Real.sin θ ^ 2 * ∑ z, S z ^ 2 ≤ ∑ z, D z ^ 2
+Cube.Flux.cross_ratio.{u_1, u_2} {M : Type u_1} {X : Type u_2} [Fintype M] [NormedAddCommGroup X] [NormedSpace ℝ X]
+  {P : M → X} {T : X →ₗ[ℝ] EuclideanSpace ℝ M} {v w : X} [MetricSpace M] {γ : ℝ} (hn : 2 ≤ Fintype.card M)
+  (hP : ∀ (x y : M), ‖P y - P x‖ ≤ dist x y) (hb : ∀ (u : X), ∑ z, (T u).ofLp z • P z = u) (hv : Cube.Flux.Vertex T v)
+  (hw : Cube.Flux.Vertex T w) (hx : Cube.Flux.Vertex T (v - w)) (hy : Cube.Flux.Vertex T (w - γ • v)) {α β : X →ₗ[ℝ] ℝ}
+  (ha : α v = 1) (ha' : α w = 1) (hd : β v = 1) (hd' : β w = γ) : |γ| ≤ 1 / Real.sin (Real.pi / ↑(Fintype.card M)) ^ 2
+Replaying project declarations using the Lean kernel.
+replaying Cube
+replaying Cube.ChannelList
+replaying Cube.Central
+replaying Cube.Sperner
+replaying Cube.SparseBound
+replaying Cube.Upper
+replaying Cube.Weight
+replaying Cube.Compare
+replaying Cube.Telescope
+replaying Cube.Chamber
+replaying Cube.DensityEstimate
+replaying Cube.HighRank
+replaying Cube.Interpolation
+replaying Cube.Ratio
+replaying Cube.Independent
+replaying Cube.Greedy
+replaying Cube.Plan
+replaying Cube.TableCount
+replaying Cube.Slice
+replaying Cube.Exposed
+replaying Cube.Ray
+replaying Cube.Certificate
+replaying Cube.Angles
+replaying Cube.Rays
+replaying Cube.Normals
+replaying Cube.Fresh
+replaying Cube.Frame
+replaying Cube.CoverBound
+replaying Cube.Minor
+replaying Cube.Chord
+replaying Cube.Directions
+replaying Cube.Dual
+replaying Cube.Stable
+replaying Cube.Lift
+replaying Cube.Incidences
+replaying Cube.Rounding
+replaying Cube.Vertices
+replaying Cube.Enumerate
+replaying Cube.Exposure
+replaying Cube.Support
+replaying Cube.Lower
+replaying Cube.Imports
+replaying Cube.Group
+replaying Cube.SupLift
+replaying Cube.States
+replaying Cube.Gradient
+replaying Cube.Flux
+replaying Cube.Density
+replaying Cube.Cut
+All 49 local modules built and replayed.
+Theorem dependency audit passed.

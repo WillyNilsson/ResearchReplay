@@ -1,0 +1,75 @@
+✔ [2388/2418] Built Wheel.Imports (3.2s)
+✔ [2389/2418] Built Wheel.Bits (4.5s)
+✔ [2390/2418] Built Wheel.Cone (5.9s)
+✔ [2391/2418] Built Wheel.BitSign (4.2s)
+✔ [2392/2418] Built Wheel.Det (6.1s)
+✔ [2393/2418] Built Wheel.Config (6.9s)
+✔ [2394/2418] Built Wheel.Apart (5.3s)
+✔ [2395/2418] Built Wheel.General (4.5s)
+✔ [2396/2418] Built Wheel.Orth (6.6s)
+✔ [2397/2418] Built Wheel.Fan (3.7s)
+✔ [2398/2418] Built Wheel.OddRing (3.6s)
+✔ [2399/2418] Built Wheel.Exterior (3.5s)
+✔ [2400/2418] Built Wheel.Cover (3.5s)
+✔ [2401/2418] Built Wheel.Triangle (4.8s)
+✔ [2402/2418] Built Wheel.Template (4.9s)
+✔ [2403/2418] Built Wheel.Walk (5.1s)
+✔ [2404/2418] Built Wheel.TriCover (4.4s)
+✔ [2405/2418] Built Wheel.Row5 (6.6s)
+✔ [2406/2418] Built Wheel.Row6 (6.9s)
+✔ [2407/2418] Built Wheel.Row4 (6.3s)
+✔ [2408/2418] Built Wheel.Row2 (5.5s)
+✔ [2409/2418] Built Wheel.Row3 (5.8s)
+✔ [2410/2418] Built Wheel.Row1 (5.3s)
+✔ [2411/2418] Built Wheel.Short (6.3s)
+✔ [2412/2418] Built Wheel.Modulo (11s)
+✔ [2413/2418] Built Wheel.Reduction (5.2s)
+✔ [2414/2418] Built Wheel.Finite (5.3s)
+✔ [2415/2418] Built Wheel.Sets (6.4s)
+✔ [2416/2418] Built Wheel.Main (4.5s)
+ℹ [2417/2418] Built Wheel (14s)
+info: Wheel.lean:3:0: 'Wheel.Config.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:4:0: 'Wheel.OddRing.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:5:0: 'Wheel.Config.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:6:0: 'Wheel.Config.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:7:0: 'Wheel.Config.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:8:0: 'Wheel.Config.triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:9:0: 'Wheel.fractional_iff_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:10:0: 'Wheel.double_iff_no_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:11:0: 'Wheel.fractional_without_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:12:0: 'Wheel.multiple_without_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:13:0: 'Wheel.multiple_without_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:14:0: 'Wheel.multiple_with_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wheel.lean:16:0: @[reducible] def Wheel.Pt : Type :=
+EuclideanSpace ℝ (Fin 3)
+info: Wheel.lean:17:0: def Wheel.BorsukCover : Set Wheel.Pt → ℕ → ℕ → Prop :=
+fun S m k =>
+  ∃ U, (∀ (i : Fin m), U i ⊆ S ∧ Metric.diam (U i) < Metric.diam S) ∧ ∀ x ∈ S, ∃ A, k ≤ A.card ∧ ∀ i ∈ A, x ∈ U i
+info: Wheel.lean:18:0: def Wheel.borsuk : Set Wheel.Pt → ℕ → ℕ :=
+fun S k => sInf {m | Wheel.BorsukCover S m k}
+info: Wheel.lean:19:0: def Wheel.fracBorsuk : Set Wheel.Pt → ℝ :=
+fun S => sInf {r | ∃ k, 0 < k ∧ r = ↑(Wheel.borsuk S k) / ↑k}
+info: Wheel.lean:20:0: def Wheel.HasTetrahedron : Set Wheel.Pt → Prop :=
+fun S =>
+  ∃ a ∈ S,
+    ∃ b ∈ S,
+      ∃ c ∈ S,
+        ∃ d ∈ S,
+          dist a b = Metric.diam S ∧
+            dist a c = Metric.diam S ∧
+              dist a d = Metric.diam S ∧ dist b c = Metric.diam S ∧ dist b d = Metric.diam S ∧ dist c d = Metric.diam S
+info: Wheel.lean:21:0: def Wheel.HasTriangle : Set Wheel.Pt → Prop :=
+fun S => ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, dist a b = Metric.diam S ∧ dist b c = Metric.diam S ∧ dist c a = Metric.diam S
+info: Wheel.lean:22:0: Wheel.fractional_iff_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) :
+  Wheel.fracBorsuk S = 4 ↔ Wheel.HasTetrahedron S
+info: Wheel.lean:23:0: Wheel.double_iff_no_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) :
+  Wheel.BorsukCover S 7 2 ↔ ¬Wheel.HasTetrahedron S
+info: Wheel.lean:24:0: Wheel.fractional_without_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : ¬Wheel.HasTetrahedron S) : Wheel.fracBorsuk S ≤ 7 / 2
+info: Wheel.lean:25:0: Wheel.multiple_without_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : ¬Wheel.HasTetrahedron S) (k : ℕ) : Wheel.borsuk S k ≤ (7 * k + 1) / 2
+info: Wheel.lean:26:0: Wheel.multiple_without_triangle {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) (ht : ¬Wheel.HasTriangle S)
+  (k : ℕ) : Wheel.borsuk S k ≤ (19 * k + 5) / 6
+info: Wheel.lean:27:0: Wheel.multiple_with_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : Wheel.HasTetrahedron S) (k : ℕ) : Wheel.borsuk S k = 4 * k
+Build completed successfully (2418 jobs).

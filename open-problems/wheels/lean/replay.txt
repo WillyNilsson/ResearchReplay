@@ -1,0 +1,108 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Wheel/Imports.lean
+Checking Wheel/Cone.lean
+Checking Wheel/Det.lean
+Checking Wheel/Bits.lean
+Checking Wheel/BitSign.lean
+Checking Wheel/Apart.lean
+Checking Wheel/Fan.lean
+Checking Wheel/Config.lean
+Checking Wheel/General.lean
+Checking Wheel/OddRing.lean
+Checking Wheel/Exterior.lean
+Checking Wheel/Cover.lean
+Checking Wheel/Walk.lean
+Checking Wheel/Orth.lean
+Checking Wheel/Triangle.lean
+Checking Wheel/Short.lean
+Checking Wheel/Template.lean
+Checking Wheel/Modulo.lean
+Checking Wheel/Row1.lean
+Checking Wheel/Row2.lean
+Checking Wheel/Row3.lean
+Checking Wheel/Row4.lean
+Checking Wheel/Row5.lean
+Checking Wheel/Row6.lean
+Checking Wheel/Reduction.lean
+Checking Wheel/TriCover.lean
+Checking Wheel/Finite.lean
+Checking Wheel/Sets.lean
+Checking Wheel/Main.lean
+Checking Wheel.lean
+'Wheel.Config.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.OddRing.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Config.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Config.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Config.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Config.triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.fractional_iff_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.double_iff_no_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.fractional_without_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.multiple_without_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.multiple_without_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.multiple_with_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Wheel.Pt : Type :=
+EuclideanSpace ℝ (Fin 3)
+def Wheel.BorsukCover : Set Wheel.Pt → ℕ → ℕ → Prop :=
+fun S m k =>
+  ∃ U, (∀ (i : Fin m), U i ⊆ S ∧ Metric.diam (U i) < Metric.diam S) ∧ ∀ x ∈ S, ∃ A, k ≤ A.card ∧ ∀ i ∈ A, x ∈ U i
+def Wheel.borsuk : Set Wheel.Pt → ℕ → ℕ :=
+fun S k => sInf {m | Wheel.BorsukCover S m k}
+def Wheel.fracBorsuk : Set Wheel.Pt → ℝ :=
+fun S => sInf {r | ∃ k, 0 < k ∧ r = ↑(Wheel.borsuk S k) / ↑k}
+def Wheel.HasTetrahedron : Set Wheel.Pt → Prop :=
+fun S =>
+  ∃ a ∈ S,
+    ∃ b ∈ S,
+      ∃ c ∈ S,
+        ∃ d ∈ S,
+          dist a b = Metric.diam S ∧
+            dist a c = Metric.diam S ∧
+              dist a d = Metric.diam S ∧ dist b c = Metric.diam S ∧ dist b d = Metric.diam S ∧ dist c d = Metric.diam S
+def Wheel.HasTriangle : Set Wheel.Pt → Prop :=
+fun S => ∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, dist a b = Metric.diam S ∧ dist b c = Metric.diam S ∧ dist c a = Metric.diam S
+Wheel.fractional_iff_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) :
+  Wheel.fracBorsuk S = 4 ↔ Wheel.HasTetrahedron S
+Wheel.double_iff_no_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) :
+  Wheel.BorsukCover S 7 2 ↔ ¬Wheel.HasTetrahedron S
+Wheel.fractional_without_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : ¬Wheel.HasTetrahedron S) : Wheel.fracBorsuk S ≤ 7 / 2
+Wheel.multiple_without_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : ¬Wheel.HasTetrahedron S) (k : ℕ) : Wheel.borsuk S k ≤ (7 * k + 1) / 2
+Wheel.multiple_without_triangle {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S) (ht : ¬Wheel.HasTriangle S)
+  (k : ℕ) : Wheel.borsuk S k ≤ (19 * k + 5) / 6
+Wheel.multiple_with_tetrahedron {S : Set Wheel.Pt} (hS : S.Finite) (hd : 0 < Metric.diam S)
+  (ht : Wheel.HasTetrahedron S) (k : ℕ) : Wheel.borsuk S k = 4 * k
+Replaying project declarations using the Lean kernel.
+replaying Wheel.Template
+replaying Wheel.BitSign
+replaying Wheel.TriCover
+replaying Wheel.Cover
+replaying Wheel.Bits
+replaying Wheel.Row3
+replaying Wheel.Row1
+replaying Wheel.Main
+replaying Wheel.Walk
+replaying Wheel.Apart
+replaying Wheel.Cone
+replaying Wheel.Row6
+replaying Wheel.Triangle
+replaying Wheel.Config
+replaying Wheel.Fan
+replaying Wheel.Reduction
+replaying Wheel.Sets
+replaying Wheel.Modulo
+replaying Wheel.General
+replaying Wheel.Row5
+replaying Wheel.Short
+replaying Wheel.Det
+replaying Wheel.Row4
+replaying Wheel.Imports
+replaying Wheel.Exterior
+replaying Wheel.Orth
+replaying Wheel.Finite
+replaying Wheel.OddRing
+replaying Wheel.Row2
+replaying Wheel
+All 30 local modules built and replayed.
+Theorem dependency audit passed.
