@@ -1,4 +1,6 @@
-# A sharp embedding of c₀ with a separable bidual
+# Universal embeddings and separable duals
+
+## Problem 27 and its Lean proof
 
 [Paper](paths.pdf) · [LaTeX](paths.tex) · [Lean project and instructions](lean/) · [Kernel replay](lean/replay.txt)
 
@@ -15,3 +17,19 @@ Here d is the usual supremum distance and d′ is distance in the image. The fac
 The published questions also appear in [Baudier, Lancien, Motakis and Schlumprecht, Problem 5.15](https://arxiv.org/abs/2004.04806v1) and the broader [Braga, Lancien, Petitjean and Procházka, Problem 1.1](https://arxiv.org/abs/1909.12132v1). See [Sarı](https://arxiv.org/abs/2608.04117v2) for the related question concerning a separable dual target. His sign test inspires our lower bound. A separable dual and a target with separable bidual impose different requirements.
 
 The proof of the main result in paths.pdf stands alone. To rebuild the PDF, run `pdflatex -halt-on-error paths.tex` three times.
+
+## Three related manuscripts
+
+| Draft | Question | Scope |
+|---|---|---|
+| [Sharp metric universality with finitely many separable duals](metrics.pdf) · [TeX](metrics.tex) | Can one target work for **every** separable metric space while the first n duals are separable? | Yes, for any fixed finite n. The optimal universal coarse Lipschitz distortion is n + 1, or n + 2 if the target must itself be a dual. The paper also treats general changes of metric, including cases where an infimum is unattained. |
+| [Sharp embeddings of c₀ with finitely many separable duals](duals.pdf) · [TeX](duals.tex) | What happens when only c₀ or its integer grid needs to embed? | A separate construction based on tail suprema. The constants for c₀ improve on the universal ones for odd n. It also treats concave changes of distance. |
+| [Sharp universal embeddings into a separable dual](gauges.pdf) · [TeX](gauges.tex) | Can the embedding into a separable dual be made linear on the corresponding Lipschitz-free space? | Yes, under the paper's assumptions on the change of distance. For all countable uniformly discrete spaces a common target works with optimal distortion two. |
+
+For a separable bidual the largest exponent α such that **every** separable metric with distances raised to α embeds isometrically is log(2)/log(6), about 0.387. For a separable dual target, the exponent is 1/2, even for the linear version in the third paper. These are different target classes.
+
+The four manuscripts share results and techniques. They should not be counted as four independent solutions of Problem 27. The three extensions are written proofs. The Lean project checks the separate proof in [paths.pdf](paths.pdf), with its own guide to the exact declarations. Each manuscript can be compiled with three pdfLaTeX passes.
+
+### Literature
+
+[Sarı, Remark 9](https://arxiv.org/abs/2608.04117v2) gives an earlier universal bound arbitrarily close to four for the free spaces of uniformly discrete separable spaces, and his obstruction gives a lower bound of two. [Baudier and Lancien, §4.5](https://arxiv.org/abs/2512.00817v1) discuss the free spaces for gauges, their Schur and Radon–Nikodým properties and a possible application to Problem 10. Our third companion treats that class directly. A different construction is needed for Problem 10. Some searches of recent preprints were limited by index coverage and availability.
