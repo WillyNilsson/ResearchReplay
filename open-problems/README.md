@@ -15,6 +15,8 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | Baudier–Lancien, Problem 27 and variants for c₀ | [Sharp embeddings of c₀ with finitely many separable duals](universal/duals.pdf) | Written proof using tail suprema. Prescribing an odd number of separable duals is cheaper for c₀ than for all separable metrics. [Files](universal/) |
 | Lipschitz-free spaces and [Sarı, Remark 9](https://arxiv.org/abs/2608.04117v2) | [Sharp universal embeddings into a separable dual](universal/gauges.pdf) | Written proof including the linear version. The universal square-root case is isometric. [Files](universal/) |
 | [Haller, §3, item 3](https://arxiv.org/abs/2609.16230v1) | [The size of finite Lipschitz-free models](cardinal/cardinal.pdf) | Sharp growth on a logarithmic scale. The Lean upper bound is unconditional. The main formal lower bound takes three estimates from Xie as hypotheses. The paper also gives an independent Gaussian bound. [Files](cardinal/) |
+| [Baudier and Lancien, Problem 24](https://arxiv.org/abs/2512.00817v1), p. 222 | [No coarse embedding from Lₚ to ℓₚ for p > 2](lp/lebesgue.pdf) | Lean covers the negative answer on the real unit interval, the mixed obstruction and uniform collapse. The sharp sphere coefficient one is proved in prose. [Files](lp/) |
+| Radius growth versus expansion for function-space targets | [Sharp growth bounds for embeddings into Lq](growth/growth.pdf) | Written proof of a trade-off with matching examples. A finite-dimensional logarithmic gap remains at α = 2/q. [Files](growth/) |
 
 ### Large-scale geometry and groups
 
@@ -48,6 +50,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 |---|---|---|
 | Hardy–Littlewood maximal operators | [Weak maximal inequalities on cubes, power sums and nearly Euclidean balls](maximal/maximal.pdf) | Lean checks qualitative unboundedness from failure of negative type. The Euclidean problem and prior cube exponent are credited separately. [Files](maximal/) |
 | Geometric case of [Erdős Problem 120](https://www.erdosproblems.com/120) | [Long missed blocks at every geometric ratio](orbits/orbits.pdf) | Quantitative and perturbation results in prose. [Zhang](https://doi.org/10.5281/zenodo.23305280) already treated simultaneous avoidance. The general similarity question remains open here. [Files](orbits/) |
+| [Bukh, §7](https://arxiv.org/abs/math/0703856v2), tree avoidance and a dilation formula | [Avoiding labelled trees at one scale and at several scales](bukh/trees.pdf) | Written arguments and two exact rational tests. A positive result for supersaturability and a counterexample to the proposed maximum. [Files](bukh/) |
 
 ### Discrete and convex geometry
 

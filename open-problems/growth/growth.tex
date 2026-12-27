@@ -1,0 +1,603 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Sharp growth bounds for embeddings into Lq},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Growth of coarse embeddings}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\st}{\mathsf s}
+\newcommand{\wk}{\mathsf w}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\limu}{\lim_{i\to\U}}
+\newcommand{\limv}{\lim_{j\to\V}}
+\newcommand{\weak}{\mathrm{w}}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} NONLINEAR GEOMETRY OF BANACH SPACES\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Sharp growth bounds for embeddings into $L_q$\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+How slowly can images of balls grow under a coarse embedding from $L_p$ to $L_q$?
+For $2<p\le q<\infty$ the least power is $(p-2)/(q-2)$.
+If the expansion at distance $t$ is also required to be $O(t^\gamma)$, the least power
+becomes $(p-2)/(q-2/\gamma)$, with existence exactly for $p/q\le\gamma\le 1$.
+We prove necessity by smoothing at dyadic scales and construct matching maps by
+sampling scalar functions with a Poisson process.
+The argument gives a stronger restriction when the target is the sequence space
+$\ell_q$. We also obtain sharp dimension bounds for snowflakes of finite-dimensional
+$\ell_p$ below exponent $p/q$, except for a logarithmic gap at $2/q$.
+
+\section{Two ways to measure growth}
+Write $L_p=L_p[0,1]$ over the reals. For a map $f$ of normed spaces, put
+\[
+ R_f(t)=\sup_{\n x\le t}\n{f(x)-f(0)},\qquad
+ \omega_f(t)=\sup_{\n{x-y}\le t}\n{f(x)-f(y)},\qquad
+ \sigma_f(t)=\inf_{\n{x-y}=t}\n{f(x)-f(y)} .
+\]
+A coarse embedding satisfies $\omega_f(t)<\infty$ for every $t>0$
+and $\sigma_f(t)\to\infty$ as $t\to\infty$. Subdivision of segments then
+gives $\omega_f(t)=O(t)$ at infinity. Always $R_f\le\omega_f$.
+The distinction is that $R_f$ measures growth from a fixed center,
+whereas $\omega_f$ allows the center to vary.
+
+\begin{thm}\label{main}
+Let $2<p<\infty$, $2\le q<\infty$ and $0<\beta\le\gamma\le1$.
+For $X=L_p$ or $X=\ell_p$, there exists a coarse embedding
+$f:X\to L_q$ such that
+\begin{equation}\label{upper}
+ R_f(t)=O(t^\beta),\qquad \omega_f(t)=O(t^\gamma)
+ \qquad(t\to\infty)
+\end{equation}
+if and only if
+\begin{equation}\label{condition}
+ \boxed{\displaystyle \beta\left(q-\frac{2}{\gamma}\right)\ge p-2.}
+\end{equation}
+Necessity only requires \eqref{upper} and $\sigma_f(T)>2\omega_f(s)$ for some
+$s,T>0$. When equality holds in \eqref{condition}, neither bound in
+\eqref{upper} can be replaced by little-oh. The examples can be taken to be
+uniform embeddings as well.
+\end{thm}
+
+The condition forces $q\ge p$ and $\gamma\ge p/q$.
+For example, for maps $L_3\to L_6$, linear expansion permits growth of order
+$t^{1/4}$ from the origin. At this minimum, $\omega_f(t)$ must grow linearly
+by subadditivity. At the other endpoint, the smallest possible expansion
+power $1/2$ forces the same power $1/2$ from the origin.
+
+\begin{cor}\label{atomic}
+Let $2<p<\infty$ and $2\le q<\infty$. If $f:L_p\to\ell_q$ satisfies
+$\sigma_f(T)>2\omega_f(s)$ for some $s,T>0$ and
+$\omega_f(t)=O(t^\gamma)$ at infinity for $0<\gamma\le1$, then
+\begin{equation}\label{atomic-bound}
+ p\le4-\frac{4}{q\gamma}.
+\end{equation}
+The inequality is strict for $\omega_f(t)=o(t^\gamma)$.
+In particular, for $2<p<4$, any coarse embedding would require
+$\gamma\ge4/(q(4-p))>p/q$. For $p\ge4$ even the linear bound is impossible.
+\end{cor}
+
+This corollary applies also to $\ell_p(\ell_2)$ as source.
+It makes no existence assertion in the range left by \eqref{atomic-bound}.
+The proof combines the growth bound with the method of interleaved columns from
+the companion paper \cite{columns} on Baudier and Lancien's Problem~24 \cite{BL}.
+We include the argument needed here. In the case $p=q>2$ it rules out every
+coarse embedding $L_p\to\ell_p$.
+
+\paragraph{Related work.}
+The isometric $p/q$-snowflake embedding of $L_p$ in $L_q$ for $p<q$
+is due to Mendel and Naor \cite[Remark~5.10]{MN}.
+Naor's metric $X_q$ inequality \cite[Theorem~3]{N}, following Naor and
+Schechtman \cite{NS}, gives the upper limit $p/q$ on a bi-Lipschitz
+snowflake exponent when $2<p<q$.
+Li \cite[Theorems~1 and~3]{Li} has recently excluded every smaller exponent,
+including for $\ell_p\to L_q$, and quantified the equal-exponent case on grids.
+Our necessity argument starts from Li's directional averaging and scalar power
+estimate \cite[Lemma~5]{Li} and the derivative method in \cite{Li2}.
+Summing separate bounds for differences of smoothings gives control for maps
+with two independent growth bounds and only one separated sphere.
+Section~\ref{finite} gives the resulting finite-dimensional estimates.
+
+In what follows, implicit constants in $\lesssim$ and $\asymp$ are independent
+of dimension and scale. Dependence on fixed exponents is allowed.
+
+\section{Smoothing at several scales}\label{smooth}
+Let $m\ge1$ be a power of two, $k\ge1$, and
+$V=(\Z/(4m)\Z)^k$ with the maximum of the cycle distances.
+For $F:V\to L_q(\Omega,\mu)$ write
+\[
+ A_h=\max_{d_\infty(x,y)\le h}\n{F(x)-F(y)}_q,\qquad
+ L(F)=\left(\sum_{i=1}^k\E_{x\in V}
+       \n{F(x+2me_i)-F(x)}_q^q\right)^{1/q}.
+\]
+\begin{lem}\label{dyadic}
+For $2\le q<\infty$,
+\begin{equation}\label{estimate}
+ L(F)\le 2 k^{1/q} A_1+
+ C_q m^{2/q}
+ \sum_{\substack{1\le h\le m\\ h\ \mathrm{dyadic}}}h^{-2/q} A_h .
+\end{equation}
+If at least a fraction $\eta$ of all $(x,i)$ have half-turn distance
+at least $D$ in the image, the same statement holds with
+$\eta^{1/q}k^{1/q}(D-2A_1)_+$ on the left and just the sum term on the right.
+\end{lem}
+
+\begin{proof}
+Extend $F$ to $\T=(\R/(4m)\Z)^k$ by taking the floor in each coordinate.
+The normalized continuous average of its half-turn increments agrees with
+the discrete one. Set $\phi(t)=2\sin^2(\pi t)$ on $[0,1]$ and zero elsewhere.
+Write
+\[
+ P_h F(x)=\int_{[0,1]^k} F(x+hu)\prod_j\phi(u_j)\,du.
+\]
+At integer $h$ the difference from $F(x)$ has norm at most $A_h$.
+All the differentiated functions below are finite linear combinations
+of representatives of the grid values, with continuously differentiable
+coefficients.
+
+Under this product law the functions $-\phi'(u_i)/\phi(u_i)$ are orthogonal,
+have mean zero and have second moment $4\pi^2$.
+Differentiating the convolution density, we get $\partial_iP_h F(x)$
+by pairing $F(x+hu)-F(x)$ with this function and dividing by $h$.
+Bessel's inequality at each output coordinate, followed by Jensen's
+inequality for the power $q/2$, gives
+\[
+ \left\|\left(\sum_i|\partial_iP_h F(x)|^2\right)^{1/2}\right\|_q
+ \le 2\pi A_h/h .
+\]
+For $h<m$ let $G_h=P_h F-P_{2h} F$, and put $G_m=P_m F-F(0)$.
+Since $A_{2h}\le2A_h$, each $G=G_h$ satisfies
+\[
+ \n{G(x)}_q\lesssim A_h,\qquad
+ \left\|\left(\sum_i|\partial_iG(x)|^2\right)^{1/2}\right\|_q
+ \lesssim A_h/h .
+\]
+Here the final term uses $A_{2m}\le2A_m$.
+For $H=\operatorname{sgn}(G)|G|^{q/2}$ the chain rule and H\"older's inequality yield
+\[
+ \sum_i\n{\partial_iH(x)}_2^2\lesssim_q A_h^q/h^2.
+\]
+For $q=2$ this follows directly from the gradient estimate.
+Integrate along a half-turn, use Cauchy--Schwarz and average over $x$.
+Translation invariance gives
+\[
+ \sum_i\E_x \n{H(x+2me_i)-H(x)}_2^2
+ \lesssim_q m^2 A_h^q/h^2 .
+\]
+The scalar inequality
+$|a-b|^q\le 2^{q-2}|\operatorname{sgn}(a)|a|^{q/2}-
+\operatorname{sgn}(b)|b|^{q/2}|^2$
+follows from superadditivity on the positive half-line and convexity
+across zero. It gives $L(G_h)\lesssim_q (m/h)^{2/q}A_h$, where the
+same symbol $L$ uses normalized continuous averages on $\T$.
+Summing by Minkowski proves the estimate for $P_1F-F(0)$.
+The error at either endpoint from replacing $F$ by $P_1F$ is at most
+$A_1$. On the specified fraction of pairs the smoothed distances
+are at least $(D-2A_1)_+$. This proves both assertions.
+\end{proof}
+
+\subsection{The lower bound on growth}
+Here is a useful consequence of Lemma~\ref{dyadic}.
+Suppose that, for arbitrarily large $k$, maps on the above tori with
+$m\asymp k^{1/p}$ satisfy
+\begin{equation}\label{tor-assume}
+ A_h\le C\min\{h^\gamma,m^\beta\},\qquad 1\le h\le m,
+\end{equation}
+and that for some fixed $\eta,\delta>0$ the half-turn increments are
+at least $2A_1+\delta$ on a fraction $\eta$ of all pairs.
+Here $\beta,\gamma>0$ may have either order.
+Then
+\[
+ m^{(p-2)/q}\lesssim \sum_{h\ \mathrm{dyadic},\ 1\le h\le m}
+                  h^{-2/q}A_h ,
+\]
+where the constant can also depend on the comparison between $m$ and
+$k^{1/p}$, $\eta$ and $\delta$. For $\gamma\le 2/q$ the sum is at most
+$O(1+\log m)$, which is impossible. Otherwise for any $a,b>0$,
+\begin{equation}\label{geometric}
+ \sum_{j\in\Z}2^{-2j/q}\min(a\,2^{j\gamma}, b)
+ \lesssim_{q,\gamma} a^{2/(q\gamma)} b^{1-2/(q\gamma)} .
+\end{equation}
+This follows by summing two geometric series on opposite sides of
+$2^j=(b/a)^{1/\gamma}$.
+Taking $a=C$ and $b=Cm^\beta$ proves \eqref{condition}.
+At equality we cannot replace $b$ by $o(m^\beta)$.
+Nor can the bound by $Ch^\gamma$ be $o(h^\gamma)$ uniformly in $m$.
+Indeed, for each $\eps>0$ the sum over $h<h_\eps$ is bounded independently
+of $m$, and the remaining sum admits \eqref{geometric} with $a=\eps$.
+
+To prove necessity in Theorem~\ref{main}, rescale the input so that $s=1$.
+Use $k$ disjoint unit vectors spanning $\ell_p^k$ in $X$.
+Take $m$ the least power of two at least $\max(1,Tk^{1/p})$.
+On a cycle of length $4m$, let $b$ increase linearly from 0 to $T$ on
+$[0,m]$, remain at $T$ on $[m,2m]$, decrease linearly to zero on
+$[2m,3m]$, and vanish on $[3m,4m]$. The map
+\[
+ x\longmapsto (b(x_1),\ldots,b(x_k))
+\]
+is $1$-Lipschitz from $V$ and has range in the ball of radius $m$.
+For half the pairs $(x,i)$, a half-turn in coordinate $i$ has length
+exactly $T$ in $X$. Composition with $f$ gives
+$A_h\le\min(\omega_f(h),2R_f(m))$, so the preceding argument applies,
+including the little-oh conclusions.
+
+\section{Maps attaining the bounds}\label{attain}
+The identity suffices when $p=q$. We assume $2<p<q$.
+We first construct a map of one ball onto a subset of a sphere.
+The two terms on the right in \eqref{ball} arise from the high moment
+and the second moment of the same family of scalar functions.
+
+\begin{prop}\label{ball-prop}
+For $R,M>0$ there is a map $g:B_{L_p}(0,R)\to L_q$ with
+$\n{g(x)}_q=1$ on the closed ball, such that for $\delta=\n{x-y}_p$,
+\begin{equation}\label{ball}
+ \min(M^q,\delta^p)\ \lesssim\
+ M^q\n{g(x)-g(y)}_q^q
+ \ \lesssim\
+ \min\left\{M^q,\delta^p+
+ \left(\frac{R^{p-2}}{M^{q-2}}\right)^{q/2}\delta^q\right\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Choose an even Lipschitz function $\psi:\R\to[0,1]$ which vanishes for
+$|u|\le1/16$ and equals 1 for $|u|\ge1/8$. Write
+\[
+ \chi(u)=\tfrac14\psi(u)(\cos u,\sin u).
+\]
+On $[0,1]\times 2^\Z$ put measure $\nu(dz,\{a\})=a^p\,dz$.
+For $x,y$ in the ball define
+\[
+ h(z,a)=\abs{\chi(x(z)/a)-\chi(y(z)/a)}_2^2,\qquad
+ r=q/2 ,
+\]
+where $\abs{\cdot}_2$ is the Euclidean norm. We use
+\begin{equation}\label{mom}
+ 0\le h\le1,\qquad
+ \int h^r\,d\nu\asymp \delta^p,\qquad
+ \int h\,d\nu\lesssim R^{p-2}\delta^2 .
+\end{equation}
+In fact, for $d=|x(z)-y(z)|$ and $b=\max(|x(z)|,|y(z)|)$,
+$h^{1/2}\lesssim \min(1,d/a)$ and $h=0$ if $a\ge16b$.
+Summing at scales below and above $d$ gives
+$\sum_a a^p h^r\lesssim d^p$ since $q>p$.
+If $d>0$, choose $a$ with $d\le a\le2d$. One argument has
+modulus at least $1/4$ and the angle between the two directions
+lies in $[1/2,1]$. Projection perpendicular to the other direction
+gives $h^{1/2}\ge\sin(1/2)/4$.
+For the last bound, $\sum_a a^p h\lesssim d^2 b^{p-2}$
+by summing up to $16b$ and using $p>2$.
+Integration and H\"older's inequality give \eqref{mom}.
+
+Sample a Poisson point process $\Pi$ of intensity $\lambda=M^{-q}\nu$.
+Assign independent standard two-dimensional Gaussian vectors $G_w$
+to its points $w=(z,a)$ and choose an independent uniform angle
+$\theta\in[0,2\pi]$. Define
+\[
+ g(x)=c_q\cos\left(\theta+
+  \sum_{w=(z,a)\in\Pi}\langle G_w,\chi(x(z)/a)\rangle\right),
+ \qquad c_q=\big(\E|\cos\theta|^q\big)^{-1/q}.
+\]
+This construction is made on a common probability space for all $x$.
+It suffices to take independent Poisson counts of means $M^{-q}a^p$
+at the countably many levels and independent uniform locations with
+the indicated marks. These random variables can all be sampled on the
+Lebesgue unit interval, for instance by splitting the binary digits
+into disjoint infinite sequences and using inverse distribution
+functions. For each fixed $x$, the region where the summand can be
+nonzero has intensity at most $C_p M^{-q}\n{x}_p^p$. Thus the sum is
+almost surely finite. Changing a representative of $x$ has no effect
+almost surely. The angle gives $\n{g(x)}_q=1$.
+
+Given $\Pi$, the difference of the phases is a centered Gaussian of
+variance $S=\sum_{w\in\Pi}h(w)$. The conditional $q$-th moment of the
+difference of cosines is comparable to $\min(1,S)^r$.
+For the upper bound use Lipschitz continuity and boundedness of cosine.
+For the lower bound average the squared difference first in $\theta$
+and then in the Gaussian marks to obtain $1-\exp(-S/2)$, and use Jensen.
+
+Since $h\le1$, we have
+$\min(1,S)^r\ge 1-\exp(-\sum_{w\in\Pi} h(w)^r)$.
+Conditioning on the count in the finite-intensity support of $h$ yields
+\[
+ \E\min(1,S)^r
+ \ \ge\ 1-\exp\left(-\int(1-e^{-h^r})\,d\lambda\right)
+ \ \gtrsim\ \min(1,M^{-q}\delta^p).
+\]
+For the upper bound put $A=\int h\,d\lambda$, $B=\int h^r\,d\lambda$.
+The same conditioning gives
+\[
+ \E S^r=\int h(w)\,\E(S+h(w))^{r-1}\,d\lambda(w)
+ \lesssim_r B+A(\E S^r)^{1-1/r}.
+\]
+Indeed, write $S^r=\sum_{w\in\Pi}h(w)S^{r-1}$, use exchangeability
+given the count and shift the Poisson summation index by one.
+All these moments are finite by the boundedness and support of $h$.
+Consequently $\E S^r\lesssim_r B+A^r$.
+Substituting \eqref{mom} and multiplying by $M^q$ proves \eqref{ball}.
+\end{proof}
+
+\subsection{Combining the balls}
+Assume \eqref{condition}. Since $\gamma\ge p/q$, we can reduce
+$\beta$ to $\min(\beta,p/q)$ and retain the condition. In this
+subsection $\beta$ denotes this reduced value. Put
+\[
+ b=\frac{p-2}{q-2}\le\beta\le\frac pq,\qquad
+ \kappa=\frac{\beta(q-2)-(p-2)}{2}\ge0 .
+\]
+In Proposition~\ref{ball-prop} take $R\ge1$ and $M=R^\beta$.
+The resulting map $g_R$ satisfies
+\[
+ c\min\{R^\beta,\delta^{p/q}\}
+ \le R^\beta\n{g_R(x)-g_R(y)}_q
+ \le C\big(\delta^{p/q}+\min(R^\beta,R^{-\kappa}\delta)\big).
+\]
+For $\delta\ge1$ the last minimum is bounded by
+$\delta^{\beta/(\beta+\kappa)}\le\delta^\gamma$, by interpolation and
+\eqref{condition}. For $\delta\le1$ it is at most $\delta$.
+
+Take the continuous piecewise linear partition of unity $(u_j)_{j\ge0}$
+on $[0,\infty)$ with nodes $2^j$ and values
+$u_j(2^i)=1_{\{i=j\}}$. Use constant values on $[0,1]$.
+For $R_j=2^{j+1}$ put
+\[
+ f(x)=\bigoplus_{j\ge0}u_j(\n{x}_p)R_j^\beta g_{R_j}(x)
+\]
+in the $\ell_q$-sum of copies of $L_q$, using zero outside the
+corresponding ball. This sum embeds isometrically into $L_q$ by
+rescaling on disjoint subintervals.
+At most two summands are active per point, and
+$\n{f(x)}_q\lesssim\max(1,\n{x}_p)^\beta$.
+In comparing two points, the change in each weight, including $R_j^\beta$,
+costs at most $C\min(R_j^\beta,R_j^{\beta-1}\delta)$.
+This estimate also covers a point outside the ball.
+The cost is $O(\delta)$ for $\delta\le1$ and $O(\delta^\beta)$ for
+$\delta\ge1$. Together with the estimates for $g_R$ it proves
+\[
+ \n{f(x)-f(y)}_q\lesssim
+ \begin{cases}
+  \delta^{p/q}&\delta\le1,\\
+  \delta^\gamma&\delta\ge1 .
+ \end{cases}
+\]
+
+Suppose $\n{x}_p\ge\n{y}_p$, and choose $j$ with $u_j(\n{x}_p)\ge1/2$.
+Both points belong to the ball of radius $R_j$, and
+$R_j\asymp\max(1,\n{x}_p)$. For unit vectors $v,w$ and $a,d\ge0$,
+$a\n{v-w}\le\n{av-dw}+|a-d|\le2\n{av-dw}$.
+Using this inequality in the chosen summand gives
+\[
+ \n{f(x)-f(y)}_q\gtrsim
+ \min\{\max(1,\n{x}_p)^\beta,\delta^{p/q}\}
+ \ \gtrsim\ \min(\delta^\beta,\delta^{p/q}).
+\]
+This proves both uniform and coarse embeddability.
+The restriction to a subspace spanned by disjoint unit vectors handles
+$\ell_p$. The proof of Theorem~\ref{main} is complete.
+
+\subsection{A consequence for individual balls}
+Fix $2<p\le q$ and let $b=(p-2)/(q-2)$.
+For a sufficiently large fixed $T=T(p,q)$, consider maps on the radius
+$R$ ball of $L_p$ with $\omega_f(1)\le1$ and $\sigma_f(T)\ge3$,
+using pairs in that ball. The least possible image diameter in $L_q$
+is of order $R^b$ as $R\to\infty$.
+Indeed, for the lower bound in Section~\ref{smooth} take
+$k=\lfloor(R/T)^p\rfloor$ and $m\asymp R$. We have
+$A_h\le h$ by subdivision inside the ball.
+Equation~\eqref{geometric} with $\gamma=1$ gives the lower bound on
+the diameter, and restricting the constructed map with $\beta=b$
+after constant rescaling gives the upper bound.
+The upper bound holds, up to constants, in $\ell_q$ on \emph{every finite
+subset} of the ball. Choose the initial separation with slack, then
+approximate finitely many $L_q$ values by simple functions on a common
+finite partition and rescale. The lower bound already uses a finite grid.
+Thus any stronger obstruction for the infinite domain must use more
+than the image diameter and distances on one finite configuration.
+
+\section{An additional restriction for sequence spaces}
+We prove Corollary~\ref{atomic} in the space
+$X=\ell_p(\ell_2)$. This space embeds linearly and isometrically into
+$L_p$ by using independent standard Gaussian variables on each of
+countably many disjoint subintervals with normalized measure.
+Scale each row to give its unit vectors ambient norm one.
+Finite sums on a row have the Gaussian law scaled by the Euclidean
+norm of their coefficients, and disjoint rows combine by the $p$-norm.
+
+\begin{lem}[Column estimate, cf.\ \cite{columns}]\label{column}
+Fix a free ultrafilter $\U$ on $\N$. For a bounded
+$B:\N^d\to\ell_q$, write $\mathcal V$ for the ordered iterated limit
+along $\U$ with index 1 outermost. Write $c$ for the coordinatewise
+$\mathcal V$-limit. For any partition $\mathcal P$ of the $d$ positions,
+\[
+ 2\lim_{\mathcal V}\n{B(u)-c}_q^q\le
+ \sum_{S\in\mathcal P}
+ \sup_{u_j=v_j\ (j\notin S)}\n{B(u)-B(v)}_q^q .
+\]
+\end{lem}
+
+\begin{proof}
+A bounded sequence $(z_n)$ with coordinatewise $\U$-limit $z$ in
+$\ell_q$ satisfies
+\[
+ \lim_{\U}\n{z_n-w}_q^q=\lim_{\U}\n{z_n-z}_q^q+\n{z-w}_q^q.
+\]
+Finite truncation gives membership of $z$ in $\ell_q$. For finitely
+supported $w-z$ the equality follows by cancellation. Approximation
+proves it for arbitrary $w$.
+Let $B_j$ denote the coordinatewise limit over all indices after $j$,
+and $\alpha_j=\lim_\mathcal V\n{B_j-B_{j-1}}_q^q$.
+Iterating the equality with comparator $c$ gives
+$\lim_\mathcal V\n{B-c}_q^q=\sum_j\alpha_j$.
+For one set $S$, use paired indices in order. Outside $S$ take a
+single common index. Inside $S$ take two successive independent
+$\U$-limits. Both marginals retain the prescribed order.
+The limiting $q$-th power distance between the two $B_j$ values
+dominates that for $B_{j-1}$ by lower semicontinuity at a common
+step. At a paired step it increases by $2\alpha_j$, by two applications
+of the equality with the earlier indices fixed. Summation gives the claim.
+\end{proof}
+
+Rescale as before to $s=1$, and take a dyadic $m$ between
+$20Tk^{1/p}$ and $40Tk^{1/p}$ for large $k$.
+Put $L=3m^2$ and let
+\[
+ b_j=\lambda\max\{0,\min(1,j/m^2,3-j/m^2)\}\qquad(j\in\Z),
+ \qquad \n b_2=T/\sqrt 2.
+\]
+The plateau gives $\lambda\le T/(\sqrt2 m)$.
+For each row $i$ and $1\le j\le 2L$ use a label $u_{ij}\in\N$.
+Let $r$ be the cycle path used in the proof of Theorem~\ref{main},
+now with height $L$. Its increments have modulus at most $3m$ and
+are integers. Put
+\[
+ z_x(u)=\sum_{i=1}^k\sum_{j=1}^L b_j e_{i,u_{i,j+r(x_i)}} ,
+ \qquad x\in V .
+\]
+For distinct labels a unit step in the maximum cycle metric changes
+each row by at most $\sqrt{2L}\,3\lambda/m\le 6T/m$ and the whole
+vector by at most 1. Half-turns across the flat portions have row
+distance exactly $T$ by disjoint support, hence so do half the
+axis pairs.
+
+Apply Lemma~\ref{column} to $f(z_x(u))$, ordering the indices first
+by row, then by position. These functions are bounded for fixed $k$
+even with repetitions, by the triangle inequality and subdivision.
+Changing a single column of labels costs at most
+$\sqrt2\lambda k^{1/p}\le1$ in the source, also with repetitions.
+The coordinatewise center is the same for all $x$, since deleting
+unused indices leaves exactly the same ordered list in each row.
+Intersecting finitely many large sets, choose a single tuple of
+distinct labels for which $F(x)=f(z_x(u))$ lies within
+$(1+L\omega_f(1)^q)^{1/q}$ of that center for every $x$.
+This uses the fact that the labels are pairwise distinct on a
+$\mathcal V$-large set. Consequently $A_h\lesssim\min(h^\gamma,m^{2/q})$
+by subdivision of grid steps and the full modulus bound.
+Using \eqref{condition} with $\beta=2/q$ gives \eqref{atomic-bound},
+including the strict assertion.
+
+\section{Finite-dimensional snowflakes}\label{finite}
+For $0<\alpha\le1$ let $D_{p,q,\alpha}(n)$ denote the least
+bi-Lipschitz distortion, as an infimum, of
+$(\ell_p^n,\n{\cdot}_p^\alpha)$ in $L_q$.
+Thus an admissible distortion $D$ means that after rescaling, all
+image distances lie between the corresponding snowflake distances
+and $D$ times those distances.
+
+\begin{thm}\label{snow}
+Let $2<p\le q<\infty$ and $0<\alpha<p/q$. Put
+\[
+ e=\alpha\left(\frac{1}{\max(2,\alpha q)}-\frac1p\right).
+\]
+For $\alpha\ne2/q$ one has $D_{p,q,\alpha}(n)\asymp n^e$.
+At $\alpha=2/q$ the bounds are
+\[
+ \frac{n^e}{\log(2n)}\lesssim D_{p,q,\alpha}(n)\lesssim n^e .
+\]
+Each lower bound already holds on an integer grid
+$\{0,\ldots,m\}^n$ with $m\lesssim n^{1/\max(2,\alpha q)}$.
+Constants can depend on $p,q,\alpha$.
+\end{thm}
+
+\begin{proof}
+Let $m$ be dyadic and use the same path on the cycle of length $4m$,
+now with height $m$. It is integer-valued. Composing with an embedding
+of the grid gives $A_h\le D n^{\alpha/p}h^\alpha$.
+Half the axis half-turns have image distance at least $m^\alpha$.
+Lemma~\ref{dyadic} implies
+\[
+ m^\alpha\lesssim D n^{\alpha/p}
+ \left(1+n^{-1/q}m^{2/q}
+      \sum_{\substack{1\le h\le m\\h\ \mathrm{dyadic}}}h^{\alpha-2/q}\right).
+\]
+When $\alpha\ne 2/q$ take $m\asymp n^{1/\max(2,\alpha q)}$.
+The parenthesis is bounded by the geometric series estimate.
+At $\alpha=2/q$ take
+$m\asymp\max(1,\sqrt n/(\log(2n))^{q/2})$.
+The sum has order $\log(2m)$, and the same parenthesis stays bounded.
+These choices give the lower bounds.
+
+For the converse, set $u=\max(2,\alpha q)$.
+When $u=2$, the $\alpha$-snowflake of $\ell_2^n$ embeds isometrically
+in Hilbert space, and hence in $L_q$ using normalized independent
+Gaussians. For instance, for $0<\alpha<1$ the squared $L_2$ distance
+between the functions $e^{\mathrm i\langle \xi,x\rangle}-1$ and
+$e^{\mathrm i\langle \xi,y\rangle}-1$ under the measure
+$|\xi|_2^{-n-2\alpha}d\xi$ is a fixed positive multiple of
+$|x-y|_2^{2\alpha}$ by rotation and scaling. It is finite by boundedness
+at infinity and linear vanishing at zero.
+For $u=\alpha q>2$ apply the one-dimensional version separately to
+each coordinate and use the $\ell_q$-sum of the resulting $L_q$ maps.
+This realizes distance $\n{x-y}_u^\alpha$.
+In both cases comparison of the $u$-norm with the $p$-norm has cost
+$n^{\alpha(1/u-1/p)}$ after snowflaking.
+\end{proof}
+
+The theorem strengthens the quantitative conclusion in
+\cite[Theorem~3]{Li} and covers unequal exponents.
+We leave open removal of the logarithm at $\alpha=2/q$.
+
+\paragraph{Provenance.}
+This research manuscript was prepared with AI assistance in a project
+initiated by Willy Nilsson. Internal checks do not constitute independent
+journal review. We make no claim of priority. Literature searches are incomplete.
+
+\begin{thebibliography}{99}\small
+\bibitem{BL} F.~P. Baudier and G.~Lancien,
+\href{https://arxiv.org/abs/2512.00817v1}{Asymptotic and nonlinear geometries
+of Banach spaces and their interactions}, arXiv:2512.00817v1, Problem~24.
+\bibitem{Li} S.~Li,
+\href{https://hexagonmath.org/abs/2612.04560v1}{Uniqueness of snowflake
+exponents for embeddings between $L_p$ spaces}, Hexagon:2612.04560v1 (2026).
+\bibitem{Li2} S.~Li,
+\href{https://hexagonmath.org/abs/2612.04563v1}{The dimension exponent for
+snowflakes of normed spaces in $L_p$}, Hexagon:2612.04563v1 (2026).
+\bibitem{MN} M.~Mendel and A.~Naor,
+\href{https://arxiv.org/abs/math/0406349}{Euclidean quotients of finite metric spaces},
+\emph{Adv. Math.} \textbf{189} (2004), 451--494.
+\bibitem{N} A.~Naor, Discrete Riesz transforms and sharp metric $X_p$ inequalities,
+\emph{Ann. of Math.} \textbf{184} (2016), 991--1016.
+\bibitem{NS} A.~Naor and G.~Schechtman,
+\href{https://doi.org/10.1017/fmp.2016.1}{Metric $X_p$ inequalities},
+\emph{Forum Math. Pi} \textbf{4} (2016), e3.
+\bibitem{columns} \emph{No coarse embedding from $L_p$ to $\ell_p$ for $p>2$},
+companion manuscript (2026).
+\end{thebibliography}
+\end{document}
