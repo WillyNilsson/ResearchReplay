@@ -17,6 +17,9 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Haller, §3, item 3](https://arxiv.org/abs/2609.16230v1) | [The size of finite Lipschitz-free models](cardinal/cardinal.pdf) | Sharp growth on a logarithmic scale. The Lean upper bound is unconditional. The main formal lower bound takes three estimates from Xie as hypotheses. The paper also gives an independent Gaussian bound. [Files](cardinal/) |
 | [Baudier and Lancien, Problem 24](https://arxiv.org/abs/2512.00817v1), p. 222 | [No coarse embedding from Lₚ to ℓₚ for p > 2](lp/lebesgue.pdf) | Lean covers the negative answer on the real unit interval, the mixed obstruction and uniform collapse. The sharp sphere coefficient one is proved in prose. [Files](lp/) |
 | Radius growth versus expansion for function-space targets | [Sharp growth bounds for embeddings into Lq](growth/growth.pdf) | Written proof of a trade-off with matching examples. A finite-dimensional logarithmic gap remains at α = 2/q. [Files](growth/) |
+| [Baudier and Lancien, Problem 10](https://arxiv.org/abs/2512.00817v1), p. 97 | [A countable test for bounded sequences in dual spaces](collapse/collapse.pdf) | Written construction of a bounded discrete space. Its free space has the Radon–Nikodým property and cannot embed linearly into a separable dual. [Files](collapse/) |
+| [Baudier and Lancien, Problem 23](https://arxiv.org/abs/2512.00817v1), p. 219 | [Sharp distortion for finite sums of sequence spaces](mixed/mixed.pdf) | Written negative answer for coarse Lipschitz embeddings, with an exact formula for finitely many rows. [Files](mixed/) |
+| Isomorphism and embeddability in a compact family of norm codes | [Linear structure inside a single Lipschitz class](hierarchy/hierarchy.pdf) | Written complexity result. The earlier rigidity questions are credited to [OpenAI](https://doi.org/10.83295/dcdz-8kgf). [Files](hierarchy/) |
 
 ### Large-scale geometry and groups
 
@@ -32,6 +35,8 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 |---|---|---|
 | [Van den Berg, Häggström and Kahn](https://doi.org/10.1002/rsa.20102), conjecture following Theorem 3.6 | [Disjoint forward clusters in mixed percolation](bhk/mixed.pdf) | A six-vertex counterexample in Lean and an exact enumeration of 128 states. Further bounds are in prose. [Files](bhk/) |
 | [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof and an [alternative argument](relay/alternative.pdf) with numerical checks. The best general error rate remains open here. [Files](relay/) |
+| [Esperet and Stehlík](https://arxiv.org/abs/1509.07716v2), projective quadrangulations | [Odd cycle transversals above the square root](projective/width.pdf) | Counterexamples for every k ≥ 7. Lean checks the graph statements for the 48-vertex example. The embedding and infinite family are written proofs. [Files](projective/) |
+| [Nakamoto and Ozeki, Questions 16–18](https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p101.pdf) | [Small color classes on nonorientable surfaces](smallclasses/small.pdf) | Three positive and one negative conclusion, with the small-class convention explained in the guide. Lean checks the cylinder estimate under explicit hypotheses. [Files](smallclasses/) |
 
 ### Consensus times on graphs
 

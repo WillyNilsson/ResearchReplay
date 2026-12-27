@@ -1,0 +1,50 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Tubes/Core.lean
+Checking Tubes/Region.lean
+Checking Tubes/Cylinder.lean
+Checking Tubes.lean
+structure Tubes.Base (V : Type) : Type
+number of parameters: 1
+fields:
+  Tubes.Base.rim : Tubes.Ring V
+  Tubes.Base.cells : List (Tubes.Quad V)
+  Tubes.Base.chain : List (V × V)
+constructor:
+  Tubes.Base.mk {V : Type} (rim : Tubes.Ring V) (cells : List (Tubes.Quad V)) (chain : List (V × V)) : Tubes.Base V
+def Tubes.Certified : {V : Type} → Tubes.Base V → Prop :=
+fun {V} B =>
+  B.chain.length % 2 = 1 ∧
+    ∀ (F : V → V → Int),
+      (∀ (a b : V), F a b = -F b a) → Tubes.walk B.rim F = 2 * Tubes.edgeSum F B.chain + Tubes.cellSum F B.cells
+def Tubes.Colored : {V : Type} → Tubes.Base V → (V → Tubes.Color) → Prop :=
+fun {V} B col =>
+  Tubes.proper (B.rim.map col) = true ∧
+    (∀ (e : V × V), e ∈ B.chain → col e.fst ≠ col e.snd) ∧
+      ∀ (q : Tubes.Quad V), q ∈ B.cells → ∃ t, Tubes.square (col q.a) (col q.b) (col q.c) (col q.d) t
+def Tubes.Layer : Tubes.Row → Tubes.Row → Tubes.Row → Prop :=
+fun x y z =>
+  Tubes.square x.a x.b y.b y.a z.a ∧
+    Tubes.square x.b x.c y.c y.b z.b ∧
+      Tubes.square x.c x.d y.d y.c z.c ∧
+        Tubes.square x.d x.e y.e y.d z.d ∧ Tubes.square x.e x.f y.f y.e z.e ∧ Tubes.square x.f x.a y.a y.f z.f
+def Tubes.total : Tubes.Color → (Nat → Tubes.Row) → (Nat → Tubes.Row) → Nat → Nat :=
+fun k rings centers x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x with
+      | 0 => fun x => 0
+      | n.succ => fun x => x.1 + Tubes.tally k (rings n) + Tubes.tally k (centers n))
+      f
+Tubes.tube_lower_bound {V : Type} (B : Tubes.Base V) (h : Tubes.Certified B) (col : V → Tubes.Color)
+  (hc : Tubes.Colored B col) (rings centers : Nat → Tubes.Row) (start : rings 0 = B.rim.map col) (n : Nat)
+  (steps : ∀ (i : Nat), i < n → Tubes.Layer (rings i) (rings (i + 1)) (centers i)) (k : Tubes.Color) :
+  2 * n ≤ Tubes.total k rings centers n
+'Tubes.forced_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tubes.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tubes.tube_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying project declarations using the Lean kernel.
+replaying Tubes.Core
+replaying Tubes.Cylinder
+replaying Tubes.Region
+replaying Tubes
+All 4 local modules built and replayed.
+Theorem dependency audit passed.
