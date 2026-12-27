@@ -2,6 +2,8 @@
 
 Public research archive maintained for Willy Nilsson. These working papers, proofs and checks were developed with substantial AI assistance. They are open to correction and independent review. **We make no claim of priority for any result.** Literature searches are incomplete, and another proof may exist or be under review.
 
+[Public version history](HISTORY.md) · [Verification guide](VERIFICATION.md) · [Check file hashes and replay lists](audit.py) · [Earlier Borel papers](../proofatlas/borel/)
+
 ## Manuscripts
 
 ### Banach spaces and metric embeddings
@@ -75,7 +77,7 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 
 | Source question or subject | Manuscript | Evidence and scope |
 |---|---|---|
-| Brass's conjecture in [Swanepoel, Conjecture 10](https://arxiv.org/abs/1702.00066v2) | [Unit distances in normed three-space](brass/brass.pdf) | Written proof for dimension three and sufficiently large sets, using [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1). [Files](brass/) |
+| Brass's conjecture in [Swanepoel, Conjecture 10](https://arxiv.org/abs/1702.00066v2) | [Unit distances in normed three-space](brass/brass.pdf) | Lean verifies the geometric core construction assuming the exclusion from [Ziegler, Proposition 5.3](https://hexagonmath.org/abs/2612.08598v1). The extremal counts and classification in dimension three are written proofs. [Files](brass/) |
 | [Hujter and Lángi, Problems 1 and 3](https://arxiv.org/abs/1206.0892v2) | [Multiple Borsuk covers in three dimensions](wheels/wheels.pdf) | Lean checks the finite positive answer to Problem 1. The counterexamples to Problem 3 have a written proof and a finite diagnostic. [Files](wheels/) |
 | [Damian and O’Rourke (2003)](https://arxiv.org/abs/cs/0304023v2) | [Circular partitions of polygons and the tangent indisk conjecture](partitions/round.pdf) | Written proof with finite interval checks. The tangent-indisk conjecture fails. [Kish](https://hexagonmath.org/abs/2612.06099v1) already treated the unrestricted finite square. [Files](partitions/) |
 | Growth-rate question related to [Erdős Problem 706](https://erdosledger.com/problems/706) | [The exponential rate of chromatic numbers with several forbidden distances](rate/rate.pdf) | Written proof of the exponential base using an earlier lower bound. The original polynomial question was already resolved. [Files](rate/) |
