@@ -1,0 +1,314 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Reaching a boundary vertex whose increasing event occurs},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Connectivity and increasing boundary events}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hits}{\rightsquigarrow}
+\newcommand{\nhits}{\not\rightsquigarrow}
+\newcommand{\dd}{\,ds}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} ALTERNATIVE PROOF FOR INDEPENDENT EDGES\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Reaching a boundary vertex\\whose increasing event occurs\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+
+Let independent bonds determine which boundary vertices can be reached from a source. Each boundary vertex carries an increasing event of probability at least $1-\varepsilon$. Given that the source reaches the boundary, the conditional probability of reaching no vertex whose event occurs is at most
+$(4\pi^2+o(1))/\log^2(1/\varepsilon)$ as $\varepsilon\downarrow0$, uniformly in the graph and its edge probabilities.
+This proves Flammant's Conjecture~2.2. The argument also covers directed graphs.
+We integrate the logarithm of an avoidance probability over thresholds for the conditional errors. Conditional association of cluster events gives the sign of a covariance term in the second derivative as we vary the probability of one bond.
+
+
+\section{Result}
+
+Consider a finite graph with independent Bernoulli edge variables of arbitrary parameters. Edges can be undirected or directed. Write $o\hits b$ when there is an open path from a source $o$ to $b$, respecting directions, and allow paths of length zero.
+For a set $B$ of boundary vertices, write
+\[
+ C=\{o\hits B\},\qquad S=\bigcup_{b\in B}\big(\{o\hits b\}\cap E_b\big).
+\]
+We use Flammant's convention \cite[Definition 2.1]{F}. Each event $E_b$ may involve extra randomness, and the requirement is that $\Pp(E_b\mid\omega)$ have a measurable version increasing in the edge configuration $\omega$. The events may otherwise be dependent.
+
+\begin{theorem}\label{main}
+Suppose $\Pp(C)>0$, $0<\varepsilon<1$ and $\Pp(E_b)\ge 1-\varepsilon$ for each $b$.
+If $\delta=\Pp(S^c\mid C)>0$, then
+\begin{equation}\label{implicit}
+ \varepsilon\ \ge\ \delta\exp\left\{-2\sqrt{\frac{1-\delta}{\delta}}\,
+       \big(\pi-\arcsin\sqrt\delta\big)\right\}.
+\end{equation}
+In particular
+\begin{equation}\label{rate}
+ \limsup_{\varepsilon\downarrow0}
+ \ \sup_{\text{instances}}\ \delta\log^2(1/\varepsilon)\ \le\ 4\pi^2 .
+\end{equation}
+The same statements hold on countable graphs for reachability by finite paths.
+\end{theorem}
+
+For finite undirected graphs this answers \cite[Conjecture 2.2]{F}. Flammant established the outer-face planar case by a depth-first search. Badalov \cite{B} obtained the sharp bound there, with error asymptotic to $\sqrt{2\varepsilon}$, by integrating a threshold estimate and analyzing critical binary trees. Shmalo \cite{S} reports estimates for independent connections and for connections admitting short witnesses. Physics Commons \cite{PC} records further work on independent hits, separators with planar exits and bounded witnesses. The rate in \eqref{rate} leaves a gap to the tree lower bound.
+
+The question grew out of work by Kozma and Nitzan \cite{KN} on critical percolation.
+For events $E_b=\{b\hits T\}$ with a common target $T$, the joint gluing inequality of \cite[Theorem 6.1]{O} gives the stronger bound $\delta\le\varepsilon$ in the undirected setting.
+There are also comparisons for increasing functions of the cluster, as in \cite{J}. In the present question an event may depend on edges arbitrarily far outside the cluster. We use only the conditional association of cluster observables \cite{BHK} and give the necessary proof below.
+
+\section{Conditional association and varying an edge}
+
+A root may be a set $A$ of vertices. The forward cluster object of $A$ records the vertices reached from $A$ and all open edges that can be traversed from those vertices. In particular, if an edge $e$ can be traversed out of a vertex in $A$, then the indicator that $e$ is open is an increasing function of this object. The backward cluster object of $T$ is defined by reversing every direction. Order both kinds of objects by inclusion of vertices and open edges.
+
+\begin{lemma}[Avoidance association]\label{assoc}
+In a finite product graph, conditional on $A\nhits T$ of positive probability, the forward cluster object of $A$ is associated. That is, increasing functions of this object have nonnegative covariance.
+\end{lemma}
+\begin{proof}
+We recall the alternating cluster updates of \cite[Section 2.1]{BHK}, also used in \cite[Lemma 3.2]{O}. We can take all edge probabilities strictly between zero and one by continuity. In the joint law under avoidance, given the exact backward object of $T$, the forward object has its original product-graph law after deleting the vertices in that backward object. Indeed all edges entering the deleted set from outside are closed and all edges wholly outside still have their original independent laws. The same holds with the two objects interchanged, now deleting the forward object to sample the backward one. These assertions include directed edges, since each deletion fixes the frontier in the direction relevant to the other search.
+
+Starting with one fixed admissible object, alternate the conditional draws. At every update the new object, conditional on the old one, is associated by Harris's inequality. The conditional expectation of an increasing function of the new object is decreasing in the old object, by restricting a common configuration after vertex deletion. Thus the conditional covariance identity propagates association from one draw to the next.
+On the finite space of forward objects the two-step chain has the required marginal as a stationary law. From every state there is a uniform positive probability of obtaining the minimal forward object, with just $A$ and no open edges, by closing all edges on the forward draw. This common atom gives convergence to the stationary law. Association passes to the limit.
+\end{proof}
+
+Fix $A$ and list the boundary vertices as $b_1,\ldots,b_n$. Put
+$I_i=\ind_{\{A\hits b_i\}}$. For a vector $v\in[0,\infty)^n$ define
+\begin{equation}\label{tilt}
+ G=\E \exp\Big(-\sum_i v_i I_i\Big),\qquad
+ L=-\log G,\qquad
+ d\nu=G^{-1}\exp\Big(-\sum_i v_i I_i\Big)\,d\Pp .
+\end{equation}
+Attach an independent edge from $b_i$ to a new common sink with probability $1-e^{-v_i}$, for each $i$. The original configuration conditional on the root avoiding that sink has law $\nu$.
+In this conditioning the added edges do not change the root's cluster. Hence $\Cov_\nu(I_i,I_j)\ge0$.
+
+Let $p$ be the probability of a single edge $e$ that can be traversed out of $A$. For partial derivatives in $p$ hold $v$ fixed. Write
+\[
+ h=\partial_p L,\qquad \rho_i=\E_\nu I_i,\qquad \dot\rho_i=\partial_p\rho_i.
+\]
+The derivatives we need are
+\begin{align}
+ \partial_{pp} L&=h^2, & \partial_{v_i}L&=\rho_i,
+ & \partial_{v_i v_j}L&=-\Cov_\nu(I_i,I_j),\label{ders}\\
+ \partial_{v_i}h&=\dot\rho_i
+ =\frac{\Cov_\nu(I_i,\ind_{\{e\text{ open}\}})}{p(1-p)}
+ \ \ge\ 0 \quad (0<p<1).\label{mixed}
+\end{align}
+The first identity uses the affinity of $G$ at fixed $v$.
+The remaining identities follow by differentiating \eqref{tilt}. The sign in \eqref{mixed} uses Lemma~\ref{assoc}, since $e$ is available directly from the root.
+
+\section{A logarithmic comparison}
+
+Let $d_i(\omega)$ be any decreasing functions into $[0,1]$. Define
+\begin{equation}\label{defs}
+ D(\omega)=\min\big(\{1\}\cup\{d_i(\omega): I_i=1\}\big),
+ \qquad z=\E D,\qquad x_i=\E d_i .
+\end{equation}
+In particular $D$ is decreasing, even though its index set varies with $\omega$.
+
+\begin{proposition}\label{prop}
+Suppose $z>0$. Let $u$ be nonnegative and continuously differentiable on $[0,\infty)$, with $u(0)=0$, $2u'+u\ge0$, and $u,u'$ square integrable. Then
+\begin{equation}\label{comparison}
+ (-\log z)\int_0^\infty (u+2u')^2\dd\ \ge\
+ \int_0^\infty u(s)^2\Big[-\log\Pp\big(A\nhits\{b_i:x_i<ze^{-s}\}\big)\Big]\dd .
+\end{equation}
+The integrand is taken as zero where $u=0$.
+\end{proposition}
+
+The reachability events on the right involve deterministic subsets of vertices. The thresholds depend on $z$, the unknown mean on the left. This dependence will cancel a term in the curvature calculation.
+
+\begin{proof}
+First suppose the $d_i$ are bounded below by a positive constant. Put
+\[
+ w=u^2,\qquad J=\int_0^\infty (u+2u')^2\dd,
+ \qquad a_i=\log(z/x_i).
+\]
+For a fixed $\theta>0$ take $v_i(s)=\theta(a_i-s)_+$, and define $L$ by \eqref{tilt} at these values. We prove
+\begin{equation}\label{F}
+ F=J\log z+\int_0^\infty w(s)L(s)\dd\ \le\ 0.
+\end{equation}
+All $v_i$ vanish above a finite common cutoff. We can therefore work with integrals of $L$ on a bounded interval throughout this argument.
+
+We prove \eqref{F} by exploring from the root. When no unexamined edge leads out of the known reached set, all $I_i$ are fixed. Every reached $b_i$ has $d_i\ge D$ pointwise under this conditioning. Thus $x_i\ge z$ for these vertices, $L=0$ and \eqref{F} holds. At an intermediate stage the reached set is the root set $A$, and the unexamined edges form a product graph. Restrictions of the functions $d_i$ remain decreasing. Choose one edge available from $A$ to a vertex outside it. Its two outcomes delete the edge and, if open, enlarge the reached set. Reachability in the remaining graph is then exactly reachability from the resulting set. Previously exposed open edges join vertices already in this set.
+
+Vary the chosen edge probability $p$ between zero and one. The means $x_i$ and $z$ in \eqref{defs} are positive affine functions with nonpositive slopes, since $d_i$ and $D$ are decreasing. We show
+\begin{equation}\label{curv}
+ (z^2 F')'\ \ge\ 0 \qquad (0<p<1),
+\end{equation}
+where primes on $F,z,x_i$ refer to $p$. This implies $F(p)\le\max(F(0),F(1))$, for instance by using a coordinate whose derivative is $1/z^2$. The exploration therefore proves \eqref{F} by induction on the number of unexamined edges.
+
+\smallskip
+\noindent\textit{The curvature calculation.}
+Set
+\[
+ d=-z'/z,\qquad d_i^*=-x_i'/x_i,\qquad
+ y_i=a_i'=d_i^*-d .
+\]
+Here $d,d_i^*\ge0$, $d'=d^2$ and $y_i'=2dy_i+y_i^2$.
+At a given $s$ all sums marked with a star run over $i$ with $a_i>s$. Under the law $\nu$ at $v(s)$ put
+\[
+ N=\theta\sum_i^* I_i,\qquad
+ Y=\theta\sum_i^* y_i I_i,\qquad
+ Z=\theta\sum_i^* y_i^2 I_i,\qquad B(s)=\E_\nu Z.
+\]
+Away from the thresholds, the total $p$ derivative of $L$ is $h+\E_\nu Y$. Equations \eqref{ders}--\eqref{mixed} give
+\begin{align}
+ F''-2dF'={}& Jd^2+
+ \int_0^\infty w\left[
+ h^2-2dh+2\theta\sum_i^* \dot\rho_i y_i
+       +B-\Var_\nu Y\right]\dd \notag\\
+ &\qquad + \sum_{i:a_i>0}\theta w(a_i)\rho_i(a_i)y_i^2 .\label{second}
+\end{align}
+Indeed $(\log z)''-2d(\log z)'=d^2$.
+The endpoint terms in \eqref{second} come from differentiating the integrals of $\theta w\rho_i y_i$ on $0<s<a_i$. This computation is valid also at coincident thresholds. For clarity, $h$ and the $\rho_i$ are continuous in $(p,s)$ and locally Lipschitz in $p$ uniformly on the bounded integration interval, by \eqref{tilt} and positivity of $G$. At each fixed $p$ they are differentiable along the parameter curve for all but finitely many $s$. Thus the first differentiation under the integral, and the differentiation of the integrands in the second step, use dominated convergence. Each moving endpoint contributes separately by continuity, and a crossing of zero contributes nothing since $w(0)=0$.
+
+Between thresholds, $\partial_s B=\Cov_\nu(Z,N)$. This follows by differentiating the tilt with $\partial_s v_i=-\theta$ for active indices. At a positive threshold $a_i$, $B$ has a downward jump of $\theta\rho_i(a_i)y_i^2$, with contributions added at ties. Integration by parts gives
+\[
+ \sum_{i:a_i>0}\theta w(a_i)\rho_i(a_i)y_i^2
+  =\int_0^\infty \big(w' B+w\Cov_\nu(Z,N)\big)\dd .
+\]
+Here $w'$ denotes the derivative in $s$. Two useful signs are
+\begin{align*}
+ w+w' &= u(u+2u')\ge 0,\\
+ \Cov_\nu(Z,N)-\Var_\nu Y
+ &=\theta^2\sum_{i<j:\,a_i,a_j>s}
+       (y_i-y_j)^2\Cov_\nu(I_i,I_j)\ge0.
+\end{align*}
+The second sign uses avoidance association. For the mixed term, \eqref{mixed} and $y_i\ge-d$ give
+\[
+ 2\theta\sum_i^*\dot\rho_i y_i
+ \ \ge\ -2d\theta\sum_i^*\dot\rho_i=2d\,\partial_s h
+\]
+away from the thresholds. The function $h$ is continuous across them.
+Consequently \eqref{second}, followed by another integration by parts, yields
+\begin{align*}
+ F''-2dF'&\ge Jd^2+\int_0^\infty w(h^2-2dh+2d\,\partial_s h)\dd\\
+ &=Jd^2+\int_0^\infty \big(wh^2-2d(w+w')h\big)\dd\\
+ &=\int_0^\infty \big(uh-d(u+2u')\big)^2\dd\ \ge\ 0 .
+\end{align*}
+This proves \eqref{curv} since $z'=-dz$.
+
+\smallskip
+Finally, let $\theta\uparrow\infty$ in \eqref{F}. For each $s$ the quantity $G$ decreases to the probability of avoiding all vertices with $a_i>s$. Monotone convergence proves \eqref{comparison} for positive errors.
+For general errors use $d_i^{(\eta)}=(d_i+\eta)/(1+\eta)$ and let $\eta\downarrow0$. This replaces $x_i,z$ by $(x_i+\eta)/(1+\eta),(z+\eta)/(1+\eta)$ respectively. For every $s\ge0$ the threshold sets increase to the required set, proving the result.
+\end{proof}
+
+\section{An explicit error bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First take the finite case. Use the root $\{o\}$ and set
+$d_i(\omega)=\Pp(E_{b_i}^c\mid\omega)$ on the support of the edge law. These functions are decreasing and $x_i\le\varepsilon$.
+One can extend them off the support by projecting deterministic coordinates to their given values.
+For every configuration, the conditional failure probability $\Pp(S^c\mid\omega)$ is at most the minimum $D(\omega)$ in \eqref{defs}. Equality would be attained by realizing all errors as $\{U\le d_i(\omega)\}$ with a single common independent uniform variable $U$ on $[0,1]$.
+This comparison avoids any assumption on joint conditional probabilities.
+Writing $r=\Pp(C)$ gives
+\begin{equation}\label{zr}
+ 1-r+r\delta=\Pp(S^c)\le z .
+\end{equation}
+In particular $\delta\le z$. For $z\le\varepsilon$ the desired inequality follows immediately. Otherwise let
+\[
+ R=\log(z/\varepsilon)>0,\qquad
+ k>0,\quad \frac\pi2<kR<\pi,\qquad 2k\cot(kR)=-1.
+\]
+There is a unique such $k$ since $R=(\pi-\arctan(2k))/k$ decreases strictly from infinity to zero.
+Use the weight
+\[
+ u(s)=
+ \begin{cases}
+  \sin(ks), & 0\le s\le R,\\
+  \sin(kR)\exp((R-s)/2), & s>R .
+ \end{cases}
+\]
+The two pieces match with their derivatives. On $(0,R]$ the inequality $1+2k\cot(ks)\ge0$ holds, and $u+2u'=0$ to the right of $R$.
+Integration by parts using $u''=-k^2u$ on $(0,R)$ and $2u'(R)=-u(R)$ gives
+\[
+ \int_0^\infty(u+2u')^2\dd=(1+4k^2)\int_0^R u^2\dd .
+\]
+For $s<R$ the deterministic target set in \eqref{comparison} contains all boundary vertices. Thus $r<1$ and
+\[
+ z\le(1-r)^\lambda\le 1-\lambda r,\qquad
+ \lambda=\frac{1}{1+4k^2}.
+\]
+It follows from \eqref{zr} that $\delta\le1-\lambda$. Hence $\delta<1$ and
+$k\ge\tfrac12\sqrt{\delta/(1-\delta)}$. Monotonicity of the expression for $R$ now gives
+\[
+ \log(\delta/\varepsilon)\le R
+ \le 2\sqrt{\frac{1-\delta}{\delta}}\big(\pi-\arcsin\sqrt\delta\big),
+\]
+as claimed. The right-hand side of \eqref{implicit} is strictly increasing from zero to one as $\delta$ ranges from zero to one. In particular $\delta\to0$ uniformly, and
+\[
+ \sqrt\delta\log(1/\varepsilon)
+ \le \sqrt\delta\log(1/\delta)+2\pi
+\]
+proves \eqref{rate}.
+
+For a countable graph, exhaust the vertices and edges by finite subgraphs containing $o$, taking the corresponding increasing boundary sets. Use the original events $E_b$. Their conditional probabilities given the retained edge configurations are increasing by integration over the independent remaining edges. The events $C$ and $S$ in the finite subgraphs increase to the full events, since paths are finite. Passing to the limit proves the countable case.
+\end{proof}
+
+\paragraph{Provenance.}
+This research draft was developed with AI assistance in a project initiated by
+Willy Nilsson. It has not undergone independent journal review or formal verification. We make no claim of priority. Literature searches are incomplete.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+
+\bibitem{B}
+E.~Badalov.
+\emph{The sharp conditional error for outer-face planar percolation relays}.
+2026. \href{https://doi.org/10.6084/m9.figshare.35203975}{doi:10.6084/m9.figshare.35203975}.
+
+\bibitem{BHK}
+J.~van den Berg, O.~H\"aggstr\"om and J.~Kahn.
+Some conditional correlation inequalities for percolation and related processes.
+\emph{Random Structures \& Algorithms} \textbf{29} (2006), 417--435.
+\href{https://doi.org/10.1002/rsa.20102}{doi:10.1002/rsa.20102}.
+
+\bibitem{F}
+L.~Flammant.
+\emph{A finite-graph conjecture related to $\theta(p_c)=0$ for Bernoulli bond percolation on $\mathbb Z^d$}.
+2026. \href{https://arxiv.org/abs/2609.03492v2}{arXiv:2609.03492v2}.
+
+\bibitem{J}
+J.~Jorritsma.
+\emph{Exploration-based proof of the Kozma--Nitzan inequality}.
+2026. \href{https://arxiv.org/abs/2612.12949v1}{arXiv:2612.12949v1}.
+
+\bibitem{KN}
+G.~Kozma and S.~Nitzan.
+\emph{A reduction of the $\theta(p_c)=0$ problem to a conjectured inequality}.
+2024. \href{https://arxiv.org/abs/2401.12397}{arXiv:2401.12397}.
+
+\bibitem{O}
+OpenAI.
+\emph{No percolation at criticality on quasi-transitive graphs}.
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/No-percolation-at-criticality-on-quasi-transitive-graphs-September-24-2026}{24 September 2026}.
+
+\bibitem{PC}
+H.-M.~Yu (proposer). \emph{A uniform bound on missed boundary events in bond percolation}.
+\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/}{Physics Commons PC-90611}, 2026. Contributions by J.~Damb\"ock \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5871}{\#5871}, Y.~S.~Abylkairov \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5479}{\#5479} and D.~Titov \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5228}{\#5228}.
+
+\bibitem{S}
+Y.~Shmalo.
+\emph{Independent and Short-Path Bounds for Flammant's Boundary Connectivity Conjecture}.
+2026. \href{https://doi.org/10.5281/zenodo.25481735}{doi:10.5281/zenodo.25481735}.
+
+\end{thebibliography}
+\end{document}

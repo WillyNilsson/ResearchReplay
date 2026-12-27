@@ -4,10 +4,27 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 
 ## Manuscripts
 
-| Question and source | Manuscript | Evidence and scope |
+### Banach spaces and metric embeddings
+
+| Source question or subject | Manuscript | Evidence and scope |
 |---|---|---|
-| Baudier and Lancien, [Problem 27](https://arxiv.org/abs/2512.00817v1), p. 256 | [A sharp coarse embedding of c₀ into a space with separable bidual](universal/paths.pdf) | [Lean](universal/lean/) proves existence at every distance and sharp coarse distortion three. |
-| Kalton, [Problems 6.1 and 6.2](https://doi.org/10.1093/qmath/ham018) and [Baudier, Schlumprecht and Zsák, Problem A](https://arxiv.org/abs/2309.11391v1) | [Stable metrics at arbitrary density and weak compactness](kalton/stable.pdf) | [Lean](kalton/) proves the arbitrary-density reflexive theorem, sharpness and optimal controls. The extension to relatively weakly compact sets is in prose. [Li](https://hexagonmath.org/abs/2612.09246v1) also has the separable result and sharp constant. |
+| Baudier and Lancien, [Problem 27](https://arxiv.org/abs/2512.00817v1), p. 256 | [A sharp coarse embedding of c₀ into a space with separable bidual](universal/paths.pdf) | Lean proves existence at every distance and sharp coarse distortion three. [Files](universal/) |
+| Kalton, [Problems 6.1 and 6.2](https://doi.org/10.1093/qmath/ham018) and [Baudier, Schlumprecht and Zsák, Problem A](https://arxiv.org/abs/2309.11391v1) | [Stable metrics at arbitrary density and weak compactness](kalton/stable.pdf) | Lean covers the arbitrary-density reflexive theorem, sharpness and optimal controls. The extension to relatively weakly compact sets is in prose. [Li](https://hexagonmath.org/abs/2612.09246v1) also has the separable result and sharp constant. [Files](kalton/) |
+| Kalton's question in [Rosendal, Question 1](https://arxiv.org/abs/1610.01070v1) and Baudier–Lancien, Problem 1 | [Coarse and uniform embeddability differ for Banach spaces](coarse/coarse.pdf) | Lean verifies a counterexample to the coarse-to-uniform implication and a single target for every separable metric source. [Files](coarse/) |
+
+### Large-scale geometry and groups
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| [Dranishnikov and Sapir, Question 1.8](https://arxiv.org/abs/1008.3868v4) and [Bedwell, Problem 8.6](https://arxiv.org/abs/1404.0421) | [Exponential controlled dimension growth](control/diameter.pdf) | Two Lean-checked constructions of groups with prescribed growth and oscillation. The guide separates consequences of earlier work. [Files](control/) |
+| [Dranishnikov and Sapir, Question 3.9](https://arxiv.org/abs/1008.3868v4) | [Polylogarithmic dimension of integer lattices at fixed scale](lattice/lattice.pdf) | Lean covers the coloring estimates and small ranks. Two subquestions answered. Boundedness in all ranks remains open here. [Files](lattice/) |
+
+### Probability, graphs and percolation
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| [Van den Berg, Häggström and Kahn](https://doi.org/10.1002/rsa.20102), conjecture following Theorem 3.6 | [Disjoint forward clusters in mixed percolation](bhk/mixed.pdf) | A six-vertex counterexample in Lean and an exact enumeration of 128 states. Further bounds are in prose. [Files](bhk/) |
+| [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof and an [alternative argument](relay/alternative.pdf) with numerical checks. The best general error rate remains open here. [Files](relay/) |
 
 ## Which numbering system?
 

@@ -1,0 +1,311 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Disjoint forward clusters in mixed percolation},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Disjoint forward clusters in mixed percolation}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\newtheorem{thm}{Theorem}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{lem}[thm]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} PROBABILITY ON FINITE GRAPHS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Disjoint forward clusters in mixed percolation\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+Van den Berg, H\"aggstr\"om and Kahn conjectured that their conditional association theorem for two disjoint forward clusters extends to mixed graphs. Two transitively oriented triangles joined by one undirected bridge disprove this. We give a sharp correction by weighting closed edges between the clusters, and a sharp covariance bound for functions measured after deleting the interior undirected edges. For each fixed edge probability in $(0,1)$, even on simple planar bipartite graphs of arbitrarily large girth, the signed covariance of two indicator functions can approach its smallest possible value $-1/4$.
+
+\section{Two triangles}
+
+Each edge of a finite graph is independently open with probability $p$. A path respects the orientations on all directed edges and may traverse an undirected edge in either direction. Let $C_s$ consist of all edges on open paths starting from $s$, and let $V(C_s)$ be the set of vertices incident to these edges. For distinct $s,t$ put
+\[
+ Q=\{V(C_s)\cap V(C_t)=\varnothing\}.
+\]
+In a fully directed graph, van den Berg, H\"aggstr\"om and Kahn \cite[Theorem 3.6]{BHK} prove
+\begin{equation}\label{aim}
+ \Cov(f,g\mid Q)\ge0
+\end{equation}
+for functions of $(C_s,C_t)$ each increasing in $C_s$ and decreasing in $C_t$. On page 434 they conjecture that \eqref{aim} continues to hold if undirected edges are allowed. The corresponding passage in the preprint is just after Theorem 3.4.
+
+\begin{thm}\label{counter}
+Inequality \eqref{aim} fails on a simple outerplanar graph of maximum degree three with six vertices, seven edges, exactly one undirected edge, and $p=9/10$.
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,>=Stealth,thick,
+  point/.style={draw=navy,fill=white,circle,minimum size=6.5mm,inner sep=0pt},
+  arr/.style={->,draw=navy,line width=.9pt}]
+\node[point] (s) at (-2,1) {$s$};
+\node[point] (a) at (-2,-1) {$a$};
+\node[point] (u) at (-1,0) {$u$};
+\node[point] (t) at (2,1) {$t$};
+\node[point] (b) at (2,-1) {$b$};
+\node[point] (v) at (1,0) {$v$};
+\draw[arr] (s)--node[above right] {$X$} (u);
+\draw[arr] (s)--(a);
+\draw[arr] (u)--(a);
+\draw[arr] (t)--node[above left] {$Y$} (v);
+\draw[arr] (t)--(b);
+\draw[arr] (v)--(b);
+\draw[teal,line width=1.4pt] (u)--node[above,font=\small\sffamily] {undirected} (v);
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Let $X,Y$ be the opening indicators of $s\to u,t\to v$, respectively. Each records membership of that edge in the corresponding root cluster. Set $f=X$ and $g=1-Y$. These have the required monotonicities.
+If $X=Y=0$ the two clusters are disjoint. If $X=Y=1$ they meet exactly when $uv$ is open. If $X=1,Y=0$ they meet exactly when all three of $uv$, $v\to b$ and $t\to b$ are open. In that case the common vertex is $b$. The remaining case follows by symmetry.
+
+Thus the matrix of joint masses $\PP(X=i,Y=j,Q)$, with rows and columns in the order $0,1$, is
+\[
+ M=
+ \begin{pmatrix}
+ (1-p)^2 & p(1-p)(1-p^3)\\
+ p(1-p)(1-p^3)&p^2(1-p)
+ \end{pmatrix}.
+\]
+The conditional covariance of $X,Y$ equals $\det M/\PP(Q)^2$. Its sign is that of $(1-p)-(1-p^3)^2$, which is positive at $p=9/10$ since $0.1>0.271^2$. Therefore
+\[
+ \Cov(f,g\mid Q)=-\frac{\det M}{\PP(Q)^2}=-\frac{2151279}{195384484}<0 .
+ \qedhere
+\]
+\end{proof}
+
+Neither source has incoming edges. Consequently adjoining an isolated source to its own vertex set would leave $Q$ unchanged. The example concerns two forward clusters. It leaves intact the separate association result in \cite[Theorem 3.2]{BHK} for one forward cluster conditioned to avoid a fixed set.
+
+\section{Arbitrary edge probability and sharp limiting violation}
+
+\begin{thm}
+Fix $0<p<1$ and any finite girth requirement. Among simple planar bipartite mixed graphs satisfying that requirement, with common opening probability $p$, the infimum of $\Cov(f,g\mid Q)$ for indicator functions with the prescribed monotonicities is $-1/4$.
+\end{thm}
+\begin{proof}
+Choose an even integer $L\ge2$ large enough that $2L$ meets the girth requirement. In the drawing replace each of $s\to u,t\to v$ by $m$ internally disjoint paths of length $L$ directed the same way. Replace each of the other five edges by $2m$ such paths, keeping their directed or undirected nature. Every interior vertex is new, with different paths sharing only their prescribed endpoints. The bundles fit along the edges of the drawing, giving a simple planar graph. All original vertices can take the same color in a bipartition. Each cycle uses at least two entire paths.
+
+Let $X,Y$ now indicate the existence of an open directed path within the respective first two bundles. These are increasing functions of the individual forward clusters. We can use the same four cases as before, calling a bundle open when it has an open path. Indeed, an intersection inside a directed path implies that both searches reached its initial vertex. An intersection inside an undirected path from opposite ends requires that whole path to be open. Thus partially opened paths introduce no additional intersections.
+
+Write $r=(1-p^L)^m$, the probability that a first bundle fails. Each other bundle fails with probability $r^2$, independently across bundles. The four masses now form the matrix
+\[
+ M_m=
+ \begin{pmatrix}
+ r^2 & r(1-r)\big(1-(1-r^2)^3\big)\\
+ r(1-r)\big(1-(1-r^2)^3\big)&(1-r)^2r^2
+ \end{pmatrix}.
+\]
+As $m\to\infty$, $r^{-2}M_m$ tends to the identity matrix. After conditioning on $Q$ the two diagonal masses therefore tend to $1/2$ each. It follows that $\Cov(X,1-Y\mid Q)\to-1/4$. The variance bound $1/4$ for indicators and Cauchy--Schwarz give the matching lower bound.
+\end{proof}
+
+\section{A sharp correction on every mixed graph}
+
+Let $G$ be a finite loopless mixed graph. Allow independent, possibly unequal opening probabilities $p_e\in(0,1)$, and put $q_e=1-p_e$. We keep $s\ne t$ and the event $Q$ from Section~1. Write $E_*$ for the set of undirected edges incident to neither source. When $A=C_s$ and $B=C_t$ are disjoint at their vertices, put
+\[
+  J(A,B)=\{e\in E_*:\text{one end lies in }V(A)
+                  \text{ and the other in }V(B)\}.
+\]
+All these edges have to be closed. An empty product below equals one.
+
+\begin{thm}\label{repair}
+On $Q$, multiply the probability of each configuration by
+\[
+                      \prod_{e\in J(C_s,C_t)} c_e
+\]
+and renormalize. If $0\le c_e\le q_e$ for every $e\in E_*$, inequality \eqref{aim} holds under this new law for all functions with the prescribed monotonicities. In particular \eqref{aim} holds without reweighting if every undirected edge touches at least one source.
+
+The bound on each factor is sharp. For every $p\in(0,1)$ and $c>1-p$ there is a graph with one undirected edge, of opening probability $p$, for which the weight $c$ on that crossing violates \eqref{aim}.
+\end{thm}
+
+The theorem holds with either convention for isolated roots. If roots are always included, use the vertex sets $V_s(A)=V(A)\cup\{s\}$ and $V_t(B)=V(B)\cup\{t\}$ in the definition of $Q$. This does not change $J$ on its domain.
+
+\subsection{The cost of sharing a closed edge}
+
+Form a graph $G_s$ by deleting all arcs out of $t$ and all undirected edges incident to $t$. Incoming arcs into $t$ are retained. Write $\mu_s$ for the law of the forward edge cluster at $s$ in $G_s$. Define $G_t,\mu_t$ symmetrically. A pair $(A,B)$ is called compatible if the two vertex sets in the convention in use are disjoint.
+
+\begin{lem}\label{identity}
+For compatible $(A,B)$,
+\begin{equation}\label{factor}
+ \PP(C_s=A,C_t=B)
+   =c_0\,\mu_s(A)\mu_t(B)
+       \prod_{e\in J(A,B)} q_e^{-1},
+ \qquad
+ c_0=\prod_{\substack{e\text{ undirected}\\\text{joining }s,t}}q_e.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+First record every open arc with reachable tail and every open undirected edge with a reachable endpoint. This record is obtained by allowing walks in the definition of the cluster. A search from a source always inspects edges at that source, even if its record is empty. A feasible record fixes exactly the edge states inspected at its reached vertices. No other states are constrained, since a new reached vertex would need a first open step leaving the reached set.
+
+On $Q$ no open undirected edge incident to $t$ can be traversed from $s$, since that edge would belong to both records. Nor can an arc out of $t$ be traversed from $s$. Thus the two searches can use their respective reduced graphs. Conversely, prescribe compatible records on those graphs and close every undirected edge joining $s$ and $t$. No search can acquire another edge when the omitted edges are restored. To check this for the $s$-search, if $t$ has been reached then the $t$-record must be empty and its outgoing edges are closed. If an undirected edge from $t$ to a reached vertex other than $s$ were open, the $t$-record would contain that vertex. Interchanging $s,t$ gives the other assertion.
+
+A directed edge is inspected by at most one of the reduced searches. An undirected edge incident to exactly one source is inspected only by its own source's search. The remaining doubly inspected edges are precisely those in $J(A,B)$, and both records prescribe that they be closed. Multiplying the two separate probabilities pays $q_e$ twice there. Removing the extra factors gives \eqref{factor}.
+
+If paths are required to be simple, project each record to the edges lying on simple open paths from its source. This depends only on that record. Its set of incident vertices is unchanged, since each reached vertex other than the source can be reached by a simple path and the graph is loopless. The compatibility constraint and the factors in \eqref{factor} depend only on these vertex sets. Summing the identity over both fibers proves it also for these projected clusters.
+\end{proof}
+
+\subsection{Independent searches with avoidance}
+
+Call a law \emph{associated} for an order if any two increasing real functions have nonnegative covariance. We use the order of inclusion in the first edge set and reverse inclusion in the second.
+
+\begin{lem}\label{couple}
+Start with independent searches of laws $\mu_s,\mu_t$. Restrict to compatible pairs, multiply their masses by $\prod_{e\in J(A,B)}h_e$ with $0\le h_e\le1$, and normalize. The resulting pair is associated for the indicated order.
+\end{lem}
+
+\begin{proof}
+It suffices by continuity to consider $0<h_e<1$. Given $B$, let $U$ be the vertex set it forbids to the first search. If $s\in U$, its only possible first edge set is empty under the incident-vertex convention. This case is outside the support if roots are always included.
+
+Otherwise augment $G_s$ as follows, using one common graph for every choice of $B$. For each $e=\{v,w\}\in E_*$ add two private sinks, one for each order of the two ends. Add an arc from $v$ to the sink labeled $(e,v,w)$ of opening probability $1-h_e$, and the analogous arc from $w$ to its own sink. All these arcs are independent of one another and of the old graph. Forbid the first search to reach $U$ or any sink $(e,v,w)$ with $w\in U$. The new arcs cannot change which original vertices are reachable. Given a first cluster avoiding $U$, the probability of also avoiding the forbidden sinks is exactly $\prod_{e\in J(A,B)} h_e$. We have thus realized the conditional law of $A$ given $B$.
+
+By the one-forward-cluster assertion of \cite[Theorem~3.2]{BHK}, this conditional law is associated under inclusion. Moreover it is stochastically decreasing as $B$ increases. Indeed the forbidden set grows, and the extra avoidance is a decreasing event of the augmented cluster. By association, conditioning further on it can only decrease the expectation of an increasing function. The possible change to a point mass at the empty set respects this order as well. The symmetric statement holds when updating $B$ given $A$.
+
+Starting from the empty pair, alternately resample one coordinate from its conditional law given the other. Each update preserves association. For instance, conditional on $B$ the two test functions have nonnegative covariance. Their conditional means are increasing for the reversed order on $B$, by stochastic monotonicity and the prescribed monotonicity of the functions themselves. The covariance decomposition gives the result. For the other update, association also holds in the reverse order, by negating both functions.
+
+The pair law of the lemma is stationary for each update. On the finite support the chain of full sweeps is irreducible and aperiodic. Any pair can pass through the empty pair, which has a positive self-transition, and each target pair can be produced from the empty pair. Thus the association inequalities pass to the stationary law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{repair}]
+Apply \eqref{factor} and Lemma~\ref{couple} with $h_e=c_e/q_e$. For sharpness return to the two triangles. Give $uv$ probability $p$, take the four directed edges into $a,b$ to have common probability $d$ and take $X,Y$ to have any fixed probabilities strictly between zero and one. The crossing occurs exactly when $X=Y=1$ on $Q$. The sign of the reweighted determinant is the sign of
+\[
+                         c(1-p)-(1-pd^2)^2.
+\]
+If $c>1-p$, this is positive for $d$ sufficiently close to one. Hence $X$ and $1-Y$ have negative covariance.
+\end{proof}
+
+\section{How far can the unweighted law fall below zero?}
+
+For each $e\in E_*$ let $x_e$ be the unique root in $(0,1)$ of
+\[
+           (1-q_e)x_e^2=q_e(1-x_e),\qquad
+           X_*=\prod_{e\in E_*}x_e,\quad Q_*=\prod_{e\in E_*}q_e.
+\]
+We use the original law conditioned on $Q$ throughout this section.
+
+\begin{thm}\label{bound}
+For all $[0,1]$-valued functions $f,g$ with the prescribed monotonicities,
+\begin{equation}\label{lower}
+               \Cov(f,g\mid Q)\ \ge\ -\frac14+
+                          \frac{X_*}{2(1+X_*)}.
+\end{equation}
+For any nonempty finite list of interior undirected edge probabilities, simple mixed graphs with just those undirected edges can approach
+\begin{equation}\label{upper}
+                           -\frac14+\frac{\sqrt{Q_*}}{2(1+\sqrt{Q_*})}.
+\end{equation}
+In particular the first-order term above $-1/4$ in \eqref{lower} is sharp as all the listed $q_e$ tend to zero with the length of the list fixed.
+\end{thm}
+
+\begin{proof}
+Compare with independent reduced searches conditioned to be compatible, as in Lemma~\ref{couple} with $h_e=1$, but change the closing probability of each interior undirected edge to $x_e$. The comparison law is associated. By \eqref{factor}, up to a common scalar the original masses relative to the comparison masses have the following factors for $e\in E_*$. Write $q=q_e$ and $x=x_e$.
+\[
+\begin{array}{lc}
+\toprule
+\text{state in the two searches} & \text{factor}\\
+\midrule
+\text{uninspected} & 1\\
+\text{closed and inspected by just one} & q/x\\
+\text{closed and inspected by both} & q/x^2\\
+\text{open and inspected} & (1-q)/(1-x)\\
+\bottomrule
+\end{array}
+\]
+The last two factors agree. Also $q<x<\sqrt q$, as seen by evaluating the defining polynomial at the two endpoints. The ratio of largest to smallest factor is $1/x$. Thus the likelihood ratio over the entire support has maximum divided by minimum at most $1/X_*$. A projection to simple-path clusters preserves these bounds by averaging.
+
+First take indicators $f,g$, and let $P_{ij}$ be their four joint probabilities under the original conditional law. The determinant for the comparison law is nonnegative. Applying the ratio bound to the four cells gives
+\[
+         w=\sqrt{P_{00}P_{11}}\ \ge\ X_* z,\qquad
+         z=\sqrt{P_{01}P_{10}}.
+\]
+Since $w+z\le1/2$, the negative part of the covariance is at most
+\[
+              (z^2-w^2)_+\le \frac{1-X_*}{1+X_*}\,(w+z)^2 .
+\]
+This is \eqref{lower}. Integration of the indicator inequalities over levels in $[0,1]^2$ proves it for general $f,g$.
+
+For \eqref{upper}, use $s\to u,t\to v$ with common probability $1/(1+\sqrt{Q_*})$. Give each listed edge its own endpoints $u_i,v_i$ and put the undirected edge between them. Add arcs
+\[
+        u\to u_i,\quad v\to v_i,\quad u_i\to a,\quad v_i\to b,
+                      \quad s\to a,\quad t\to b,
+\]
+with the last two arcs included just once. Let the probabilities of these added arcs tend to one. In the limit, if either marked edge opens, disjointness is equivalent to all listed edges being closed. If neither opens, disjointness is automatic. Writing $p=1/(1+\sqrt{Q_*})$, the diagonal masses are both $(1-p)^2=p^2 Q_*$ and the two other masses are $p(1-p)Q_*$. Taking the first marked indicator and the complement of the second gives \eqref{upper}. All limits are valid since the limiting conditioning event has positive probability.
+
+Finally $x_e/\sqrt{q_e}\to1$ as $q_e\to0$, directly from the equation. For a fixed number of factors, both added terms in \eqref{lower} and \eqref{upper} are asymptotic to $\sqrt{Q_*}/2$.
+\end{proof}
+
+\subsection{An exact extremum for measurements made before the interior edges are opened}
+
+There is a natural class of observables for which the expression in \eqref{upper} is the exact answer at all probabilities. Close all edges of $E_*$ and compute the two forward clusters on the resulting graph. A function of these reduced observations is still a function of the actual clusters. Indeed, one can delete the specified edges from each cluster and keep the edges still accessible from its root. This operation is increasing in the original edge set.
+
+\begin{thm}\label{exact}
+If $f,g$ are $[0,1]$-valued and increasing in the signed order on these reduced observations, then
+\[
+           \Cov(f,g\mid Q)\ \ge\ -\frac14+
+                              \frac{\sqrt{Q_*}}{2(1+\sqrt{Q_*})}.
+\]
+The event $Q$ is tested on the actual graph. The infimum is exact for every list of interior undirected edge probabilities.
+\end{thm}
+\begin{proof}
+First take indicators. Fix the states $\tau\in\{0,1\}^{E_*}$ of all the interior undirected edges. Let $a_\tau,b_\tau,c_\tau,d_\tau$ be the four joint probabilities of $(f,g)$ and $Q$, in order $00,01,10,11$, conditional on those states only. Then
+\[
+                          a_\tau d_\tau\ge b_\tau c_\tau .
+\]
+Indeed apply Theorem~\ref{repair} with factors equal to the closing probabilities and let the opening probabilities on $E_*$ tend to the prescribed zeros and ones. A crossing edge on $Q$ has to be closed. Thus every weight on the limiting support equals one. The conditioning event has positive probability, since the noninterior edges may all be closed.
+
+The four masses are decreasing in $\tau$ under the coordinatewise order. To see this, fix all other states. Increasing $\tau$ cannot create disjointness and leaves both reduced observations unchanged. Expectations below are over the independent states $\tau$. The Cauchy--Schwarz inequality gives
+\[
+        (\mathbb E a_\tau)(\mathbb E d_\tau)
+                         \ge (\mathbb E\sqrt{b_\tau c_\tau})^2 .
+\]
+We may suppose $b_0c_0>0$, as otherwise one discordant cell has zero mass. Put $s=b_\tau/b_0$, $t=c_\tau/c_0$. These decreasing functions lie in $[0,1]$ and both equal one at the all-closed state, which has probability $Q_*$. Hence
+\[
+  \mathbb E\sqrt{st}\ge Q_*,
+  \qquad
+  \mathbb E\sqrt{st}\ge\mathbb E(st)\ge(\mathbb E s)(\mathbb E t)
+\]
+by positive association of product measure. Multiplying the inequalities gives
+\[
+             (\mathbb E a_\tau)(\mathbb E d_\tau)
+                    \ge Q_*\,(\mathbb E b_\tau)(\mathbb E c_\tau).
+\]
+Normalize by $\PP(Q)^2$ and apply the four-cell calculation in Theorem~\ref{bound}, now with $\sqrt{Q_*}$ in place of $X_*$. Integration over levels treats all the stated functions. The two marked indicators used in \eqref{upper}, with the second complemented, are recorded even before opening the interior edges. This proves sharpness.
+\end{proof}
+
+
+\section{Formal verification and scope}
+
+The Lean project checks the original counterexample with independent edge probabilities, including reachability, the incidence convention, the two monotonicity conditions and the conditional expectations. The declaration \texttt{BHK.counterexample} gives the strict inequality and \texttt{BHK.exact\_result} gives the rational value. More generally, if $x,y$ are the probabilities of the two marked arcs, $r$ the probability of $uv$, and $A,B$ the products of the two probabilities into $a$ and $b$ respectively, then \texttt{BHK.general\_formula} proves
+\[
+     \Cov(X,1-Y\mid Q)=
+     \frac{x(1-x)y(1-y)r\,(1-A-B+rAB)}{\PP(Q)^2}.
+\]
+For a common probability $p\in(0,1)$ this is negative precisely when $p^4+p^3+p^2-p-1>0$, as verified in \texttt{BHK.strict\_iff}. The later graph constructions, correction and bounds have written proofs. The input from \cite{BHK} is used in the correction only.
+
+\paragraph{Provenance.}
+This manuscript and the formalization were developed with AI assistance in a project initiated by Willy Nilsson. This draft has not undergone independent journal review. We make no claim of priority. Literature searches are incomplete.
+
+
+\begin{thebibliography}{1}
+\bibitem{BHK}
+J.~van den Berg, O.~H\"aggstr\"om and J.~Kahn.
+Some conditional correlation inequalities for percolation and related processes.
+\emph{Random Structures \& Algorithms} \textbf{29} (2006), 417--435.
+\href{https://doi.org/10.1002/rsa.20102}{doi:10.1002/rsa.20102}.
+\href{https://arxiv.org/abs/math/0408176}{arXiv:math/0408176}.
+\end{thebibliography}
+\end{document}

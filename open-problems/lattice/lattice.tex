@@ -1,0 +1,214 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Polylogarithmic dimension of integer lattices at fixed scale},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Integer lattices at fixed scale}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\dd}{\mathsf d}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\asdim}{asdim}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} DISCRETE GEOMETRY\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Polylogarithmic dimension of integer\\lattices at fixed scale\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+For each fixed $L$ one can color the integer lattice $\Z^k$ in $(\log(k+1))^{O_L(1)}$ colors so that all monochromatic components for steps of $\ell_1$-length at most $L$ have diameter $O(Lk^2)$. At scale two the number of colors is $O((\log k)^{\log_3 8})$. This rules out every positive power lower bound in Question~3.9 of Dranishnikov and Sapir, even at any larger fixed scale. Four colors suffice and are necessary in rank four at scale two. Our upper bound uses a family of parity tests on binary search trees. A separate cubical argument gives exact dimension in a range where the scale grows with the rank.
+
+\section{Fixed-scale dimension}
+
+Let $d_L(k)$ be the least $m$ such that $\Z^k$ can be colored with $m+1$ colors and all monochromatic $L$-components have uniformly bounded diameter. Use the $\ell_1$ metric. A component is formed by chains of points of one color, with each step of length \emph{at most} $L$. It suffices to take positive integers $k,L$.
+
+Dranishnikov and Sapir \cite[Question~3.9]{DS} ask for the growth of $f(k)=d_2(k)$. They ask in particular whether $f$ is bounded, whether $f(k)=k$ for every $k$, and whether $f(k)\ge k^\alpha$ for some $\alpha>0$. We answer the last two questions negatively. The boundedness question remains.
+
+\begin{thm}\label{main}
+Put $h=\lceil\log_2(k+1)\rceil$. For $L\ge2$,
+\begin{align}
+ d_L(k)+1&\le \min\{k+1,\exp(C L^2 2^L\log(2h))\},\label{upper}\\
+ d_2(k)+1&\le 8^{\lceil\log_3 h\rceil}\qquad(h\ge2),\label{two}
+\end{align}
+where $C$ is an absolute constant. Each bound is realized by a periodic coloring with component diameters at most $2Lk(k+1)$. Also,
+\[
+ d_L(k)< k\quad(k\ge 2^L),\qquad
+ d_2(1)=1,\quad d_2(2)=2,\quad d_2(3)=d_2(4)=3 .
+\]
+\end{thm}
+The estimates give $d_L(k)=k^{o(1)}$ even for $L\le(1-\varepsilon)\log_2\log k$ with any fixed $0<\varepsilon<1$. Remark~5.7 of \cite{DS} explains how a positive power lower bound at \emph{any} fixed scale would imply exponential dimension growth of Thompson's group $F$. Our theorem rules out that premise. It leaves the growth of $F$ itself open.
+
+\section{From the lattice to a tree}
+
+Fold each coordinate of $x\in\Z^k$ by taking its distance to $2T\Z$, where $T=L(k+1)$. Let $y_1\le\cdots\le y_k$ be the resulting integers in increasing order. Associate to $x$ the bits
+\[
+ b_i=\mathbf 1_{\{y_i\le Li\}}\quad(1\le i\le k),\qquad
+ b_0=1,\quad b_{k+1}=0 .
+\]
+Call $i$ a descent when $b_i=1$ and $b_{i+1}=0$.
+
+\begin{lem}\label{fold}
+The Hamming distance between the bit strings of two points is at most their $\ell_1$ distance. Any $L$-chain along which a given $i$ is always a descent has diameter at most $2kT$.
+\end{lem}
+\begin{proof}
+A unit coordinate step changes just one folded entry by at most one. After sorting, at most one position changes, hence at most one bit changes. Concatenation proves the first assertion.
+
+At a descent $i$, exactly $i$ coordinates fold to $[0,Li]$, and all the rest fold to $[L(i+1)+1,T]$. These alternatives are separated by more than $L$, so each coordinate keeps its alternative throughout the chain. For a low coordinate the allowed values lie in intervals about $2T\Z$ of radius $Li$, with consecutive intervals separated by at least $2L$. For a high coordinate the allowed values lie about $T+2T\Z$ in intervals of radius $T-L(i+1)-1$, whenever this alternative occurs. Again the intervals are separated by more than $L$. Thus each coordinate stays in one interval of length at most $2T$.
+\end{proof}
+
+Coloring by an arbitrary chosen descent already gives $k+1$ colors. To save colors we choose a particular descent, then assign much shorter descriptions which distinguish it only for nearby strings.
+
+Extend the string by zeros up to index $2^h$. Starting with the interval $[0,2^h]$, query the midpoint bit. Retain the right half if it is $1$, the left half otherwise. Endpoints of the retained interval always have bits $1,0$, in that order. After $h$ queries the endpoints are consecutive, so the left endpoint is a descent $i\le k$. This works for nonmonotone strings.
+
+Thus we have a complete binary tree of height $h$. Each internal node is labeled with one bit, that of the corresponding midpoint. The path from the root follows each queried bit and terminates at the leaf for the chosen descent. The depth of the root is zero. Each bit index $1,\ldots,2^h-1$ occurs at exactly one node.
+
+\begin{prop}\label{reduce}
+Suppose every binary labeling of the internal nodes is given a color in a set of size $q$ such that labelings at Hamming distance at most $L$ with different terminal leaves have different colors. Then $d_L(k)+1\le q$, with the period and diameter control of Theorem~\ref{main}.
+\end{prop}
+\begin{proof}
+Pull back the color to the lattice. Lemma~\ref{fold} forces each monochromatic $L$-chain to use one leaf, then bounds its diameter. The coloring has period $2T$ in each coordinate.
+\end{proof}
+
+\section{Parity tests}
+
+A test assigns to each depth $0,\ldots,h-1$ one of the symbols $R,S,K$.
+The root is visible. At a visible $R$-node only the child indicated by its bit is visible. At a visible node of either other type both children are visible. Descendants of invisible nodes are invisible. The test returns the sum modulo two of the bits at all visible $S$-nodes. Thus $R$ reads a bit for routing, $S$ includes it in the sum, and $K$ skips it.
+
+\begin{lem}\label{test}
+Consider a family of tests with the following property. For any at most $L$ distinct depths including a distinguished one $d$, some test assigns $S$ to $d$, $R$ to the specified earlier depths and $K$ to the specified later ones. The vector of test results is a coloring as in Proposition~\ref{reduce}.
+\end{lem}
+\begin{proof}
+Take two labelings differing in at most $L$ nodes whose search paths diverge at the node $v$ of depth $d$. We prescribe $S$ at $d$.
+
+For each changed node $w\ne v$ of depth at most $d$, the path to $w$ leaves the common path to $v$ at a strictly earlier depth. Prescribe $R$ there. For each changed node of depth greater than $d$ prescribe $K$ at its own depth. All prescriptions agree and they use at most $L$ depths.
+
+In a test satisfying them, $v$ is visible under both labelings. Every other changed node through depth $d$ is invisible under both, because routing at the specified ancestor follows the common path. All deeper changed nodes have symbol $K$. In particular no visible $R$-node has changed, so the visible sets coincide by induction on depth. Exactly one changed bit, that at $v$, contributes to the sum. The two test results differ.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{upper} and \eqref{two}]
+For general $L\ge2$ use independent random tests. At each depth independently choose $S$ with probability $1/L$ and $R,K$ each with probability $(1-1/L)/2$. The probability of meeting any fixed prescription is at least
+\[
+ \frac1L\left(\frac{1-1/L}{2}\right)^{L-1}\ge\frac{1}{eL2^{L-1}} .
+\]
+There are at most $(2h)^{2L}$ prescriptions. By the union bound, some family of at most $\lceil 3e L^2 2^{L-1}\log(2h)\rceil$ tests meets them all. This proves \eqref{upper} by Lemma~\ref{test} and Proposition~\ref{reduce}.
+
+For $L=2$ and $h\ge2$, write the depths using $\lceil\log_3 h\rceil$ ternary digits, with leading zeros. Each digit position supplies three tests. At a depth whose digit is $0,1,2$, give the tests the symbols in the corresponding row of this table.
+\[
+\begin{array}{c|ccc}
+ &1&2&3\\ \hline
+ 0&R&R&S\\
+ 1&R&S&K\\
+ 2&S&K&K
+\end{array}
+\]
+For each pair of rows in increasing order there is a column giving $(R,S)$ and one giving $(S,K)$. Use the most significant digit where the two specified depths differ. Each row also contains an $S$. This gives \eqref{two}.
+\end{proof}
+
+There is an intrinsic limit to compressing this particular choice of descent. For $L=2$ any coloring in Proposition~\ref{reduce} needs at least $h+1$ colors. Fix a labeling and take the $h$ further labelings obtained by changing one bit on its path. Every pair differs at most twice, and all $h+1$ terminal leaves are distinct. For $k=2^h-1$, even the lattice reduction realizes this example by taking $x_i=2i+1-b_i$ for $1\le i\le k$. This observation gives no growing lower bound on $d_2(k)$ because one can change the rule for choosing a descent or abandon the use of descents altogether.
+
+\section{Saving one color and the first exact values}
+
+\begin{prop}\label{save}
+If $k\ge2^L$ then $d_L(k)\le k-1$ with the diameter control in Theorem~\ref{main}.
+\end{prop}
+\begin{proof}
+Put $n=2^L$. If any bit past index $n$ is one, take the largest such index as descent and color it with its own color. This costs $k-n$ colors. Otherwise $b_{n+1}=0$, and we use a palette of $n$ colors indexed by $0,\ldots,n-1$.
+
+If $b_n=0$, search $[0,n]$ as before and color by the resulting descent. If $b_n=1$, choose descent $n$ but color by the leaf of the \emph{opposite} search on $[0,n]$, taking the opposite of the indicated direction at each query. A usual search giving this leaf would have to differ at all $L$ queried internal bits. Together with the difference at $b_n$, this costs at least $L+1$ changes. Consequently equal colors at distance at most $L$ always give the same chosen descent. Apply Lemma~\ref{fold}.
+\end{proof}
+
+Here is a complementary criterion giving equality in larger scales. For integers $s,L\ge1$ put
+\[
+ B(s,L)=\sum_{j=L+1}^{s}\binom{s}{j}
+\]
+with value zero when $s\le L$.
+
+\begin{prop}\label{lower}
+If $2k B(k,L)<2^k$, then $d_L(k)=k$. In particular this holds when $2\le L$ and $k\le L+1$.
+\end{prop}
+\begin{proof}
+Suppose there were a $k$-coloring with all component diameters bounded by $D$. Label every lattice vertex by its monochromatic $L$-component. In any unit $s$-face of the cubical grid, a color occurring with two distinct labels can occur at most $2B(s,L)$ times. Indeed, choose vertices with two different labels of this color. Any other vertex of the color, and also each of the chosen two, must be farther than $L$ from at least one of the pair. Each of the two vertices has exactly $B(s,L)$ vertices at such distances in the face.
+
+Since $B(s,L)/2^s$ is nondecreasing in $s$ by the binomial distribution, $2k B(s,L)<2^s$ for every $s\le k$. In each face some color therefore occurs with exactly one label.
+
+Give each label a representative lattice vertex from its component. Map all vertices to their representatives. Extend over unit faces in increasing dimension by placing the center of each face at the representative of a color with just one label there, then coning the already defined boundary map to that point. More explicitly, on the triangulation formed by successively coning each boundary to its center, extend affinely on each simplex. Every image simplex uses only labels from its face and at most one per color. This follows by induction since the center's color has just one label even on the whole face.
+
+The resulting continuous map $F\colon\mathbb R^k\to\mathbb R^k$ has image in a countable union of affine subspaces of dimension at most $k-1$. Yet $\|F(x)-x\|_1\le D+k$, since within a unit cube the image is in the convex hull of representatives of its vertices. For any $y\in\mathbb R^k$ the map $x\mapsto x-F(x)+y$ therefore sends the closed $\ell_1$-ball about $y$ of radius $D+k$ into itself. Brouwer's theorem gives a fixed point, proving $y$ belongs to the image of $F$. This contradicts the zero Lebesgue measure of that image. The opposite inequality follows from Lemma~\ref{fold}.
+\end{proof}
+
+For example, the binomial tail bound $2^{-k}B(k,L)\le\exp(-2(L-k/2)^2/k)$ for $L\ge k/2$ shows that $L\ge k/2+\sqrt{k\log(2k)}$ suffices for equality. Finally $d_2(k)$ is nondecreasing under coordinate inclusion. Propositions~\ref{save} and~\ref{lower} give all the exact values asserted in Theorem~\ref{main}.
+
+\section{A finite parity proof of Proposition~\ref{lower}}
+
+One can avoid the topological argument and get a finite version. Under the hypothesis of Proposition~\ref{lower}, in every $k$-coloring of $\{0,\ldots,N\}^k$ with $N\ge1$, some monochromatic $L$-component meets opposite faces in some coordinate. Here the component is formed using only points of the box.
+
+Suppose otherwise. Give each vertex $x$ a label $\lambda(x)$ equal to the first coordinate in which its component misses the upper face, numbering coordinates $0,\ldots,k-1$. Use label $k$ if the component misses none of the upper faces. Thus
+\begin{equation}\label{wall}
+ x_i=0\ \Longrightarrow\ \lambda(x)\le i,\qquad
+ x_i=N\ \Longrightarrow\ \lambda(x)\ne i .
+\end{equation}
+For each nonempty face of each unit cube, including the cube itself, choose a vertex whose color occurs with just one component on that face, as in Proposition~\ref{lower}. Shared faces use the same choice. Label the center of the face by that vertex's label. Triangulate by coning from the centers in order of increasing dimension. Faces of dimension zero keep their labels.
+
+For $0\le j\le k$ restrict to the $j$-box where all coordinates numbered $j$ and above are zero. Every label on its triangulation belongs to $\{0,\ldots,j\}$ by \eqref{wall}. We claim that an odd number of $j$-simplices have all these labels. This is immediate for $j=0$. Given it in dimension $j-1$, count incidences of $j$-simplices with their facets carrying all labels $0,\ldots,j-1$. A fully labeled $j$-simplex contributes one. Every other one contributes zero or two. Interior facets are counted twice. On the boundary, the upper faces all omit a required label by \eqref{wall}, and on any lower face numbered below $j-1$ label $j-1$ cannot occur. Only the lower face numbered $j-1$ remains. It contributes an odd number by induction.
+
+For $j=k$ this contradicts the choice of centers. Indeed any simplex is a flag of nested faces. If two chosen vertices in the flag have the same color, the choice for the larger face ensures that the two labels agree. Thus at most $k$ labels can occur on that simplex.
+
+\paragraph{Formal verification.}
+The accompanying Lean proof checks the bounds at all fixed scales, the real-exponent conclusion, the saved color, the exact low-rank values and the binomial criterion. It uses this parity argument on an odd grid with side length greater than the proposed diameter bound. Instead of building a triangulation, it sums over flags recursively. Over $\mathbb F_2$ a cochain $g$ on label sets has coboundary $\delta g(S)=\sum_{x\in S}g(S\setminus\{x\})$. Define $C_c g(S)$ to be zero for $c\in S$ and $g(S\cup\{c\})$ otherwise. The identity
+\[
+ C_c\delta g=g+\delta C_c g
+\]
+is the local incidence count. The cubical boundary applied twice gives zero. Summing over the box cancels all interior facets. The code counts subsets of $\{1,\ldots,k\}$ of size greater than $L$ to evaluate $B(k,L)$, and projects the full binary cube onto a face by forgetting inactive coordinates.
+
+\section{Related discrete selection questions}
+
+The folding argument selects a gap in a sorted list. Equivalently, append $0$ and $T$ at the ends and regard consecutive gaps as integer coordinates of a simplex of total mass $T$. A unit move transfers one unit between adjacent gaps. The task is to specify a usable gap together with a small color so that close points sharing a color use the same gap.
+
+A related question of Mirzakhani and Vondr\'ak \cite{MV} asks for a Sperner labeling of an integer simplex in which few labels appear on each hyperedge obtained by adding one unit at all possible positions to a common base. Papaz and Joji\'c \cite{PJ} obtain the sharp value two there. The distinction between one-sided hyperedges and clusters matters. For example, their dominant index is the first minimum of the partial sums of the entries minus one per entry, starting with the empty sum, with the index shifted by one. Subtracting a unit at position $i$ from $(1,\ldots,1,M)$ with $M\ge4$ gives a different dominant index $i+1$ for each position before the last. Thus the corresponding reverse hyperedges can have arbitrarily many labels.
+
+The key question left by our estimates is whether a bounded number of colors can suffice at scale two as $k$ tends to infinity. A positive proof would have to avoid the obstruction for the specific binary search rule at the end of Section~3.
+
+\paragraph{Provenance.}
+This research draft was developed with AI assistance in a project initiated by Willy Nilsson. The accompanying source includes a machine-checked proof. The manuscript has not undergone independent journal review. We make no claim of priority. Literature searches are incomplete.
+
+\begin{thebibliography}{9}
+\bibitem{DS}
+A.~Dranishnikov and M.~Sapir.
+\emph{On the dimension growth of groups}.
+J.~Algebra \textbf{347} (2011), 23--39, with corrigendum.
+We use \href{https://arxiv.org/abs/1008.3868v4}{arXiv:1008.3868v4} (2012).
+\bibitem{MV}
+M.~Mirzakhani and J.~Vondr\'ak.
+\emph{Sperner's colorings and optimal partitioning of the simplex}.
+\href{https://arxiv.org/abs/1611.08339}{arXiv:1611.08339}.
+\bibitem{PJ}
+O.~Papaz and D.~Joji\'c.
+\emph{On a question of Mirzakhani and Vondr\'ak concerning Sperner labelings of the simplex-lattice hypergraph}.
+\href{https://arxiv.org/abs/2511.03036v2}{arXiv:2511.03036v2} (2026).
+\end{thebibliography}
+\end{document}
