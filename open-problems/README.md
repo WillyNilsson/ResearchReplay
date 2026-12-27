@@ -2,7 +2,7 @@
 
 Public research archive maintained for Willy Nilsson. These working papers, proofs and checks were developed with substantial AI assistance. They are open to correction and independent review. **We make no claim of priority for any result.** Literature searches are incomplete, and another proof may exist or be under review.
 
-[Public version history](HISTORY.md) · [Verification guide](VERIFICATION.md) · [Check file hashes and replay lists](audit.py) · [Earlier Borel papers](../proofatlas/borel/)
+[Version history](HISTORY.md) · [GitHub push records](pushes.csv) · [Verification guide](VERIFICATION.md) · [Check file hashes and replay lists](audit.py) · [Earlier Borel papers](../proofatlas/borel/)
 
 ## Related preprints to read alongside the drafts
 
