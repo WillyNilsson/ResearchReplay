@@ -1,0 +1,1282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The lollipop profile for voter consensus under link dynamics},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}The lollipop profile under link dynamics}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Law}{\operatorname{Law}}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} PROBABILITY ON FINITE GRAPHS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright The lollipop profile for voter consensus\\under link dynamics\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+A uniform edge is given a random direction and passes its initial
+vertex's color to its terminal vertex. We determine the sharp
+asymptotic maximum mean consensus time over lollipops. From a
+uniform balanced two-color start, the maximizing clique contains
+between $56.04\%$ and $56.06\%$ of the vertices in the limit.
+From all distinct labels the limiting proportion lies between
+$56.52\%$ and $56.53\%$. We prove uniqueness of the limiting
+proportion analytically for general exchangeable colors, and use
+interval calculations for these numerical enclosures. The same
+sharp bound holds with an arbitrary core of sublinear diameter
+and a geodesic from it using all but a sublinear number of the
+other vertices. The proof uses a uniform modulus for two-walker
+meeting times and coalescence on a sticky interval. An ordered
+killed system gives a Laplace transform for the dependence on
+the endpoint mass. The unrestricted optimization over all
+connected graphs remains open.
+
+\section{Results}
+
+A lollipop $G(a,L)$ consists of a clique on $a$ vertices and an
+$L$-edge path from one clique vertex through $L$ fresh vertices.
+Thus $N=a+L$. All graphs here are simple, connected and undirected.
+At each update choose an edge uniformly, then choose uniformly
+which endpoint copies the other. Write $T$ for the number of
+updates until first consensus, including updates that leave the
+coloring unchanged. The value is zero at initial consensus.
+
+Iwamasa and Masuda~\cite[Sections III and VI]{IM} suggested
+lollipops as the slowest graphs for this rule, called \emph{link
+dynamics}, and found clique proportions around one half at
+the small orders tested. They also proved the general
+cubic bound for binary colors by a walk on the color count
+\cite[Section IV.A.1]{IM}. Their unit of time is $N$ updates.
+Haslegrave and Puljiz~\cite{HP} reported related simulations
+for the unbiased or nearly unbiased rule. The
+first row below concerns their uniform balanced start, with
+$\lfloor N/2\rfloor$ zeros and the other vertices one. The second
+starts with a different label at every vertex.
+
+\begin{thm}\label{top}
+In each row there are constants $x_*,c_*$ such that
+\[
+  \max_{a+L=N}\E T(G(a,L))=(c_*+o(1))N^4 .
+\]
+A lollipop sequence attains this bound to leading order if and
+only if $a/N\to x_*$. The constants obey the following strict
+bounds.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Initial colors & $x_*$ & $c_*$\\
+\midrule
+Balanced binary & $(0.5604,0.5606)$ & $(0.01150485,0.01150487)$\\
+All distinct & $(0.5652,0.5653)$ & $(0.02058096,0.02058099)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+
+For a broader formulation, take any sequence of initial laws
+independent of the updates for which the induced color partition
+is exchangeable. With $X_i$ the color at vertex $i$, suppose
+$q_N=\PP(X_1\ne X_2)>0$ and put
+\[
+ f_N(j)=\frac{\PP(X_1,\ldots,X_{j+1}\text{ are not all equal})}{q_N}
+          \quad(0\le j<N).
+\]
+We have $f_N(0)=0,\ f_N(1)=1$ and increments in $[0,1]$.
+Indeed a positive increment before normalization requires the newly
+sampled color to differ from the first one. Suppose $f_N(j)\to f(j)$
+for every fixed $j$. Subsequential limits always exist by these
+bounds. We allow $q_N$ to tend to zero.
+
+Say that $A$ is a \emph{core} along a graph sequence if $A$
+is a nonempty vertex set of diameter $o(N)$ in the original graph
+and there is a vertex $b$ with
+\begin{equation}\label{geometry}
+ L=\dist(A,b)=N-|A|-o(N).
+\end{equation}
+There are no restrictions on extra edges. In particular we allow
+arbitrary local changes near the core and along the geodesic as
+long as the diameter and distance assumptions hold. Put
+$a=|A|$ and $w_N=2|E|/N^2$.
+
+\begin{thm}\label{general}
+There is a positive, continuous function $B_f$ on $[0,\infty)$
+such that for graph sequences with a core and $a/N\to x\in(0,1)$,
+\begin{equation}\label{profile}
+  \frac{\E T}{q_N N^4}
+    =w_N(1-x)^2 B_f\left(\frac{x}{1-x}\right)+o(1).
+\end{equation}
+For $x=0,1$ the left side tends to zero.
+On $0<x<1$ the function
+\[
+      \Phi_f(x)=x^2(1-x)^2 B_f\left(\frac{x}{1-x}\right)
+\]
+has a unique maximum at a point $x_f\in(1/2,3/4)$. Every sequence
+with a core satisfies
+\[
+    \limsup_N\frac{\E T}{q_N N^4}\le \Phi_f(x_f).
+\]
+Convergence to this bound is equivalent to $a/N\to x_f$ and
+$o(N^2)$ edges missing in $A$ from a clique.
+\end{thm}
+
+The formula for $B_f$ is given in~\eqref{Bdef}. For balanced
+colors $q_N\to1/2$ and $f(j)=2(1-2^{-j})$. For distinct labels
+$q_N=1$ and $f(j)=\ind_{\{j>0\}}$. Theorem~\ref{general}
+therefore gives both optimizations in Theorem~\ref{top}, apart
+from the numerical enclosures, by testing lollipops with $a$
+nearest to $x_f N$. The two limiting proportions separate already
+at leading order. For the other rule in which a uniform vertex
+copies a uniform neighbor, the companion papers~\cite{VM,exact}
+give proportion $1/3$ for both starts and a distinction at the
+scale of a single vertex.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=.96\linewidth,height=5.9cm,
+xmin=0,xmax=1,ymin=0,ymax=.0235,
+axis lines=left,ticklabel style={font=\small},
+xlabel={Clique fraction $x$},
+ylabel={Coefficient of $N^4$},
+xtick={0,.2,.4,.6,.8,1},
+ytick={0,.005,.01,.015,.02},
+scaled ticks=false,
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+ymajorgrids=true,grid style={black!12},
+legend style={draw=none,fill=none,font=\small,anchor=north west,at={(.02,.98)}}]
+\pgfplotstableread{
+x binary distinct
+0.00 0.00000000 0.00000000
+0.02 0.00003465 0.00005890
+0.04 0.00013822 0.00023507
+0.06 0.00030953 0.00052689
+0.08 0.00054659 0.00093157
+0.10 0.00084661 0.00144505
+0.12 0.00120602 0.00206204
+0.14 0.00162057 0.00277606
+0.16 0.00208536 0.00357942
+0.18 0.00259489 0.00446338
+0.20 0.00314315 0.00541818
+0.22 0.00372370 0.00643315
+0.24 0.00432968 0.00749680
+0.26 0.00495395 0.00859697
+0.28 0.00558910 0.00972094
+0.30 0.00622756 0.01085552
+0.32 0.00686165 0.01198721
+0.34 0.00748366 0.01310232
+0.36 0.00808593 0.01418711
+0.38 0.00866089 0.01522792
+0.40 0.00920116 0.01621128
+0.42 0.00969960 0.01712409
+0.44 0.01014942 0.01795375
+0.46 0.01054419 0.01868827
+0.48 0.01087799 0.01931643
+0.50 0.01114540 0.01982792
+0.52 0.01134163 0.02021349
+0.54 0.01146256 0.02046506
+0.56 0.01150483 0.02057589
+0.58 0.01146592 0.02054073
+0.60 0.01134418 0.02035592
+0.62 0.01113895 0.02001957
+0.64 0.01085060 0.01953171
+0.66 0.01048062 0.01889438
+0.68 0.01003168 0.01811182
+0.70 0.00950771 0.01719061
+0.72 0.00891398 0.01613980
+0.74 0.00825713 0.01497105
+0.76 0.00754531 0.01369878
+0.78 0.00678819 0.01234031
+0.80 0.00599705 0.01091602
+0.82 0.00518490 0.00944946
+0.84 0.00436646 0.00796753
+0.86 0.00355832 0.00650060
+0.88 0.00277895 0.00508267
+0.90 0.00204881 0.00375149
+0.92 0.00139041 0.00254873
+0.94 0.00082837 0.00152011
+0.96 0.00038951 0.00071553
+0.98 0.00010291 0.00018925
+1.00 0.00000000 0.00000000
+}\profiledata
+\addplot[navy,thick,smooth] table[x=x,y=distinct] {\profiledata};
+\addlegendentry{All distinct}
+\addplot[teal,thick,dashed,smooth] table[x=x,y=binary] {\profiledata};
+\addlegendentry{Balanced binary}
+\addplot[only marks,mark=*,mark size=1.8pt,navy] coordinates {(.56526,.020581)};
+\addplot[only marks,mark=*,mark size=1.8pt,teal] coordinates {(.56050,.011505)};
+\end{axis}
+\end{tikzpicture}
+\caption{Numerical profiles for lollipops. Both curves count
+individual updates. The strict bounds in Theorem~\ref{top} use
+a separate interval calculation.}
+\end{figure}
+
+The class in Theorem~\ref{general} includes some graphs very far
+from lollipops in edge count. A sequence with two widely separated
+dense pieces of linear size need not satisfy~\eqref{geometry}.
+We make no claim that an unrestricted maximizing sequence has
+a core. The two values of $c_*$ give lower bounds in the
+unrestricted problem.
+
+Our argument has three parts. The geometric limit depends on
+uniformity of the stationary measure and on a meeting estimate
+valid on every graph. It gives a path model with an endpoint
+of large mass. We then replace the path by a killed system of
+walks on its edges. Varying the endpoint mass affects only the
+leftmost survivor of that system at any fixed time. This gives
+the shape of the profile and a proof of uniqueness. The final
+part supplies explicit series and error bounds for numerical
+evaluation.
+
+\section{Two estimates on arbitrary graphs}
+
+Run arrows at rate one in each direction on every edge. The
+mean in individual updates is the resulting mean multiplied
+by $2|E|$, by the independence of the exponential waiting times
+from the arrow sequence. A backward ancestry path is a continuous
+time walk with rate one to each neighbor. Such walks run
+independently until they meet and coalesce on meeting. By
+reversing the arrow times on a finite interval, with $K_t$ the
+number of walks left at time $t$ from full occupancy,
+\begin{equation}\label{dual}
+       \E T = 2|E| q_N \int_0^\infty \E f_N(K_t-1)\,dt .
+\end{equation}
+Indeed, conditional on the distinct ancestors at time zero,
+the probability that their colors do not all agree depends
+only on their number. The same time reversal gives $K_t$ the
+law of the number of colors present in a forward voter process
+from all distinct labels.
+
+\begin{lem}\label{counts}
+Uniformly over all connected graphs and all $s>0$,
+\[
+   \E[K_{sN^2}\ind_{\{K_{sN^2}>1\}}]\le C s^{-1/2} .
+\]
+For $s\ge1$ a bound $C e^{-cs}$ holds as well. In addition
+\[
+          \int_0^\infty\E[K_t\ind_{\{K_t>1\}}]\,dt
+                 \le N(N-1)/2 .
+\]
+\end{lem}
+\begin{proof}
+Track the sites bearing one particular original label. Their
+number starts at one, and until it reaches $0$ or $N$ its
+increases and decreases have equal rates given by the size of
+the current edge boundary. This size is at least one.
+Consequently the absorption time is dominated by that of a
+simple walk jumping in either direction at rate one, started
+at one and stopped at $0,N$. To couple, use the same fair signs
+at successive changes and divide the independent holding times
+by the current boundary sizes. The mean is at most $(N-1)/2$.
+The tail is at most $C/\sqrt{1+t}$ by comparison with killing at
+zero alone and reflection of the line walk. For example, reflection
+bounds the survival probability by twice the maximum one-site
+probability of the free walk, which is $O((1+t)^{-1/2})$ by
+its Fourier integral. Summing over the original labels proves the
+integral and power bounds. Starting the walks everywhere dominates
+any other start in the common arrows. Choosing a large constant
+$s_0$ makes $\PP(K_{s_0N^2}>1)<1/2$, so restart in successive
+blocks and the same expectation bound on the final block give
+the exponential estimate.
+\end{proof}
+
+\begin{lem}\label{mod}
+Let $m(x,y)$ be the mean meeting time of two walks divided by $N^2$.
+For $x\ne y$,
+\[
+       m(x,y)\le
+          \frac{C}{\sqrt{\log(1+N/\dist(x,y))}} .
+\]
+\end{lem}
+\begin{proof}
+The graphical construction gives the triangle inequality for $m$.
+A pair still distinct at time $t$ implies that at least one of
+the two pairs formed with a third initial trajectory is distinct
+then. Lemma~\ref{counts} also gives $0\le m\le1/2$.
+Write $Q$ for the walk generator. Off the diagonal the equation is
+$-(Q_x+Q_y)m=N^{-2}$, and $m$ vanishes on the diagonal. Thus,
+with
+\[
+    E_z=\sum_{\{u,v\}\in E}(m(u,z)-m(v,z))^2,
+    \qquad 2\sum_z E_z=N^{-2}\sum_{x\ne y}m(x,y)\le1/2,
+\]
+the equality follows by multiplying the equation by $m$ and
+summing. Put $d=\dist(x,y)$. For every $z$ the triangle
+inequality and Cauchy--Schwarz along shortest paths give
+\[
+      m(x,y)\le m(x,z)+m(y,z)
+                 \le 2\sqrt{(d+\dist(x,z))E_z}.
+\]
+Order the vertices by distance from $x$. The $j$th distance is
+at most $j-1$ by connectedness. Hence
+\[
+   m(x,y)^2 \log(1+N/d)
+       \le m(x,y)^2\sum_z\frac{1}{d+\dist(x,z)}
+       \le 4\sum_z E_z .
+\]
+\end{proof}
+
+\section{Convergence to a path with a heavy endpoint}\label{geometrysec}
+
+Suppose that \eqref{geometry} holds, $a/N\to x<1$ and
+$L/N\to\beta=1-x>0$. We will compare the graph to the
+following chain on $0,\ldots,L$. Give site zero mass $a$
+and every other site mass one. At any vertex of mass $m$ the
+rate to each neighbor is $1/m$. For this path alone we can also
+take $a\ge1$ real and use the scale $N=a+L$.
+
+\subsection{Single paths}
+
+On $[0,\beta]$ take a standard Brownian motion multiplied by
+$\sqrt2$ and reflect it at both endpoints. Write the reflected
+process as
+\[
+        U_s=u_0+\sqrt2 B_s+\ell^0_s-\ell^\beta_s ,
+\]
+where the regulators start at zero, are continuous, nondecreasing
+and increase only at their respective endpoints. Run $U$ on
+the clock
+\[
+          t=s+x\ell^0_s .
+\]
+That is, at time $t$ the position is $U_{s(t)}$ with $s(t)$
+the inverse of this strictly increasing clock. We use this
+normalization of the sticky endpoint throughout. The resulting
+process is strong Markov by the additivity of the clock and
+the strong Markov property under the inverse time change.
+
+\begin{prop}\label{single}
+At times $tN^2$, the distance from $A$ divided by $N$ converges
+in law as a process to $U_{s(t)}$ from any starting vertices
+whose scaled distances converge to $u_0$. The same holds for
+the path of mass $a$ at zero with the site index in place of
+the distance. Convergence is in the Skorokhod topology with a
+continuous limit.
+\end{prop}
+\begin{proof}
+Choose $\alpha\in A$ with $\dist(\alpha,b)=L$. Write $m_z=1$
+on the graph, and $m_0=a$ on the comparison path, with its other
+masses one. On that path use $A=\{0\},\,\alpha=0,\,b=L$.
+The total mass is $N$ in either case. Let $u$ be the voltage
+of a unit current from $b$ to $\alpha$ with unit edge conductances,
+taking $u(\alpha)=0$ and $u(b)=R$. Thus
+\[
+   Q u=\ind_\alpha/m_\alpha-\ind_b/m_b,\qquad
+   \sum_{\{z,w\}\in E}(u_z-u_w)^2=R,\qquad 0\le u\le R .
+\]
+Here and below $\ind_z$ is the indicator function of the site $z$.
+We use two elementary voltage bounds. The resistance between
+any two points is at most their graph distance by testing the
+unit flow along a shortest path. The current across each edge in
+a unit voltage flow with total current one has absolute value at
+most one, by summing the current crossing a voltage level that
+separates the endpoints. In particular $u$ changes by at most
+one per edge.
+
+Write $i(z)=\dist(A,z)$. Mark the levels $1,\ldots,L$ of a
+shortest path from $\alpha$ to $b$. Only $o(N)$ vertices outside
+$A$ are unused. With $o(N)$ exceptions the exterior vertices
+lie alone on their level, have two adjacent singleton exterior
+levels and have degree two. Indeed an edge changes the level by
+at most one. On a cut between consecutive singleton levels the
+path edge carries unit current. We obtain
+\begin{align}
+  R&=L+o(N),&
+  \max_z|u_z-i(z)|&=o(N),\label{volt}\\
+  \dist(z,w)&=|i(z)-i(w)|+o(N)
+                     &&\text{uniformly in }z,w.\label{metric}
+\end{align}
+For the second assertion of~\eqref{volt}, sum the voltage drops on
+the path and use the diameter hypothesis in $A$. Any vertex off
+the path and outside $A$ can reach $A$ or the path in $o(N)$
+steps by following a shortest path to $A$ until first contact.
+This also gives~\eqref{metric}. The comparison path satisfies these
+properties directly. In both cases set
+\[
+              v_z=\sum_{w\sim z}(u_w-u_z)^2 .
+\]
+At the ordinary exterior vertices just described $v_z=2$.
+Since $\sum_z v_z=2R$, it follows that
+\begin{equation}\label{energy}
+            \sum_z |v_z-2\ind_{A^c}(z)|=o(N).
+\end{equation}
+
+Write $X$ for the walk. Uniformly over starts, for each fixed
+$H$ and site $z$,
+\begin{equation}\label{Green}
+  \E\int_0^{HN^2}\frac{\ind_z(X_s)}{m_z}\,ds
+                        \le (H+1)N.
+\end{equation}
+Indeed, average the voltage of a unit current from each point to
+$z$, with weights $m_w/N$. The resulting function has oscillation
+at most $N$ and generator $\ind_z/m_z-1/N$. Now apply Dynkin's
+formula. Define
+\[
+ L^z_t=\frac1N\int_0^{tN^2}\frac{\ind_z(X_s)}{m_z}\,ds,\qquad
+ C_t=\frac1{N^2}\int_0^{tN^2}\ind_A(X_s)\,ds .
+\]
+We have
+\begin{equation}\label{coretime}
+       \sup_{t\le H}|C_t-(a/N)L^\alpha_t|\longrightarrow0
+                       \quad\text{in probability}.
+\end{equation}
+For the path this is an identity. On the graph sum the unit
+voltages between $\alpha$ and the points of $A$ with appropriate
+sign to obtain $h$ satisfying $Qh=\ind_A-a\ind_\alpha$.
+Its oscillation is at most $a\diam(A)=o(N^2)$ and its energy
+is at most $a^2\diam(A)=o(N^3)$ by Cauchy--Schwarz.
+The expected bracket of its Dynkin martingale through time
+$HN^2$ is at most $2(H+1)N$ times this energy by~\eqref{Green}.
+Divide the martingale by $N^2$ and apply the maximal inequality
+to obtain~\eqref{coretime}.
+
+The scaled voltage has decomposition
+\[
+     \frac{u(X_{tN^2})}N
+       =\frac{u(X_0)}N+M_t+L^\alpha_t-L^b_t .
+\]
+Here $M$ is a martingale with jumps of magnitude at most $1/N$.
+By~\eqref{Green} and~\eqref{energy}, its predictable bracket is
+\begin{equation}\label{bracket}
+ \langle M\rangle_t
+   = \frac1{N^2}\int_0^{tN^2}\frac{v_{X_s}}{m_{X_s}}\,ds
+   = 2(t-C_t)+o(1)
+\end{equation}
+with the expected uniform error on bounded intervals tending to
+zero. This gives tightness with continuous limits jointly for the
+martingale and its bracket, and any limiting martingale has the
+indicated limiting bracket. For clarity, $t-C_t$ is nondecreasing
+and 1-Lipschitz. Bracket increments over stopping-time intervals
+of length $\delta$ have mean at most $2\delta+o(1)$, so the
+martingale tightness criterion applies, with vanishing jumps.
+For identification one can stop at a bracket level greater than
+$2H+1$, an event of probability tending to zero through time $H$.
+The stopped martingales have uniformly bounded fourth moments
+by the martingale moment inequality and the jump bound. For
+example the difference of optional and predictable quadratic
+variations has second moment at most $N^{-2}$ times the expected
+stopped bracket. Thus the martingale identities for the first
+and compensated second powers pass to the limit. See also
+\cite{Whitt} for this method.
+
+The two increasing terms are the regulators of the martingale
+input on $[0,R/N]$. They act only at the two respective endpoints
+and make no jumps. Continuity of the interval reflection map at
+continuous inputs~\cite{Kruk} gives joint convergence along
+subsequences with the limiting regulators. For the individual
+regulators one may partition time into intervals where the
+oscillation of the continuous input is less than $\beta/4$.
+For all close inputs each such interval can use at most one
+regulator, so the convergence of the signed correction also
+identifies the separate increments.
+
+In a limit let $S_t=t-x L^0_t$, using~\eqref{coretime} and the
+notation $L^0,L^\beta$ for the limiting regulators. The bracket
+is $2S_t$. By the continuous martingale time-change theorem the
+input is $u_0+\sqrt2 B_{S_t}$, extending the Brownian motion
+if needed. Reflection commutes with continuous nondecreasing
+time changes by uniqueness of the regulating equations. Hence the
+regulators are $\ell^0_{S_t},\ell^\beta_{S_t}$ and
+$t=S_t+x\ell^0_{S_t}$. This determines the law and proves the
+proposition by~\eqref{volt}.
+\end{proof}
+
+\subsection{Contact and full occupancy}
+
+For two walks on the comparison path with starting gap $d$,
+the unscaled mean meeting time is at most $d(3N-d)$.
+Indeed for a positive gap the generator applied to this function
+is at most $-1$. A walker at an interior site contributes $-2$,
+and a walker at the right boundary contributes at most $-1$.
+At the left endpoint the contribution is nonpositive. This
+proves an analogue of Lemma~\ref{mod}, with a linear modulus.
+In both the graph and its comparison path we may thus use
+\begin{equation}\label{moduse}
+  \limsup_N\sup_{|i(z)-i(w)|\le \delta N}
+       N^{-2}\E_{z,w} T_{\rm meet} \le \omega(\delta),
+       \qquad \omega(\delta)\longrightarrow0
+                    \quad(\delta\downarrow0)
+\end{equation}
+by~\eqref{metric}.
+
+\begin{lem}\label{finite}
+From a bounded list of initial sites with converging scaled
+coordinates, the joint coalescence times in units of $N^2$
+converge in law to those of coalescing copies of the limit in
+Proposition~\ref{single}, merging at equal positions. This holds
+also for repeated limiting coordinates.
+\end{lem}
+\begin{proof}
+Begin with independent paths until first contact. On bounded
+time intervals one can realize their convergence uniformly to
+the continuous limiting paths. The probability of first
+contact preceding the limiting contact by a fixed positive
+time within a bounded horizon tends to zero. Indeed the
+minimum separation on the corresponding compact interval
+strictly before limiting contact is positive. Conversely,
+if the limiting paths have met by time $t$, some pair in the
+discrete system comes within $\delta$ in scaled coordinates by
+$t$ except with probability tending to zero. At the first such
+approach the probability of avoiding any meeting for a further
+$h>0$ is at most $(\omega(\delta)+o(1))/h$ by restart.
+Use a deterministic time mesh to apply this estimate whenever
+the limiting contact occurs in a bounded interval, then send
+$\delta$ to zero for each fixed mesh. This argument uses a
+stopping time of the discrete paths for the restart, so does
+not need an adapted coupling. The first meeting times are tight
+by their uniform mean bound. The limiting contact is finite by
+the same bound and the first, compactness direction.
+
+At contact select the merging pair, passing to a further
+subsequence for its identity. The two limiting positions coincide.
+Restart the remaining list at this time. By induction on its
+length the result holds for the remaining list, with every group
+of coincident limiting positions merging at once. This treats
+simultaneous limiting contacts without any convention on the
+order of distinct mergers. The induction applies at random
+positions since the convergence holds along every deterministic
+sequence of starting positions tending to a given list.
+For instance couple the stopped positions to converge almost
+surely and integrate the conditional expectations of bounded
+continuous functions. The independent continuations after the
+restart have the required law by the strong Markov property.
+\end{proof}
+
+\begin{prop}\label{full}
+For the graph and the comparison path the same limit holds for
+the expected integral of $f_N(K_t-1)$ divided by $N^2$. The
+limit for $0\le x<1$ depends only on $x,f$. It varies continuously
+in $x$ on this range. For a graph satisfying~\eqref{geometry}
+with $x=1$ the limit is zero.
+\end{prop}
+\begin{proof}
+The needed count bounds on the graph are Lemma~\ref{counts}.
+For the path, consider the forward voter chain with distinct
+initial labels. Each color occupies an interval until it
+disappears, and the original order of surviving labels is
+preserved. The interfaces on edges $1,\ldots,L$ jump one step
+in either direction at rate one. They coalesce on meeting,
+are killed at rate $1/a$ at site 1 and at rate one at site $L$.
+Each jump is the copying of a neighbor across the corresponding
+interface. Thus $K_t-1$ has the law of the count $Y_t$ in this
+killed system from full occupancy.
+
+The initial sites whose paths survive to time $t$ form an
+interval by order. For two adjacent starts the probability that
+both survive separately until $t$ is $O((1+t)^{-1/2})$.
+Until contact or killing the gap is bounded by the gap of
+free walks with the same jump clocks. Refusing outward jumps at
+a boundary can only reduce the gap. Apply reflection on the
+line. Hence $\E Y_t\le 1+CL/\sqrt{1+t}$. If left killing is
+suppressed, the initial leftmost path survives until all are
+gone and its mean duration is $L(L+1)/2$ by the one-walk
+equation. This gives an exponential tail in blocks of order
+$L^2$ by restart, also when left killing is present. Applying
+the preceding expectation estimate to the last block gives
+$\E Y_{sN^2}\le Ce^{-cs}$ for $s\ge1$.
+
+Retain a fixed mesh of initial sites on the path from $\alpha$
+to $b$ with gaps at most $2N/m$, for an integer $m\ge2$,
+using positions nearest the $m+1$ equally spaced points.
+The mean integral from this list has a limit by Lemma~\ref{finite}
+and the tail bounds. It gives a lower bound for the full initial
+state since $f_N$ is nondecreasing. To see the reverse approximation,
+stop the full system at time $hN^2$ for $0<h<1$. The preceding
+integral through that time costs $O(\sqrt h)$ after division by
+$N^2$. Couple the remaining walks to a fresh copy from the mesh.
+Assign to each remaining walk a mesh neighbor in projected
+distance. Until it has met that neighbor it can increase the
+instantaneous reward over the mesh reward by at most one, by
+the increment bound. More precisely, the positive excess is
+bounded by the number of assigned pairs still distinct in the
+common arrows. Thus the additional normalized mean integral is
+at most
+\[
+           (1+C/\sqrt h)\big(\omega(3/m)+o(1)\big).
+\]
+Choose $h$ small, then $m$ large. This proves existence and the
+asserted agreement of the limits. The same proof works with
+the fixed function $f$ in place of $f_N$, or with any sequence
+having the same pointwise limit and increment bounds. Continuity
+in $x$ follows by a diagonal choice of comparison paths, since
+the result holds along every converging sequence with limiting
+proportion less than one.
+
+If $x=1$ the graph has diameter $o(N)$ by~\eqref{geometry}.
+Retain just a single site and use the same restart argument
+with Lemma~\ref{mod}. This proves the final assertion.
+\end{proof}
+
+For $r\ge0$ define the following function using the killed
+interface system of this proof with site-one killing rate $1/a$,
+right killing rate one and initial occupation of every site,
+\begin{equation}\label{Bdef}
+   B_f(r)=\lim_{\substack{L\to\infty\\a/L\to r,\ a\ge1}}
+        \frac1{L^2}\int_0^\infty \E f(Y_t)\,dt .
+\end{equation}
+Proposition~\ref{full} gives existence and continuity by using
+$x=r/(1+r)$ and changing the time unit from $(a+L)^2$ to $L^2$.
+Together with~\eqref{dual} it gives~\eqref{profile}.
+For $x=0$ we also use $w_N\to0$. In fact for all the graphs
+considered,
+\begin{equation}\label{w}
+       2|E|=2|E(A)|+o(N^2),\qquad w_N\le (a/N)^2+o(1).
+\end{equation}
+The geodesic is induced, only its first exterior vertex can be
+adjacent to $A$, and $o(N)$ other vertices have at most $N$
+neighbors each.
+
+\section{How the endpoint mass changes the optimum}
+
+\begin{prop}\label{laplace}
+There is a positive finite measure $\nu$ on $(0,\infty)$ with
+\[
+  0<\nu((0,\infty))\le5B_f(0)
+\]
+such that for every $r>0$
+\begin{equation}\label{laprepr}
+      B_f(r)= B_f(0)+\int_{(0,\infty)} e^{-z/r}\,\nu(dz).
+\end{equation}
+\end{prop}
+\begin{proof}
+First ignore the killing at site one. At any fixed time $t$
+write $K$ for the number of survivors of the remaining killed
+coalescent. Restore killing by placing independent Poisson
+marks at site one at rate $1/a$. In common arrows a surviving
+position is retained precisely when some original path leading
+to it has avoided all marks.
+
+When $K>0$, only paths leading to the leftmost surviving
+position can have visited site one. Indeed two paths which
+are alive and distinct at $t$ have maintained their order
+up to that time. Among the initial sites leading to this leftmost
+position take the rightmost. Every time its path is at site one
+all paths to this position from farther left must be there as well.
+Hence avoiding the marks on this one path is necessary and
+sufficient to retain the position. Let $\ell$ be the time this
+path spends at site one up to $t$. Conditional on the original
+arrows the expected reward with killing is therefore
+\[
+         f(K-1)+(f(K)-f(K-1))e^{-\ell/a}
+                           \qquad(K>0).
+\]
+For $K=0$ it is zero.
+
+Integrate and divide by $L^2$. The first term is a constant
+independent of $a$. The second is the integral of $e^{-z/r}$
+against a positive measure, using $r=a/L$ and $z=\ell/L$.
+The measure has mass at most $L(L+1)/(2L^2)$ by the increment
+bound and the mean duration with just right killing. The constant
+is bounded as well, by the upper estimate below. Pass to a
+subsequence with convergence of the constants and weak convergence
+of the measures on the compactification $[0,\infty]$. This
+gives~\eqref{laprepr} for $r>0$ with the mass at zero absorbed
+into the constant and with any mass at infinity discarded.
+Continuity at $r=0$ identifies the constant as $B_f(0)$.
+
+It remains to check the bounds. We show
+\begin{equation}\label{extreme}
+    1/8\le B_f(0)\le1/4,\qquad
+    1/2\le\lim_{r\to\infty} B_f(r)\le3/4 .
+\end{equation}
+Take $a=1$ for the first two bounds. A single walk from the
+midpoint of the interval with absorbing endpoints $0,L+1$
+has mean lifetime $(1/8+o(1))L^2$. For the upper bound use
+$f(j)\le j$ and consider squared gaps of the occupied sites,
+including the two absorbing endpoints permanently. The sum of
+these squares has drift four times the interior count, including
+jumps that close a gap. It starts at $L+1$ and ends at $(L+1)^2$.
+Thus the integrated expected count is $L(L+1)/4$.
+For general $a$, a single path from site one has mean lifetime
+$a L(L+1)/(2(a+L))$ by the second-difference equation. This
+proves the third inequality.
+
+For the last upper bound we estimate the integrated expected count
+even without killing on the left. This model corresponds to the
+forward path voter process with a frozen vertex at zero. Let $M_{ij}$
+be the unscaled mean meeting time in the dual, in which the site
+zero is absorbing. Starting with distinct labels, each interface
+survives at a given location exactly when the two adjacent vertices
+have different current labels. The integrated expected count
+is therefore $\sum_{j=1}^L M_{j-1,j}$ by duality.
+Sum the two-walk Poisson equation over $1\le i<j\le L$.
+All transitions between pairs in this region cancel since they
+are symmetric. Jumps to the diagonal contribute twice the
+neighboring terms, and jumps to site zero give the remaining
+boundary terms. Thus
+\[
+  2\sum_{j=2}^L M_{j-1,j}
+     =\binom L2 +\sum_{j=2}^L (M_{0,j}-M_{1,j}).
+\]
+The triangle inequality bounds each summand on the right by
+$M_{0,1}=L$, the one-walk mean hitting time. It follows that
+the integrated expected count is at most
+$3L^2/4+O(L)$. This proves~\eqref{extreme}.
+The stated mass bounds now follow from~\eqref{laprepr}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{general}]
+Use $r=x/(1-x)$ as variable. Then $\Phi_f=r^2 B_f(r)/(1+r)^4$.
+Write $\mu=B_f(0)\delta_0+\nu$ and, for fixed $r>0$, let $Z$
+have probability law proportional to $e^{-z/r}\mu(dz)$. Put
+$X=Z/r$ and $R=\E X$. Differentiation under the integral gives
+\[
+ \frac{d\log\Phi_f}{d\log r}=R-U,\quad
+ U=\frac{2(r-1)}{r+1},\qquad
+ \frac{dR}{d\log r}=\E(X^2-X)-R^2,\quad
+ \frac{dU}{d\log r}=1-U^2/4.
+\]
+We have $0<R<1$. The upper bound follows from
+$\sup_{z\ge0}(z-1)e^{-z}=e^{-2}<1/5$ and the mass bound.
+We also have
+\[
+ \sup_{z\ge0}(z^2-7z/4-13/16)e^{-z}<13/80.
+\]
+Indeed the maximum is at $(15+\sqrt{165})/8\in(3.48,3.481)$.
+The polynomial there is below $5.22$ and $e^{3.48}>32.2$
+by summing terms through degree ten. Using the atom at zero
+and the mass bound once more,
+\[
+       \E(X^2-X)<3R/4+13/16\le 1+3R^2/4.
+\]
+Thus at every zero of $R-U$ its derivative in $\log r$ is
+strictly negative. Since $R-U$ is positive for $r\le1$ and
+negative for $r\ge3$, there is exactly one zero, proving the
+strict maximum and its location. Finally use~\eqref{profile},
+\eqref{w} and subsequences to obtain the sharp upper bound and
+the characterization of sequences attaining it.
+\end{proof}
+
+\section{Series for the two principal profiles}\label{spectral}
+
+We now calculate the binary and all-distinct limiting coefficients
+on an interval of unit length. In this section we include the
+limiting factor $q_N$ in the reward. For the balanced binary
+limit one can thus use independent fair bits on the comparison
+path. For the all-distinct limit retain different labels everywhere.
+Write $W(t)$ for the limiting binary probability of consensus by
+time $tL^2$ and $C(t)$ for the limiting all-distinct probability
+of nonconsensus at that time. The dependence on $r$ will be
+implicit. The series below prove existence of both probability
+limits at each positive time. By Proposition~\ref{full} and
+its tail estimate the two functions
+needed in Theorem~\ref{top} are
+\begin{equation}\label{twoprofiles}
+        B_{\rm bin}(r)=\int_0^\infty(1-W(t))\,dt,
+        \qquad B_{\rm dis}(r)=\int_0^\infty C(t)\,dt .
+\end{equation}
+The corresponding coefficients of $N^4$ are obtained by
+multiplication by $x^2(1-x)^2$ at $r=x/(1-x)$.
+The binary probability uses a standard Pfaffian formula for
+one-dimensional annihilation, see~\cite{TZ,GPTZ,Sni}. We
+derive the version needed for two killing boundaries and for
+the even and odd initial sets. The determinant calculation is
+related to the one for fixed endpoint bits in~\cite[Section 10]{exact}.
+
+\subsection{Modes}
+
+Take $r>0$ and $a=rL$, with $L$ large enough that $a\ge1$.
+Let $P$ denote the one-walk substochastic kernel at time $tL^2$
+on the $L$ interface sites. Thus $P=\exp(-tL^2 H)$ with $H$
+having off-diagonal entries $-1$ on adjacent sites, diagonal
+two except for $H_{11}=1+1/a$, and all other entries zero.
+We use $L\ge2$ in these calculations.
+
+An orthogonal basis of eigenvectors, normalized for discrete
+mass $1/L$ at each site, is
+\[
+ u^L_j(i)=\frac{\sin(\theta_j(L+1-i))}{n^L_j},
+ \qquad \lambda^L_j=2L^2(1-\cos\theta_j),
+ \quad 1\le j\le L ,
+\]
+where $\lambda^L_j$ is the eigenvalue of $L^2 H$.
+The equation at site one gives
+\[
+    \sin((L+1)\theta_j)=(1-1/a)\sin(L\theta_j).
+\]
+The angles lie between $(j-1/2)\pi/(L+1/2)$ and $j\pi/(L+1)$.
+Indeed these are the two spectra for left reflection and
+unit killing by the difference equation, and the eigenvalues
+are monotone in the killing rate. We have
+\[
+  (n^L_j)^2=\frac12-
+       \frac{\sin(L\theta_j)\cos((L+1)\theta_j)}{2L\sin\theta_j}
+                    \ge\frac12 .
+\]
+For the last sign substitute the site-one equation, giving
+$\sin^2(L\theta_j)((1-1/a)\cos\theta_j-1)/\sin\theta_j$
+in the numerator. In particular
+$\lambda^L_j\ge c j^2$ and $L$ times a neighboring difference
+of $u^L_j$ is bounded by $Cj$ uniformly.
+
+For fixed $j$, the limiting mode on $[0,1]$ is
+\begin{equation}\label{modes}
+ \begin{split}
+ \omega_j+\arctan(r\omega_j)&=j\pi,\qquad
+ n_j^2=\tfrac12-\sin(2\omega_j)/(4\omega_j),\\
+ u_j(z)&=\frac{\sin(\omega_j(1-z))}{n_j},\qquad
+ \lambda_j=\omega_j^2 .
+ \end{split}
+\end{equation}
+Indeed $L\theta_j$ tends to the unique indicated root, by taking
+limits in the boundary equation after subtracting $\sin(L\theta_j)$
+and multiplying by $L$. The scaled differences converge to
+derivatives and the normalization is a Riemann sum. The $u_j$
+are orthonormal and satisfy $r u'_j(0)=u_j(0),\,u_j(1)=0$.
+Put $m_j=\int_0^1 u_j(z)\,dz$.
+
+\subsection{The binary probability with two killing boundaries}
+
+In the forward binary voter process, interfaces on the $L$ edges
+start as independent fair bits. They perform the same killed
+walks as before, now annihilating on meeting. To calculate the
+probability of no interfaces left, first take a fixed initial
+set. Define vectors and a matrix on $1,\ldots,L$ by
+\[
+ \begin{split}
+ J_{ij}&=\sgn(j-i),\qquad \rho_i=1-2(a+i-1)/(a+L),\\
+ m&=P\mathbf1,\qquad d=(I-P)\rho .
+ \end{split}
+\]
+Here $m_i$ for this finite formula denotes a component of the
+vector of survival probabilities. The difference between the
+probabilities of having been killed on the left and on the
+right is $d$, by the harmonic extension of $1,-1$ at the two
+killing boundaries. Append a formal last site $g$, and set
+\begin{equation}\label{Fext}
+  F=\begin{pmatrix}
+       PJP+d m^\top-m d^\top &m\\
+        -m^\top&0
+     \end{pmatrix}.
+\end{equation}
+For $i<j\le L$, the number $F_{ij}$ is the probability that
+annihilating particles from $i,j$ have not both disappeared
+by the given time. To see this, run two independent paths with
+killed paths staying at their absorbing endpoint. Take the sign
+of their ordered difference, assigning zero also when both
+have been killed. Paths that have met have zero contribution
+by exchangeability of the continuations. Off this event the
+sign is one precisely when some particle survives. The terms of
+\eqref{Fext} record both interior positions and then the two
+possibilities for one absorbed path. The entry $F_{ig}$ gives
+the one-particle survival probability.
+
+For an odd number of starting sites append $g$ to their ordered
+list, and for an even number leave the list unchanged. Call
+the resulting even set $S$, and extend $J$ to the entire order
+including $g$, writing $J^+$. The extinction probability is
+\[
+                 \Pf((J^+-F)_S).
+\]
+In fact the matching expansion solves the backward equation
+before collisions and kills, since each factor involves only
+the two named particles. At contact of consecutive arguments,
+assign their pair entry one. Their entries against every other
+index agree, so the two arguments cancel except in terms matching
+them together. On killing at the right boundary the removed
+argument acts as a final formal site, canceling an existing $g$
+if present. On killing at the left boundary its row against
+each later actual argument equals that argument's upper entry
+against $g$. If $g$ is absent, moving the first row and column
+to the end and changing their sign has net Pfaffian sign one.
+If $g$ is present, all terms cancel except those matching the
+first and last arguments, whose entry is one. These are precisely
+the required removal rules. The initial value is zero for a
+nonempty set, and the empty set has value one. Finite uniqueness
+proves the formula.
+
+Let $A^+$ be skew with upper entries one between consecutive
+indices and also between the first and last, adding contributions
+in case of coincidence. The initial law with the parity correction
+is uniform on even subsets of the enlarged order. Its extinction
+probability is
+\begin{equation}\label{minor}
+ W_L(t)=\sum_{S\ {\rm even}}(-1/4)^{|S|/2}
+                         \Pf(F_S)\Pf(A^+_S).
+\end{equation}
+To verify the average, separate the set $S$ matched in the $-F$
+part of the expansion. Every even principal Pfaffian of $J^+$
+equals one by expansion along its first row. The remaining even
+subset contributes the product over its elements $i$ of
+$\epsilon_i=(-1)^{|\{j\in S:j>i\}|}$ from the separation sign.
+Averaging these products gives the factor
+\[
+ \frac{\prod_{i\notin S}(1+\epsilon_i)+
+       \prod_{i\notin S}(1-\epsilon_i)}{2^{L+1}} .
+\]
+The first term contributes $2^{-|S|}$ if $S$ pairs adjacently
+and zero otherwise. The second contributes the same amount
+if the two extreme sites belong to $S$ and the remaining
+elements pair adjacently. Both matchings have positive Pfaffian
+sign. This proves~\eqref{minor} including the empty set.
+
+For a mode description, write $U$ for the matrix of columns
+$u^L_j$, and let $D_L$ have diagonal entries $e^{-t\lambda^L_j}$
+and a final entry one. Define
+\[
+ \begin{split}
+ R&=\begin{pmatrix}U&-\rho\\0&1\end{pmatrix},
+ \qquad S_0=\begin{pmatrix}U/L&0\\0&1\end{pmatrix},\\
+ \mathcal J^L&=S_0^\top
+   \begin{pmatrix}
+     J-\rho\mathbf1^\top+\mathbf1\rho^\top&\mathbf1\\
+           -\mathbf1^\top&0
+   \end{pmatrix} S_0,\qquad
+ \mathcal A^L=R^\top A^+ R .
+ \end{split}
+\]
+Then $F=R D_L\mathcal J^L D_L R^\top$. In the sum of products of
+Pfaffian minors in~\eqref{minor} the two occurrences of $R$
+can be moved to the other matrix. Indeed the vector of order
+$2k$ principal Pfaffians is the coefficient vector of the $k$th
+exterior power of the skew form divided by $k!$. Under a change
+of arguments it therefore transforms by the corresponding
+exterior power of the change matrix, whose transpose acts on
+the other vector.
+
+Put $\lambda_g=0$, keeping $g$ last in all finite minors.
+In the limit the two skew matrices have entries
+\begin{align}
+ \mathcal J_{ij}
+ &=\int_0^1\int_0^1 u_i(z)
+      \left(\sgn(y-z)+\frac{2(z-y)}{1+r}\right)u_j(y)\,dy\,dz,
+ &\mathcal J_{ig}&=m_i,\label{Jspec}\\
+ \mathcal A_{ij}
+ &=\int_0^1(u_i u'_j-u'_i u_j)\,dz,
+ &\mathcal A_{ig}&=\frac{2r u_i(0)+4m_i}{1+r}.
+ \label{Aspec}
+\end{align}
+For the last entry the finite formula is
+$(u_i^L)^\top(e_1+e_L-A\rho)$ with $A$ the block of $A^+$
+omitting $g$. Its limit is
+$u_i(0)+u_i(1)-\int(u_i\rho'-u'_i\rho)$ with
+$\rho(z)=1-2(r+z)/(1+r)$, giving~\eqref{Aspec} by parts.
+The other entries follow directly by Riemann sums.
+
+We conclude for $t>0$ that
+\begin{equation}\label{Wspec}
+ W(t)=\sum_{S\ {\rm even}}(-1/4)^{|S|/2}
+     \Pf(\mathcal J_S)\Pf(\mathcal A_S)
+                     e^{-t\sum_{j\in S}\lambda_j}.
+\end{equation}
+Here $S$ ranges over finite subsets of the positive modes and $g$.
+To justify the limit, use the mode and difference bounds to bound
+entries in the first finite matrix by a constant and those in
+the second by $C(i+1)(j+1)$, counting $g$ as zero for size
+estimates. Each pair of Pfaffians on $m$ indices is thus bounded
+by $(m!)^2 C^m\prod_{i\in S}(i+1)$. Half the Gaussian decay
+absorbs the factorial since $\sum_{i\in S} i^2$ grows at least
+cubically in $m$ for large $m$. The rest gives a convergent
+product majorant for every fixed $t>0$. This proves the claimed
+convergence. The count bounds in Proposition~\ref{full}
+justify integration of the limiting probability of nonconsensus.
+
+\subsection{Distinct colors}
+
+Use the original path of $L+1$ vertices with mass $a$ at zero.
+Order implies that full coalescence occurs precisely on meeting
+of the two extreme paths. Its nonoccurrence probability equals
+the expected sign of the ordered difference of two independent
+paths from the ends, by exchanging continuations at contact.
+We describe its limiting expansion.
+
+Write $d\mu=dz+r\delta_0$ on $[0,1]$, and take
+\[
+       v_0=(1+r)^{-1/2},\qquad v_j=u'_j/\omega_j
+                  \quad(j\ge1),\qquad \lambda_0=0 .
+\]
+These functions are orthonormal in $L^2(\mu)$ by integration
+by parts. Set
+\[
+ S_{ij}=\iint v_i(z)\sgn(y-z)v_j(y)\,d\mu(y)\,d\mu(z).
+\]
+For $i<j$ the formulas are
+\begin{equation}\label{Sspec}
+ S_{0j}=\frac{-2m_j-r u_j(0)}{\omega_j\sqrt{1+r}},
+       \qquad S_{ij}=\frac{\mathcal A_{ij}}{\omega_i\omega_j}
+                              \quad(i>0).
+\end{equation}
+Indeed the inner integral with $v_j$ is $-2u_j(z)/\omega_j$
+when $z>0$ and $-u_j(0)/\omega_j$ when $z=0$, by the boundary
+condition. One more integration by parts proves~\eqref{Sspec}.
+
+The required probability is
+\begin{equation}\label{Cspec}
+ C(t)=\sum_{0\le i<j}
+    (v_i(0)v_j(1)-v_j(0)v_i(1)) S_{ij}
+                       e^{-t(\lambda_i+\lambda_j)} .
+\end{equation}
+For completeness, write $D$ for the matrix taking consecutive
+forward differences on the vertices, and $M$ for the diagonal
+matrix of vertex masses. Then $H=D M^{-1}D^\top$ and the
+vertex generator is $-M^{-1}D^\top D$. An orthonormal basis for
+vertex measure $M/L$ consists of the normalized constant and
+\[
+       -\frac{L}{\sqrt{\lambda_j^L}} M^{-1}D^\top u_j^L .
+\]
+These vectors are uniformly bounded by the sine differences,
+using also the site-one equation at zero. They converge at the
+grid points to $v_j$ for fixed $j$, including at zero where the
+limit is $u_j(0)/(r\omega_j)$. The sign-kernel sums converge to
+the displayed integrals, retaining the zero diagonal at the atom.
+The spectral expansion of the expected sign therefore gives
+\eqref{Cspec} by Gaussian summability at positive times.
+Integration again uses the uniform tail of Proposition~\ref{full}.
+
+\section{Certified numerical bounds}\label{certificate}
+
+We give details of the interval calculation for the strict
+enclosures in Theorem~\ref{top}. The calculation uses only
+$1<r<2$. The uniqueness assertion in Theorem~\ref{general}
+does not require numerical verification.
+
+\subsection{Absolute bounds for the series}
+
+For either series \eqref{Wspec} or \eqref{Cspec}, count the
+additional index $g$ or $0$ as zero. The absolute coefficient
+on a set $S$ of size $m$ is at most
+\[
+                         \prod_{j\in S}4\sqrt{j+1}.
+\]
+For \eqref{Cspec} this follows from $|v_i|\le\sqrt2$ and
+$|S_{ij}|\le1+r$ by Cauchy--Schwarz. For \eqref{Wspec}, every
+column of $\mathcal J_S$ has Euclidean norm at most $\sqrt2$.
+Indeed the kernel in~\eqref{Jspec} has modulus at most one,
+and Bessel's inequality applies to its integral against $u_j$
+and to the constant function. Integration by parts gives
+\[
+  \mathcal A_{ij}=2\langle u_i,u'_j\rangle+u_i(0)u_j(0).
+\]
+Since $\|u'_j\|_2\le\omega_j$ and
+$|\mathcal A_{ig}|\le4$, each ordinary column of
+$\mathcal A_S$ has norm at most $2\omega_j+2\sqrt m+4$ and
+the extra column at most $4\sqrt m$. Both are bounded by
+$7(j+1+m)$ with our index convention. Ordering the indices
+shows that
+\[
+      \prod_{j\in S}\left(1+\frac{m}{j+1}\right)
+              \le \binom{2m}{m}\le 4^m .
+\]
+Apply Hadamard's inequality and $\Pf^2=\det$ in \eqref{Wspec}.
+The constant per index is at most $2^{1/4}\sqrt7<4$.
+
+For $\operatorname{Re}t\ge h>0$ put
+\[
+ b_j(h)=4\sqrt{j+1}\exp\big(-9h(j-1/2)^2\big),\qquad
+ \Theta(h)=5\prod_{j\ge1}(1+b_j(h)).
+\]
+As $\lambda_j>9(j-1/2)^2$ for positive $j$, the series are
+absolutely bounded by $\Theta(h)$ there. On omitting modes
+above $K$, the error is bounded by
+\[
+ \Theta(h)\sum_{j>K} b_j(h)
+   \le \Theta(h)T(h,K),\qquad
+ T(h,K)=\frac{b_{K+1}(h)}{1-2e^{-18h(K+1)}}
+\]
+whenever the denominator is positive, by comparison of
+successive terms. A finite product through $K$ multiplied by
+$e^{T(h,K)}$ bounds the infinite product from above as well.
+
+\subsection{Evaluation of the finite sums}
+
+On the first $K$ modes plus $g$ write $D$ for the diagonal
+matrix of $e^{-t\lambda_j}$. The square of the truncated sum
+in~\eqref{Wspec} equals
+\[
+                   \det(I+\mathcal J D\mathcal A D/4).
+\]
+Indeed expand the Pfaffian of the block matrix
+\[
+                \begin{pmatrix}
+                   \mathcal J/2&I\\-I&D\mathcal A D/2
+                \end{pmatrix}.
+\]
+The cross-block matches force the same set of indices in both
+internal matchings. Relative to the all-cross matching the sign
+is $(-1)^{|S|/2}$, as is seen by moving $S$ first in both
+blocks and counting the missing crossings. Squaring gives the
+stated block determinant. On real samples we take the nonnegative
+square root, whose absolute error is no larger since $W(t)\ge0$.
+
+For reproducibility, the elementary entry formulas use
+$\rho(z)=1-2(r+z)/(1+r)$ and
+\[
+ m_i=\frac{1-\cos\omega_i}{\omega_i n_i},\qquad
+ d_i=\int_0^1\rho u_i
+     =-m_i+\frac{2(\sin\omega_i-\omega_i\cos\omega_i)}
+                        {(1+r)\omega_i^2 n_i}.
+\]
+For $i\ne j$ let $s(z)=(1-\cos z)/z$ and put
+\[
+ T_{ij}=\frac{s(\omega_i+\omega_j)+s(\omega_i-\omega_j)}
+                        {2n_i n_j}.
+\]
+This is the integral of $u_i(z)\cos(\omega_j(1-z))/n_j$.
+Integration in~\eqref{Jspec} and \eqref{Aspec} gives
+\begin{align*}
+ \mathcal J_{ij}&=\frac{2(m_i/n_j-T_{ij})}{\omega_j}
+                        -m_i m_j-d_i m_j+m_i d_j,\\
+ \mathcal A_{ij}&=-\omega_j T_{ij}+\omega_i T_{ji}.
+\end{align*}
+
+\subsection{Quadrature}
+
+Let $F$ be $1-W$ or $C$ and set $\epsilon=10^{-13}$.
+On $[0,h_0]$ with $h_0=2^{-11}$ bound the integral between
+$h_0 F(h_0)$ and $h_0$, since the finite probabilities and
+their limits are nonincreasing. After time 16 every surviving
+term has at least one positive index. Hence the remaining
+integral is bounded by
+$(\Theta(16)-5)/(9/4)<\epsilon$.
+
+On each of the fifteen panels $[h,2h]$, $h=2^i$,
+$-11\le i\le3$, use $K$ with $\Theta(h)T(h,K)<\epsilon$.
+At each sample the finite result is enlarged by $\epsilon$ in
+each direction. For the quadrature error consider the exact
+analytic series on the closed disk centered at $3h/2$ of
+radius $h$. Its absolute bound is $1+\Theta(h/2)$. Cauchy's
+estimate bounds the uniform Taylor remainder on the panel
+through degree $2q-1$ by $2(1+\Theta(h/2))2^{-2q}$.
+A $q$-point Gauss--Legendre rule integrates the polynomial
+exactly and has positive weights summing to $h$. The error in
+the integral thus does not exceed
+\[
+                4h(1+\Theta(h/2))2^{-2q}.
+\]
+Choose $q$ large enough to put this below $\epsilon$ and add
+that error on each panel.
+
+\subsection{Strict comparisons}
+
+Write $V(u)=B_{\rm bin}(1/u)$ or $B_{\rm dis}(1/u)$.
+It is convex by Proposition~\ref{laplace}. At $x$ use $u=1/x-1$
+and $\eta=4/10000$. A lower bound for
+$\eta V(u)$ times the logarithmic derivative of the objective
+in $\log r$ is
+\[
+       D_+(x)=u(V(u)-V(u+\eta))-\eta(4x-2)V(u).
+\]
+An upper bound $D_-(x)$ uses $V(u-\eta)-V(u)$ in the
+parentheses. The following comparisons use midpoint-radius
+arithmetic in Arb~\cite{Arb} via \texttt{python-flint} 0.9.0,
+at 176-bit working precision. The roots in~\eqref{modes} are
+bracketed by monotone bisection with strict endpoint tests.
+The complete calculation is in the accompanying
+\texttt{check.py}.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Initial colors & $a$ & $b$ & $10^8D_+(a)$ & $10^8D_-(b)$\\
+\midrule
+Balanced binary & $0.5604$ & $0.5606$ & $>2$ & $<-2$\\
+All distinct    & $0.5652$ & $0.5653$ & $>2$ & $<-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the maximizer lies in $(a,b)$ in each case.
+
+For the value, the objective at $a$ gives a strict lower
+bound. The chord of $V$ in $u$ gives an upper bound on
+$[a,b]$ of the form
+\[
+                          z(1-z)^2 P(z)
+\]
+where $P$ interpolates $aV(1/a-1)$ and $bV(1/b-1)$ affinely
+in $z$. This follows by multiplying the affine bound in
+$u=1/z-1$ by $z$. The five degree-four Bernstein coefficients
+on this interval each lie below the claimed upper endpoint.
+For the product of the four affine factors, the coefficient
+at index $j$ is the average of the products taking $j$ factors
+at $b$ and the others at $a$, by direct expansion. The
+Bernstein basis is nonnegative and sums to one. The endpoint
+and coefficient tests in the same calculation complete
+Theorem~\ref{top}.
+
+\paragraph{Provenance.}
+This research draft was prepared for Willy Nilsson with AI assistance.
+We make no claim of priority. Literature searches are incomplete.
+It has not undergone independent journal
+review or formal verification. The numerical enclosures use the
+accompanying interval calculation. The results here are independent
+of the claims in the companion manuscripts.
+
+\begin{thebibliography}{10}\small
+\bibitem{GPTZ}
+B. Garrod, M. Poplavskyi, R. Tribe and O. V. Zaboronski,
+\href{https://doi.org/10.1007/s00023-018-0719-x}{Examples of interacting particle systems on $\mathbb Z$ as Pfaffian point processes: annihilating and coalescing random walks},
+\emph{Ann. Henri Poincar\'e} \textbf{19} (2018), 3635--3662.
+\bibitem{HP}
+J. Haslegrave and M. Puljiz,
+\href{https://doi.org/10.1017/jpr.2016.94}{Reaching consensus on a connected graph},
+\emph{J. Appl. Probab.} \textbf{54} (2017), 181--198.
+\bibitem{IM}
+Y. Iwamasa and N. Masuda,
+\href{https://arxiv.org/abs/1404.6360}{Networks maximizing the consensus time of voter models},
+\emph{Physical Review E} \textbf{90} (2014), 012816.
+\href{https://doi.org/10.1103/PhysRevE.90.012816}{doi:10.1103/PhysRevE.90.012816}.
+\bibitem{Arb}
+F. Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\bibitem{Kruk}
+\L. Kruk, J. Lehoczky, K. Ramanan and S. Shreve,
+\href{https://doi.org/10.1214/009117906000000890}{An explicit formula for the Skorokhod map on $[0,a]$},
+\emph{Ann. Probab.} \textbf{35} (2007), 1740--1768.
+\bibitem{VM}
+Willy Nilsson research project,
+\emph{Sharp asymptotic consensus times for the voter model},
+companion research manuscript, December 2026.
+\bibitem{exact}
+Willy Nilsson research project,
+\emph{Which barbell maximizes voter consensus time?},
+companion research manuscript, December 2026.
+\bibitem{Sni}
+P. \'Sniady,
+\href{https://arxiv.org/abs/2602.13183v3}{Determinant and Pfaffian formulas for particle annihilation},
+arXiv:2602.13183v3 (2026).
+\bibitem{TZ}
+R. Tribe and O. Zaboronski,
+\href{https://doi.org/10.1214/EJP.v16-942}{Pfaffian formulae for one dimensional coalescing and annihilating systems},
+\emph{Electron. J. Probab.} \textbf{16} (2011), 2080--2103.
+\bibitem{Whitt}
+W. Whitt,
+\href{https://doi.org/10.1214/07-PS122}{Proofs of the martingale FCLT},
+\emph{Probab. Surv.} \textbf{4} (2007), 268--302.
+\end{thebibliography}
+\end{document}

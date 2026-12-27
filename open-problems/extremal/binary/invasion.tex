@@ -1,0 +1,2633 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Which graph maximizes consensus time in the invasion process?},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Consensus time in the invasion process}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cut}{\mathsf{cut}}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} PROBABILITY ON FINITE GRAPHS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Which graph maximizes consensus time\\in the invasion process?\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+Give the vertices of a connected simple graph two colors, uniformly
+subject to counts differing by at most one. Choose a uniform vertex
+and copy its color onto a uniform neighbor. Repeat until consensus.
+With each update taking time $1/N$, the largest expected consensus
+time on $N$ vertices is $(1/32+o(1))N^3$.
+For all sufficiently large $N$ the unique maximizing graph up to
+isomorphism is the balanced double star, as suggested by Iwamasa and
+Masuda in 2014. The proof uses two coupled voter processes.
+A cubic potential controls color changes in one process. A weighted
+spanning tree controls the loss of binary entropy in the other.
+An exact arithmetic certificate combines the bounds. For the finite-size
+comparison we analyze the part of the mean coming from three or more
+surviving ancestors. We extend the optimizer result to exchangeable
+initial colors with limiting lower pair disagreement probability at
+least one half.
+
+\section{The extremal problem}
+
+Let $G$ be a connected simple undirected graph on $N\ge2$ vertices.
+The invasion process at every step chooses a uniform parent $x$ and
+then a uniform neighbor $y$ of $x$. Vertex $y$ acquires the color of $x$.
+Each update takes time $1/N$, including when the colors already agree.
+Initially $\lfloor N/2\rfloor$ uniformly chosen vertices have color zero,
+and the rest have color one. Let $B(G)$ be the mean time to consensus.
+Let $G(a,b)$ be the tree formed by adding an edge between the centers of
+stars with $a$ and $b$ vertices.
+
+\begin{thm}\label{main}
+Among graphs of order $N$,
+\[
+ \lim_{N\to\infty}N^{-3}\max_G B(G)=\frac1{32}.
+\]
+\end{thm}
+\begin{thm}\label{exact}
+For all sufficiently large $N$, the unique maximizing graph up to
+isomorphism is $G(\lfloor N/2\rfloor,\lceil N/2\rceil)$.
+In fact, for the explicit constant $\Theta$ in \eqref{theta},
+\[
+ \max_G B(G)=\frac{N^3}{32}
+              +\left(\frac7{32}+\frac{\Theta}{4}\right)N^2+O(N).
+\]
+\end{thm}
+
+Iwamasa and Masuda~\cite[Sections II, III and VI]{IM} studied this
+maximization problem and suggested the double star on numerical and
+analytical grounds. Their method for small graphs also fixes the number
+of edges. We treat the overall maximum, allowing the number of edges to
+vary. We make no assertion about every fixed edge count or small $N$.
+Section~\ref{exchange} gives an extension to exchangeable initial colors.
+Other initializations give different problems. Brewster et al.~\cite{B}
+and Schubr~\cite{S} studied the time from distinct initial colors. The
+companion manuscript~\cite{D} investigates Schubr's extremal question
+in that setting. We reuse parts of that argument here, including its
+electrical and small-time estimates, its path inequality and its
+analysis of the all-distinct coalescent near the double star.
+We include those proofs so the two results can be checked separately.
+Our electrical argument builds on Loevseth~\cite{L}.
+
+\paragraph{Why the two problems differ.}
+Give every vertex its own label, choose a uniform balanced assignment
+of bits to the labels, and run the label process and the bit process
+using the same updates. The number of surviving labels at time $t$ is
+the number of ancestors at time zero. With two ancestors the chance
+of both bits surviving is
+\[
+ q_N=\frac{2\lfloor N/2\rfloor\lceil N/2\rceil}{N(N-1)}
+       \longrightarrow\frac12.
+\]
+With many ancestors it can be close to one. Thus halving an upper bound
+for the mean time to one ancestor would require a further argument.
+Below we control both processes by observing the same small set of edges
+and keeping track of the sizes of their neighborhoods.
+
+\paragraph{Time and conductances.}
+Write $d_x$ for the degree of $x$. Until Section~\ref{stable}, let $x$
+copy a neighbor $y$ at rate $Q(x,y)=N^3/d_y$. The total update rate is
+$N^4$, so the continuous time $C_2$ to binary consensus satisfies
+$\E C_2=B(G)/N^3$. Write $C$ for the time to agreement of all labels.
+Set
+\[
+ S=\sum_x d_x^{-1},\qquad W_N=S/N,\qquad \pi_x=1/(Sd_x).
+\]
+The walk with off-diagonal rates $Q$ is reversible with stationary
+probability $\pi$. Its edge conductances and resistances are
+\begin{equation}\label{scale}
+ c_{xy}=\pi_x Q(x,y),\qquad r_{xy}=c_{xy}^{-1}
+             =W_N(d_x/N)(d_y/N).
+\end{equation}
+We also write $Q$ for the generator with row sums zero.
+
+\paragraph{Lower bound.}
+For a double star with hub degrees $d_1,d_2=N/2+O(1)$ deleting the
+hub edge splits the graph into two sets of stationary masses $a,b\to1/2$.
+Start independent walks on the two sides from the respective stationary
+conditionals. For the first walk the probability of avoiding the hub edge
+to time $t$ is at least $\exp(-tc_{12}/a)$. Indeed the survival probability
+is the quadratic form of the killed semigroup on the side indicator, divided
+by $a$. Jensen's inequality for its spectral measure gives the bound since
+the indicator has Dirichlet energy $c_{12}$. The same argument applies on
+the other side. Their mean meeting time is therefore at least
+$ab/c_{12}\to1/16$. By voter duality, $\E C_2$ is at least $q_N$ times
+this mean. Indeed, tracing the copying arrows backwards for time $t$
+gives coalescing walks with generator $Q$. Two sites have different bits
+with probability $q_N$ times the chance of distinct ancestral lines.
+Integrating proves the lower bound in Theorem~\ref{main}.
+
+\paragraph{Proof outline.}
+Section~\ref{energy} gives a time identity in terms of edge currents.
+Section~\ref{geometry} reduces the problem to edges of appreciable
+resistance. In Section~\ref{charges} we use the labels to estimate the
+current through these edges after averaging over bits. Section~\ref{entropy}
+derives a second inequality directly for the bits using spanning trees.
+The two inequalities are combined in Sections~\ref{path}--\ref{assembly}.
+The finite numerical certificates are proved in Section~\ref{cert}.
+Sections~\ref{stable} onward treat the exact optimizer. The comparison
+between two almost equal stars needs estimates to order $N$, two orders
+smaller than the main term.
+\section{Weighted electrical energy}\label{energy}
+
+Let $Lf(x)=\sum_y c_{xy}(f(x)-f(y))$ and
+$\calE(f)=\sum_{e=xy}c_e(f(x)-f(y))^2$, summing edges once.
+For a signed measure $\rho$ of mass zero let $\psi_\rho$ solve
+$L\psi_\rho=\rho$, up to constants. Write $R(x,y)=\calE(\psi_{\delta_x-\delta_y})$
+for the effective resistance and $D$ for its diameter.
+We use the usual resistance metric inequality
+\[
+ |f(x)-f(y)|^2\le R(x,y)\calE(f).
+\]
+For a unit current from $x$ to $y$, all edge currents have absolute
+value at most one. Orient edges by decreasing potential and decompose
+the flow into unit paths with nonnegative weights summing to one.
+This also gives
+\[
+ |\psi_{\delta_x-\delta_y}(u)-\psi_{\delta_x-\delta_y}(v)|\le R(u,v),
+\]
+by reciprocity and the maximum principle for the potential from $u$ to $v$.
+A shortest path meets the neighborhood of each vertex at most three times.
+Thus \eqref{scale} and the series bound give $D\le3W_N\le3$.
+
+Let $\zeta_t(x)$ be the color at $x$. For a color $a$ let
+$A_a=\{x:\zeta_t(x)=a\}$, $P_a=\pi(A_a)$ and
+$\eta_a=\pi(\ind_{A_a}-P_a)$. Write $P=(P_a)_a$. Each $P_a$ is a martingale by reversibility.
+
+For $e=xy$ whose endpoints have distinct colors $a,b$ respectively, set
+\[
+ I_e=c_e\left(
+  \frac{\psi_{\eta_a}(x)-\psi_{\eta_a}(y)}{1-P_a}
+ +\frac{\psi_{\eta_b}(y)-\psi_{\eta_b}(x)}{1-P_b}\right).
+\]
+Set $I_e=0$ on all other edges. Summing over the boundary of each
+$A_a$ shows that $\sum_e I_e=\ind_{\{t<C\}}$.
+In fact the boundary sum for $a$ before division is
+$\eta_a(A_a)=P_a(1-P_a)$.
+
+
+For two bits and an edge $e=xy$ directed from a one to a zero, with
+$p$ the stationary mass of ones, $q=1-p$ and $\eta=\pi(\ind_{\{1\}}-p)$
+where the indicator denotes the set of sites carrying one, we have
+\[
+ I_e=\frac{J_e(\eta)}{pq},\qquad
+ J_e(\rho)=c_e(\psi_\rho(x)-\psi_\rho(y)).
+\]
+By reciprocity this is the difference of the means on the two bits of
+the transfer potential $c_e\psi_{\delta_x-\delta_y}$. The latter has
+range in $[0,1]$ after addition of a constant by the maximum principle
+and the unit current bound. Hence $|I_e|\le1$. The product
+$J_e(\eta)/(pq)$ changes sign when the edge orientation is reversed.
+We set $I_e=0$ at equal bits in either orientation.
+For weights $0\le h_e\le1$ let
+\[
+ E_h(\rho)=\sum_{e=xy}h_e c_e
+     (\psi_\rho(x)-\psi_\rho(y))^2,\qquad
+ D_h=\max_{x,y}E_h(\delta_x-\delta_y).
+\]
+By convexity $E_h(\mu-\nu)\le D_h$ for probability measures $\mu,\nu$.
+
+\begin{lem}\label{partial}
+For any such weights and any initial colors, writing $C$ for their consensus time,
+\[
+  \E C\le D_h+\E\int_0^C\sum_e(1-h_e)I_e\dd t.
+\]
+In particular $\E C\le D$ uniformly over all starts.
+\end{lem}
+\begin{proof}
+We give the modification of \cite[Proposition~2.2]{L}.
+For a single color set $A$, put $p=\pi(A)$, $q=1-p$ and
+$\eta=\pi(\ind_A-p)$. Use
+\[
+ \Psi(A)=\frac{E_h(\eta)}{2q}-D_hq\log q
+\]
+for $q>0$ and zero otherwise. This nonnegative function is concave
+along a change of the color of a single site, with its mass moved
+continuously. In detail let $x$ be that site, and $t$ the varying
+complement mass. The varying signed measure is
+$t(\pi-\delta_x)-\xi$, where
+$\xi=\sum_{y\notin A,\, y\ne x}\pi_y(\delta_y-\delta_x)$
+is fixed. The function of $t$ has second derivative
+$E_h(\xi)/t^3-D_h/t\le0$, since the displayed sum has total weight
+at most $t$. At $t=0$ the expression extends continuously, as $\xi=0$.
+
+Let $L_h$ be the Laplacian with conductances $h_ec_e$ and choose
+$\chi$ with $L\chi=L_h\psi_\eta$. The bilinear form associated
+to $E_h$ satisfies $E_h(\eta,\sigma)=\sum_x\chi(x)\sigma(x)$.
+For a boundary edge $xy$, $x\in A$, $y\notin A$, use the two
+supporting slopes at the initial configuration for removing $x$ and
+adding $y$. Multiplying by the respective rates $c_e/\pi_x,c_e/\pi_y$
+cancels the terms from the varying denominator, the logarithm and the
+centering by $\pi$. The remaining upper bound for the generator is
+$c_e(\chi(y)-\chi(x))/q$ on this edge. Summing gives
+\[
+ \calG\Psi(A)\le-\frac1q\sum_{x\in A}L_h\psi_\eta(x).
+\]
+Thus $\calG\sum_a\Psi(A_a)\le-\sum_e h_e I_e$. Also
+$E_h(\eta)\le p^2q^2D_h$ and
+$p^2q/2-q\log q\le p$, by the power series of the logarithm.
+The sum of initial potentials is at most $D_h$.
+Integrate first for $h_e=1$ to get the uniform bound on $\E C$,
+then for general $h$. Each fixed chain is finite, so the resulting
+integrals are absolutely convergent.
+\end{proof}
+
+By the Markov property and $D\le3$, $\PP(C>6k)\le2^{-k}$.
+All subsequent estimates can therefore discard large times uniformly.
+
+\section{Edges separated in resistance}\label{geometry}
+
+Fix $0<\epsilon<1$ and mark all edges $e=xy$ with $R(x,y)\ge\epsilon$.
+Call this set $F$. All its conductances are at most $1/\epsilon$.
+
+\begin{lem}\label{mark}
+For fixed $\epsilon$, $|F|=O_\epsilon(1)$ as $N\to\infty$.
+For the components $B$ of the graph after all marked edges are deleted,
+\[
+ \sum_B\diam_R(B)\le 9\sqrt{\epsilon}+o(1).
+\]
+Here the resistance metric is always that of the original graph.
+\end{lem}
+\begin{proof}
+Every marked endpoint has degree at least $\epsilon N$.
+Two vertices with $k$ common neighbors have resistance at most $2/k$
+by parallel paths, since every edge resistance is at most one.
+Consequently a collection of vertices of degree at least $\epsilon N$
+at pairwise resistance greater than $\epsilon/8$ has bounded size.
+Otherwise choose $\lceil 2/\epsilon\rceil$ of them. Their neighborhoods
+have union size at least
+$\lceil2/\epsilon\rceil\epsilon N-\binom{\lceil2/\epsilon\rceil}{2}16/\epsilon>N$
+for large $N$. A maximal collection thus covers all marked endpoints
+by a bounded number of balls of radius $\epsilon/8$.
+Assign each endpoint to one such ball. If two balls have a marked
+edge $xy$ between them, the unit potential from $x$ to $y$ has drop
+at least $\epsilon/2$ on every edge between their assigned vertices,
+by the resistance Lipschitz bound in Section~\ref{energy}.
+Its energy is at most three and all conductances are at least one.
+So only a bounded number of marked edges can join the two balls.
+
+In each component choose a shortest unweighted path joining a pair
+realizing its original resistance diameter. The sum of the original
+degrees along all these paths is at most $3N+2|F|$, by the
+three-neighbor observation applied within each component.
+The sum of resistances of the path edges with an endpoint of degree
+below $\sqrt\epsilon N$ is at most
+$2\sqrt\epsilon(3N+2|F|)/N$, by \eqref{scale}.
+At most $(3N+2|F|)/(\sqrt\epsilon N)$ other path edges occur, and
+their individual effective resistances are below $\epsilon$.
+The metric triangle inequality proves the claim.
+\end{proof}
+
+Pass to a subsequence so that $W_N\to W$, the incidence data of $F$
+are fixed, and all its conductances and all resistances between marked
+endpoints have limits. We may assume $W>0$, since $\E C\le3W_N$.
+Group endpoints together when their distance tends to zero and choose
+one representative $o_i$ of each group. Write $i(x)$ for the group of
+a marked endpoint $x$. Distinct groups have positive limiting distance.
+The following notation suppresses dependence on $N$.
+
+There are pairwise disjoint sets $B_i$ containing the respective groups,
+of resistance diameters tending to zero, such that after a further subsequence
+\begin{align}
+ m_{i,N}=\pi(B_i)&\to m_i,\qquad |B_i|/N\to p_i,\label{atoms}\\
+ \lim_{\rho\downarrow0}\limsup_N
+       \pi\big(\{x:R(x,o_i)<\rho\}\setminus B_i\big)&=0,\label{tight}\\
+ \sum_i p_i&\le1,\qquad Wm_i\le p_i,\qquad
+ \limsup_N d_x/N\le p_{i(x)}\quad(x\in V(F)).
+ \label{budget}
+\end{align}
+Indeed, take the masses and relative sizes of balls about the
+representatives along a fixed countable sequence of radii tending to zero.
+Extract a subsequence on which each converges, then use a diagonal choice
+of radii tending to zero slowly to realize the limits as the radii shrink.
+For fixed radius $\rho$, a marked endpoint within $\rho/2$ of the center
+has all but $O_\rho(1)$ neighbors in the ball, by the first assertion of
+Lemma~\ref{mark} at threshold $\rho/2$. Impose this condition as well in
+the diagonal choice. Finally $W_N\pi_x=1/(Nd_x)\le1/N$.
+
+On each marked edge let
+\[
+ X_{e,N}=\frac{c_e}{q_N}\E\int_0^\infty I_e(t)\dd t,\qquad
+ Z_{e,N}=\frac{c_e}{q_N}\E\int_0^\infty \ind_{\{\text{bits differ on }e\}}\dd t
+       =c_e\E\int_0^\infty\cut_e(t)\dd t,
+\]
+where $I_e$ is the binary current and $\cut_e$ from now on denotes
+different \emph{labels}. The last identity follows by sampling the bits
+independently of the copying arrows, subject to balance. Pass to limits
+$X_e,Z_e$ on a further subsequence. These limits are finite by
+Lemma~\ref{partial} and $|I_e|\le\ind_{\{\text{bits differ on }e\}}$.
+Put $x_e=\max(0,X_e)\le Z_e$.
+
+\begin{lem}\label{residual}
+For an edge $e$ between groups $i,j$ write $r_e^\infty=\lim_N r_e$.
+Then
+\[
+ \limsup_N \E C_2\le9\sqrt\epsilon+
+      \frac12\sum_{e\in F}r_e^\infty x_e,\qquad
+ r_e^\infty\le Wp_i p_j.
+\]
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{partial} for the bits with $h_e$ one off $F$ and zero
+on $F$. For a maximizing pair in $D_h$ let $U$ be the full unit-flow
+potential between them and write $j_e=c_e|\Delta_e U|$. For almost
+every level between its extreme values, the total current crossing that
+level is one. The contribution of unmarked edges is
+$\sum_{e\notin F}j_e|\Delta_e U|$. Integrating over levels, this is at
+most the sum of the oscillations of $U$ on components after deletion
+of $F$. Lemma~\ref{mark} bounds the sum, since $U$ is 1-Lipschitz in $R$.
+The remaining assertions follow from $q_N\to1/2$ and \eqref{budget}.
+\end{proof}
+\section{Charges from the label process}\label{charges}
+
+For an edge $e$ between groups $i,j$ put $s_e=m_i+m_j$. Write
+\[
+ f(z)=z^2/4+z^3/6,\qquad v=\frac5{12}-\sum_i f(m_i).
+\]
+Our first two estimates are
+\begin{equation}\label{lossH}
+ \sum_{e\in F}s_e x_e\le v
+\end{equation}
+and, if groups $1,2$ have masses $\alpha\ge\beta>0$ with
+$s=\alpha+\beta>1/2$,
+\begin{equation}\label{lossT}
+ \sum_{e\in F_{12}} x_e\le
+ \sum_{e\in F_{12}} Z_e\le Q_*:=\frac{\alpha s}{2s-1}-\frac{\alpha^2}{s},
+\end{equation}
+where $F_{12}$ consists of marked edges between the two groups.
+We include the small-time estimates used to prove both. They will also
+be used in the proof of the entropy bound.
+
+\begin{lem}\label{bitaverage}
+At fixed time, conditional on the labels, let an edge have endpoint
+labels of masses $X,Y$. Then
+\[
+ \E[I_e\mid\text{labels}]
+        \le q_N\cut_e(t)\,\frac{1+X+Y}{2}.
+\]
+\end{lem}
+\begin{proof}
+For odd $N$ we may also flip all initial bits by a common fair coin,
+since the current is unchanged. Assume the labels are distinct and
+$X\ge Y$ after orienting the edge. Condition on these labels receiving
+opposite bits, the first one and the second zero. The opposite choice
+gives the same expected current. Use the transfer potential in $[0,1]$.
+Write $U$ for the mass of ones among the remaining labels.
+The assignment on those labels is invariant under complementation.
+For any remaining label the coefficient of its mean transfer potential,
+divided by its label mass, is
+\[
+ \E\left[\ind_{\{\text{label gets one}\}}
+              \left(\frac1{X+U}-\frac1{Y+U}\right)\right]\le0
+\]
+after this complementation in the negative term. Thus the conditional
+expectation is at most $X\E[1/(X+U)]$. Since $0\le U\le1-X-Y$
+and its mean is $(1-X-Y)/2$, the chord bound for the convex reciprocal
+gives at most $(1+X/(1-Y))/2\le(1+X+Y)/2$. The conclusion follows by
+multiplying by $q_N$.
+\end{proof}
+
+We prove the two estimates on a fixed time interval $[\tau,T]$ with
+$0<\tau<T<\infty$. The bounds on $|F|$ and $c_e$, together with the
+uniform tail estimate from Lemma~\ref{partial}, then suffice.
+Use $\langle X\rangle=\int_\tau^T \E X(t)\dd t$.
+For errors depending on $N$ and the time increment $h>0$ we write
+$o_*(1)$ when the upper limit of the absolute error as $N\to\infty$
+tends to zero as $h\downarrow0$. Thus $N$ always tends to infinity first.
+We write $o_*(h)=h\,o_*(1)$.
+
+\subsection{Coherence and short time estimates}
+
+Only groups with $m_i>0$ will be used in this subsection. Put
+$\lambda_i(t)=\zeta_t(o_i)$ and
+\[
+ P_i^a(t)=\sum_{x\in B_i}\pi_x\ind_{\{\zeta_t(x)=a\}}.
+\]
+Write $\mathbf e_a$ for the unit vector at color $a$.
+
+\begin{lem}\label{cohere}
+For each positive-mass group,
+\[
+ \sup_{t\ge\tau}\ \sup_{x\in B_i}
+ \PP(\zeta_t(x)\ne\lambda_i(t))\longrightarrow0 .
+\]
+In particular $P_i(t)-m_{i,N}\mathbf e_{\lambda_i(t)}\to0$ in expected
+$\ell_1$ norm uniformly for $t\ge\tau$.
+\end{lem}
+\begin{proof}
+Let $M(x,y)$ be the mean meeting time of independent walks.
+By duality it is the time integral of the probability of unequal colors.
+It is thus a metric and at most three. The two-walk Poisson equation
+$-(Q_1+Q_2)M=1$ off the diagonal, with $M=0$ on it, yields
+\[
+ 2\sum_y\pi_y\calE(M(\cdot,y))=\sum_{x,y}\pi_x\pi_y M(x,y)\le3
+\]
+by multiplication by $M$ and reversibility.
+For $x\in B_i$ we have
+$\sum_{y\in B_i}\pi_y M(x,y)^2\le(3/2)\diam_R(B_i)$ by the resistance
+inequality at $x,y$. The triangle inequality through a point sampled
+from $\pi$ conditional on $B_i$ now gives $\sup_{x,y\in B_i}M(x,y)\to0$.
+Apply Markov's inequality to the dual meeting time.
+\end{proof}
+
+Let $K_u=\exp(uQ)$ and let $K_u^0$ be the substochastic semigroup
+of the walk killed upon traversing any edge of $F$.
+
+\begin{lem}\label{heat}
+For $x\in B_i$,
+\begin{align}
+  h^{-1}\int_0^h (1-K_u^0(x,B_i))\dd u&=o_*(1),\label{kill}\\
+  \sup_{0\le u\le h}\sup_{t\ge\tau}
+  \PP(\lambda_i(t+u)\ne\lambda_i(t))&=o_*(1).\label{slow}
+\end{align}
+The first estimate is uniform over $x\in B_i$.
+\end{lem}
+\begin{proof}
+First, for starting points averaged over $\pi$ conditional on $B_i$,
+\[
+ \sup_{0\le u\le h}
+ \frac1{m_{i,N}}\sum_{x\in B_i}\pi_x(1-K_u^0(x,B_i))=o_*(1).
+\]
+To see this, given $\rho>0$ choose a fixed resistance threshold much
+smaller than $\rho^2$ in Lemma~\ref{mark}. The resulting components have
+diameters less than $\rho$ for large $N$. The set $B_i$ is contained in
+one such component $J$. Indeed, resistance across a cut of bounded total
+conductance is bounded below by the reciprocal of that conductance.
+All deleted edges together have bounded conductance at this fixed threshold.
+Starting from stationarity, the probability of any crossing of the boundary
+of $J$ or any traversal of $F$ up to time $h$ is $O_{\rho,\epsilon}(h)$,
+by the expected counts. The probability of ending in $J\setminus B_i$
+is at most $\pi(J\setminus B_i)$. Divide by $m_{i,N}$, use \eqref{tight}
+and let $\rho$ tend to zero after $h$.
+
+For $f=K_u^0\ind_{B_i}$, the killed Dirichlet form is at least
+$\calE(f)/2$ since on a marked edge it uses $c_e(f(x)^2+f(y)^2)$.
+By the spectral theorem this killed energy is $O(1/u)$ for $u>0$.
+Thus the oscillation of $f$ on $B_i$ is
+$O(\sqrt{\diam_R(B_i)/u})$. Its average over $0<u<h$ tends to zero
+for fixed $h$, proving \eqref{kill}.
+
+For \eqref{slow} sample a site from $\pi$ conditional on $B_i$ at
+time $t+u$. Its ancestral site at $t$ has the averaged ordinary kernel
+$K_u$. This remains in $B_i$ except with probability $o_*(1)$ by the
+averaged estimate. The two sampled colors agree with the corresponding
+representative colors except with the errors in Lemma~\ref{cohere},
+since the ancestral site is independent of the configuration at $t$.
+\end{proof}
+
+We will also use
+\begin{equation}\label{cont}
+ \sup_{0\le u\le h}\left\langle
+        \|P(t+u)-P(t)\|_2^2\right\rangle\le h.
+\end{equation}
+This follows from the mass martingales by telescoping the integrals
+of the squared norm. The same estimate holds for the two bit masses.
+
+\subsection{Single crossings and conditional variances}
+
+Write $\E_t$ for conditional expectation given the configuration at $t$.
+For any $m_i>0$ let
+\[
+ \mu_i^a=\frac{\E_t P_i^a(t+h)}{m_{i,N}},
+ \qquad l_i=1-\mu_i^{\lambda_i(t)} .
+\]
+By Lemmas~\ref{cohere} and \ref{heat}, $\langle l_i\rangle=o_*(1)$.
+A subprobability vector dominated by $\mu_i$ is
+\begin{equation}\label{first}
+ b_i^a=\frac1{m_{i,N}}\!
+ \sum_{\substack{xy\in F\\ i(x)=i}}\!
+  c_{xy}\int_0^h K_u^0(x,B_i)\,
+       K_{h-u}(y,\{z:\zeta_t(z)=a\})\dd u .
+\end{equation}
+Here and below such sums take the orientation starting in group $i$.
+Indeed a walk started from $\pi$ conditional on $B_i$ has first
+traversal of $F$ through $xy$ at time $u$ with density
+$c_{xy} K_u^0(x,B_i)/m_{i,N}$ by reversibility of the killed kernel.
+After that crossing use the unrestricted walk. We have kept only
+crossings with $i(x)=i$. In particular $\sum_a b_i^a=O(h)$.
+
+For $i$ and $a$ put $g_i(t,a)=(1+P_{\lambda_i(t)}(t)+P_a(t))/2$.
+Two consequences of \eqref{first} are
+\begin{align}
+ \left\langle \sum_{a\ne\lambda_i(t)} b_i^a g_i(t,a)\right\rangle
+   &= \frac{h}{m_{i,N}}\left\langle
+   \sum_{\substack{xy\in F\\i(x)=i}}\!
+         c_{xy}\cut_{xy}(t)g_i(t,\zeta_t(y))\right\rangle
+                      +o_*(h),\label{flowH}\\
+ \left\langle\left|b_{ij}^{\lambda_j(t)}
+       -\frac{h c_{ij}^*}{m_{i,N}}\right|\right\rangle
+   &=o_*(h),\quad m_j>0,\label{flowT}
+\end{align}
+where $b_{ij}$ uses only crossings to $j$ and $c_{ij}^*$ is the
+sum of conductances of these edges.
+For both identities we may replace $K_u^0(x,B_i)$ by one by
+\eqref{kill}. In the first identity the other kernel is the conditional
+law of $\zeta_{t+h-u}(y)$. Replace $\lambda_i(t)$ by
+$\lambda_i(t+h-u)$ and $P(t)$ by $P(t+h-u)$ inside the resulting
+expectation by \eqref{slow} and \eqref{cont}. Use Lemma~\ref{cohere}
+at $x$ and translate the time interval by $h-u$, at a cost $O(h)$
+before integration in $u$. This proves \eqref{flowH}, even if $y$
+belongs to a zero-mass group. For \eqref{flowT}, the absolute value has
+a fixed sign before taking expectation. The conditional probability of
+$\zeta_{t+h-u}(y)=\lambda_j(t)$ has mean tending to one uniformly in
+$u\le h$ and $t\ge\tau$, by \eqref{slow} and Lemma~\ref{cohere}.
+
+For each fixed color $a$, conditional on the configuration at $t$, the
+indicators of color $a$ at time $t+h$ are positively associated. Here
+is a direct verification. The binary voter semigroup $S_u$ preserves
+increasing functions by the common arrow construction. For increasing
+$f,g$, the product covariance
+$S_h(fg)-S_hf\,S_hg$ is the integral from $0$ to $h$ of
+\[
+ S_u\big[\calG(FG)-F\calG G-G\calG F\big],\qquad
+       F=S_{h-u}f,\quad G=S_{h-u}g .
+\]
+The integrand is nonnegative, since each single-site jump changes
+$F,G$ in the same direction. This proves association.
+
+\subsection{The cubic charge}
+\begin{proof}[Proof of \eqref{lossH}]
+Put $\Phi(p)=5/12-\sum_a f(p_a)$ on probability vectors of label masses.
+Let $Y_i$ independently sample from $\mu_i$ given the configuration at $t$
+for every positive-mass group, and put
+\[
+ Z_h=P(t)+\sum_{i:m_i>0}m_{i,N}(\mathbf e_{Y_i}-\mu_i).
+\]
+The remaining mass after these samples is the conditional mean of the
+mass outside the sampled groups. In particular $Z_h$ is a probability
+vector. We have
+\begin{equation}\label{assoc}
+ \big\langle\Phi(P(t+h))\big\rangle\le
+ \big\langle\Phi(Z_h)\big\rangle+o_N(1)
+\end{equation}
+for fixed $h$. This holds equally for any subset of the groups and
+any sum of concave functions of the individual masses with a common
+Lipschitz bound. Indeed, apply conditional association separately for
+each label to its masses on the chosen groups and their complement.
+For associated nonnegative variables, the expectation of a concave
+function of their sum can only increase upon making them independent
+with the same marginals. For two variables with finite ranges expand
+the function of their sum in indicators of upper rectangles. Every
+mixed difference is nonpositive by concavity, and the joint upper
+tail probabilities dominate the products of marginals. Split off a
+variable from the remaining sum, then iterate with an independent
+variable held fixed. Replace the complement by its mean using Jensen's
+inequality. Finally replace each independent group mass vector by its
+full mass on one sampled label, sampled in proportion to that vector.
+The resulting label has distribution $\mu_i$. The expected $\ell_1$
+change from this replacement, averaged over configurations, tends to
+zero by Lemma~\ref{cohere}. Indeed for a probability vector $w$ the
+expected change from sampling one label is $2(1-\sum w_a^2)$.
+This proves \eqref{assoc}.
+
+For $p=P(t)$ write
+$L(z)=\Phi(p)+\nabla\Phi(p)\cdot(z-p)-\Phi(z)$.
+This loss is nonnegative on probability vectors and uniformly Lipschitz
+in $\ell_1$ on $[-1,2]^N$. Its conditional expectation at $Z_h$ equals
+$\Phi(p)-\E_t\Phi(Z_h)$. Keep only the outcomes with one group $i$
+changing its representative label from $b=\lambda_i(t)$ to $a\ne b$.
+Their probabilities dominate $b_i^a\prod_{j\ne i}(1-l_j)$.
+The total weight of the $b_i^a$ is $O(h)$. Thus in the integrated
+lower bound we can drop the product and replace $Z_h$ on these outcomes
+by $p+m_i(\mathbf e_a-\mathbf e_b)$ at cost $o_*(h)$, since
+$\|\mu_j-\mathbf e_{\lambda_j(t)}\|_1=2l_j$ and
+$\langle l_j\rangle=o_*(1)$.
+The cubic terms of opposite sign cancel, giving exactly
+\[
+ L(p+m_i(\mathbf e_a-\mathbf e_b))=m_i^2 g_i(t,a).
+\]
+Using \eqref{flowH} and Lemma~\ref{cohere}, dividing by $h$, taking
+the upper limit in $N$ and then sending $h$ to zero gives
+\[
+ \limsup_N\left\langle \sum_{e=xy\in F}s_e c_e\cut_e(t)
+ \frac{1+P_{\zeta_t(x)}(t)+P_{\zeta_t(y)}(t)}2\right\rangle
+ \le v .
+\]
+Indeed the integrated change in $\Phi$ divided by $h$ is bounded
+above by $\sup_{t\ge\tau}\E\Phi(P(t))\le v+o(1)$ by coherence and
+superadditivity of $f$. Lemma~\ref{bitaverage} now gives \eqref{lossH}
+after extending the time interval. The integrands charging the label
+cuts are nonnegative, so discarding negative limiting currents causes
+no problem.
+\end{proof}
+\subsection{Two distinguished groups}
+
+For the masses in \eqref{lossT}, set
+\[
+ t_0=\alpha-\beta+\beta/s,\qquad
+ \phi(x)=\min(x,t_0)-t_0x,\qquad \Phi(P)=\sum_a\phi(P_a).
+\]
+Here $1/2\le t_0<1$ and $0\le\Phi(P)\le1-t_0$ on probability
+vectors. We use the concave function $\phi$ on the whole real line.
+
+Suppose two distinct colors $a,b$ have masses $x\ge\alpha,y\ge\beta$,
+respectively, in a probability vector $p$. Set $e=\mathbf e_b-\mathbf e_a$.
+Then
+\begin{equation}\label{tent}
+ \frac{\Phi(p)-\Phi(p+\alpha e)}{\alpha}
+ +\frac{\Phi(p)-\Phi(p-\beta e)}{\beta}
+                  \ge\frac{2s-1}{\alpha}.
+\end{equation}
+To check this, the contribution of the coordinate $x$ is
+\[
+ \left(\min\left\{1-\frac{x-t_0}{\alpha},
+                        1+\frac{x-t_0}{\beta}\right\}\right)_+ .
+\]
+For $\alpha\le x\le1-\beta$ its minimum is $(2s-1)/s$, since
+the two endpoints give this same value. For $\beta\le y\le1-\alpha$
+the analogous formula with $\alpha,\beta$ interchanged is at least
+$\beta(2s-1)/(s\alpha)$. At $y=\beta$ this is equality, and the
+other endpoint gives at least as much since $\alpha\ge\beta$.
+Adding proves the claim.
+
+\begin{proof}[Proof of \eqref{lossT}]
+Conditional on the current configuration let $Y_1,Y_2$ be independent
+colors with distributions $\mu_1,\mu_2$. Put
+\[
+ Z_h=P(t)+\sum_{i=1}^2 m_{i,N}(\mathbf e_{Y_i}-\mu_i).
+\]
+Apply \eqref{assoc} to $\Phi$ for this pair of groups.
+Fix a supporting slope vector $g$ of $\Phi$ at $p=P(t)$ with each
+entry of modulus at most one. The loss
+\[
+ L(z)=\Phi(p)+g\cdot(z-p)-\Phi(z)
+\]
+is nonnegative and 2-Lipschitz in $\ell_1$. Its conditional expectation
+at $Z_h$ is $\Phi(p)-\E_t\Phi(Z_h)$.
+Write $a=\lambda_1(t)$ and $b=\lambda_2(t)$.
+On the event $a\ne b$, keep just the choices $(Y_1,Y_2)=(b,b)$ and
+$(a,a)$ in this expectation. Their probabilities dominate, respectively,
+\[
+ b_{12}^{b}(1-l_2),\qquad b_{21}^{a}(1-l_1).
+\]
+By \eqref{flowT} and $\langle l_i\rangle=o_*(1)$ these displayed
+weights may be replaced in the integrated bound by
+$h c_{12}^*/m_{1,N}$ and $h c_{12}^*/m_{2,N}$, at cost $o_*(h)$.
+Here $L$ on the vectors in question is uniformly bounded.
+Also the vectors themselves may then be replaced by $p+\alpha e$
+and $p-\beta e$ at the same cost, since $\|\mu_i-\mathbf e_{\lambda_i(t)}\|_1=2l_i$.
+The slopes cancel in the weighted sum after replacing $m_{i,N}$ by $m_i$.
+
+The vector $p$ need only be within $o_N(1)$ in mean of having masses
+at least $\alpha,\beta$ on $a,b$ when $a\ne b$. This follows by assigning
+both groups entirely to their representatives using Lemma~\ref{cohere}
+and $m_{i,N}\to m_i$. More explicitly the two deficits
+$(\alpha-p_a)_++(\beta-p_b)_+$ tend to zero in mean on this event,
+and can be corrected by moving at most their sum in mass because
+$\alpha+\beta\le1$. Thus \eqref{tent} and Lipschitz continuity give
+\[
+ \left\langle\Phi(P(t))-\Phi(P(t+h))\right\rangle
+ \ge h\frac{2s-1}{\alpha}
+       \left\langle c_{12}^*\ind_{\{a\ne b\}}\right\rangle-o_*(h).
+\]
+The left side is at most $h(1-t_0)$. Replace representatives by marked
+endpoints by Lemma~\ref{cohere}. Divide by $h$ and take the two limits.
+Since $\alpha(1-t_0)/(2s-1)=Q_*$, this proves \eqref{lossT}.
+\end{proof}
+
+\section{A path inequality from binary entropy}\label{entropy}
+
+For $s=a+b$ with $a,b\ge0$, $s\le1$, put
+\begin{align}
+ k_1(s)&=s\min(0.5+7s,\ 0.78+1.9s,\ 1+0.83s+0.1s^4),\notag\\
+ k_2(a,b)&=s^2(2.97-2.7s+2.6s^2-1.6s^3+0.6s^4)
+                   +(0.70-0.55s)(a-b)^2,\label{weights}\\
+ g(a,b)&=(k_1(s)-k_2(a,b))_+.\notag
+\end{align}
+All decimals are exact. Attach these quantities to a marked edge $e$
+by using the masses of its two endpoint groups. Write $k_{1,e}$,
+$k_{2,e}$ and $g_e$. In particular these quantities vanish if both
+masses vanish. There may be several marked edges between the same
+two groups. A path family below is a disjoint union of vertex-disjoint
+simple paths in the group indices using marked edges, with at most
+one copy of each group pair. The empty family is allowed.
+
+\begin{prop}\label{ent}
+For arbitrary weights $\beta_e\ge0$ on $F$, let
+$D_*=\max_{\mathcal P}\sum_{e\in\mathcal P}\beta_e$, over path
+families. Then
+\begin{equation}\label{pathcharge}
+ \sum_{e\in F}\beta_e(1+g_e)x_e
+       \le D_*\left(2\log2-\sum_{e\in F}k_{2,e}x_e\right).
+\end{equation}
+\end{prop}
+
+\subsection{The spanning tree representation}
+
+Choose a spanning tree $\mathcal T$ with probability proportional to
+the product of its conductances. Orient marked edges arbitrarily.
+For $e=xy\in F$ let $u_e(z)$ be the indicator that $e\in\mathcal T$
+and $z$ is on the $x$ side of $\mathcal T-e$. For any signed measure
+$\rho$ of sum zero,
+\begin{align}
+ J_e(\rho)&=\E_{\mathcal T}\sum_z u_e(z)\rho(z),\label{transfer}\\
+ \PP_{\mathcal T}(u_e(v)\ne u_e(w))&\le c_e R(v,w).\label{treeclose}
+\end{align}
+Here the current $J_e$ is oriented from $x$ to $y$.
+For completeness, write $L_0$ for the sum of the tree weights,
+and consider spanning forests with two components separating $v,w$.
+Weight each by its conductance product divided by $L_0$ and sum their
+indicators of the $v$-side to obtain a function $F_{vw}$. For any edge,
+$c_{xy}(F_{vw}(x)-F_{vw}(y))$ is the expected signed indicator of
+the edge in the tree path from $v$ to $w$, by adding that edge to
+a separating forest. This has divergence $\delta_v-\delta_w$, so
+$F_{vw}$ is the unit potential. The total normalized forest weight is
+$F_{vw}(v)-F_{vw}(w)=R(v,w)$. The same edge addition without signs
+proves \eqref{treeclose}, and linearity gives \eqref{transfer}.
+
+Define feature vectors
+\[
+ U_z=(\sqrt{\beta_e}u_e(z))_{e\in F},\qquad V_z=\E_{\mathcal T}U_z.
+\]
+Let $D_{\mathcal T}$ be the squared Euclidean diameter of the $U_z$,
+the largest sum of marked weights along a tree path.
+Set $\mathcal D=\E_{\mathcal T}D_{\mathcal T}$, so
+$\|V_v-V_w\|^2\le\mathcal D$. Moreover,
+\begin{equation}\label{treepath}
+ \limsup_N\mathcal D\le D_*.
+\end{equation}
+Indeed, by \eqref{treeclose} with probability tending to one every two
+marked endpoints of the same group are connected in $\mathcal T$ by
+a path containing no marked edge. On this event the marked edges along
+any one tree path project to a path family. A group can reappear only
+between consecutive marked edges where it joins them. This proves
+\eqref{treepath} since the tree diameters are uniformly bounded.
+
+\subsection{The potential and its loss at a jump}
+
+Given feature vectors $V_z$ of squared diameter at most $\mathcal D$
+and site weights summing to one, write $\bar V$ for their mean.
+Let $p$ be the mass assigned to bit one, $q=1-p$ and
+$M$ the sum of the weighted $V_z-\bar V$ assigned to one, allowing
+fractional assignments. Let $V_A,V_B$ be the means within bits one
+and zero, respectively, so $M=pq(V_A-V_B)$. Consider
+\[
+ \Phi(p,M)=\mathcal D H(p)+\frac{\|M\|^2}{2p q},
+ \qquad H(p)=-p\log p-q\log q .
+\]
+It is nonnegative, with continuous value zero at consensus. For two
+infinitesimal transfers to bit one from bit zero at $z,w$, respectively,
+the mixed second derivative with respect to the transferred masses is
+\[
+ \frac{\langle V_z-V_A,V_w-V_A\rangle}{p}
+ +\frac{\langle V_z-V_B,V_w-V_B\rangle}{q}
+ -\frac{\mathcal D}{p q}\le0 .
+\]
+This follows by splitting $1/(pq)=1/p+1/q$, then using the squared
+diameter bound. It includes the case $z=w$.
+
+Suppose $x$ has bit one and $y$ bit zero. Consider two alternative
+transfers, removing mass $a\le p$ at $x$ from bit one, or adding mass
+$b\le q$ at $y$ to bit one. For each, take the value given by the
+tangent at the starting point minus the actual value after the transfer,
+and divide by the transferred mass. Use zero loss for a transfer of
+size zero. The sum of the two losses is
+\begin{align}
+ \mathcal L={}&\mathcal D\big(E(p,a)+E(q,b)\big)\notag\\
+ &-\frac12\left[
+ \frac{a}{p-a}\|V_x-V_A\|^2+\frac{b}{p+b}\|V_y-V_A\|^2
+ +\frac{b}{q-b}\|V_y-V_B\|^2+\frac{a}{q+a}\|V_x-V_B\|^2
+ \right],\label{Lformula}\\
+ E(p,a)={}&\frac{(p-a)\log(1-a/p)+(q+a)\log(1+a/q)}{a}.\notag
+\end{align}
+This is obtained by expanding the two quadratic terms. We use $a<p$,
+$b<q$ below, with $E(p,0)=0$.
+
+\begin{lem}\label{gain}
+Suppose $a$ of the mass in $A$ has feature $V_x$ and $b$ of the mass in
+$B$ has feature $V_y$. If $V_x,V_y$ have squared distances at most
+$\mathcal D$ to every feature, then
+$\mathcal L\ge\mathcal D k_2(a,b)$.
+For a single feature in $[0,1]$ with $V_x=1,V_y=0$ and $\mathcal D=1$
+we also have
+$\mathcal L\ge k_1(a+b)(V_A-V_B)$.
+\end{lem}
+\begin{proof}
+Put
+\[
+ u=a/p,\quad v'=a/(q+a),\quad w=b/q,\quad y'=b/(p+b).
+\]
+Writing $V_A=uV_x+(1-u)Z$ gives
+\[
+ \|V_y-V_A\|^2=u\|V_y-V_x\|^2+(1-u)\|V_y-Z\|^2
+                  -u(1-u)\|V_x-Z\|^2 .
+\]
+Thus the two $A$ terms in brackets in \eqref{Lformula} have sum at
+most $\mathcal D\{u(1-u)+y'[1-u(1-u)]\}$, since the total coefficient
+of $\|V_x-Z\|^2$ is nonnegative. The $B$ terms have the corresponding
+bound with $w,v'$. Write
+\[
+ L(u,v')=\frac23u^2+\frac13(v')^2+
+       \sum_{j=3}^\infty\left(\frac{u^j}{j(j+1)}
+                                      +\frac{(v')^j}{j+1}\right).
+\]
+The logarithm series gives
+$E(p,a)=L(u,v')+\{u(1-u)+v'\}/2$. Write $L_*=L(u,v')+L(w,y')$.
+We use the following three scalar inequalities certified in
+Section~\ref{cert}:
+\begin{align}
+ L_*+\tfrac12\{u(1-u)y'+w(1-w)v'\}&\ge k_2(a,b),\label{kg}\\
+ L_*+\tfrac12\{u(1-u)+w(1-w)\}&\ge k_1(a+b),\label{kf}\\
+ L_*+\tfrac12\{w(1-w)+y'(1-u^2)\}&\ge u k_1(a+b).\label{kd}
+\end{align}
+The first gives the general assertion.
+
+In the scalar case $\mathcal L-k_1(V_A-V_B)$ is concave in the means
+on the rectangle $[u,1]\times[0,1-w]$. At $(1,0)$ and $(u,0)$ the
+required bounds are \eqref{kf} and \eqref{kd}. The case $(1,1-w)$
+follows by symmetry. At $(u,1-w)$ the loss is
+$L_*+\{y'(1-u^2)+v'(1-w^2)\}/2$. If $k_1\le1/2$ use
+$L_*\ge2(u^2+w^2)/3\ge4(u+w-1)/3$ and nonnegativity. Otherwise
+this loss is at least the loss at $(u,0)$ minus $(1-w)/2$,
+which suffices.
+\end{proof}
+
+For the features in \eqref{transfer}, Jensen's inequality applied to
+each subtracted square in \eqref{Lformula} lower bounds $\mathcal L$
+by its average over trees with features $U$ and constants $D_{\mathcal T}$.
+Fix a marked edge $e=xy$ oriented from bit one to bit zero. When $e$
+is in the tree, removing its coordinate leaves $U_x,U_y$ each at
+squared distance at most $D_{\mathcal T}-\beta_e$ from every feature.
+Indeed, for a site in the component of $x$, the path to $y$ includes
+$e$ and the path to $x$; the other component is symmetric.
+This remains true for convex combinations used as additional features.
+If $k_1>k_2$, apply the general part of Lemma~\ref{gain} after removing
+this coordinate and apply the scalar part to this coordinate alone,
+with weight $\beta_e$. If $k_1\le k_2$, simply apply the general bound
+with $D_{\mathcal T}$ to all coordinates. For $e$ absent the latter
+bound always applies. We obtain
+\begin{equation}\label{treegain}
+ \mathcal L\ge \mathcal D k_2+
+       \beta_e\ind_{\{k_1>k_2\}}\big(k_1 d_e-\sigma_e k_2\big),
+ \qquad
+ \sigma_e=\PP_{\mathcal T}(e\in\mathcal T),
+\end{equation}
+where $d_e$ is the difference of the bit means of $\E_{\mathcal T}u_e$,
+using the orientation just specified. A reversal of the initially fixed
+orientation replaces $u_e$ by $\ind_{\{e\in\mathcal T\}}-u_e$, which
+does not affect the squares. Since $d_e\le\sigma_e$, we can instead use
+the slightly simpler bound
+\begin{equation}\label{treegain2}
+ \mathcal L\ge (\mathcal D-\sigma_e\beta_e)k_2
+                    +\beta_e(k_2+g)d_e.
+\end{equation}
+Here $\mathcal D\ge\sigma_e\beta_e$.
+These estimates assume the mass condition of Lemma~\ref{gain}
+for every tree. They will be used with the transferring sets collapsed
+to their endpoint features.
+
+\subsection{Extracting the losses in continuous time}
+
+\begin{proof}[Proof of Proposition~\ref{ent}]
+First suppose the nonzero weights $\beta_e$ are supported on edges
+with $X_e>0$. Write $\xi_z(t)$ for the bit at $z$ and $\omega_e(t)$
+for the indicator of different bits. For the features $V_z$ take
+site weights $\pi_z$ and let $p,M$ be the resulting statistics of
+the ones. In particular $M_e=\sqrt{\beta_e}J_e(\eta)$ for the fixed
+orientation. The process $p$ is a martingale and
+\begin{equation}\label{Mdrift}
+ \calG J_e(\eta)=-c_e(\xi_x-\xi_y),\qquad e=xy .
+\end{equation}
+Indeed the drift of $\eta=\pi(\xi-p)$ is $-L\xi$.
+The currents are bounded, as are these drifts for fixed $\epsilon$.
+Consequently
+\begin{equation}\label{currentcontinuity}
+ \sup_{0\le u\le h}\left\langle
+ |J_e(\eta(t+u))-J_e(\eta(t))|^2\right\rangle=O(h).
+\end{equation}
+To see this, expand the square as the change of the square minus
+twice the initial value times the increment. Integrate and telescope
+the first term and use the bounded conditional drift on the second.
+
+Fix $\delta>0$. Add dummy mass $\delta$ to each bit with feature $\bar V$
+and renormalize by $b_0=1+2\delta$. Use
+\[
+ \Phi_\delta(p,M)=b_0\Phi((p+\delta)/b_0,M/b_0),\qquad
+ I_e^\delta=\frac{b_0(\xi_x-\xi_y)J_e(\eta)}
+                         {(p+\delta)(q+\delta)}.
+\]
+Use the same dummy construction in a tree with feature $\bar U$.
+All derivatives through order two of the regularized potential on the
+physical range are bounded uniformly in $N$ for fixed $\delta,\epsilon$
+and weights. The division by transferred mass in \eqref{Lformula}
+makes the normalized and unnormalized losses identical when the
+normalized transfers use sizes $a/b_0,b/b_0$. With the current
+configuration as background, the value of $d_e$ in \eqref{treegain2}
+for an edge with unequal bits is $I_e^\delta$ by \eqref{transfer}.
+The corresponding functions $k_2,g$ on an edge, at masses divided
+by $b_0$, will be denoted $k_{2,e}^\delta,g_e^\delta$.
+
+We justify the integrated drift inequality
+\begin{align}
+ &\left\langle \Phi_\delta(t)-\Phi_\delta(t+h)\right\rangle
+ \ \ge\ h\left\langle\sum_{e\in F}\beta_e c_e I_e^\delta\right\rangle
+                                                              \notag\\
+ &\quad + h\left\langle\sum_{e\in F}c_e
+ \left[(\mathcal D-\sigma_e\beta_e)k_{2,e}^\delta\omega_e
+        +\beta_e(k_{2,e}^\delta+g_e^\delta)I_e^\delta\right]\right\rangle
+        -O_\delta(h^2)-o_*(h).\label{integrated}
+\end{align}
+Below all comparisons of configurations are made for fixed regularization.
+In particular quantities varying continuously with the configuration
+through $p$ and the finitely many $J_e(\eta)$ can be shifted by time
+at most $h$ at integrated cost $o_*(1)$ by \eqref{cont} and
+\eqref{currentcontinuity}.
+
+\paragraph{Independent replacements.}
+Conditional on the current configuration the future bits are associated.
+Replace the bits at time $t+h$ on each positive-mass group $B_i$ by the
+bit of its representative. This changes the expected potential by
+$o_N(1)$ in the integrated sense for fixed $h$ by Lemma~\ref{cohere}
+and the bounded derivatives. The resulting group bits and remaining
+site bits are associated Bernoulli variables. Their expected potential
+can only increase if we replace them by independent variables with the
+same marginal probabilities. Indeed the change of the potential from
+setting one variable to one instead of zero is decreasing in the others
+by the mixed derivative bound, also valid for simultaneous changes within
+a group. Its covariance with that variable is nonpositive. Splitting
+off one variable at a time proves the claim. By separate concavity we
+can then replace all ungrouped site variables by their conditional
+means, fractionally assigning their masses.
+
+Finally, replace the conditional success probability of each independent
+group bit by $\nu_i$, the conditional expected fraction of ones in
+$B_i$ at time $t+h$ under its stationary weights. By coherence this
+again costs $o_N(1)$ in the integrated sense. Write $\lambda_i^{\rm bit}(t)$
+here for the current bit of the representative and
+$e_i=|\nu_i-\lambda_i^{\rm bit}(t)|$. Lemmas~\ref{cohere} and~\ref{heat}
+give $\langle e_i\rangle=o_*(1)$. The conditional mean configuration
+of this last independent model has total mass of ones exactly $p$
+and feature sum $\E_t M(t+h)+o_N(1)$. Indeed, uniformly on $B_i$ the
+features $V_z$ differ by $o_N(1)$ by \eqref{treeclose}.
+At the mean configuration the potential difference from its value at
+time $t$ is therefore, up to $O_\delta(h^2)+o_N(1)$, just the first
+derivative in $M$ applied to $\E_t M(t+h)-M(t)$. By \eqref{Mdrift}
+this difference in expectation, subtracted from the value at time $t$,
+gives the first term on the right of \eqref{integrated}. More explicitly,
+the derivative in coordinate $e$ is
+$b_0\sqrt{\beta_e}J_e(\eta)/[(p+\delta)(q+\delta)]$.
+In the time integral of the drift over $[t,t+h]$, move this derivative
+to the drift time by \eqref{currentcontinuity} and \eqref{cont}, then
+translate the outer integration interval. This costs $o_*(h)+O_\delta(h^2)$
+and does not require either endpoint bit to change slowly.
+
+\paragraph{Group losses.}
+Starting from that mean configuration, reveal the independent group
+bits one at a time in a fixed order. The expected decrease of the
+potential at each step is its expected tangent loss, which is nonnegative
+for either outcome by concavity in the variable being revealed. Keep
+only the outcome opposite to the current representative bit.
+Its conditional probability $e_i$ dominates
+\begin{equation}\label{crossbit}
+ \frac1{m_{i,N}}\sum_{\substack{xy\in F\\ i(x)=i}}\!
+  c_{xy}\int_0^h K_u^0(x,B_i)\,
+       \PP_t(\xi_y(t+h-u)\ne\lambda_i^{\rm bit}(t))\dd u
+\end{equation}
+by the same first-crossing formula as \eqref{first}, applied to bits.
+The displayed quantity is $O(h)$. In the loss multiplied by this
+quantity we may require all earlier outcomes to equal their current
+representative bits, at integrated cost $o_*(h)$ by independence and
+$\langle e_j\rangle=o_*(1)$. On this event the starting statistics for
+the tangent differ from $p,M$ at time $t$ by
+$O(h+\sum_j e_j)+o_N(1)$. The change when revealing the opposite bit
+is a transfer of mass $m_{i,N}(1-e_i)$ with feature the average over
+$B_i$. Thus we may evaluate the tangent loss at the current statistics,
+moving the whole group with its endpoint feature, at the same integrated
+cost. To be precise, before doing so place the whole group at its
+current representative bit, collapse its features to $V_x$, and
+recompute the mean feature and the dummy features accordingly.
+The change this makes in the two statistics at time $t$ is $o_N(1)$
+in integrated mean by coherence and \eqref{treeclose}. All comparisons
+follow by the bounded derivatives, since the total multiplier from
+\eqref{crossbit} is $O(h)$ and there are only finitely many groups.
+This use of the collapsed statistics ensures that all comparison
+transfers are feasible, including in each tree.
+
+Replace $K_u^0(x,B_i)$ by one by \eqref{kill}. The current transfer
+loss just described depends, up to integrated $o_*(1)$, only on the
+current $p,M$, the representative bit and deterministic features.
+We can therefore move it and the representative bit to time $t+h-u$
+using \eqref{slow}, \eqref{cont} and \eqref{currentcontinuity}. Replace
+the representative bit there by $\xi_x(t+h-u)$ by coherence, take
+expectations and translate the integration interval back. As in
+\eqref{flowH} this charges $\omega_e$ at time $t$, with no slow-change
+assumption at $y$. For both positive endpoint groups of an edge we may
+simultaneously place each group at its representative bit and collapse
+its features to the corresponding endpoint features, with the same
+error bounds. If only one group is positive, the other transfer is zero.
+If neither is positive the second line of \eqref{integrated} gets no
+contribution.
+
+For each edge with differing bits, the sum of the two charges after
+division by $hc_e$ is now precisely the sum of tangent losses per unit
+mass in \eqref{Lformula} for the collapsed assignment, with normalized
+group masses. Apply \eqref{treegain2} to it. In this application each
+tree uses the corresponding collapsed features, so the hypotheses of
+Lemma~\ref{gain} hold exactly. On averaging, the $d_e$ term in that
+bound can use the original $I_e^\delta$ up to integrated $o_N(1)$.
+Indeed for every marked coordinate the expectations of its indicator
+at two sites of the same $B_i$ differ by $o_N(1)$ by \eqref{treeclose},
+and the total mass on exceptional bits within positive groups tends to
+zero in integrated mean. This applies also to the dummy feature, which
+uses the overall mean. Replacing $m_{i,N}$ by its limit in the
+coefficients now gives \eqref{integrated}.
+
+\paragraph{Endpoints of the time interval and regularization.}
+The left side of \eqref{integrated} divided by $h$ is at most
+$\sup_{0\le t\le\tau+h}\E\Phi_\delta(t)$ by telescoping and
+nonnegativity. By separate concavity and \eqref{Mdrift}, the generator
+of the potential is bounded above by its first derivative applied to
+the drift, namely $-\sum_e\beta_e c_e I_e^\delta$. This is uniformly
+bounded since $|I_e^\delta|\le|I_e|\le1$. Initially
+$\E\|M\|^2=O(\sum_z\pi_z^2)=o(1)$ by uniform sampling without
+replacement and $W>0$. Indeed the centered feature coefficients
+$\pi_z(V_z-\bar V)$ sum to zero. Consequently
+\[
+ \sup_{0\le t\le\tau+h}\E\Phi_\delta(t)
+ \le b_0\mathcal D\log2+O(\tau+h)+o_N(1)
+\]
+for fixed $\delta$.
+
+The regularized currents may be removed uniformly in integrated
+expectation as $\delta\downarrow0$. For fixed $0<\lambda<1/2$ the
+relative multiplier $b_0pq/((p+\delta)(q+\delta))$ tends uniformly
+to one when $\min(p,q)\ge\lambda$. After the first time that
+$\min(p,q)\le\lambda$, the expected remaining time to consensus is at
+most $3(H(\lambda)+\lambda/2)$ by the two-color potential in the
+proof of Lemma~\ref{partial} with full weights. Indeed its initial
+value there is at most $D(H(p)+pq/2)$. This proves the assertion by
+letting $\lambda$ decrease to zero.
+
+Take limits after dividing \eqref{integrated} by $h$, first in $N$
+(on a subsequence where $\mathcal D$ and each $\sigma_e$ converge)
+and then as $h\downarrow0$. Extend $[\tau,T]$ to $[0,\infty)$ by the
+uniform tail bound. Remove regularization and divide by $\lim q_N=1/2$.
+Writing $\mathcal D_\infty,\sigma_{e,\infty}$ for the tree limits,
+the result is
+\[
+ 2\mathcal D_\infty\log2\ \ge\
+ \sum_e\left[\beta_e(1+k_{2,e}+g_e)X_e+
+       (\mathcal D_\infty-\sigma_{e,\infty}\beta_e)k_{2,e}Z_e\right].
+\]
+Here and throughout the limits the inequalities hold with limsup and
+the indicated uniform errors, so no additional convergence at fixed
+times is needed. By the support restriction, $Z_e\ge x_e$ and
+$\sigma_{e,\infty}\le1$, we can bound the right side below by
+$\sum_e\beta_e(1+g_e)x_e+\mathcal D_\infty\sum_e k_{2,e}x_e$.
+If any $x_e$ is positive, choosing just that weight positive gives
+$\mathcal D_\infty>0$ (the edge inclusion probability is
+$c_e R(x,y)\ge\epsilon$ by the two-forest identity). Thus
+$2\log2-\sum_e k_{2,e}x_e\ge0$, also true if all $x_e=0$.
+Now \eqref{treepath} proves \eqref{pathcharge}. We may restore weights
+on the remaining edges since this does not change the left side and
+cannot decrease $D_*$. This proves Proposition~\ref{ent}.
+\end{proof}
+\section{A bound on paths}\label{path}
+
+Order the endpoint groups so $m_1\ge m_2\ge\cdots$ and use zero entries
+if necessary. Put
+\[
+ \alpha=m_1,\qquad \beta=m_2,\qquad c=m_3,\qquad
+ s=\alpha+\beta,\qquad T=1-W.
+\]
+Write $p_i=Wm_i+Tz_i$ with $z_i\ge0$, $\sum_i z_i\le1$.
+This last inequality needs the unused vertices as well. Indeed,
+$\sum_i(p_i-Wm_i)\le1-W$ by applying $W_N\pi_x\le1/N$
+to the complement of the $B_i$. If $W=1$ we may take $z_i=0$.
+
+\begin{lem}\label{paths}
+Take $u=s$. Alternatively, when $s\ge7/10$ and $W\ge17/20$, we may take
+\begin{equation}\label{u}
+  u=s-(\beta-c)\left(1-\frac{2T}{Ws}\right).
+\end{equation}
+For every disjoint union $\mathcal P$ of vertex-disjoint simple paths
+on the group indices,
+\begin{equation}\label{ineqpath}
+ \sum_{ij\in\mathcal P}p_i p_j
+ \le \frac{T^2}{4}
+ +\left(\frac{WT}{2}+\frac{W^2 u}{4}\right)
+              \sum_{ij\in\mathcal P}(m_i+m_j)
+ +\frac{W^2}{4}(s-u)s\ind_{\{12\in\mathcal P\}} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Write
+\[
+ a=\sum_{ij\in\mathcal P}(m_i+m_j),\quad
+ U=\sum_{ij\in\mathcal P}m_i m_j,\quad
+ V=\sum_{ij\in\mathcal P}(m_i z_j+m_j z_i),\quad
+ J=\sum_{ij\in\mathcal P}z_i z_j .
+\]
+Let $b_{12}=s$ and $b_{ij}=u$ otherwise.
+We have $b_{ij}\ge m_i+m_j$, since in \eqref{u},
+$\alpha+c\le u\le s$. Thus
+$K=\sum_{ij\in\mathcal P} b_{ij}(m_i+m_j)-4U\ge0$.
+Also $J\le1/4$ by bipartiteness.
+On expanding the left side of \eqref{ineqpath}, it remains to show
+\begin{equation}\label{squeeze}
+ WT(V-a/2)\le W^2 K/4 + T^2(1/4-J).
+\end{equation}
+
+Assume $V>a/2$. Let $A_i$ be the sum of neighboring $m_j$ in the paths,
+so $\sum_i A_i=a$ and $V=\sum_i z_i A_i$.
+There must be a unique $i$ with $A_i>a/2$. Putting $A=A_i$, we have
+$V\le z_i A+(1-z_i)(a-A)$, hence $z_i>1/2$ and
+\[
+ V-a/2\le(z_i-1/2)(2A-a),\qquad 1/4-J\ge(z_i-1/2)^2.
+\]
+For the latter bound, in the bipartition the side containing $i$ has mass
+at least $z_i$. Thus $J\le z_i(1-z_i)$.
+It suffices for \eqref{squeeze} that $K\ge(2A-a)^2$.
+In checking this condition we may delete all edges not incident to $i$,
+since doing so decreases $K$ and increases $2A-a$.
+
+If the degree of $i$ is one, the claim follows from
+$(m_i+m_j)^2-4m_i m_j=(m_i-m_j)^2$.
+If the degree is two, put $d=m_i$, so that on the two edges
+$a=A+2d$, $U=dA$ and $A>2d$.
+When $A\le u$,
+\[
+ K\ge A(A+2d)-4dA=A(A-2d)\ge(A-2d)^2 .
+\]
+The only outstanding case is \eqref{u} with neighbors $1,2$ and $A=s$.
+Here $d\le c$. Write $r=T/W$. Since $s>2r$,
+\[
+ s-u=(\beta-c)(1-2r/s)
+   \le\frac{(s-2c)(s-2r)}{s+2c}
+   \le\frac{(s-2d)(s-2r)}{s+2d}.
+\]
+It follows that $K\ge u(s+2d)-4ds\ge2r(s-2d)$.
+This itself proves \eqref{squeeze}, since
+$V-a/2\le(2A-a)/2\le(s-2d)/2$ for the original paths.
+\end{proof}
+
+\section{Combining the charges}\label{assembly}
+Write
+\[
+ b_*=1.3863>2\log2.
+\]
+For example, the strict bound follows from
+$\log2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)$ by keeping $j=0,\ldots,5$
+and summing the remaining geometric majorant. We prove that
+\begin{equation}\label{target}
+ 16\sum_{e\in F}r_e^\infty x_e
+       \le 16 W\sum_{e=ij\in F}p_i p_j x_e\le1 .
+\end{equation}
+The notation $e=ij$ here indicates the endpoint groups. Our numerical
+estimates below are proved in Section~\ref{cert}.
+
+\subsection{Small and large \texorpdfstring{$W$}{W}}
+Suppose $0<W\le11/40$ or $17/20\le W\le1$. Use $u=s$ unless
+$W\ge17/20$ and $s\ge7/10$, when we use \eqref{u}. Set
+\[
+ A_0=WT/2+W^2u/4,\qquad A_1=W^2(s-u)s/4.
+\]
+Apply Proposition~\ref{ent} with
+$\beta_e=[p_i p_j-A_0 s_e-A_1\ind_{\{ij=12\}}]_+$.
+Lemma~\ref{paths} gives $D_*\le T^2/4$, since any subfamily obtained
+by deleting edges is still allowed. Using \eqref{lossH} and
+\eqref{lossT}, with the $Q_*$ term omitted when $s=u$, gives
+\begin{equation}\label{b1}
+ 16W\sum_{e=ij}p_i p_j x_e
+ \le 4W\{b_* T^2+(2WT+W^2u)v+W^2(s-u)sQ_*\}.
+\end{equation}
+Indeed, if $s>u$ then $\beta>0$ and $s>1/2$ as required in
+\eqref{lossT}. The right side of \eqref{b1} is at most one with
+equality possible only if $W=s=1$ and $\alpha=\beta=1/2$.
+This remains true on the closures of the separate regions for the two
+choices of $u$.
+
+\subsection{Intermediate \texorpdfstring{$W$}{W}}
+For $11/40\le W\le17/20$ let $C_0$ be the piecewise linear function
+of $W$ with the following knots in thousandths, so the first coordinate
+is $1000W$ and the second $1000C_0$:
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ 1000W&275&410&450&480&500&540&565&600&630&670&730&850\\
+ 1000C_0&0&0&99&182&236&327&387&456&508&568&619&830
+\end{array}
+\]
+Set
+\[
+ A=\frac{C_0}{\max(v,1/4)},\qquad D_0=\frac{1-C_0}{b_*}.
+\]
+We will show that for every path family
+\begin{equation}\label{middle}
+ \sum_{e=ij\in\mathcal P}
+ \frac{16W p_i p_j-A(m_i+m_j)-D_0 k_{2,e}}{1+g_e}\le D_0.
+\end{equation}
+Applying \eqref{pathcharge} with the positive parts of these summands
+as weights gives
+\[
+ 16W\sum_{e=ij}p_i p_j x_e
+ \le A v+D_0\,2\log 2\le C_0+D_0\,2\log 2 <1 .
+\]
+This is a uniform strict bound since $C_0\le0.83$.
+
+\paragraph{Reduction to three edges.}
+In \eqref{middle} fix $\mathcal P$ and the masses $m_i$. Use
+$p_i=Wm_i+Tz_i$ and maximize over $\sum z_i\le1$, $z_i\ge0$.
+We may suppose the family is nonempty and all the $z$ mass is on
+vertices incident to it, with total one, by monotonicity.
+The objective is affine on transferring mass between any two nonadjacent
+vertices of the family. Hence we may concentrate it on a clique, here
+just one vertex or an adjacent pair.
+On edges with both $z$ entries zero the summands are nonpositive.
+Indeed for $h=m_i+m_j$ put
+$P(h)=2.97-2.7h+2.6h^2-1.6h^3+0.6h^4$.
+Using $4m_i m_j\le h^2$ and $v\le 5/12-h^2/8-h^3/24$,
+it suffices that
+\begin{equation}\label{puredet}
+ \frac{C_0}{5/12-h^2/8-h^3/24}+h(D_0P(h)-4W^3)\ge0
+                       \qquad(0\le h\le1).
+\end{equation}
+This is one of the certified inequalities.
+
+Thus we need only check paths of one to three edges. Write the four
+masses in order as $a,b,c,d$, with the $z$ mass on the central pair.
+Use $d=0$ and omit the last edge for length two, and also use $a=0$
+and omit the first edge for length one. This includes the case of
+$z$ concentrated at one vertex by using any incident edge as central.
+Put
+\[
+ m=(a,b,c,d),\qquad p=(Wa,Wb+t,Wc+T-t,Wd),\qquad 0\le t\le T .
+\]
+For these local indices $0,1,2,3$ set $k_i=k_2(m_i,m_{i+1})$,
+$f_i=1/(1+g(m_i,m_{i+1}))$ for $0\le i\le2$, with $f_i=0$ on omitted
+edges. Put
+\begin{align*}
+ \bar v&=\max\left(1/4,\,5/12-\sum_{i=0}^3 f(m_i)\right),
+ &
+ S_0&=\sum_{i=0}^2 f_i(m_i+m_{i+1}),\\
+ K_0&=1+\sum_{i=0}^2 f_i k_i,
+ &
+ F_0&=\sum_{i=0}^2 f_i p_i p_{i+1}.
+\end{align*}
+Here $f$ without subscript is still the cubic of Section~\ref{charges}.
+Since $A\ge C_0/\bar v$, \eqref{middle} follows from
+\begin{equation}\label{Jdet}
+ J:=D_0 K_0+(C_0/\bar v) S_0-16W F_0\ge0
+          \quad (a,b,c,d\ge0,\ a+b+c+d\le1).
+\end{equation}
+We check only the maximizing value of $F_0$ in $t$, given by
+\begin{equation}\label{bestt}
+ t=\min\left(T,\max\left(0,\frac{T+W(c-b+(a f_0-d f_2)/f_1)}2\right)\right).
+\end{equation}
+This follows by completing the square.
+
+The estimates \eqref{b1}, \eqref{puredet} and \eqref{Jdet} established
+below prove \eqref{target}. By Lemma~\ref{residual} the limiting upper
+bound for $\E C_2$ is at most $9\sqrt\epsilon+1/32$.
+Taking the subsequences from a sequence realizing the upper limit
+and then sending $\epsilon$ to zero proves Theorem~\ref{main}.
+\hfill$\square$
+\section{Exact numerical certificates}\label{cert}
+
+This section gives the computations proving the scalar inequalities
+used above. It specifies the rational checks and the subdivision rules.
+The accompanying files \texttt{bernstein.py} and \texttt{checker.cpp}
+implement them. No floating point comparison enters the proof.
+
+\subsection{The end intervals in \texorpdfstring{$W$}{W}}
+For \eqref{b1} with $u=s$, on each rectangle
+$[0,11/40]\times[0,1]$ and $[17/20,1]\times[0,7/10]$ in $W,s$,
+check strict positivity of
+\[
+ 1-4W\{b_* (1-W)^2+
+              (2W(1-W)+W^2s)(5/12-s^2/8-s^3/24)\}.
+\]
+Indeed $v\le 5/12-s^2/8-s^3/24$.
+On $W\ge17/20$, $s\ge7/10$ use the other $u$ from \eqref{u}.
+Write $r=T/W$. Put
+\[
+ s=1-3x/10,\qquad c=(1-s)z,\qquad
+ \alpha-\beta=(s-2c)y,\qquad 0\le x,y,z\le1.
+\]
+Use the upper bound $v_0=5/12-f(\alpha)-f(\beta)-f(c)$ for $v$.
+One minus the right side of \eqref{b1} with $v_0$ in place of $v$,
+multiplied by $(1+r)^3$, is
+\[
+ P_1=(1+r)^3-4b_*r^2-4(2r+s)v_0+
+      4(\beta-c)(1-2r/s)(v_0-s Q_*).
+\]
+Here $sQ_*=\alpha s^2/(2s-1)-\alpha^2$, with the same expression allowed
+when $\beta=c=0$ since it is then multiplied by zero.
+On $0\le r\le 3/17$ this is concave in $r$. At both endpoints check
+nonnegativity of the polynomial
+\[
+ P_2=s(2s-1)P_1-(r+x+y^2)/1000.
+\]
+This proves the bound, including the asserted restriction on equality.
+
+For clarity, the following are exact Bernstein coefficient counts.
+Use the degrees shown in the order of the variables above.
+Subdivide each coordinate into the given number of equal parts and
+rescale each box to the unit cube. In each coordinate of degree $n$,
+evaluate at $j/n$ for $0\le j\le n$. Multiply each line of the tensor
+of values by the inverse of the matrix
+$[\binom n k(j/n)^k(1-j/n)^{n-k}]_{j,k=0}^n$, one axis at a time.
+The resulting values are the coefficients in the tensor Bernstein
+basis by polynomial interpolation. This basis consists of nonnegative
+functions summing to one.
+\[
+\begin{array}{lccrrr}
+ &\text{degrees}&\text{parts}&\text{total}&\text{zero}&\text{negative}\\ \hline
+ \text{each rectangle}&(3,4)&(1,1)&20&0&0\\
+ P_2,\ r=0 &(6,4,4)&(4,4,2)&5600&20&0\\
+ P_2,\ r=3/17 &(6,4,4)&(4,4,2)&5600&0&0
+\end{array}
+\]
+
+\subsection{Interval conventions}
+For the other checks, endpoints are integers in units $2^{-38}$.
+Enclose a rational constant by rounding outwards, similarly each
+arithmetic operation. For a square use its range on the interval.
+For maxima and minima take them on the two lower and the two upper
+endpoints. Bisect at the floor of the midpoint in these units, retaining
+the dividing point in both boxes. The source checks the endpoint size
+bound $2^{62}-1$ in integer units. Products and divisions use signed
+128-bit intermediate integers. Thus additions of endpoints fit signed
+64 bits, and no rounding mode or machine logarithm is used.
+
+\subsection{The transfer losses}
+To check \eqref{kg}--\eqref{kd} it suffices to truncate both series
+in $L$ through $j=16$. The zero-size case $s=a+b=0$ is immediate.
+Otherwise put $a=sz,\ b=s(1-z),\ p=sz+(1-s)t$ and use the unit cube
+in $s,z,t$. Define
+\[
+ U=z/p,\quad V=z/(1-(1-s)t),\qquad
+ W'=(1-z)/q,\quad Y=(1-z)/(1-(1-s)(1-t)).
+\]
+Then $(u,v',w,y')=s(U,V,W',Y)$ as in Lemma~\ref{gain}.
+Use the abbreviations $F_1=k_1/s$ and
+$F_2=P(s)+(0.70-0.55s)(2z-1)^2$, so $k_2=s^2 F_2$.
+Put
+\[
+ A_*(x)=\sum_{j=2}^{16}\frac{x^{j-2}}{j(j+1)},\qquad
+ B_*(x)=\sum_{j=2}^{16}\frac{x^{j-2}}{j+1},
+\]
+\[
+ L_0=U^2 A_*(u)+(W')^2 A_*(w)+V^2 B_*(v')+Y^2 B_*(y').
+\]
+Here the truncated $L_*$ is $s^2[L_0+(U^2+(W')^2)/2]$.
+Dividing by $s^2,s,s$, respectively, the three sufficient checks are
+\begin{align*}
+ L_0+\tfrac12(U^2+(W')^2+U(1-u)Y+W'(1-w)V)&\ge F_2,\\
+ \tfrac12(U+W')+s L_0&\ge F_1,\\
+ s(L_0+U^2/2-UF_1)+\tfrac12(W'+Y(1-u^2))&\ge0 .
+\end{align*}
+In these checks cap $U,V,W',Y$ at 12 while leaving
+$u,v',w,y'$ unchanged. This only decreases the left sides, since
+$F_1<2$ and $U^2/2-UF_1$ is increasing above 12.
+We also accept the second check if $L_0\ge7$, since
+$U+W'\ge z+(1-z)=1$ even after capping. We accept the last if
+$s(L_0-F_1^2/2)+W'/2\ge0$ by completing the square.
+
+Evaluate the four uncapped lower-case ratios with numerators $sz$
+or $s(1-z)$ directly and cap at one. Use $p,q\le1$ and restrict
+the upper endpoints of $U,W'$ also by the upper bound for
+$\min(12,1/s)$. In any nonnegative ratio with zero lower bound for
+the denominator use the cap as upper bound. These conventions enclose
+all values in the required domain $p,q>0$. Evaluate the polynomials
+by Horner's rule. If the three checks do not all succeed, bisect the
+box, cycling in order through $s,z,t$. Starting with the unit cube
+this visits $19\,947\,083$ boxes including internal nodes, all tests
+successful at the leaves.
+
+\subsection{The middle intervals in \texorpdfstring{$W$}{W}}
+Use each of the eleven knot intervals separately, enclosing it by
+dyadic endpoints and using its affine formula for $C_0$ throughout.
+For \eqref{puredet} subdivide each such interval into 64 parts with
+endpoints rounded down in integer units, and $[0,1]$ in $h$ into
+128 equal parts. Use also $C_0\ge0$. Direct interval evaluation
+gives nonnegative lower bounds throughout these $11\cdot64\cdot128$
+rectangles.
+
+For \eqref{Jdet} use $t$ from \eqref{bestt}. Besides direct interval
+evaluation we use derivative bounds. On a box enclose each partial
+derivative on all differentiable pieces. At a minimum or maximum take
+the hull of all possibly active derivatives. For example, for the
+minimum in $k_1$ retain each of its three factors with lower bound
+at most the upper bound of that minimum. The functions are continuous
+and piecewise smooth with finitely many pieces along any line, so
+these bounds apply for the mean-value estimate on every segment.
+On the feasible part of a box use $m_i+m_{i+1}\le1$, $k_i\ge0$
+and $T-t\ge0$.
+
+Here are explicit derivative formulas. Set $A'=C_0/\bar v$,
+$r_i=\partial F_0/\partial p_i$ treating the $f_j$ as fixed, and
+$B_i=A'(m_i+m_{i+1})+D_0 k_i-16W p_i p_{i+1}$.
+Then
+\begin{align*}
+ \partial_W J&=C_0'(S_0/\bar v-K_0/b_*)\\
+  &\quad-16\{F_0+W(\textstyle\sum_i m_i r_i-\max(r_1,r_2))\},\\
+ \partial_{m_i} J&=\frac{A' S_0}{\bar v}\,\frac{m_i(1+m_i)}2
+       \ind_{\{\bar v>1/4\}}-16W^2r_i\\
+ &\quad+\sum_{\substack{0\le j\le2\\j=i\text{ or }j=i-1}}
+    \{ f_j(A'+D_0\,\partial_{m_i} k_j)+ B_j\partial_{m_i} f_j\}.
+\end{align*}
+Use both possibilities for the indicator at equality. These follow by
+differentiation with $t$ optimized. The mass $T$ in $F_0$ is assigned
+to whichever of indices $1,2$ has the larger $r_i$, or split at
+equality, giving the maximum in the first formula.
+For the remaining derivatives use \eqref{weights} and
+$\partial f_j=f_j^2(\partial k_j-\partial k_1(m_j+m_{j+1}))$
+when $g>0$, zero if the difference defining $g$ is strictly negative.
+Here $k_1(\cdot)$ denotes the one-variable function.
+
+Start with $[0,1]$ in each active mass, zero for inactive masses, and
+one knot interval in $W$. Apply these steps recursively:
+\begin{enumerate}
+\item Discard a box if the sum of the mass lower bounds exceeds one.
+Trim each mass upper bound by one minus the other lower bounds.
+Accept if the interval lower bound for $J$ is positive.
+\item In the order $a,b,c,d,W$, fix a nonconstant coordinate at its
+lower endpoint if its derivative is nonnegative. Fix it at the upper
+endpoint if its derivative is nonpositive and either it is $W$ or the
+current sum of all mass upper bounds is at most one. These operations
+can only decrease the minimum being tested. If any change was made
+restart on the reduced box.
+\item Take as reference point $z$ the box center (midpoints rounded
+down), except that when the sum of mass upper bounds exceeds one,
+use the lower mass endpoints. For the box $X$, accept if
+$J(z)+\sum_i(\partial_i J)(X)(X_i-z_i)$ has positive lower bound.
+The feasible region is convex and contains $z$.
+\item Otherwise bisect the coordinate maximizing its width times
+the largest absolute endpoint of its derivative interval, breaking
+ties by first occurrence.
+\end{enumerate}
+Counting every visited box including restarts and internal nodes gives
+$16\,229$ for length one, $185\,421$ for length two and $597\,034$
+for length three. All terminal boxes pass the indicated tests.
+This completes the proof of the numerical bounds.
+\section{Structure near the maximum}\label{stable}
+
+\begin{prop}\label{near}
+If $B(G)/N^3\to1/32$, all but $o(N)$ vertices are leaves.
+There is an edge $h_1h_2$ with both endpoint degrees $N/2+o(N)$,
+and for all sufficiently large $N$ this edge is a bridge.
+\end{prop}
+\begin{proof}
+Suppose along a subsequence $W_N\to W$. We have $W>0$.
+Take thresholds $\epsilon\downarrow0$, applying \eqref{target} on
+a further subsequence separately for each threshold. The right side
+of \eqref{target} preceding the final inequality must tend to one.
+The intermediate range of $W$ has a uniform strict gap.
+The two rectangles in Section~\ref{cert} also have a strict gap by
+compactness. In the remaining region, the bound for $P_2$ and
+concavity in $r$ require
+\[
+ W=1,\qquad s\longrightarrow1,\qquad
+ \alpha,\beta\longrightarrow1/2,\qquad v\longrightarrow1/4 .
+\]
+For the last limit, the total mass beyond the first two tends to zero.
+
+In particular $W_N\to1$, so there are $o(N)$ nonleaves. Suppose on a
+subsequence $d_xd_y/N^2\le b<1/4$ on every edge. Since $W=1$ the
+budget and complement inequalities give $p_i=m_i$. For a marked edge
+between groups $i,j$,
+\[
+ r_e^\infty\le\min(b,m_i m_j)\le\sqrt b\,(m_i+m_j)/2 .
+\]
+Thus Lemma~\ref{residual} and \eqref{lossH} give
+$1/32\le9\sqrt\epsilon+\sqrt b\,v/4$. Sending $\epsilon$ to zero
+gives $1/32\le\sqrt b/16$, a contradiction.
+Thus take $h_1h_2$ maximizing the degree product.
+The disjointness of their leaf neighborhoods implies
+$d_{h_1}+d_{h_2}\le N+o(N)$, so both degrees are $N/2+o(N)$.
+Every other degree is $o(N)$ uniformly. If the graph remained connected
+upon deletion of $h_1h_2$, a shortest path there between any two vertices
+would have sum of original degrees at most $3N+2$. Each edge on it has
+an endpoint of degree $o(N)$. By \eqref{scale} the sum of its edge
+resistances is $o(1)$ uniformly, contradicting $\E C_2\le D$ and the
+hypothesis.
+\end{proof}
+
+From now on take graphs with the structure of Proposition~\ref{near}.
+Set $n=N/2$, possibly a half-integer. Deleting the bridge $h_1h_2$
+gives sides $V_i$ containing $h_i$. Write
+\[
+ n_i=|V_i|\sim n,\qquad d_i=d_{h_i}\sim n,\qquad
+ S_i=\sum_{x\in V_i}d_x^{-1}\sim n,\qquad t_i=n_i-d_i.
+\]
+Let $k_i$ count nonhub vertices of degree at least two on side $i$ and put
+\[
+ r=t_1+t_2+k_1+k_2=o(n).
+\]
+Thus $r=0$ exactly for a double star. We call the neighbors of $h_i$
+that have degree one the pendant leaves, and the other nonhub vertices
+on that side exceptional. There are at most $t_i+k_i$ exceptional
+vertices. We always use $j=3-i$ for the opposite side.
+
+\paragraph{Time units for the rest of the proof.}
+We now use coalescing walks with jump rates $q(x,y)=1/d_y$ on edges.
+At a jump to an occupied vertex the particles coalesce instantly.
+With one particle initially on each vertex, the mean time to a single
+particle in these units is
+\[
+ A(G)=N^3\E C .
+\]
+Indeed the total arrow rate is $N$, and the reversed copying arrows up
+to any deterministic time have the same law as the walk arrows.
+All colors were initially distinct. Inclusion of occupied sets is
+preserved in the common arrow construction, so $A(G)$ bounds every
+expected coalescence time from a subset.
+
+On each side suppress bridge jumps, retaining the original degrees.
+These are the \emph{isolated} walks. Write $Q_i$ for their generator,
+and define
+\[
+ \gamma_i=\frac1{d_j},\qquad \lambda_i=\frac1{d_1d_2 S_i},\qquad
+ d=\frac1{\lambda_1+\lambda_2}
+      =\frac{d_1d_2 S_1S_2}{S_1+S_2}\sim\frac{n^3}2,\qquad
+ w_i=d\lambda_i\longrightarrow\frac12.
+\]
+Here $\gamma_i$ is the jump rate across the bridge at $h_i$ and
+$\lambda_i$ is its stationary average on that side. Let $H_i(x)$ be the
+mean isolated time to hit $h_i$ from $x$, and $H_*=\max_{i,x}H_i(x)$.
+Then
+\begin{equation}\label{poisson}
+ Q_i(\lambda_i H_i)=\gamma_i\ind_{\{h_i\}}-\lambda_i.
+\end{equation}
+This holds off $h_i$ by the hitting-time equation, hence everywhere by
+stationarity.
+
+\section{The cost of departures from the two stars}\label{isolated}
+
+Run the isolated systems independently on both sides, starting with
+any occupied sets. Call their coalescence times $C_i$, setting $C_i=0$
+for an empty side. Let a singleton keep walking and an empty side stay
+empty. Write $M=\max(C_1,C_2)$. On each side let $f_i$ indicate an
+occupied hub, $K_i$ count all its particles and $L_i$ count its occupied
+pendant leaves. In this section the same letters with a time argument
+denote the corresponding processes.
+
+\begin{lem}\label{internal}
+With $J=n^2+nr^2=o(n^3)$ we have
+\[
+  H_*=O(n+nr^2),\qquad \sup\E M=O(J).
+\]
+If $r$ remains bounded, uniformly over the initial occupied sets,
+\[
+ \E C_i\le n^2+o(n^2),\qquad
+ b_i\le n^2/2+o(n^2),
+\]
+where $b_i$ is the largest isolated mean meeting time of two walks
+on side $i$.
+\end{lem}
+\begin{proof}
+For the unnormalized reversible weights $1/d_x$ each edge $xy$ has
+resistance $d_xd_y$. Let $R_i^\circ$ denote the resulting isolated
+effective resistance. Within the hub and pendant leaves its diameter is
+$O(n)$. On a shortest path from an exceptional vertex to the hub,
+the sum of the degrees of the nonhub vertices is $O(r)$, since their
+neighbors are all exceptional vertices or the hub and each neighbor can
+meet the path at most three times. Thus the series bound gives resistance
+$O(nr+r^2)$ to the hub. Its hitting time is unchanged upon retaining
+just that component of exceptional vertices and the hub, with original
+rates. Their total reversible weight is $O(r)$, so by the commute identity
+the mean hitting time is $O(nr^2)$. From a pendant leaf it is $d_i$.
+
+We use the bound of Loevseth~\cite[Theorem~1.3]{L} for a finite
+irreducible reversible continuous-time chain. Its mean coalescence time
+from full occupancy is at most 50 times Kemeny's constant.
+Here that constant is
+\[
+ \frac1{2S_i}\sum_{x,y\in V_i}
+    \frac{R_i^\circ(x,y)}{d_xd_y}=O(n^2+nr^2)
+\]
+by the commute identity averaged over the two independent stationary
+points. Indeed the probability that at least one is exceptional is $O(r/n)$.
+Inclusion and $M\le C_1+C_2$ give the claimed bound.
+
+Now assume bounded $r$. Fix a side, omit the subscript $i$ on the
+processes and consider an interval until the next merger, starting with
+$k\ge2$ particles. Write $\sigma$ for its length, $U$ for the number of
+occupied exceptional vertices, $B$ for the number of occupied neighbors
+of the hub on this side and $q_h$ for the sum of its internal outgoing
+rates. We use integrals over $[0,\sigma)$. Then
+\begin{equation}\label{hubformula}
+ \calG_0 f=(1-f) B/d_i-f q_h,\qquad
+ q_h\sim n,\qquad \E\int f L\dd t\le1,
+\end{equation}
+where $\calG_0$ is the isolated generator. The last inequality counts
+collisions of a hub particle jumping onto an occupied pendant leaf.
+When $k$ exceeds twice the bound on $r+1$, $L\ge k/2$, whence
+$\E\int f\dd t\le2/k$. Integrating the hub equation and using $B\ge L$
+gives $\E\sigma=O(n^2/k^2)$ uniformly for these $k$.
+
+For fixed $k\ge2$, $\E\sigma=O(n^2)$ by the preceding general bound.
+Then \eqref{hubformula} and $B\le k$ give $\E\int f\dd t=O(1)$.
+Also $\E\int U\dd t=O(n)$. Indeed at most $k$ particles start in
+the exceptional part and new visits arrive from the hub at rate
+$O(1)f$. For each visit the expected time before hitting the hub,
+truncated at the first collision, is bounded by $H_*=O(n)$.
+For the product $fU$ we have
+\[
+ \calG_0(fU)\le kU/d_i-q_h fU.
+\]
+With $f=1$, every departure empties the hub and no other jump increases
+the product. With $f=0$, a jump onto the hub leaves at most $U$ particles
+in the exceptional part. Thus $\E\int fU\dd t=O(1/n)$.
+Since $f(k-1)=f(L+U)$ before the merger,
+\[
+ (k-1)\E\int f\dd t\le1+o(1).
+\]
+Now $(1-f)B\ge k-k f-U$ and \eqref{hubformula} give
+\[
+ \E\sigma\le(1+o(1))\frac{n^2}{k(k-1)}
+\]
+uniformly over starting locations for each fixed $k$. This gives the
+bound on $b_i$. Sum the estimates using the Markov property at successive
+mergers. The tail above any sufficiently large fixed $k_0$ is $O(n^2/k_0)$,
+and $\sum_{k\ge2}1/[k(k-1)]=1$. This proves the bound on $\E C_i$.
+\end{proof}
+
+Define the cumulative rate of potential bridge moves on the isolated
+paths up to $M$ by
+\[
+  \Gamma(t)=\int_0^{t\wedge M}\sum_i\gamma_i f_i(u)\dd u,\qquad
+  p=\sup \E\Gamma(M).
+\]
+The supremum is over all initial occupied subsets on the two sides.
+
+\begin{lem}\label{occlem}
+We have $p=o(1)$ and $\sup\E\Gamma(M)^2\le2p^2$.
+For bounded $r$, $p=O(\log n/n)$.
+\end{lem}
+\begin{proof}
+Again fix a side and omit subscripts on the processes. Let $m\sim n$
+be the number of pendant leaves there, and set
+\[
+ U=\E\int_0^M f\dd t,\qquad V=\E\int_0^M L\dd t,\qquad
+ Z_2=\E\int_0^M L^2\dd t .
+\]
+The expected number of collisions at pendant leaves gives
+$\E\int_0^M fL\dd t\le n_i$. The process $L$ rises at rate $f(m-L)$
+and falls at rate $L/d_i$. Applying the generator to $L,L^2$ yields
+\[
+ mU\le m+n_i+V/d_i,\qquad
+ 2 Z_2/d_i\le m^2+2mn_i+mU+V/d_i.
+\]
+Thus $Z_2=O(n^3+V)$ and $V^2\le(\E M) Z_2$, so
+\[
+ U=O\left(1+\sqrt{\E M/n}+\E M/n^2\right)=o(n)
+\]
+by Lemma~\ref{internal}.
+
+For bounded $r$, put $\mathcal H_k=\sum_{j=1}^k 1/j$ including
+$\mathcal H_0=0$. Each merger decreases $\mathcal H_K$ by $1/K$.
+Consequently $\E\int_0^M fL/K\dd t\le\mathcal H_{n_i}$, with the
+integrand zero when $K=0$. This controls the integral of $f$ where
+$L\ge1$ since $K\le L+O(1)$. Also
+\[
+ \calG_0\ind_{\{L\ge1\}}
+   =m f\ind_{\{L=0\}}-\ind_{\{L=1\}}/d_i,
+\]
+giving $\E\int_0^M f\ind_{\{L=0\}}\dd t=O(1)$.
+Since $\gamma_i=O(1/n)$ this proves both estimates for $p$.
+Finally $M$ is the hitting time of $\{K_1\le1,K_2\le1\}$.
+At every $t<M$ the conditional expected remaining integrated rate is at
+most $p$. Integrating over the two ordered time variables in $\Gamma(M)^2$
+proves the second moment assertion.
+\end{proof}
+
+\subsection{Comparison with the full coalescent}
+
+\begin{lem}\label{fullbound}
+For graphs as in Proposition~\ref{near},
+\[
+ A(G)\le d+O(J).
+\]
+If $r$ remains bounded,
+\[
+ A(G)\le d+2n^2+o(n^2).
+\]
+\end{lem}
+\begin{proof}
+Write $D_+$ for the largest mean meeting time of an opposite pair
+in the full chain, $B_i$ for the largest from a pair on side $i$.
+For an opposite pair the first bridge jump occurs at a time $\theta$
+whose integrated rate has mean one. Applying \eqref{poisson} on the
+two isolated walks up to that jump yields
+\begin{equation}\label{firstcross}
+ \E\theta=d+O(H_*),\qquad D_+\le d+O(H_*)+\max_i B_i.
+\end{equation}
+In detail one may run isolated walks and stop when their integrated
+bridge rate exceeds a fresh mean-one exponential. The expected change in
+the sum of the two functions $\lambda_i H_i$ is then
+$1-\E\theta/d$ and has absolute value at most $H_*/d$.
+These stopping times have finite means by irreducibility on finite spaces.
+
+Starting on the same side $i$, stop at the first merger or bridge jump.
+The expected elapsed time is at most $b_i$. Applying the same equations
+to both walkers, the probability of a bridge jump before a merger is
+at most $2\lambda_i(b_i+H_*)$, by the integrated rate formula.
+Thus
+\[
+ B_i\le b_i+2\lambda_i(b_i+H_*)D_+ .
+\]
+Since $J=o(d)$, Lemma~\ref{internal} gives $D_+\le d+O(J)$ and
+$B_i=O(J)$. When $r$ remains bounded, $H_*=O(n)$, $2\lambda_i d\to1$,
+and the sharper bound on $b_i$ gives
+\[
+ B_i\le n^2+o(n^2),\qquad D_+\le d+n^2+o(n^2).
+\]
+
+Start now with full occupancy and run the isolated processes together
+with independent bridge clocks. Let $p'\le p$ be the probability of a
+bridge move before $M$. A first-step bound, restarting from the resulting
+configuration at that move or at $M$ if no move occurs, gives
+\[
+ A(G)\le \E M+(1-p')D_++p'A(G).
+\]
+Using $p=o(1)$ proves the first assertion. Likewise the maximum expected
+remaining duration when all particles are on one side is
+$O(J)+pA(G)=o(d)$, since without an early bridge move the system is
+then finished at $M$.
+
+Assume $r$ bounded. The cost of the early moves that empty their
+side is much smaller than $A(G)$. Their probability as the first move is
+\begin{align*}
+ P_*&=\E\sum_i\int_{C_i}^M e^{-\Gamma(t)}\gamma_i f_i(t)\dd t\\
+ &=\sum_i\lambda_i\E(M-C_i)+O(H_*/d+p^2).
+\end{align*}
+Indeed removing the exponential costs at most $\E\Gamma(M)^2$.
+Each singleton after $C_i$ satisfies \eqref{poisson} up to $M$.
+This gives $P_*=O(1/n)$ with error $o(1/n)$ in the displayed formula.
+Separating these moves in the preceding bound gives
+\[
+ A(G)\le \E M+(1-p')D_++(p'-P_*)A(G)+P_*o(d).
+\]
+Use $A(G)\le d+O(n^2)$ and the sharper bound on $D_+$ to get
+\begin{align*}
+ A(G)&\le d+n^2+\E M-dP_*+o(n^2)\\
+ & =d+n^2+\sum_i w_i\E C_i+o(n^2)\le d+2n^2+o(n^2)
+\end{align*}
+by Lemma~\ref{internal}. This completes the proof.
+\end{proof}
+
+For the pure double star $G(n_1,n_2)$ write
+\[
+ S(a)=a-1+1/a,\qquad
+ d^0(n_1,n_2)=\frac{n_1n_2 S(n_1)S(n_2)}{S(n_1)+S(n_2)}.
+\]
+There is an absolute $c>0$ such that throughout our sequences, eventually
+\begin{equation}\label{penalty}
+ d\le d^0(n_1,n_2)-c r n^2\le d^0_{\rm bal}-c r n^2 ,
+\end{equation}
+where the last value uses the balanced sizes. Indeed
+$d_i=n_i-t_i$ and
+$S_i\le S(n_i)-k_i/2+O(t_i/n^2)$.
+The four partial derivatives of $d$ as a function of $d_1,d_2,S_1,S_2$
+are all bounded above and below by positive multiples of $n^2$
+throughout the interpolation. This proves the first inequality.
+For the second, $d^0(n(1+u),n(1-u))/n^3$ is smooth and even in $u$
+near $(u,1/n)=(0,0)$ and has limit $(1-u^2)^2/2$ at $1/n=0$.
+Its second derivative in $u$ is therefore strictly negative near zero.
+
+\subsection{The binary reward}
+
+For $k$ distinct labels let $M_N(k)$ be the chance that their bits
+are all the same. Put $M_N(k)=0$ for $k>N$. Define
+\[
+ h_N(k)=
+ \begin{cases}
+ 0,& k\le2,\\
+ M_N(2)-M_N(k),&k\ge3.
+ \end{cases}
+\]
+This is nondecreasing and lies in $[0,1]$.
+For any occupied configuration $X$ put
+\[
+ R(X)=\E_X\int_0^\infty h_N(K_1(t)+K_2(t))\dd t,\qquad
+ R^\circ(X)=\E_X^\circ\int_0^\infty h_N(K_1(t)+K_2(t))\dd t ,
+\]
+where the expectation without the circle uses the full walks and
+the circle indicates independent isolated walks.
+Use the argument $G$ to mean full initial occupancy.
+By coalescing duality,
+\begin{equation}\label{rewards}
+ B(G)=q_N A(G)+R(G).
+\end{equation}
+Indeed when the dual has $k\ge2$ survivors the probability of
+nonconsensus at that time is $1-M_N(k)=q_N+h_N(k)$. This uses the
+uniform balanced start and holds regardless of the positions of
+the surviving walkers.
+
+\begin{lem}\label{rewardbound}
+Uniformly over starts on graphs as in Proposition~\ref{near},
+\[
+ R(X)=O(J),\qquad R^\circ(X)=O(J),\qquad
+             R(X)-R^\circ(X)=O(pJ).
+\]
+\end{lem}
+\begin{proof}
+For either process the reward vanishes from the time there are at most
+two particles. For isolated walks this happens by $M$, giving
+$\sup_X R^\circ(X)=O(J)$. Couple up to the first bridge move before $M$,
+which has probability at most $p=o(1)$, or up to $M$ otherwise.
+The strong Markov property gives
+$\sup_X R(X)\le O(J)+p\sup_X R(X)$. Restarting both processes at
+the first move gives the stated difference bound.
+\end{proof}
+
+\subsection{An upper bound when the defects are bounded}
+
+Let $Z$ be the pure death chain from infinity with rates $k(k-1)$,
+defined by independent exponential holding times of these rates for
+$k\ge2$ and absorbing state 1. Its entrance time $\tau_k$ at count
+$k$ is the sum of the holding times at counts above $k$.
+Let $Z_1,Z_2$ be independent copies. For $k\ge2$ put
+$h_\infty(k)=1/2-2^{1-k}$. Define
+\begin{equation}\label{theta}
+ \Theta=\E\int_0^\infty h_\infty(Z_1(t)+Z_2(t))\dd t .
+\end{equation}
+This is finite since the integrand vanishes once both counts are one.
+
+For two nonincreasing count paths starting positive and ending at one,
+let $\tau_{i,j}$ be the first time the count on side $i$ is at
+most $j$. For any $k\ge2$ the first time their sum is at most $k$ is
+\begin{equation}\label{sumtime}
+ T_k=\min_{1\le j<k}\max(\tau_{1,j},\tau_{2,k-j}).
+\end{equation}
+The integral of any nondecreasing bounded reward $h$ of their sum
+with $h(2)=0$ is
+$\sum_{k\ge2}(h(k+1)-h(k))T_k$.
+The increments for $h_N$ converge pointwise to those for $h_\infty$.
+Their total above $k_0$ is at most $2(2/3)^{k_0}$ for $N\ge3$, by
+sampling without replacement from either initial color.
+
+\begin{lem}\label{defectreward}
+For bounded $r$,
+\[
+ \limsup_N R(G)/n^2\le\Theta.
+\]
+\end{lem}
+\begin{proof}
+It suffices to bound the isolated reward by Lemma~\ref{rewardbound}.
+For a fixed particle count $k\ge2$ on one side write $\sigma$ for
+the holding time until the next merger. We claim uniformly over starts
+at that count that for any fixed $t\ge0$,
+\begin{equation}\label{survival}
+ \limsup_N\PP(\sigma>tn^2)\le e^{-k(k-1)t}.
+\end{equation}
+Use the notation and estimates of Lemma~\ref{internal} on this side.
+For a fixed interval $[x,y]$, $0\le x<y$, denote by $I$ its dilation
+by $n^2$ stopped at $\sigma$, with empty interval allowed.
+By the hub equation \eqref{hubformula} and $(1-f)B\ge k-k f-U$,
+\[
+ q_h \E\int_I f\dd t
+    \ge (k/d_i)\E |I|-O(1).
+\]
+Here the stopped endpoint terms are bounded and
+$\E\int_0^\sigma U\dd t=O(n)$, $\E\int_0^\sigma f\dd t=O(1)$
+uniformly. Only using mergers onto occupied pendant leaves and
+$\E\int_0^\sigma fU\dd t=O(1/n)$ gives, for
+$S_n(t)=\PP(\sigma>tn^2)$,
+\[
+ S_n(x)-S_n(y)
+ \ \ge\ \E\int_I fL\dd t
+ \ \ge\ (k(k-1)+o(1))\int_x^y S_n(t)\dd t-o(1).
+\]
+Split $[0,t]$ into $m$ equal parts and use monotonicity on each.
+The upper limit of $S_n(t)$ is at most $(1+k(k-1)t/m)^{-m}$.
+Sending $m$ to infinity proves \eqref{survival} even when exceptional
+particles may collide before reaching a pendant leaf.
+
+Fix $k_0$. The expected time to enter count $k_0$, divided by $n^2$,
+is $O(1/k_0)$ for large $k_0$ by Lemma~\ref{internal}.
+Removing these initial durations from the two paths changes the
+normalized reward by $O(1/k_0)$ in expectation by \eqref{sumtime}.
+For the counts $k_0,k_0-1,\ldots,2$, use separate independent uniform
+random variables to sample the holding times conditional on the
+entry states by their increasing quantile functions. Sample also
+the successive entry states given these durations. By \eqref{survival}
+each normalized holding time has almost sure upper limit bounded by
+the exponential quantile of rate $k(k-1)$ using the same uniform.
+Indeed one can apply \eqref{survival} to every rational time greater
+than this quantile. The exponentials so obtained are independent on
+both sides. The expression \eqref{sumtime} is nondecreasing in all
+holding times. Uniform integrability follows from
+$\E M^2=O(n^4)$ by the uniform mean bound and the Markov property.
+Thus the upper limit of the truncated expectation is bounded by the
+reward for independent pure death chains from $k_0$, itself at most
+$\Theta$ by adding back the levels above $k_0$. Let $k_0$ increase.
+\end{proof}
+\section{All-label estimates for the double star}\label{pure}
+
+Here $G=G(a_1,a_2)$, where $a_i=n_i=d_i\sim n=N/2$. We continue
+to write $d=d^0(a_1,a_2)$ and $w_i=d\lambda_i$.
+Let $D$ now denote the mean meeting time of a pair started at leaves
+in opposite stars. The precise approximation needed below is
+\begin{equation}\label{third}
+ A(G)=D+\sum_i w_i F_{a_i}(a_i,1)+n C_*+o(n),
+\end{equation}
+where $F_a$ is the isolated coalescence mean defined below and $C_*$
+is a single finite constant for all sequences $a_i/n\to1$.
+To see why this precision is needed, changing each size by one near
+balance can change $D$ by only order $n$.
+
+\subsection{Pair times}
+
+Write $U_i$ for the opposite pair time with the hub occupied on side $i$
+and a leaf occupied on side $j$, $V$ for the opposite hub pair time
+and $E_i$ for the time from the hub and one leaf on the same side $i$.
+The time from two distinct leaves on the same side is $a_i/2+E_i$.
+With $t=1/n$, $c_i=a_i/n$ define
+\[
+ D'=D/n^3,\qquad \Delta_i=(U_i-D)/n,\qquad
+ \Delta=(V-D)/n,\qquad E'_i=E_i/n^2.
+\]
+First-step equations for the four types of starts give
+\begin{align*}
+ 0&=1+\sum_i\Delta_i/c_i,\\
+ (c_i-t+2t^2/c_j)\Delta_i
+   &=t^2+(t^2\Delta+tE'_j-D')/c_j,\\
+ \big(c_1+c_2-2t+t^2(c_1^{-1}+c_2^{-1})\big)\Delta
+   &=t^2+(c_1-t)\Delta_2+(c_2-t)\Delta_1
+                 -(c_1^{-1}+c_2^{-1})D',\\
+ (1+t/c_i+t/c_j)E'_i
+   &=t^2+c_i^2/2-tc_i+(D'+t^2\Delta_j)/c_j .
+\end{align*}
+For example, from $U_i$ the jumps to states with means $D,V,E_j$
+have rates $a_i-1,1/a_j,1/a_j$. From $E_i$ one may jump to two
+distinct leaves at rate $a_i-2$ or to the state with mean $U_j$
+at rate $1/a_j$. The remaining jumps cause immediate merger.
+
+At $t=0$ the equations uniquely determine
+$D'=(c_1c_2)^2/(c_1+c_2)$, $\Delta_i=-D'/(c_1c_2)$, then
+$\Delta$ and $E'_i$. Thus all solutions are smooth rational functions
+near $(c_1,c_2,t)=(1,1,0)$. There $E'_i=1,\ \Delta=-1$.
+For $c_1=c_2=1$ the first equation gives $\Delta_i=-1/2$, and the
+others give
+\begin{equation}\label{pairseries}
+ D'=\tfrac12+\tfrac12t-\tfrac32t^2+O(t^3).
+\end{equation}
+This also follows from the balanced pair formula
+of Iwamasa and Masuda~\cite{IM}, see \cite[Lemma~2.6]{S}.
+Since $d/n^3$ has the same value as $D'$ at $t=0$ for every $c_i$,
+and equals $(1-t+t^2)/2$ for $c_1=c_2=1$, it follows that
+\begin{equation}\label{opp}
+ D=d+n^2+o(n^2),\qquad \max_i |U_i-D|+|V-D|=O(n)
+\end{equation}
+along all our sequences.
+
+\subsection{The isolated stars}
+
+For an isolated star on $a$ vertices, let $F_a(k,f)$ be the mean
+time to reach one particle from count $k$ with hub flag $f$.
+Then $F_a(1,f)=0$, and for $2\le k\le a$,
+\begin{equation}\label{isolatedF}
+ F_a(k,f)=\frac a{a+1}
+  \left[(a^2-a)(1-1/k)+\mathcal H_k\right]-\frac{a f}{k}.
+\end{equation}
+Indeed, with hub vacant the rate of occupying it is $k/a$.
+With hub occupied the rates of jumping to an empty leaf, colliding
+at a leaf and colliding at the hub are respectively
+$a-k,k-1,(k-1)/a$. Thus $F_a(k,1)=F_a(k,0)-a/k$,
+defining $F_a(a,0)$ by this relation. Substitution gives
+\[
+ F_a(k,0)-F_a(k-1,0)=
+ \frac a{a+1}\left[\frac{a^2-a}{k(k-1)}
+                  +\frac1k+\ind_{\{k=2\}}\right],
+\]
+which proves \eqref{isolatedF}. In particular
+$F_a(a,1)=a^2-3a+O(\log a)$.
+
+We record facts about the isolated count process $K$ from full occupancy
+with hub flag $f$. Write $\tau_k$ for its first time at $k$ particles.
+For $k\ge2$ its hub occupation time at that level is exponential with rate
+$\mu_k=(k-1)(1+1/a)$, since the total merger rate is $\mu_k f$.
+Each merger leaves the hub occupied with probability $1/(a+1)$.
+Also, uniformly for $2\le k\le a$,
+\begin{equation}\label{tailtimes}
+ \E(\tau_{k-1}-\tau_k)=O(n^2/k^2),\qquad
+ \E\tau_{k-1}^2=O(n^4/k^2).
+\end{equation}
+The first bound follows from the difference equation or
+\eqref{hubformula}. Summing gives $\E\tau_{k-1}=O(n^2/k)$ uniformly
+also from arbitrary starts with count at least $k$. The second moment
+bound follows by integrating the conditional remaining mean.
+
+\enlargethispage{\baselineskip}
+For fixed counts $k\ge2$ the holding times divided by $n^2$ converge
+jointly to independent exponentials of rates $k(k-1)$.
+To check this, at each entry to the occupied hub state at level $k$,
+the probability of a merger before the next return to vacancy is
+$\mu_k/(a-k+\mu_k)$. Starting with vacancy, the total time spent in
+vacancy is an exponential of rate
+\[
+ \frac{k}{a}\frac{\mu_k}{a-k+\mu_k}
+\]
+by summing geometrically many exponential times. From an occupied hub a merger precedes the first vacancy with probability
+$O_k(1/n)$. Otherwise the same vacancy law applies by the Markov property.
+After division by $n^2$ the occupied time tends to zero and the vacancy
+time has the claimed limit uniformly in the initial flag. The strong
+Markov property at successive count changes gives joint convergence.
+Truncate the larger counts using \eqref{tailtimes}. Thus for every finite
+list of levels the entrance times $\tau_k/n^2$ converge jointly to those
+of the pure death chain $Z$ from infinity with rates $k(k-1)$, defined
+by independent exponential holding times and entrance time at $k$ equal
+to the sum of those holding times at all larger levels. State 1 is
+absorbing.
+
+\subsection{The correction for early bridge moves}
+
+For any occupied configuration $X$ let $A(X)$ be its true expected
+remaining duration in the full graph. On configurations meeting both
+sides consider the test function
+\[
+ U(X)=D+\sum_i w_i
+   \big[F_{a_i}(K_i,f_i)-a_i f_i\ind_{\{K_i=1\}}\big].
+\]
+On a configuration occupying only one side set $U(X)=A(X)$.
+Here $K_i,f_i$ refer to the current configuration. Stop the full process,
+initially fully occupied, at the first time $\sigma$ when either one
+side empties or both sides have singletons. Write $B_i X$ for the
+configuration after a move from the occupied hub on side $i$ to the
+hub on side $j$.
+
+Up to this stopping time the full generator satisfies
+\begin{align}
+ 1+\calG U(X)&=-\sum_i w_i f_i\ind_{\{K_i=2\}}
+       +\sum_{i:f_i=1}\frac{n^2}{a_j}\,R_i(X),\label{residgen}\\
+ R_i(X)&=\frac{U(B_iX)-U(X)+d\ind_{\{K_i=1\}}}{n^2}.
+ \label{defR}
+\end{align}
+Indeed the isolated generator applied to the $F$ terms gives $-w_i$
+when $K_i\ge2$. On a singleton it acts on $-w_i a_i f_i$ to give
+$d f_i/a_j-w_i$, by \eqref{poisson}. When $K_i=2$, the transition to
+a singleton with occupied hub has rate $f_i/a_i$ and contributes the
+first term of \eqref{residgen}.
+
+First consider an arbitrary state with only one star occupied, say
+side $j$ with count $l$. We have
+\begin{equation}\label{oneside}
+ \frac{A(X)}{n^2}=O(1+\log l),\qquad
+ \frac{A(X)}{n^2}\longrightarrow g(l)+\tfrac12\mathcal H_{l-1}
+         \quad\text{for fixed }l,\qquad
+ g(l)=1-\frac1l .
+\end{equation}
+Indeed, up to isolated coalescence the integrated bridge rate has
+expectation
+\[
+ \frac1{a_i}\sum_{s=2}^l\frac1{(s-1)(1+1/a_j)}
+\]
+by the hub occupation formula, and second moment $O_l(n^{-2})$ for
+fixed $l$. Thus this expectation bounds the probability of an early
+bridge move and differs from it by $O_l(n^{-2})$ for fixed $l$.
+If there is such a move both sides become occupied, with mean remaining
+duration between $D-O(n)$ by inclusion and \eqref{opp}, and
+$d+O(n^2)$ by Lemma~\ref{fullbound}. The expected isolated duration lost
+on the event of an early move is bounded by the probability of the event
+times $\max F_{a_j}=O(n^2)$ using the Markov property before the jump.
+This proves \eqref{oneside}, since $d/n^3\to1/2$.
+
+Let $k=K_i,l=K_j$. For $f_i=1$, \eqref{isolatedF} and \eqref{oneside}
+give uniform bounds
+\begin{equation}\label{Rbound}
+ |R_i|\le
+ \begin{cases}
+  C(k^{-2}+l^{-2}),& k\ge2,\\
+  C(1+\log l),& k=1,\ l\ge2 .
+ \end{cases}
+\end{equation}
+For $k\ge2$, the donor loses one particle and becomes vacant at its
+hub. The recipient gains one particle only when its hub is vacant.
+The changes in \eqref{isolatedF} are $O(n^2/k^2+n/k)$ on the donor
+side and $O(n^2/l^2+n/l)$ on the recipient side, with the singleton
+terms covered by the same bounds. If $k,l$ are fixed and $f_j=0$,
+\begin{equation}\label{Rlimit}
+ R_i\longrightarrow R(k,l)=
+ \begin{cases}
+ -\dfrac1{2k(k-1)}+\dfrac1{2l(l+1)}, & k\ge2,\\[4pt]
+ g(l+1)+\tfrac12\mathcal H_l-1-\tfrac12g(l),
+                           & k=1,\ l\ge2 .
+ \end{cases}
+\end{equation}
+In the last line the term $-1$ is from $(d-D)/n^2$.
+
+We may now evaluate the integrated generator on the \emph{isolated}
+trajectories up to $M$, at error $o(n)$. To justify this, its absolute
+integral there has expectation $O(n\log^2 n)$ by Lemma~\ref{occlem},
+\eqref{residgen} and \eqref{Rbound}, uniformly from any two occupied sides.
+Before the first bridge move the trajectories agree, and the probability
+of such a move before $M$ is $O(\log n/n)$ uniformly. Restarting at each
+bridge move therefore gives the same order bound up to $\sigma$ on
+the full trajectories by a geometric sum. The two expected integrals
+differ by $O(\log^3 n)$ by restarting both at the first such move.
+
+The terminal mismatch has expectation $o(n)$ in absolute value.
+Indeed it is zero when one side is empty. With two singletons it is
+$O(n)$ by \eqref{opp} and vanishes if both are on leaves.
+Except on an event of probability $O(\log n/n)$, the terminal state
+is that of the isolated systems at $M$. The singleton of each isolated
+star is at its hub at the last merger with probability $1/(a_i+1)$.
+At the other star's independent coalescence time, if later, it can also
+occupy its hub by a subsequent visit. Starting at a leaf the probability
+of hub occupation at any specified time is at most
+$1/(a_i(a_i-1)+1)$ by the two-state equation.
+This proves the assertion without conditioning on which star finishes
+last.
+
+By the stopped generator identity, and dropping the first term of
+\eqref{residgen} whose integral is $O(\log n)$ in expectation, we get
+\begin{equation}\label{integral}
+ \frac{A(G)-D-\sum_i w_i F_{a_i}(a_i,1)}{n}
+  =\sum_i\frac{n}{a_j}\E\int_0^M f_i(t)R_i(X(t))\dd t+o(1).
+\end{equation}
+The integrals on the right are now for the independent isolated systems.
+We use the convention $f_i R_i=0$ when $f_i=0$.
+
+\subsection{A common limit for the correction}
+
+Let $Z_1,Z_2$ be independent copies of the pure death chain above.
+For fixed $k,l\ge1$ other than $(1,1)$, we claim that
+\begin{equation}\label{fixed}
+ \E\int_0^M f_i\ind_{\{K_i=k,K_j=l\}}\dd t
+   \longrightarrow k\,\E\int_0^\infty
+            \ind_{\{Z_i(u)=k,Z_j(u)=l\}}\dd u .
+\end{equation}
+First the expectation with the hub flag omitted and divided by $n^2$
+converges to the expected overlap duration on the right without the
+factor $k$. Indeed the overlap is a continuous function of the finitely
+many entrance times into and out of these levels (use infinite exit
+time at level one), and \eqref{tailtimes} gives uniform integrability.
+
+To insert the hub flag, apply the isolated generator to
+$f_i\ind_{\{K_i=k,K_j=l\}}$. The contribution from side $i$ at counts
+$k,l$ is
+\[
+ \frac{k}{a_i}-\left(a_i-1+\frac{2k-1}{a_i}\right)f_i.
+\]
+There can also be entry with hub occupied from count $k+1$, but at most
+one such entry occurs. The indicator for side $j$ changes at most twice.
+Thus integrating the generator in expectation introduces an additive
+$O(1)$ error before division by the displayed coefficient of $f_i$.
+Since that coefficient is asymptotic to $n$, this proves \eqref{fixed}.
+
+Simultaneous hub occupations can be neglected. At deterministic time
+$t$, the chance of hub occupation in one isolated process is bounded by
+$e^{-(a-1)t}+1/(a-1)$, using arrival rate at most one and departure
+rate $a-1$. Split $\{t<M\}$ according to which of the two counts is at
+least two, allowing overlap. Independence and the hub occupation formula
+before coalescence then yield
+\[
+ \E\int_0^M f_i f_j\dd t=O(\log n/n).
+\]
+In particular even multiplication by the uniform $O(\log n)$ bound on
+$R_i$ gives $o(1)$.
+
+We give details controlling all larger counts in \eqref{integral}.
+For one isolated star started full we have
+\begin{equation}\label{recip}
+ \E\frac1{K(t)}\le C(1/n+t/n^2).
+\end{equation}
+Indeed \eqref{isolatedF} gives
+$F_a(a,1)-F_a(k,f)\ge c n^2/k-Cn$ for every feasible state, with
+absolute $c>0$. The expected difference at time $t$ is at most $t$
+by the stopped generator equation. Also
+\[
+ \E\int_{\tau_k}^{\tau_{k-1}} t f(t)\dd t\le C n^2/k^2\qquad(k\ge2)
+\]
+by Cauchy--Schwarz, \eqref{tailtimes} and the second moment of the
+exponential hub occupation time. Consequently for $k_0\ge2$,
+\begin{align*}
+ \E\int_0^M f_i\ind_{\{K_i>k_0\}} |R_i|\dd t
+ &\le C\sum_{k>k_0}^{a_i}
+       \left(\frac1{k^3}+\frac1{nk}+\frac1{k^2}\right).
+\end{align*}
+Here we used independence, \eqref{recip} and $1/K_j^2\le1/K_j$
+for the second summand of the first case in \eqref{Rbound}.
+
+Finally fix $1\le k\le k_0$ and take $l_0\ge2$. Conditional on the
+entrance time $s$ at count $k$ on side $i$ and its state at that time,
+the chance of still being at this count with occupied hub at time $t\ge s$
+is bounded by $e^{-(a_i-1)(t-s)}+C_k/n^2$. Within this count the arrival
+rate is at most $k/a_i$ and departures or count changes remove the flag
+at rate at least $a_i-1$. Condition also on the independent path on side $j$.
+By \eqref{tailtimes} and \eqref{Rbound},
+\[
+ \E\int_0^M f_i\ind_{\{K_i=k,K_j>l_0\}}|R_i|\dd t
+ \le C\frac{\log n}{n}
+       +C_k\sum_{l>l_0}\frac{1+\log l}{l^2}.
+\]
+Thus we may truncate first the donor count and then the recipient count
+with arbitrarily small limiting error. By \eqref{fixed} and
+\eqref{Rlimit} this proves \eqref{third}, with the absolutely convergent
+constant
+\begin{equation}\label{limitconst}
+ C_*=2\sum_{\substack{k,l\ge1\\(k,l)\ne(1,1)}} kR(k,l)
+     \E\int_0^\infty\ind_{\{Z_1(u)=k,Z_2(u)=l\}}\dd u .
+\end{equation}
+The same tail bounds apply to absolute values, giving absolute
+convergence by finite truncation.
+
+\subsection{Balance}
+
+Put $\delta=(a_1-a_2)/2$, $\delta_0=0$ for even $N$ and
+$\delta_0=1/2$ for odd $N$. The function
+$D'=D/n^3$ is even and smooth in $u=\delta/n$ near $(u,t)=(0,0)$,
+and equals $(1-u^2)^2/2$ when $t=0$.
+Its second derivative in $u$ tends to $-2$ at the origin. Consequently
+for any sequences with $|\delta|>\delta_0$ and $\delta=o(n)$,
+\[
+ D-D_{\rm bal}=-(1+o(1))n(\delta^2-\delta_0^2).
+\]
+For the weighted sum of the $F$ terms, use
+$F_a(a,1)=a^2-3a+O(\log a)$. The weighted sum of the quadratic parts,
+divided by $n^2$, is again smooth and even in $u$ near $(0,0)$ since
+the $w_i$ are smooth rational functions there, interchanged by reflection.
+Hence its unscaled difference from balance is $O(\delta^2)$.
+The errors $O(\log n)$ and $o(n)$ in \eqref{third} are negligible since
+$\delta^2-\delta_0^2\ge1$ for any allowed strict imbalance.
+Hence along every such sequence,
+\begin{equation}\label{imbalance}
+ A(G)-A(G_{\rm bal})=-(1+o(1))n(\delta^2-\delta_0^2).
+\end{equation}
+At balance, \eqref{pairseries} and \eqref{third} give
+\begin{equation}\label{Abal}
+ A(G_{\rm bal})=d^0_{\rm bal}+2n^2+o(n^2)
+ =\tfrac12 n^3+\tfrac32 n^2+O(n),
+\end{equation}
+where the last expansion uses \eqref{pairseries} and the order $n$
+correction in \eqref{third} directly.
+\section{The binary reward on two stars}\label{exactbinary}
+
+We need control of $R$ to within $o(n)$ when the imbalance is bounded.
+Two effects contribute at order $n$. An isolated star starts with
+finitely many particles, and an early bridge move can alter the reward.
+We estimate the two effects separately.
+
+\subsection{Approximation by two independent pure death chains}
+
+Keep the notation $a_i=n+(-1)^{i+1}\delta\sim n$,
+and put $\theta_a=a(a-2)$ for real $a>2$. Define, for $u,v>0$,
+\[
+ H_N(u,v)=\E\int_0^\infty h_N(Z_1(t/u)+Z_2(t/v))\dd t .
+\]
+
+\begin{lem}\label{isolrew}
+For $G=G(a_1,a_2)$ along every such sequence,
+\[
+ R^\circ(G)=H_N(\theta_{a_1},\theta_{a_2})-n/2+o(n).
+\]
+\end{lem}
+\begin{proof}
+For one isolated star on $a$ vertices from full occupancy let $L_k$
+be the holding time at count $k$, $2\le k\le a$. Couple this path
+with independent mean-one exponentials $E_k$ for $k\ge2$ so that
+\begin{equation}\label{holdcouple}
+ \sum_{k=2}^a\E\left|L_k-\theta_a E_k/(k(k-1))\right|=O(\log a).
+\end{equation}
+In fact the mean occupied-hub duration at level $k$ is $1/\mu_k$.
+Starting with vacancy, the total vacant duration is exponential with
+mean
+\[
+ b_k=\frac{a(a-k+\mu_k)}{k\mu_k}
+ =\frac{\theta_a+a(k+1)/(a+1)}{k(k-1)}
+\]
+by Section~\ref{pure}. Upon entry with occupied hub the vacancy
+duration is zero with probability $\mu_k/(a-k+\mu_k)$ and otherwise
+has the same exponential law. At $k<a$ the entry flag is occupied
+with probability $1/(a+1)$, so the probability of missing the
+exponential times $b_k$ is $a/(k(a+1))$. At $k=a$ vacancy is
+impossible but $b_a=1$. At each level sample an independent $E_k$
+for the possible vacant duration $b_k E_k$, independently of the
+indicator of missing it given the entry state. Sample the other
+details of the level from their conditional law. The strong Markov
+property justifies this coupling. The occupied durations, missing
+durations and coefficient errors have total expected size $O(\log a)$,
+proving \eqref{holdcouple}.
+
+Use these clocks in the chain from infinity. The total scaled duration
+above level $a$ has mean $\theta_a/a=a-2$ and variance
+$\theta_a^2\sum_{k>a}[k(k-1)]^{-2}=O(a)$. Thus its expected absolute
+difference from $n$ is $o(n)$. For every level $j$ the isolated entrance
+time differs from $(\theta_a\tau_j-n)_+$ by at most this absolute
+difference plus the sum of absolute errors in \eqref{holdcouple},
+also for $j\ge a$ by monotonicity. Apply \eqref{sumtime} to both sides
+with independent couplings. Since the total increase of $h_N$ is at
+most one, the expected reward differs by $o(n)$ from that for the
+scaled chains with their first $n$ units of time removed in common.
+The reward on that initial interval is $n/2+o(n)$ in expectation.
+Indeed both scaled counts at time $n$ tend to infinity in probability
+since $n/\theta_{a_i}\to0$, and $h_N(k)\to1/2$ whenever
+$N,k\to\infty$ by the geometric bound on $M_N(k)$.
+\end{proof}
+
+\begin{lem}\label{balanceH}
+We have
+\[
+ H_N(\theta_n,\theta_n)=n^2\Theta+O(n),\qquad
+ H_N(\theta_{a_1},\theta_{a_2})-H_N(\theta_n,\theta_n)
+ =\begin{cases}
+     O(n|\delta|),&|\delta|=o(n),\\
+     o(n),&|\delta|=O(1).
+   \end{cases}
+\]
+\end{lem}
+\begin{proof}
+Uniformly in $k\ge2$,
+$|M_N(k)-2^{1-k}|\le C/N$. Indeed for $k\le\lceil N/2\rceil$
+each of the two product probabilities for a fixed bit uses factors
+$(m-i)/(N-i)$, $0\le i<k$, where $m$ is the count of that bit.
+The factors are at most $2/3$ and differ from $1/2$ by at most
+$C(i+1)/N$. Telescoping the product gives the assertion, and it is
+immediate for larger $k$. Thus $h_N$ differs from $h_\infty$ by
+$O(1/N)$ until both counts equal one, and coincides then. Homogeneity
+and finite mean absorption time give the first estimate.
+
+By \eqref{sumtime}, $H_N(u,v)$ is a sum with weights
+$h_N(k+1)-h_N(k)$ of expectations of
+\[
+ T_k(u,v)=\min_{1\le j<k}\max(u\tau_{1,j},v\tau_{2,k-j})
+\]
+for the unscaled chains. These functions have a common integrable
+Lipschitz bound $\tau_{1,1}+\tau_{2,1}$ in the maximum norm, giving
+the bound $O(n|\delta|)$. For fixed $k$ the finitely many variables
+$\tau_{1,j},\tau_{2,k-j}$ involved are pairwise distinct almost surely,
+by strict decrease within each chain and independence with continuous
+laws across chains. Thus $T_k$ is locally linear at $(1,1)$ almost
+surely. Its expectation is differentiable there by the Lipschitz bound
+and has equal partial derivatives by symmetry. For bounded $\delta$
+the two coordinates $\theta_{a_i}/\theta_n$ differ from one by
+$O(1/n)$ with sum of deviations $O(1/n^2)$. The expected change in
+each fixed $T_k$ is then $o(1/n)$. Summing first over finitely many
+$k$, then using the geometric tail of the weights with the common
+Lipschitz bound, and finally multiplying by $\theta_n$ proves the
+sharper estimate.
+\end{proof}
+
+\subsection{Correction for bridge moves}
+
+\begin{lem}\label{bridge}
+There is a finite constant $C_{\rm bit}$, common to all sequences
+$a_i/n\to1$, such that
+\[
+ R(G)=R^\circ(G)+n C_{\rm bit}+o(n).
+\]
+\end{lem}
+\begin{proof}
+Write $B_i X$ for a bridge move from occupied hub $i$ to hub $j$
+as in Section~\ref{pure}. Along independent isolated trajectories
+from full occupancy put
+\[
+ \rho_i(X)=\frac{R^\circ(B_iX)-R^\circ(X)}{n^2}
+\]
+when $f_i=1$, and zero otherwise. Conditioning on the first bridge
+move before $M$,
+\begin{align}
+ \frac{R(G)-R^\circ(G)}{n}
+ &=\frac1n\E^\circ\int_0^M e^{-\Gamma(t)}
+       \sum_i\frac{f_i}{a_j}\left[R(B_iX)-R^\circ(X)\right]\dd t
+                                                        \notag\\
+ &=\sum_i\frac n{a_j}\E^\circ\int_0^M f_i\rho_i(X)\dd t+o(1).
+ \label{corr}
+\end{align}
+Indeed Lemma~\ref{rewardbound} allows replacement of $R$ by
+$R^\circ$ at cost $O(np^2)$ in this equation. Removing the exponential
+costs $O(n\E\Gamma(M)^2)=O(np^2)=o(1)$ as well.
+
+For counts $k=K_i,l=K_j$ before the bridge move,
+\begin{equation}\label{rhobound}
+ |\rho_i(X)|\le C(k^{-2}+l^{-2}).
+\end{equation}
+For $k=1$ use Lemma~\ref{rewardbound}. Otherwise both sides remain
+nonempty. A donor starting at $(k,1)$ changes to $(k-1,0)$. We can
+couple its two isolated count processes so the expected maximum
+discrepancy of their entrance times is $O(n^2/k^2)$. The first
+holding time at $k$ has this expected size by \eqref{tailtimes}.
+At $k-1$ the flags may differ, but each expected holding time there
+is $O(n^2/k^2)$ uniformly in the flag for $k\ge3$. At that merger
+the flag after the merger has the same distribution in either process,
+so it can be sampled in common and all subsequent holding times can
+be identical. This coupling can be made by sampling each duration
+conditionally on the exit flag at that level. For $k=2$ only the
+first holding time matters. The recipient either stays unchanged or
+changes from $(l,0)$ to $(l+1,1)$, with the same bound at $l$ by
+reversing the comparison. Apply \eqref{sumtime} to these independent
+couplings to get \eqref{rhobound}.
+
+For fixed counts $k,l$ and $f_i=1,f_j=0$, the limit of $\rho_i$ is
+\[
+ \rho(k,l)=U(k-1,l+1)-U(k,l),
+\]
+where $U(k,l)$ is the expected integral of $h_\infty$ of the total
+count for independent pure death chains of rates $s(s-1)$ started at
+$k,l$. A chain started at zero stays zero and the reward is extended
+by zero below two. This follows by the holding time convergence in
+Section~\ref{pure}, uniform in the starting flag, and the second moment
+bound on the time until both counts are at most one. For a single
+nonempty side it follows by summing the holding times directly.
+
+Apply \eqref{fixed} to the integral in \eqref{corr}. The simultaneous
+hub occupation bound of Section~\ref{pure} allows restriction to
+$f_j=0$ at cost $o(1)$. Both count truncations there apply verbatim
+since \eqref{rhobound} implies the bound in \eqref{Rbound} for
+$\rho_i$. Thus the common limit is the absolutely convergent sum
+\[
+ C_{\rm bit}=2\sum_{\substack{k,l\ge1\\(k,l)\ne(1,1)}} k\rho(k,l)
+     \E\int_0^\infty\ind_{\{Z_1(u)=k,Z_2(u)=l\}}\dd u .
+\]
+\end{proof}
+
+\subsection{Conclusion}
+Consider any sequence of exact maximizers. By Theorem~\ref{main} and
+Proposition~\ref{near} they have the stated bridge structure.
+At balance Lemmas~\ref{isolrew}--\ref{bridge} give
+\[
+ R(G_{\rm bal})=n^2\Theta+O(n).
+\]
+If $r\to\infty$ on a subsequence, $J=o(rn^2)$ and
+Lemmas~\ref{fullbound} and~\ref{rewardbound}, with \eqref{penalty},
+\eqref{Abal} and \eqref{rewards}, show a strict loss compared with
+balance. On a subsequence with $1\le r=O(1)$ use the sharper
+all-label estimate $A(G)\le d+2n^2+o(n^2)$, Lemma~\ref{defectreward}
+and the same penalty. This again gives a strict loss. Hence eventually
+$r=0$ and only pure double stars remain.
+
+For a pure star pair with $|\delta|>\delta_0$ and $|\delta|=o(n)$,
+\eqref{imbalance} gives a loss of $(1+o(1))q_N n(\delta^2-\delta_0^2)$
+in the first term of \eqref{rewards}. By Lemmas~\ref{isolrew}--\ref{bridge}
+the change in the second term is $o(n)$ along every bounded imbalance
+sequence and $O(n|\delta|)$ if $|\delta|\to\infty$.
+Since $\delta^2-\delta_0^2\ge1$ in the strict case, every sequence of
+strict imbalances would give a loss on a further subsequence. This
+proves eventual uniqueness. Finally
+$q_N=1/2+1/(4n)+O(1/n^2)$; substitution in \eqref{rewards} with
+\eqref{Abal} and the balanced reward gives the expansion in
+Theorem~\ref{exact}. \hfill$\square$
+\section{Exchangeable initial colors}\label{exchange}
+
+The preceding arguments also settle an extremal problem for arbitrary
+numbers of colors and a range of random initial configurations.
+For each $N$ let $\mathcal A_N$ be a distribution on partitions of
+the vertices into colors, invariant under vertex permutations.
+Take this initial partition independently of the updates, and use the
+same law for every graph of order $N$. Put $B_{\mathcal A}(G)$ for
+the mean consensus time, $q_N^{\mathcal A}$ for the probability that
+two specified distinct vertices have different initial colors.
+
+\begin{thm}\label{general}
+If $\liminf_N q_N^{\mathcal A}\ge1/2$, then
+\[
+ \max_G B_{\mathcal A}(G)=q_N^{\mathcal A}N^3/16+O(N^2).
+\]
+For every such sequence of laws, the balanced double star is again the
+unique maximizer up to isomorphism for all sufficiently large $N$.
+\end{thm}
+This includes independent uniform colors from any palette with at
+least two colors, with the size of the palette allowed to vary. It also
+includes uniform assignments with prescribed proportions $p_i$ when
+$\limsup_N\sum_i p_i^2\le1/2$.
+
+\begin{proof}
+Let $M_N^{\mathcal A}(k)$ denote the monochromatic probability for
+$k$ distinct specified sites. For every fixed $k\ge2$,
+\begin{equation}\label{collision}
+ M_N^{\mathcal A}(k)\ \ge\ (1-q_N^{\mathcal A})^{k-1}-O_k(1/N).
+\end{equation}
+Indeed, sample $k$ sites with replacement. Conditional on the
+partition, let $P$ denote the proportion of sites having the color
+of the first sampled site. The monochromatic probability with
+replacement is $\E[P^{k-1}]$ after averaging, at least
+$(\E P)^{k-1}$ by Jensen, and $\E P\ge1-q_N^{\mathcal A}$. The
+probability of a repeated site is $O_k(1/N)$.
+
+It follows that uniformly for $2\le k\le N$,
+\[
+ \frac{1-M_N^{\mathcal A}(k)}{q_N^{\mathcal A}}
+     \le \frac{1-M_N(k)}{q_N}+o(1).
+\]
+For fixed $k$, \eqref{collision} bounds the left side by
+$\sum_{j=0}^{k-2}(1-q_N^{\mathcal A})^j+o(1)$, with upper limit
+at most $2-2^{2-k}$, the limit of the right side. For $k\to\infty$
+the right side tends to two and $1/q_N^{\mathcal A}\le2+o(1)$.
+Integrating the inequality on the full coalescent costs at most
+$o(1) A(G)=o(N^3)$ uniformly by Lemma~\ref{partial}. In the other
+direction $B_{\mathcal A}(G)\ge q_N^{\mathcal A} A(G)$.
+Consequently the leading term holds with $o(N^3)$ error and every
+maximizing sequence satisfies Proposition~\ref{near}.
+
+For the finer comparison replace $q_N$ in \eqref{rewards} by
+$q_N^{\mathcal A}$ and $h_N$ by the new reward
+\[
+ h_N^{\mathcal A}(k)=M_N^{\mathcal A}(2)-M_N^{\mathcal A}(k)
+               \quad(k\ge2)
+\]
+extended by zero below two and by a constant above $N$.
+This identity follows by the same duality. Lemma~\ref{rewardbound}
+uses only monotonicity and the bounds on the reward, so it remains
+valid. On any subsequence pass to a further one along which the
+rewards converge at every fixed $k$ to a function $h(k)$.
+Lemma~\ref{defectreward} gives the corresponding upper bound
+$\Theta_h$ given by \eqref{theta} with $h$ in place of $h_\infty$.
+Indeed its comparison after truncating at $k_0$ uses only pointwise
+convergence for counts up to $2k_0$. Lemma~\ref{bridge} likewise
+holds with its common constant obtained using $h$ at fixed counts,
+since the bound \eqref{rhobound} uses only monotonicity and boundedness.
+
+Here the rewards need not converge uniformly at large counts. To
+treat the isolated term, retain the time shift by $n$ in the proof
+of Lemma~\ref{isolrew}. The resulting estimate, using the same entrance
+times for the chains from infinity as in Lemma~\ref{balanceH}, is
+\begin{equation}\label{generalshift}
+ R^\circ_{\mathcal A}(G)=
+ \sum_{k\ge2}\big(h_N^{\mathcal A}(k+1)-h_N^{\mathcal A}(k)\big)
+      \E[(T_k(\theta_{a_1},\theta_{a_2})-n)_+]+o(n).
+\end{equation}
+This follows from \eqref{sumtime} since subtracting a common time
+with truncation at zero commutes with minima and maxima.
+For $k\ge2$, $\E T_k(1,1)=O(1/k)$ by taking $j=\lfloor k/2\rfloor$
+in \eqref{sumtime}. Thus after division by $n^2$ the tail above $k_0$
+is $O(1/k_0)$, since the total increase in reward is at most one.
+The normalized limit is $\Theta_h$.
+
+To compare with balance, observe that
+\[
+ |T_k(\theta_{a_1},\theta_{a_2})-T_k(\theta_n,\theta_n)|
+ \le \max_i|\theta_{a_i}-\theta_n|\,T_k(1,1)
+\]
+by monotonicity and homogeneity. Hence the sum in \eqref{generalshift}
+changes by $O(n|\delta|)$ from its value at $\theta_n,\theta_n$, with
+tail above $k_0$ changing by $O(n|\delta|/k_0)$. For bounded imbalance
+and fixed $k$ the expected change is $o(n)$ by the differentiability
+argument of Lemma~\ref{balanceH}. Indeed $T_k(1,1)>0$ almost surely,
+so the positive part after subtracting $n/\theta_n$ in the rescaled
+comparison is eventually inactive as a truncation. The same integrable
+bound on difference quotients applies. Sending $k_0$ to infinity gives
+the required $o(n)$ change for bounded imbalance.
+
+The comparisons in Section~\ref{exactbinary} now apply on each such
+subsequence, since $q_N^{\mathcal A}$ is bounded away from zero.
+This proves eventual uniqueness. At balance \eqref{Abal} and
+Lemma~\ref{rewardbound} give the stated $O(N^2)$ remainder.
+\end{proof}
+\paragraph{Provenance.}
+This research draft was prepared for Willy Nilsson with AI assistance.
+We make no claim of priority. Literature searches are incomplete.
+Its proof includes a finite exact arithmetic verification.
+It has not undergone independent journal review or formal verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{B}
+D. A. Brewster, J. Svoboda, D. Roscow, K. Chatterjee, J. Tkadlec and M. A. Nowak,
+\href{https://doi.org/10.1093/pnasnexus/pgaf252}{Maintaining diversity in structured populations},
+\emph{PNAS Nexus} \textbf{4} (2025), pgaf252.
+\bibitem{D}
+Willy Nilsson research project,
+\emph{The maximum diversity time under birth--death updating},
+companion research manuscript, Part I, December 2026.
+\bibitem{IM}
+Y. Iwamasa and N. Masuda,
+\href{https://arxiv.org/abs/1404.6360}{Networks maximizing the consensus time of voter models},
+\emph{Physical Review E} \textbf{90} (2014), 012816.
+\href{https://doi.org/10.1103/PhysRevE.90.012816}{doi:10.1103/PhysRevE.90.012816}.
+\bibitem{L}
+Z. Loevseth,
+\href{https://hexagonmath.org/pdf/2612.06349v2}{The mean coalescence time of reversible random walks is less than the maximal commute time},
+Hexagon 2612.06349v2, December 2026.
+\bibitem{S}
+S. Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0702/v/3/files/diversity_times_double_star_barbell_ed3.pdf}{Diversity times of the double star and the barbell under birth--death and death--birth updating},
+Luminary Research Archive LO-2026-0702, edition 3, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25638991}{doi:10.5281/zenodo.25638991}.
+\end{thebibliography}
+\end{document}

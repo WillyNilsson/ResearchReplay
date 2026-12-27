@@ -1,0 +1,1923 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Extremal diversity times on graphs and the barbell limit},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Extremal diversity times and the barbell limit}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cut}{\mathsf{cut}}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} PROBABILITY ON FINITE GRAPHS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Extremal diversity times on graphs\\and the barbell limit\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+Give every vertex of a connected simple graph a different color. Repeatedly
+choose a uniform vertex and copy its color onto a uniform neighbor.
+Among $N$-vertex graphs the largest expected number of steps to consensus is
+$(1/16+o(1))N^4$. This answers the asymptotic extremal question of Schubr.
+For all sufficiently large $N$, we also identify the unique extremal
+graph up to isomorphism as the balanced double star.
+The proof separates edges of appreciable electrical resistance from the rest.
+For edges of the first kind we estimate how rapidly the voter model loses
+diversity, allowing endpoints whose neighborhoods have vanishing stationary
+mass. On the other edges we use a weighted version of Loevseth's electrical
+energy argument. A finite polynomial inequality combines the estimates.
+
+We also analyze the two update conventions on double stars by a
+general weak-link expansion, and prove a Brownian exit-time limit for
+birth--death updating on barbells.
+
+\medskip
+\noindent\textbf{Guide.}
+Part I proves the extremal assertions in Theorems~\ref{main} and \ref{exact},
+settling the sharp asymptotic question in Schubr's Question~7.3.
+Part II starts in Section~\ref{companion}. It can be read independently
+and resolves Conjecture~7.1 and both parts of Question~7.2.
+The two proofs of the cubic correction for double stars have different
+scopes. Part I goes one order further to distinguish the two optimal sizes.
+
+\medskip
+{\noindent\small\sffamily\bfseries\color{teal} PART I\quad THE EXTREMAL GRAPH\par}
+\section{The extremal question}
+
+Let $T_{\bd}(G)$ denote the expectation in the abstract. Each step is
+counted, including steps that copy a color onto an equal one.
+\begin{thm}\label{main}
+For connected simple undirected graphs on $N$ vertices,
+\[
+  \lim_{N\to\infty} N^{-4}\max_G T_{\bd}(G)=\frac1{16}.
+\]
+\end{thm}
+
+Write $G(a,b)$ for the tree obtained by joining the centers of stars
+on $a$ and $b$ vertices. It is balanced if $|a-b|\le1$.
+\begin{thm}\label{exact}
+For all sufficiently large $N$, the unique maximizing graph up to
+isomorphism is $G(\lfloor N/2\rfloor,\lceil N/2\rceil)$. In particular,
+\[
+ \max_G T_{\bd}(G)=N^4/16+3N^3/8+O(N^2).
+\]
+\end{thm}
+
+Iwamasa and Masuda~\cite{IM} studied extremal consensus times with
+two initial colors. They identified the double star as a candidate for
+the invasion process, their name for this update rule. Their initialization
+differs from ours. Brewster et al.~\cite{B} studied the all-distinct start.
+Schubr~\cite[Theorem~1.1 and Question~7.3]{S} obtained the leading term
+$N^4/16$ on balanced double stars and asked whether it is asymptotically
+extremal. Loevseth~\cite[Theorem~1.2]{L} obtained a universal upper bound with
+leading constant $1/4$. We build on his single-color potential.
+
+\paragraph{Normalization.}
+Write $d_x$ for the degree of $x$ and $N=|V|$. Let a vertex $x$
+copy a neighbor $y$ at rate $Q(x,y)=N^3/d_y$. The total rate is $N^4$.
+If $C$ denotes the continuous time to consensus, then
+\[
+ \E C=T_{\bd}(G)/N^4,\qquad
+ S=\sum_x d_x^{-1},\quad W_N=S/N,\quad \pi_x=1/(Sd_x).
+\]
+The walk with off-diagonal rates $Q$ is reversible with stationary
+probability $\pi$. Its edge conductances and resistances are
+\begin{equation}\label{scale}
+ c_{xy}=\pi_x Q(x,y),\qquad r_{xy}=c_{xy}^{-1}
+             =W_N(d_x/N)(d_y/N).
+\end{equation}
+We also write $Q$ for the generator with row sums zero.
+
+\paragraph{Lower bound.}
+For a double star with hub degrees $d_1,d_2=N/2+O(1)$, deleting the
+hub edge splits the graph into two sets of stationary masses $a,b\to1/2$.
+Start independent walks on the two sides from the respective stationary
+conditionals. For the first walk the probability of avoiding the hub edge
+to time $t$ is at least $\exp(-tc_{12}/a)$. Indeed the survival probability
+is the quadratic form of the killed semigroup on the side indicator, divided
+by $a$. Jensen's inequality for its spectral measure gives the bound since
+the indicator has Dirichlet energy $c_{12}$. The same argument applies on
+the other side. Their mean meeting time is therefore at least
+$ab/c_{12}\to1/16$. By the standard voter duality this is at most $\E C$.
+For clarity, tracing the copying arrows backwards for time $t$ gives
+coalescing walks with generator $Q$. Two sites have different colors at $t$
+exactly when their ancestral lines are still distinct, since the initial
+colors are distinct. Integrating gives the comparison.
+
+\paragraph{Plan of the upper bound.}
+The next section assigns a fraction of each edge to electrical energy.
+Sections~\ref{geometry}--\ref{charges} estimate the remaining contribution
+using the masses of sets collapsing in resistance distance. We only need
+time-integrated estimates. In particular we need no convergence theorem
+for coalescing systems. Sections~\ref{path}--\ref{assembly} combine these
+estimates by a bound for weighted paths. The appendix verifies the numerical
+inequality by rational polynomial arithmetic.
+The exact result requires further analysis. Section~\ref{stable} forces
+any asymptotically extremal sequence to have two adjacent hubs joined
+by a bridge. Section~\ref{isolated} bounds the cost of the parts off the
+two stars. Section~\ref{pure} resolves the choice of the two star sizes,
+including when they differ from the balanced sizes by only one vertex.
+\section{Weighted electrical energy}\label{energy}
+
+Let $Lf(x)=\sum_y c_{xy}(f(x)-f(y))$ and
+$\calE(f)=\sum_{e=xy}c_e(f(x)-f(y))^2$, summing edges once.
+For a signed measure $\rho$ of mass zero let $\psi_\rho$ solve
+$L\psi_\rho=\rho$, up to constants. Write $R(x,y)=\calE(\psi_{\delta_x-\delta_y})$
+for the effective resistance and $D$ for its diameter.
+We use the usual resistance metric inequality
+\[
+ |f(x)-f(y)|^2\le R(x,y)\calE(f).
+\]
+For a unit current from $x$ to $y$, all edge currents have absolute
+value at most one. Orient edges by decreasing potential and decompose
+the flow into unit paths with nonnegative weights summing to one.
+This also gives
+\[
+ |\psi_{\delta_x-\delta_y}(u)-\psi_{\delta_x-\delta_y}(v)|\le R(u,v),
+\]
+by reciprocity and the maximum principle for the potential from $u$ to $v$.
+A shortest path meets the neighborhood of each vertex at most three times.
+Thus \eqref{scale} and the series bound give $D\le3W_N\le3$.
+
+Let $\zeta_t(x)$ be the color at $x$. For a color $a$ let
+$A_a=\{x:\zeta_t(x)=a\}$, $P_a=\pi(A_a)$ and
+$\eta_a=\pi(\ind_{A_a}-P_a)$. We write $P=(P_a)_a$ and
+\[
+ v(P)=\frac{1-\sum_a P_a^2}{2},\qquad
+ H(v)=\int_0^v \min\left(1,\sqrt{\frac{1-2u}{2u}}\right)\dd u,
+ \qquad 0\le v\le\tfrac12 .
+\]
+At zero the integrand is one. Put $\ell(P)=H'(v(P))$.
+Each $P_a$ is a martingale by reversibility.
+
+For $e=xy$ whose endpoints have distinct colors $a,b$ respectively, set
+\[
+ I_e=c_e\left(
+  \frac{\psi_{\eta_a}(x)-\psi_{\eta_a}(y)}{1-P_a}
+ +\frac{\psi_{\eta_b}(y)-\psi_{\eta_b}(x)}{1-P_b}\right).
+\]
+Set $I_e=0$ on all other edges. Summing over the boundary of each
+$A_a$ shows that $\sum_e I_e=\ind_{\{t<C\}}$.
+In fact the boundary sum for $a$ before division is
+$\eta_a(A_a)=P_a(1-P_a)$.
+
+\begin{lem}\label{current}
+If $\cut_e(t)$ denotes the indicator of unequal endpoint colors, then
+\[
+ I_e\le\ell(P)\cut_e(t).
+\]
+\end{lem}
+\begin{proof}
+Suppose $X=P_a\ge Y=P_b>0$. By reciprocity take the transfer
+potential $c_e\psi_{\delta_x-\delta_y}$ with minimum zero.
+Its maximum is $c_e R(x,y)\le1$. Denote its averages on the two
+colors by $r_a,r_b$, and its overall average by $\bar r$. Then
+\[
+ I_e=\frac{X}{1-X}(r_a-\bar r)-\frac{Y}{1-Y}(r_b-\bar r)
+       \le \frac{X}{1-Y}.
+\]
+Indeed the coefficient of $\bar r$ is nonpositive, and
+$\bar r\ge Xr_a$, $r_a\le1$, $r_b\ge0$. This last fraction is at most
+one. With $z=\sum P_a^2$, it is also at most $\sqrt{z/(1-z)}$ since
+$X^2\le z-Y^2$ and $z(1-Y)^2-(1-z)(z-Y^2)=(z-Y)^2$.
+\end{proof}
+
+For weights $0\le h_e\le1$ let
+\[
+ E_h(\rho)=\sum_{e=xy}h_e c_e
+     (\psi_\rho(x)-\psi_\rho(y))^2,\qquad
+ D_h=\max_{x,y}E_h(\delta_x-\delta_y).
+\]
+By convexity $E_h(\mu-\nu)\le D_h$ for probability measures $\mu,\nu$.
+
+\begin{lem}\label{partial}
+For any such weights and any initial colors,
+\[
+  \E C\le D_h+\E\int_0^C\sum_e(1-h_e)I_e\dd t.
+\]
+In particular $\E C\le D$ uniformly over all starts.
+\end{lem}
+\begin{proof}
+We give the modification of \cite[Proposition~2.2]{L}.
+For a single color set $A$, put $p=\pi(A)$, $q=1-p$ and
+$\eta=\pi(\ind_A-p)$. Use
+\[
+ \Psi(A)=\frac{E_h(\eta)}{2q}-D_hq\log q
+\]
+for $q>0$ and zero otherwise. This nonnegative function is concave
+along a change of the color of a single site, with its mass moved
+continuously. In detail let $x$ be that site, and $t$ the varying
+complement mass. The varying signed measure is
+$t(\pi-\delta_x)-\xi$, where
+$\xi=\sum_{y\notin A,\, y\ne x}\pi_y(\delta_y-\delta_x)$
+is fixed. The function of $t$ has second derivative
+$E_h(\xi)/t^3-D_h/t\le0$, since the displayed sum has total weight
+at most $t$. At $t=0$ the expression extends continuously, as $\xi=0$.
+
+Let $L_h$ be the Laplacian with conductances $h_ec_e$ and choose
+$\chi$ with $L\chi=L_h\psi_\eta$. The bilinear form associated
+to $E_h$ satisfies $E_h(\eta,\sigma)=\sum_x\chi(x)\sigma(x)$.
+For a boundary edge $xy$, $x\in A$, $y\notin A$, use the two
+supporting slopes at the initial configuration for removing $x$ and
+adding $y$. Multiplying by the respective rates $c_e/\pi_x,c_e/\pi_y$
+cancels the terms from the varying denominator, the logarithm and the
+centering by $\pi$. The remaining upper bound for the generator is
+$c_e(\chi(y)-\chi(x))/q$ on this edge. Summing gives
+\[
+ \calG\Psi(A)\le-\frac1q\sum_{x\in A}L_h\psi_\eta(x).
+\]
+Thus $\calG\sum_a\Psi(A_a)\le-\sum_e h_e I_e$. Also
+$E_h(\eta)\le p^2q^2D_h$ and
+$p^2q/2-q\log q\le p$, by the power series of the logarithm.
+The sum of initial potentials is at most $D_h$.
+Integrate first for $h_e=1$ to get the uniform bound on $\E C$,
+then for general $h$. Each fixed chain is finite, so the resulting
+integrals are absolutely convergent.
+\end{proof}
+
+By the Markov property and $D\le3$, $\PP(C>6k)\le2^{-k}$.
+All subsequent estimates can therefore discard large times uniformly.
+
+\section{Edges separated in resistance}\label{geometry}
+
+Fix $0<\epsilon<1$ and mark all edges $e=xy$ with $R(x,y)\ge\epsilon$.
+Call this set $F$. All its conductances are at most $1/\epsilon$.
+
+\begin{lem}\label{mark}
+For fixed $\epsilon$, $|F|=O_\epsilon(1)$ as $N\to\infty$.
+For the components $B$ of the graph after all marked edges are deleted,
+\[
+ \sum_B\diam_R(B)\le 9\sqrt{\epsilon}+o(1).
+\]
+Here the resistance metric is always that of the original graph.
+\end{lem}
+\begin{proof}
+Every marked endpoint has degree at least $\epsilon N$.
+Two vertices with $k$ common neighbors have resistance at most $2/k$
+by parallel paths, since every edge resistance is at most one.
+Consequently a collection of vertices of degree at least $\epsilon N$
+at pairwise resistance greater than $\epsilon/8$ has bounded size.
+Otherwise choose $\lceil 2/\epsilon\rceil$ of them. Their neighborhoods
+have union size at least
+$\lceil2/\epsilon\rceil\epsilon N-\binom{\lceil2/\epsilon\rceil}{2}16/\epsilon>N$
+for large $N$. A maximal collection thus covers all marked endpoints
+by a bounded number of balls of radius $\epsilon/8$.
+Assign each endpoint to one such ball. If two balls have a marked
+edge $xy$ between them, the unit potential from $x$ to $y$ has drop
+at least $\epsilon/2$ on every edge between their assigned vertices,
+by the resistance Lipschitz bound in Section~\ref{energy}.
+Its energy is at most three and all conductances are at least one.
+So only a bounded number of marked edges can join the two balls.
+
+In each component choose a shortest unweighted path joining a pair
+realizing its original resistance diameter. The sum of the original
+degrees along all these paths is at most $3N+2|F|$, by the
+three-neighbor observation applied within each component.
+The sum of resistances of the path edges with an endpoint of degree
+below $\sqrt\epsilon N$ is at most
+$2\sqrt\epsilon(3N+2|F|)/N$, by \eqref{scale}.
+At most $(3N+2|F|)/(\sqrt\epsilon N)$ other path edges occur, and
+their individual effective resistances are below $\epsilon$.
+The metric triangle inequality proves the claim.
+\end{proof}
+
+Pass to a subsequence so that $W_N\to W$, the incidence data of $F$
+are fixed, and all its conductances and all resistances between marked
+endpoints have limits. We may assume $W>0$, since $\E C\le3W_N$.
+Group endpoints together when their distance tends to zero and choose
+one representative $o_i$ of each group. Write $i(x)$ for the group of
+a marked endpoint $x$. Distinct groups have positive limiting distance.
+The following notation suppresses dependence on $N$.
+
+There are pairwise disjoint sets $B_i$ containing the respective groups,
+of resistance diameters tending to zero, such that after a further subsequence
+\begin{align}
+ m_{i,N}=\pi(B_i)&\to m_i,\qquad |B_i|/N\to p_i,\label{atoms}\\
+ \lim_{\rho\downarrow0}\limsup_N
+       \pi\big(\{x:R(x,o_i)<\rho\}\setminus B_i\big)&=0,\label{tight}\\
+ \sum_i p_i&\le1,\qquad Wm_i\le p_i,\qquad
+ \limsup_N d_x/N\le p_{i(x)}\quad(x\in V(F)).
+ \label{budget}
+\end{align}
+Indeed, take the masses and relative sizes of balls about the
+representatives along a fixed countable sequence of radii tending to zero.
+Extract a subsequence on which each converges, then use a diagonal choice
+of radii tending to zero slowly to realize the limits as the radii shrink.
+For fixed radius $\rho$, a marked endpoint within $\rho/2$ of the center
+has all but $O_\rho(1)$ neighbors in the ball, by the first assertion of
+Lemma~\ref{mark} at threshold $\rho/2$. Impose this condition as well in
+the diagonal choice. Finally $W_N\pi_x=1/(Nd_x)\le1/N$.
+
+\begin{lem}\label{residual}
+For fixed $A,B\ge0$, designate at most one pair of distinct endpoint
+groups as special. Set $h_e=1$ off $F$ and
+\[
+ 1-h_e=\min\{1,c_e[A(m_i+m_j)+B\ind_{\{ij\text{ special}\}}]\}
+       \quad(e\in F\text{ between groups } i,j).
+\]
+Then
+\[
+ \limsup_N D_h\le 9\sqrt\epsilon+
+ \max_{\mathcal P}\sum_{ij\in\mathcal P}
+ \big[Wp_i p_j-A(m_i+m_j)-B\ind_{\{ij\text{ special}\}}\big].
+\]
+The maximum runs over all disjoint unions of vertex-disjoint simple
+paths in the group index set, including the empty union.
+\end{lem}
+\begin{proof}
+Choose a maximizing pair for $D_h$, let $U$ be the full unit-flow
+potential between them, and write $J_e=c_e|\Delta_e U|$. For almost
+every level between its extreme values, the total current crossing that
+level is one. The contribution of unmarked edges is
+$\sum_{e\notin F}J_e|\Delta_e U|$. Integrating over levels, this is at
+most the sum of the oscillations of $U$ on components after deletion
+of $F$. Lemma~\ref{mark} bounds the sum, since $U$ is 1-Lipschitz in $R$.
+
+Pass to a subsequence attaining the upper limit on which the finitely
+many marked potential drops converge. Marked edges with drop tending
+to zero contribute $o(1)$ as $J_e\le1$. For the others the energy sum
+is $\sum h_e r_e J_e^2\le\sum h_e r_e J_e$. Use a path decomposition of
+the unit current. Along any path of decreasing potential the retained
+marked edges, on passing to group indices, form a disjoint union of
+simple paths for large $N$. Indeed the potential varies by $o(1)$ within
+each group, and each retained drop has positive limit. Once a retained
+edge leaves a group the path cannot return to it. Gaps between retained
+edges can simply break the list into separate paths.
+The path average is at most the maximum, and
+\[
+ h_e r_e=[r_e-A(m_i+m_j)-B\ind_{\{ij\text{ special}\}}]_+,
+ \qquad \limsup_N r_e\le Wp_i p_j
+\]
+by \eqref{budget}. Deleting any subset of path edges is allowed, so
+positive parts may be dropped inside the maximum.
+\end{proof}
+
+\section{Diversity loss at the marked edges}\label{charges}
+
+We now bound the time integral of the part removed from electrical
+energy in Lemma~\ref{residual}. All limits refer to the chosen subsequence.
+The resulting estimates do not require the marked endpoints themselves
+to have positive stationary mass.
+
+\begin{prop}\label{loss}
+Write $Z=\sum_i m_i^2$ and let $P(t)$ denote the full vector of
+color masses. Then
+\begin{equation}\label{lossH}
+ \limsup_N \E\int_0^\infty \ell(P(t))
+   \sum_{\substack{e=xy\in F\\ i=i(x),\,j=i(y)}}
+       c_e(m_i+m_j)\cut_e(t)\dd t
+   \le H((1-Z)/2).
+\end{equation}
+For two groups with $m_1=\alpha\ge\beta=m_2>0$ and $s=\alpha+\beta>1/2$,
+put $F_{12}=\{xy\in F:\{i(x),i(y)\}=\{1,2\}\}$. Then
+\begin{equation}\label{lossT}
+ \limsup_N \E\int_0^\infty
+        \sum_{e\in F_{12}} c_e\cut_e(t)\dd t
+     \le Q_*:=\frac{\alpha s}{2s-1}-\frac{\alpha^2}{s}.
+\end{equation}
+\end{prop}
+
+We prove the two estimates on a fixed time interval $[\tau,T]$ with
+$0<\tau<T<\infty$. The bounds on $|F|$ and $c_e$, together with the
+uniform tail estimate from Lemma~\ref{partial}, then suffice.
+Use $\langle X\rangle=\int_\tau^T \E X(t)\dd t$.
+For errors depending on $N$ and the time increment $h>0$ we write
+$o_*(1)$ when the upper limit of the absolute error as $N\to\infty$
+tends to zero as $h\downarrow0$. Thus $N$ always tends to infinity first.
+We write $o_*(h)=h\,o_*(1)$.
+
+\subsection{Coherence and short time estimates}
+
+Only groups with $m_i>0$ will be used in this subsection. Put
+$\lambda_i(t)=\zeta_t(o_i)$ and
+\[
+ P_i^a(t)=\sum_{x\in B_i}\pi_x\ind_{\{\zeta_t(x)=a\}}.
+\]
+Write $\mathbf e_a$ for the unit vector at color $a$.
+
+\begin{lem}\label{cohere}
+For each positive-mass group,
+\[
+ \sup_{t\ge\tau}\ \sup_{x\in B_i}
+ \PP(\zeta_t(x)\ne\lambda_i(t))\longrightarrow0 .
+\]
+In particular $P_i(t)-m_{i,N}\mathbf e_{\lambda_i(t)}\to0$ in expected
+$\ell_1$ norm uniformly for $t\ge\tau$.
+\end{lem}
+\begin{proof}
+Let $M(x,y)$ be the mean meeting time of independent walks.
+By duality it is the time integral of the probability of unequal colors.
+It is thus a metric and at most three. The two-walk Poisson equation
+$-(Q_1+Q_2)M=1$ off the diagonal, with $M=0$ on it, yields
+\[
+ 2\sum_y\pi_y\calE(M(\cdot,y))=\sum_{x,y}\pi_x\pi_y M(x,y)\le3
+\]
+by multiplication by $M$ and reversibility.
+For $x\in B_i$ we have
+$\sum_{y\in B_i}\pi_y M(x,y)^2\le(3/2)\diam_R(B_i)$ by the resistance
+inequality at $x,y$. The triangle inequality through a point sampled
+from $\pi$ conditional on $B_i$ now gives $\sup_{x,y\in B_i}M(x,y)\to0$.
+Apply Markov's inequality to the dual meeting time.
+\end{proof}
+
+Let $K_u=\exp(uQ)$ and let $K_u^0$ be the substochastic semigroup
+of the walk killed upon traversing any edge of $F$.
+
+\begin{lem}\label{heat}
+For $x\in B_i$,
+\begin{align}
+  h^{-1}\int_0^h (1-K_u^0(x,B_i))\dd u&=o_*(1),\label{kill}\\
+  \sup_{0\le u\le h}\sup_{t\ge\tau}
+  \PP(\lambda_i(t+u)\ne\lambda_i(t))&=o_*(1).\label{slow}
+\end{align}
+The first estimate is uniform over $x\in B_i$.
+\end{lem}
+\begin{proof}
+First, for starting points averaged over $\pi$ conditional on $B_i$,
+\[
+ \sup_{0\le u\le h}
+ \frac1{m_{i,N}}\sum_{x\in B_i}\pi_x(1-K_u^0(x,B_i))=o_*(1).
+\]
+To see this, given $\rho>0$ choose a fixed resistance threshold much
+smaller than $\rho^2$ in Lemma~\ref{mark}. The resulting components have
+diameters less than $\rho$ for large $N$. The set $B_i$ is contained in
+one such component $J$. Indeed, resistance across a cut of bounded total
+conductance is bounded below by the reciprocal of that conductance.
+All deleted edges together have bounded conductance at this fixed threshold.
+Starting from stationarity, the probability of any crossing of the boundary
+of $J$ or any traversal of $F$ up to time $h$ is $O_{\rho,\epsilon}(h)$,
+by the expected counts. The probability of ending in $J\setminus B_i$
+is at most $\pi(J\setminus B_i)$. Divide by $m_{i,N}$, use \eqref{tight}
+and let $\rho$ tend to zero after $h$.
+
+For $f=K_u^0\ind_{B_i}$, the killed Dirichlet form is at least
+$\calE(f)/2$ since on a marked edge it uses $c_e(f(x)^2+f(y)^2)$.
+By the spectral theorem this killed energy is $O(1/u)$ for $u>0$.
+Thus the oscillation of $f$ on $B_i$ is
+$O(\sqrt{\diam_R(B_i)/u})$. Its average over $0<u<h$ tends to zero
+for fixed $h$, proving \eqref{kill}.
+
+For \eqref{slow} sample a site from $\pi$ conditional on $B_i$ at
+time $t+u$. Its ancestral site at $t$ has the averaged ordinary kernel
+$K_u$. This remains in $B_i$ except with probability $o_*(1)$ by the
+averaged estimate. The two sampled colors agree with the corresponding
+representative colors except with the errors in Lemma~\ref{cohere},
+since the ancestral site is independent of the configuration at $t$.
+\end{proof}
+
+We will also use
+\begin{equation}\label{cont}
+ \sup_{0\le u\le h}\left\langle
+        |\ell(P(t+u))-\ell(P(t))|\right\rangle=o_*(1).
+\end{equation}
+Indeed $\langle\|P(t+u)-P(t)\|_2^2\rangle\le u$
+by the martingale identity for the squared norm and telescoping
+the two time integrals. The function $H'$ is uniformly continuous
+and $v$ is 1-Lipschitz in the Euclidean norm on probability vectors.
+
+\subsection{Single crossings and conditional variances}
+
+Write $\E_t$ for conditional expectation given the configuration at $t$.
+For any $m_i>0$ let
+\[
+ \mu_i^a=\frac{\E_t P_i^a(t+h)}{m_{i,N}},
+ \qquad l_i=1-\mu_i^{\lambda_i(t)} .
+\]
+By Lemmas~\ref{cohere} and \ref{heat}, $\langle l_i\rangle=o_*(1)$.
+A subprobability vector dominated by $\mu_i$ is
+\begin{equation}\label{first}
+ b_i^a=\frac1{m_{i,N}}\!
+ \sum_{\substack{xy\in F\\ i(x)=i}}\!
+  c_{xy}\int_0^h K_u^0(x,B_i)\,
+       K_{h-u}(y,\{z:\zeta_t(z)=a\})\dd u .
+\end{equation}
+Here and below such sums take the orientation starting in group $i$.
+Indeed a walk started from $\pi$ conditional on $B_i$ has first
+traversal of $F$ through $xy$ at time $u$ with density
+$c_{xy} K_u^0(x,B_i)/m_{i,N}$ by reversibility of the killed kernel.
+After that crossing use the unrestricted walk. We have kept only
+crossings with $i(x)=i$. In particular $\sum_a b_i^a=O(h)$.
+
+Two consequences of \eqref{first} are
+\begin{align}
+ \left\langle \ell(P(t))\!\sum_{a\ne\lambda_i(t)} b_i^a\right\rangle
+   &= \frac{h}{m_{i,N}}\left\langle
+   \ell(P(t))\!\sum_{\substack{xy\in F\\i(x)=i}}\!
+                   c_{xy}\cut_{xy}(t)\right\rangle+o_*(h),\label{flowH}\\
+ \left\langle\left|b_{ij}^{\lambda_j(t)}
+       -\frac{h c_{ij}^*}{m_{i,N}}\right|\right\rangle
+   &=o_*(h),\quad m_j>0,\label{flowT}
+\end{align}
+where $b_{ij}$ uses only crossings to $j$ and $c_{ij}^*$ is the
+sum of conductances of these edges.
+For both identities we may replace $K_u^0(x,B_i)$ by one by
+\eqref{kill}. In the first identity the other kernel, summed over
+$a\ne\lambda_i(t)$, is the conditional probability of
+$\zeta_{t+h-u}(y)\ne\lambda_i(t)$. Replace $\lambda_i(t)$ by
+$\lambda_i(t+h-u)$ and $\ell(P(t))$ by $\ell(P(t+h-u))$ inside
+the resulting expectation by \eqref{slow} and \eqref{cont}.
+Use Lemma~\ref{cohere} at $x$ and translate the time interval by
+$h-u$, at a cost $O(h)$ before integration in $u$.
+This proves \eqref{flowH}, even if $y$ belongs to a zero-mass group.
+For \eqref{flowT}, the absolute value has a fixed sign before taking
+expectation. The conditional probability of
+$\zeta_{t+h-u}(y)=\lambda_j(t)$ has mean tending to one uniformly in
+$u\le h$ and $t\ge\tau$, by \eqref{slow} and Lemma~\ref{cohere}.
+
+For each fixed color $a$, conditional on the configuration at $t$, the
+indicators of color $a$ at time $t+h$ are positively associated. Here
+is a direct verification. The binary voter semigroup $S_u$ preserves
+increasing functions by the common arrow construction. For increasing
+$f,g$, the product covariance
+$S_h(fg)-S_hf\,S_hg$ is the integral from $0$ to $h$ of
+\[
+ S_u\big[\calG(FG)-F\calG G-G\calG F\big],\qquad
+       F=S_{h-u}f,\quad G=S_{h-u}g .
+\]
+The integrand is nonnegative, since each single-site jump changes
+$F,G$ in the same direction. This proves association.
+
+\begin{proof}[Proof of \eqref{lossH}]
+By concavity of $H$, the mass martingales and conditional association,
+\begin{align*}
+ H(v(P(t)))-\E_t H(v(P(t+h)))
+ &\ge\frac{\ell(P(t))}{2}\sum_a\Var_t(P_a(t+h))\\
+ &\ge\frac{\ell(P(t))}{2}\sum_{i:m_i>0}
+                               \sum_a\Var_t(P_i^a(t+h)).
+\end{align*}
+For each such $i$, the inner sum is
+$m_{i,N}^2(1-\sum_a(\mu_i^a)^2)$ up to an error tending to zero in
+mean for fixed $h$, uniformly for $t\ge\tau$, by Lemma~\ref{cohere}.
+Moreover
+\[
+ \tfrac12\left(1-\sum_a(\mu_i^a)^2\right)\ge l_i(1-l_i)
+   \ge\sum_{a\ne\lambda_i(t)}b_i^a-O(h)l_i.
+\]
+Use \eqref{flowH} after integrating. Divide by $h$, then take the
+upper limit in $N$ and let $h\downarrow0$. The left hand side after
+integration and division by $h$ is bounded above by
+$\sup_{t\ge\tau}\E H(v(P(t)))$. Lemma~\ref{cohere} gives
+$\inf_{t\ge\tau}\E\sum_a P_a(t)^2\ge Z-o(1)$, since the total
+squared mass dominates the sum of the corresponding squared masses
+on disjoint groups. Jensen's inequality now bounds the upper limit
+by $H((1-Z)/2)$. This proves \eqref{lossH}.
+\end{proof}
+
+\subsection{Two distinguished groups}
+
+For the masses in \eqref{lossT}, set
+\[
+ t_0=\alpha-\beta+\beta/s,\qquad
+ \phi(x)=\min(x,t_0)-t_0x,\qquad \Phi(P)=\sum_a\phi(P_a).
+\]
+Here $1/2\le t_0<1$ and $0\le\Phi(P)\le1-t_0$ on probability
+vectors. We use the concave function $\phi$ on the whole real line.
+
+Suppose two distinct colors $a,b$ have masses $x\ge\alpha,y\ge\beta$,
+respectively, in a probability vector $p$. Set $e=\mathbf e_b-\mathbf e_a$.
+Then
+\begin{equation}\label{tent}
+ \frac{\Phi(p)-\Phi(p+\alpha e)}{\alpha}
+ +\frac{\Phi(p)-\Phi(p-\beta e)}{\beta}
+                  \ge\frac{2s-1}{\alpha}.
+\end{equation}
+To check this, the contribution of the coordinate $x$ is
+\[
+ \left(\min\left\{1-\frac{x-t_0}{\alpha},
+                        1+\frac{x-t_0}{\beta}\right\}\right)_+ .
+\]
+For $\alpha\le x\le1-\beta$ its minimum is $(2s-1)/s$, since
+the two endpoints give this same value. For $\beta\le y\le1-\alpha$
+the analogous formula with $\alpha,\beta$ interchanged is at least
+$\beta(2s-1)/(s\alpha)$. At $y=\beta$ this is equality, and the
+other endpoint gives at least as much since $\alpha\ge\beta$.
+Adding proves the claim.
+
+\begin{proof}[Proof of \eqref{lossT}]
+Conditional on the current configuration let $Y_1,Y_2$ be independent
+colors with distributions $\mu_1,\mu_2$. Put
+\[
+ Z_h=P(t)+\sum_{i=1}^2 m_{i,N}(\mathbf e_{Y_i}-\mu_i).
+\]
+This is a probability vector with conditional mean $P(t)$, since the
+remaining term after the two sampled colors is the conditional mean of
+the mass outside the two groups. We claim
+\begin{equation}\label{assoc}
+ \big\langle \Phi(P(t+h))\big\rangle\le
+ \big\langle \Phi(Z_h)\big\rangle+o_N(1)
+\end{equation}
+for fixed $h$. For each color separately apply conditional association
+to its masses on the two groups and their complement.
+For associated nonnegative variables, the expectation of a concave
+function of their sum can only increase upon making them independent
+with the same marginals. Indeed, for two variables with finite ranges
+expand the function of their sum in indicators of upper rectangles.
+Every mixed difference is nonpositive by concavity, and the joint upper
+tail probabilities dominate the products of marginals. This proves the
+two-variable assertion. Split off a variable from the remaining sum,
+then iterate with an independent variable held fixed.
+Next replace the complement mass by its conditional mean using Jensen's
+inequality. Finally replace each independent group mass vector by its
+full mass on one sampled color, with the color sampled in proportion to
+that vector. The resulting color has distribution $\mu_i$.
+The expected $\ell_1$ change from this replacement, averaged over
+$t$ and configurations, tends to zero by Lemma~\ref{cohere}. Indeed
+for a probability vector $w$ the expected change from sampling one color
+is $2(1-\sum w_a^2)$. The function $\Phi$ is 1-Lipschitz in $\ell_1$.
+This proves \eqref{assoc}.
+
+Fix a supporting slope vector $g$ of $\Phi$ at $p=P(t)$ with each
+entry of modulus at most one. The loss
+\[
+ L(z)=\Phi(p)+g\cdot(z-p)-\Phi(z)
+\]
+is nonnegative and 2-Lipschitz in $\ell_1$. Its conditional expectation
+at $Z_h$ is $\Phi(p)-\E_t\Phi(Z_h)$.
+Write $a=\lambda_1(t)$ and $b=\lambda_2(t)$.
+On the event $a\ne b$, keep just the choices $(Y_1,Y_2)=(b,b)$ and
+$(a,a)$ in this expectation. Their probabilities dominate, respectively,
+\[
+ b_{12}^{b}(1-l_2),\qquad b_{21}^{a}(1-l_1).
+\]
+By \eqref{flowT} and $\langle l_i\rangle=o_*(1)$ these displayed
+weights may be replaced in the integrated bound by
+$h c_{12}^*/m_{1,N}$ and $h c_{12}^*/m_{2,N}$, at cost $o_*(h)$.
+Here $L$ on the vectors in question is uniformly bounded.
+Also the vectors themselves may then be replaced by $p+\alpha e$
+and $p-\beta e$ at the same cost, since $\|\mu_i-\mathbf e_{\lambda_i(t)}\|_1=2l_i$.
+The slopes cancel in the weighted sum after replacing $m_{i,N}$ by $m_i$.
+
+The vector $p$ need only be within $o_N(1)$ in mean of having masses
+at least $\alpha,\beta$ on $a,b$ when $a\ne b$. This follows by assigning
+both groups entirely to their representatives using Lemma~\ref{cohere}
+and $m_{i,N}\to m_i$. More explicitly the two deficits
+$(\alpha-p_a)_++(\beta-p_b)_+$ tend to zero in mean on this event,
+and can be corrected by moving at most their sum in mass because
+$\alpha+\beta\le1$. Thus \eqref{tent} and Lipschitz continuity give
+\[
+ \left\langle\Phi(P(t))-\Phi(P(t+h))\right\rangle
+ \ge h\frac{2s-1}{\alpha}
+       \left\langle c_{12}^*\ind_{\{a\ne b\}}\right\rangle-o_*(h).
+\]
+The left side is at most $h(1-t_0)$. Replace representatives by marked
+endpoints by Lemma~\ref{cohere}. Divide by $h$ and take the two limits.
+Since $\alpha(1-t_0)/(2s-1)=Q_*$, this proves \eqref{lossT}.
+\end{proof}
+
+\section{A bound on paths}\label{path}
+
+Order the endpoint groups so $m_1\ge m_2\ge\cdots$ and use zero entries
+if necessary. Put
+\[
+ \alpha=m_1,\qquad \beta=m_2,\qquad c=m_3,\qquad
+ s=\alpha+\beta,\qquad T=1-W.
+\]
+Write $p_i=Wm_i+Tz_i$ with $z_i\ge0$, $\sum_i z_i\le1$.
+This last inequality needs the unused vertices as well. Indeed,
+$\sum_i(p_i-Wm_i)\le1-W$ by applying $W_N\pi_x\le1/N$
+to the complement of the $B_i$. If $W=1$ we may take $z_i=0$.
+
+\begin{lem}\label{paths}
+Take $u=s$. Alternatively, when $s\ge7/10$ and $W\ge17/20$, we may take
+\begin{equation}\label{u}
+  u=s-(\beta-c)\left(1-\frac{2T}{Ws}\right).
+\end{equation}
+For every disjoint union $\mathcal P$ of vertex-disjoint simple paths
+on the group indices,
+\begin{equation}\label{ineqpath}
+ \sum_{ij\in\mathcal P}p_i p_j
+ \le \frac{T^2}{4}
+ +\left(\frac{WT}{2}+\frac{W^2 u}{4}\right)
+              \sum_{ij\in\mathcal P}(m_i+m_j)
+ +\frac{W^2}{4}(s-u)s\ind_{\{12\in\mathcal P\}} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Write
+\[
+ a=\sum_{ij\in\mathcal P}(m_i+m_j),\quad
+ U=\sum_{ij\in\mathcal P}m_i m_j,\quad
+ V=\sum_{ij\in\mathcal P}(m_i z_j+m_j z_i),\quad
+ J=\sum_{ij\in\mathcal P}z_i z_j .
+\]
+Let $b_{12}=s$ and $b_{ij}=u$ otherwise.
+We have $b_{ij}\ge m_i+m_j$, since in \eqref{u},
+$\alpha+c\le u\le s$. Thus
+$K=\sum_{ij\in\mathcal P} b_{ij}(m_i+m_j)-4U\ge0$.
+Also $J\le1/4$ by bipartiteness.
+On expanding the left side of \eqref{ineqpath}, it remains to show
+\begin{equation}\label{squeeze}
+ WT(V-a/2)\le W^2 K/4 + T^2(1/4-J).
+\end{equation}
+
+Assume $V>a/2$. Let $A_i$ be the sum of neighboring $m_j$ in the paths,
+so $\sum_i A_i=a$ and $V=\sum_i z_i A_i$.
+There must be a unique $i$ with $A_i>a/2$. Putting $A=A_i$, we have
+$V\le z_i A+(1-z_i)(a-A)$, hence $z_i>1/2$ and
+\[
+ V-a/2\le(z_i-1/2)(2A-a),\qquad 1/4-J\ge(z_i-1/2)^2.
+\]
+For the latter bound, in the bipartition the side containing $i$ has mass
+at least $z_i$. Thus $J\le z_i(1-z_i)$.
+It suffices for \eqref{squeeze} that $K\ge(2A-a)^2$.
+In checking this condition we may delete all edges not incident to $i$,
+since doing so decreases $K$ and increases $2A-a$.
+
+If the degree of $i$ is one, the claim follows from
+$(m_i+m_j)^2-4m_i m_j=(m_i-m_j)^2$.
+If the degree is two, put $d=m_i$, so that on the two edges
+$a=A+2d$, $U=dA$ and $A>2d$.
+When $A\le u$,
+\[
+ K\ge A(A+2d)-4dA=A(A-2d)\ge(A-2d)^2 .
+\]
+The only outstanding case is \eqref{u} with neighbors $1,2$ and $A=s$.
+Here $d\le c$. Write $r=T/W$. Since $s>2r$,
+\[
+ s-u=(\beta-c)(1-2r/s)
+   \le\frac{(s-2c)(s-2r)}{s+2c}
+   \le\frac{(s-2d)(s-2r)}{s+2d}.
+\]
+It follows that $K\ge u(s+2d)-4ds\ge2r(s-2d)$.
+This itself proves \eqref{squeeze}, since
+$V-a/2\le(2A-a)/2\le(s-2d)/2$ for the original paths.
+\end{proof}
+
+\section{Proof of the upper bound}\label{assembly}
+
+Take a sequence of graphs along which the normalized expectations
+approach their upper limit. For fixed $\epsilon$ extract a subsequence
+as in Section~\ref{geometry}. If $W=0$ we are done. Otherwise take $u=s$
+unless we use \eqref{u}. In Lemma~\ref{residual} choose
+\[
+ A=W\left(\frac{WT}{2}+\frac{W^2u}{4}\right),
+ \qquad B=\frac{W^3}{4}(s-u)s .
+\]
+When $B>0$, designate the pair $1,2$ as special. Then $\beta>0$ and
+$s>1/2$. When $B=0$ there is no special term, and terms multiplied by
+$s-u$ below are interpreted as zero.
+By Lemmas~\ref{residual} and \ref{paths},
+\[
+  \limsup_N D_h\le9\sqrt\epsilon+WT^2/4.
+\]
+On a marked edge between groups $i,j$, Lemma~\ref{current} gives
+\[
+ (1-h_e)I_e\le c_e\cut_e(t)
+ \left[A(m_i+m_j)\ell(P(t))+B\ind_{\{ij\text{ special}\}}\right].
+\]
+This holds also for negative $I_e$. Using Lemma~\ref{partial} and
+Proposition~\ref{loss} proves
+\begin{equation}\label{finalbound}
+ \limsup_N \E C\le9\sqrt\epsilon+
+ \frac W4\left[T^2+(2WT+W^2u)H((1-Z)/2)+W^2(s-u)sQ_*\right].
+\end{equation}
+The numerical lemma below shows that the second term is at most
+$1/16$ for one of the specified choices. All constants here are
+independent of $\epsilon$. Letting $\epsilon\downarrow0$ proves
+Theorem~\ref{main}. \hfill$\square$
+
+\begin{lem}\label{num}
+Assume $0<W\le1$, $\alpha\ge\beta\ge c\ge0$,
+$s=\alpha+\beta$, $s+c\le1$ and
+$\alpha^2+\beta^2+c^2\le Z\le1$.
+If $Z\ge1/2$, or $W\le17/20$, or $s\le7/10$, choose $u=s$.
+Otherwise use \eqref{u}. Then
+\begin{equation}\label{numineq}
+ 4W\left[T^2+(2WT+W^2u)H((1-Z)/2)
+             +W^2(s-u)sQ_*\right]\le1 .
+\end{equation}
+\end{lem}
+
+\section{Structure near the maximum}\label{stable}
+
+\begin{prop}\label{near}
+If $T_{\bd}(G)/N^4\to1/16$, then all but $o(N)$ vertices are leaves.
+There is an edge $h_1h_2$ with both endpoint degrees $N/2+o(N)$,
+and for all sufficiently large $N$ this edge is a bridge.
+\end{prop}
+\begin{proof}
+First suppose along a subsequence $W_N\to W$. We have $W>0$.
+Take thresholds $\epsilon\downarrow0$, applying \eqref{finalbound} on a
+further subsequence separately for each threshold. The left side of
+\eqref{numineq} must tend to one. We claim this forces
+\[
+  W=1,\qquad \alpha,\beta\longrightarrow\tfrac12,\qquad
+  Z\longrightarrow\tfrac12 .
+\]
+Indeed, pass to limits of the bounded parameters on any one of the
+closed regions used in the proof of Lemma~\ref{num}, allowing boundaries.
+When $Z\ge1/2$, equality in
+$(1-T)(1+3T^2)\le1$ requires $T=0$, and then
+$4sH((1-Z)/2)=1$ requires $s=1$, $Z=1/2$.
+The two rectangles in the appendix have strict inequality by the
+certificate. In the remaining region, equality forces $r=T/W=0$ by
+concavity of $P_1$ and strict positivity at $3/17$. At $r=0$ the same
+certificate requires $s=1$. Then
+$1/2\ge Z\ge\alpha^2+\beta^2\ge1/2$. This proves the claim, including
+the limits of both largest masses.
+
+In particular $W_N\to1$, which implies that the number of nonleaves
+is $o(N)$. Suppose on a subsequence $d_xd_y/N^2\le b<1/4$ on every edge.
+Since $W=1$, \eqref{budget} and the complement estimate in
+Section~\ref{path} give $p_i=m_i$.
+On a marked edge between groups $i,j$,
+\[
+ \limsup_N r_e\le\min(b,m_i m_j)\le\tfrac12\sqrt b\,(m_i+m_j).
+\]
+Use Lemma~\ref{residual} with $A=\sqrt b/2$, $B=0$. Its proof gives
+$\limsup D_h\le9\sqrt\epsilon$, since each marked $h_e r_e$ tends to zero.
+As in \eqref{finalbound}, this yields
+$1/16\le9\sqrt\epsilon+A H((1-Z)/2)$. Sending $\epsilon$ to zero gives
+$1/16\le A/4$, a contradiction.
+
+Thus take $h_1h_2$ maximizing the degree product.
+The disjointness of their leaf neighborhoods implies
+$d_{h_1}+d_{h_2}\le N+o(N)$, so both degrees are $N/2+o(N)$.
+Every other degree is $o(N)$ uniformly. If the graph remained connected
+upon deletion of $h_1h_2$, a shortest path there between any two vertices
+would have sum of original degrees at most $3N+2$. Each edge on it has
+an endpoint of degree $o(N)$. By \eqref{scale} the sum of its edge
+resistances is $o(1)$ uniformly, contradicting $\E C\le D$ and the
+hypothesis.
+\end{proof}
+
+From now on take graphs with the structure of Proposition~\ref{near}.
+Set $n=N/2$, possibly a half-integer. Deleting the bridge $h_1h_2$
+gives sides $V_i$ containing $h_i$. Write
+\[
+ n_i=|V_i|\sim n,\qquad d_i=d_{h_i}\sim n,\qquad
+ S_i=\sum_{x\in V_i}d_x^{-1}\sim n,\qquad t_i=n_i-d_i.
+\]
+Let $k_i$ count nonhub vertices of degree at least two on side $i$ and put
+\[
+ r=t_1+t_2+k_1+k_2=o(n).
+\]
+Thus $r=0$ exactly for a double star. We call the neighbors of $h_i$
+that have degree one the pendant leaves, and the other nonhub vertices
+on that side exceptional. There are at most $t_i+k_i$ exceptional
+vertices. We always use $j=3-i$ for the opposite side.
+
+\paragraph{Time units for the rest of the proof.}
+We now use coalescing walks with jump rates $q(x,y)=1/d_y$ on edges.
+At a jump to an occupied vertex the particles coalesce instantly.
+With one particle initially on each vertex, the mean time to a single
+particle in these units is
+\[
+ A(G)=T_{\bd}(G)/N .
+\]
+Indeed the total arrow rate is $N$, and the reversed copying arrows up
+to any deterministic time have the same law as the walk arrows.
+All colors were initially distinct. Inclusion of occupied sets is
+preserved in the common arrow construction, so $A(G)$ bounds every
+expected coalescence time from a subset.
+
+On each side suppress bridge jumps, retaining the original degrees.
+These are the \emph{isolated} walks. Write $Q_i$ for their generator,
+and define
+\[
+ \gamma_i=\frac1{d_j},\qquad \lambda_i=\frac1{d_1d_2 S_i},\qquad
+ d=\frac1{\lambda_1+\lambda_2}
+      =\frac{d_1d_2 S_1S_2}{S_1+S_2}\sim\frac{n^3}2,\qquad
+ w_i=d\lambda_i\longrightarrow\frac12.
+\]
+Here $\gamma_i$ is the jump rate across the bridge at $h_i$ and
+$\lambda_i$ is its stationary average on that side. Let $H_i(x)$ be the
+mean isolated time to hit $h_i$ from $x$, and $H_*=\max_{i,x}H_i(x)$.
+Then
+\begin{equation}\label{poisson}
+ Q_i(\lambda_i H_i)=\gamma_i\ind_{\{h_i\}}-\lambda_i.
+\end{equation}
+This holds off $h_i$ by the hitting-time equation, hence everywhere by
+stationarity.
+
+\section{The cost of departures from the two stars}\label{isolated}
+
+Run the isolated systems independently on both sides, starting with
+any occupied sets. Call their coalescence times $C_i$, setting $C_i=0$
+for an empty side. Let a singleton keep walking and an empty side stay
+empty. Write $M=\max(C_1,C_2)$. On each side let $f_i$ indicate an
+occupied hub, $K_i$ count all its particles and $L_i$ count its occupied
+pendant leaves. In this section the same letters with a time argument
+denote the corresponding processes.
+
+\begin{lem}\label{internal}
+With $J=n^2+nr^2=o(n^3)$ we have
+\[
+  H_*=O(n+nr^2),\qquad \sup\E M=O(J).
+\]
+If $r$ remains bounded, uniformly over the initial occupied sets,
+\[
+ \E C_i\le n^2+o(n^2),\qquad
+ b_i\le n^2/2+o(n^2),
+\]
+where $b_i$ is the largest isolated mean meeting time of two walks
+on side $i$.
+\end{lem}
+\begin{proof}
+For the unnormalized reversible weights $1/d_x$ each edge $xy$ has
+resistance $d_xd_y$. Let $R_i^\circ$ denote the resulting isolated
+effective resistance. Within the hub and pendant leaves its diameter is
+$O(n)$. On a shortest path from an exceptional vertex to the hub,
+the sum of the degrees of the nonhub vertices is $O(r)$, since their
+neighbors are all exceptional vertices or the hub and each neighbor can
+meet the path at most three times. Thus the series bound gives resistance
+$O(nr+r^2)$ to the hub. Its hitting time is unchanged upon retaining
+just that component of exceptional vertices and the hub, with original
+rates. Their total reversible weight is $O(r)$, so by the commute identity
+the mean hitting time is $O(nr^2)$. From a pendant leaf it is $d_i$.
+
+We use the bound of Loevseth~\cite[Theorem~1.3]{L} for a finite
+irreducible reversible continuous-time chain. Its mean coalescence time
+from full occupancy is at most 50 times Kemeny's constant.
+Here that constant is
+\[
+ \frac1{2S_i}\sum_{x,y\in V_i}
+    \frac{R_i^\circ(x,y)}{d_xd_y}=O(n^2+nr^2)
+\]
+by the commute identity averaged over the two independent stationary
+points. Indeed the probability that at least one is exceptional is $O(r/n)$.
+Inclusion and $M\le C_1+C_2$ give the claimed bound.
+
+Now assume bounded $r$. Fix a side, omit the subscript $i$ on the
+processes and consider an interval until the next merger, starting with
+$k\ge2$ particles. Write $\sigma$ for its length, $U$ for the number of
+occupied exceptional vertices, $B$ for the number of occupied neighbors
+of the hub on this side and $q_h$ for the sum of its internal outgoing
+rates. We use integrals over $[0,\sigma)$. Then
+\begin{equation}\label{hubformula}
+ \calG_0 f=(1-f) B/d_i-f q_h,\qquad
+ q_h\sim n,\qquad \E\int f L\dd t\le1,
+\end{equation}
+where $\calG_0$ is the isolated generator. The last inequality counts
+collisions of a hub particle jumping onto an occupied pendant leaf.
+When $k$ exceeds twice the bound on $r+1$, $L\ge k/2$, whence
+$\E\int f\dd t\le2/k$. Integrating the hub equation and using $B\ge L$
+gives $\E\sigma=O(n^2/k^2)$ uniformly for these $k$.
+
+For fixed $k\ge2$, $\E\sigma=O(n^2)$ by the preceding general bound.
+Then \eqref{hubformula} and $B\le k$ give $\E\int f\dd t=O(1)$.
+Also $\E\int U\dd t=O(n)$. Indeed at most $k$ particles start in
+the exceptional part and new visits arrive from the hub at rate
+$O(1)f$. For each visit the expected time before hitting the hub,
+truncated at the first collision, is bounded by $H_*=O(n)$.
+For the product $fU$ we have
+\[
+ \calG_0(fU)\le kU/d_i-q_h fU.
+\]
+With $f=1$, every departure empties the hub and no other jump increases
+the product. With $f=0$, a jump onto the hub leaves at most $U$ particles
+in the exceptional part. Thus $\E\int fU\dd t=O(1/n)$.
+Since $f(k-1)=f(L+U)$ before the merger,
+\[
+ (k-1)\E\int f\dd t\le1+o(1).
+\]
+Now $(1-f)B\ge k-k f-U$ and \eqref{hubformula} give
+\[
+ \E\sigma\le(1+o(1))\frac{n^2}{k(k-1)}
+\]
+uniformly over starting locations for each fixed $k$. This gives the
+bound on $b_i$. Sum the estimates using the Markov property at successive
+mergers. The tail above any sufficiently large fixed $k_0$ is $O(n^2/k_0)$,
+and $\sum_{k\ge2}1/[k(k-1)]=1$. This proves the bound on $\E C_i$.
+\end{proof}
+
+Define the cumulative rate of potential bridge moves on the isolated
+paths up to $M$ by
+\[
+  \Gamma(t)=\int_0^{t\wedge M}\sum_i\gamma_i f_i(u)\dd u,\qquad
+  p=\sup \E\Gamma(M).
+\]
+The supremum is over all initial occupied subsets on the two sides.
+
+\begin{lem}\label{occlem}
+We have $p=o(1)$ and $\sup\E\Gamma(M)^2\le2p^2$.
+For bounded $r$, $p=O(\log n/n)$.
+\end{lem}
+\begin{proof}
+Again fix a side and omit subscripts on the processes. Let $m\sim n$
+be the number of pendant leaves there, and set
+\[
+ U=\E\int_0^M f\dd t,\qquad V=\E\int_0^M L\dd t,\qquad
+ Z_2=\E\int_0^M L^2\dd t .
+\]
+The expected number of collisions at pendant leaves gives
+$\E\int_0^M fL\dd t\le n_i$. The process $L$ rises at rate $f(m-L)$
+and falls at rate $L/d_i$. Applying the generator to $L,L^2$ yields
+\[
+ mU\le m+n_i+V/d_i,\qquad
+ 2 Z_2/d_i\le m^2+2mn_i+mU+V/d_i.
+\]
+Thus $Z_2=O(n^3+V)$ and $V^2\le(\E M) Z_2$, so
+\[
+ U=O\left(1+\sqrt{\E M/n}+\E M/n^2\right)=o(n)
+\]
+by Lemma~\ref{internal}.
+
+For bounded $r$, put $\mathcal H_k=\sum_{j=1}^k 1/j$ including
+$\mathcal H_0=0$. Each merger decreases $\mathcal H_K$ by $1/K$.
+Consequently $\E\int_0^M fL/K\dd t\le\mathcal H_{n_i}$, with the
+integrand zero when $K=0$. This controls the integral of $f$ where
+$L\ge1$ since $K\le L+O(1)$. Also
+\[
+ \calG_0\ind_{\{L\ge1\}}
+   =m f\ind_{\{L=0\}}-\ind_{\{L=1\}}/d_i,
+\]
+giving $\E\int_0^M f\ind_{\{L=0\}}\dd t=O(1)$.
+Since $\gamma_i=O(1/n)$ this proves both estimates for $p$.
+Finally $M$ is the hitting time of $\{K_1\le1,K_2\le1\}$.
+At every $t<M$ the conditional expected remaining integrated rate is at
+most $p$. Integrating over the two ordered time variables in $\Gamma(M)^2$
+proves the second moment assertion.
+\end{proof}
+
+\subsection{Comparison with the full coalescent}
+
+\begin{lem}\label{fullbound}
+For graphs as in Proposition~\ref{near},
+\[
+ A(G)\le d+O(J).
+\]
+If $r$ remains bounded,
+\[
+ A(G)\le d+2n^2+o(n^2).
+\]
+\end{lem}
+\begin{proof}
+Write $D_+$ for the largest mean meeting time of an opposite pair
+in the full chain, $B_i$ for the largest from a pair on side $i$.
+For an opposite pair the first bridge jump occurs at a time $\theta$
+whose integrated rate has mean one. Applying \eqref{poisson} on the
+two isolated walks up to that jump yields
+\begin{equation}\label{firstcross}
+ \E\theta=d+O(H_*),\qquad D_+\le d+O(H_*)+\max_i B_i.
+\end{equation}
+In detail one may run isolated walks and stop when their integrated
+bridge rate exceeds a fresh mean-one exponential. The expected change in
+the sum of the two functions $\lambda_i H_i$ is then
+$1-\E\theta/d$ and has absolute value at most $H_*/d$.
+These stopping times have finite means by irreducibility on finite spaces.
+
+Starting on the same side $i$, stop at the first merger or bridge jump.
+The expected elapsed time is at most $b_i$. Applying the same equations
+to both walkers, the probability of a bridge jump before a merger is
+at most $2\lambda_i(b_i+H_*)$, by the integrated rate formula.
+Thus
+\[
+ B_i\le b_i+2\lambda_i(b_i+H_*)D_+ .
+\]
+Since $J=o(d)$, Lemma~\ref{internal} gives $D_+\le d+O(J)$ and
+$B_i=O(J)$. When $r$ remains bounded, $H_*=O(n)$, $2\lambda_i d\to1$,
+and the sharper bound on $b_i$ gives
+\[
+ B_i\le n^2+o(n^2),\qquad D_+\le d+n^2+o(n^2).
+\]
+
+Start now with full occupancy and run the isolated processes together
+with independent bridge clocks. Let $p'\le p$ be the probability of a
+bridge move before $M$. A first-step bound, restarting from the resulting
+configuration at that move or at $M$ if no move occurs, gives
+\[
+ A(G)\le \E M+(1-p')D_++p'A(G).
+\]
+Using $p=o(1)$ proves the first assertion. Likewise the maximum expected
+remaining duration when all particles are on one side is
+$O(J)+pA(G)=o(d)$, since without an early bridge move the system is
+then finished at $M$.
+
+Assume $r$ bounded. The cost of the early moves that empty their
+side is much smaller than $A(G)$. Their probability as the first move is
+\begin{align*}
+ P_*&=\E\sum_i\int_{C_i}^M e^{-\Gamma(t)}\gamma_i f_i(t)\dd t\\
+ &=\sum_i\lambda_i\E(M-C_i)+O(H_*/d+p^2).
+\end{align*}
+Indeed removing the exponential costs at most $\E\Gamma(M)^2$.
+Each singleton after $C_i$ satisfies \eqref{poisson} up to $M$.
+This gives $P_*=O(1/n)$ with error $o(1/n)$ in the displayed formula.
+Separating these moves in the preceding bound gives
+\[
+ A(G)\le \E M+(1-p')D_++(p'-P_*)A(G)+P_*o(d).
+\]
+Use $A(G)\le d+O(n^2)$ and the sharper bound on $D_+$ to get
+\begin{align*}
+ A(G)&\le d+n^2+\E M-dP_*+o(n^2)\\
+ & =d+n^2+\sum_i w_i\E C_i+o(n^2)\le d+2n^2+o(n^2)
+\end{align*}
+by Lemma~\ref{internal}. This completes the proof.
+\end{proof}
+
+For the pure double star $G(n_1,n_2)$ write
+\[
+ S(a)=a-1+1/a,\qquad
+ d^0(n_1,n_2)=\frac{n_1n_2 S(n_1)S(n_2)}{S(n_1)+S(n_2)}.
+\]
+There is an absolute $c>0$ such that throughout our sequences, eventually
+\begin{equation}\label{penalty}
+ d\le d^0(n_1,n_2)-c r n^2\le d^0_{\rm bal}-c r n^2 ,
+\end{equation}
+where the last value uses the balanced sizes. Indeed
+$d_i=n_i-t_i$ and
+$S_i\le S(n_i)-k_i/2+O(t_i/n^2)$.
+The four partial derivatives of $d$ as a function of $d_1,d_2,S_1,S_2$
+are all bounded above and below by positive multiples of $n^2$
+throughout the interpolation. This proves the first inequality.
+For the second, $d^0(n(1+u),n(1-u))/n^3$ is smooth and even in $u$
+near $(u,1/n)=(0,0)$ and has limit $(1-u^2)^2/2$ at $1/n=0$.
+Its second derivative in $u$ is therefore strictly negative near zero.
+
+We will see in Section~\ref{pure} that
+$A(G_{\rm bal})=d^0_{\rm bal}+2n^2+o(n^2)$.
+Consequently any sequence of exact maximizers must eventually consist
+of pure double stars. To check this take an alleged contrary subsequence
+with $r\ge1$. Proposition~\ref{near} applies by Theorem~\ref{main}.
+If $r\to\infty$ on a further subsequence then $J=o(rn^2)$, so the first
+bound of Lemma~\ref{fullbound} and \eqref{penalty} give a contradiction.
+For bounded $r\ge1$ the second bound gives the contradiction instead.
+We still need enough precision to decide the two sizes.
+
+\section{Choosing the two sizes}\label{pure}
+
+Here $G=G(a_1,a_2)$, where $a_i=n_i=d_i\sim n=N/2$. We continue
+to write $d=d^0(a_1,a_2)$ and $w_i=d\lambda_i$.
+Let $D$ now denote the mean meeting time of a pair started at leaves
+in opposite stars. The precise approximation needed below is
+\begin{equation}\label{third}
+ A(G)=D+\sum_i w_i F_{a_i}(a_i,1)+n C_*+o(n),
+\end{equation}
+where $F_a$ is the isolated coalescence mean defined below and $C_*$
+is a single finite constant for all sequences $a_i/n\to1$.
+To see why this precision is needed, changing each size by one near
+balance can change $D$ by only order $n$.
+
+\subsection{Pair times}
+
+Write $U_i$ for the opposite pair time with the hub occupied on side $i$
+and a leaf occupied on side $j$, $V$ for the opposite hub pair time
+and $E_i$ for the time from the hub and one leaf on the same side $i$.
+The time from two distinct leaves on the same side is $a_i/2+E_i$.
+With $t=1/n$, $c_i=a_i/n$ define
+\[
+ D'=D/n^3,\qquad \Delta_i=(U_i-D)/n,\qquad
+ \Delta=(V-D)/n,\qquad E'_i=E_i/n^2.
+\]
+First-step equations for the four types of starts give
+\begin{align*}
+ 0&=1+\sum_i\Delta_i/c_i,\\
+ (c_i-t+2t^2/c_j)\Delta_i
+   &=t^2+(t^2\Delta+tE'_j-D')/c_j,\\
+ \big(c_1+c_2-2t+t^2(c_1^{-1}+c_2^{-1})\big)\Delta
+   &=t^2+(c_1-t)\Delta_2+(c_2-t)\Delta_1
+                 -(c_1^{-1}+c_2^{-1})D',\\
+ (1+t/c_i+t/c_j)E'_i
+   &=t^2+c_i^2/2-tc_i+(D'+t^2\Delta_j)/c_j .
+\end{align*}
+For example, from $U_i$ the jumps to states with means $D,V,E_j$
+have rates $a_i-1,1/a_j,1/a_j$. From $E_i$ one may jump to two
+distinct leaves at rate $a_i-2$ or to the state with mean $U_j$
+at rate $1/a_j$. The remaining jumps cause immediate merger.
+
+At $t=0$ the equations uniquely determine
+$D'=(c_1c_2)^2/(c_1+c_2)$, $\Delta_i=-D'/(c_1c_2)$, then
+$\Delta$ and $E'_i$. Thus all solutions are smooth rational functions
+near $(c_1,c_2,t)=(1,1,0)$. There $E'_i=1,\ \Delta=-1$.
+For $c_1=c_2=1$ the first equation gives $\Delta_i=-1/2$, and the
+others give
+\begin{equation}\label{pairseries}
+ D'=\tfrac12+\tfrac12t-\tfrac32t^2+O(t^3).
+\end{equation}
+This also follows from the balanced pair formula
+of Iwamasa and Masuda~\cite{IM}, see \cite[Lemma~2.6]{S}.
+Since $d/n^3$ has the same value as $D'$ at $t=0$ for every $c_i$,
+and equals $(1-t+t^2)/2$ for $c_1=c_2=1$, it follows that
+\begin{equation}\label{opp}
+ D=d+n^2+o(n^2),\qquad \max_i |U_i-D|+|V-D|=O(n)
+\end{equation}
+along all our sequences.
+
+\subsection{The isolated stars}
+
+For an isolated star on $a$ vertices, let $F_a(k,f)$ be the mean
+time to reach one particle from count $k$ with hub flag $f$.
+Then $F_a(1,f)=0$, and for $2\le k\le a$,
+\begin{equation}\label{isolatedF}
+ F_a(k,f)=\frac a{a+1}
+  \left[(a^2-a)(1-1/k)+\mathcal H_k\right]-\frac{a f}{k}.
+\end{equation}
+Indeed, with hub vacant the rate of occupying it is $k/a$.
+With hub occupied the rates of jumping to an empty leaf, colliding
+at a leaf and colliding at the hub are respectively
+$a-k,k-1,(k-1)/a$. Thus $F_a(k,1)=F_a(k,0)-a/k$,
+defining $F_a(a,0)$ by this relation. Substitution gives
+\[
+ F_a(k,0)-F_a(k-1,0)=
+ \frac a{a+1}\left[\frac{a^2-a}{k(k-1)}
+                  +\frac1k+\ind_{\{k=2\}}\right],
+\]
+which proves \eqref{isolatedF}. In particular
+$F_a(a,1)=a^2-3a+O(\log a)$.
+
+We record facts about the isolated count process $K$ from full occupancy
+with hub flag $f$. Write $\tau_k$ for its first time at $k$ particles.
+For $k\ge2$ its hub occupation time at that level is exponential with rate
+$\mu_k=(k-1)(1+1/a)$, since the total merger rate is $\mu_k f$.
+Each merger leaves the hub occupied with probability $1/(a+1)$.
+Also, uniformly for $2\le k\le a$,
+\begin{equation}\label{tailtimes}
+ \E(\tau_{k-1}-\tau_k)=O(n^2/k^2),\qquad
+ \E\tau_{k-1}^2=O(n^4/k^2).
+\end{equation}
+The first bound follows from the difference equation or
+\eqref{hubformula}. Summing gives $\E\tau_{k-1}=O(n^2/k)$ uniformly
+also from arbitrary starts with count at least $k$. The second moment
+bound follows by integrating the conditional remaining mean.
+
+\enlargethispage{\baselineskip}
+For fixed counts $k\ge2$ the holding times divided by $n^2$ converge
+jointly to independent exponentials of rates $k(k-1)$.
+To check this, at each entry to the occupied hub state at level $k$,
+the probability of a merger before the next return to vacancy is
+$\mu_k/(a-k+\mu_k)$. Starting with vacancy, the total time spent in
+vacancy is an exponential of rate
+\[
+ \frac{k}{a}\frac{\mu_k}{a-k+\mu_k}
+\]
+by summing geometrically many exponential times. From an occupied hub a merger precedes the first vacancy with probability
+$O_k(1/n)$. Otherwise the same vacancy law applies by the Markov property.
+After division by $n^2$ the occupied time tends to zero and the vacancy
+time has the claimed limit uniformly in the initial flag. The strong
+Markov property at successive count changes gives joint convergence.
+Truncate the larger counts using \eqref{tailtimes}. Thus for every finite
+list of levels the entrance times $\tau_k/n^2$ converge jointly to those
+of the pure death chain $Z$ from infinity with rates $k(k-1)$, defined
+by independent exponential holding times and entrance time at $k$ equal
+to the sum of those holding times at all larger levels. State 1 is
+absorbing.
+
+\subsection{The correction for early bridge moves}
+
+For any occupied configuration $X$ let $A(X)$ be its true expected
+remaining duration in the full graph. On configurations meeting both
+sides consider the test function
+\[
+ U(X)=D+\sum_i w_i
+   \big[F_{a_i}(K_i,f_i)-a_i f_i\ind_{\{K_i=1\}}\big].
+\]
+On a configuration occupying only one side set $U(X)=A(X)$.
+Here $K_i,f_i$ refer to the current configuration. Stop the full process,
+initially fully occupied, at the first time $\sigma$ when either one
+side empties or both sides have singletons. Write $B_i X$ for the
+configuration after a move from the occupied hub on side $i$ to the
+hub on side $j$.
+
+Up to this stopping time the full generator satisfies
+\begin{align}
+ 1+\calG U(X)&=-\sum_i w_i f_i\ind_{\{K_i=2\}}
+       +\sum_{i:f_i=1}\frac{n^2}{a_j}\,R_i(X),\label{residgen}\\
+ R_i(X)&=\frac{U(B_iX)-U(X)+d\ind_{\{K_i=1\}}}{n^2}.
+ \label{defR}
+\end{align}
+Indeed the isolated generator applied to the $F$ terms gives $-w_i$
+when $K_i\ge2$. On a singleton it acts on $-w_i a_i f_i$ to give
+$d f_i/a_j-w_i$, by \eqref{poisson}. When $K_i=2$, the transition to
+a singleton with occupied hub has rate $f_i/a_i$ and contributes the
+first term of \eqref{residgen}.
+
+First consider an arbitrary state with only one star occupied, say
+side $j$ with count $l$. We have
+\begin{equation}\label{oneside}
+ \frac{A(X)}{n^2}=O(1+\log l),\qquad
+ \frac{A(X)}{n^2}\longrightarrow g(l)+\tfrac12\mathcal H_{l-1}
+         \quad\text{for fixed }l,\qquad
+ g(l)=1-\frac1l .
+\end{equation}
+Indeed, up to isolated coalescence the integrated bridge rate has
+expectation
+\[
+ \frac1{a_i}\sum_{s=2}^l\frac1{(s-1)(1+1/a_j)}
+\]
+by the hub occupation formula, and second moment $O_l(n^{-2})$ for
+fixed $l$. Thus this expectation bounds the probability of an early
+bridge move and differs from it by $O_l(n^{-2})$ for fixed $l$.
+If there is such a move both sides become occupied, with mean remaining
+duration between $D-O(n)$ by inclusion and \eqref{opp}, and
+$d+O(n^2)$ by Lemma~\ref{fullbound}. The expected isolated duration lost
+on the event of an early move is bounded by the probability of the event
+times $\max F_{a_j}=O(n^2)$ using the Markov property before the jump.
+This proves \eqref{oneside}, since $d/n^3\to1/2$.
+
+Let $k=K_i,l=K_j$. For $f_i=1$, \eqref{isolatedF} and \eqref{oneside}
+give uniform bounds
+\begin{equation}\label{Rbound}
+ |R_i|\le
+ \begin{cases}
+  C(k^{-2}+l^{-2}),& k\ge2,\\
+  C(1+\log l),& k=1,\ l\ge2 .
+ \end{cases}
+\end{equation}
+For $k\ge2$, the donor loses one particle and becomes vacant at its
+hub. The recipient gains one particle only when its hub is vacant.
+The changes in \eqref{isolatedF} are $O(n^2/k^2+n/k)$ on the donor
+side and $O(n^2/l^2+n/l)$ on the recipient side, with the singleton
+terms covered by the same bounds. If $k,l$ are fixed and $f_j=0$,
+\begin{equation}\label{Rlimit}
+ R_i\longrightarrow R(k,l)=
+ \begin{cases}
+ -\dfrac1{2k(k-1)}+\dfrac1{2l(l+1)}, & k\ge2,\\[4pt]
+ g(l+1)+\tfrac12\mathcal H_l-1-\tfrac12g(l),
+                           & k=1,\ l\ge2 .
+ \end{cases}
+\end{equation}
+In the last line the term $-1$ is from $(d-D)/n^2$.
+
+We may now evaluate the integrated generator on the \emph{isolated}
+trajectories up to $M$, at error $o(n)$. To justify this, its absolute
+integral there has expectation $O(n\log^2 n)$ by Lemma~\ref{occlem},
+\eqref{residgen} and \eqref{Rbound}, uniformly from any two occupied sides.
+Before the first bridge move the trajectories agree, and the probability
+of such a move before $M$ is $O(\log n/n)$ uniformly. Restarting at each
+bridge move therefore gives the same order bound up to $\sigma$ on
+the full trajectories by a geometric sum. The two expected integrals
+differ by $O(\log^3 n)$ by restarting both at the first such move.
+
+The terminal mismatch has expectation $o(n)$ in absolute value.
+Indeed it is zero when one side is empty. With two singletons it is
+$O(n)$ by \eqref{opp} and vanishes if both are on leaves.
+Except on an event of probability $O(\log n/n)$, the terminal state
+is that of the isolated systems at $M$. The singleton of each isolated
+star is at its hub at the last merger with probability $1/(a_i+1)$.
+At the other star's independent coalescence time, if later, it can also
+occupy its hub by a subsequent visit. Starting at a leaf the probability
+of hub occupation at any specified time is at most
+$1/(a_i(a_i-1)+1)$ by the two-state equation.
+This proves the assertion without conditioning on which star finishes
+last.
+
+By the stopped generator identity, and dropping the first term of
+\eqref{residgen} whose integral is $O(\log n)$ in expectation, we get
+\begin{equation}\label{integral}
+ \frac{A(G)-D-\sum_i w_i F_{a_i}(a_i,1)}{n}
+  =\sum_i\frac{n}{a_j}\E\int_0^M f_i(t)R_i(X(t))\dd t+o(1).
+\end{equation}
+The integrals on the right are now for the independent isolated systems.
+We use the convention $f_i R_i=0$ when $f_i=0$.
+
+\subsection{A common limit for the correction}
+
+Let $Z_1,Z_2$ be independent copies of the pure death chain above.
+For fixed $k,l\ge1$ other than $(1,1)$, we claim that
+\begin{equation}\label{fixed}
+ \E\int_0^M f_i\ind_{\{K_i=k,K_j=l\}}\dd t
+   \longrightarrow k\,\E\int_0^\infty
+            \ind_{\{Z_i(u)=k,Z_j(u)=l\}}\dd u .
+\end{equation}
+First the expectation with the hub flag omitted and divided by $n^2$
+converges to the expected overlap duration on the right without the
+factor $k$. Indeed the overlap is a continuous function of the finitely
+many entrance times into and out of these levels (use infinite exit
+time at level one), and \eqref{tailtimes} gives uniform integrability.
+
+To insert the hub flag, apply the isolated generator to
+$f_i\ind_{\{K_i=k,K_j=l\}}$. The contribution from side $i$ at counts
+$k,l$ is
+\[
+ \frac{k}{a_i}-\left(a_i-1+\frac{2k-1}{a_i}\right)f_i.
+\]
+There can also be entry with hub occupied from count $k+1$, but at most
+one such entry occurs. The indicator for side $j$ changes at most twice.
+Thus integrating the generator in expectation introduces an additive
+$O(1)$ error before division by the displayed coefficient of $f_i$.
+Since that coefficient is asymptotic to $n$, this proves \eqref{fixed}.
+
+Simultaneous hub occupations can be neglected. At deterministic time
+$t$, the chance of hub occupation in one isolated process is bounded by
+$e^{-(a-1)t}+1/(a-1)$, using arrival rate at most one and departure
+rate $a-1$. Split $\{t<M\}$ according to which of the two counts is at
+least two, allowing overlap. Independence and the hub occupation formula
+before coalescence then yield
+\[
+ \E\int_0^M f_i f_j\dd t=O(\log n/n).
+\]
+In particular even multiplication by the uniform $O(\log n)$ bound on
+$R_i$ gives $o(1)$.
+
+We give details controlling all larger counts in \eqref{integral}.
+For one isolated star started full we have
+\begin{equation}\label{recip}
+ \E\frac1{K(t)}\le C(1/n+t/n^2).
+\end{equation}
+Indeed \eqref{isolatedF} gives
+$F_a(a,1)-F_a(k,f)\ge c n^2/k-Cn$ for every feasible state, with
+absolute $c>0$. The expected difference at time $t$ is at most $t$
+by the stopped generator equation. Also
+\[
+ \E\int_{\tau_k}^{\tau_{k-1}} t f(t)\dd t\le C n^2/k^2\qquad(k\ge2)
+\]
+by Cauchy--Schwarz, \eqref{tailtimes} and the second moment of the
+exponential hub occupation time. Consequently for $k_0\ge2$,
+\begin{align*}
+ \E\int_0^M f_i\ind_{\{K_i>k_0\}} |R_i|\dd t
+ &\le C\sum_{k>k_0}^{a_i}
+       \left(\frac1{k^3}+\frac1{nk}+\frac1{k^2}\right).
+\end{align*}
+Here we used independence, \eqref{recip} and $1/K_j^2\le1/K_j$
+for the second summand of the first case in \eqref{Rbound}.
+
+Finally fix $1\le k\le k_0$ and take $l_0\ge2$. Conditional on the
+entrance time $s$ at count $k$ on side $i$ and its state at that time,
+the chance of still being at this count with occupied hub at time $t\ge s$
+is bounded by $e^{-(a_i-1)(t-s)}+C_k/n^2$. Within this count the arrival
+rate is at most $k/a_i$ and departures or count changes remove the flag
+at rate at least $a_i-1$. Condition also on the independent path on side $j$.
+By \eqref{tailtimes} and \eqref{Rbound},
+\[
+ \E\int_0^M f_i\ind_{\{K_i=k,K_j>l_0\}}|R_i|\dd t
+ \le C\frac{\log n}{n}
+       +C_k\sum_{l>l_0}\frac{1+\log l}{l^2}.
+\]
+Thus we may truncate first the donor count and then the recipient count
+with arbitrarily small limiting error. By \eqref{fixed} and
+\eqref{Rlimit} this proves \eqref{third}, with the absolutely convergent
+constant
+\begin{equation}\label{limitconst}
+ C_*=2\sum_{\substack{k,l\ge1\\(k,l)\ne(1,1)}} kR(k,l)
+     \E\int_0^\infty\ind_{\{Z_1(u)=k,Z_2(u)=l\}}\dd u .
+\end{equation}
+The same tail bounds apply to absolute values, giving absolute
+convergence by finite truncation.
+
+\subsection{Balance}
+
+Put $\delta=(a_1-a_2)/2$, $\delta_0=0$ for even $N$ and
+$\delta_0=1/2$ for odd $N$. The function
+$D'=D/n^3$ is even and smooth in $u=\delta/n$ near $(u,t)=(0,0)$,
+and equals $(1-u^2)^2/2$ when $t=0$.
+Its second derivative in $u$ tends to $-2$ at the origin. Consequently
+for any sequences with $|\delta|>\delta_0$ and $\delta=o(n)$,
+\[
+ D-D_{\rm bal}=-(1+o(1))n(\delta^2-\delta_0^2).
+\]
+For the weighted sum of the $F$ terms, use
+$F_a(a,1)=a^2-3a+O(\log a)$. The weighted sum of the quadratic parts,
+divided by $n^2$, is again smooth and even in $u$ near $(0,0)$ since
+the $w_i$ are smooth rational functions there, interchanged by reflection.
+Hence its unscaled difference from balance is $O(\delta^2)$.
+The errors $O(\log n)$ and $o(n)$ in \eqref{third} are negligible since
+$\delta^2-\delta_0^2\ge1$ for any allowed strict imbalance.
+Therefore $A(G)<A(G_{\rm bal})$ eventually on every such sequence.
+
+At balance, \eqref{opp} and \eqref{third} give
+$A(G_{\rm bal})=d^0_{\rm bal}+2n^2+o(n^2)$ as used in \eqref{penalty}
+and the subsequent comparison. This proves eventual uniqueness.
+In fact \eqref{pairseries} and \eqref{third} give the more precise expansion
+\[
+ \max_G T_{\bd}(G)
+   =\frac{N^4}{16}+\frac{3N^3}{8}
+    +N^2\left(\frac{C_*}{2}-\frac94
+                         -\frac{\ind_{\{N\ {\rm odd}\}}}{8}\right)+o(N^2).
+\]
+This completes the proof of Theorem~\ref{exact}. \hfill$\square$
+
+\clearpage
+{\noindent\small\sffamily\bfseries\color{teal} PART II\quad WEAK LINKS AND DECORATED PATHS\par}
+\section{Two graph families}\label{companion}
+This part derives the barbell limit and the second terms on double stars.
+Theorem~\ref{weakest} treats arbitrary weakly coupled finite chains and
+Theorem~\ref{pathlim} covers a path with general terminal attachments.
+We reset the notation. Both graph conventions here use total rate \(N\),
+as in the star calculations at the end of Part I.
+
+On a finite set use independent Poisson arrows \(x\to y\) of rates \(q(x,y)\). A walker at \(x\) follows an arrow when it rings. Walks thus move independently until they meet and move together thereafter. Write \(C\) for the time until a single walker remains, starting with one at every vertex, and \(F(A)\) for its expected value starting from a nonempty set \(A\). Each arrow applies a map to the occupied set, so inclusion is preserved and \(F\) is increasing. In a finite irreducible chain these means are finite. For instance, a prescribed finite sequence of arrows along a rooted in-tree has positive probability of occurring within a unit interval and merges all walkers.
+
+On an undirected graph with \(N\) vertices and degrees \(d_x\), the two generators on edges are
+\[
+ q_{\mathrm{db}}(x,y)=1/d_x,\qquad q_{\mathrm{bd}}(x,y)=1/d_y.
+\]
+The voter convention is that \(x\) copies \(y\) when the arrow rings, with all labels initially different. Reversing the arrow times on a fixed time interval reverses the order of composition of the maps. Thus the continuous time to consensus has the law of \(C\). The total rate in each convention is \(N\), so the expected number of discrete updates to consensus is \(T=N\mathbb E C\).
+
+\begin{thm}\label{applications}
+For the all-distinct start, the following conclusions hold.
+\begin{itemize}
+\item For the barbell \(B_n\) with two \(n\)-cliques and \(n\) intervening path vertices, \(N=3n\). In the bd convention,
+\[
+  \lim_{n\to\infty} T_{\mathrm{bd}}(B_n)/N^3=2c_1/9,
+\]
+where \(c_1\) is the mean exit time from the unit square of standard planar Brownian motion started at its center. We prove convergence in law and all positive moments to the appropriate Brownian exit time.
+\item For the double star \(D_n\), two adjacent centers each having \(n\) pendant neighbors, \(N=2n+2\). With natural logarithms and Euler's constant \(\gamma_E\),
+\[
+\begin{aligned}
+T_{\mathrm{db}}(D_n)&=N^2/2+N\log N+(3/2+\gamma_E-\log 2)N+O(\log^2 N),\\
+T_{\mathrm{bd}}(D_n)&=N^4/16+3N^3/8+O(N^2\log^2 N).
+\end{aligned}
+\]
+\end{itemize}
+\end{thm}
+Schubr~\cite[Theorem 1.1]{S} obtained the two leading powers with remainders \(O(N\log N)\) and \(O(N^3\log N)\), respectively. The corrections here come from a general expansion about the meeting time of two walkers.
+
+The barbell constant and the questions about the next terms appear in the third edition of Schubr's preprint~\cite[pp. 14--15]{S}. The double-star calculation starts from his two-star coupling. The new estimate tracks the cost of a transfer that empties its source. For the barbell we justify the reflected Brownian picture suggested in that preprint by controlling the exceptional trajectories that cross a moving barrier during an excursion. Iwamasa and Masuda~\cite{IM} had already calculated pair meeting times on the double star. Loevseth~\cite[Theorem 8.1]{L} proves a leading-order limit for stars joined by a fixed graph under the death--birth convention. The extremal problem solved in Part I uses birth--death updating. Here the two-component result applies to both conventions.
+
+\section{A two-component expansion}\label{twocomp}
+
+Partition the state space into two nonempty parts \(V_1,V_2\). Assume the full chain and each internal chain \(L_i\) obtained by suppressing all outgoing arrows from \(V_i\) to the other part are irreducible. Denote by \(\lambda_i(x)\) the total rate of such outgoing arrows from \(x\in V_i\). If \(\pi_i\) is the stationary probability of \(L_i\), put
+\[
+  \ell_i=\pi_i\lambda_i,\qquad d=(\ell_1+\ell_2)^{-1},
+  \qquad L_i\phi_i=\lambda_i-\ell_i .
+\]
+The last equation has a solution unique up to an additive constant by finite-dimensional linear algebra.
+
+Run the two isolated full coalescing systems independently, with occupied sets \(A_i(t)\), coalescence times \(S_i\), and last locations \(Z_i\) at those times. After \(S_i\) the singleton continues walking. Set
+\[
+ M=\max(S_1,S_2),\quad a=\mathbb E S_1+\mathbb E S_2,\qquad
+ p=\mathbb E\int_0^M\sum_i\sum_{z\in A_i(t)}\lambda_i(z)\,dt .
+\]
+The quantity \(p\) is an expected count and need not be a probability. Write \(D(x_1,x_2)=F(\{x_1,x_2\})\) for the mean meeting time in the full chain.
+
+\begin{thm}\label{weakest}
+If \(p\le 1/8\), then uniformly over \(x_i\in V_i\),
+\begin{equation}\label{weak1}
+ \mathbb E C=D(x_1,x_2)
+ + d\sum_{i=1}^2\big[\ell_i\mathbb E S_i
+       +\mathbb E\phi_i(Z_i)-\phi_i(x_i)\big]
+ + O(pa+p^2d).
+\end{equation}
+The absolute error is at most \(13pa+28p^2d\). When exits from side \(i\) are all at a single vertex \(h_i\), one can take \(\phi_i(z)=\ell_i\mathbb E_z H_{h_i}\), with the hitting time computed in the isolated chain. The equation holds off \(h_i\) by the hitting-time equation, hence everywhere by stationarity.
+
+\end{thm}
+\begin{proof}
+Write \(T_0=\mathbb E C\), \(B=\max_{i,\varnothing\ne A\subseteq V_i}F(A)\) and \(D_-,D_+\) for the minimum and maximum of \(D\) over opposite starts. For a configuration \(A\) let \(A^{zu}\) be its image under the arrow \(z\to u\), and put
+\[
+  R(A)=\sum_{i=1}^2\sum_{z\in A\cap V_i}\sum_{u\notin V_i}
+    q(z,u)\big[F(A)-F(A^{zu})\big].
+\]
+If \(\mathcal L_0\) is the generator of the isolated coalescing systems, the mean hitting-time equation gives
+\begin{equation}\label{weak2}
+    \mathcal L_0 F(A)=-\mathbf 1_{\{|A|\ge 2\}}+R(A).
+\end{equation}
+For any nonempty initial subset, run on the same isolated arrows as the full systems up to \(M\). Inclusion and \(0\le F\le T_0\) bound the expected integral of \(|R|\) by \(pT_0\). At \(M\), every side that was initially occupied contains a single walker at the position of that side's full isolated survivor. Applying the stopped generator identity gives
+\[
+ B\le a+pT_0,\qquad T_0\le a+D_++pT_0,\qquad D_+-D_-\le 2pT_0 .
+\]
+In the last inequality all opposite-start pairs have exactly the same terminal configuration and running cost \(M\) under this coupling. Stopped generator identities used here follow by truncating the stopping time and taking limits, since the functions are bounded on finite state spaces and \(\mathbb E M<\infty\).
+
+Average \eqref{weak2} for opposite pairs against \(\pi_1\otimes\pi_2\). Their isolated motion is independent and stationary, so the mean of \(R\) is 1. Every cross arrow puts the pair on one side, whence
+\[
+    D_-\le d+B,\qquad D_+\ge d,\qquad D_+\le d+B+2pT_0 .
+\]
+For the last inequality, the weighted average of the pre-arrow pair means, with weights proportional to the stationary cross rates, lies between \(d\) and \(d+B\). In particular \((1-4p)T_0\le 2a+d\). By inclusion, every both-sides-occupied configuration has value in \([D_-,T_0]\). Thus uniformly in the initial sets,
+\begin{equation}\label{weak3}
+ F(A)=d\,\mathbf 1_{\{A\text{ meets both sides}\}}+O(a+pd).
+\end{equation}
+
+More precisely, \(p\le1/8\) gives \(T_0\le4a+2d\) and
+\[
+ B\le 3a/2+2pd,\qquad
+ D_-\ge d-2pT_0\ge d-a-4pd,\qquad
+ T_0-d\le 2a+4pT_0\le 4a+8pd.
+\]
+A cross arrow that leaves both sides occupied changes \(F\) by at most
+\(5a+12pd\) in absolute value. If it empties one side,
+\(F(A)-F(A^{zu})-d\) lies between \(-a-4pd-B\) and \(4a+8pd\),
+so its absolute value is at most \(4a+8pd\).
+
+For an opposite pair, \eqref{weak2} and \eqref{weak3} imply
+\[
+ (L_1+L_2)(D-d\phi_1-d\phi_2)
+ = O\big((a+pd)(\lambda_1+\lambda_2)\big).
+\]
+As before, couple any two initial pairs using the isolated arrows until \(M\). The terminal values agree, so the oscillation of \(D-d\phi_1-d\phi_2\) is at most \(2p(4a+8pd)\) since every transfer in the pair problem empties a side.
+
+Let \(Y_i\) be the singleton in \(A_i(M)\), and write \(X_i(t)\) for the unique position after \(S_i\). A cross arrow empties a side precisely when its source is the last walker on that side. By \eqref{weak2} and \eqref{weak3},
+\[
+ T_0=\mathbb E M+\mathbb E D(Y_1,Y_2)
+ -d\sum_i\mathbb E\int_{S_i}^{M}\lambda_i(X_i(t))\,dt
+ +O(p(a+pd)).
+\]
+The error here is at most \(p(5a+12pd)\), by the two cross-arrow bounds. Replace \(D(Y_1,Y_2)\) by \(D(x_1,x_2)+d\sum_i(\phi_i(Y_i)-\phi_i(x_i))\) using the oscillation bound. The Poisson equations give
+\[
+ \mathbb E\int_{S_i}^{M}\lambda_i(X_i(t))\,dt
+ =\ell_i\mathbb E(M-S_i)+\mathbb E[\phi_i(Y_i)-\phi_i(Z_i)] .
+\]
+The terminal terms and the coefficients of \(\mathbb E M\) cancel. The two errors sum to at most \(13pa+28p^2d\), proving \eqref{weak1}. \end{proof}
+
+\section{The two updating rules on double stars}
+
+Use general symmetric rates \(\alpha\) from each leaf to the center, \(\beta\) from the center to each leaf, \(\eta\) across the center edge in each direction. For one isolated star put \(s=\mathbb E S_i\) and let \(j\) denote the expected time its center is occupied up to \(S_i\). Then
+\begin{equation}\label{weak4}
+ s=\frac{H_n+(n-1)\beta/\alpha}{\alpha+\beta},\quad
+ j=\frac{H_n}{\alpha+\beta},\quad
+ \mathbb P(Z_i=h_i)=\frac{\alpha}{\alpha+\beta},\qquad H_n=\sum_{k=1}^n\frac1k.
+\end{equation}
+For a direct proof, while \(k+1\) walkers remain the collision rate is \(k(\alpha+\beta)\) when the center is occupied and zero otherwise. The expected time with center occupied at that level is therefore \(1/[k(\alpha+\beta)]\). At the final merger the arrival is at the center with probability \(\alpha/(\alpha+\beta)\). For the duration with center empty at level \(k+1\), visits begin after a jump to one of the \(n-k\) unoccupied leaves, or, if \(k<n\), on entry to the level by a collision at a leaf. Their mean number is
+\[
+ \frac{(n-k)\beta}{k(\alpha+\beta)}+\mathbf 1_{\{k<n\}}\frac{\beta}{\alpha+\beta}.
+\]
+Each visit has mean duration \(1/((k+1)\alpha)\). Summing over \(k=1,\ldots,n\) gives \eqref{weak4}, agreeing with \cite[Lemmas 2.3--2.4]{S}.
+
+A singleton has stationary center mass \(\rho=\alpha/(\alpha+n\beta)\). By solving its two-state occupation equation, the expected center occupation up to deterministic time \(t\) is at most \(\rho t+1/(\alpha+n\beta)\) from any start. The same applies conditionally to the remaining interval after \(S_i\) by independence of the other star. Thus
+\[
+ d=1/(2\eta\rho),\qquad p\le 2\eta\big[j+\rho s+1/(\alpha+n\beta)\big].
+\]
+Taking two opposite leaves as the reference pair, \eqref{weak1} and \eqref{weak4} yield
+\begin{equation}\label{weak5}
+ \mathbb E C=D_{ll}+s-\frac1{\alpha+\beta}+O(ps+p^2d).
+\end{equation}
+Indeed, a leaf hits its own center after mean time \(1/\alpha\), and there is no delay from the center itself.
+
+For completeness, when \(n\ge2\) the pair equations use \(l,h\) to denote leaf and center, \(D\) to denote opposite sides and \(U\) the same side:
+\[
+\begin{aligned}
+2\alpha D_{ll}&=1+2\alpha D_{hl},\\
+(\alpha+n\beta+\eta)D_{hl}&=1+\alpha D_{hh}+n\beta D_{ll}+\eta U_{hl},\\
+(2n\beta+2\eta)D_{hh}&=1+2n\beta D_{hl},\\
+(\alpha+n\beta+\eta)U_{hl}&=1+(n-1)\beta U_{ll}+\eta D_{hl},\\
+2\alpha U_{ll}&=1+2\alpha U_{hl}.
+\end{aligned}
+\]
+Solving, or substituting into the equations, gives the known values \cite{IM}\cite[(1.1), Lemma 2.6]{S}:
+\[
+\begin{array}{c|c|c}
+ & (\alpha,\beta,\eta)&N D_{ll}\\\hline
+\mathrm{db}&(1,(n+1)^{-1},(n+1)^{-1})&
+ \displaystyle\frac{N(N^2+6N-1)}{2(N+3)}\\[5pt]
+\mathrm{bd}&((n+1)^{-1},1,(n+1)^{-1})&
+ \displaystyle\frac{N^2(N^5+2N^4-8N^3+80N^2-96N+352)}{16(N^3+4N+24)} .
+\end{array}
+\]
+In both cases \(p=O((\log n)/n)\). In the first row \(d=O(n)\) and \(s-1/(\alpha+\beta)=\log n+\gamma_E+O((\log n)/n)\). In the second row \(d=O(n^3)\) and \(s-1/(\alpha+\beta)=n^2+O(n)\). Multiplying \eqref{weak5} by \(N\) gives the two asserted expansions.
+
+\section{A path with arbitrary terminal attachments}\label{attachments}
+
+Let the path have vertices \(1,\ldots,n\) and rate \(1/2\) in each direction on every internal edge. Each endpoint can be joined to an arbitrary finite extra set. A walk in that set can return to the path only at its own endpoint. There are no other transitions. Assume that the full chain is irreducible. The two attachments can be different and need not be reversible.
+
+Assume the following three bounds.
+
+\begin{enumerate}
+\item The total rate from either endpoint to its attachment is at most \(B/n\) for a fixed \(B\).
+\item The mean return time to the endpoint after such a departure is at most \(r_n=o(n^2)\) on either side, with the destination chosen by its transition rates.
+\item In each attachment run coalescing walkers from every extra vertex, killing them on first reaching the endpoint. Count the killing times \(\tau_j\) from both sides, once per surviving walker at exit. Assume
+\[
+    b_n:=\mathbb E\sum_j\sqrt{\tau_j}=o(n).
+\]
+
+\end{enumerate}
+
+\begin{thm}\label{pathlim}
+Under these assumptions, \(C/n^2\) converges in law and in all positive moments to
+\[
+  \sigma=\inf\{t\ge0:|W_1(t)|+|W_2(t)|=1\},
+\]
+where \(W\) is standard planar Brownian motion from zero. The same holds for the meeting time of two walkers started at opposite path endpoints.
+
+\end{thm}
+\begin{proof}
+On the same arrows put two auxiliary walkers \(L,R\) at the path endpoints, suppressing arrows into the attachments. They coalesce and then move together. Write \(M\) for their meeting time. Their order is preserved. Up to their first meeting they have the law of independent walks on the reflected path.
+
+A reflected walk is the folding of the rate-one symmetric walk on the half-integers at the barriers 0 and \(n\), numbering the reflected positions \(1/2,3/2,\ldots,n-1/2\) by \(1,2,\ldots,n\). A step through a reflecting barrier leaves the position unchanged. Relative to the two original ends, take independent unrestricted walks \(U_1,U_2\) started at \(1/2\). Their folded copies meet for the first time exactly when \(|U_1|+|U_2|=n\), since before that event no walk can reach the opposite barrier. The invariance principle gives \(M/n^2\Rightarrow\sigma\). Indeed Brownian paths cross the diamond boundary immediately after first contact by projection on a supporting normal and the strong Markov property. The law of \(\sigma\) has no atoms since the boundary has area zero.
+
+We use two elementary estimates for the reflected path. From any start, the expected time at both endpoints up to time \(t\) is at most \(K(\sqrt{t}+t/n)\), with universal \(K\). To see this, the absolute value of each transition probability is bounded by
+\[
+   \frac1n+\frac2n\sum_{k=1}^{n-1}e^{-s(1-\cos(\pi k/n))}
+     \le \frac1n+K s^{-1/2}.
+\]
+This follows by diagonalizing in the constant and the cosine modes \(\cos(\pi k(j-1/2)/n)\), or by substitution and orthogonality. Integrate in \(s\). The expected distance from a starting endpoint at time \(t\) is at most \(\sqrt{t}\), by folding and the unrestricted second moment.
+
+For two reflected walks on the common path arrows at distance \(z\) let \(J\) be their first meeting time. Their gap \(Z\) prior to meeting has drift \(-\tfrac12(\mathbf1_{\{\mathrm{left}=1\}}+\mathbf1_{\{\mathrm{right}=n\}})\) and total jump rate at least 1. Applying the generator to \(Z\) and \(2nZ-Z^2\) up to \(J\) gives
+\[
+  \mathbb E\int_0^J(\mathbf1_{\{\mathrm{left}=1\}}+\mathbf1_{\{\mathrm{right}=n\}})\,dt\le 2z,
+  \qquad \mathbb E J\le 2nz .
+\]
+For any \(\delta>0\), the probability either walker attempts an extra departure before meeting, or \(J>\delta n^2\), is consequently at most
+\begin{equation}\label{weak6}
+     (2B+2/\delta)z/n .
+\end{equation}
+This estimate applies after any stopping time. In particular a genuine walker on the path can be coupled to a specified auxiliary one by \eqref{weak6}, by following its reflected version up to the first attempted extra departure.
+
+\emph{Upper bound.} At all times, mark as exceptional every arrow into an attachment emanating from the position of either auxiliary walker. Mark it even if no true walker is there. Each marked arrow starts a possible excursion to be tracked until its return to the path and then until its meeting with the corresponding auxiliary walker. Also track the first visits to the path from the initial extra vertices, as in assumption 3. If the right auxiliary is at 1 then both are there, and similarly for the left auxiliary at \(n\). For an entry at vertex 1 the designated auxiliary walker is \(L\); at \(n\) it is \(R\). If a returning or entering walker has met its designated auxiliary walker on the path, it is again in \([L,R]\).
+
+The reason these tests suffice is pathwise. While inside \([L,R]\), a walker can leave the interval only by a marked arrow, since nearest-neighbor path moves preserve order even at coincidences. Each initial walker in an attachment follows exactly one of the killed paths up to its first arrival on the path. Coincident true walkers follow the same future arrows. Thus a true walker outside \([L,R]\) must still be accounted for by a pending initial arrival or a pending marked excursion, including its subsequent attempt to join its designated walker. Tests can be run even if a particular true walker has already returned to the interval. This only enlarges the failure event.
+
+Fix \(t>0\), \(0<\delta<t/3\). The expected number of marked arrows through \(H=tn^2\) is \(O_{B,t}(1)\) by the endpoint occupation estimate. In the last \(2\delta n^2\) units it is \(O_B(\sqrt\delta+\delta)\), uniformly in the initial positions in that interval. Given a marked arrow at time \(s\) and its side, averaging over its destination, the chance its return takes longer than \(\delta n^2\) is at most \(r_n/(\delta n^2)\). The auxiliary walk from that endpoint is independent of the attachment arrows until return. Thus the expected gap at return is at most \(\sqrt{r_n}\). By \eqref{weak6}, the further chance of failure to rejoin within another \(\delta n^2\) is \(O_{B,\delta}(\sqrt{r_n}/n)\). Summing these bounds over the marked arrows through \(H\) gives \(o(1)\) for fixed \(t,\delta\). This uses only conditional expectation at the successive marked times, not independence of the tests.
+
+All initial arrivals occur by \(\delta n^2\) except with probability at most \(b_n/(n\sqrt\delta)\). The arrival schedule uses only arrows out of the extra sets, hence is independent of the auxiliary paths. The expected sum of the gaps to the designated walkers at those arrival times is at most \(b_n\). By \eqref{weak6} the probability any subsequent test fails is \(O_{B,\delta}(b_n/n)\). If all tests succeed and the final interval has no marked arrow, every true particle lies in \([L(H),R(H)]\). Consequently
+\[
+   \mathbb P(C>tn^2)\le \mathbb P(M>tn^2)+O_B(\sqrt\delta+\delta)+o(1).
+\]
+Let \(n\to\infty\) and then \(\delta\downarrow0\).
+
+\emph{Lower bound.} Run two independent true walkers from opposite endpoints and project each attachment to its endpoint. Erasing attachment time yields independent reflected path walks. Conversely one may insert excursions at the endpoint clocks in the reflected walks' own running times. Up to path time \(tn^2\) the expected total inserted time is \(O_{B,t}(r_n)=o(n^2)\) by the endpoint occupation estimate. Hence on every bounded rescaled time interval the projected walks converge jointly to independent reflected Brownian motions on \([0,1]\), by the invariance principle and continuity under time changes tending uniformly to the identity. If the true walks meet by \(tn^2\), the minimum projected gap in absolute value by then is zero. This condition is closed at continuous paths. Thus the limit superior of that probability is at most \(\mathbb P(\sigma\le t)\). Coalescing walks from the two endpoints have the same first meeting law as the independent pair. Inclusion and the upper bound give convergence in law for both times.
+
+Choose \(t_0\) so large that \(\mathbb P(C>t_0n^2)\le 1/2\) for all sufficiently large \(n\). Starting from a subset only reduces this probability. The Markov property gives \(\mathbb P(C>kt_0n^2)\le 2^{-k}\). This proves moment convergence. \end{proof}
+
+\section{Application to the barbell}\label{barbell}
+
+The conclusion holds with arbitrary clique sizes \(m_1,m_2\) comparable to \(n\), the number of path vertices. On a side of size \(m\) the adjacent clique vertex is the gate. The outgoing rate from the endpoint is \(1/m\). At the gate the exit rate to the path is \(1/2\), and the jump rate to other clique vertices totals 1. At all non-gate vertices the rate to the gate is \(1/m\). The mean time to the path is thus \(2+2m\) from the gate and \(2+3m\) from a non-gate vertex. This proves assumptions 1--2.
+
+For the killed coalescent in one clique let \(K(t)\) be its number of walkers. When \(K=k\ge2\) the collision rate is at least \(k(k-1)/m\), and each collision or exit reduces \(K\) by one. The final walker takes expected time \(O(m)\) to exit. Hence
+\[
+   \mathbb E\int_0^\infty K(t)\,dt=O(m\log m).
+\]
+Each exit requires a previous arrival to the gate from a non-gate vertex, except for at most one initially present walker. Their arrival rate is at most \(K/m\), so the expected number of exits is \(O(\log m)\). Pathwise \(\sum_j \tau_j\le\int_0^\infty K(t)\,dt\), since every eventual exit still in the future must have a distinct ancestor at the present time. Cauchy--Schwarz gives \(\mathbb E\sum_j\sqrt{\tau_j}=O(\sqrt m\log m)\). This proves assumption 3.
+
+The diamond is a square of side \(\sqrt2\), so \(\mathbb E\sigma=2c_1\). Equivalently, solving \(\Delta u=-2\) on \((-1/2,1/2)^2\) with zero boundary data gives
+\[
+  c_1=\tfrac14-
+  \frac8{\pi^3}\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^3\cosh((2j+1)\pi/2)} .
+\]
+Indeed start with \(1/4-x^2\) and subtract its harmonic extension from the horizontal edges, expanded in the modes \(\cos((2j+1)\pi x)\cosh((2j+1)\pi y)\). Brownian optional stopping identifies the value at zero. Thus \(T_{\mathrm{bd}}/(Nn^2)\to2c_1\). For \(N=3n\) this is Schubr's conjectured \(2c_1/9\) after normalization by \(N^3\).
+
+The discrete update count also has the same limit law and scaled moments. Conditional on the discrete count \(K\), the continuous waiting time to consensus is a sum of \(K\) independent exponentials of rate \(N\). The mean squared discrepancy from \(K/N\) is \(\mathbb E C/N\), and conditional Jensen bounds all integer moments of \(K/N\) by those of \(C\). This proves the claim on dividing times by \(n^2\).
+
+\clearpage
+\appendix
+\section{An exact polynomial certificate}
+
+\begin{proof}[Proof of Lemma~\ref{num}]
+For $Z\ge1/2$ the left hand side of \eqref{numineq} is at most
+$(1-T)(1+3T^2)\le1$. Assume henceforth that $Z<1/2$.
+We give all polynomial substitutions and the finite arithmetic check.
+
+\paragraph{The two rectangles.}
+For $W\le17/20$ or $s\le7/10$, use $Z\ge s^2/2$ and
+\[
+ H((1-Z)/2)=\frac{\pi}{8}
+    -\frac{\arcsin\sqrt Z-\sqrt{Z(1-Z)}}2 .
+\]
+The right side decreases with derivative $-\tfrac12\sqrt{Z/(1-Z)}$.
+Expanding $(1-Z)^{-1/2}$ at zero and using
+$\pi<22/7$, $1/\sqrt2>7071/10000$, gives the upper bound
+\[
+ B(s)=\frac{11}{28}
+ -\frac{7071\,s^3}{20000}
+    \sum_{j=0}^6\frac{\binom{2j}{j}}{(2j+3)4^j}
+                                \left(\frac{s^2}{2}\right)^j .
+\]
+It suffices to check nonnegativity of
+\[
+ P_0=1-4W\big[(1-W)^2+B(s)(2W(1-W)+W^2s)\big]
+\]
+on $[0,w]\times[0,b]$ for $(w,b)=(17/20,1),(1,7/10)$.
+
+\paragraph{The remaining region.}
+Write $r=T/W\in[0,3/17]$ and $k=1-2(\alpha^2+\beta^2+c^2)$.
+We have
+\[
+ H((1-Z)/2)\le J=\frac{1+k}{4}-\frac{k^2}8+\frac{k^3}{24}.
+\]
+Indeed use the smaller value $\alpha^2+\beta^2+c^2$ in place of
+$Z$ and integrate
+$\sqrt{(1-x)/(1+x)}\le1-x+x^2/2$ on $0\le x\le k$
+after the substitution $x=4v-1$. The last inequality follows by squaring.
+Since $s Q_*=\alpha s^2/(2s-1)-\alpha^2$, it suffices to check
+\begin{align*}
+ P_1=s(2s-1)\big[&(1+r)^3-4r^2-4(2r+s)J\\
+ &+4(\beta-c)(1-2r/s)(J-sQ_*)\big]\ge0 .
+\end{align*}
+This is the difference in \eqref{numineq}, with $J$ substituted,
+multiplied by the positive factor $s(2s-1)(1+r)^3$.
+It is concave in $r$ on the interval in question, so check only
+$r=0,3/17$. For $x,y,z\in[0,1]$ set
+\[
+ s=1-t,\quad c=tz,\quad
+ \alpha=(s+d)/2,\quad \beta=(s-d)/2 .
+\]
+The three substitutions
+\[
+\begin{array}{c|c|c}
+ & t&d\\ \hline
+1&x/4&ty\\
+2&x/4&t+(s-2c-t)y\\
+3&1/4+x/20&(s-2c)y
+\end{array}
+\]
+cover $0\le t\le3/10$, $0\le c\le t$, $0\le d\le s-2c$.
+For the first two, $t\le s-2c$.
+
+\paragraph{Verification.}
+For completeness here is a reproducible finite certificate, with no
+floating point operations. For $P_0$ substitute $W=wx,s=by$.
+Expand each polynomial after canceling denominators involving variables.
+For a polynomial on a unit cube, let $a_j$ be its monomial coefficients
+with multi-index $j$, including zeros up to the coordinate degrees $n_i$.
+Compute
+\[
+ C_k=\sum_{0\le j_i\le k_i\ \forall i} a_j
+          \prod_i \frac{\binom{k_i}{j_i}}{\binom{n_i}{j_i}} .
+\]
+These are the Bernstein coefficients, as follows by expanding each monomial
+in the basis $\binom{n_i}{k_i}x_i^{k_i}(1-x_i)^{n_i-k_i}$.
+Nonnegative coefficients imply nonnegativity throughout the unit cube.
+The following table gives the checks. The final column counts coefficients
+strictly below zero after the indicated subdivision.
+\[
+\begin{array}{lccc}
+ \text{Polynomial} & (n_i) & \text{equal parts per axis}&
+          \#\text{ negative}\\ \hline
+ P_0,\ (17/20,1) &(3,16)&(32,16)&0\\
+ P_0,\ (1,7/10) &(3,16)&(32,16)&0\\
+ P_1,\ \text{each of the six cases} &(9,7,7)&(1,1,1)&0
+\end{array}
+\]
+To reproduce the last column, the following pseudocode operates on one
+axis at a time using rational arithmetic. The symbol $v$ in each loop
+denotes an entire line with the other indices fixed.
+\begin{verbatim}
+A = array of monomial coefficients
+for axis i of degree n:
+    for each line v of A parallel to i:
+        replace v by [sum(v[j]*choose(k,j)/choose(n,j)
+                          for j=0..k) for k=0..n]
+boxes = [A]
+for axis i of degree n:
+    repeat log2(parts[i]) times:
+        replace each array in boxes by its two children:
+            on every line v parallel to i, the children use
+              left(v) and reverse(left(reverse(v))), where
+              left(v)[k] = sum(v[j]*choose(k,j) for j=0..k)/2^k
+count all entries below zero in boxes
+\end{verbatim}
+The subdivision rule is the binomial identity for Bernstein coefficients
+under $x_i\mapsto x_i/2$ and $x_i\mapsto(1+x_i)/2$.
+The same computation also gives the strictness information used in
+Section~\ref{stable}. For $P_0$ all coefficients are positive.
+For $P_1$ they are positive if $r=3/17$ or if the region is 3.
+For regions 1 and 2 at $r=0$, all entries with $x$-index 9 are positive.
+Thus at $r=0$ in these two regions the polynomial is strictly positive
+whenever $x>0$. These checks use the same arrays and comparisons with zero.
+This completes the proof.
+\end{proof}
+
+
+\clearpage
+\section*{Reproducing the checks}
+The appendix gives a finite exact arithmetic verification for Part I.
+The accompanying file \texttt{check\_extremal.py} uses only the Python
+standard library and prints the counts in \texttt{certificate.txt}. A
+second implementation, \texttt{audit\_coa.py}, independently recovers the
+coefficient signs by rational interpolation.
+
+The remaining computations are consistency checks. The C++ program
+\texttt{pure\_check.cpp} solves finite double stars after reducing the
+state space by symmetry, and compares the residual with the integral
+in \eqref{limitconst}. For Part II, \texttt{check\_coalescence.py} tests both
+systems of pair equations and the graph applications. The file
+\texttt{check\_weak.py} tests the two-component estimate
+\eqref{weak1} on small directed chains using exact arithmetic.
+The accompanying notes give the commands and numerical details.
+
+\paragraph{Provenance.}
+This research draft was prepared for Willy Nilsson with AI assistance.
+We make no claim of priority. Literature searches are incomplete.
+Its proof includes a finite exact arithmetic verification.
+It has not undergone independent journal review or formal verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{B}
+D. A. Brewster, J. Svoboda, D. Roscow, K. Chatterjee, J. Tkadlec and M. A. Nowak,
+\href{https://doi.org/10.1093/pnasnexus/pgaf252}{Maintaining diversity in structured populations},
+\emph{PNAS Nexus} \textbf{4} (2025), pgaf252.
+\bibitem{IM}
+Y. Iwamasa and N. Masuda,
+\href{https://arxiv.org/abs/1404.6360}{Networks maximizing the consensus time of voter models},
+\emph{Physical Review E} \textbf{90} (2014), 012816.
+\href{https://doi.org/10.1103/PhysRevE.90.012816}{doi:10.1103/PhysRevE.90.012816}.
+\bibitem{L}
+Z. Loevseth,
+\href{https://hexagonmath.org/pdf/2612.06349v2}{The mean coalescence time of reversible random walks is less than the maximal commute time},
+Hexagon 2612.06349v2, December 2026.
+\bibitem{S}
+S. Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0702/v/3/files/diversity_times_double_star_barbell_ed3.pdf}{Diversity times of the double star and the barbell under birth--death and death--birth updating},
+Luminary Research Archive LO-2026-0702, edition 3, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25638991}{doi:10.5281/zenodo.25638991}.
+\end{thebibliography}
+\end{document}

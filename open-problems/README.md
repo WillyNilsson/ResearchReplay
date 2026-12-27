@@ -29,6 +29,17 @@ Public research archive maintained for Willy Nilsson. These working papers, proo
 | [Van den Berg, Häggström and Kahn](https://doi.org/10.1002/rsa.20102), conjecture following Theorem 3.6 | [Disjoint forward clusters in mixed percolation](bhk/mixed.pdf) | A six-vertex counterexample in Lean and an exact enumeration of 128 states. Further bounds are in prose. [Files](bhk/) |
 | [Flammant, Conjecture 2.2](https://arxiv.org/abs/2609.03492v2) and [Physics Commons PC-90611](https://openrsi.foundation/openrsi-physics/commons/p/PC-090611/) | [Reaching a boundary vertex whose increasing event occurs](relay/relay.pdf) | Written proof and an [alternative argument](relay/alternative.pdf) with numerical checks. The best general error rate remains open here. [Files](relay/) |
 
+### Consensus times on graphs
+
+| Source question or subject | Manuscript | Evidence and scope |
+|---|---|---|
+| [Schubr, edition 3, Questions 7.1–7.3](https://doi.org/10.5281/zenodo.25638991) | [Extremal diversity times on graphs and the barbell limit](extremal/extremal.pdf) | All-distinct start. Eventual unique birth–death maximizer and sharp expansions. Written proof with a finite arithmetic check. [Files](extremal/) |
+| [Iwamasa and Masuda (2014)](https://doi.org/10.1103/PhysRevE.90.012816), uniform sender | [The invasion process from balanced binary colors](extremal/binary/invasion.pdf) | The eventual maximizer is the balanced double star. Two finite calculations support the written proof. [Files](extremal/binary/) |
+| [Iwamasa and Masuda (2014)](https://arxiv.org/abs/1404.6360v2), uniform receiver | [Sharp asymptotic consensus times for the voter model](extremal/voter/voter.pdf) | Sharp constant and stability, with a computer-assisted bound over 242 intervals. [Files](extremal/voter/) |
+| Exact integer maximization for the voter model | [Which barbell maximizes voter consensus time?](extremal/voter/optimal.pdf) | Written proof of eventual uniqueness, using the preceding asymptotic bound for the global conclusion. No effective threshold. [Files](extremal/voter/) |
+| Exchangeable initial laws | [Which initial colors change the optimal voter graph?](extremal/voter/exchangeable.pdf) | Written reduction to three candidate sizes with a transition estimate. The exact critical window is unresolved. [Files](extremal/voter/) |
+| [Iwamasa and Masuda (2014)](https://arxiv.org/abs/1404.6360v2), uniform edge | [The lollipop profile for voter consensus under link dynamics](extremal/link/link.pdf) | Lollipops and related graph sequences, with interval arithmetic. The unrestricted graph question remains open here. [Files](extremal/link/) |
+
 ## Which numbering system?
 
 [ProofAtlas](https://www.proofatlas.ai/open-problems/) ranks can change. In the edition checked on 27 December 2026, [rank 418](https://www.proofatlas.ai/open-problems/#problem-coarse-embedding-separable-reflexive-banach-spaces-stable-metric-spaces) is the separable coarse case of Kalton's question. [Rank 27](https://www.proofatlas.ai/open-problems/#problem-the-fontaine-mazur-conjecture-on-geometric-galois-representations) is the Fontaine–Mazur conjecture and is unrelated to the book's Problem 27. The earlier [Borel project](../proofatlas/borel/) addresses [rank 466](https://www.proofatlas.ai/open-problems/#problem-borel-equidecomposition-of-equal-measure-bounded-borel-sets-in-r3).

@@ -1,0 +1,1486 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,titlesec,booktabs}
+\definecolor{navy}{HTML}{182F47}
+\definecolor{teal}{HTML}{006660}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Sharp asymptotic consensus times for the voter model},
+pdfauthor={Research manuscript prepared for Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Extremal voter consensus}
+\fancyhead[R]{\small\sffamily\color{teal}December 2026}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.65em}{}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cut}{\mathsf{cut}}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\tot}{\operatorname{TV}}
+\newcommand{\bp}{\bar p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\db}{\mathrm{db}}
+
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{teal} PROBABILITY ON FINITE GRAPHS\par}
+\vspace{10pt}
+{\noindent\LARGE\bfseries\color{navy}\raggedright Sharp asymptotic consensus times\\for the voter model\par}
+\vspace{6pt}
+{\noindent\small Prepared for Willy Nilsson \hfill December 2026\par}
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+A uniformly chosen vertex copies the color of a uniformly chosen
+neighbor. Among connected simple graphs on $N$ vertices, the largest
+expected number of updates to consensus is $(1/108+o(1))N^4$ from a
+uniform balanced two-color start and $(1/54+o(1))N^4$ from an
+all-distinct start. Both bounds are attained asymptotically by two cliques
+joined by a path, with each part occupying a third of the vertices.
+Conversely, we prove a stability result for every sequence attaining either
+bound. The proof separates large groups on which voter colors agree
+quickly, measures their separation by weighted spanning forests, and
+uses a correction to binary entropy for changes of a whole group.
+The last inequality on the group masses uses a finite computer-assisted
+verification with integer arithmetic.
+
+\section{Results}
+
+A \emph{barbell} has two disjoint cliques and a simple path joining
+one specified vertex of each, with no other vertices or edges. Its three
+sizes count the two cliques and the interior vertices of the path.
+Throughout, $G$ is a connected, undirected, simple graph on $N\ge2$
+vertices. Write $T$ for the number of updates up to and including the
+first attainment of a single color, counting updates that leave the state
+unchanged. Set $T=0$ at initial consensus. At each update a uniform
+vertex copies a uniform neighbor. In population language this is
+death--birth updating at neutrality.
+
+\begin{thm}\label{main}
+Let the initial ones form a uniformly random set of $\lceil N/2\rceil$
+vertices and give the other vertices color zero. Then
+\[
+  \max_{G}\E T=\left(\frac1{108}+o(1)\right)N^4 .
+\]
+More generally, for any sequence of exchangeable initial colorings,
+independent of the updates, let $q_N$ be the probability of different
+colors at two specified distinct vertices. If $\liminf q_N\ge1/2$, then
+\[
+  \max_{G}\E T=\left(\frac{q_N}{54}+o(1)\right)N^4 .
+\]
+The case of all distinct colors has $q_N=1$ and gives the maximum
+over arbitrary initial laws. In every case, barbells with all three
+sizes $N/3+o(N)$ attain the stated asymptotic value.
+\end{thm}
+
+\begin{thm}[Stability]\label{stab}
+Suppose $\E T/N^4-q_N/54\to0$ for a sequence in Theorem~\ref{main}.
+One may delete $o(N)$ vertices and $O(N)$ more edges, then add
+$o(N^2)$ edges inside the two end groups, to obtain a barbell
+with all three sizes $N/3+o(N)$. The two end sets can be
+chosen at graph distance $N/3+o(N)$ in the original graph, with
+a shortest path between the sets as the connecting path.
+In particular that path is induced.
+\end{thm}
+
+Iwamasa and Masuda \cite[Sections III and VI]{IM} suggested the
+barbell as the maximizing graph for the uniform balanced start.
+Their simulations also suggested the three equal proportions.
+Their unit of time is $N$ updates. In that convention the first answer
+is $(1/108+o(1))N^3$. The theorem settles the asymptotic optimization.
+The companion paper~\cite{exactpaper} uses the stability proved here
+to identify the exact maximizing graphs for both the balanced binary
+and all-distinct starts for every sufficiently large $N$. The integer
+answers differ when $N\equiv2\pmod3$. Neither result asserts
+optimality with a prescribed number of edges.
+
+Brewster et al.\ \cite{B} studied the all-distinct start. The $N^4$
+order under this rule follows from their barbell lower bound and
+the upper bound discussed by Schubr \cite[Remark 6.2]{S}.
+Loevseth \cite[Theorem 1.2 and Proposition 5.1]{L} obtained an upper
+bound $(4/27+o(1))N^4$ and a barbell lower bound with coefficient
+$1/54$. We give the matching upper bound by first solving the
+balanced binary problem. The work in \cite{L} on energy potentials
+and the arguments of the companion manuscripts \cite{D,I} on the
+other copying direction motivate our use of stationary masses,
+harmonic coordinates and the voter dual.
+
+Here is the key comparison. After passage to a subsequence, the
+stationary measure concentrates on groups with limiting masses
+$m_1,m_2,\dots$, positive and summing to one, and with vanishing
+internal resistance diameters. Put $S=\sum_i\sqrt{m_i}$.
+A bound on the number of vertices needed by these groups gives the
+factor $4/(27S^2)$ in the time estimate. A corrected entropy bound
+gives the other factor $S^2/16$. Their product is $1/108$.
+Equality forces just two masses, both $1/2$.
+The proof of the second factor has two steps. The first is a time
+discretization argument that detects whole-group changes in the limit.
+The second is a deterministic inequality on the masses. Its proof
+uses analytic estimates near the two equality masses and a finite
+calculation on the remaining parameter space. Only seven leading
+mass coordinates and, in some regions, one additional mass are needed.
+
+\section{Walks, forests and an entropy bound}\label{primitive}
+
+Run the updates at the points of an independent Poisson process of
+rate $N^4$, and let $\tau$ be the time to consensus. Thus
+$\E \tau=\E T/N^4$. Trace a site's color backwards, following the
+copying arrows to the source of each update. This gives a walk with
+off-diagonal rates $N^3/d_x$ from $x$ to each neighbor, where $d_x$
+is the degree of $x$. Distinct paths use independent clocks until
+they meet, then move together. In particular two current bits differ
+only if the two walks have not yet met. Write
+\[
+  W=\frac{2|E(G)|}{N^2},\qquad \pi_x=\frac{d_x}{WN^2}.
+\]
+The walk is reversible for $\pi$. Its edge conductances are $c=N/W$
+and its Dirichlet form is $\calE(h)=\sum_{\{x,y\}\in E(G)}
+c(h(x)-h(y))^2$. Effective resistance $R$ satisfies
+\[
+ |h(x)-h(y)|^2\le R(x,y)\calE(h),\qquad
+ R(x,y)\le (W/N)\operatorname{dist}_G(x,y).
+\]
+We use the triangle inequality for $R$. For example, the potential
+from a unit current from $x$ to $z$ drops between $x$ and $y$ by
+at most $R(x,y)$, by the maximum principle applied to the unit current
+from $x$ to $y$ and symmetry of the inverse Laplacian.
+
+\subsection{Two-component spanning forests}
+
+Give each spanning forest with two components weight equal to the
+product of its edge conductances divided by the total spanning-tree
+weight. The weight separating two specified vertices $x,y$ is
+$R(x,y)$. Indeed, ground one vertex and let $A$ be the resulting
+conductance Laplacian. The determinant of $A$ counts spanning trees
+with their weights, by Cauchy--Binet on the grounded incidence matrix.
+A square edge minor is zero for a cycle and has absolute determinant
+one for a tree by removing leaves. Adding an extra edge $xy$ of
+conductance $z$ multiplies the determinant by $1+zR(x,y)$ by the
+rank-one determinant formula. The coefficient of $z$ counts the
+separating forests. In particular every forest separates the ends
+of some edge in any fixed spanning tree, so the total weight is at
+most $W(N-1)/N$.
+
+Choose distinct terminals $x_i$, $i\in I$, with $2\le |I|<\infty$.
+Let $h_i$ be the probability of first hitting the terminal set at
+$x_i$. These functions sum to one and give the harmonic extension of
+terminal values. Denote the conductance Laplacian on the terminals
+by $D$, defined by $\calE(\sum_i f_i h_i)=f^\top Df$. Equivalently
+$Df$ records the net currents at the terminals. Harmonic extension
+minimizes energy at fixed boundary values, so it preserves resistances.
+Each off-diagonal $D_{ij}$ is nonpositive by the maximum principle,
+and $-D_{ij}\le 1/R(x_i,x_j)$ by testing functions with values
+one and zero at this pair. In particular $D$ is bounded if these
+resistances are bounded away from zero and $|I|$ is fixed.
+
+Each forest separating some terminals gives a nonconstant
+$f\in\bits^I$ by recording the split with one orientation, chosen by a
+fixed rule. Let $w_f$ be the total weight of that split and
+$W_I=\sum_f w_f$. On the subspace of zero-sum terminal vectors,
+\begin{equation}\label{split}
+ \sum_f w_f(u^\top f)(v^\top f)=u^\top D^\dagger v,
+\end{equation}
+where $D^\dagger$ inverts $D$ on this subspace and vanishes on
+constants. Indeed the two quadratic forms agree on all differences
+of coordinate vectors, giving the identity by polarization in a basis
+of differences with a common reference vertex.
+
+\subsection{Binary observations}
+
+Let $\xi$ be the vector of current bits, $\calG$ the voter generator,
+$p=\pi^\top\xi$ and $q=1-p$. For a terminal split set
+\[
+ \phi=\sum_i f_i h_i,\quad
+ F=\pi^\top\phi,\quad X=\sum_z\pi_z\xi_z\phi_z,\quad Y=p-X,\quad M=X-pF .
+\]
+Then $p$ is a martingale and
+$\calG M=\calG X=-f^\top D\xi_I$, where $\xi_I=(\xi_{x_i})_{i\in I}$.
+This follows by applying the walk generator to $\xi$ and moving it
+across the stationary inner product to $\phi$.
+Both $X$ and $Y$ have bounded drift for a fixed number of separated
+terminals. Their martingale parts have nonnegative joint bracket
+because each jump moves them in the same direction. Each individual
+bracket is bounded by the bracket of $p$.
+Using \eqref{split} with $u_i=\sum_z\pi_z(\xi_z-p)h_i(z)$ and
+$v=D\xi_I$ gives
+\begin{equation}\label{clock}
+ \sum_f w_f M\,\calG M
+   =-\sum_z \pi_z(\xi_z-p)\sum_i h_i(z)\xi_{x_i}.
+\end{equation}
+In formulas summed over $f$, the dependence of $X,Y,M,\phi,F$ on $f$
+is understood.
+
+Use natural logarithms and put
+\[
+ H(p)=-p\log p-q\log q,\qquad
+ \Phi=H(p)+\frac{M^2}{2pq}.
+\]
+Both terms are zero at consensus by continuity, since $|M|\le pq$.
+Indeed, writing $u_1=X/p$ and $u_0=(F-X)/q$ gives
+$M=pq(u_1-u_0)$. The quadratic term equals
+$(X^2/p+(F-X)^2/q-F^2)/2$. For $0<p<1$ the Hessian of
+$\Phi$ in $(X,Y)$ is entrywise nonpositive. With the two coordinates
+indexed by $v,w\in\{1,0\}$, its entries are
+\[
+   \frac{(v-u_1)(w-u_1)}p+\frac{(v-u_0)(w-u_0)}q-\frac1{pq}
+   \ \le\ 0.
+\]
+Thus $\Phi$ lies below its tangent for any feasible increment with
+the two coordinates moving in the same direction.
+
+For later use let a mass $a$ of bit one, with common feature $f_i$,
+switch to zero. The tangent at the old state exceeds the new value by
+\begin{equation}\label{gap}
+ (p-a)\log\frac{p-a}p+(q+a)\log\frac{q+a}q
+ -\frac{a^2}2\left(\frac{(f_i-u_1)^2}{p-a}
+                   +\frac{(f_i-u_0)^2}{q+a}\right).
+\end{equation}
+The first fraction in parentheses is taken to be zero at $p=a$.
+This identity follows by expanding the two perspectives
+$X^2/p$ and $(F-X)^2/q$. A switch of zeros is handled by
+complementing all bits.
+
+\begin{lem}[Restart estimate]\label{restart}
+For every deterministic binary start of mass $p$,
+$\E_\xi\tau\le W[H(p)+pq/2]\le1$. In particular
+$\PP_\xi(\tau>2j)\le2^{-j}$ for integers $j\ge0$.
+\end{lem}
+\begin{proof}
+Take all vertices as terminals. Then \eqref{clock} is exactly $-pq$.
+For a single flip, the tangent inequality applies to $\Phi$.
+In coordinates $(p,M)$ the linear term in $p$ has zero drift
+and the other coefficient is $M/(pq)$. Hence the generator of
+$\sum_f w_f\Phi$ is at most $-1$ until consensus. This nonnegative
+potential is at most $W[H(p)+pq/2]$. Stopping proves the bound, and
+Markov's inequality and restart give the tail.
+\end{proof}
+
+\section{Groups carrying stationary mass}\label{geometry}
+
+Take an arbitrary sequence with $N\to\infty$ and pass to a subsequence
+where $W\to w$. We may take $w>0$ for the binary upper bound, since
+Lemma~\ref{restart} settles $w=0$.
+
+\begin{lem}\label{groups}
+On a further subsequence there are disjoint groups $B_i$ of vertices,
+indexed by a finite or countable list, with the following properties
+for each fixed index:
+\[
+  \pi(B_i)\to m_i>0,\quad m_1\ge m_2\ge\dots,\quad
+  \sum_i m_i=1,\quad \diam_R(B_i)\to0 .
+\]
+Distinct fixed groups have positive limiting resistance separation.
+With $S=\sum_i\sqrt{m_i}$ one has $\sqrt w\,S\le1$.
+For any finite list $I$ of groups and terminals $x_i\in B_i$,
+\begin{equation}\label{forestbound}
+ \limsup_N W_I\le w\left(1-\sqrt w\sum_{i\in I}\sqrt{m_i}\right)
+\end{equation}
+uniformly in the terminal choices.
+\end{lem}
+\begin{proof}
+For each integer $d\ge1$, greedily select vertices of degree at least
+$N/d$ with pairwise disjoint open neighborhoods until no more can be
+added. At most $d$ centers are needed. Every vertex of degree at least
+$N/d$ lies within graph distance two of such a center. Keep a countable
+collection of these centers, padding the lists to fixed sizes with an
+arbitrary vertex. Pass to limits for all pairwise resistances, which
+are bounded by one. Identify centers at limiting distance zero.
+
+Assign each vertex to a covering center at the least eligible $d$,
+with ties resolved by a fixed rule. For each fixed $D$ keep only
+assignments made at $d\le D$. Their total omitted mass is at most
+$1/(WD)$. Pass to limits for the masses in the finitely many retained
+classes at each cutoff. The limiting class masses increase with $D$
+and their final values sum to one. For each fixed $D$, all retained
+class diameters tend to zero in resistance, and distances between
+classes converge. Choosing $D=D_N\to\infty$ sufficiently slowly
+therefore gives the asserted groups, after dropping classes with zero
+limit mass. More explicitly, on the stage for cutoff $D$ ensure
+the sum of absolute errors of its finitely many masses, all retained
+diameters and the maximum error of the pair distances are each
+at most $1/D$.
+
+For a fixed finite $I$, the closed neighborhoods $B_i^+$ of these
+groups are eventually disjoint and have resistance diameters $o(1)$.
+Also
+\[
+ |B_i^+|^2\ge \sum_{x\in B_i}d_x=WN^2\pi(B_i).
+\]
+This gives the bound on $S$. To prove \eqref{forestbound}, contract
+the neighborhoods for counting vertices only. In this connected
+quotient choose a tree connecting the contracted vertices, pruning
+all other leaves. The tree has at most
+$N-\sum_{i\in I}|B_i^+|+|I|-1$ edges and at most $2(|I|-1)$ edge
+incidences at contracted vertices, since each remaining ordinary
+vertex has degree at least two in the tree. Lift the edges to the
+original graph and join each new end inside a neighborhood to its
+representative by a virtual pair. The resulting pairs and edges
+connect the terminals. Every separating forest therefore separates
+some such pair or edge. Each virtual pair costs $o(1)$ resistance
+and each ordinary edge at most $W/N$. This gives \eqref{forestbound}.
+\end{proof}
+
+Define
+\begin{equation}\label{L}
+      L=w(1-\sqrt w\, S)\le \frac4{27 S^2}.
+\end{equation}
+Equality in this scalar inequality requires $\sqrt w S=2/3$.
+
+\subsection{Coherence and short excursions}
+
+\begin{lem}\label{coherence}
+At every fixed positive time, each fixed $B_i$ has a common bit
+up to stationary mass tending to zero in expectation, uniformly over
+initial bit configurations. The estimate is uniform over times
+bounded below by any positive constant. The same holds for any
+number of colors.
+\end{lem}
+\begin{proof}
+For two independent walks let $u(x,y)$ be the probability of avoiding
+a meeting up to time $t$. This function, zero on the diagonal, is the
+semigroup of the product walk killed on the diagonal applied to the
+indicator of the complement. Its product energy in $\pi\otimes\pi$,
+including edges incident to the diagonal, is at most $1/t$ by the
+spectral theorem and $\lambda e^{-2t\lambda}\le1/t$. Apply the
+resistance inequality to $u(x,\cdot)$ between $x$ and $y$. For $x,y$
+sampled independently from $\pi$ conditioned on $B_i$, this gives
+\[
+   \E u(x,y)^2\le \frac{\diam_R(B_i)}{\pi(B_i)t}.
+\]
+Indeed the energy of the second-coordinate slices averaged in
+$\pi$ is bounded by the product energy. By the voter dual the sampled
+colors disagree with probability at most $\E u(x,y)$. For any
+empirical color fractions $p_j$ the fraction outside a largest color
+is $1-\max_jp_j\le1-\sum_jp_j^2$, which proves the assertion.
+\end{proof}
+
+\begin{lem}\label{exit}
+Fix a group $B_i$, a center $b_i\in B_i$ and a radius $\rho>0$.
+A walk started from $\pi$ conditioned on $B_i$ exits the resistance
+ball of radius $\rho$ about $b_i$ by time $h$ with probability at most
+$o_N(1)+O_{i,\rho}(h)$.
+\end{lem}
+\begin{proof}
+For any fixed $r>0$ there is an $r$-net of bounded size in the
+resistance metric. Traverse a spanning tree twice and use edge lengths
+$W/N$ along the traversal, whose total length is at most two.
+For each net point $y$ at distance at least $\rho/2$ from $b_i$,
+take the harmonic voltage equal to zero at $b_i$ and one at $y$.
+Its energy is at most $2/\rho$. The stationary $L^1$ norm of its
+generator is at most $4/\rho$, since only the two boundary currents
+are nonzero. Its starting mean is $o_N(1)$ by the resistance inequality.
+For $r$ small compared with $\rho$ it is at least $1/2$ on the
+$r$-ball about $y$. At each deterministic time the walk's law
+is dominated by $\pi/\pi(B_i)$, so the expected absolute drift
+accumulated up to $h$ is $O_{i,\rho}(h)$. Stop on reaching voltage
+$1/2$ and use a union bound over the net.
+\end{proof}
+
+If only one group occurs, Lemmas~\ref{coherence} and \ref{restart}
+already give $\E\tau\to0$ for binary starts, by first waiting an
+arbitrarily short fixed time. In the rest of the upper-bound argument
+there are at least two groups.
+
+\section{The deterministic inequality}\label{statement}
+
+We specify the correction to the entropy estimate before proving its
+existence. Fix the list of masses in Lemma~\ref{groups} and choose
+its first $k\ge0$ entries, denoting these masses by
+$a_1,\dots,a_k$. Write
+$\nu=1-\sum_{i\le k}a_i$.
+
+Specify a feature $f_i\in\bits$ on each of the $k$ groups and a mean
+feature $F_*\in[0,1]$ on the remaining mass. For a state
+$s\in\bits^k$ and residual mass $0\le t\le\nu$ in bit one define
+\[
+ P=p_s+t,\qquad p_s=\sum_i a_i s_i,\qquad Q=1-P .
+\]
+A correction consists of affine functions $R_s(t)$, depending on
+the specified features. Their coefficients are continuous in $F_*$.
+We require
+\begin{equation}\label{boundary}
+ R_0(0)=0,\qquad R_{\bar s}(\nu-t)=R_s(t),\qquad \bar s=1-s ,
+\end{equation}
+with opposite slopes even if $\nu=0$. Put
+\[
+   \beta_i=\sum_{\substack{j\ne i\\ f_j=f_i}} a_j+
+       \nu\big(f_i F_*+(1-f_i)(1-F_*)\big).
+\]
+Thus the scalar $\beta_i$ here denotes the other mass with the same
+feature as site $i$,
+using fractional shares on the remainder.
+
+For $s_i=1$ write $a=a_i$, $x=P-a$, $y=Q$, and let $s-i$ be the
+state after $i$ changes to zero. For every $t$ with $0<P<1$ and
+all $\lambda,\mu\ge0$ with
+$\lambda+\mu=\beta_i$, $\lambda\le x$, $\mu\le y$, require
+\begin{align}
+ R_s(t)-R_{s-i}(t)-aR'_s
+ &\le x\log\frac{x}{x+a}+(y+a)\log\frac{y+a}{y}
+ \notag\\
+ &\quad-\frac{a^2}2\left[
+   \frac{(x-\lambda)^2}{(x+a)^2x}
+     +\frac{(y-\mu)^2}{y^2(y+a)}\right].\label{rebate}
+\end{align}
+A term with $x=0$ is taken as zero. Here $\lambda,\mu$ represent the
+shares of $\beta_i$ in bits one and zero. The right side is exactly
+\eqref{gap} for a change at $i$. For example,
+$|f_i-u_1|=(x-\lambda)/(x+a)$.
+
+Finally, let $s$ have independent fair bits and take $t=\nu/2$. Define
+\[
+ M_*=\sum_i a_i(s_i-P)f_i+\nu(1/2-P)F_* .
+\]
+With the same convention at consensus as before, require
+\begin{equation}\label{initial}
+ \E_s\left[H(P)+\frac{M_*^2}{2PQ}-R_s(\nu/2)\right]\le J .
+\end{equation}
+The number $J$ is independent of the features. When $k=0$ we take
+$R=0$ and $J=\log 2$.
+
+\begin{prop}[Mass inequality]\label{atomic}
+For every finite or countable list of positive masses summing to
+one with $S=\sum_i\sqrt{m_i}<\infty$, one may choose $0\le k\le8$
+and $0\le J\le S^2/16$ such that for every choice of features there
+exist corrections satisfying
+\eqref{boundary}, \eqref{rebate} and \eqref{initial}.
+The inequality $J<S^2/16$ is possible unless the list is
+$(1/2,1/2)$.
+\end{prop}
+
+Sections~\ref{near}--\ref{computer} prove this deterministic result.
+The next section explains how it yields the desired bound despite the
+possible presence of arbitrarily many small groups.
+
+\section{From the local inequality to time}\label{time}
+
+\begin{prop}\label{macro}
+For the uniform balanced binary initial law and the subsequence of
+Lemma~\ref{groups}, any choice as in Proposition~\ref{atomic} gives
+\[
+                  \limsup_N\E\tau\le LJ .
+\]
+When there are just two groups, one may replace $L$ by
+$\limsup_N R(x_1,x_2)$ for terminals in those groups.
+\end{prop}
+
+Take a finite terminal list $I$ including the first $k$ groups.
+Independently of the dynamics and of each other, sample $x_i$ with
+law $\pi$ conditioned on $B_i$. Hold these choices fixed throughout
+the dynamics. On each $B_i$, $i\in I$, we have $h_i=1-o_N(1)$ uniformly:
+its energy $D_{ii}$ is bounded for fixed $I$. Let
+$\nu_I=1-\sum_{i\in I}m_i$.
+Use a mesh of width $h$ on $[\eta,A]$ with $\eta>0$, allowing a
+shorter final interval. We first let $N\to\infty$ at fixed mesh and
+then let $h\downarrow0$. A terminal changes on a mesh interval if its
+two observed bits are different. The following estimates are for the
+full mesh before any stopping.
+
+\begin{lem}\label{few}
+In these iterated limits, the expected number of intervals on which
+a given terminal changes stays bounded. The expected number on which
+two given distinct terminals both change tends to zero.
+\end{lem}
+\begin{proof}
+For a terminal $i$, take an auxiliary list $J'$ large enough that
+$\nu_{J'}<m_i/4$. Form the associated harmonic indicator $h_i$ for
+that list. The observation $\sum_z\pi_z h_i(z)\xi_z$ changes by at
+least $m_i/2$ when the terminal changes, outside an event of
+probability $o_N(1)$ for fixed mesh. This follows from
+Lemma~\ref{coherence}, also applied at the sampled representatives,
+and the approximation of $h_i$ on the retained groups.
+The expected sum of squared mesh increments of this observation is
+at most $2+O_{J'}(Ah)$ by its drift and bracket bounds from
+Section~\ref{primitive}. This proves the first assertion.
+
+For a pair $i,j$ take disjoint fixed resistance neighborhoods of
+the two groups. On a given interval condition on the old bit
+configuration and average over the two independent representative
+samples. Trace their new bits backwards up to the old time or the
+first exit of their respective paths from the neighborhoods. These
+stopped paths are independent given the old state, since their source
+clocks are in disjoint sets. Let $p_i$ be the conditional probability
+that the $i$ path exits or that it ends at a bit opposite to the old
+majority of $B_i$. Define $p_j$ likewise. With an error $o_N(1)$
+in total expectation for fixed mesh, a double change requires both
+events. The error concerns the old representatives missing their
+majorities. The sum of $\E p_i$ over intervals stays bounded in
+the iterated limits by the exit estimate, the first assertion and the
+same old-majority error.
+
+For each $\eps>0$, on each interval,
+\[
+   p_i\le\eps+O_{i,\eps}(h)+o_N(1)+r_i ,
+\]
+where $r_i$ is the old minority fraction within $B_i$, of expectation
+$o_N(1)$. Indeed take a smaller fixed neighborhood excluding the other
+groups of a sufficiently large finite list. Its stationary mass outside
+$B_i$ is at most $\eps\,\pi(B_i)+o_N(1)$. Count exits from this
+smaller neighborhood using Lemma~\ref{exit}, and use stationary
+domination by $\pi/\pi(B_i)$ for the path endpoint inside.
+The sampling in this conditional estimate is legitimate because
+the old configuration is independent of the representatives.
+Summing $\E(p_i p_j)$ and using the bound on the sum of $\E p_j$
+from the original neighborhoods gives a limit superior at most
+$C\eps$, with $C$ independent of $\eps$. This proves the claim.
+\end{proof}
+
+One consequence will be used repeatedly. On intervals with a
+specified terminal change, ignore the changes of all other groups
+when computing increments of $p,X,Y$, with an error tending to
+zero in summed expectation. Indeed, first enlarge the list to a fixed
+$J'\supset I$. Simultaneous changes there have negligible expected
+count. For fixed mesh all retained groups are coherent at the mesh
+points up to errors tending to zero. The unretained mass is at most
+$\nu_{J'}+o_N(1)$, multiplied in the sum by the bounded expected
+count of changes of the original terminal. Now exhaust the list of
+groups. The same argument applies to bounded uniformly continuous
+functions of these errors that vanish at zero.
+
+\begin{proof}[Proof of Proposition~\ref{macro}]
+Choose $0<\delta<1/4$ smaller than half every one of the first $k$
+masses. Stop at the first mesh point with $p\le\delta$ or $p\ge1-\delta$,
+or at $A$, writing the time as $\sigma$. Take the list $I$ large
+enough that $\nu_I<\delta/4$. For each split use the actual first
+$k$ terminal bits $s$, and set
+\[
+  t=p-p_s,\qquad
+  \Psi=\Phi-R_s(t).
+\]
+Extend the affine formula for $R_s$ outside the nominal range if
+necessary. Take $F_*$ in the correction to be the $\pi$-average
+of $\phi$ off the first $k$ groups, with any value if the set is
+empty. This depends on the sampled representatives but is independent
+of the dynamics. The nominal residual feature mass $\nu F_*$ and
+the true residual feature mass differ by $o_N(1)$.
+With fixed $k$ the correction and its slopes are uniformly bounded
+by compactness. In estimates below the dependence on these
+fixed data is implicit.
+
+\paragraph{Tangent inequality at a change.}
+At the start of an active mesh interval the proposed linear
+increment of $\Psi$, in the coordinates $p,M$, is
+\begin{equation}\label{linear}
+ (\partial_p\Phi-R'_s)\,\Delta p+\frac{M}{pq}\,\Delta M .
+\end{equation}
+On intervals with a terminal change this is an upper bound on the
+actual increment, up to errors vanishing in summed expectation.
+Indeed, for a change at $i\le k$ we may take the single-group
+limit just described. A loss of ones gives $\Delta p=-a_i$ and
+leaves $t$ unchanged. Formula~\eqref{gap} and \eqref{rebate} give
+the assertion, including the term $-a_i R'_s$ on the left of
+\eqref{rebate}. The true other mass having the same feature is
+calculated by giving a site $z$ share $\phi_z$ if $f_i=1$ and
+$1-\phi_z$ otherwise. On the heavy groups these shares converge
+to the prescribed binary values and their residual total converges
+to the one in $\beta_i$, in the sense of a vanishing difference even
+when $F_*$ varies. Thus the two shares in the two bits have precisely
+the required constraints in every subsequential limit. A loss of
+zeros follows from \eqref{boundary}. At a change of a terminal
+outside the first $k$, $s$ stays fixed, so the ordinary tangent
+inequality suffices.
+
+For clarity about boundary cases, the old $p$ is bounded away from
+zero and one, all old derivatives are bounded and continuous, and
+$\Phi$ itself is continuous up to consensus. Compactness of the
+other observed quantities therefore makes the positive part of
+the violation tend uniformly to zero as the errors in the single-group
+description tend to zero. This argument also applies when $\nu=0$.
+Lemma~\ref{few} and its consequence justify summing the errors.
+
+\paragraph{Intervals without a terminal change.}
+Now the correction is affine with fixed $s$. Both coordinate increments
+$\Delta X,\Delta Y$ have magnitude at most $\nu_I+o(1)$ in probability
+for fixed mesh, by coherence and the terminal harmonic values.
+Taylor expand in these two coordinates. The pure quadratic terms
+are nonpositive. Outside an error vanishing for fixed mesh, the
+remainder is bounded by
+\[
+ C_\delta(\nu_I+o(1))\big[(\Delta X)^2+(\Delta Y)^2\big].
+\]
+Indeed the derivatives of order three are uniformly bounded when $p$
+stays in $[\delta/2,1-\delta/2]$. Exceptional increments cost $o_N(1)$
+in expectation for fixed mesh by boundedness of the function and
+the old derivatives. The expected sum of squares is bounded by an
+absolute constant in the iterated limits by the drift and bracket
+bounds.
+
+The mixed term needs a separate argument because $\Phi$ need
+not be concave in all directions. Reinsert in that term the intervals
+with a terminal change. Their contribution vanishes in summed
+absolute expectation since just one of $X,Y$ moves in the single-group
+limit. Replace the increments by their martingale parts at cost
+$O_{\delta,I,A}(\sqrt h)$ in summed expectation by Cauchy--Schwarz.
+The mixed derivative is nonpositive at the old state and the joint
+bracket is nonnegative. Conditional expectation therefore gives a
+nonpositive total contribution on the active intervals. All of these
+arguments may be made conditional on the representatives when using
+the martingale property. The estimates discarding rare changes instead
+use unconditional expectation, and restricting to active intervals
+only decreases their absolute errors.
+
+\paragraph{Drift and stopping.}
+The first term of \eqref{linear} has zero expectation. The other term
+has expectation given by integrating its mesh-start coefficient against
+the drift of $M$. In the numerator replace $M$ by its value at the
+integration time, with total error $O_{\delta,I,A}(\sqrt h)$ by the
+bracket and bounded drift. Retain the old denominator. After weighting
+by $w_f$ and summing, \eqref{clock} now applies. Its right side differs
+from $-p(1-p)$ at the integration time by at most
+$O(\nu_I)+o_N(1)$ in absolute expectation, uniformly for times
+at least $\eta$. Indeed $\sum_i h_i(z)\xi_{x_i}$ approximates the
+bit at $z$ in mean on the retained groups by Lemma~\ref{coherence},
+with the estimate averaged in $\pi$, and the omitted mass is small.
+Replacing $p(1-p)$ in the numerator by its mesh-start value costs
+$O_{\delta,A}(\sqrt h)$ after integration by the martingale bound.
+
+It follows that, in the order $N\to\infty$ then $h\downarrow0$,
+\begin{equation}\label{stopped}
+ \limsup \E(\sigma-\eta)
+ \le \limsup \E\sum_f w_f\big[\Psi(\eta)-\Psi(\sigma)\big]
+     +C_{\delta,A}\nu_I .
+\end{equation}
+The same bound holds for the limit superior of the difference
+between the left and the first term on the right, with the
+difference taken before the limits. The constant $C_{\delta,A}$
+is independent of the list after the $h$ limit, as the remaining
+Taylor estimates use $\sum_f w_f\le1$ and the drift estimate uses
+\eqref{clock}.
+
+When the terminal state at $\sigma$ has a small minority, the first
+$k$ terminals all carry the majority bit up to an error of probability
+$o_N(1)$ at fixed mesh. Hence $\Psi(\sigma)\ge-O(\delta)$ there by
+\eqref{boundary}. The expected remaining time in that case is at most
+$H(\delta)+\delta/2$ by Lemma~\ref{restart}. Stopping at $A$ before
+the threshold costs $O(2^{-\lfloor A/2\rfloor})$ in both estimates.
+
+\paragraph{Initial values.}
+For fixed $I$, the sampled terminal bits at time $\eta$ approach
+independent fair bits as $N\to\infty$ and then $\eta\downarrow0$.
+The backward paths stay in disjoint fixed neighborhoods with
+probability $1-O_I(\eta)-o_N(1)$ by Lemma~\ref{exit}. Conditional on
+the paths and the representatives on this event, the initial bits
+at the distinct ancestors have the balanced hypergeometric law, which
+has the asserted limit. The bounded forest weights and features can
+be retained in this computation since they are determined by the
+representatives and the graph.
+
+By coherence, the other sites in each retained group can be assigned
+its terminal bit and their features replaced by the corresponding
+$f_i$. Give half of each bit to the remaining sites. Their effect
+on $p$ and $X$ is at most $\nu_I+o_N(1)$, so the resulting error in
+the potential tends uniformly to zero as $I$ exhausts the groups.
+Average out each nonheavy terminal bit in turn. Varying just that bit
+moves $X,Y$ in a common direction and keeps $s$ fixed. The Hessian
+sign and continuity permit Jensen's inequality in this one variable,
+and the correction is affine. The resulting potential is bounded
+in expectation by \eqref{initial}, since the residual feature mass is
+$\nu F_*+o_N(1)$.
+
+Use \eqref{stopped}, the estimates at stopping and \eqref{forestbound}.
+After $N\to\infty$ and $h\downarrow0$ let $\eta\downarrow0$,
+exhaust the groups by $I$, then let $A\to\infty$ and
+$\delta\downarrow0$. This gives $\limsup_N \E\tau\le LJ$.
+For just two groups the actual weight $W_I$ is the resistance between
+their terminals and can be kept throughout the estimate.
+\end{proof}
+
+\section{The constants and equality in the limit}\label{finish}
+
+We finish the proofs of the two theorems assuming the mass inequality.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For balanced binary colors the upper bound is immediate from
+\eqref{L} and Proposition~\ref{macro} on every subsequence attaining
+the limit superior, since
+\[
+         \limsup_N \E\tau\le LJ
+                 \le \frac4{27 S^2}\frac{S^2}{16}=\frac1{108}.
+\]
+
+For the other upper bound, condition on the number $k$ of distinct
+backward ancestors at the initial time of all sites at time $t$.
+For any exchangeable initial law, the conditional probability of
+nonconsensus is the probability $g_N(k)$ that $k$ distinct sampled
+vertices do not all have the same initial color. For $k=1$ this
+probability is zero. For fixed $k\ge2$ compare with replacement
+sampling. Given empirical color fractions $p_i$, the monochromatic
+probability with replacement is
+$\sum_i p_i^k\ge(\sum_i p_i^2)^{k-1}$. The comparison error is at
+most $\binom{k}{2}/N$. Jensen's inequality over the empirical
+fractions and the definition of $q_N$ give
+\[
+  g_N(k)\le 1-(1-q_N)^{k-1}+O_k(1/N)
+             \le (2q_N+o(1))(1-2^{1-k}).
+\]
+For the last inequality divide by $q_N$ and sum a geometric series,
+using $\liminf q_N\ge1/2$. For the balanced law the corresponding
+$g_N^{\rm bal}(k)$ tends to $1-2^{1-k}$. In fact
+$g_N(k)\le(2q_N+o(1))g_N^{\rm bal}(k)$ uniformly in $k\le N$.
+For $k$ beyond any fixed cutoff use $g_N(k)\le1$ and monotonicity
+of $g_N^{\rm bal}$, then send the cutoff to infinity.
+Integrating the survival probabilities proves the upper bound.
+
+All distinct colors dominate every start by the copying construction.
+They give the same distribution of consensus time as the coalescence
+time of walks started everywhere, by reversing the graphical arrows
+over each deterministic horizon. The uniform upper bound for
+all-distinct starts and restart therefore imply uniform exponential
+tails for all consensus times on this scale and for the meeting time
+of any two walks.
+
+Consider now the claimed barbells. Their two cliques have stationary
+masses tending to $1/2$. Let $\ell$ be the length in edges of the
+joining path, so $R_0=W\ell/N\to2/27$. The voltage $h$ equal to one
+and zero on the two cliques and linear along the path has energy
+$1/R_0$. Write $\mathcal D$ for the positive Dirichlet operator of
+the product walk killed on the diagonal, and $T_{\rm meet}$ for the
+meeting time. With $u(x,y)=|h(x)-h(y)|$ one has
+$\langle u,\mathcal D u\rangle\le2/R_0$ and
+$\langle\ind,u\rangle\to1/2$ in the product stationary inner
+product, with $\ind$ one off the diagonal. Thus
+\[
+ \E_{\pi\otimes\pi} T_{\rm meet}
+ =\langle \ind,\mathcal D^{-1}\ind\rangle
+ \ge \frac{\langle \ind,u\rangle^2}{\langle u,\mathcal D u\rangle}
+ \ge \frac1{108}-o(1).
+\]
+Here the first identity is the integrated killed semigroup, and the
+inequality is Cauchy--Schwarz.
+
+At voter time $t$ the probability of disagreement between two
+independent $\pi$ samples is
+$q_N\PP_{\pi\otimes\pi}(T_{\rm meet}>t)$ by duality.
+Conditionally on a binary configuration it is $2p(1-p)\le1/2$,
+and it vanishes after consensus. For any number of colors its
+expectation is at most $\tfrac12\PP(\tau>t)+o(1)$ uniformly on
+compact time intervals bounded away from zero. Indeed each clique
+has vanishing resistance diameter, and Lemma~\ref{coherence} shows
+that two colors account for all but $o(1)$ mass in expectation.
+Integrate first on such intervals and use the uniform tails at
+infinity and bounded probabilities at zero. This yields
+$\E \tau\ge2q_N\E_{\pi\otimes\pi}T_{\rm meet}-o(1)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stab}]
+The comparison in the preceding proof forces asymptotic equality
+in the balanced binary bound. Pass to any subsequence and then a
+further subsequence as in Lemma~\ref{groups}. We must have $w>0$.
+Strictness in Proposition~\ref{atomic} requires two groups, both of
+mass $1/2$, and equality in \eqref{L} gives $w=2/9$.
+The two-terminal assertion of Proposition~\ref{macro} and
+\eqref{forestbound} now give $R(x_1,x_2)\to2/27$.
+
+Each of the disjoint sets $B_i^+$ has size at least $N/3-o(N)$.
+Since their resistance diameters vanish, a shortest path between the
+sets has at least $N/3-o(N)$ edges by the graph-distance bound.
+Thus both sets and the interior of this path each have size
+$N/3+o(N)$. Moreover, each set induces at least
+$\tfrac12\sum_{x\in B_i}d_x=N^2/18+o(N^2)$ edges. Its missing
+clique edges therefore number $o(N^2)$. The path is induced and only
+its first and last interior vertices can have extra edges to their
+respective end sets. There is no edge between these sets. Deleting
+the $o(N)$ unused vertices and at most $2N$ extra attachments,
+then filling in the two cliques, gives the assertion. This argument
+applies along a further subsequence of every subsequence, hence yields
+the stated asymptotic conclusion.
+\end{proof}
+
+\section{The mass inequality near one or two groups}\label{near}
+
+We start the proof of Proposition~\ref{atomic}. A lower bound on
+the right of \eqref{rebate}, uniform in features, is
+\begin{equation}\label{cost}
+ C(a,x,y)=x\log\frac{x}{x+a}-\frac{a^2x}{2(x+a)^2}
+       +(y+a)\log\frac{y+a}{y}-\frac{a^2}{2(y+a)} .
+\end{equation}
+This follows by replacing $x-\lambda,y-\mu$ by $x,y$.
+The sum of the first two terms plus $a$ and the sum of the last
+two minus $a$ are nonnegative convex homogeneous functions of
+$(a,x)$ and $(a,y)$, respectively. Their derivatives in $a$ are
+\[
+  h^2(2-h),\qquad -\log(1-z)-z+z^2/2,
+       \qquad h=\frac a{x+a},\quad z=\frac a{y+a}.
+\]
+Both functions vanish at $a=0$ and have nonnegative increasing
+derivatives. Convexity in both arguments follows by homogeneity,
+as a perspective of a convex function. They are nonincreasing in
+the second argument, also clear from the derivatives below.
+Write $F_0(a)=-\log(1-a)-a^2/2$. When $x+y=1-a$,
+\begin{equation}\label{nearbound}
+ C(a,x,y)\ge F_0(a)+x\log x-x/2
+\end{equation}
+by bounding the $y$ terms at $y=1-a$. We use
+$M_*^2/(2PQ)\le PQ/2$ throughout this section.
+
+\subsection{One large mass}
+
+Let $m=m_1\ge0.94$, $v=1-m$ and take $k=1$.
+For $v>0$ put
+\[
+ b=-m\log v-v/2-m^2/2,\qquad R_0(t)=bt,\quad R_1(t)=b(v-t).
+\]
+Here $b>0$. The left side of \eqref{rebate} is
+$b(1-2t)\le b$, and \eqref{nearbound} gives $C(m,t,v-t)\ge b$
+because $t\log t-t/2$ decreases up to $v\le0.06$.
+The left side of \eqref{initial} is bounded by
+\[
+ H(v/2)+v/4-bv/2
+ \le (v/2)(2+\log2-v\log v)
+ \le 1.44v <\frac{1+2\sqrt{v(1-v)}}{16}\le\frac{S^2}{16}.
+\]
+For the strict inequality divide by $v$ and check $v=0.06$.
+For $v=0$ take $R=0$ and $J=0$.
+
+\subsection{Two masses and a small remainder}
+
+Let $m=m_1<0.94$, $n=m_2$ and $v=1-m-n\le1/2048$. Take $k=2$
+and put $p=m+v/2$, $q=n+v/2$, $d=F_0(q)-F_0(p)$.
+For $v>0$ use
+\[
+ (B,D_0)=
+ \begin{cases}(3,6)&m\le0.65,\\ (5,18)&m>0.65,\end{cases}
+ \quad b=\log(1/v)-B,\qquad U=H(p)-pq/2-D_0v ,
+\]
+and
+\[
+ R_{00}(t)=bt,\quad R_{11}(t)=b(v-t),\quad
+ R_{10}(t)=U+d(t-v/2),\quad R_{01}(t)=R_{10}(v-t).
+\]
+Here $q>0.349$ and $|d|\le0.7$ in the first case, while $q>0.059$
+and $|d|\le3$ in the second. In particular $b>0$ and $U\ge |d|v/2$,
+using $H(p)\ge2pq$.
+
+In a mixed state let $a$ be the mass carrying one,
+$p_i=a+v/2$ and $d_i$ the slope $d$ or $-d$ of this state.
+The required estimate follows from
+\begin{align*}
+ &C(a,t,1-a-t)+bt+d_i(p_i-t)\\
+ &\quad\ge F_0(p_i)+d_ip_i-\frac{v}{2(1-p_i)}
+            +t[\log(t/v)-B-1/2-|d|]\\
+ &\quad\ge H(p)-pq/2-v\left(\frac1{2q}+B+1/2+|d|\right)\ge U .
+\end{align*}
+We used \eqref{nearbound}, $F_0'(z)\le1/(1-z)$,
+$F_0(p_i)+d_ip_i=H(p)-pq/2$, and the minimum at one of
+$r(\log r-B-1/2-|d|)$ on $[0,1]$.
+For $s=11$ the first two terms of \eqref{cost} are at least
+$-a$, so
+\[
+ C(a,1-a-v+t,v-t)\ge a(\log(1/v)+\log a-1.5)\ge b(a+v).
+\]
+Indeed $a(B+\log a-1.5)>0.03$ in both cases, using
+$a>0.349$ or $a>0.059$, and $vb<0.004$.
+This proves \eqref{rebate}. At $v=0$ take $b=0$ and
+$U=H(p)-pq/2$. Only the mixed states require a check, given by
+the same identity for $F_0(p_i)+d_ip_i$.
+
+The initial bound \eqref{initial} holds with
+\[
+ J=pq/2+v\left(\frac{D_0}2+\frac{1.5+\log2+B}{4}\right),
+\]
+by averaging the two mixed and the two unanimous states and using
+$H(v/2)\le(v/2)(1+\log(2/v))$ when $v>0$.
+Since $mn=pq-v/2+v^2/4$,
+\[
+ \frac{S^2}{16}-\frac{pq}2
+ \ge \frac{(1-2\sqrt{pq})(1+4\sqrt{pq})}{16}
+      +\frac{\sqrt{v(1-v)}}8-\frac{v}{16\sqrt{pq}} .
+\]
+For $m\le0.65$ the coefficient of $v$ in $J$ plus
+$1/(16\sqrt{pq})$ is below $4.5$, whereas
+$\sqrt{(1-v)/v}/8>5.6$ for $v>0$. For $m>0.65$ this combined
+coefficient is below $11.2$, and the first term on the right is
+at least $0.008$ since $pq\le0.2275$. This proves strictness
+except at $v=0$, $m=n=1/2$.
+
+\section{Certifying a region by its pairs of vertices}\label{lattice}
+
+We will cover the remaining mass lists by regions on which one
+correction can be constructed by interpolation. This section gives
+the inequalities checked on a finite list of vertices. The geometry
+of the cover and the arithmetic verification follow in the next
+section.
+
+\subsection{The gain from shared features}
+
+The excess of the right side of \eqref{rebate} over $C(a,x,y)$ is
+\[
+ \frac{a^2}2\left[
+ \frac{\lambda(2-\lambda/x)}{(a+x)^2}
+  +\frac{\mu(2-\mu/y)}{y(y+a)}\right]
+ \ \ge\ c_i(1-2x),\qquad
+ c_i=\frac{a_i^2 \beta_i}{2(1-a_i+a_i^3)}.
+\]
+We omit a zero term at $x=0$. Indeed the factors in parentheses
+are at least one, $y(y+a)\le1-a$, and for $x\le1/2$,
+\[
+ (a+x)^2(1-2x)\le ((1+2a)/3)^3\le1-a+a^3
+\]
+by the arithmetic--geometric mean inequality and
+$27(1-a+a^3)-(1+2a)^3=(1-a)^2(19a+26)$. For $x>1/2$ the claimed
+lower bound is nonpositive.
+
+It follows that to a correction for the coarse cost $C$ we may add
+\begin{equation}\label{feature}
+  \sum_i c_i\big[s_iQ+(1-s_i)P\big].
+\end{equation}
+At a switch of $i$ its contribution to the left of \eqref{rebate}
+is $c_i(y-x+a_i)=c_i(1-2x)$, since every other summand is affine
+in $P$ with unchanged bit. Its expected initial value is
+\[
+ B_f(m)=\frac14\sum_i b(a_i)\beta_i,\qquad
+ b(a)=\frac{a^2(1-a)}{1-a+a^3},
+ \qquad m=(a_1,\dots,a_k,\nu).
+\]
+Here and below $m$ in a function argument denotes this projected
+list. Since \eqref{feature} is affine in $F_*$ and $M_*^2$ is convex
+in $F_*$, the two endpoints $F_*=0,1$ suffice for \eqref{initial}
+whenever the coarse correction is feature independent. Complementing
+all features preserves the objective, so it suffices to check $F_*=0$
+for all $f\in\bits^k$.
+
+\subsection{Supporting planes and difference inequalities}
+
+For $h,z\in(0,1)$ a supporting plane below \eqref{cost} is
+$L(a,x,y)=A_0 a-B_0 x-D_0 y$, where
+\begin{align*}
+ A_0&=h^2(2-h)-\log(1-z)-z+z^2/2,\\
+ B_0&=-\log(1-h)-h+h^2(2h-1)/2,\\
+ D_0&=z/(1-z)+\log(1-z)-z^2/2 .
+\end{align*}
+These are the two perspective tangents from Section~\ref{near},
+with $h,z$ chosen independently. The lower bound extends to $x=0$
+by continuity.
+
+Fix $k\ge1$. Suppose the projected list $m$ is a convex
+combination $\sum_v\theta_v m^v$ of normalized vertex lists
+$m^v=(a_1^v,\dots,a_k^v,\nu_v)$. At each vertex choose slopes
+$d_s^v$ with $d_{\bar s}^v=-d_s^v$, and for each $s_i=1$ a plane
+$L_{si}^v$ as above. The coarse correction will be
+\begin{equation}\label{quadratic}
+ R_s^{\,0}(t)=\frac12\sum_{v,w}\theta_v\theta_w U_s^{vw}
+              +\left(\sum_v\theta_v d_s^v\right)(t-\nu/2).
+\end{equation}
+For each unordered vertex pair, including $v=w$, choose
+$U_s^{vw}=U_s^{wv}=U_{\bar s}^{vw}$, with
+\[
+ U_0^{vw}=(d_0^v\nu_w+d_0^w\nu_v)/2 .
+\]
+This gives \eqref{boundary}. For $s_i=1$ put $r=s-i$ and for
+$j\in\{0,1\}$ write
+\[
+ C_{si,j}^{vw}=
+ L_{si}^v(a_i^w,p_r^w+j\nu_w,p_{\bar s}^w+(1-j)\nu_w)
+  +a_i^w d_s^v+(j-1/2)\nu_w(d_r^v-d_s^v) .
+\]
+Require
+\begin{equation}\label{difference}
+ U_s^{vw}-U_r^{vw}\le C_{si,j}^{vw}+C_{si,j}^{wv}
+     \qquad(j=0,1).
+\end{equation}
+Multiply by $\theta_v\theta_w/2$ and sum over ordered pairs.
+The result is the coarse version of \eqref{rebate} at $t=j\nu$ with
+the cost replaced by the convex combination of the planes. Both
+sides of this last inequality are affine in $t$, so it holds on the
+entire interval, also when $\nu=0$. Adding \eqref{feature} then
+gives the full \eqref{rebate}. The constraints \eqref{difference}
+are ordinary difference inequalities on complement pairs of states.
+For each vertex pair they can be handled independently.
+
+\subsection{The initial objective}
+
+In this subsection $P=p_s+\nu/2$, $Q=1-P$ and $F_*=0$.
+Choose entropy tangency points $r_s^v\in(0,1)$ with
+$r_{\bar s}^v=1-r_s^v$. Define
+\begin{align*}
+ H^v(m)&=\E_s[-P\log r_s^v-Q\log(1-r_s^v)],\\
+ Z_v&=\max_{f\in\bits^k}
+ \left(\E_s\frac{(M_*^v)^2}{2P_v Q_v}-B_f(m^v)\right).
+\end{align*}
+The superscript or subscript $v$ indicates evaluation at $m^v$.
+For each pair put
+\[
+ D=\|m^v-m^w\|_1,\qquad A=\sum_i(a_i^v-a_i^w)^2,\qquad
+ C_1=\sum_i(a_i^v+a_i^w)|a_i^v-a_i^w|
+\]
+and
+\begin{equation}\label{correction}
+ E_{vw}=\frac{A+D(2\sqrt A+C_1)}8
+                 -2\E_s(r_s^v-r_s^w)^2.
+\end{equation}
+
+\begin{lem}\label{pairtest}
+Suppose numbers $J_v$ satisfy $S^2/16\ge\sum_v\theta_v J_v$.
+In addition to \eqref{difference}, suppose every unordered pair,
+including every diagonal pair, satisfies
+\begin{equation}\label{check}
+ H^v(m^w)+H^w(m^v)+Z_v+Z_w+E_{vw}-\E_s U_s^{vw}
+                  <J_v+J_w .
+\end{equation}
+Then \eqref{quadratic} plus \eqref{feature} satisfies \eqref{initial}
+for some $0\le J<S^2/16$ independent of the features.
+\end{lem}
+
+\begin{proof}
+The entropy has $H''\le-4$ inside $(0,1)$. Applying the resulting
+tangent upper bounds and taking a weighted variance gives
+\[
+ \E_s H(P)\le\sum_{v,w}\theta_v\theta_w H^v(m^w)
+        -2\sum_{v<w}\theta_v\theta_w\E_s(r_s^v-r_s^w)^2 .
+\]
+Indeed $\sum_v\theta_v(P-r_s^v)^2$ is at least the weighted
+variance of the tangency points.
+
+For fixed $f,s$ put $F_1=\sum_i a_i f_i s_i$, $G_1=\sum_i a_i f_i$.
+Then
+\[
+ \frac{M_*^2}{2PQ}=\frac12\left(
+  \frac{F_1^2}P+\frac{(G_1-F_1)^2}Q-G_1^2\right).
+\]
+Write $u=F_1/P$ and $z=(G_1-F_1)/Q$, using any value in $[0,1]$
+at a zero denominator. The sum of the first two perspectives
+at the vertices averaged with weights $\theta_v$, minus their sum at
+the mixture, is
+\begin{align*}
+ &\sum_v\theta_v\left[
+ \frac{(F_1^v-P_vu)^2}{P_v}
+  +\frac{(G_1^v-F_1^v-Q_vz)^2}{Q_v}\right]\\
+ &\quad\ge\sum_v\theta_v\big[G_1^v-G_1-(u-z)(P_v-P)\big]^2
+   =\sum_{v<w}\theta_v\theta_w
+     \big[\Delta G_1-(u-z)\Delta P\big]^2 ,
+\end{align*}
+by Cauchy--Schwarz and weighted variance. Here $\Delta$ is the
+difference between the two indicated vertices and $0/0=0$ in a
+perspective. Averaging over $s$ gives a lower bound with the last
+square replaced by $(|\Delta G_1|-\sqrt A/2)_+^2$, by the triangle
+inequality in $L^2$ and $\E_s(\Delta P)^2=A/4$.
+Since $|\Delta G_1|\le D/2$ and $\sqrt A\le D$, the correction
+needed to upper bound the quadratic quotient at the mixture by its
+vertex average is at most the sum over $v<w$ of
+$\theta_v\theta_w$ times
+\[
+  \frac{|\Delta G_1|^2-(|\Delta G_1|-\sqrt A/2)_+^2}{2}
+        \le \frac{2D\sqrt A-A}{8}.
+\]
+
+For the feature term we have $b''(a)\le2$ and $|b'(a)|\le2a$.
+For example substituting $a=t/(1+t)$ in $2-b''$ and $2a\pm b'$
+and clearing positive denominators gives respectively
+\begin{align*}
+ &2t^3(t^6+9t^5+39t^4+76t^3+81t^2+45t+10),\\
+ &t(t^6+t^5+9t^4+19t^3+24t^2+16t+4),\qquad
+ t^4(3t^3+7t^2+11t+5).
+\end{align*}
+The denominators are $(t^3+t^2+2t+1)^3$ for the first and
+$(t+1)(t^3+t^2+2t+1)^2$ for the other two.
+For each $i$, expand the difference
+\[
+ \sum_v\theta_v b(a_i^v) \beta_i^v-b(a_i)\beta_i
+ = \beta_i\left[\sum_v\theta_v b(a_i^v)-b(a_i)\right]
+   +\sum_{v<w}\theta_v\theta_w\,\Delta b(a_i)\,\Delta \beta_i .
+\]
+The term in brackets is at most the weighted variance of $a_i^v$.
+We have $|\Delta \beta_i|\le D/2$ and
+$|\Delta b(a_i)|\le(a_i^v+a_i^w)|\Delta a_i|$. Thus the correction
+for $-B_f$ is at most the sum of $\theta_v\theta_w(A+DC_1/2)/4$
+over $v<w$. Together the three corrections are bounded by the sum of
+$\theta_v\theta_w E_{vw}$ over $v<w$, as in \eqref{correction}.
+
+Finally multiply \eqref{check} by $\theta_v\theta_w/2$ and sum over
+ordered pairs. The diagonal has $E_{vv}=0$. The calculations above
+and \eqref{quadratic} give a strict bound below $\sum_v\theta_vJ_v$
+independent of $f$. This proves the assertion, including intermediate
+$F_*$ by convexity. If necessary increase the bound to zero.
+\end{proof}
+
+\section{Finite verification of the remaining mass lists}\label{computer}
+
+The calculation in the accompanying \texttt{check} directory is part
+of the proof. We give the cover, the reduction of each region to the
+pair test, and the details of the arithmetic.
+
+\subsection{Charts}
+
+Pad a finite list by zeros. Use ratios $u_i=m_i/m_1$, so $u_1=1$
+and the list is nonincreasing. In this section $T$ denotes the
+\emph{unnormalized tail mass} $\sum_{i>n}u_i$, and $Z=\sum_{i\le n}u_i+T$
+is the normalizing denominator. Take the first $n$ in the following
+table with $u_{n+1}\le c_{n+1}$, stopping at $n=7$ unconditionally.
+Thus $u_n\ge c_n$. Weights and interval endpoints in the table are
+given in millionths except for the bin ratio $\rho$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $10^6 c_n$ & $\rho$ & $10^6T_{\min}$ & bins & cells per interval
+ & intervals\\
+\midrule
+1&1000000&0.900&63000& 1&1&18\\
+2&30000&0.930&480&49&49&48\\
+3&28000&0.900&0&34&595&32\\
+4&22000&0.870&0&28&4060&32\\
+5&24000&0.830&0&21&10626&32\\
+6&25000&0.800&0&17&20349&32\\
+7&38000&0.760&0&12&12376&48\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two lower limits follow from Section~\ref{near}.
+For $n\le6$ each tail ratio is at most $c=c_{n+1}\le0.038$.
+If $T\ge0.75$, then
+\[
+  S^2\ge\frac{(Z-T+T/\sqrt c)^2}{Z}
+       \ge 4T(1/\sqrt c-1)>16\log2 .
+\]
+For $n=7$ and $T\ge10.2$, $S^2\ge Z\ge1+T>16\log2$.
+These regions use $k=0$. The consecutive closed intervals generated
+by \texttt{bands} in \texttt{run.py} start at the tabulated lower
+limit and reach at least the indicated upper cutoff in every row.
+Their endpoints are integer millionths.
+
+For $n\ge2$ start with $g_0=1$, and take
+$g_{j+1}=\max(c_n,10^{-9}\lfloor10^9\rho g_j\rfloor)$ until reaching
+$c_n$ at $g_b$. Enumerate
+\[
+ 0=e_1\le e_2\le\cdots\le e_n<b,\qquad
+ g_{e_i+1}\le u_i\le g_{e_i}\quad(2\le i\le n).
+\]
+For $n=1$ the bin count is one by convention.
+The resulting $\binom{b+n-2}{n-1}$ cells per interval give
+$1{,}736{,}578$ base cells in $242$ intervals in total.
+
+\subsection{Rounding to a chain}
+
+Within a cell with $T\in[\ell,h]$, round $u_2,\dots,u_n,T$
+to their indicated endpoints using one uniform random number.
+Round each quantity to the upper endpoint on an initial interval
+of the uniform variable chosen to preserve its expectation.
+This preserves the order of the $u_i$, since ties of bins use
+the same two endpoints. The rounded vectors form a chain, from
+larger to smaller coordinates. Reweighting each corner probability
+by the ratio of its own $Z$ to the original $Z$ therefore gives
+a convex combination of normalized corners with the prescribed
+normalized coordinates. This remains true under projection to
+the first $k$ masses and the residual total for any $k\le n$.
+
+The verifier uses one $k$ and one choice of slopes and supporting
+planes per corner throughout each cell, and checks all comparable
+pairs of sorted corners, including the diagonals. Thus it works
+simultaneously for all possible chains in that cell. A corner is
+coded by the set of its lower endpoints, with bit zero assigned
+to $T$. Two ordered comparable corners have masks $m\subseteq l$.
+The starting vertex and the bit difference $l\setminus m$ uniquely
+determine the target, so the pair tests can be cached across cells
+with the same parameters.
+
+\subsection{Lower bounds on the target}
+
+To apply Lemma~\ref{pairtest} it remains to choose $J_v$ with
+$S^2/16\ge\sum_v\theta_v J_v$. If nonnegative quantities of total
+mass $T$ are bounded by $c$, the sum of their square roots is at least
+\[
+    r\sqrt c+\sqrt{T-rc},\qquad 0\le r\le\lfloor T/c\rfloor .
+\]
+Indeed concentration up to the cap minimizes the sum by concavity.
+The sharp choice $r=\lfloor T/c\rfloor$ also follows by majorization,
+and the displayed expression increases with integer $r$ in range.
+The same reasoning applies to a countable tail by lumping a sufficiently
+small final remainder. Define
+\[
+ \gamma(z)=
+ \frac{\lfloor z\rfloor+\sqrt{z-\lfloor z\rfloor}}{\sqrt z}
+       \quad(z>0),\qquad \gamma(0)=1 .
+\]
+It is nondecreasing by differentiation on each interval and continuity
+at the integers. Thus $\gamma(T/c)\sqrt T$ is the sharp lower bound.
+
+For a valid common lower bound $B$ on the tail sum, use
+\begin{equation}\label{denominator}
+   \frac{\left(\sum_{i\le n}\sqrt{u_i}+B\right)^2}{16Z}
+\end{equation}
+at vertices, rounding down and capping the result at one.
+All bounds below use $B$ that are nonnegative linear combinations
+of square roots of nonnegative affine masses in the unnormalized
+coordinates. Constants here are multiples of $u_1=1$.
+After normalization \eqref{denominator} is concave as a sum of
+geometric means of affine masses. This proves the required inequality
+for $J_v$, even when a smaller value is used at some corners.
+
+Here are the precise choices before any further splitting.
+\begin{itemize}
+\item For $n\le6$ take $c=c_{n+1}$ and $r=\lfloor\ell/c\rfloor$.
+Use $B=r\sqrt c+\sqrt{T-rc}$ if $h\le(r+1)c$, and
+$B=\gamma(\ell/c)\sqrt T$ otherwise.
+\item For $n=7$ one may use $c=u_n$. A cell with last exponent
+$e$ admits the common bound $B=\gamma(\ell/g_e)\sqrt T$.
+To reuse vertices in neighboring cells, at a vertex with last
+exponent $j=e$ or $e+1$ the code uses the possibly smaller
+coefficient $\gamma(\ell/g_{\max(0,j-1)})$.
+A second test on some cells uses instead
+$B=r\sqrt{u_n}+\sqrt{T-r u_n}$ for $r=\lfloor\ell/g_e\rfloor$.
+\end{itemize}
+
+\subsection{Splitting by the largest remaining mass}
+
+Cells not yet proved with $\ell>0$ are further covered using the ratio
+$z=u_{n+1}/T$ (the tail begins in decreasing order). On $z\le z_0$
+one may take $\gamma(1/z_0)\sqrt T$ for $B$. In the seven-coordinate
+case one may combine it with the first bound of that case by taking
+the larger constant coefficient of $\sqrt T$. When the coefficient
+only increases, all earlier successful pair tests are still valid.
+Changes in targets that need not increase are handled by clearing the
+pair cache.
+
+For clarity, the following loop describes the cover in
+\texttt{verify.cpp}. The active cells initially require the whole
+range $z\le1$. In succession use upper thresholds
+\[
+  0.850,\ 0.750,\ 0.600,\ 0.500,\ 0.400,\ 0.334,\ 0.250,\
+  0.200,\ 0.125,\ 0.083,\ 0.050,\ 0.025 .
+\]
+When decreasing from $z_1$ to $z_0$, retain the obligation to prove
+$z_0\le z\le z_1$ in every active cell. Its upper endpoint may be
+lowered to the lesser of $z_1$ and
+$\min(c_{n+1},g_{e_n})/\ell$ rounded \emph{up} to thousandths,
+with $c_8=1$. Indeed the first remaining mass is bounded by both
+caps. If this gives no interval above $z_0$ the lower region suffices.
+Only cells failing the test for $z\le z_0$ remain active for the next
+iteration. An unproved final region would be reported as a failure.
+
+For a retained interval $z_0\le z\le z_1$ use $k=n+1$ by adjoining
+the mass $zT$ before normalizing the list. For the entire tail in
+\eqref{denominator} take
+\[
+  B=r\sqrt{zT}+\sqrt{T-rzT},\qquad r=\lfloor1/z_1\rfloor .
+\]
+This bound is valid for the original sorted list, and its concavity
+after normalization uses the two coordinates $T,zT$. To include
+$z$ in the rounding chain, choose the threshold of the same uniform
+variable so that the mean of the rounded product is $zT$.
+Indeed the mean varies continuously from $z_0 T$ to $z_1 T$ as the
+threshold increases. Thus for an ordered pair of old corners the
+three ordered choices of the two new ratio endpoints suffice, including
+the mixed choice on an old diagonal. There is no need for the new
+mass to remain ordered at the artificial corners. Interval bisection
+and changing suggested slopes on smaller intervals do not affect
+the cover.
+
+A further option in \texttt{relative.hpp} for $n=7$ is to round
+$T/u_n$ in place of $T$, preserving the mean of $T$ by the same
+weighted threshold argument. For $e=e_n$ its interval is
+\[
+ \left[\frac{\ell}{g_e},
+       \ \min\left(\frac{h}{g_{e+1}},\frac1{z_0}\right)\right]
+\]
+rounded outwards to hundredths. The second upper bound follows from
+$zT\le u_n$. First round the original ratios $u_i$, then $T/u_n$,
+then $z$. This gives the same ordered-pair test. Rescaling the
+unnormalized integers by $10^5$ represents the products exactly.
+
+Finally \texttt{local.hpp} can retry a cell with $z\le z_1$
+using just the initial $n$ coordinates and
+$B=\gamma(1/z_1)\sqrt T$. It permits one bisection of $T$ or of
+a ratio bin. A bin shared by several coordinates is bisected for the
+entire consecutive block. Each possible initial portion of the block
+is assigned to the upper subinterval and the rest to the lower one.
+This covers the sorted block and preserves the chain argument.
+The test requires success on every child for any subdivision used.
+
+\subsection{Integer verification}\label{arith}
+
+The suggested planes and slopes come from \texttt{guide.hpp} and
+use floating point. Their optimization need not converge. Every
+successful test in \texttt{exact.hpp} verifies a particular choice
+after conversion to integers. The search may discard unpromising
+choices, which cannot cause false acceptance. We describe the
+rounding directions to make the calculation reproducible.
+
+The main scale is $Q_0=2^{36}$. Represent a real number by an integer
+divided by $Q_0$. Signed shifts to the right in C++20 give floors,
+and negating before and after the shift gives ceilings. Products use
+signed 128-bit intermediates. Each square root starts from a floating
+estimate adjusted in both directions by integer comparisons, so its
+floor is checked. For $k=0$ the lower targets are directly compared
+with an upper bound on $\log 2$.
+
+\paragraph{Logarithms.}
+For a dyadic $x\in[2^{-21},1]$ use
+\[
+ -\log x=h\log 2-\log(j/1024)
+        -\log\left(\frac{2^h x}{j/1024}\right),
+ \quad 1\le 2^h x<2,\quad j=\lfloor 1024\cdot 2^h x\rfloor .
+\]
+An internal scale $L_0=2^{55}$ is used for
+$\log(A/B)=2\sum_{i\ge0}z^{2i+1}/(2i+1)$,
+$z=(A-B)/(A+B)$. For the table with $z\le1/3$ use 18 terms.
+For the final ratio with $z<1/2048$ use two. Each tail is below
+$1/L_0$ by geometric summation. The downward error in $z$ is
+below $1/L_0$ and in its rounded square below $2/L_0$. Each odd
+power formed by multiplying by the rounded square loses less than
+$4/L_0$ by induction, since the preceding error is multiplied by
+at most $1/9$. Even after the downward divisions and doubling,
+the total loss per logarithm is below $256/L_0$. As $h\le21$,
+subtracting $8192/L_0$ before rounding down to the main scale gives
+a lower bound on $-\log x$. Adding two units of the main scale to
+that bound gives an upper bound.
+
+\paragraph{The vertex data.}
+Normalized masses, subset sums and the residual are floored.
+A positive unrounded entry is bounded above by its floor plus one
+unit. The code checks that the leading masses are at least $1/8192$
+and that any positive residual has positive floor. Entropy tangencies
+are chosen in the interior, with complementary pairs implicit.
+The code upper bounds each nonnegative linear coefficient in $H^v$
+and evaluates at upper masses. For $F_*=0$ the quadratic quotient
+averaged over the bits is $f^\top V f$ with
+\[
+ V_{ij}=\frac{a_i a_j}{2^k}\sum_{s<2^{k-1}}
+                 \frac{(s_i-P)(s_j-P)}{PQ},
+\]
+using binary integers for states. The fraction is $P/Q$ at two zero
+bits, $Q/P$ at two one bits, and $-1$ otherwise. At $P=0$ use
+zero. Round these ratios up from the exact integer counts, average
+upward, then multiply by upper masses for positive entries and lower
+masses for negative entries. The feature correction instead uses
+lower numerators and upper denominators in $b(a)$ and lower values
+of $\beta_i$, followed by downward rounding. Maximizing over the $2^k$
+features gives an upper bound on $Z_v$.
+
+In \eqref{correction} each absolute mass difference is bounded
+above by the difference of the floors in absolute value plus one
+unit. The positive terms are rounded up and the subtracted entropy
+term is rounded down in magnitude. All target values $J_v$ use
+downward square roots and products from the exact vertex ratios.
+
+\paragraph{The difference test.}
+Slopes are dyadic of absolute value at most eight, made exactly
+opposite on complementary states. Each suggested $h,z$ for a plane
+is clipped into $[2^{-36},1-2^{-21}]$. Round $A_0$ down and
+$B_0,D_0$ up. Each coefficient of a mass in $C_{si,j}^{vw}$ is
+therefore bounded below. Multiply a negative coefficient by an upper
+mass and a positive one by a lower mass, retaining exact zeros.
+This gives lower bounds on both right sides in \eqref{difference}.
+Take their minimum and also cap it at 20.
+
+Subtract the common boundary value $U_0^{vw}$ from every unknown.
+Start with relative values zero at the two unanimous states and 20
+elsewhere. Repeatedly reduce any value exceeding a neighbor's
+value plus the corresponding edge bound, preserving complement
+symmetry. Reject suggestions when necessary, for example on a
+negative two-edge cycle, a required reduction at a boundary state,
+or failure to stabilize in the allotted passes. Acceptance requires
+a complete pass with no change. Thus all the inequalities hold,
+irrespective of any optimality property of this procedure.
+Add a lower bound for $U_0^{vw}$ to the downward-rounded average
+of the relative values. Subtract this result in \eqref{check} and
+require strict inequality of the resulting integers.
+
+\paragraph{Sizes and execution.}
+The $n$ original ratios use integer weights at most $10^9$
+before the optional $10^5$ rescaling. In the unscaled calculation
+the tail total and any additional rounded atom are at most
+$2\cdot10^{10}$ by the explicit endpoint bound. The denominator of a vertex has the explicit check
+$Z_{\rm int}<2^{53}$. Sums of the nonnegative integer weights
+are bounded by this denominator. In the relative chart there are
+at most seven original weights of size $10^{14}$ and a tail at most
+$6\cdot10^{14}$. The check on the two quotient ratios in the matrix
+limits them to $2^{14} Q_0$. Thus the half-state sums are at most
+$2^{57}$ in absolute value, and the averaged entries times the
+two mass factors are below $2^{124}$ before division. Slope
+magnitudes are at most $8Q_0$, the plane coefficients at most
+$2^{21}Q_0$ in magnitude and the sums of mixed products fit in
+128 bits. Cubic products of numbers at the main scale are below
+$2^{112}$, and the logarithm series multiplies at most two
+internal-scale factors at a time. Relative values used in the
+difference test stay in $[-20,20]$. All masks have at most
+eight coordinates. These margins also allow the upward additions
+of one unit and the downward subtractions in the test.
+
+For reproduction, run the following in \texttt{check} with GCC
+supporting C++20 and the signed 128-bit integer extension.
+\begin{verbatim}
+g++ -std=c++20 -O3 -ffp-contract=off verify.cpp -o verify
+python3 run.py > my-run.txt
+python3 transcript.py my-run.txt
+\end{verbatim}
+The driver permits individual rows, for example
+\texttt{python3 run.py 6}. The output distinguishes pending regions
+at an intermediate stage from final failures.
+The criterion is exit status zero with \texttt{UNRESOLVED=0}
+for every interval. A successful check is sufficient even if
+the number of suggestions tried depends on the platform.
+
+\paragraph{Proof of Proposition~\ref{atomic}, conclusion.}
+All $242$ interval calls returned zero unresolved cases. The
+accompanying transcript records each call, including intermediate
+subdivisions, and \texttt{transcript.py} checks that they cover
+the prescribed ranges and account for all $1{,}736{,}578$ base
+cells. The table and the analytic boundary cases cover every mass list.
+On each successful region Lemma~\ref{pairtest} gives strict
+inequality, and the same is true where the test used $k=0$.
+This leaves the sole possible equality case from Section~\ref{near}.
+\hfill$\square$
+
+\paragraph{Provenance.}
+This research draft was prepared for Willy Nilsson with AI assistance.
+We make no claim of priority. Literature searches are incomplete.
+It includes a finite integer verification.
+It has not undergone independent journal review or formal verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{exactpaper}
+Willy Nilsson research project,
+\emph{Which barbell maximizes voter consensus time?},
+companion research manuscript, December 2026.
+\bibitem{B}
+D. A. Brewster, J. Svoboda, D. Roscow, K. Chatterjee, J. Tkadlec and M. A. Nowak,
+\href{https://doi.org/10.1093/pnasnexus/pgaf252}{Maintaining diversity in structured populations},
+\emph{PNAS Nexus} \textbf{4} (2025), pgaf252.
+\bibitem{D}
+Willy Nilsson research project,
+\emph{The maximum diversity time under birth--death updating},
+companion research manuscript, Part I, December 2026.
+\bibitem{I}
+Willy Nilsson research project,
+\emph{Which graph maximizes consensus time in the invasion process?},
+companion research manuscript, December 2026.
+\bibitem{IM}
+Y. Iwamasa and N. Masuda,
+\href{https://arxiv.org/abs/1404.6360}{Networks maximizing the consensus time of voter models},
+\emph{Physical Review E} \textbf{90} (2014), 012816.
+\href{https://doi.org/10.1103/PhysRevE.90.012816}{doi:10.1103/PhysRevE.90.012816}.
+\bibitem{L}
+Z. Loevseth,
+\href{https://hexagonmath.org/pdf/2612.06349v2}{The mean coalescence time of reversible random walks is less than the maximal commute time},
+Hexagon 2612.06349v2, December 2026.
+\bibitem{S}
+S. Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0702/v/3/files/diversity_times_double_star_barbell_ed3.pdf}{Diversity times of the double star and the barbell under birth--death and death--birth updating},
+Luminary Research Archive LO-2026-0702, edition 3, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25638991}{doi:10.5281/zenodo.25638991}.
+\end{thebibliography}
+\end{document}

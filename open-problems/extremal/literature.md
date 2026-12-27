@@ -1,0 +1,47 @@
+# Scope and verification of the extremal diversity-time manuscript
+
+## Question and conclusion
+
+[Scott Schubr, edition 3, 25 December 2026](https://research.luminaryoddities.org/LO-2026-0702/v/3/files/diversity_times_double_star_barbell_ed3.pdf), p. 15, Question 7.3, asks for an explicit bound and asks whether the largest birth–death diversity time among connected undirected graphs on N vertices, divided by N⁴, has upper limit 1/16. His convention starts every vertex with its own distinct type. Every step counts, including copies to the same type. This is the extremal question answered here.
+
+Part I of the manuscript proves the limit 1/16 and uniqueness of the balanced double star up to isomorphism for all sufficiently large N. There is also a third term, including a parity correction. No effective threshold for N is proved. The restricted graph family is simple, undirected and connected.
+
+## Prior and overlapping work
+
+- [Iwamasa and Masuda, Physical Review E 90 (2014), 012816](https://arxiv.org/abs/1404.6360), pp. 4–5 and 20–21 of the preprint, numerically suggest the double star maximizes the mean for the invasion process with uniformly selected balanced **binary** initial states. One update takes 1/N units there. They compute exact pair meeting times. The all-distinct comparison alone cannot settle their different binary initial law. The [binary companion](binary/README.md) adds a separate argument for it.
+- [Brewster et al., PNAS Nexus 4 (2025), pgaf252](https://doi.org/10.1093/pnasnexus/pgaf252) consider the all-distinct time and give results including order N⁴ for the double star.
+- [Schubr, edition 3, DOI 10.5281/zenodo.25638991](https://doi.org/10.5281/zenodo.25638991) already gives the N⁴/16 leading term on balanced double stars, as well as an O(N⁴) bound for every graph. His Question 7.2 also asks about a second term for balanced double stars.
+- [Z. Loevseth, Hexagon 2612.06349v2](https://hexagonmath.org/pdf/2612.06349v2), Theorems 1.1–1.3, proves the commute-time bound, the earlier universal leading upper bound 1/4 and the bound of 50 times Kemeny's constant for an irreducible finite reversible continuous-time chain. His explicit bound already addresses the first request in Question 7.3. We use a weighted modification of his single-color potential with a proof, and invoke Theorem 1.3 on the two isolated sides of an actual bridge. We do not settle his different general Question 7.1.
+- Part II, adapted from the companion coalescence manuscript of this same project, derives the second-order term 3N³/8 for the balanced double star separately. The comparison with nearly isolated stars here borrows the idea of tracking early moves that empty their entire side. These two derivations should not be counted as separate resolutions of the same question. The extremal result, structural rigidity, uniqueness and the third-order term are further conclusions here.
+
+Searches on 27 December 2026 covered arXiv, Hexagon, Certxiv, DataCite including Zenodo, the current Luminary Research Archive record and public Kiwi probability and extremal-graph catalog titles. Queries included combinations of voter models, maximizing consensus time, coalescence, birth–death updating, diversity times, double stars, invasion, Moran, Schubr and Loevseth. No matching prior sharp extremal result surfaced. This search cannot establish priority, especially for preprints posted in the past few days or under different terms. No publication or external review is implied.
+
+## Conjecture 7.1 and Question 7.2
+
+In the same source, Conjecture 7.1 concerns two n-cliques with n additional path vertices. The birth–death time is normalized by N³ with N = 3n. Schubr already gives the Brownian heuristic and the constant. The proof here constructs auxiliary reflected walkers, bounds the errors from third-party walkers and exceptional excursions, and proves convergence in every positive moment. It permits unequal comparable clique orders with the normalization in the paper.
+
+Question 7.2 asks for N²/2 + N log N + O(N) under death–birth and the limit near 0.37 of the cubic correction under birth–death on even balanced double stars. Schubr's leading terms and star calculations inform Part II. The new statements include the linear coefficient for death–birth, the cubic coefficient 3/8 for birth–death and a general weak-link approximation with an absolute error at most 13pa + 28p²d. Loevseth's Theorem 8.1 had established a leading-order death–birth limit law for stars joined by a fixed graph.
+
+Additional searches for these statements included barbell, decorated path, voter, coalescence, double star, harmonic bound and commute time across arXiv, DataCite, CertXiv and Hexagon. No matching proof of 7.1 or 7.2 was found. Recent postings and unindexed material remain possible sources of overlap.
+
+## Files and reproducibility
+
+- The source `extremal.tex` is self-contained and builds twice with pdfLaTeX. The main and exact results are Theorems 1 and 2. Source titles and identifiers in the bibliography are linked.
+- `python3 check_extremal.py` reproduces the exact Bernstein certificate using only Python's standard library. The expected output is recorded in `certificate.txt`. Both nonnegativity and the strictness tests for rigidity are checked. The proof also gives the formulas and pseudocode to reproduce this verification independently.
+- `pure_check.cpp` is an optional numerical diagnostic. Run `c++ -O3 -std=c++17 pure_check.cpp -o pure_check` followed by `./pure_check 2048`. It solves the finite compressed Markov chains with transitions gathered by total particle count, independently of the asymptotic approximation. It also integrates the two finite pure death chains. `pure_checks.csv` gives the observations through N = 4097. The finite approximations to C* approach about −0.07043406. The loss from one transfer divided by n = N/2 approaches 1 for even N and 2 for odd N. This computation uses floating point, and none of its numerical values is needed for the proof.
+
+- The second certificate calculation, audit_coa.py, clears positive denominators after a homogeneous change of variables, evaluates an integer grid and recovers coefficients by inverse Vandermonde interpolation over the rationals. The sign counts agree with the first certificate.
+- The Part II tests in check_coalescence.py cover symbolic pair equations, exact rational first-step calculations on double stars with one to three leaves per hub and barbells with two or three path vertices, the exit series 2c₁/9 ≈ 0.0327428236806728, and symmetry-reduced double stars through N = 602.
+- The script check_weak.py solves the full and isolated chains on occupied subsets over the rationals. Its 85 small directed test cases include a useful check on the lower envelope of opposite-start meeting times. Two pairs of vertices with unit internal rates and rate 1/200 to each vertex of the opposite component give p = 1/40, d = 50 and D₋ = 10150/201 > d. The valid inequality used in the proof is D₋ ≤ d+B.
+
+## Points for independent mathematical review
+
+1. Check the capacity assignment of large-resistance edges and the integrated voter variance bound when an endpoint has zero limiting stationary mass. The proof keeps the killed backward walk only up to the first marked crossing. Time translation handles the other endpoint without any continuity assertion there.
+2. Check the direction of conditional association for the two-group tent bound. The independent substitution increases the expected concave function of sums, then concentration within the two groups controls rounding to single colors.
+3. Check both choices of the path bound in Lemma 10 and the special pair correction, including when some of the first three masses coincide. The extremal numerical inequality and its equality cases use exact rational polynomial arithmetic.
+4. Distinguish the two time normalizations. The later star calculations are in units of N discrete steps. For bounded defects the probability of an early bridge crossing is small but a crude charge of the full duration on each such event would lose the second-order coefficient.
+5. The precision needed to distinguish two near-balanced sizes is order n. The correction divided by n has a common limiting value along every sequence with both hub sizes asymptotic to n. Uniform integrability and both count truncations are needed here. In particular this argument never assumes differentiability of the full coalescence time in a discrete size parameter.
+
+6. The Part II path comparison requires only conditional bounds at marked departures. A walker leaving the auxiliary interval must have a pending failed or unfinished test because motion on nearest-neighbor arrows preserves order until an attachment departure. The last interval of length 2δn² contributes O(√δ+δ), while earlier tests have total failure probability tending to zero at fixed δ. A projection meeting is necessary for an actual meeting, giving the required direction in the lower bound. Geometric tails from full occupancy and the strong Markov property give all moments without higher-moment assumptions on individual excursions.
+
+A separate agent reviewed the manuscript and independently reproduced the finite arithmetic certificate by interpolation. The review suggested clarifying the first vacancy in the isolated star calculation, now done. The manuscript has not undergone external peer review. No formal verification of the probability arguments is claimed.
