@@ -32,6 +32,20 @@ In Proposition 4, convergence after rescaling by L² would by itself give no con
 
 The threshold example has a second expression in terms of the mean exit time from a square for a diffusion with generator the Laplacian. This fixes the factor of two in the Brownian normalization. The comparison at equality of the two leading terms gives no strict ordering. In particular it does not establish that the mixed-size barbell ever maximizes.
 
+## Complete replays
+
+Two additional runs of the archived verifier covered all 242 intervals. A separate internal reviewer ran the [ordinary build](check/replication.txt). A further run used [undefined-behavior checks and standard-library assertions](check/ubsan.txt) with GCC 14.2.0. That run completed without a diagnostic. In both runs all interval parameters, cell counts and non-timing transcript fields matched the original. The runs used the same mathematical reduction and C++ source. A common error in either would not be ruled out by agreement.
+
+From the check directory run the following to audit coverage and compare the three records.
+
+    python3 compare.py
+
+To build the instrumented verifier, use the following compiler command in place of the ordinary build command in the [guide](README.md).
+
+    g++ -std=c++20 -O3 -ffp-contract=off -fsanitize=undefined -fno-sanitize-recover=all -D_GLIBCXX_ASSERTIONS verify.cpp -o verify
+
+The instrumented record combines the first six rows with independent invocations of the seventh-row intervals. The comparison program matches the runs by their parameters and ignores elapsed times. Floating-point suggestions can differ on another platform. The acceptance criterion remains the integer tests and zero unresolved cases in every interval.
+
 ## Limits of this review
 
 These three working papers share estimates and theorem references. The computer-assisted step belongs to the first paper. Its [coverage report](check/coverage.txt) records 242 intervals and 1,736,578 base cells with no unresolved cases. The [instructions](README.md) explain how to replay the check from source. Reproducing the arithmetic does not verify the surrounding probabilistic reductions or the two follow-up proofs. All three are open for independent review. We make no claim of priority.

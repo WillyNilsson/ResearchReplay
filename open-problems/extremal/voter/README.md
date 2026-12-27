@@ -38,6 +38,8 @@ cd ..
 
 To run just one row, for example row six, use `python3 run.py 6` inside the check directory. Partial runs cannot be passed individually to the full coverage checker. For a split run, give the checker all the output paths as separate arguments. The driver accepts the rows in any order.
 
+The [replay notes](review.md#complete-replays) describe two further complete runs. From the check directory, `python3 compare.py` compares both with the original after checking coverage.
+
 ## Rebuilding the papers
 
 All three sources are standalone and include their own bibliographies. Use pdfLaTeX with the usual AMS, Latin Modern and formatting packages. Repeat to resolve the references.

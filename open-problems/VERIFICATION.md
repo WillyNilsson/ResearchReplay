@@ -46,6 +46,16 @@ Each project pins Lean 4.28.0. Projects using mathlib pin revision `8f9d9cff6bd7
 
 The project scripts compile local modules into an empty temporary directory, review the listed axiom reports and replay local declarations with Lean’s kernel. The local proofs depend on the imported libraries and toolchain. The order of replay lines may vary. Compare the sets of modules and axiom reports. The audit of axioms alone cannot identify assumptions in a theorem statement, so check the hypotheses in the linked source.
 
+## Checks on the public copies
+
+On 27 December 2026 we downloaded the public repository anonymously and checked the following results. The manuscript, Lean and verifier sources match [this version](https://github.com/WillyNilsson/ResearchReplay/commit/c3d0826e1d6a238066c23e1ec809ca7232edcfd2).
+
+- Three passes of pdfLaTeX with shell escape disabled rebuilt the 53 manuscript PDFs. The output of `pdftotext -layout` matched for every page, 641 pages in total. This compares extracted text. PDF timestamps and rendering details may vary.
+- Each of the 18 Lean project verifiers completed from source with the specified toolchain and locally staged libraries. The 413 module replays and 202 printed lists of axiom dependencies matched the archived records, allowing for replay order. Counts include shared modules and repeated declarations. The 413 source files have 392 distinct file contents. Each list used at most propositional extensionality, classical choice and quotient soundness.
+- The [Pisot and causal checks](../proofatlas/README.md) reproduced the recorded outputs. Two further complete runs of the [voter-model verifier](extremal/voter/review.md#complete-replays) matched the original on all 242 intervals apart from timings.
+
+These tests concern reproducibility. Whether each formalization captures the intended question and whether the written arguments are sound remain matters for mathematical review.
+
 ## Computation and written mathematics
 
 The [voter-model papers](extremal/voter/) include a computer-assisted inequality, with its own [coverage report](extremal/voter/check/coverage.txt) and [review record](extremal/voter/review.md). The [link-dynamics paper](extremal/link/) uses interval arithmetic for numerical enclosures. Other programs test finite examples or calculations as described in each folder. Their outputs do not verify the general arguments.
