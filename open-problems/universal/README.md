@@ -18,6 +18,12 @@ The published questions also appear in [Baudier, Lancien, Motakis and Schlumprec
 
 The proof of the main result in paths.pdf stands alone. To rebuild the PDF, run `pdflatex -halt-on-error paths.tex` three times.
 
+## Comparison with Jim Broadbent's preprint
+
+[Jim Broadbent, *Universal snowflakes in a Banach space with separable third dual*, v1](https://hexagonmath.org/abs/2612.09354v1) also answers Problem 27. One target with separable **third** dual works for every separable metric space and every power 0 < α < 1, with bi-Lipschitz distortion depending on α. Taking the source to be c₀ gives both a coarse and a uniform embedding. This also overlaps the universality question in the companion papers.
+
+The distinction is quantitative. Broadbent explicitly observes that his construction does not give linear compression at infinity. Our [formalized result](lean/Bidual/Optimal.lean) for c₀ gives linear compression into a target with separable **second** dual, with sharp factor three. The [written extension](metrics.pdf) prescribes any finite number of separable duals, studies linear compression and gives exact isometry thresholds for snowflakes. These are separate claims with different verification status. This comparison was added to the guide on 27 December 2026 after the papers were archived. We make no inference about priority.
+
 ## Three related manuscripts
 
 | Draft | Question | Scope |
