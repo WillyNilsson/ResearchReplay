@@ -4,6 +4,10 @@
 
 Willy Nilsson directed this investigation. OpenAI Codex developed the proofs, drafted the papers and ran internal reviews using separate model instances. We have no independent human verification or determination of priority.
 
+**Literature update, 27 December 2026. We make no claim of priority for any result.** The literature searches are incomplete. [Wentao Li, *Borel equidecomposition and the absorption of null sets*](https://hexagonmath.org/abs/2612.09233v1), Theorem 1.1, also covers the Euclidean problem, including the use of one finite list of motions under size and inradius bounds. Section 8 reports an end-to-end Lean verification for the Euclidean results, including the matching theorem. That verification belongs to Li's project. The Lean proof here remains conditional on its two stated inputs. Our PDF versions and formal statements are unchanged.
+
+Li's classification includes five geometric actions. [Akihiro Koide's counterexamples to Gardner's conjecture](https://hexagonmath.org/abs/2612.08984v1) concern compact nowhere dense sets outside the interior hypothesis. The [related research archive](https://github.com/WillyNilsson/ResearchReplay/tree/main/open-problems) tracks further papers and checks.
+
 | Manuscript | Main results | Sources |
 |---|---|---|
 | [Exact Borel equidecompositions by null-set compression](paper.pdf) | Theorem 1 addresses ProofAtlas 466. Theorems 7 and 9 give sharp motion length and simultaneous choices. Theorems 11, 13 and 16 apply the method to pointwise flows and lifting free actions. | [LaTeX](paper.tex) |
