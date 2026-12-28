@@ -14,6 +14,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | When does small scalar spectral norm force small vector-valued spectral norm on regular graphs? | [The majorant criterion and all pairs of rates](embeddings/papers/graphgap.pdf) |
 | Can every curved norm be replaced by a fully curved one? | [Renorming and the sphere criterion](embeddings/papers/curved.pdf) |
 | Does uniform curvature imply a power bound? | [Pisier’s question and all possible rates of decay](embeddings/papers/moduli.pdf) |
+| What estimates do Mazur maps give on symmetric ideals and their quotients? | [Power estimates for Mazur maps](embeddings/papers/mazur.pdf) |
 | How far can $n$ points of $L_p$, Schatten classes or the Kalton–Peck space be from Hilbert space? | [The nonlinear Lewis problem](embeddings/papers/lewis.pdf) |
 | Can a nonlinear map preserve all distances in $L_p$ within $1+\epsilon$ in fewer than every fixed power of the number of points, for $1<p<\infty$? | [Subpolynomial metric dimension reduction](embeddings/papers/metric.pdf) |
 | Which Banach spaces allow linear reduction to logarithmic dimension at bounded distortion? | [The linear Johnson–Lindenstrauss property](embeddings/papers/jl.pdf) |
