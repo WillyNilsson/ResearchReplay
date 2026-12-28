@@ -14,6 +14,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | When does small scalar spectral norm force small vector-valued spectral norm on regular graphs? | [The majorant criterion and all pairs of rates](embeddings/papers/graphgap.pdf) |
 | Can every curved norm be replaced by a fully curved one? | [Renorming and the sphere criterion](embeddings/papers/curved.pdf) |
 | Does uniform curvature imply a power bound? | [Pisier’s question and all possible rates of decay](embeddings/papers/moduli.pdf) |
+| Can a nearly Euclidean block basis be longer than the last coordinate of its first vector? | [Gowers’s question and sharp support bounds](embeddings/papers/gowers.pdf) |
 | How many blocks suffice to witness arbitrary distortion in Hilbert space? | [The first Schreier family and all $\ell_p$ for $1<p<\infty$](embeddings/papers/schreier.pdf) |
 | Is every uniformly convex Banach lattice arbitrarily distortable? | [Maurey’s question and subquotients](embeddings/papers/distortion.pdf) |
 | Does the sphere of every uniformly curved space embed uniformly into Hilbert space? | [Uniform embeddings and operator estimates](embeddings/papers/curvature.pdf) |
