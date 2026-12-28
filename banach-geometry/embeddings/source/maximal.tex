@@ -1,0 +1,408 @@
+\input{shared.tex}
+\hypersetup{pdftitle={Weak, strong and maximal Markov type}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\begin{document}
+\drafttitle{METRIC GEOMETRY \quad / \quad PROBABILITY}
+{Weak, strong and maximal Markov type}
+{For every metric space we prove the equivalence of weak,
+ordinary and maximal Markov type at the same exponent. In
+particular, a tail bound for the final displacement implies a
+moment bound for the largest excursion. At all higher moments
+we control that maximum by the corresponding norm of the
+realized sum of jump costs. The proof uses auxiliary reversible
+chains with extra leaves at which to start and stop. An
+occupation estimate lets us start at a hitting distribution
+even when it is far from stationary. We apply the estimate
+on bands of the conditional expected displacement.}
+
+\section{The maximal inequality}
+
+Let $M$ be a metric space. For every finite stationary reversible
+chain $(Z_j)_{j\ge0}$ with a labelling $i\mapsto x_i\in M$
+write $d(i,j)=d_M(x_i,x_j)$. Use
+\[
+   X_n^*=\max_{0\le j\le n}d(Z_0,Z_j),\qquad
+   V_{p,n}=\left(\sum_{j=1}^n d(Z_{j-1},Z_j)^p\right)^{1/p}.
+\]
+The Markov type constant $M_p(M)$ of Ball \cite{Ball}
+is the least $K$ for which
+\begin{equation}\label{max:mt}
+       \EE d(Z_0,Z_n)^p\le K^p n\EE d(Z_0,Z_1)^p
+                         \qquad(n=1,2,\ldots)
+\end{equation}
+for every such chain and labelling. Define $M_p^*(M)$ using
+the same requirement with $\EE (X_n^*)^p$ on the left,
+and $M_p^w(M)$ using instead
+$\sup_{u>0}u^p\PP(d(Z_0,Z_n)\ge u)$.
+These are the maximal and weak versions of Markov type.
+The latter at $p=2$ is Definition~7.2 of \cite{NPSS}.
+
+\begin{thm}\label{max:main}
+For every $1\le p<\infty$ there is $C_p<\infty$ such that
+for every metric space $M$,
+\[
+       M_p^w(M)\le M_p(M)\le M_p^*(M)\le C_p M_p^w(M).
+\]
+In fact for every $p\le q<\infty$ we have
+\begin{equation}\label{max:bdg}
+     \|X_n^*\|_{L_q}\le C_p q^2 M_p^w(M)\|V_{p,n}\|_{L_q}.
+\end{equation}
+\end{thm}
+
+Naor, Peres, Schramm and Sheffield \cite[Section~8, item~8]{NPSS}
+asked if Markov type implies its maximal version. In the
+examples considered there one can often use a martingale
+specific to the target. Here we only need the weak property
+on modified chains with the same labels. In particular
+\eqref{max:bdg} implies
+\[
+     \|X_n^*\|_{L_q}\le C_p q^2 M_p^w(M)n^{1/p}
+                                      \|d(Z_0,Z_1)\|_{L_q}
+\]
+by Minkowski and stationarity. For comparison, the higher
+moment estimate for terminal displacement on normed spaces
+with power-type smoothness is in \cite[Theorem~4.4]{NPSS}.
+We make no claim of optimal dependence on $q$.
+
+The easy directions are immediate. At $q=p$ use
+$\EE V_{p,n}^p=n\EE d(Z_0,Z_1)^p$. The singleton case is
+trivial and otherwise $M_p^w(M)\ge1$ by a deterministic
+two-state alternation with uniform start. For $p=1$ the result
+follows by summing along the path. In the sequel $p>1$ and
+$K=M_p^w(M)<\infty$.
+
+
+\section{An estimate for a stopped segment}
+
+Let $(Y_s)_{s\ge0}$ be a continuous-time chain with finite
+state space $V$, jump rates $b_{ij}$ for $i\ne j$ and strictly
+positive stationary probabilities $\pi_i$ with
+$\pi_i b_{ij}=\pi_j b_{ji}$. Ignore zero-mass states. Use
+an independent exponential time $T$ of mean one, and put
+\[
+  R(i,j)=\PP_i(Y_T=j),\qquad
+  \mathcal E=\sum_{i\ne j}\pi_i b_{ij}d(i,j)^p .
+\]
+Time can be rescaled by multiplying all rates by a common
+factor. We will use the consequence
+\begin{equation}\label{max:poisson}
+                   u^p\PP_\pi(d(Y_0,Y_T)\ge u)\le K^p\mathcal E\qquad(u>0).
+\end{equation}
+Indeed, for $a\ge\max_i\sum_{j\ne i}b_{ij}$, $a>0$, run the
+discrete chain with off-diagonal entries $b_{ij}/a$ at the ticks
+of an independent Poisson process of rate $a$. Condition on the
+number of ticks before $T$ and use the weak inequality at the same $u$. The mean
+count is $a$. In particular \eqref{max:poisson} holds with
+unnormalized stationary masses on both sides. The same
+representation shows that $R$ is reversible.
+
+For a stopping time $\tau$ of the original path, possibly
+infinite, and any event $E$ measurable at $\tau$, let
+\[
+        \mu_i=\PP_\pi(\tau<T,E,Y_\tau=i),\qquad
+        h_i=\mu_i/\pi_i .
+\]
+Here both $\tau$ and $E$ are specified without the independent
+clock. We write $\EE_\mu$ for expectation starting with these
+possibly unnormalized masses and using a fresh independent clock.
+
+\begin{lem}\label{max:occ}
+We have $Rh\le1$ pointwise. Consequently at every starting state
+\[
+         \EE_i\exp\left(\frac12\int_0^T h(Y_s)\,ds\right)\le2 .
+\]
+\end{lem}
+\begin{proof}
+For each $j$ the strong Markov property and lack of memory give
+\[
+     \sum_i\mu_i R(i,j)
+          =\PP_\pi(\tau<T,E,Y_T=j)\le\pi_j .
+\]
+Use reversibility to get the first assertion. The expected
+integral of $h$ up to $T$ is $Rh$ because the density and
+survival function of $T$ coincide. The $k$th moment of that
+integral is at most $k!$ uniformly in the initial state.
+Indeed integrate over the ordered simplex of $k$ times before
+$T$. Conditional on the first of these times and the state
+there, the remaining ordered integral has expectation at most
+one by induction. Sum the series of the exponential.
+\end{proof}
+
+
+For $B\subset V$ put
+\[
+  \mathcal E_B=\sum_{i\in B}\sum_{j\ne i}\pi_i b_{ij}d(i,j)^p,
+  \qquad \rho=T\wedge\inf\{s\ge0:Y_s\notin B\}.
+\]
+
+\begin{lem}\label{max:stop}
+Suppose $\mu$ is a nonnegative measure supported on $B$ and
+$R(\mu/\pi)\le1$. Then
+\begin{equation}\label{max:stopbd}
+ \EE_\mu d(Y_0,Y_\rho)
+              \le C_p\mu(B)^{1-1/p} K\mathcal E_B^{1/p}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $h_i=\mu_i/\pi_i$. Fix $r=(p+1)/2$ and $\delta=(r-1)/2$.
+We claim that for every $u>0$,
+\begin{equation}\label{max:killed}
+   \EE_\mu\left[
+         e^{-\delta\int_0^\rho h(Y_s)\,ds}
+               \one_{\{d(Y_0,Y_\rho)\ge u\}}\right]u^p
+              \le (8/\delta) K^p\mathcal E_B .
+\end{equation}
+Build a new chain on $B$ with two kinds of leaves, all distinct.
+Keep the masses $\pi_i$ and all interior rates on $B$.
+\begin{itemize}
+\item For every positive-rate exit $i\to j$ from $B$ place a
+leaf with label $x_j$, mass $\pi_i b_{ij}$, rate $b_{ij}$
+from $i$ and return rate one.
+\item For every $i$ with $\mu_i>0$ attach a starting leaf
+with label $x_i$, mass $\delta\mu_i$, rate $\delta h_i$ from
+$i$ and return rate one.
+\end{itemize}
+These masses satisfy detailed balance. The starting edges have
+zero cost, so the energy is at most $2\mathcal E_B$, since
+the exit edges are counted in both directions. By
+\eqref{max:poisson} with the displayed masses, the mass
+of paths with displacement at least $u$ at the independent
+clock is at most $2K^p\mathcal E_B/u^p$.
+
+Retain only starts on starting leaves. With probability $1/2$
+the path moves to the labelled vertex before the clock rings.
+The remaining clock is fresh. Up to exit or expiration the
+original chain is now observed, with extra jumps to starting
+leaves at rate $\delta h(Y_s)$. Conditional on a path of the
+original chain up to $\rho$, the probability of avoiding all
+these extra jumps is exactly the exponential weight in
+\eqref{max:killed}, by an independent clock of this integrated
+intensity. In case of exit keep only paths staying on the
+exit leaf until the clock rings. The conditional probability
+of doing so is $1/2$. When the clock rings first no extra
+condition is needed. The surviving displacements are exactly
+those in \eqref{max:killed}. Thus $u^p$ times this tail mass on
+the new chain dominates $\delta/4$ times its left hand side. This
+proves the claim.
+
+Integrate the tail bound against $r u^{r-1}du$, using the
+smaller of $\mu(B)$ and $8K^p\mathcal E_B/(\delta u^p)$.
+Since $r<p$ this gives
+\[
+  \EE_\mu\left[e^{-\delta\int_0^\rho h(Y_s)\,ds}
+                   d(Y_0,Y_\rho)^r\right]
+    \le C_p \mu(B)^{1-r/p} K^r\mathcal E_B^{r/p}.
+\]
+Take out the exponential weight by H\"older. The second
+factor is bounded using
+\[
+    \EE_\mu\exp\left(\frac{\delta}{r-1}
+                           \int_0^\rho h(Y_s)\,ds\right)
+                                   \le2\mu(B)
+\]
+by the second assertion of Lemma~\ref{max:occ}, whose proof
+uses only $Rh\le1$. This gives \eqref{max:stopbd}.
+\end{proof}
+
+
+\section{Localizing the conditional displacement}
+
+Start the original chain in stationarity. Put
+\[
+  D(i)=\EE_i d(i,Y_T),\quad D_*=\sup_{0\le s\le T}D(Y_s),\quad
+  V_p=\left(\sum_{0<s\le T}d(Y_{s-},Y_s)^p\right)^{1/p},
+\]
+where the sum runs over the jump times. We claim that for $q\ge p$,
+\begin{equation}\label{max:dm}
+                         \|D_*\|_q\le C_p q K\|V_p\|_q .
+\end{equation}
+All these variables have finite moments of all positive orders
+since there are finitely many states and the number of jumps
+is bounded by the number of Poisson ticks before the clock,
+which has a geometric distribution.
+
+Fix $a>0$, set $\alpha=1-1/q$, and take $L>1$.
+Let
+\[
+     B_a=\{i:\alpha a<D(i)<La\},\quad
+     \tau=\inf\{s\ge0:D(Y_s)\ge a\},\quad P_a=\PP_\pi(D_*\ge a).
+\]
+The event $\{\tau<T\}$ has probability $P_a$, up to a null
+set. Start afresh at $Y_\tau$ there. When $Y_\tau\in B_a$
+follow the path until the earlier of the clock and the first
+subsequent exit from this band. Call the resulting time $\xi$.
+If $Y_\tau\notin B_a$ take $\xi=\tau$. On $\tau<T$,
+$D(Y_\tau)\ge a$ and the conditional expected distance from
+$Y_\tau$ to $Y_T$ is $D(Y_\tau)$. By the triangle inequality
+and conditional expectation again at $\xi$,
+\[
+ a P_a\le
+ \EE_\pi[\one_{\{\tau<T\}}d(Y_\tau,Y_\xi)]
+             +\alpha a P_a
+             +\EE_\pi[D_*\one_{\{D_*\ge La\}}] .
+\]
+Indeed a low exit has remaining conditional expected distance
+at most $\alpha a$, a high exit has $D(Y_\xi)\le D_*$ and
+$D_*\ge La$, and there is no remaining distance on clock
+expiration. This includes immediate overshoots at $\tau$.
+
+Use Lemma~\ref{max:occ} for $E=\{Y_\tau\in B_a\}$.
+The first term on the right is the segment expectation of
+Lemma~\ref{max:stop}, with mass at most $P_a$. Consequently
+\begin{equation}\label{max:level}
+   \frac aq P_a\le C_p K\mathcal E_{B_a}^{1/p}P_a^{1-1/p}
+                       +\EE_\pi[D_*\one_{\{D_*\ge La\}}] .
+\end{equation}
+Multiply by $a^{q-2}$ and integrate over $a>0$.
+Put $I=\int_0^\infty a^{q-1}P_a\,da=\EE_\pi D_*^q/q$.
+H\"older in $da/a$ for the first term of \eqref{max:level}
+and direct integration of the second yield
+\[
+     \frac Iq
+       \le C_p K\bigg(\int_0^\infty a^{q-p}
+                 \mathcal E_{B_a}\frac{da}a\bigg)^{1/p}
+                     I^{1-1/p}
+                  +\frac{q}{q-1}L^{1-q} I .
+\]
+Choose $L=(2q^2/(q-1))^{1/(q-1)}$ to absorb the last term.
+
+
+A vertex with $D(i)>0$ occurs only for
+$D(i)/L<a<D(i)/\alpha$. We have
+\[
+      \int_{1/L}^{1/\alpha} u^{q-p}\frac{du}u\le C_p/q .
+\]
+Indeed for $p\le q\le 2p$ both endpoints stay in a compact
+subinterval of $(0,\infty)$ depending only on $p$. For $q>2p$
+use $q-p>q/2$ and $\alpha^{-q}\le4$. Hence
+\begin{align*}
+ \int_0^\infty a^{q-p}\mathcal E_{B_a}\frac{da}a
+   &\le \frac{C_p}q
+      \sum_{i\ne j}\pi_i b_{ij}d(i,j)^pD(i)^{q-p}\\
+   &= \frac{C_p}q\EE_\pi\sum_{0<s\le T}
+                         d(Y_{s-},Y_s)^pD(Y_{s-})^{q-p}\\
+   &\le \frac{C_p}q\|D_*\|_q^{q-p}\|V_p\|_q^p .
+\end{align*}
+Use $D^0=1$ throughout for $q=p$. The equality follows by
+stationarity and $\EE T=1$, since the expected number of jumps
+from $i$ to $j$ is $\pi_i b_{ij}$. Substitution and cancellation
+give \eqref{max:dm}.
+
+\section{From the conditional mean to the maximum}
+
+Put $X^*=\sup_{0\le s\le T}d(Y_0,Y_s)$ and let $J^*$ be the
+largest single jump distance through $T$, or zero if there
+is no jump. For $\beta=1+1/q$, $\epsilon=1/(16q)$ and $a>0$
+we claim
+\begin{equation}\label{max:good}
+ \PP_\pi(X^*\ge\beta a)
+     \le\PP_\pi(\max(D_*,J^*)>\epsilon a)
+                            +\tfrac1{14}\PP_\pi(X^*\ge a).
+\end{equation}
+Consider the first time the displacement reaches or exceeds
+$a$ before the clock. On the event on the left outside the
+first event on the right, the displacement there is at most
+$(1+\epsilon)a$ and the state $i$ has $D(i)\le\epsilon a$.
+From $i$ the path must subsequently reach a state $j$ with
+$d(i,j)\ge15\epsilon a$ and $D(j)\le\epsilon a$ before
+expiration. But for the first such visit, the conditional
+expectation of the terminal distance from $i$ is at least
+$15\epsilon a-D(j)\ge14\epsilon a$. Its unconditional
+expectation from $i$ is $D(i)\le\epsilon a$. Thus the chance
+of such a visit from $i$ is at most $1/14$. Apply the strong
+Markov property at the first crossing of $a$. Only conditions
+observable at the crossing are imposed when restarting there.
+This proves \eqref{max:good}.
+
+Integrate against $q a^{q-1}da$. Since $\beta^q\le e$,
+we can absorb the last term and use $J^*\le V_p$ to obtain
+\[
+         \|X^*\|_q\le Cq(\|D_*\|_q+\|V_p\|_q)
+                            \le C_p q^2 K\|V_p\|_q .
+\]
+
+
+\begin{proof}[Conclusion of Theorem~\ref{max:main}]
+If $n<q$, use $X_n^*\le n^{1-1/p}V_{p,n}$.
+Otherwise run the discrete chain at independent Poisson ticks
+of rate $n/q$. Write $N$ for the number of ticks before $T$,
+which is independent of the discrete chain. Then
+\[
+  \PP(N\ge n)=(1+q/n)^{-n}\ge e^{-q},\qquad
+  \PP(N\ge kn)\le e^{-kq/2}\quad(k\ge0 \text{ integer}).
+\]
+Thus $\|X_n^*\|_q\le e\|X^*\|_q$.
+Conditionally on $N$, split the ticks into $\lceil N/n\rceil$
+blocks of at most $n$ ticks. By stationarity and Minkowski in
+$L_{q/p}$, the conditional $L_q$ norm of $V_p$ is at most
+$\lceil N/n\rceil^{1/p}\|V_{p,n}\|_q$.
+The $L_q$ norm of this random factor is at most
+$\sum_{k\ge0}(k+1)^{1/p}e^{-k/2}<\infty$.
+This proves \eqref{max:bdg}.
+\end{proof}
+
+
+\section{Consequences}\label{max:conseq}
+
+\begin{cor}\label{max:threshold}
+Suppose for each $r>0$ there is a $1$-Lipschitz map $f_r$
+from $M$ into a metric space $Y_r$ of Markov type $p$ with
+constant at most $B$, such that
+\[
+         d_M(x,y)\ge r\quad\Longrightarrow\quad
+                    d_{Y_r}(f_r(x),f_r(y))\ge r/A.
+\]
+Then $M$ has maximal Markov type $p$ with constant at most
+$C_p AB$. The same follows if the targets have weak Markov
+type $p$ with constant at most $B$.
+\end{cor}
+\begin{proof}
+Apply the target weak estimate on pairs at distance at least
+$r$ using $f_r$ and the threshold $r/A$. The one-step cost
+does not increase. This gives weak Markov type $p$ of $M$
+with constant $AB$. Apply Theorem~\ref{max:main}.
+\end{proof}
+
+Threshold embeddings were used by Naor, Peres, Schramm and
+Sheffield \cite[Section~7]{NPSS} for weak Markov type, and
+Ding, Lee and Peres \cite{DLP} proved ordinary Markov type
+from threshold embeddings into power-smooth spaces.
+Corollary~\ref{max:threshold} applies to arbitrary metric
+targets satisfying the weak bound. For example, at $p=2$
+it applies to thresholds taking values in different trees or
+in different planar graph metrics, by \cite{NPSS,DLP}.
+
+
+For the different question of passing to lower exponents,
+Li \cite[Theorem~1]{Li} proves monotonicity of the ordinary
+constants and a comparison for concave functions of the
+one-step cost. The maximal version of that comparison follows
+by the same proof. Replace jumps of cost $(K d)^p>b$ by
+holding and apply the maximal inequality to the remaining
+walk. Paths with a rejected step contribute at most $b$ each
+to the truncated maximum. The expected number of rejections
+is $n$ times the one-step probability. This proves the
+comparison for $\min(t,b)$ with $K=M_p^*(M)$. Positive sums
+of such functions give all increasing concave functions
+vanishing at zero on the finite list of costs.
+
+\begin{thebibliography}{9}
+\bibitem{Ball} K.~Ball, \emph{Markov chains, Riesz transforms
+and Lipschitz maps}, Geom.\ Funct.\ Anal.\ \textbf{2}
+(1992), 137--172.
+\bibitem{NPSS} A.~Naor, Y.~Peres, O.~Schramm and S.~Sheffield,
+\href{https://arxiv.org/abs/math/0410422}{\emph{Markov chains in
+smooth Banach spaces and Gromov-hyperbolic metric spaces}},
+Duke Math.\ J.\ \textbf{134} (2006), 165--197.
+\bibitem{DLP} J.~Ding, J.~R.~Lee and Y.~Peres,
+\href{https://arxiv.org/abs/1208.6088v5}{\emph{Markov type and
+threshold embeddings}}, Geom.\ Funct.\ Anal.\ \textbf{23}
+(2013), 1207--1229.
+\bibitem{Li} S.~Li,
+\href{https://hexagonmath.org/abs/2612.05145v1}{\emph{Monotonicity
+of Markov type constants}}, Hexagon 2612.05145v1 (2026).
+
+\end{thebibliography}
+\end{document}
