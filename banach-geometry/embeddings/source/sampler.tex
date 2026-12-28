@@ -1,0 +1,506 @@
+\input{shared.tex}
+\hypersetup{pdftitle={Sharp sampling bounds for sums of metric powers}}
+\begin{document}
+\drafttitle{METRIC GEOMETRY}
+{Sharp sampling bounds for sums of metric powers}
+{Consider any family of pseudometrics on the same $n$ labels.
+How many members must we retain and reweight to preserve the sum
+of their $p$th powers within a relative error $\epsilon$ on every
+pair? For every fixed $0<p<\infty$ the worst-case answer is
+\[
+  \Theta_p\!\left(\min\left\{n^2,\frac n{\epsilon^{\max(1,\,2p/(p+2))}}\right\}\right).
+\]
+Positive weights suffice. The lower bound holds already for
+one-dimensional distances, even if signed weights are allowed.
+The proof uses two applications of a ball selection procedure,
+a telescoping identity for mixed differences and the partial
+coloring theorem of Lovett and Meka.}
+
+\section{The sampling problem}
+
+For $p\ge1$ an $n$-point subset of $\ell_p^N$ comes with a representation
+of each distance to the $p$th power as a sum of $N$ contributions.
+Retaining and rescaling some of the coordinates is a particularly
+simple linear operation on the data. A pairwise guarantee involves
+only $\binom{n}{2}$ quantities, but the contributions to two such
+quantities may be correlated in ways that determine how much
+we can save over the quadratic bound. We find that for fixed
+accuracy the required number is linear in $n$ for every finite
+$p>0$. The precise dependence on the accuracy changes at two.
+
+Our upper bound works even if each coordinate carries its own
+metric space. The labels can coincide in some of these spaces
+and be separated in others. For example, the theorem covers sums
+of shortest-path metrics on different connected graphs, cut
+metrics and sums of Euclidean distances raised to a common power.
+In a cut representation and for $p=1$, the vectors of cuts can be
+regarded as subsets of the underlying coordinate set. One obtains
+a sparse weighted measure approximating the measure of every
+pairwise symmetric difference with relative error $\epsilon$.
+
+\subsection*{Related approximation problems}
+
+Spectral sparsification \cite{BSS,CHS} gives a useful comparison.
+For scalar coordinates and $0<p\le2$, each matrix of $p$th powers
+of distances is a matrix of squared Hilbert distances
+\cite{Schoenberg}. Thus the theorem on sparse sums of positive
+semidefinite matrices \cite[Theorem~3]{CHS} gives
+$O(n/\eps^2)$ terms by applying it to the Gram matrices after
+anchoring each configuration at the same label. The required
+tests are quadratic forms on differences of standard unit vectors.
+Here we obtain $O(n/\eps)$ terms in that range and cover powers
+above two as well.
+
+Other work asks for a guarantee on an entire subspace. Reis and
+Rothvoss \cite{Reis} prove a bound of $O(n/\eps^2)$ for
+$\ell_1$ on a real $n$-dimensional domain. Basu et al.\
+\cite[Theorem~1.2]{Basu} prove this bound for sums of seminorms.
+Dai and Kosov \cite[Corollary~1.2]{DK1} obtain linear size at
+fixed accuracy for $n$-dimensional subspaces of $L_p$, $0<p<2$.
+See also \cite{DK2} on the $n^{p/2}$ scale for $p>2$.
+The distinction between the whole span and a finite configuration
+is relevant to the dimension-reduction question of Johnson and Naor
+\cite[Section~4, item~8]{JN}. At fixed accuracy our theorem yields
+$C_p n$ coordinates for $n$ points. Further reducing this count to
+a prescribed fraction of $n$ needs other operations. For example,
+the origin and $n-1$ standard unit vectors already require $n-1$
+coordinates if we may only reweight.
+
+\subsection*{Outline}
+
+The first ball selection produces $O_p(n)$ edges. Routes through
+these edges may have many steps, but only a bounded number at
+each level. We express every power of a distance as a sum of edge
+terms and mixed terms indexed by pairs of edges. When there are
+$m$ surviving coordinates, a second selection partitions the
+mixed terms into $O_p(\delta m)$ exact constraints and terms
+that can tolerate an error. Here $\delta$ is a small constant.
+At this stage the centers of the second selection are few enough
+that we can assign extra weight to their mutual distances in the
+variance estimate. This gives the same exponent for arbitrary
+pointwise pseudometrics as for scalar functions. The lower bound
+uses row and column indicators up to $p=2$, and a Hadamard matrix
+above two.
+
+\section{Positive sampling for sums of metric powers}\label{sample-sec}
+
+This section treats real or complex functions, and in fact arbitrary
+pointwise pseudometrics. The different coordinates need have no
+relation beyond their common set of $n$ labels.
+
+\begin{thm}\label{sample-main}
+Let $0<p<\infty$ and $0<\eps<1$. On a measure space $(\Omega,\mu)$
+let $\rho_t$ be pseudometrics on $n$ labels such that each
+$\rho_t(i,j)^p$ is measurable and integrable. There are points
+$t_1,\ldots,t_m$ and positive weights $b_s$, with
+$m\le C_p n/\eps^{2r/(r+1)}$, such that simultaneously for every $i,j$,
+\begin{equation}\label{sample-goal}
+ (1-\eps)\int \rho_t(i,j)^p\,d\mu(t)
+ \le\sum_{s=1}^m b_s \rho_{t_s}(i,j)^p
+ \le (1+\eps)\int \rho_t(i,j)^p\,d\mu(t).
+\end{equation}
+Here $r=\max(1,p/2)$. One may take the points in any prescribed
+set of full measure, with the empty sum allowed for zero data.
+\end{thm}
+
+In particular this gives linear maps preserving all distances of
+$n$ points of $L_p$ to within distortion $1+\eps$ in
+$\ell_p^{O_p(n/\eps^{\max(1,2p/(p+2))})}$ for $p\ge1$. Choose pointwise representatives
+by fixing a basis on their span. For each $t_s$ take the corresponding
+evaluation functional multiplied by $b_s^{1/p}$, then extend the
+map by Hahn--Banach on each coordinate. Use $\eps/4$ in
+\eqref{sample-goal}. The sampling assertion also applies to
+Bochner $L_p$ spaces regardless of the range space.
+
+\begin{proof}[Proof of Theorem~\ref{sample-main}]
+It suffices to treat $p\ge1$, since for $p<1$ we can use
+$\rho_t^p$ with exponent one. It also suffices to treat positive
+finite sums. Indeed the vector of the integrals in \eqref{sample-goal}
+is in the closed convex cone generated by the vectors of integrands,
+by separation. Restrict first to a full measure set on which all
+pairs at zero integrated distance coincide, then identify such labels.
+Approximate the integrals with relative error $\eps/4$ by a finite
+positive sum and apply the finite assertion with $\eps/4$. We may
+therefore write
+\[
+ d(i,j)^p=\sum_t w_t^0 \rho_t(i,j)^p
+\]
+for a finite sum defining a genuine metric $d$ on the labels, by
+Minkowski. We omit the trivial case of a single label.
+
+\subsection*{A small family of edges}
+With $r$ as in the theorem, fix constants satisfying
+\[
+ A>5^p,\qquad
+             W>A^{2p},\qquad M>2W
+\]
+with $M$ an integer, all depending only on $p$. We build sets
+of directed edges $E_k$ for $k\ge0$, with both orientations,
+satisfying
+\begin{equation}\label{sample-edges}
+   |E_k|\le C_M n M^{-k}.
+\end{equation}
+For each pair $i,j$ there is a path joining them which uses at most
+three edges of each level $k$, each of length at most
+$5^{k+1}d(i,j)$ in the metric $d$.
+
+Start with $V_0$ all labels. Given $V_k$ with $|V_k|>M$, let
+$a_i$ be the least radius of a closed ball about $i$ containing
+at least $M$ points of $V_k$, including $i$. Select disjoint
+such balls greedily in nondecreasing order of radius, considering
+only points of $V_k$. Their centers form $V_{k+1}$, with
+$|V_{k+1}|\le |V_k|/M$. Each $i$ can be assigned a center $\pi i$
+with $d(i,\pi i)\le 2a_i$, using a previously chosen ball intersecting
+its ball if it was skipped. In $E_k$ put the links $i,\pi i$ and
+all pairs with $d(i,j)<\max(a_i,a_j)$, in both orientations and
+omitting loops. There are at most $2(M+1)|V_k|$ such edges.
+If $|V_k|\le M$, put all pairs in $E_k$ and stop.
+
+To join two points, use a listed pair whenever possible, otherwise
+pass to their two centers using the links. The distance between
+centers is at most five times the current distance. This proves
+the path assertion and \eqref{sample-edges}. The edges of any
+such path are traversed at nondecreasing levels and then
+nonincreasing levels. The intervening edges may belong to higher
+levels. We shall use that the diameter
+of the \emph{endpoints} of any two path edges of levels $k,l$
+is at most
+\begin{equation}\label{sample-diam}
+                       C 5^{\max(k,l)}d(i,j).
+\end{equation}
+Indeed, each endpoint is reached from one of $i,j$ by following
+links up to its own level, whose lengths are bounded by a
+geometric series.
+
+
+\subsection*{Four-point differences}
+For a pair $i\ne j$ let $G_{ij}(t)=\rho_t(i,j)/d(i,j)$ and set
+$G_{ii}=0$. Use $G_e$ for the same quantity on an edge.
+Define
+\[
+                   S_0=\sum_{k\ge0}W^k\sum_{e\in E_k}G_e^p .
+\]
+Then
+\begin{equation}\label{sample-S}
+    \max_{i,j}G_{ij}^p\le C_p S_0,\qquad
+                   \sum_t w_t^0 S_0(t)\le C_p n .
+\end{equation}
+For the first inequality join $i,j$ by the prescribed path and use
+the triangle inequality for $\rho_t$. The ratio of each edge length
+to $d(i,j)$ is at most $5^{k+1}$ and $G_e\le W^{-k/p} S_0^{1/p}$.
+For the second use \eqref{sample-edges} and $W<M$.
+Discard any $t$ with $S_0(t)=0$.
+
+Write $F(i,j)=\rho_t(i,j)^p$, suppressing $t$. For any ordered pair
+of edges $e=(a,b)$ and $f=(c,d')$, let $R$ be the diameter
+of their four endpoints in the original metric $d$. Put
+\[
+ h_{ef}=\frac{F(a,d')-F(b,d')-F(a,c)+F(b,c)}{R^p}.
+\]
+Along a path with consecutive edges $e_1,\ldots,e_L$ from $i$ to $j$
+one has the exact identity
+\begin{equation}\label{sample-telescope}
+ F(i,j)=\sum_{s=1}^L F(e_s)
+                 +\sum_{s<u} R_{e_s e_u}^p h_{e_s e_u}.
+\end{equation}
+Indeed, for each fixed $s$ the terms with $u>s$ telescope in the
+second argument, subtracting $F(e_s)$. The resulting terms
+telescope in the first argument. Crucially, every mixed term is
+determined by two edges, regardless of the path between them.
+
+Let $w_t>0$ now be any current weights on a subset of the
+original indices satisfying
+\[
+               \sum_t w_t G_{ij}(t)^p\le 2\qquad(i\ne j).
+\]
+In particular $\sum_t w_t S_0(t)\le C_p n$. Also, from
+\eqref{sample-S} applied to the original metric on any subset $C$
+of labels, with its own family of edges, we have
+\begin{equation}\label{sample-small}
+              \sum_t w_t \max_{i,j\in C}G_{ij}(t)^p
+                                  \le C_p |C|.
+\end{equation}
+Indeed, the pointwise argument uses only the original distances
+to construct the edges and each $G_e^p$ has current sum at most two.
+
+\subsection*{Clustering a second time}
+Suppose there are $m$ positive current weights. We perform a
+second clustering, now depending on $m$. Let
+$D=\lfloor\delta_p m/n\rfloor$ with $\delta_p>0$ sufficiently small,
+and assume $m>C_p n$ so $D\ge 2$ and $D\asymp_p m/n$.
+Consider the list of \emph{all} directed edges, each labeled by
+its first endpoint $a_e$. Its length $N$ is at most $C_p n$.
+The distance between two listed edges is $d(a_e,a_f)$, a
+pseudometric because labels may repeat.
+Use one step of the preceding ball construction on this list,
+with $D$ in place of $M$. This gives centers with first
+endpoints $C$, $|C|\le N/D$, and at most $2ND$ ordered near
+pairs. For each edge $e$ denote its assigned center's first
+endpoint by $z_e$. On pairs outside the near list we have
+\[
+ d(a_e,z_e),\ d(a_f,z_f)\le 2d(a_e,a_f),\qquad
+                  d(z_e,z_f)\le 5 d(a_e,a_f).
+\]
+In forming the balls count multiplicities, admitting zero radii
+and taking near pairs only for strict inequality as before.
+If $N\le D$, take all pairs as near and omit the centers and their
+terms below, using $z_e=a_e$ and zero for the maximum over
+centers in that case.
+
+
+Define
+\[
+ U_e=G_e+G_{a_e z_e},\qquad
+ S=\sum_{k\ge0}W^k\sum_{e\in E_k} U_e^p
+                        +D\max_{i,j\in C} G_{ij}^p .
+\]
+Then $S\ge S_0>0$ on the retained indices, and
+$\sum_t w_t S(t)\le C_p n$ by \eqref{sample-edges},
+\eqref{sample-small} and $D |C|\le N$. We shall impose zero
+change on all near rows $h_{ef}$. For an ordered pair outside
+the near list put $H=G_{z_e z_f}$. By the triangles through
+the two centers the largest $\rho_t$ distance between the four
+endpoints divided by $R$ is at most
+$C(U_e+U_f+H)$. Apply the scalar mean value estimate to the two
+differences in $h_{ef}$ in either order to obtain
+\begin{equation}\label{sample-four}
+ |h_{ef}|\le C_p \min(U_e,U_f)
+                     \big((U_e+U_f)^{p-1}+H^{p-1}\big).
+\end{equation}
+Omit the second summand for $p=1$. The first term satisfies
+\[
+ \min(U_e,U_f)(U_e+U_f)^{p-1}
+       \le C_p(U_eU_f)^{p/(2r)}(U_e+U_f)^{p-p/r}.
+\]
+Indeed $r=\max(1,p/2)$, so $p/(2r)\le1$.
+
+For a pair outside the near list define
+\[
+ V_{ef}=\sum_t w_t\,\frac{|h_{ef}(t)|^2}{S(t)},\qquad
+ J_{ef}=\sum_t w_t\,\frac{U_e(t)^p U_f(t)^p}{S(t)}.
+\]
+We claim
+\begin{equation}\label{sample-cost}
+     V_{ef}\le C_p\big(J_{ef}^{1/r}
+                      +D^{-(1-1/p)}J_{ef}^{1/p}\big),\qquad
+ \sum_{e\in E_k,\ f\in E_l}J_{ef}\le C_p n W^{-k-l}.
+\end{equation}
+Here and below we sum only over pairs outside the near list
+when using $V$ or $J$. For the first term of \eqref{sample-four}
+use the estimate just proved, square and apply H\"older to its
+weighted sum with weights $w_t/S(t)$. This gives at most
+\[
+ C_p J_{ef}^{1/r}
+       \left(\sum_t w_t\frac{(U_e(t)+U_f(t))^{2p}}{S(t)}
+                                      \right)^{1-1/r}
+                   \le C_p' J_{ef}^{1/r},
+\]
+omitting the last factor at $r=1$. Here $U_e^p,U_f^p\le S$ and
+their integrals are bounded. For the second term use
+$\min(U_e,U_f)\le (U_e U_f)^{1/2}$ and apply the same argument
+with exponent $p$ instead of $r$. Its contribution is at most
+\[
+ C_p J_{ef}^{1/p}
+              \left(\sum_t w_t\frac{H(t)^{2p}}{S(t)}\right)^{1-1/p}
+       \le C_p' J_{ef}^{1/p}D^{-(1-1/p)}
+\]
+because $H^p\le S/D$ and $\sum_t w_t H(t)^p\le2$. This gain
+from the second clustering will pay for the weaker exponent.
+The sum bound in \eqref{sample-cost} follows immediately from
+$\sum_{e\in E_k} U_e^p\le W^{-k} S$ and $\sum_t w_t S(t)\le C_p n$.
+
+\subsection*{Partial coloring and iteration}
+At least $m/2$ of the current indices satisfy $w_t S(t)\le C_p n/m$, by the sum bound above.
+Write $I$ for this set. We use the partial coloring theorem of
+Lovett and Meka \cite[Theorem~4]{LM} in the following form. Given
+real vectors $v_j$ in $\mathbb R^I$ and $c_j\ge0$ with
+$\sum_j\exp(-c_j^2/16)\le |I|/16$, there exists
+$z\in[-1,1]^I$ such that at least $|I|/2$ coordinates have
+modulus one and $|\langle v_j,z\rangle|\le c_j\|v_j\|_2$ for all
+$j$. Take starting point zero and let the saturation tolerance
+decrease to zero by compactness.
+
+For each listed edge take the row $(w_t G_e(t)^p)_{t\in I}$ and
+threshold zero. Also give threshold zero to each near row
+$(w_t h_{ef}(t))_{t\in I}$. The total number of these exact
+constraints is at most $N+2ND\le m/64$ by first taking
+$\delta_p$ small and then the lower bound on $m/n$ sufficiently
+large. For each remaining pair
+$e\in E_k,f\in E_l$ take the row $(w_t h_{ef}(t))_{t\in I}$,
+whose squared length is bounded by $C_p(n/m)V_{ef}$.
+Discard zero rows. Choose the normalized thresholds so that
+the allowable discrepancies are
+\[
+      B(n/m)^{(r+1)/(2r)} A^{-k-l}
+\]
+for a sufficiently large $B$ depending only on $p$. Their
+total cost in the partial coloring theorem is at most
+\[
+  \sum_{k,l}\sum_{e\in E_k,\ f\in E_l}
+ \exp\left(-\frac{c_p B^2(n/m)^{1/r}A^{-2(k+l)}}{V_{ef}}\right).
+\]
+Use the larger term of the upper bound in \eqref{sample-cost}.
+For rows on which the first term dominates, use
+$e^{-t}\le C_r t^{-r}$. Their cost is bounded by
+\[
+ C_p B^{-2r}(m/n)\sum_{k,l} A^{2r(k+l)}
+                \sum_{e\in E_k,\ f\in E_l} J_{ef}
+       \le C_p' B^{-2r}m .
+\]
+For the others use $e^{-t}\le C_p t^{-p}$. Their cost is bounded by
+\[
+ C_p B^{-2p}(m/n)^{p/r}D^{1-p}\sum_{k,l} A^{2p(k+l)}
+                  \sum_{e\in E_k,\ f\in E_l} J_{ef}
+          \le C_p' B^{-2p}m ,
+\]
+using $W>A^{2p}$, $D\asymp_p m/n$ and $r\ge1$.
+Thus the theorem applies on taking $B$ sufficiently large,
+since $|I|\ge m/2$.
+Reverse all signs if necessary so that at least $|I|/4$ entries
+of $z$ equal $-1$. Replace $w_t$ by $w_t(1+z_t)$ on $I$,
+leave the other weights unchanged and discard zeros. At most
+$7m/8$ indices remain.
+
+The sum on every listed edge is unchanged. For any pair $i,j$,
+\eqref{sample-telescope} and \eqref{sample-diam} bound the
+absolute change of $\sum_t w_t G_{ij}(t)^p$ by
+\[
+           C_p(n/m)^{(r+1)/(2r)}\sum_{k,l\ge0}
+                       5^{p\max(k,l)}A^{-k-l}
+                \le C_p'(n/m)^{(r+1)/(2r)},
+\]
+since there are at most three path edges at each level.
+Starting with $w^0$, repeat until $m\le C_p'' n/\eps^{2r/(r+1)}$.
+The total change up to any step is at most $\eps$ by geometric
+summation backwards, choosing $C_p''$ large enough. In particular
+the assumed upper bound of two is maintained inductively. This
+proves \eqref{sample-goal}.
+\end{proof}
+
+
+\section{Sharpness on the real line}
+
+\begin{thm}\label{sample-optimal}
+Fix $0<p<\infty$ and put $\beta=\max(1,2p/(p+2))$.
+In the scalar case the worst-case number of sampled coordinates
+in \eqref{sample-goal}, for $n\ge2$ and $0<\eps<1$, is
+\[
+             \asymp_p\ \min\{n^2,n/\eps^\beta\}.
+\]
+The lower bound holds already for finite lists of real coordinates
+and even allows arbitrary signed weights.
+\end{thm}
+
+This concerns reweighting the available coordinates. A lower
+bound of this size for unrestricted linear maps does not follow.
+
+\begin{proof}
+The upper bound involving $\eps$ is Theorem~\ref{sample-main}.
+Conic Carath\'eodory on the vector of the $\binom{n}{2}$
+pairwise integrals gives the other one, after initial approximation
+by a finite sum as above.
+
+For the lower bound we construct a group of $2b$ vectors and
+zero, with coordinates $(i,l)$, $1\le i,l\le b$, all weighted by
+$1/b$. One family $x_i$ consists of the row indicators.
+If $0<p\le2$, take the other family $y_j$ to be the column
+indicators. Write $D(u,v)$ for the original sum of the $p$th
+powers of the coordinate differences and $D'$ for a new weighted
+sum. Here $D(x_i,0)=D(y_j,0)=1$. At a single coordinate the
+expression for
+\[
+               D(x_i,y_j)-D(x_i,0)-D(y_j,0)
+\]
+has integrand $-2$ at $(i,j)$ and zero elsewhere.
+Since $D(x_i,y_j)\le2$, the allowed change in this expression is
+at most $4\eps$. Thus every coordinate is necessary if
+$\eps\le1/(4b)$.
+
+For $p>2$ take $b\ge2$ a power of two and let $(s_{jl})$
+be a Hadamard matrix of order $b$, obtained by tensor powers of
+the order-two sign matrix. Put
+\[
+             y_j(i,l)=\delta s_{jl},\qquad \delta=b^{-1/p}.
+\]
+Again $D(y_j,0)=1$ and now $D(x_i,y_j)\le2^p$.
+Write $z_l$ for the change in weight at $(i,l)$ with $i$ fixed,
+allowing zero new weight for an omitted coordinate. Then
+$|\sum_l z_l|\le\eps$. The same mixed expression has integrand
+zero outside row $i$, and on that row it is
+\[
+              |1-\delta s_{jl}|^p-1-\delta^p
+                         =c+d s_{jl}.
+\]
+We have $|c|\le C_p$ and
+$|d|=((1+\delta)^p-(1-\delta)^p)/2\ge p\delta/2$.
+Consequently
+\[
+             \left|\sum_l s_{jl}z_l\right|
+                           \le C_p\eps/\delta \qquad(1\le j\le b).
+\]
+Orthogonality of the columns implies
+$\sum_l z_l^2\le C_p^2\eps^2/\delta^2$.
+Each omitted coordinate contributes $1/b^2$, so at least $b/2$
+coordinates of this row must remain whenever
+$\eps\le c_p b^{-1/2-1/p}$. This applies to every row.
+
+In both constructions, for $b$ a power of two and
+$\eps\le c_p b^{-1/\beta}$ we need at least $b^2/2$ coordinates.
+Use $\lfloor(n-1)/(2b)\rfloor$ copies on disjoint coordinate
+sets, sharing the zero vector, and add labels if necessary.
+Choose $b$ the largest power of two up to
+$\min\{(n-1)/2,(c_p/\eps)^\beta\}$. This yields the lower bound
+when that minimum is at least two. In the remaining range the
+$n-1$ standard unit vectors and zero already force $n-1$
+coordinates, which suffices up to a constant depending on $p$.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Basu} A.~Basu, J.~Brakensiek, Y.~Chen, A.~Putterman,
+V.~Reis and Z.~Zhang,
+\href{https://arxiv.org/abs/2609.20238v1}
+{\emph{Optimal sparsifiers for Minkowski sums and sums of seminorms}}.
+
+\bibitem{BSS} J.~Batson, D.~A.~Spielman and N.~Srivastava,
+\href{https://arxiv.org/abs/0808.0163}
+{\emph{Twice-Ramanujan sparsifiers}}.
+
+\bibitem{CHS} M.~K.~de Carli Silva, N.~J.~A.~Harvey and
+C.~M.~Sato, \href{https://arxiv.org/abs/1107.0088v2}
+{\emph{Sparse sums of positive semidefinite matrices}}.
+
+\bibitem{DK1} F.~Dai and E.~Kosov,
+\href{https://arxiv.org/abs/2612.13781v1}
+{\emph{Linear-size simultaneous equal-weight sampling discretization
+in $L_p$ for $0<p\le2$}}.
+
+\bibitem{DK2} F.~Dai and E.~Kosov,
+\href{https://arxiv.org/abs/2612.13782v1}
+{\emph{Equal-weight sampling discretization of $L_p$ norms for $p>2$}}.
+
+\bibitem{JN} W.~B.~Johnson and A.~Naor,
+\href{https://arxiv.org/abs/0807.1919}
+{\emph{The Johnson--Lindenstrauss lemma almost characterizes
+Hilbert space, but not quite}}, Discrete Comput.\ Geom.\
+\textbf{43} (2010), 542--553.
+
+\bibitem{Reis} V.~Reis and T.~Rothvoss,
+\href{https://arxiv.org/abs/2606.28147v2}
+{\emph{Linear-size $\ell_1$ sparsifiers}}.
+
+\bibitem{Schoenberg} I.~J.~Schoenberg,
+\emph{Metric spaces and positive definite functions},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{44} (1938), 522--536.
+
+
+\bibitem{LM}
+S.~Lovett and R.~Meka,
+\href{https://arxiv.org/abs/1203.5747v2}
+{\emph{Constructive discrepancy minimization by walking on the edges}}.
+Theorem numbering follows arXiv:1203.5747v2.
+
+
+\end{thebibliography}
+\end{document}
