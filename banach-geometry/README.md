@@ -10,6 +10,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | What changes if every target norm uses counting measure? | [Collapse at arbitrary finite depth](embeddings/papers/levels.pdf) |
 | Can cotype two coexist with coarse universality? | [Optimal compression and exact universality](embeddings/papers/endpoint.pdf) |
 | Does the linear Kwapień–Schütt inequality imply its metric version? | [Six-page counterexample](embeddings/papers/ks.pdf) and [logarithmic strengthening](embeddings/papers/kslog.pdf) |
+| Can one fixed function reproduce every Lipschitz pattern on a compact set under a unit translation? | [Universal patterns and sharp constants](embeddings/papers/translations.pdf) |
 | How much can one Lipschitz map attain on every copy of a simplex? | [Sharp surjections and stability](embeddings/papers/simplex.pdf) |
 | Which finite distances are forced by color or density? | [Metric powers](embeddings/papers/shuffle.pdf), [spheres](embeddings/papers/canonical.pdf) and [mixed norms](embeddings/papers/lines.pdf) |
 
