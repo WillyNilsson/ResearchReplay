@@ -15,14 +15,16 @@ $(\log n)^{|1/p-1/2|}$, with constants depending on $p$.
 This answers Question~1.3 of Naor and Ren in the remaining
 finite-exponent cases. The same order holds in the Schatten
 class $S_p$. We obtain $o(\log n)$ for $2\le p=o(\log n)$,
-answering their Conjecture~1.2, and prove the stronger lower
-bound suggested after their equation~(1.6).
+answering their Conjecture~1.2. We prove the lower bound
+suggested after their equation~(1.6) and a matching upper bound
+with universal constants for all $2\le p\le\infty$.
 We use two edge lengths for the same graph Laplacian.
-One gives a Riesz transform bound below two by an obstacle
-decomposition. The other is defined by the Hellinger distances
-of the heat kernels. A stopping argument gives a Riesz transform
-bound above two at these lengths. Entropy dissipation bounds
-their total weighted squared length. A related linear estimate
+One obeys a local mass constraint. The other is defined by the
+Hellinger distances of the heat kernels. Two stopping arguments
+bound the operator between the corresponding edge spaces.
+The second controls a square function for divergences by
+stopping the chain on exit from a level set. Entropy dissipation
+bounds the total weighted squared Hellinger length. A related linear estimate
 gives sharp rates for several mixed norms and for higher
 derivatives of interpolation spaces. In particular we get
 growth of order $\log\log n$ on the Kalton--Peck space.}
@@ -48,10 +50,11 @@ For every $1<p<\infty$ one has
 \end{thm}
 
 \begin{thm}\label{nl:growing}
-There is a universal constant $C$ such that for $2\le p<\infty$
-\[
-            c_2^n(L_p)\le C\sqrt{\log(2n)(p+\log\log(4n))}.
-\]
+Uniformly for $2\le p\le\infty$ and $n\ge2$,
+\begin{equation}\label{nl:joint}
+      c_2^n(L_p)\asymp
+          \sqrt{\min\{p,\log n\}}\;(\log n)^{1/2-1/p}.
+\end{equation}
 In particular $c_2^n(L_{p(n)})=o(\log n)$ whenever
 $2\le p(n)=o(\log n)$.
 \end{thm}
@@ -87,14 +90,13 @@ bounded distortion into $\ell_p^n$.
 We also study the dependence on $p$ and the role of the
 underlying space.
 \begin{itemize}
-\item In Section~\ref{nld:large-lower} we prove
-\[
- c_2^n(L_p)\gtrsim
-       \sqrt{\min\{p,\log n\}}\,(\log n)^{1/2-1/p}
-                       \qquad(2\le p<\infty).
-\]
-In particular for $p\ge\max\{2,\log\log n\}$ the answer is
-$\asymp\sqrt{\min\{p,\log n\}\log n}$ with absolute constants.
+\item The lower bound in \eqref{nl:joint} is in
+Section~\ref{nld:large-lower}. The upper bound follows from
+Corollary~\ref{nl:combined} and the graph comparison in
+Section~\ref{nl:distortion}. For $1<p<2$ this method costs
+an additional factor $O(\sqrt{p/(p-1)})$ in the upper bound.
+We do not know the optimal joint dependence as $p$ decreases
+to one.
 \item In Section~\ref{nl:schatten} we prove
 $c_2^n(S_p)\asymp_p(\log n)^{|1/p-1/2|}$ for every $1<p<\infty$.
 This requires estimates for noncommuting matrices whose size
@@ -127,11 +129,22 @@ at the endpoints. Stopping at the first
 visit to a suitable set bounds its contribution for all starting
 vertices simultaneously.
 \end{itemize}
-The two edge estimates are paired by duality. A single use of
-H\"older's inequality turns the entropy bound on the second
-lengths into the exponent $|1/p-1/2|$. The proof of
-Theorem~\ref{nl:growing} uses the same lengths but can be read
-independently of the Riesz transform estimates.
+The separate Riesz estimates can be paired by duality for
+fixed $p$. For the sharp dependence in \eqref{nl:joint} we
+estimate their composition directly. For a divergence as
+input, stop the chain on first exit from a square-function level
+set. The estimate on paths staying inside comes from the
+Dirichlet energy of that set. The contributions from all exits
+fit together with coefficient one, giving a distribution
+inequality for the square function. Finally H\"older's inequality
+turns the entropy bound on the Hellinger lengths into the exponent
+$|1/p-1/2|$.
+
+For the scalar metric results one may skip Section~\ref{nl:low},
+the reverse martingale argument after \eqref{nl:hp}, and
+Section~\ref{nl:grow}. The first two provide estimates used in
+the operator-valued setting. Section~\ref{nl:grow} gives a
+separate result under a quadratic smoothness bound.
 
 \section{Quadratic forms and heat lengths}\label{nl:graph}
 
@@ -488,6 +501,178 @@ For $2\le p\le3$ interpolate between the $L_2$ contraction and the
 bound at three.
 \end{proof}
 
+\section{A stopped square function for divergences}\label{nl:psq}
+
+To retain the optimal dependence above two, we estimate the
+composition directly. We continue to use $\pi,\lat$ and $P_t$
+from Section~\ref{nl:graph}. For $h$ with mean zero on each
+component and $0\le a<1$, put
+\[
+        U_a(h)=\int_0^\infty P_{at}\big(|P_{(1-a)t}h|^2\big)\,dt .
+\]
+This is finite by exponential convergence. Suppose
+$h=D_{J,r}^* g$ with $\ed_J\le\ed_B$. It automatically has
+the required means. Put
+\[
+      b(i)=\frac{1}{\pi_i}\sum_{e\ni i} J_e r_e^2 |g(e)|^2 .
+\]
+
+\begin{thm}\label{nl:local}
+For every $\lambda\ge0$ one has
+\begin{equation}\label{nl:layer}
+     \int (U_a(h)-\lambda)_+\,d\pi
+        \le \frac{1}{1-a}\int_{\{U_a(h)>\lambda\}} b\,d\pi.
+\end{equation}
+In particular for $1\le u<\infty$,
+\begin{equation}\label{nl:layerp}
+      \|U_a(h)\|_{L_u(\pi)}
+                \le \frac{u}{1-a}\|b\|_{L_u(\pi)}.
+\end{equation}
+There is no incidence restriction in these two inequalities.
+\end{thm}
+\begin{proof}
+Put $U=\{U_a(h)>\lambda\}$. Start the walk in $U$, let $\tau$
+be its first exit from $U$, and write $S_t$ for the killed
+semigroup on $U$. Thus $S_t v(i)=\EE_i[\mathbf 1_{\{\tau>t\}}
+v(X_t)]$ and $S_t=\exp(-t\lat_U)$, where $\lat_U$ is the
+principal restriction of $\lat$ to $U$. Write $h_U$ for the
+restriction. Define
+\[
+      V_t=P_{at}\big(|P_{(1-a)t}h|^2\big),\qquad
+      K_s=\frac{|S_s h_U|^2}{S_s\mathbf 1} .
+\]
+The denominator is positive at finite time by the probability
+of making no jump. We claim, on $U$,
+\begin{equation}\label{nl:stop}
+       V_t(i)\le S_{at} K_{(1-a)t}(i)
+              +\EE_i[\mathbf 1_{\{\tau\le t\}}V_{t-\tau}(X_\tau)] .
+\end{equation}
+
+First consider paths exiting by time $at$. Conditional at
+exit, their contribution per path up to exit is
+\[
+ P_{at-\tau}(|P_{(1-a)t}h|^2)(X_\tau)
+              \le V_{t-\tau}(X_\tau)
+\]
+by Jensen, moving $(1-a)\tau$ units of time outside the
+square. On paths still in $U$ at $at$, use the following
+bound at $y=X_{at}$ with $s=(1-a)t$ and exit time $\sigma$
+for a fresh walk from $y$:
+\[
+ |P_s h(y)|^2\le
+    K_s(y)+\EE_y[\mathbf 1_{\{\sigma\le s\}}
+                         |P_{s-\sigma}h(X_\sigma)|^2].
+\]
+Indeed condition on survival or the time and place of exit.
+On survival the conditional mean is $S_s h_U(y)/S_s\mathbf 1(y)$.
+Squaring and multiplying by its probability gives exactly
+$K_s(y)$. On exit use the strong Markov property. Jensen
+bounds $|P_{s-\sigma}h|^2$ by $V_{s-\sigma}$. This accounts
+for exits in $(at,t]$ and proves \eqref{nl:stop}.
+
+The exit terms fit together with coefficient one. Integrating
+in $t$ bounds their sum by
+$\EE_i[\mathbf 1_{\{\tau<\infty\}}U_a(h)(X_\tau)]\le\lambda$.
+Since $S_{at}$ is symmetric and substochastic, the sum of
+the remaining terms, integrated over $U$ with weights $\pi$,
+is at most
+\[
+        \frac{1}{1-a}\int_0^\infty\sum_{i\in U}\pi_i K_s(i)\,ds .
+\]
+To remove the survival denominator, let $Q=S_{s/2}$. By
+Cauchy--Schwarz,
+\[
+   \frac{|Q(Qh_U)|^2}{Q(Q\mathbf 1)}
+          \le Q\left(\frac{|Qh_U|^2}{Q\mathbf 1}\right).
+\]
+On integration the weight $Q\mathbf 1$ from the outer $Q$
+cancels the denominator. The result is
+\[
+ \int_0^\infty\sum_{i\in U}\pi_i K_s(i)\,ds
+      \le \int_0^\infty\|S_{s/2}h_U\|_2^2\,ds
+      =\langle h_U,\lat_U^{-1}h_U\rangle_\pi.
+\]
+The spectral identity uses $h_U\perp\ker\lat_U$, verified next,
+with inverses acting by zero on kernels. For a function
+$v$ on $U$ let $\widetilde v$ denote its zero extension. Then
+\[
+ |\langle h_U,v\rangle_\pi|^2
+  =|\langle g,D_{J,r}\widetilde v\rangle_{\nu_{J,r}}|^2
+  \le \bigg(\int_U b\,d\pi\bigg)\ed_B(\widetilde v)
+  =\bigg(\int_U b\,d\pi\bigg)\langle v,\lat_U v\rangle_\pi .
+\]
+Only edges touching $U$ enter the pairing. This proves
+orthogonality to the kernel and bounds the inverse quadratic
+form by $\int_U b\,d\pi$, proving \eqref{nl:layer}.
+
+For $u=1$ take $\lambda=0$. For $u>1$ integrate
+\eqref{nl:layer} against $u(u-1)\lambda^{u-2}\,d\lambda$.
+This gives
+$\int U_a(h)^u\,d\pi\le u(1-a)^{-1}
+\int b\,U_a(h)^{u-1}\,d\pi$. H\"older proves \eqref{nl:layerp}.
+\end{proof}
+
+\begin{cor}\label{nl:combined}
+If $\ed_J,\ed_{J'}\le\ed_B$ and \eqref{nl:inc} holds for
+$J,r$, then for $2\le p<\infty$ we have
+\begin{equation}\label{nl:sharp}
+ \|T_{J',w}T_{J,r}^* g\|_{L_p(\nu_{J',w})}
+       \le C\sqrt p\,\|g\|_{L_p(\nu_{J,r})}.
+\end{equation}
+\end{cor}
+\begin{proof}
+Use $h=D_{J,r}^*g$ and set $h_s=\sqrt s\, P_{2s}h$ in
+\eqref{nl:Th} with output array $J'$. Then
+\[
+  \mathcal T (h_s)_{s>0}
+      =\left(\int_1^2\frac{du}{2+u}\right)
+                 D_{J',w}\lat^{-1} D_{J,r}^*g
+      =\log(4/3)\,T_{J',w}T_{J,r}^*g .
+\]
+This follows by integrating $P_{(2+u)s}h$ in $s$. For the
+square functions of Section~\ref{nl:high} we obtain
+\[
+        H=\tfrac12 U_0(h),\qquad
+        F=\int_0^2 U_{u/(2+u)}(h)\,\frac{du}{2+u}.
+\]
+Thus $\|H\|_{p/2}+\|F\|_{p/2}\le Cp\|b\|_{p/2}$ by
+Theorem~\ref{nl:local}. The map $|g|^2\mapsto b$ is positive
+with $L_1$ bound two and $L_\infty$ bound eight by
+\eqref{nl:inc}. Hence $\|b\|_{p/2}\le8\|g\|_p^2$.
+Apply \eqref{nl:hp} for $p\ge3$, then interpolate with the
+$L_2$ contraction. This proves \eqref{nl:sharp}.
+\end{proof}
+
+\paragraph{Sharpness for the linear operator.}
+The cost $\sqrt p$ in \eqref{nl:sharp} cannot be improved
+even for $J=J'=B$. Take the lazy walk on a bounded-degree
+expander on $n$ vertices with uniform stationary measure, such
+as the one constructed in Section~\ref{nld:large-lower}.
+With $P$ its symmetric transition matrix set $B_{ij}=P_{ij}/n$
+for $i\ne j$. Take vertices $x,y$ at graph distance
+$D\ge c\log n$ by the degree bound. Add an edge between them
+with weight $1/(nD^2)$ to $B$. Use $r=1$ on the old edges
+and $r_{xy}=D$, so \eqref{nl:inc} holds with two.
+Let $v$ be graph distance to $x$ before adding the edge.
+Then $g=D_{B,r}v$ has supremum norm at most one and
+$\nu_{B,r}$ has bounded total mass. But
+$T_{B,w}T_{B,r}^*g=D_{B,w}v$ has magnitude $D/w_{xy}$ on
+the new edge.
+
+The spectral gap remains bounded below, so for every start the
+$\ell_1$ distance to stationarity at time $t$ is at most
+$\sqrt n\exp(-ct)$ by the spectral theorem. The squared
+Hellinger distance between rows is bounded by the minimum
+of two and $2\sqrt n\exp(-ct)$. Thus $W_{xy}\le C\log n$.
+Also $W_{xy}\ge c$ by the bounded jump rates at both endpoints
+and the probability of no jump for a small constant time.
+Consequently the new edge has $\nu_{B,w}$ mass at least
+$c/(nD^2)$ and the value there is at least $c\sqrt{\log n}$.
+Taking $\log n\asymp p$ gives the lower bound. By duality the
+reverse operator has no uniform strong $L_1$ estimate on all
+edge arrays. The metric problem at one has the positive
+answer of \cite{CNR}.
+
 \section{The distortion estimate}\label{nl:distortion}
 
 We prove a comparison which retains the entropy of a chosen
@@ -508,7 +693,7 @@ Suppose $\pi$ is a strictly positive probability on $V$ such that
 \end{equation}
 For $1<p<\infty$ and $p_*=\max(p,p/(p-1))$ we have
 \[
-         \sqrt S\le C p_*^{3/2}\Ent(\pi)^{|1/p-1/2|}.
+         \sqrt S\le C \sqrt{p_*}\Ent(\pi)^{|1/p-1/2|}.
 \]
 \end{prop}
 \begin{proof}
@@ -528,15 +713,15 @@ In each case the choice different from $w$ satisfies
 \[
                D_{A,r} f=T_{A,r} T_{B,u}^* D_{B,u} f
 \]
-the first operator is bounded at $p$ and the second by duality at
-$p$ using the estimate at $p'=p/(p-1)$ for $T_{B,u}$.
-By Lemma~\ref{nl:obst} and Theorem~\ref{nl:strong} the product of
-the bounds is at most $C p_*^{3/2}$. Apply the scalar inequality
+the product $T_{A,r} T_{B,u}^*$ is bounded by $C\sqrt{p_*}$
+between the indicated $L_p$ spaces. This is
+Corollary~\ref{nl:combined} for $p>2$ and its adjoint
+at $p'=p/(p-1)$ for $p<2$. Apply the scalar inequality
 to the list $f_i(t)$ and integrate its $p$th power in $t$.
 We obtain
 \begin{equation}\label{nl:pcompare}
  \left(\sum_e A_e r_e^2(d_e/r_e)^p\right)^{1/p}
-     \le C p_*^{3/2}
+     \le C \sqrt{p_*}
           \left(\sum_e B_e u_e^2(d_e/u_e)^p\right)^{1/p}.
 \end{equation}
 
@@ -546,7 +731,7 @@ Lemma~\ref{nl:entropy},
   \sqrt S
    \le \left(\sum_e A_e w_e^2\right)^{1/2-1/p}
           \left(\sum_e A_e w_e^2(d_e/w_e)^p\right)^{1/p}
-   \le C p_*^{3/2}\Ent(\pi)^{1/2-1/p}.
+   \le C \sqrt{p_*}\Ent(\pi)^{1/2-1/p}.
 \]
 For $p<2$ the leftmost norm in \eqref{nl:pcompare} equals
 $\sqrt S$, since $\sum_e A_e r_e^2=1$.
@@ -576,7 +761,15 @@ may also use the entropy of the average of the two endpoint
 distributions, with weights proportional to $B_e d_e^2$ and
 $A_e d_e^2$ respectively.
 
-\section{Growing exponents}\label{nl:grow}
+\section{An estimate using quadratic smoothness}\label{nl:grow}
+
+\begin{prop}\label{nl:smoothgrow}
+If a norm on $X$ satisfies the second derivative assumption
+below with parameter $p\ge2$, then
+\[
+           c_2^n(X)\le C\sqrt{\log(2n)(p+\log\log(4n))}.
+\]
+\end{prop}
 
 For this section only assume $2\le p<\infty$.
 We use the same lengths $w_e$ as before. Our goal is a lower
@@ -584,8 +777,7 @@ bound on them on a large set of vertices, simultaneously at all
 dyadic times. This proof uses only Section~\ref{nl:graph} and
 the normalization \eqref{nl:canonical}.
 
-The proof works without change in any normed space satisfying
-the second derivative bound
+Assume the second derivative bound
 \[
   \frac{d^2}{ds^2}\|x+sv\|^2\le 2(p-1)\|v\|^2
 \]
@@ -771,7 +963,7 @@ norm is bounded by $128C\sqrt{Pt}$. Combine these estimates with
 $\|f_i-g_i\|\le Ca$ at both endpoints. This proves the lemma.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{nl:growing}]
+\begin{proof}[Proof of Proposition~\ref{nl:smoothgrow}]
 Use \eqref{heat-dual} and the normalization from
 Proposition~\ref{nl:prob}, including the choice
 \eqref{nl:canonical} of $\pi$. The rates $q_{ij}=B_{ij}/\pi_i$
@@ -973,12 +1165,17 @@ by decreasing the universal constant.
 \end{proof}
 
 
-Combining this lower bound with Theorem~\ref{nl:growing} and
-Bourgain's general bound \cite{Bourgain} gives the stated
-two-sided estimate for $p\ge\max\{2,\log\log n\}$, since
-$(\log n)^{-1/p}\ge e^{-1}$ in that range. The case $p=\infty$
-also fits this estimate. Our bounds leave open the optimal uniform
-dependence throughout the intermediate range $2<p<\log\log n$.
+\begin{proof}[Conclusion of Theorem~\ref{nl:growing}]
+For $2\le p<\infty$ apply Proposition~\ref{nl:prob} with
+\eqref{nl:canonical} and Lemma~\ref{nl:dual} to obtain the
+upper bound $C\sqrt p\,(\log n)^{1/2-1/p}$. For $p\ge\log n$
+use Bourgain's general bound \cite{Bourgain}, since then
+$(\log n)^{1/p}$ is bounded. The matching lower bound is
+Theorem~\ref{nld:lower}. At $p=\infty$ use the expander
+lower bound \cite{LLR} or take finite $p$ to infinity on
+the finite configurations of the preceding proof using
+the isometric embedding of finite metrics into $\ell_\infty$.
+\end{proof}
 
 \section{Schatten classes}\label{nl:schatten}
 
@@ -1418,7 +1615,8 @@ Section~\ref{nl:schatten} in the Schatten case. They give
 the input lengths of $x$ on the right, and constant $C_p$.
 The same H\"older estimates prove \eqref{mix:op}. For $p=2$
 it follows from Hilbert contraction. Although the vertex law
-can depend on both arrays, the operator being estimated is fixed.
+can depend on both arrays, the operator being estimated is fixed. For scalar $L_p$ we
+have proved that one may take $C_p=C\sqrt{\max(p,p/(p-1))}$.
 
 \begin{cor}\label{mix:two}
 Let $1<p,q<\infty$ with $(p-2)(q-2)\ge0$. For $Y=L_q(L_p)$
@@ -1477,6 +1675,19 @@ If the central block ends in $S_{p_*}$ use block diagonal
 matrices instead. Thus \eqref{mix:op} gives the same bound at
 every endpoint, so finite complex interpolation gives the
 assertion. The case $\beta=0$ is Hilbertian.
+
+In particular, for scalar mixed Lebesgue spaces with
+$2\le p_j<\infty$ in this order of deviations, the two sides
+of \eqref{nl:joint} still agree up to universal factors with
+$p=\max_j p_j$. The constants are independent even of the
+depth. Indeed the scalar bound $C\sqrt p$ above applies at
+every interpolation endpoint. Complex Gaussians realize the
+inner Hilbert embedding isometrically after scaling, and
+interpolation preserves the common bound. Use Bourgain's
+bound when $p\ge\log n$. For the lower bound hold all but a
+factor at the maximum exponent fixed, taking the classical
+spaces on $[0,1]$. The upper bound on the same scale holds for
+all subquotients.
 
 \subsection{Exponents on opposite sides of two}
 
