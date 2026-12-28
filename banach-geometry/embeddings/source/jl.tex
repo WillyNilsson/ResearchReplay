@@ -1,0 +1,1284 @@
+\input{shared.tex}
+\hypersetup{pdftitle={Which Banach spaces admit linear Johnson--Lindenstrauss reduction?}}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\BM}{d_{\mathrm{BM}}}
+\begin{document}
+\drafttitle{BANACH SPACE GEOMETRY}
+{Which Banach spaces admit linear\\Johnson--Lindenstrauss reduction?}
+{We show that the linear Johnson--Lindenstrauss property of a
+Banach space is equivalent to being log-Hilbertian. In each
+$n$-dimensional subspace one can split off a uniformly Euclidean
+complemented subspace of codimension $O(\log n)$. The property is
+unchanged if one allows targets in arbitrary subquotients of the
+given space. It passes to duals and subquotients. We obtain the
+upper bound $C^{1+\alpha(n)}$ on the Euclidean distortion in
+dimension $n$, matching the inverse-Ackermann order in the
+exponent of the example of Johnson and Naor. Conversely no
+divergent upper bound on the distortion suffices, even with
+polynomial target dimension. Our proofs use finite tests for
+Gaussian averages, a posterior mean in a Gaussian channel, and
+sampling of martingale differences.}
+
+\section{Linear reduction and the distance to Hilbert space}
+
+Over either $\KK=\mathbb R$ or $\mathbb C$ put
+\[
+ d(E)=\BM(E,\ell_2^{\dim E}),\qquad
+ d_n(X)=\sup\{d(E): E\subset X,\ 1\le\dim E\le n\}.
+\]
+Thus $d(E)$ is the least distortion of a linear embedding into
+Hilbert space. If $A\subset X$ is finite, a linear map $T:X\to Y$
+preserves $A$ with distortion $D$ when, after scalar rescaling,
+\[
+      \|x-y\|_X\le\|Tx-Ty\|_Y\le D\|x-y\|_X
+                          \quad(x,y\in A).
+\]
+There is no bound required on the rest of the domain. A linear
+map defined on the span of $A$ extends to the whole space with
+the same finite-dimensional range by Hahn--Banach on coordinates.
+
+We use the linear Johnson--Lindenstrauss property in the sense of
+Johnson and Naor \cite{JN}. Every $N$-point set in $X$, $N\ge2$,
+should be preserved with distortion $D$ by a linear map into a
+subspace of $X$ of dimension at most $K\log N$, with $D,K$
+independent of $N$. The map and the target subspace may depend
+on the set. We always use natural logarithms and write $\log^* n$
+for the least number of iterations of $\log$ needed to reach a
+value at most one. All references to numbered items of \cite{JN}
+below refer to its Section~4.
+
+The two main conclusions are Theorems~\ref{j:iff}
+and~\ref{ia:main}. The former proves a converse to the sufficient
+condition in \cite[Section~3]{JN}. The latter settles the growth
+question in item~4. We give first an elementary reduction that
+also applies at polynomial ranks and then develop the Gaussian
+tests used for both main theorems. Section~\ref{j:no} treats
+item~3 independently of the probabilistic arguments. The only
+external inputs about random vectors are standard results, and
+we describe the application of $K$-convexity explicitly.
+
+The property is already known for examples beyond Hilbert space.
+Johnson and Naor use a convexification of Tsirelson space.
+Su\'arez de la Fuente \cite[Theorem~1]{Suarez} treats an example
+without an unconditional basis via the same sufficient condition.
+One way to apply a tail estimate in that setting is to embed the
+given finite-dimensional subspace into the sum of its head and
+tail \emph{images} under the coordinate projections, and use the
+subspace observation in Section~\ref{j:char}.
+
+\begin{thm}\label{witness}
+For every $n$-dimensional normed space $E$ and $0<\eta<1$ there is
+a set $A\subset E$ containing zero with $|A|\le C n/\eta^2$ such
+that every linear map $T$ preserving $A$ with distortion $D$
+satisfies
+\[
+                d(E)\le (1+\eta) D\,d(T(E)).
+\]
+With $2n^2+1$ points one can omit the factor $1+\eta$.
+In both assertions one need only preserve the distances to zero.
+\end{thm}
+
+This replaces the product of type and cotype estimates by testing
+two families with the same covariance. The rank reduction in
+the conclusion is the actual rank of $T$, even when $T$ has a
+kernel in $E$.
+
+\begin{proof}
+Choose an optimal Euclidean norm $|\cdot|$ on $E$ and write $a,b$
+for the minimum and maximum of $\|x\|_E$ on $|x|=1$, so $b/a=d(E)$.
+In orthonormal coordinates there are unit vectors $u_i,v_j$
+attaining $a,b$ respectively, with positive probability weights
+$\alpha_i,\beta_j$ such that
+\begin{equation}\label{cov}
+          \sum_i\alpha_i u_i u_i^*
+               = M= \sum_j\beta_j v_jv_j^* .
+\end{equation}
+This is the classical contact point characterization, used over
+both fields in \cite[Lemma~2.1]{GSS}. To recall the argument,
+normalize comparison forms to have smallest eigenvalue one in
+fixed coordinates and use compactness on a minimizing sequence.
+If the two convex hulls of the extreme rank-one matrices were
+disjoint, a self-adjoint separating form $H$, adjusted by a scalar
+multiple of the identity, would be strictly positive on all the
+maximizers and strictly negative on all the minimizers. Replacing
+$|x|^2$ by $|x|^2+t x^*H x$ for small $t>0$ would strictly decrease
+the maximum ratio $\|x\|_E/|x|$ and increase its minimum. Indeed
+the signs persist on neighborhoods of the two compact contact sets
+and the complementary sets have strict slack. This is impossible.
+Carath\'eodory's theorem in the affine hyperplane of trace one
+gives at most $n^2$ terms on either side of \eqref{cov}.
+
+Given $0<\eta<1$, apply the positive semidefinite sparsification
+theorem of de Carli Silva, Harvey and Sato \cite[Theorem~3]{CHS},
+following Batson, Spielman and Srivastava \cite{BSS}, separately
+to the two sums. It applies also to Hermitian matrices. We obtain
+nonnegative weights $\alpha'_i,\beta'_j$ with at most $Cn/\eta^2$
+nonzero entries in total such that
+\[
+  M\preceq M_u:=\sum_i\alpha'_i u_i u_i^*\preceq(1+\eta)M,\qquad
+  M\preceq M_v:=\sum_j\beta'_j v_j v_j^*\preceq(1+\eta)M.
+\]
+Use the corresponding vectors and zero as $A$. Each new sum of
+weights lies in $[1,1+\eta]$ by taking traces. If $T$ preserves
+distances to zero on $A$, choose a Euclidean norm on $T(E)$
+between its own norm and $d(T(E))$ times that norm. Let $Q$ be its
+squared pullback by the rescaled $T$. Then
+\[
+ b^2\le\operatorname{tr}(Q M_v)
+    \le(1+\eta)\operatorname{tr}(Q M_u)
+    \le(1+\eta)^2 a^2D^2 d(T(E))^2.
+\]
+This proves the claim. Using \eqref{cov} directly gives the exact
+version.
+\end{proof}
+
+\begin{cor}\label{iter}
+Suppose every $N$-point set in $X$ admits linear reduction with
+distortion $D\ge1$ to a subspace of $X$ of dimension at most $k(N)$,
+where $k$ is nondecreasing. Then
+\[
+ d_n(X)\le D\,d_{k(2n^2+1)}(X),\qquad
+ d_n(X)\le (1+\eta)D\,d_{k(\lceil C n/\eta^2\rceil)}(X).
+\]
+In particular, with $K>0$ fixed,
+\begin{align}
+ k(N)\le K\log N\quad&\Longrightarrow\quad
+      d_n(X)\le C_{D,K} D^{\log^* n}, \label{logstar}\\
+ k(N)\le K N^\gamma\quad&\Longrightarrow\quad
+      d_n(X)\le C_{D,K,\gamma}
+           (\log(2n))^{\log D/\log(1/\gamma)}
+                   \qquad(0<\gamma<1). \label{poly}
+\end{align}
+If the targets can be arbitrary normed spaces of dimension at most
+$k(N)$, then
+\[
+                 d_n(X)\le 2D\,\sqrt{k(\lceil C'n\rceil)}.
+\]
+\end{cor}
+
+This improves the double exponential in \cite[Theorem~1.1]{JN},
+addresses the issue in item~5 about the squared factor in the
+recursion, and gives square-root dependence on dimension in item~7.
+This first step leaves a gap to the inverse-Ackermann example of
+\cite[Theorem~1.2]{JN} in item~4.
+
+\begin{proof}
+The first pair follows by applying Theorem~\ref{witness} to each
+subspace. For the last estimate use $\eta=1/3$ and John's theorem,
+allowing $\sqrt{2k}$ in the complex case by averaging a real
+quadratic comparison at $x$ and $\mathrm ix$.
+
+For \eqref{logstar}, above a fixed threshold the first recursion
+replaces $n$ by an integer at most $A\log n$ with $A\ge1$ fixed.
+After $j$ steps the argument is at most $2A\log^{(j)}n$ as long
+as the iterated logarithms are above a sufficiently large constant.
+This follows by induction from $\log(2A u)\le2\log u$ for
+$u\ge 2A$. Stop at a bounded argument and apply John's theorem.
+
+For \eqref{poly} use $\eta=1/\log n$ at large arguments. In terms
+of $u=\log n$ the next value is at most $\gamma u+C_1\log u$.
+Above a fixed threshold it is thus at most $\gamma' u$ for some
+$\gamma<\gamma'<1$, so the sum of $1/u$ along these steps is bounded
+by geometric summation backwards. The factors $1+\eta$ have bounded
+product. To count steps without changing the exponent, put
+$F(u)=u-A\log u$ for $A>C_1/(1-\gamma)$. For all sufficiently
+large $u$, $F$ is increasing and
+\[
+             F(\gamma u+C_1\log u)\le\gamma F(u).
+\]
+Indeed $\log(\gamma u+C_1\log u)\ge\log u+\log\gamma$.
+Thus there are at most $\log u/\log(1/\gamma)+O(1)$ steps before
+a bounded argument is reached. This proves \eqref{poly}.
+\end{proof}
+
+\subsection{Allowing subquotients as targets}
+
+A subquotient is a quotient $M/Z$ with $Z\subset M\subset X$
+closed, with the quotient norm. Let $s_n(X)$ denote the supremum
+of $d(E)$ on subquotients of dimension at most $n$. We use
+\begin{equation}\label{j:sq}
+              d_n(X)\le s_n(X)\le d_{n^2}(X),
+\end{equation}
+as in \cite[Lemma~2.3]{GSS}. To recall the short proof, take
+the families in \eqref{cov} in a subquotient $E$. Lift the
+smaller-norm family to vectors of norm at most $(1+\delta)a$
+in the defining subspace of $X$. Their span $P$ has dimension at
+most $n^2$. The other family lies in the same image, since both
+families span the range of $M$ in \eqref{cov}. On this image use
+the quotient of a Euclidean norm on $P$ between the given norm and
+$d(P)$ times that norm. This quotient Euclidean norm dominates
+the original norm of $E$. Its mean square on both families is
+the same, so $b\le d(P)(1+\delta)a$. Let $\delta$ decrease to zero.
+
+For the next two sections assume that every $N$-point subset of
+$X$ admits linear reduction of distortion $D$ and rank at most
+$K\log N$ into a subquotient of $X$. The restriction of the
+target to the range is still a subquotient. The exact test in
+Theorem~\ref{witness} and \eqref{j:sq} give, for large $n$,
+\begin{equation}\label{j:weaker}
+             d_n(X)\le D\,d_{\lceil A\log^2 n\rceil}(X)
+                       \le C_{D,K} D^{1+\log^* n}.
+\end{equation}
+For the iterated estimate we may track $\sqrt n$ in the recursion.
+Its next value is at most $C_K\log(\sqrt n)$ and the same
+argument as for \eqref{logstar} applies. Thus $s_n(X)$ has the
+same upper bound up to constants. In particular all these
+distortions are smaller in order than any positive power of any
+fixed iterate of $\log n$.
+
+\section{Testing Gaussian averages at logarithmic rank}
+
+We work over the reals. In the complex case pass to the underlying
+real space, doubling the rank bound. Euclidean distortion on a
+complex space agrees with its real Euclidean distortion, by averaging
+quadratic comparison forms over rotations.
+
+For a finitely supported $X$-valued random variable $x$ put
+\[
+ S(x)^2=\mathbb E\|x\|^2,\quad
+ \sigma(x)^2=\sup_{\|f\|\le1}\mathbb E f(x)^2,\quad
+ \gamma(x)^2=\mathbb E\|G_x\|^2 ,
+\]
+where $G_x$ is a centered Gaussian of covariance $\mathbb E xx^*$.
+Thus the second moments in the definition of the covariance
+are \emph{uncentered} on the original variable. If $x$ takes values
+$x_i$ with probabilities $p_i$, $G_x$ has the law of
+$\sum_i\sqrt{p_i}\,g_i x_i$ with independent standard Gaussians $g_i$.
+Equivalently write $\gamma(A)$ for
+$(\mathbb E\|Ag\|^2)^{1/2}$ when $A$ is a linear map from a Euclidean
+space and $g$ a standard Gaussian there. Gaussian norms are monotone
+in the positive semidefinite order on covariances, by adding an
+independent Gaussian and using Jensen's inequality.
+
+For variables spanning at most $n$ dimensions let $t_n,c_n$ be the
+best constants in $\gamma(x)\le t_n S(x)$ and $S(x)\le c_n\gamma(x)$,
+respectively. They are the corresponding Gaussian type and cotype
+two constants. We have
+\begin{equation}\label{mj:tc}
+  \max(t_n,c_n)\le d_n(X)\le t_n c_n,\qquad
+                  d_n(X)\le C\sqrt{\log(2n)}.
+\end{equation}
+The product bound follows directly from \eqref{cov}, applying the
+two estimates to the two contact families with common covariance.
+The last bound follows from \eqref{j:weaker}. Both $t_n,c_n$
+can be computed on unit vectors with probability weights and support
+size at most $n(n+1)/2+1$. Indeed first absorb the squared lengths
+into the weights and normalize. Then apply Carath\'eodory to the
+covariance in coordinates of the span.
+For a list of length $n$ the Rademacher type two ratio is at most
+$C t_n$, by Jensen's inequality after conditioning Gaussian
+coefficients on their signs. The Rademacher cotype ratio is at most
+$d_n(X)$ by Euclidean comparison.
+
+We record the uniformity of one standard tool. The orthogonal
+projection of scalar $L_2$ onto the span of finitely many
+independent standard Gaussian variables, acting coordinatewise
+on $L_2(Y)$, has norm bounded by a constant depending only on
+$X$ for every subquotient $Y$ of $X$. Indeed \eqref{j:weaker}
+rules out uniform containment of the spaces $\ell_1^n$, whose
+Euclidean distortions are $\sqrt n$. Thus $X$ is $K$-convex
+by Pisier's theorem \cite{Pis}, which gives the uniform projection
+bound for independent signs. This bound passes to subquotients
+because the sign cubes are finite. For the Gaussian assertion
+one may take normalized sums of disjoint equal blocks of signs.
+For a bounded continuous function of these sums the sign
+projection has equal coefficients within each block, so is
+the projection onto the span of the sums. Pass to the Gaussian
+limit by the central limit theorem, using bounded fourth moments
+of the sums for uniform integrability, then use density. This
+argument applies directly to the finite-dimensional ranges
+used below. For standard Gaussian concentration, Sudakov
+minoration, Gaussian moment comparison and Rademacher contraction
+we use the versions in \cite{LT}.
+
+\subsection{Finite tests for Gaussian norms}
+
+We will test many Gaussian norms with one linear map of logarithmic
+rank. The following uniform test is useful because the normed
+target and the map are chosen after the tests.
+
+\begin{lem}\label{mj:cloud}
+Fix $K'>0$. For $s\ge20\log N$ and sufficiently large $N$ there
+exist $M=\lceil e^s\rceil$ vectors $w_j\in\mathbb R^N$ such that
+for every $B$ of rank at most $K's$ into any normed space,
+\[
+   c_{K'}\gamma(B)\le
+            \operatorname{med}_j\|Bw_j\|\le C_{K'}\gamma(B).
+\]
+For one prescribed operator $A$ of arbitrary rank, the samples
+can be chosen to satisfy the same bounds also for $A$.
+\end{lem}
+
+\begin{proof}
+Use independent standard Gaussian samples. Their empirical covariance
+is at most $2I$ and $\max_j|w_j|_2\le 4\sqrt{N+s}$ with probability
+tending to one. For the first assertion use the scalar
+chi-square tail on a fixed sufficiently fine net of the unit sphere,
+and for the second use Gaussian concentration and a union bound.
+
+We need the following elementary simultaneous sampling fact.
+For all families $\mathcal F$ of at most $\lceil e^{s/8}\rceil$
+vectors in the Euclidean unit ball, the fractions of samples
+where $F(w_j)=\max_{v\in\mathcal F}|\langle v,w_j\rangle|$ exceeds
+a fixed threshold agree with the Gaussian probability up to an
+additive $1/20$ and arbitrarily small \emph{slack in the threshold}.
+More precisely, for fixed $b,\delta>0$ the empirical fraction above
+$b$ lies between the Gaussian probabilities above $b+\delta$ and
+$b-\delta$, with these additive errors. A fixed finite list of
+$b,\delta$ may be used. To see this take a net of the unit ball
+of mesh $\delta/(20\sqrt{N+s})$. The log cardinality of all
+families from this net is
+$O_\delta(e^{s/8}N\log(2+N+s))=o(M)$. Hoeffding's inequality and
+a union bound give the assertion on the net, at levels
+$b\pm\delta/2$, with additive errors $1/40$.
+Pass to the whole ball using the length bound on the samples and
+the negligible Gaussian mass outside the same ball of radius
+$4\sqrt{N+s}$.
+
+Normalize $\gamma(B)=1$ and put
+$Z=B^*B_{(\operatorname{range} B)^*}$. Then $Z$ lies in the
+Euclidean unit ball. By Sudakov minoration a maximal
+$C_0/\sqrt s$-separated subset of $Z$ has size at most $e^{s/8}$
+for a sufficiently large absolute $C_0$. Here its Gaussian width
+is at most $\mathbb E\|Bg\|\le1$. This subset is a net. On at
+least $9/10$ of the samples the projection of $w_j$ onto the span
+of $Z$ has length at most $\sqrt{20K's}$ by the empirical covariance
+estimate. Thus on these samples $\|Bw_j\|$ exceeds the maximum
+for the net by at most $C_0\sqrt{20K'}$. Apply the sampling fact
+at $b=10,\delta=1$ and Markov's inequality for the net to obtain
+the upper median bound.
+
+For the other direction, in the orthogonal complement of
+$\ker B$ choose a subspace $V$ of dimension
+$\min(\operatorname{rank} B,\lfloor s/100\rfloor)$ with
+$\gamma(BP_V)\ge c_{K'}>0$. Indeed the average over rotations
+of that subspace of the squared Gaussian norm is the dimension
+ratio, by radial symmetry. Take a $1/2$-net on the unit sphere
+of $B(V)$ in its \emph{own} norm, of size at most $5^{\dim V}$,
+and take unit norming functionals at its points, extending them to
+the range of $B$ by Hahn--Banach. Their pullbacks
+by $B$ form a family $\mathcal F$ of the allowed size. The maximum
+$F$ on this family satisfies
+\[
+ (\mathbb E F(g)^2)^{1/2}\ge
+ (\mathbb E F(P_Vg)^2)^{1/2}\ge\tfrac12\gamma(BP_V).
+\]
+For any Gaussian seminorm $F$ of positive root second moment $a$, the
+probability of $F(g)>a/100$ is at least $4/5$. Indeed if its
+Lipschitz constant is at least $a/4$, use a single supporting
+linear form of that length. Otherwise the variance is at most
+$a^2/16$ by Gaussian Poincar\'e and the assertion follows by
+Chebyshev's inequality. Apply the sampling fact at fixed small
+$b,\delta$ depending on $K'$ to obtain the lower bound. The same
+elementary quantile bounds and independent sampling handle the
+one prescribed operator, without a rank restriction.
+\end{proof}
+
+Consequently a collection of at most $N^5$ specified operators
+with at most $N$ columns each can be tested using $s=20\log N$.
+Include zero and the images of their test clouds in one application
+of the reduction to subquotients, allowing also at most $N^5$
+other points. The resulting map $T$ has rank $O_K(\log N)$.
+Choosing $K'$ in the lemma large enough in advance, we have
+\begin{equation}\label{mj:gausstransfer}
+                   c\,\gamma(A)\le\gamma(TA)\le C\,\gamma(A)
+\end{equation}
+for every one of the specified operators, by comparison of the
+medians. Constants from now on may depend on $K,D,X$.
+
+\begin{lem}[Empirical compression]\label{mj:emp}
+For every sufficiently large $N$ and every variable $x$ supported
+on at most $N$ vectors of norm one, there is a uniform list $z$
+of $m=\lceil(\log N)^{32}\rceil$ of these vectors, with repetitions
+allowed, such that
+\[
+ \sigma(z)^2\le\sigma(x)^2+(\log N)^{-10},\qquad
+ \gamma(z)\le C\gamma(x)+(\log N)^{-1},\qquad
+ \gamma(x)\le C\gamma(z)+(\log N)^{-1}.
+\]
+\end{lem}
+\begin{proof}
+Draw $N^4$ independent lists of length $m$ with the law of $x$,
+padding the original list with probability zero if necessary.
+We may impose the following properties. First at least half the
+lists satisfy the stated estimate for $\sigma$. In fact the expected
+supremum of the absolute deviations of the empirical means of
+$f(x)^2$ over $\|f\|\le1$ is at most
+$C t_m/\sqrt m$, by symmetrization, Rademacher contraction for
+$s\mapsto s^2$ on $[-1,1]$ and the type inequality on $m$ vectors.
+Apply \eqref{mj:tc} and Markov's inequality.
+
+Second, for \emph{every} scalar function $a$ on the $N$ indices
+with $|a|\le1$, we require
+\[
+    \frac1{N^4}\sum_b
+       \left|\frac1m\sum_{j=1}^m a(I_{bj})-\mathbb E a(I)\right|^2
+                      \le \frac2m.
+\]
+Here $I$ has the original index law and $I_{bj}$ are the draws.
+The expectation for any fixed $a$ is at most $1/m$.
+A net on the scalar cube of mesh $1/(100m)$ in the supremum norm,
+Hoeffding's inequality with $N^4$ independent lists and a union
+bound give this requirement with probability tending to one.
+Indeed $N^4/m^2$ dominates the log cardinality $O(N\log m)$,
+and changing $a$ by the mesh changes the expression by less than
+$1/(4m)$. Fix such lists.
+
+Apply \eqref{mj:gausstransfer} to the original variable and all the
+lists, using columns scaled by the square roots of their probabilities.
+Include also all the original unscaled points among the tests.
+Put $r=\operatorname{rank}T=O_K(\log N)$ and take Auerbach
+coordinates on the range, so the coordinate vectors and coordinate
+functionals have norm one. The coordinates of every $Tx_i$ are
+bounded by $D$. Apply the second requirement to all $r^2$ products
+of coordinates divided by $D^2$. Except on a fraction at most
+$2r^2(\log N)^{12}/m$ of the lists, every entry of the empirical
+covariance differs from the original one by at most
+$D^2(\log N)^{-6}$. Choose a list $z$ with this property satisfying
+also the first requirement.
+
+The two target covariances therefore dominate each other up to
+addition of $rD^2(\log N)^{-6}I$. The Gaussian norm of the
+coordinate identification is at most $r$ by the triangle inequality.
+Thus $|\gamma(Tx)-\gamma(Tz)|\le r^{3/2}D(\log N)^{-3}$.
+The assertion follows
+from \eqref{mj:gausstransfer}.
+\end{proof}
+
+\subsection{Recovering estimates from the original space}
+
+The image space used later may be a quotient. The following
+observation allows us to estimate a sufficiently spread vector
+in the image by testing a shorter list in $X$ itself. Fix
+$0<\kappa\le 1/4000$ and let $U_N$ be the supremum, with $1$
+adjoined, of $\gamma(x)$ for variables in $X$ supported on at
+most $N$ unit vectors with $\sigma(x)\le N^{-\kappa}$.
+
+\begin{lem}\label{j:recover}
+If $R$ is large and $y$ takes at most $R$ unit values in
+a subquotient of $X$ with $\sigma(y)\le R^{-\kappa}$, then
+\[
+              \gamma(y)\le C_\kappa U_{\lceil(\log R)^{32}\rceil}.
+\]
+\end{lem}
+\begin{proof}
+Lift each value to a vector of norm at most two and let $v$
+be the resulting variable. Let $Q$ denote the quotient map.
+Set $\tau=(\log R)^{-100\kappa}$. We first find a partition
+into at most $\exp(C\tau^{-8})$ cells such that the conditional
+mean $v_0$ satisfies $\sigma(v-v_0)\le\tau$.
+
+Starting with one cell, whenever the current mean $u$ fails the
+bound choose a unit functional $f$ with
+$\mathbb E f(v-u)^2>\tau^2$ and refine each cell by the sign of
+$f(v-u)$. The next mean $u'$ satisfies
+\[
+ S(u'-u)\ge \mathbb E|f(u'-u)|=\mathbb E|f(v-u)|
+                    \ge\tau^2/4.
+\]
+After $l$ refinements the successive means form a martingale in
+the span of at most $2^l$ final means of norm at most two.
+Euclidean comparison and scalar orthogonality give
+$l\tau^4/16\le 4d_{2^l}(X)^2\le C\sqrt l$ by \eqref{j:weaker}.
+This gives the required bound on the number of cells.
+
+The number of cells is at most $R^\kappa$ for large $R$.
+By Jensen, $\sigma(Qv_0)\le\sigma(y)\le R^{-\kappa}$.
+Consequently $\gamma(Qv_0)\le R^{-\kappa/2}$ by the bound
+$\gamma(A)\le\sqrt{\operatorname{rank}A}\|A\|$.
+For $z=v-v_0$ we have $S(z)\le4$. If $S(z)\le\sqrt\tau$,
+then $\gamma(z)\le d_R(X)\sqrt\tau\le C_\kappa$.
+Otherwise divide by $S(z)$ and absorb squared lengths into
+the probabilities to get a variable $z'$ on at most $R$ unit
+vectors of $X$ with $\sigma(z')\le\sqrt\tau$ and
+$\gamma(z)=S(z)\gamma(z')$. By Lemma~\ref{mj:emp} with
+$N=R$ we obtain a list of $M=\lceil(\log R)^{32}\rceil$ unit
+vectors whose squared weak norm is at most
+$\tau+(\log R)^{-10}\le M^{-2\kappa}$, and which controls
+$\gamma(z')$ up to a constant factor and a bounded error.
+Thus $\gamma(z)\le C_\kappa U_M$. Use $y=Qv_0+Qz$ and the
+triangle inequality for Gaussian sums over the same atoms.
+\end{proof}
+
+\section{Spread-out variables and a Gaussian channel}
+
+\begin{lem}\label{mj:spread}
+Let $x$ be supported on at most $N$ unit vectors and
+$\sigma(x)\le N^{-\kappa}$ for fixed $\kappa>0$. Then
+\[
+             c_\kappa\le\gamma(x)\le
+              C_\kappa .
+\]
+\end{lem}
+\begin{proof}
+Decreasing $\kappa$ if necessary, suppose $0<\kappa\le1/4000$.
+Put $A e_i=\sqrt{p_i}\,x_i$ as above. For the lower bound choose
+$N^5$ standard Gaussian samples $w_j$ in $\mathbb R^N$ satisfying
+\[
+ \|Aw_j\|\le\gamma(x)+4\sqrt{\log N}\,\sigma(x),\qquad
+ \max_j|\langle v,w_j\rangle|\ge\tfrac12\sqrt{\log N}\,|v|_2
+                  \quad(v\in\mathbb R^N).
+\]
+This holds with probability tending to one. The first requirement
+uses Gaussian concentration and a union bound, since $\|A\|=\sigma(x)$.
+For the second, each fixed direction has scalar tail at
+$\sqrt{\log N}$ at least $1/N$ for large $N$. Use a $1/N$-net
+of the sphere, then the bound $\max_j |w_j|_2\le3\sqrt N$.
+Apply the reduction to zero, the original vectors and these $Aw_j$.
+For the resulting $T$ we have
+\[
+    1\le\sum_i p_i\|Tx_i\|^2
+       \le\operatorname{rank}(TA)\,\|TA\|^2
+       \le C\big(\gamma(x)+4\sqrt{\log N}\,\sigma(x)\big)^2.
+\]
+The middle inequality projects the basis onto the orthogonal
+complement of the kernel. The last one tests the two sample
+estimates against all unit functionals of the target and uses
+the rank bound $O_K(\log N)$. This proves the lower estimate.
+
+For the other direction take a large integer $m$ fixed independently
+of $N$ and to be chosen below. Let $U_N$ be the supremum of
+$\gamma(x)$ in the lemma with at most $N$ unit vectors and
+$\sigma(x)\le N^{-\kappa}$, adjoining $1$ to the supremum.
+Use the reduction to subquotients on zero,
+the above $Aw_j$, all means of $m$ of the $x_i$ with repetitions
+allowed, and a test
+cloud for $A$ from Lemma~\ref{mj:cloud} with $s=20m\log N$.
+Then $\gamma(Tx)\ge c\gamma(x)$ and the dimension $r$ of the
+span $Y$ of the $y_i=Tx_i$ is at most $C_K m\log N$.
+We omit zero probability indices. Take coordinates on $Y$ with
+$\sum_i p_i y_i y_i^*=I_r$ and write $J:\ell_2^r\to Y$ for the
+coordinate identification, so $\gamma(J)=\gamma(Tx)$.
+The tests $Aw_j$ and the equality of the covariances yield
+\begin{equation}\label{mj:uniformoperator}
+           \|J\|=\|TA\|\le C_D
+          \big(\gamma(x)/\sqrt{\log N}+\sigma(x)\big).
+\end{equation}
+
+Draw $I$ with probabilities $p_i$ and an independent standard
+Gaussian $g$ in $\mathbb R^r$. Consider the observation
+\[
+  W=t y_I+g,\qquad
+  u(w)=\mathbb E[x_I\mid W=w],\qquad
+  v(w)=\mathbb E[y_I\mid W=w]=T u(w),
+                   \qquad t=\delta/m ,
+\]
+where $\delta>0$ is a small constant depending on $K,\kappa$.
+We claim
+\begin{equation}\label{mj:conditional}
+ \mathbb E\|u(W)\|^2\le 2/m,\qquad
+        \left(\mathbb E\|v(W)\|^2\right)^{1/2}
+                              \le CD\,t_m/\sqrt m .
+\end{equation}
+For the first bound put $\mathcal I=\{i: |y_i|_2^2\le mr\}$.
+Its complement has probability at most $1/m$ by taking traces.
+With $\mu$ the standard Gaussian law, put
+$L_i(w)=\exp(t\langle w,y_i\rangle-t^2|y_i|_2^2/2)$.
+The conditional probabilities are $p_i L_i/\sum_jp_jL_j$,
+and the denominator cancels with the density of $W$ when
+estimating the first moment. Thus
+\begin{align*}
+ \mathbb E\|u(W)\|^2
+   &\le \mathbb E\|u(W)\|\\
+   &\le \frac1m+
+      \int\Big\|\sum_{i\in\mathcal I}p_i L_i(w)x_i\Big\|\,d\mu(w)\\
+   &\le \frac1m+\sigma(x)
+           \left(\sum_{i\in\mathcal I}p_i\int L_i(w)^2\,d\mu(w)\right)^{1/2}\\
+   &\le \frac1m+N^{-\kappa}\exp(t^2mr/2)\le\frac2m .
+\end{align*}
+The last step uses $r\le C_K m\log N$ and the choice of $\delta$.
+For the other bound, condition on $W$ and average $m$ independent
+draws from the conditional law of $x_I$. Their mean $\bar x$
+has conditional expectation $u(W)$ and conditional root mean
+square error at most $C t_m/\sqrt m$. Indeed subtract independent
+copies and insert independent signs by symmetry. Now
+$\|T\bar x\|\le D\|\bar x\|$ by the tests. Conditional Jensen on
+the image and the triangle inequality in $L_2$ give
+\eqref{mj:conditional}.
+
+The Gaussian channel also controls the covariance left after
+conditioning. In Euclidean coordinates, differentiation of the
+formula for the conditional probabilities gives
+\[
+        Dv(w)=t\,\operatorname{Cov}(y_I\mid W=w).
+\]
+Set $B=\mathbb E\,\operatorname{Cov}(y_I\mid W)$, with the
+usual centered conditional covariance, so that
+$I_r-B=\mathbb E\,v(W)v(W)^*$ and $0\preceq B\preceq I_r$.
+Consequently, by Gaussian covariance domination,
+\[
+  \gamma(J(I_r-B))\le\gamma(J(I_r-B)^{1/2})
+             =\gamma(v(W)),\qquad \sigma(v(W))\le\|J\|.
+\]
+We apply the same definitions to this random variable with
+finite-dimensional range, using its uncentered second moment.
+Gaussian integration by parts
+conditional on $I$ shows
+\[
+                tJB=\mathbb E[v(W)g^*].
+\]
+The Gaussian first-chaos projection on $L_2(Y)$ is bounded by
+a constant $C_X$ by the $K$-convexity argument above. Applying the projection to
+$g\mapsto\mathbb E_I v(t y_I+g)$ yields
+\[
+          t\gamma(JB)\le C_X
+                    \big(\mathbb E\|v(W)\|^2\big)^{1/2}.
+\]
+In particular $\gamma(JB)\le C_{m,\kappa}$ by
+\eqref{mj:conditional}. Thus
+\begin{equation}\label{mj:uniformremain}
+              c\gamma(x)\le\gamma(J)\le
+                      C_{m,\kappa}+\gamma(v(W)),
+\end{equation}
+where $c>0$ is independent of $m$. Indeed the choice of $K'$
+in Lemma~\ref{mj:cloud} is fixed since the logarithm of the
+number of tests is at most $C m\log N$.
+
+Let $R=\lceil C_{m,K}(\log N)^2\rceil$ with constant large enough
+that $r(r+1)/2+1\le R$. Write $v=v(W)$. If
+$S(v)\ge R^\kappa\|J\|$, the normalized covariance
+$\mathbb E vv^*/S(v)^2$ is a convex combination of at most
+$R$ rank-one matrices of unit vectors in $Y$. This follows by
+compactness and Carath\'eodory, weighting by squared lengths.
+The new variable has weak norm at most $R^{-\kappa}$.
+Put $M=\lceil(\log R)^{32}\rceil$. Lemma~\ref{j:recover}
+applies in the subquotient $Y$, giving
+\[
+   \gamma(v)\le C_\kappa U_M S(v)\le C_\kappa D\,t_m U_M/\sqrt m .
+\]
+Otherwise \eqref{j:weaker} and \eqref{mj:uniformoperator} imply
+\[
+           \gamma(v)\le s_r(X) R^\kappa\|J\|
+                     \le o_{m,\kappa}(1)\big(1+\gamma(x)\big),
+\]
+since $2\kappa<1/2$. Choose $m$ so large that
+$C_\kappa D t_m/\sqrt m<c/4$ using \eqref{mj:tc}. For large $N$ we can
+absorb the last error into \eqref{mj:uniformremain}, obtaining
+$U_N\le C_{m,\kappa}+U_M/2$. Since $M<N$, induction gives a
+uniform upper bound, with bounded $N$ covered by \eqref{mj:tc}.
+\end{proof}
+
+
+\begin{cor}\label{mj:weakspread}
+Fix $b>0$. The estimates of Lemma~\ref{mj:spread}, with constants
+depending on $b$, still hold for
+$\sigma(x)\le(\log\log N)^{-b}$ at sufficiently large $N$.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{mj:emp} twice. The second list has size
+$M=O((\log\log N)^{32})$ and its $\sigma$ is at most
+$C(\log\log N)^{-\min(b,5)}\le M^{-\kappa}$ for some fixed
+$\kappa>0$. Use Lemma~\ref{mj:spread} on that list and the two
+comparisons of $\gamma$, whose additive errors tend to zero.
+\end{proof}
+
+\section{The geometric characterization}\label{j:char}
+
+An $n$-dimensional space has a decomposition with constants
+$L,r$ if it is $L$-isomorphic to a space
+\[
+                        F\oplus_2 H,
+             \qquad \dim F\le r,\qquad H\ \text{Hilbert}.
+\]
+Thus $L$ is a bound on the product of the norm and inverse norm.
+Equivalently, up to changing $L$ by a function of $L$, it has a
+projection of bounded norm onto a subspace of codimension at most
+$r$ and bounded Euclidean distortion. We allow a zero summand.
+A space $X$ is log-Hilbertian when all its $n$-dimensional subspaces
+have such decompositions with $L$ fixed and $r\le L\log(2n)$.
+
+\begin{thm}\label{j:iff}
+The following are equivalent for any real or complex Banach space $X$.
+\begin{enumerate}
+\item $X$ has the linear Johnson--Lindenstrauss property.
+\item Linear reduction with fixed distortion and logarithmic rank
+is possible into subquotients of $X$.
+\item $X$ is log-Hilbertian.
+\item For every $b>0$, all $n$-dimensional subquotients of $X$
+have decompositions with constants
+$L_b,L_b(\log\log(3n))^b$ for some $L_b$ independent of $n$.
+\end{enumerate}
+These properties pass to duals, subquotients and spaces finitely
+representable in $X$. In particular they are equivalent for $X$
+and $X^*$.
+\end{thm}
+
+\subsection{Spread and large Hilbertian subspaces}
+
+We prove (ii)$\Rightarrow$(iii) first over the reals. Let
+$E\subset X$ have dimension $n$ and write $D_E=d(E)$.
+We will first find a subspace of $E$ with bounded Euclidean
+distortion and codimension at most $(\log\log n)^{1/2}$ for
+large $n$. Suppose that every subspace of this codimension
+or less has Euclidean distortion greater than $L$, where $L$
+is a large fixed constant. Set
+\[
+     N=(n+1)^3,\qquad \tau=(\log\log N)^{-1/16},\qquad
+                   m=\lceil 4D_E^2/\tau^2\rceil .
+\]
+Use a fixed Euclidean norm $|\cdot|$ on $E$ with
+$\|\cdot\|\le|\cdot|\le D_E\|\cdot\|$.
+
+Start with $E$ and perform $m$ steps. In the current subspace at
+step $j$ choose unit vector laws $u_j,v_j$ with at most $n^2$
+atoms each and
+\[
+              \mathbb E u_j u_j^*\preceq
+                        L^{-2}\mathbb E v_j v_j^* .
+\]
+Indeed, use the common covariance in \eqref{cov}, dividing the
+maximizers by their larger norm and the minimizers by their smaller
+norm, respectively. All matrix inequalities are expressed in the
+fixed Euclidean coordinates of $E$. Each new covariance has trace
+at most $D_E^2$. Remove from the current subspace the span of the
+eigenvectors of the two covariances with eigenvalues greater than
+$\tau^2/4$, passing to its orthogonal complement. At most
+$8 D_E^2/\tau^2$ dimensions are lost per step. Since
+$D_E\le C D^{\log^* n}$ by \eqref{j:weaker}, the total loss
+is $O(D_E^4\tau^{-4})=o((\log\log n)^{1/2})$. Here
+$D^{\log^* n}$ grows more slowly than any fixed positive power
+of any fixed iterate of $\log n$. This verifies the hypothesis
+needed at each step.
+
+Let $u,v$ be the uniform mixtures of the respective laws over $j$.
+The large spectral parts from distinct steps have orthogonal
+ranges. Thus each averaged covariance has operator norm at most
+$\tau^2/4+D_E^2/m\le\tau^2$. Any functional of norm at most
+one has Euclidean norm at most one, so
+$\sigma(u),\sigma(v)\le\tau$. Each support has size at most
+$mn^2\le N$. Corollary~\ref{mj:weakspread} and covariance
+domination give
+\[
+                    c\le\gamma(u)\le L^{-1}\gamma(v)\le C/L .
+\]
+Taking $L>C/c$ gives a contradiction.
+
+\subsection{Complementation and the converse}
+
+Let $H\subset E$ have codimension $r$ and Euclidean distortion at
+most $L$. Choose a Hilbert norm on $H$ between the given norm
+and $L$ times that norm. Lift a $1/2$-net of the unit ball of
+$E/H$ to at most $5^r$ vectors $z_j\in E$ of norm at most two.
+For any $x$ of norm at most one, iterating the net approximation
+gives a vector $z$ in their span with $x-z\in H$ and
+$\|z\|\le4$. Indeed the successive coefficients have sum of
+absolute values at most two. Fix any linear projection $P:E\to H$.
+Let $H'$ be the Hilbert orthogonal complement in $H$ of the span
+of the $Pz_j$. Composing $P$ with orthogonal projection onto $H'$
+gives a projection onto $H'$ of norm at most $5L$, since on $x$
+it is the orthogonal projection of $x-z$. Its codimension is at
+most $r+5^r$. With the preceding choice of $r$ this is
+$o(\log n)$, as required.
+
+In the complex case (ii) implies its real version for the underlying
+real space, with twice the rank bound. Intersect the first real
+Hilbertian subspace with its multiple by $\mathrm i$, at most
+doubling real codimension. Average the comparison form under
+multiplication by $\mathrm i$ to obtain a Hermitian comparison.
+The same complementation argument over the complex field uses
+$5^{2r}$ in place of $5^r$ and still gives (iii).
+
+The implication (iii)$\Rightarrow$(i) is the argument in
+\cite[Section~3]{JN}. On the span of an $N$-point set use the
+decomposition and preserve the $F$ part exactly. Reduce the $H$
+part to $O(\log N)$ dimensions by the Hilbert space
+Johnson--Lindenstrauss lemma \cite{JL} and use a subspace of $H$
+of the resulting dimension. Keep $H$ if it already has smaller
+dimension. In the complex case one may use a matrix of independent
+complex Gaussians, since the same scalar chi-square tail and
+union bound apply. Transfer back and extend the finite-rank map
+by Hahn--Banach. Clearly (i) implies (ii).
+
+\subsection{Passing to subquotients}
+
+The following elementary observation is useful. Every subquotient
+of $F\oplus_2 H$ with $\dim F\le r$ and $H$ Hilbert is itself
+isometric to a sum of the same form with exceptional dimension at
+most $r$. For subspaces split off the intersection with $H$ by
+Hilbert orthogonal projection on the second coordinate. The
+complement projects injectively into $F$. For quotients apply
+the subspace assertion to the dual and dualize again, using
+reflexivity. We need this observation only in finite dimension.
+
+Under (iii) we can apply the decomposition to the exceptional
+summand a fixed number of times, pulling it back to a subspace
+of the original space if necessary. At each step the distortion
+changes by at most a function of the previous bound and $L$,
+and the Hilbert summands combine in a Hilbert sum. Thus the
+exceptional dimension can be bounded by a constant times any
+fixed iterate of the logarithm for sufficiently large dimensions.
+
+If $E$ is an $n$-dimensional subquotient of $X$, lift a $1/2$-net
+of its unit ball to vectors of norm at most two in the defining
+subspace of $X$. Their span $P$ has dimension at most $5^{2n}$.
+By the same geometric series argument, a quotient of $P$ is
+$4$-isomorphic to $E$. Use four iterations of the decomposition
+in $P$ and pass to that quotient. The exceptional dimension is
+$O(1+\log\log\log n)$ for large $n$, giving (iv). Conversely (iv)
+implies (iii).
+
+The dual of a finite-dimensional subspace of $X^*$ is a quotient
+of $X$ by evaluation, with its exact quotient norm by duality.
+The decomposition dualizes, proving the assertion for $X^*$.
+Use the canonical inclusion into $X^{**}$ for the converse.
+Finite representability and passage to subquotients follow
+from the uniform finite-dimensional statements. This completes
+the proof of Theorem~\ref{j:iff}.
+
+\section{The inverse-Ackermann bound}
+\label{ia:section}
+
+For clarity we give the bootstrap from spread estimates as a
+separate statement. Define $g_0(r)=r+1$ and
+$g_{j+1}(r)=g_j^{\circ r}(r)$ on positive integers. Write
+$\alpha(n)=\min\{j:g_j(2)\ge n\}$, which agrees up to a shift with the convention in
+\cite{JN}. Bounded changes to $\alpha$ have no effect below.
+
+\begin{thm}\label{ia:main}
+Suppose $d_n(X)\le C\log^2(2n)$ and for a fixed
+$0<\kappa<1/64$ and all sufficiently large integers $m$ one has
+\begin{equation}\label{ia:base}
+ \gamma(A)\asymp S(A)
+ \quad\text{if}\quad \operatorname{rank}A\le 2^{2^m},
+               \qquad \|A\|\le m^{-\kappa} S(A)
+\end{equation}
+with uniform constants. Then
+\[
+                      d_n(X)\le C_1^{1+\alpha(n)}.
+\]
+\end{thm}
+
+Here $A$ maps a finite-dimensional real Euclidean space to $X$,
+$S(A)^2=\sum_i\|Ae_i\|^2$, $\gamma(A)^2=\mathbb E\|Ag\|^2$
+for a standard Gaussian $g$, and $\sigma(A)=\|A\|$. We use
+the same notation for finite random variables $x$ using columns
+$\sqrt{p_i}\, x_i$ at the atoms. In particular
+$\sigma(x)^2=\sup_{\|f\|\le1}\mathbb E f(x)^2$.
+The covariance associated to such a variable is always the
+uncentered second moment. In \eqref{ia:base} one may work with
+unit vectors by normalizing each column and using weights
+proportional to its squared length. The resulting moments can
+also be represented using at most $r(r+1)/2+1$ unit vectors,
+where $r$ is the rank, by Carath\'eodory applied to the
+covariance. Thus the spread estimate on unit vectors with
+$\sigma\le(\log\log N)^{-\kappa/2}$ and at most $N$ atoms
+in Corollary~\ref{mj:weakspread} suffices for \eqref{ia:base}, by taking
+$N=(2^{2^m}+1)^2$. In particular the theorem applies to spaces
+with linear Johnson--Lindenstrauss reduction. The example of
+\cite[Theorem~1.2]{JN} shows that the order of growth in the
+exponent is sharp. For clarity, in using \cite[(29)]{JN}
+it suffices to put $y_j=\sqrt{|x_j|}$ in the $2$-convexification.
+The squared norm of $\sum_j\varepsilon_j y_j e_j$ there is at most
+$(k/2^k)\sum_j y_j^2$ for every choice of signs. Averaging squares
+in a Euclidean comparison norm dominating the given norm shows
+that the distortion in dimension $g_k(2)$ is at least
+$2^{k/2}/\sqrt{k}$. This suffices at the stated precision.
+
+\subsection{Spread estimates with a rank parameter}
+
+Let $f_2(m)=2^m$ and
+$f_{j+1}(m)=f_j^{\circ m}(m)$ for $j\ge2$.
+For integers $j\ge2$ consider the estimate
+\begin{equation}\label{ia:ind}
+ C_j^{-1} S(A)\le\gamma(A)\le C_j S(A)
+ \quad\text{for}\quad
+ \operatorname{rank}A\le 2^{f_j(m)},\qquad
+                   \sigma(A)\le m^{-\kappa} S(A),\qquad m\ge m_j .
+\end{equation}
+All $C_j$ are at least one. We will prove this by induction,
+with $C_j$ and $m_j$ at most exponential in $j$. For $j=2$ it
+is \eqref{ia:base}. In the rest of the proof $C$ denotes constants
+depending only on the initial hypotheses, never on $j$.
+
+At any available parameters $j,m$ we have, with the same rank
+bound but without the condition on $\sigma$,
+\begin{align}
+ S(A)&\le C_j\gamma(A)+m^\kappa\sigma(A),\label{ia:lower}\\
+ \gamma(A)&\le C_j\big(S(A)+2m^{2\kappa}\sigma(A)\big).
+                                                   \label{ia:upper}
+\end{align}
+The first inequality is immediate. For the second, if
+$r=\operatorname{rank} A\le m^{4\kappa}$, use
+$\gamma(A)\le\sqrt r\,\sigma(A)$.
+Otherwise there is an operator $V$ into the range of $A$ with
+$S(V)=1$ and
+$\|V\|\le d_r(X)/\sqrt r\le m^{-\kappa}/2$ for all large $m$.
+Indeed take an orthonormal basis in a Euclidean comparison norm
+and normalize the array of columns. Apply \eqref{ia:ind} to the
+concatenation of $A$ and $2m^\kappa\sigma(A)V$.
+Its operator norm is at most $\sqrt2\,\sigma(A)$ and its
+column norm $S$ is at least $2m^\kappa\sigma(A)$. Gaussian
+covariance domination gives \eqref{ia:upper}.
+
+\subsection{Two sampling estimates}
+
+All original variables and martingales below take finitely many
+values. The auxiliary Gaussian samples take values in
+finite-dimensional spaces.
+
+We will use the empirical estimate
+\begin{equation}\label{ia:emp}
+ \mathbb E\sup_{\|f\|\le1}
+ \left| b^{-1}\sum_{a=1}^b f(v_a)^2-\mathbb E f(v)^2\right|
+ \le C\frac{\log^2(2b)}{\sqrt b}\,(\mathbb E\|v\|^4)^{1/2}
+\end{equation}
+for independent copies $v_a$ of a random vector $v$.
+Indeed symmetrize with independent signs, then apply Rademacher
+contraction to the functions $t\mapsto t^2$ on the intervals
+$[-\|v_a\|,\|v_a\|]$, using coordinatewise Lipschitz bounds
+$2\|v_a\|$. The resulting signed sum of the vectors
+$\|v_a\|v_a$ has conditional root mean square at most
+$d_b(X)(\sum_a\|v_a\|^4)^{1/2}$ by comparison on their span.
+This proves \eqref{ia:emp}.
+
+\begin{lem}\label{ia:mart}
+Let $(z_i)_{i=0}^m$ be a finite martingale ending at a random
+unit vector $x$ with $\sigma(x)\le m^{-\kappa}$.
+Write $d_0=z_0$ and $d_i=z_i-z_{i-1}$ for $i>0$.
+Then for all large $m$,
+\[
+                 c\le R:=\Big(\sum_{i=0}^m S(d_i)^2\Big)^{1/2}
+                         \le C .
+\]
+\end{lem}
+\begin{proof}
+Put $b=m^{20}$ and $q=\lfloor m^{1/4}\rfloor$.
+Sample a finite $b$-ary tree by taking $b$ independent draws
+from the initial law and at every sampled node $b$ independent
+children according to the given conditional law. The nodes
+carry their full histories. All subsequent draws are made
+independently conditional on the parents. On each realized tree
+use the uniform path law. Under the joint law of tree and path
+the path has the original distribution.
+
+At every parent before step $i\ge1$ let $e_i$ be the average
+of the $b$ sampled increments there, and put $e_0=0$.
+Each $e_i$ has joint $L_2$ norm at most
+$C\log^2(2b)/\sqrt b$ by symmetrization and Euclidean comparison
+on $b$ vectors, since the increments have norm at most two and
+conditional mean zero. Thus their joint $L_2$ norms sum to
+at most $m^{-6}$ for large $m$. On the sampled tree the corrected
+increments $\widehat d_i=d_i-e_i$ are martingale differences,
+allowing an arbitrary initial value. Let $Y=\sum_i\widehat d_i$
+for the uniform path, and let $Z$ be the concatenated column
+array of the $\widehat d_i$ for that same path law. Both depend
+on the tree. Orthogonality in scalar coordinates gives
+\[
+   YY^*=ZZ^*,\qquad
+   \gamma(Y)=\gamma(Z),\qquad \sigma(Y)=\sigma(Z),
+\]
+where the first equality refers to the associated column arrays.
+Taking $L_2$ norms over the tree randomness, denoted below by
+$\|\cdot\|_{2,\mathrm{tr}}$, gives
+\[
+   \left|\|S(Y)\|_{2,\mathrm{tr}}-1\right|
+       +\left|\|S(Z)\|_{2,\mathrm{tr}}-R\right|\le 2m^{-6}.
+\]
+Moreover
+\begin{equation}\label{ia:treeweak}
+                      \|\sigma(Y)\|_{2,\mathrm{tr}}\le 2m^{-\kappa}.
+\end{equation}
+Indeed, for the uncorrected terminal vector the conditional
+covariance on the tree is the expectation, given the tree, of
+the empirical covariance obtained by drawing one uniform leaf
+at random below each initial node. The $b$ draws are independent
+copies of $x$ in the joint law. By Jensen and \eqref{ia:emp}
+the expected squared weak norm is at most
+$\sigma(x)^2+C\log^2(2b)/\sqrt b$. The correction contributes
+at most $m^{-6}$ to the root mean square weak norm.
+
+The crucial point is that the two sampled arrays have rank
+at most $2b^{m+1}\le 2^{2^q}$ for large $m$, since they lie
+in the span of the sampled nodes. Thus we can apply
+\eqref{ia:lower}--\eqref{ia:upper} to both with the
+\emph{initial} parameters $2,q$. Taking tree $L_2$ norms,
+all additive errors are $O(q^{2\kappa}m^{-\kappa})=o(1)$
+by \eqref{ia:treeweak}. Since their Gaussian norms agree
+on each tree, we obtain the assertion.
+\end{proof}
+
+\begin{lem}\label{ia:gauss}
+Suppose $\mathbb E xx^*=\sum_{i=0}^m\mathbb E d_i d_i^*$
+and $\sigma(x)\le m^{-\kappa}$.
+Write $Q=(\sum_i\gamma(d_i)^2)^{1/2}$. Then
+\[
+             \gamma(x)\le C(Q+m^{-\kappa/2}),
+             \qquad Q\le C(\gamma(x)+m^{-\kappa/2}).
+\]
+\end{lem}
+\begin{proof}
+Again let $b=m^{20}$ and $q=\lfloor m^{1/4}\rfloor$.
+For every $i$ sample $b$ independent centered Gaussian vectors
+$G_{ia}$ with covariance $\mathbb E d_i d_i^*$, independently
+across $i$ too. Let $B$ be the random array with columns
+$G_{ia}/\sqrt b$. Then
+\[
+ \mathbb E S(B)^2=Q^2,\qquad
+ \mathbb E\sigma(B)^2
+ \le m^{-2\kappa}+C\frac{\log^2(2b)}{\sqrt b}Q^2 .
+\]
+The second estimate follows from \eqref{ia:emp} summed over $i$,
+using equivalence of the fourth and second Gaussian moments.
+
+We also have $\mathbb E\gamma(B)^2\asymp\gamma(x)^2$.
+Indeed, conditional on fresh standard Gaussian coefficients
+$g_{ia}$, the vector $Bg$ is Gaussian of covariance
+$\sum_i h_i\,\mathbb E d_i d_i^*$ for
+$h_i=b^{-1}\sum_a g_{ia}^2$. The expectation of
+$\max_i|h_i-1|$ is at most $\sqrt{2(m+1)/b}$ by the variance.
+Compare covariances above and below by the maximum and minimum
+of the $h_i$, then average.
+
+Since $(m+1)b\le2^{2^q}$, apply
+\eqref{ia:lower}--\eqref{ia:upper} at $2,q$ and take $L_2$ norms.
+The weak-norm error is $O(m^{-\kappa/2})+o(1)Q$ by the second
+estimate above. Absorbing the last term proves the result.
+\end{proof}
+
+\subsection{One step of the hierarchy}
+
+We need a partition estimate. Given a finite random variable $v$
+in the unit ball and a threshold $0<\tau<1$, there is a partition
+into at most $2^{C\tau^{-8}}$ cells for which
+\begin{equation}\label{ia:partition}
+       \sigma\big(v-\mathbb E[v\mid\text{cell}]\big)\le\tau .
+\end{equation}
+In this assertion we use the improved crude bound
+$d_{2^l}(X)^2\le C\sqrt l$. We justify that bound first from
+\eqref{ia:base}. Applying \eqref{ia:lower} and \eqref{ia:upper}
+at level two with parameter $m=\lceil\log_2(2l)\rceil$
+enlarged to the initial threshold, using
+$\sigma\le\min(S,\gamma)$ on every array, gives
+$d_{2^l}(X)\le C m^{3\kappa}$ by the contact identity
+\eqref{cov}. This is more than sufficient.
+
+Start with one cell and denote the current conditional mean by
+$y$. If \eqref{ia:partition} fails, choose a unit functional $f$
+with $\mathbb E f(v-y)^2>\tau^2$ and refine each cell by the
+sign of $f(v-y)$. The new mean $y'$ satisfies
+\[
+ S(y'-y)\ge\mathbb E |f(y'-y)|
+              =\mathbb E |f(v-y)|\ge\tau^2/2 .
+\]
+After $l$ refinements the successive means form a martingale
+on the span of at most $2^l$ final means of norm at most one.
+Euclidean comparison and scalar orthogonality imply
+$l\tau^4/4\le d_{2^l}(X)^2\le C\sqrt l$, hence $l\le C\tau^{-8}$.
+This proves the partition estimate.
+
+\begin{proof}[Proof of Theorem~\ref{ia:main}]
+Assume \eqref{ia:ind} at level $j$ and let $m\ge m_j$.
+For $0\le i\le m$ put
+\[
+                 n_i=f_j^{\circ i}(m),\qquad N_i=2^{n_i}.
+\]
+Thus $N_m=2^{f_{j+1}(m)}$. To prove the next level take
+a random unit vector $x$ of rank at most $N_m$ with
+$\sigma(x)\le m^{-\kappa}$. Its support is finite and need not
+have size at most $N_m$.
+
+Starting with $z_m=x$ and proceeding downwards from $i=m$
+to $1$, apply \eqref{ia:partition} to $z_i$ with
+\[
+               u_i=n_{i-1},\qquad \tau_i=u_i^{-4\kappa}.
+\]
+The resulting mean $z_{i-1}$ takes at most
+$2^{C u_i^{32\kappa}}\le N_{i-1}$ values for large $m$.
+Read in increasing order these nested partitions and means form
+a martingale. Let $d_0=z_0$ and $d_i=z_i-z_{i-1}$ for $i>0$.
+Then for $i>0$
+\[
+ \operatorname{rank}d_i\le N_i=2^{f_j(u_i)},\qquad
+                       \sigma(d_i)\le u_i^{-4\kappa}.
+\]
+Indeed $d_i$ lies in the span of the values of $z_i$,
+including at the top step where only the rank was specified.
+Also $\sigma(d_0)\le\sigma(x)$ by Jensen.
+
+Apply \eqref{ia:lower}--\eqref{ia:upper} at parameters $j,u_i$
+to all $d_i$ for $i>0$, and at parameters
+$2,\lfloor m^{1/4}\rfloor$ to $d_0$, whose rank is at most $2^m$.
+Enlarge the starting threshold on $m$ by an absolute amount so
+the latter use is legitimate. In terms of
+$R=(\sum_i S(d_i)^2)^{1/2}$ and
+$Q=(\sum_i\gamma(d_i)^2)^{1/2}$ this gives
+\[
+        R\le C_j Q+C m^{-\kappa/2},\qquad
+        Q\le C_j(R+C m^{-\kappa/2}).
+\]
+Here we take $C_j\ge C_2$ and sum the errors using
+$u_1=m$, $u_{i+1}\ge2u_i$.
+By Lemma~\ref{ia:mart} we have $c\le R\le C$, hence
+$c'/C_j\le Q\le C' C_j$. Martingale orthogonality gives
+$\mathbb E xx^*=\sum_i\mathbb E d_i d_i^*$, so
+Lemma~\ref{ia:gauss} now implies
+\[
+             \frac1{A C_j}\le\gamma(x)\le A C_j
+                      \qquad\text{if }m^{\kappa/2}\ge A C_j
+\]
+for a fixed large $A$. This proves the next level with
+\[
+ C_{j+1}=A C_j,\qquad
+ m_{j+1}=\max\{m_j,m_*,\lceil(A C_j)^{2/\kappa}\rceil\},
+\]
+where $m_*$ includes the fixed lower bounds just imposed.
+Only one comparison of level $j$ was used. The two sampling
+lemmas use the initial level, which is essential to keep the
+loss per step bounded. Both sequences grow at most exponentially.
+
+Finally $g_2(m)=m2^m$, so $f_2(m)=2^m$ omits a factor $m$.
+For all $m\ge2$,
+$f_2(2m)\ge 2g_2(m)$, and induction gives
+$f_j(2m)\ge 2g_j(m)$ by comparing the first $m$ iterations
+at the next level. For $j=\max(2,\alpha(n))$ we therefore
+have $n\le f_j(4)\le 2^{f_j(m_j)}$ after imposing $m_j\ge4$.
+Apply \eqref{ia:lower}--\eqref{ia:upper} at $j,m_j$ to the
+contact arrays in \eqref{cov} and use $\sigma\le\min(S,\gamma)$.
+This gives
+\[
+           d_n(X)\le (C_j+m_j^\kappa) C_j(1+2m_j^{2\kappa})
+                         \le C_1^{1+\alpha(n)}.
+\]
+\end{proof}
+For complex spaces one can apply the real result to the underlying
+real space. The complex Euclidean distortion is obtained by
+averaging comparison forms under complex rotations, and
+$\alpha(2n)\le\alpha(n)+O(1)$ by the defining recursion.
+
+\section{No rate of divergence suffices}\label{j:no}
+
+The next result answers item~3 in the negative.
+For related constructions with arbitrarily slow distortion and
+different obstructions to approximation, see \cite{GSS}. It also distinguishes a necessary
+bound on Euclidean distortion from a characterization in terms of
+large subspaces of bounded distortion.
+
+\begin{thm}\label{j:slow}
+For every nondecreasing $f:\mathbb N\to(0,\infty)$ tending to
+infinity there is a reflexive space $X$, with a $1$-unconditional
+basis, such that
+\[
+                        s_n(X)=o(f(n)).
+\]
+Neither $X$ nor its dual admits linear reduction of all $N$-point
+sets with bounded distortion to dimension $O(N^\rho)$ in its
+own subquotients, for any fixed $0<\rho<1$. Both spaces may be
+taken uniformly convex and uniformly smooth.
+\end{thm}
+
+\begin{proof}
+Put $R_j=2^{j^2}$ for $j\ge1$. Choose successively increasing
+integers $b_j$ so large that
+\[
+    a_j=\frac{\log R_j}{\log b_j}\le\frac14,\quad
+    m_j=\lfloor 2^{1/a_j}\rfloor>m_{j-1},\quad
+                     f(m_j)\ge jR_j
+\]
+with $m_0=1$, and take $a_j$ decreasing. Put
+\[
+            \frac1{p_j}=\frac12-a_j,\qquad
+           X=\left(\bigoplus_{j=1}^\infty
+                         \ell_{p_j}^{b_j}\right)_{\!2}.
+\]
+The exponents for $X$ and its dual all lie in $[4/3,4]$,
+which gives the two uniform properties by the standard moduli
+of $\ell_p$ and stability under Hilbert sums.
+
+For either $Z=X$ or $Z=X^*$ we have
+\begin{equation}\label{j:envelope}
+         d_{b_j}(Z)\ge R_j,\qquad
+             s_n(Z)\le\sup_j\min(n^{a_j},R_j).
+\end{equation}
+For the lower bound compare the mean square in an arbitrary
+Euclidean norm on the coordinate vectors and on the vectors
+$b_j^{-1/2}(\pm1,\ldots,\pm1)$. The two averages agree, and
+the two original norms have ratio $R_j$ in one order or the other.
+
+Here are details of the subquotient upper bound. Let $T$ be a
+scalar matrix of Euclidean operator norm at most one and rank
+at most $n$. On an array with entries in $\ell_p^b$,
+its amplification on the outer Hilbert sum has norm at most
+\[
+                         \min(n,b)^{|1/p-1/2|}.
+\]
+Indeed at $p=2$ the norm is at most one. At $p=1,\infty$
+the entrywise absolute matrix has operator norm at most the
+Hilbert--Schmidt norm of $T$, hence at most $\sqrt n$.
+The bound $\sqrt b$ follows by comparison with the Hilbert
+norm. Interpolate the finite mixed norms and for real matrices
+restrict the complex estimate to real vectors. Summing squares
+over the $j$ gives the same bound on $\ell_2(Z)$ with the right
+side of \eqref{j:envelope}. This norm estimate passes to every
+subquotient, since taking finite Hilbert sums commutes with the
+quotient norm.
+
+In any subquotient of dimension at most $n$, form the two lists
+in \eqref{cov} with each entry multiplied by the square root of
+its probability. A scalar contraction of rank at most $n$ takes
+the smaller-norm list to the larger one. In fact, for the two
+matrices with these vectors as rows, the equality of the Gram
+matrices of the columns follows by transposing \eqref{cov}.
+The induced isometry of column spans extends by zero on the
+orthogonal complement. Thus the bound on amplifications gives
+\eqref{j:envelope}.
+
+For $m_j\le n<m_{j+1}$ the terms of index greater than $j$
+in \eqref{j:envelope} are at most two and the earlier ones
+are at most $R_j$. Hence $s_n(Z)\le f(n)/j$. On the other hand,
+if reduction as in the theorem were possible with distortion $D$,
+Theorem~\ref{witness} with $\eta=1/2$ would give
+\[
+      R_j\le 2D\,s_{\lceil C b_j^\rho\rceil}(Z)
+              \le C' D\max\{ R_{j-1},R_j^\rho\}
+                       \qquad(j\ge2).
+\]
+Here the index $j$ and all subsequent indices use $a_i\le a_j$.
+Dividing by $R_j$ and letting $j\to\infty$ gives a contradiction.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BSS} J.~Batson, D.~A.~Spielman and N.~Srivastava,
+\href{https://arxiv.org/abs/0808.0163}
+{\emph{Twice-Ramanujan sparsifiers}}.
+
+\bibitem{CHS} M.~K.~de Carli Silva, N.~J.~A.~Harvey and
+C.~M.~Sato, \href{https://arxiv.org/abs/1107.0088v2}
+{\emph{Sparse sums of positive semidefinite matrices}}.
+
+\bibitem{GSS} J.~Guo, L.~Sun and Y.~Sun,
+\href{https://arxiv.org/abs/2612.20015v1}
+{\emph{Slow Hilbertian distortion, finite-dimensional
+decompositions, and hereditary approximation}}.
+
+\bibitem{JL} W.~B.~Johnson and J.~Lindenstrauss,
+\emph{Extensions of Lipschitz mappings into a Hilbert space},
+Contemp.\ Math.\ \textbf{26} (1984), 189--206.
+
+\bibitem{JN} W.~B.~Johnson and A.~Naor,
+\href{https://arxiv.org/abs/0807.1919}
+{\emph{The Johnson--Lindenstrauss lemma almost characterizes
+Hilbert space, but not quite}}, Discrete Comput.\ Geom.\
+\textbf{43} (2010), 542--553.
+
+\bibitem{LT} M.~Ledoux and M.~Talagrand,
+\emph{Probability in Banach Spaces}, Ergebnisse der Mathematik
+und ihrer Grenzgebiete \textbf{23}, Springer, 1991.
+
+\bibitem{NT} N.~J.~Nielsen and N.~Tomczak-Jaegermann,
+\emph{Banach lattices with property (H) and weak Hilbert spaces},
+Illinois J.\ Math.\ \textbf{36} (1992), 345--371.
+
+\bibitem{Pis} G.~Pisier,
+\emph{Holomorphic semigroups and the geometry of Banach spaces},
+Ann.\ of Math.\ (2) \textbf{115} (1982), 375--392.
+
+\bibitem{Suarez} J.~Su\'arez de la Fuente,
+\href{https://arxiv.org/abs/2501.13524v1}{\emph{A space with no
+unconditional basis that satisfies the Johnson--Lindenstrauss lemma}},
+\href{https://doi.org/10.1007/s00025-019-1047-2}
+{doi:10.1007/s00025-019-1047-2}.
+
+\end{thebibliography}
+\end{document}
