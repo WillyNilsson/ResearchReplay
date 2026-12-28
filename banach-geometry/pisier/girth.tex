@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\D}{\Delta}
+\newcommand{\K}{\mathbb K}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries Curvature moduli up to universal constants}\\[7pt]
+Willy Nilsson\\[3pt]
+{\small Candidate proof with substantial OpenAI ChatGPT and Codex
+assistance. No priority claim.}
+\end{center}
+\begin{abstract}
+We propose a characterization of the possible orders of Pisier's
+curvature modulus. Monotonicity, the rescaling inequality and normalization
+suffice up to universal constants. The main step constructs finite-dimensional
+spaces with a prescribed rise and plateau. A bound for products restricted
+to graphs of large girth follows by orienting small forests at successive
+cuts of a matrix product. The price of a change in orientation is controlled
+by one regular norm and the scalar norms of all other factors. This removes
+the exponent restriction in our earlier construction.
+\end{abstract}
+
+\section{Statement}
+Use real or complex scalars throughout. Write $\|A\|$ for the Euclidean
+operator norm and $\|A\|_{\reg}=\||A|\|$ for the norm of the matrix
+of absolute values. For a nonzero Banach space $X$, let $A_X$ act between
+Euclidean sums of $X$ and use the finite formula \cite[(2.2)]{P}
+\[
+ \D_X(r)=\sup\{\|A_X\|:\|A\|_{\reg}\le1,\ \|A\|\le r\},
+ \qquad 0<r\le1 .
+\]
+Rectangles can be padded with zeros. Call $\omega:(0,1]\to(0,1]$
+admissible if $\omega(1)=1$ and both $\omega(r)$ and $r/\omega(r)$
+are nondecreasing. These conditions hold for $\D_X$ by inclusion,
+scalar rescaling and the identity matrix. They imply continuity since
+$(s/r)\omega(r)\le\omega(s)\le\omega(r)$ when $s\le r$.
+
+\begin{thm}\label{main}
+For every admissible $\omega$ there is a separable Banach space $X$,
+a countable Euclidean sum of finite-dimensional spaces, with
+\[
+  \omega(r)/12\le\D_X(r)\le4\omega(r)\qquad(0<r\le1).
+\]
+\end{thm}
+Thus among functions tending to zero there is no further restriction
+on the order of decay beyond admissibility. In particular this extends
+\cite[Theorem 1]{N} to rates without a power lower bound of exponent
+below $1/2$. We use the finite separation argument of \cite[Section 4]{S},
+inspired by de la Salle \cite{D}. Large girth also appears in Hamad's
+work \cite{H}. We use it here to control arbitrary products of matrices.
+
+\section{Changing orientations along a product}
+Let $W$ be supported on a simple bipartite graph with row and column
+vertices, maximum degree $d$ and entries of modulus at most one.
+Write $\circ$ for entrywise multiplication.
+\begin{lem}\label{chain}
+Suppose $0<\delta<1$ and the girth exceeds $2(d+1)/\delta$.
+Let $L=A_1\cdots A_m$, $m\ge1$, have the shape of $W$. Write
+$b_h=\|A_h\|$ and $c_h=\|A_h\|_{\reg}$. Then
+\[
+ \|W\circ L\|\le
+ 2\prod_h b_h+2\sum_{h=1}^m c_h\prod_{\ell\ne h}b_\ell
+ +(2m+1)d\delta\prod_h c_h .
+\]
+\end{lem}
+\begin{proof}
+Test against unit vectors $u,v$ and absorb the conjugation into $u$.
+At cut $k$, $0\le k\le m$, form the arrays
+\[
+ X^k=\operatorname{diag}(u) A_1\cdots A_k,\qquad
+ Y^k=A_{k+1}\cdots A_m\operatorname{diag}(v).
+\]
+Use identity matrices for empty products. At each internal index $z$
+of this cut the left and right vectors are the column $X^k_{\cdot z}$
+and row $Y^k_{z\cdot}$. Their sums of squared Euclidean norms satisfy
+\[
+ \|X^k\|_F\le\prod_{h\le k} b_h,\qquad
+ \|Y^k\|_F\le\prod_{h>k} b_h
+\]
+in Frobenius norm. Replacing every factor, including the test vectors,
+by its entrywise absolute value gives majorants with corresponding
+column $p$ and row $q$ at $(k,z)$. Put $P=\sum_i p_i$, $Q=\sum_j q_j$.
+At each cut $\sum_z P Q\le\prod_h c_h$ by matrix multiplication.
+
+Mark each row vertex with $p_i>\delta P$ and each column vertex with
+$q_j>\delta Q$. Include all marked vertices and their neighbors.
+They induce a forest since their number is at most $2(d+1)/\delta$.
+Orient each tree toward a root, giving outdegree at most one.
+All choices are local to $(k,z)$. Write $U^k_z$ for the zero-one
+indicator of the forest edges directed from row to column.
+Every edge outside the forest has both endpoints unmarked, so
+\[
+ \sum_{(i,j)\ \mathrm{outside}}p_iq_j\le d\delta P Q .
+ \tag{1}
+\]
+Indeed each column sees at most $d$ such row entries, each at most
+$\delta P$.
+
+Set $F_k=\sum_{i,j,z}W_{ij}(U^k_z)_{ij}X^k_{iz}Y^k_{zj}$.
+At $k=0$ only $z=i$ contributes, with at most one outgoing edge
+per row. Hence $|F_0|\le\|u\|_2\|Y^0\|_F$ by Cauchy--Schwarz.
+At $k=m$ only $z=j$ contributes. The desired pairing
+$\sum_{ij}u_iW_{ij}L_{ij}v_j$ differs from $F_m$ by at most
+$\|X^m\|_F\|v\|_2+d\delta\prod_h c_h$ using outgoing column
+edges and (1).
+
+For $h=k+1$, expand $F_k-F_{k+1}$ across $A_h$. The summands are
+\[
+ W_{ij}(U^k_z-U^{k+1}_w)_{ij}X^k_{iz}(A_h)_{zw}Y^{k+1}_{wj}.
+\]
+For fixed $z,w$, on edges in both forests whose directions differ,
+each vertex is the tail of the edge in one of the two orientations.
+There are therefore at most two such edges at every vertex.
+The corresponding signed difference matrix has norm at most two
+by its absolute row and column sums. The contribution in modulus is
+at most
+\[
+ 2\sum_{z,w}\|X^k_{\cdot z}\|_2 |(A_h)_{zw}| \|Y^{k+1}_{w\cdot}\|_2
+ \le 2 c_h\prod_{\ell\ne h}b_\ell .
+\]
+Edges absent at the first cut cost at most $d\delta\prod_\ell c_\ell$
+by summing unsigned terms in $w$ first, which restores the right
+majorant $q$ at $(k,z)$ in (1). Edges absent at the second cut obey
+the same bound by first summing in $z$. Telescoping proves the lemma.
+\end{proof}
+
+\section{A finite block}
+\begin{thm}\label{block}
+For every $0<t\le a\le1$ there is a nonzero finite-dimensional
+space $E$ such that, writing $f(r)=\max\{r,a\min(1,r/t)\}$,
+\[
+ f(r)/12\le\D_E(r)\le4 f(r)\qquad(0<r\le1).
+\]
+\end{thm}
+\begin{proof}
+Use two families of finite rectangular generators:
+\[
+ \begin{array}{lll}
+ \mathrm{I}:&\|G\|\le1/4,&\|G\|_{\reg}\le1/(4a),\\
+ \mathrm{II}:&\|G\|\le t/(4a),&\text{no regular restriction}.
+ \end{array}
+\]
+Contractivity on $E$ of every generator suffices for the upper bound.
+For an admissible test matrix at $r\le t$ multiply it by $t/(4ar)$
+to enter family II. For $r\ge t$ divide by $4\max(r,a)$ to enter
+family I.
+
+Put $d=\lceil4/t^2\rceil$. Choose $M$ so large that
+$\sqrt d\sum_{m>M}4^{-m}\le1$, then $0<\delta<1$ so small that
+\[
+ d\delta\sum_{m=1}^M(2m+1)(4a)^{-m}\le1.
+\]
+Use a finite $d$-regular simple bipartite graph of girth greater than
+$2(d+1)/\delta$, with $n$ vertices on each side. For completeness
+take an integer $g$ above this threshold. On the finite set of reduced
+words of length at most $g$ in $d$ involutive letters, let each letter
+act by left concatenation and cancellation, fixing words that would
+exceed length $g$. These permutations are involutions and no nonempty
+reduced product of length at most $g$ fixes the empty word. The Cayley
+graph of the finite group they generate has the required degree and
+girth. Its bipartite double cover preserves those bounds since a cycle
+projects to a nonbacktracking closed walk.
+
+By Marcus, Spielman and Srivastava \cite[Theorem 5.3]{MSS} the
+biadjacency matrix has a signing $W$ with $\|W\|\le2\sqrt{d-1}$.
+Indeed the signed symmetric adjacency spectrum is symmetric about zero
+by bipartiteness. Thus $T=W/d$ has regular norm one, scalar norm
+at most $t$, and $\sum_{ij}W_{ij}T_{ij}=n$.
+
+\paragraph{Transfer estimate.}
+For a finite direct sum $G$ of generators and a regular contraction
+$\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$
+of compatible sizes with $A$ of order $n$, put
+\[
+ L(G)=A+BG(I-DG)^{-1}C .
+\]
+We claim $\|W\circ L(G)\|\le6/a$. Zero the family II blocks to obtain
+$G_0$. The difference of transfers is
+$B(I-GD)^{-1}(G-G_0)(I-DG_0)^{-1}C$.
+The norm of each inverse is at most $4/3$. For every matrix $V$ of
+the given shape, $\|W\circ V\|\le\sqrt d\,\|V\|$ by Cauchy--Schwarz
+in each row and the scalar column bounds. Therefore the difference
+after masking costs at most
+$\sqrt d(4/3)^2t/(4a)\le4\sqrt5/(9a)<1/a$.
+
+The direct term costs at most one. For $m\ge1$ the term with $m$
+occurrences of $G_0$ is $BG_0(DG_0)^{m-1}C$. Group this as $m$
+factors by absorbing $C$ into the last factor. Each scalar norm
+is at most $1/4$ and each regular norm at most $1/(4a)$.
+The terms beyond $M$ cost at most one in total after masking.
+For the first $M$ terms Lemma~\ref{chain} gives total cost at most
+\[
+ 2\sum_{m\ge1}4^{-m}+(2/a)\sum_{m\ge1}m4^{-m}+1
+ =2/3+8/(9a)+1 .
+\]
+Adding proves the claimed bound.
+
+\paragraph{Separation.}
+Apply the proof of \cite[Section 4]{S} with its target constant
+$c=(a/12)^2$ and the two generator families above. To specify the
+application, the unknown nonnegative function $F$ on $\K^n$ must
+satisfy $F(e_j)\le1$, $\sum_i F(T_{i\cdot})\ge cn$ and
+$\sum_i F((Sx)_i)\le\sum_j F(x_j)$ for every tuple $x$ and every
+regular contraction or generator $S$. The compactness and Farkas
+argument, damping and elimination there use only that the generators
+are scalar contractions. Infeasibility would produce nonnegative
+$w_j$ with $\sum_jw_j<cn$ and transfers $L_\rho$ as above with
+$L_\rho\operatorname{diag}(\sqrt{w_j})\to T$ as $\rho\uparrow1$.
+Pairing with the signed $W$ instead of the zero-one mask gives
+\[
+ n\le\sqrt n(6/a)(cn)^{1/2}=n/2,
+\]
+an impossibility. The signed mask enters only at this final pairing.
+Thus the quotient by the kernel of the seminorm $\sqrt F$ gives
+$E$ with every generator contractive and $\|T_E\|\ge a/12$.
+Monotonicity, rescaling and $\D_E(r)\ge r$ prove the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each rational $t\in(0,1]$ use Theorem~\ref{block} with $a=\omega(t)$.
+Take the Euclidean sum of the resulting blocks. Its modulus is their
+pointwise supremum by exchanging Euclidean sums. Each $f(r)$ is bounded
+by $\omega(r)$ by admissibility, and their supremum equals $\omega(r)$
+by continuity as $t\to r$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{P} G. Pisier, \href{https://arxiv.org/abs/0802.0476}{Complex interpolation between Hilbert, Banach and operator spaces}, Section 2.
+\bibitem{D} M. de la Salle, \href{https://arxiv.org/abs/2101.07666}{A duality operators/Banach spaces}, Theorem 1.6.
+\bibitem{H} S. Hamad, \href{https://hexagonmath.org/2612.02179v2}{Coarse embeddings of graphs of large girth into a superreflexive Banach space}.
+\bibitem{MSS} A. Marcus, D. Spielman and N. Srivastava, \href{https://arxiv.org/abs/1304.4132}{Interlacing families I: Bipartite Ramanujan graphs of all degrees}, Theorem 5.3.
+\bibitem{S} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/1f51ee3cb066b099186a7fe62a793916c8b8cde4/banach-geometry/pisier/slow.pdf}{Arbitrarily slow decay of the curvature modulus}, research draft.
+\bibitem{N} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/1f51ee3cb066b099186a7fe62a793916c8b8cde4/banach-geometry/pisier/profiles.pdf}{Prescribing the curvature modulus of a Banach space}, research draft.
+\end{thebibliography}
+\end{document}
