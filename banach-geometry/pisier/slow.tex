@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\D}{\Delta}
+\newcommand{\K}{\mathbb K}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Arbitrarily slow decay of the curvature modulus}\\[7pt]
+Willy Nilsson\\[3pt]
+{\small Public candidate proof with substantial OpenAI ChatGPT and Codex
+assistance. No priority claim.}
+\end{center}
+\begin{abstract}
+We propose a negative answer to Pisier's Problem 2.3. Given any
+positive function tending to zero, we construct a separable uniformly
+curved Banach space whose curvature modulus exceeds that function
+by a factor tending to infinity. The proof uses the incidence
+matrices of finite projective planes. A bound for the entrywise
+restriction of a matrix product to incidences survives passage to
+sums of products and to a finite feedback construction. A separation
+argument converts this bound into a norm on a finite-dimensional
+quotient. The norms impose the same upper estimates at a sparse
+sequence of scales.
+\end{abstract}
+
+\section{The question}
+Work over $\K=\mathbb R$ or $\mathbb C$. For a scalar matrix $A$
+write $\|A\|$ for its Euclidean operator norm, $|A|$ for its
+entrywise absolute value, and $\|A\|_{\reg}=\||A|\|$. Write $A_X$
+for its action on Euclidean sums of $X$. Recall \cite[(2.2)]{P}
+\[
+ \D_X(t)=\sup\{\|A_X\|:\|A\|_{\reg}\le1,\ \|A\|\le t\},
+\]
+over finite matrices. Rectangles can be padded with zeros.
+Uniform curvature means $\D_X(t)\to0$ as $t\downarrow0$.
+Pisier asks whether this forces $\D_X(t)=O(t^\alpha)$ for some
+$\alpha>0$ \cite[Problem 2.3]{P}. See also \cite[Section 5.4]{FF}.
+
+\begin{thm}\label{main}
+Let $q_j$ be any strictly increasing sequence of prime powers
+with $q_j\ge2^{j^2}$ for $j\ge1$. There is a separable uniformly
+curved space $X$, an $\ell_2$ sum of finite-dimensional spaces, with
+\[
+ \D_X(2^{-j}q_j^{-100})\le2^{-j},\qquad
+ \D_X(q_j^{-1/2})\ge 2^{-8j-3}.
+\]
+In particular no power bound holds. Given any positive $\omega(t)\to0$,
+one can additionally arrange $\lim_{t\downarrow0}\D_X(t)/\omega(t)=\infty$.
+\end{thm}
+
+The two scales serve different purposes. At the smaller scale we impose
+a family of matrix inequalities. At the larger one we exhibit a matrix
+on which those inequalities cannot force rapid decay. Both the upper
+conditions and failure of every power bound survive an equivalent
+renorming up to fixed factors.
+
+The proof is motivated by the operator--space duality of de la Salle
+\cite[Theorem 1.6]{D}. We give the finite separation argument in detail.
+The use of graphs was also motivated by Hamad's preprint \cite{H} on
+Problem 2.4. No assertion from that preprint is used here.
+
+\section{A product estimate}
+Let $H$ be a zero-one matrix in which two distinct columns have at
+most one common nonzero row. Write $H\circ L$ for entrywise product.
+\begin{lem}\label{product}
+For any compatible $A,B$ with $AB$ of the shape of $H$, put
+$a=\|A\|_{\reg}$ and $b=\|B\|_{\reg}$. Then
+\[
+ \|H\circ(AB)\|\le\sqrt{ab\big(\|A\|b+a\|B\|\big)}.
+\]
+If each row has at most $d$ ones, also
+$\|H\circ L\|\le\sqrt d\,\|L\|$ for every $L$.
+\end{lem}
+\begin{proof}
+For probability vectors $p,q$ on the rows and columns, respectively,
+\[
+ (p^\top Hq)^2
+ \le\sum_i p_i\left(\sum_jH_{ij}q_j\right)^2
+ \le\max_j q_j+\max_i p_i .
+\]
+Indeed the diagonal terms cost at most $\sum_j q_j^2$ and each
+off-diagonal term uses at most one row.
+
+Test the absolute values against nonnegative Euclidean unit vectors
+$u,v$. For each middle index $k$ put
+\[
+ \alpha_k=\sum_i u_i|A_{ik}|,\quad m_k=\max_i u_i|A_{ik}|,\qquad
+ \beta_k=\sum_j|B_{kj}|v_j,\quad n_k=\max_j|B_{kj}|v_j .
+\]
+Normalize the two lists of summands to probabilities, omitting
+zero totals. The contribution at $k$ is bounded by
+$\sqrt{\alpha_k\beta_k}\sqrt{m_k\beta_k+n_k\alpha_k}$.
+Now $\|\alpha\|_2\le a,\ \|\beta\|_2\le b$, while
+\[
+ \sum_k m_k^2\le\sum_i u_i^2\sum_k |A_{ik}|^2\le\|A\|^2
+\]
+and similarly $\|n\|_2\le\|B\|$. Cauchy--Schwarz gives the first
+assertion. For the second, square each row sum of $(H\circ L)v$,
+bound it by $d\sum_j|L_{ij}v_j|^2$ and sum over rows.
+\end{proof}
+
+\section{A family of tests}
+Call a finite rectangular matrix a generator of level $j\ge1$ if
+\[
+ \|G\|_{\reg}\le2^j,\qquad \|G\|\le q_j^{-100}.
+\]
+Let $G$ be a finite block sum of generators. Given a regular contraction
+$K=\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$,
+consider the matrix
+\[
+ L=A+BG(I-DG)^{-1}C. \tag{1}
+\]
+The two block equations are $y=Ax+BGz$ and $z=Cx+DGz$.
+All sizes are finite and compatible, and $\|G\|<1$.
+Allow empty blocks.
+
+\begin{lem}\label{words}
+Fix $J\ge1$. Suppose $H$ satisfies Lemma~\ref{product}, has at most $q_J+1$
+ones in each row, and has the shape of $L$. Then
+$\|H\circ L\|\le 2^{8J}$.
+\end{lem}
+\begin{proof}
+Group the summands of $G$ by level, writing $G=\sum_j G_j$ with
+zero padding. Each $G_j$ satisfies its level bounds, independently
+of multiplicity. Expand (1) into $A$ and words
+$BG_{j_1}DG_{j_2}\cdots DG_{j_l}C$. The expansion is absolutely
+convergent in scalar norm since $\sum_j q_j^{-100}<1$.
+Write $s=\sum j_i$. There are at most $2^{s-1}$ words of weight
+$s$, by counting ordered compositions. A product of weight $w$
+has regular norm at most $2^w$ and scalar norm at most $2^{-100w}$,
+also for any segment of a word. We use submultiplicativity of
+both norms.
+
+If a letter is at least $J$, the scalar bound improves to
+$q_J^{-50}2^{-50s}$ by splitting every exponent in half.
+By the row bound in Lemma~\ref{product} these words together cost
+less than one after masking. For the remaining words of weight
+$s\le 3J$, the crude regular bound gives total cost at most
+$\sum_{s=1}^{3J}2^{2s-1}<2^{6J}$.
+For $s>3J$ with all letters below $J$, split at the first partial
+sum reaching $s/3$. Both segments have weight at least $s/3$.
+Apply Lemma~\ref{product} to these two factors, with any intervening
+$D$ assigned to one side. Each word costs at most
+$\sqrt2\,2^s 2^{-50s/3}$. Even after counting compositions this
+tail costs less than one. The term $A$ costs at most one, proving
+the claim.
+\end{proof}
+
+\section{Finite separation and elimination}
+\begin{lem}\label{separate}
+Fix $J\ge1$. Let $T,H$ be $n$ by $n$ matrices, with $H$ a mask as in
+Lemma~\ref{words}. Suppose
+\[
+ \left|\sum_{ij}H_{ij}T_{ij}\right|\ge n/4 .
+\]
+Then there exists a finite-dimensional Banach space $E$ on which
+every generator acts contractively and $\|T_E\|\ge 2^{-8J-3}$.
+\end{lem}
+\begin{proof}
+Put $c=2^{-16J-6}$ and let $t_i$ be the rows of $T$, viewed as
+vectors in $\K^n$. Seek a function $F:\K^n\to[0,\infty)$ satisfying
+\[
+ F(e_j)\le1,\qquad \sum_i F(t_i)\ge cn,\qquad
+ \sum_i F((Sx)_i)\le\sum_j F(x_j) . \tag{2}
+\]
+Here $x$ is any finite tuple of vectors in $\K^n$, and $S$ is
+any generator or regular contraction of the appropriate size.
+
+First suppose (2) is feasible. The zero matrix gives $F(0)=0$.
+Splitting a single vector with the column $(a,b)^\top$ for
+$a,b\ge0$, $a^2+b^2=1$, and recombining with its transpose give
+$F(ax)+F(bx)=F(x)$. Thus $u\mapsto F(\sqrt u\,x)$ is additive
+and nonnegative on the positive half-line, hence linear. Scalar
+phases act isometrically by (2). For $0<\lambda<1$, applying the
+row $(\sqrt\lambda,\sqrt{1-\lambda})$ to
+$(x/\sqrt\lambda,y/\sqrt{1-\lambda})$ gives
+\[
+ F(x+y)\le F(x)/\lambda+F(y)/(1-\lambda).
+\]
+Taking the infimum proves the triangle inequality for $\sqrt F$.
+Quotient by its kernel to obtain $E$. Inequalities (2) descend,
+and testing $T_E$ on the images of $(e_j)$ gives the conclusion.
+
+\paragraph{Finite certificate.}
+If (2) is infeasible, already finitely many inequalities are
+inconsistent. Indeed for each $x$ choose an integer $m\ge1$ with
+$m\ge\|x\|_2^2$. A row repeating $x_j/m$ exactly $m$ times per $j$
+has Euclidean norm at most one. Applying it to repeated copies
+of $e_j$ gives $F(x)\le mn$. These bounds follow from finitely
+many inequalities for each $x$. Compactness of the product of
+the intervals $[0,mn]$ now gives the assertion.
+
+Apply the finite Farkas lemma, using the target constraint in
+the form $-\sum_iF(t_i)\le-cn$. Its multiplier is positive
+because all other right sides are nonnegative. Normalize it to one.
+The multipliers $w_j$ on $F(e_j)\le1$ then satisfy $\sum_jw_j<cn$.
+The remaining matrix constraints have nonnegative multipliers
+$\lambda_l$. For each vector $v$ separately, total supply is at
+least total demand, with occurrences counted as follows:
+\begin{itemize}
+\item supply consists of $e_j$ with weight $w_j$ and each output
+of constraint $l$ with weight $\lambda_l$,
+\item demand consists of each target $t_i$ with weight one and
+each input of constraint $l$ with weight $\lambda_l$.
+\end{itemize}
+This is coefficient cancellation, with the multipliers on
+$-F(v)\le0$ accounting for the surplus.
+
+Scale every occurrence by the square root of its weight.
+For a given $v$ let $a,b$ list the square roots of supply and
+demand weights, respectively. The nonnegative matrix
+$ba^\top/\|a\|_2^2$ maps the supply tuple to the demand tuple
+and is contractive, since $\|b\|_2\le\|a\|_2$. Omit zero-weight occurrences before forming these maps.
+A vector with no positive supply has no positive demand.
+Restore zero columns for the source indices with $w_j=0$.
+Taking these maps together and reordering gives a regular contraction
+$K_0$. With $X_0=\operatorname{diag}(\sqrt{w_j})$ and $Z$ the
+stacked scaled input rows, we have
+\[
+ \binom{T}{Z}=K_0\binom{X_0}{S Z},\qquad S=R\oplus G, \tag{3}
+\]
+where $R$ is a direct sum of regular contractions and $G$ a direct
+sum of generators. Both are scalar contractions.
+
+\paragraph{Removal of regular feedback.}
+For $0<r<1$ replace $K_0$ in (3) by $rK_0$ and solve for
+$T_r,Z_r$ with the same $X_0$. The inverse exists by the scalar
+Neumann series. In Frobenius norm set $a=\|T-T_r\|_F$,
+$b=\|Z-Z_r\|_F$ and $M=\|[T;Z]\|_F$ for the vertical stack.
+Subtracting the equations gives
+\[
+ \sqrt{1-r^2}\,a+rb\le\sqrt{a^2+b^2}\le rb+(1-r)M.
+\]
+Thus $T_r\to T$ even if the internal states do not converge to $Z$.
+
+Reorder the ports of $rK_0$ so that the external and generator
+ports come first, and write its blocks as
+$\left(\begin{smallmatrix}P&Q\\ U&V\end{smallmatrix}\right)$.
+Eliminating only the regular state yields the connector
+\[
+ K=P+QR(I-VR)^{-1}U.
+\]
+It is a regular contraction. Indeed its entrywise absolute value
+is bounded by the same expression with every block and $R$ replaced
+by their entrywise absolute values. That positive inverse series
+converges since $\||V|\|\le r$. For any nonnegative input $x$ to
+this positive system let $z=|U|x+|V||R|z$ and
+$y=|P|x+|Q||R|z$. Contractivity of the positive block matrix gives
+$\|y\|_2^2+\|z\|_2^2\le \|x\|_2^2+\||R|z\|_2^2$, hence
+$\|y\|_2\le\|x\|_2$. This proves the assertion.
+
+The remaining state equation is exactly (1), so $T_r=L_r X_0$
+with $\|H\circ L_r\|\le2^{8J}$ by Lemma~\ref{words}. Consequently
+\[
+ \left|\sum_{ij}H_{ij}(T_r)_{ij}\right|
+ \le\sqrt n\,2^{8J}\Big(\sum_j w_j\Big)^{1/2}\le n/8 .
+\]
+Here the source matrix is diagonal, so masking takes place on
+the original external indices. Passing to the limit contradicts
+the assumed lower bound. This proves feasibility.
+\end{proof}
+
+\section{Projective planes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $q=q_J$ use the point-line incidence matrix $H$ of the
+projective plane over the field of order $q$. Its $n=q^2+q+1$
+points and lines correspond to the one- and two-dimensional
+subspaces of the three-dimensional vector space. Each row and
+column has $d=q+1$ ones and distinct lines meet in one point.
+Thus $HH^\top=qI+\mathbf1\mathbf1^\top$. With
+$P=\mathbf1\mathbf1^\top/n$ put
+\[
+ T=\tfrac12(H/d-P).
+\]
+Its regular norm is at most one by the triangle inequality,
+and its scalar norm is $\sqrt q/(2d)\le q^{-1/2}$ by restricting
+to the complement of the constants. Its sum on incidences is
+$n(1-d/n)/2\ge n/4$.
+Apply Lemma~\ref{separate} to get $E_J$ and take
+$X=(\bigoplus_{J\ge1}E_J)_2$. Each test $T$ witnesses the lower
+bound on its own summand. All generators act contractively on every
+summand, hence also on $X$ by exchanging the two Euclidean sums.
+If $\|A\|_{\reg}\le1$ and $\|A\|\le 2^{-j}q_j^{-100}$, then
+$2^jA$ is a generator of level $j$, proving the upper inequality.
+
+The upper scales tend to zero and the bounds there tend to zero,
+so monotonicity gives uniform curvature. But for any $\alpha>0$,
+$2^{-8J-3}q_J^{\alpha/2}\to\infty$. Finally choose the prime powers
+successively large enough that $\sup_{0<t\le q_J^{-1/2}}\omega(t)\le2^{-10J}$.
+For $q_{J+1}^{-1/2}\le t\le q_J^{-1/2}$ monotonicity now gives
+$\D_X(t)/\omega(t)\ge 2^{-8(J+1)-3+10J}=2^{2J-11}$.
+\end{proof}
+
+\paragraph{Scope.}
+The construction is existential. The space can depend on the
+prescribed rate. The exponent in the generator threshold is deliberately
+nonlinear in the level when expressed in base two. A geometric
+threshold $2^{-101j}$ together with the same upper bounds would
+instead imply a power law by monotonicity.
+
+\section{Full curvature without uniform curvature}
+Hamad \cite[Corollary 6.2]{H} gives negative answers to both parts of
+Problem 2.4 using a space admitting no curved renorming. Here is a
+different separation, giving another proof for the second part.
+We use the companion manuscript \cite{N} only for the renorming step.
+
+\begin{thm}
+For every $\varepsilon>0$ there is a separable uniformly convex,
+fully curved space $Y$ with
+$0<\lim_{t\downarrow0}\D_Y(t)<\varepsilon$.
+\end{thm}
+\begin{proof}
+Fix $m\ge1$ with $2^{1-m}<\varepsilon$. Retain only the generators
+of levels $1,\ldots,m$ and put $J=m+1$. In Lemma~\ref{words}
+there are now no words with letters at least $J$. Thus the row
+degree restriction can be deleted, since it is used only for those
+words. Lemma~\ref{separate} then applies with the same $J$ to
+projective planes of arbitrarily large orders $q$, with the retained
+generator families fixed independently of $q$. Taking the Euclidean
+sum $X$ of the resulting spaces over $q=2^k$, $k\ge1$, gives
+\[
+ 2^{-8J-3}\le\lim_{t\downarrow0}\D_X(t)
+ \le\D_X(2^{-m}q_m^{-100})\le2^{-m}.
+\]
+In particular $X$ is curved. Apply \cite[Theorem 1]{N} to obtain
+a uniformly convex fully curved renorming $Y$ within distortion two.
+The two moduli differ by at most a factor two in either direction,
+as is seen by comparing the norms on each finite Euclidean sum.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{P} G. Pisier, \href{https://arxiv.org/abs/0802.0476}{Complex interpolation between Hilbert, Banach and operator spaces}, Section 2, arXiv:0802.0476.
+\bibitem{D} M. de la Salle, \href{https://arxiv.org/abs/2101.07666}{A duality operators/Banach spaces}, arXiv:2101.07666.
+\bibitem{FF} G. Fantato and V. Ferenczi, \href{https://arxiv.org/abs/2612.37423}{Bi-H\"older maps between spheres of Banach spaces via complex interpolation of families}, arXiv:2612.37423.
+\bibitem{H} S. Hamad, \href{https://hexagonmath.org/2612.02179v2}{Coarse embeddings of graphs of large girth into a superreflexive Banach space}, Hexagon 2612.02179v2, Corollary 6.2.
+\bibitem{N} W. Nilsson, \emph{From curvature at one scale to full curvature}, companion manuscript.
+\end{thebibliography}
+\end{document}
