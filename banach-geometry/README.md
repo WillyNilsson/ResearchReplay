@@ -1,5 +1,9 @@
 # Nonlinear Banach geometry
 
+The [28 December embedding manuscripts](embeddings/) extend the mixed-norm results, including the case of two-level targets. They also cover compression at cotype two and strict snowflakes of Lebesgue spaces.
+
+## Drafts of 27 December 2026
+
 Six working papers prepared for Willy Nilsson with substantial AI assistance from ChatGPT and Codex. These are the drafts dated 27 December 2026. **We make no claim of priority.** The literature search is incomplete. The arguments are open for independent review. None of these six manuscripts has been formally verified in full or peer reviewed.
 
 ## Reading guide
