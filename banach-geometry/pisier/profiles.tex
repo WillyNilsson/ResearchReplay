@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\D}{\Delta}
+\newcommand{\K}{\mathbb K}
+\newcommand{\abs}[1]{\left|#1\right|}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Prescribing the curvature modulus of a Banach space}\\[6pt]
+Willy Nilsson\\[3pt]
+{\small Candidate arguments with substantial OpenAI ChatGPT and Codex assistance.}
+\end{center}
+We use the notation and finite separation proof of
+\href{https://github.com/WillyNilsson/ResearchReplay/tree/38fe2e7677d1de79943bfb1a4247f0b052d85404/banach-geometry/pisier}{the two companion drafts}
+(S for \emph{Arbitrarily slow decay}, C for \emph{From curvature at one scale}).
+The modulus $\D_X(t)$ is the supremum of $\|T_X\|$ over finite matrices
+of regular norm at most one and scalar norm at most $t$, acting on
+Euclidean sums of $X$. See \href{https://arxiv.org/pdf/0802.0476\#page=14}{Pisier, Section 2}.
+These extensions are provisional. No priority claim is made.
+
+\section{Matching prescribed functions}
+\begin{thm}
+Suppose $\omega(t)>0$ tends to zero at zero, and both $\omega(t)$ and
+$t/\omega(t)$ are nondecreasing near zero. Suppose also that
+$\omega(t)\ge t^\alpha$ near zero for some $0<\alpha<1/2$.
+There is a separable uniformly curved space $X$ over either scalar field
+with $\D_X(t)\asymp\omega(t)$ near zero.
+\end{thm}
+For instance this includes $(\log(1/t))^{-\beta}$ for any $\beta>0$
+and $\exp(-(\log(1/t))^\gamma)$ for $0<\gamma<1$.
+The two monotonicity conditions hold for every nonzero space's modulus
+by inclusion and scalar rescaling. We do not know if the exponent
+restriction is necessary for the construction.
+
+\paragraph{Improved incidence estimate.}
+For a zero-one mask $H$ with no rectangle of four ones we claim
+\[
+ \|H\circ(AB)\|_{\reg}\le
+ \|A\|\|B\|_{\reg}+\|A\|_{\reg}\|B\|.
+\]
+For probability vectors $p,q$ put $w_i=\sum_jH_{ij}q_j$ and
+$e_i=\sum_{j\ne k}H_{ij}H_{ik}q_jq_k$. Then
+$w_i^2\le\|q\|_\infty w_i+e_i$ and $\sum_i e_i\le1$.
+Thus $w_i\le\|q\|_\infty+\sqrt{e_i}$ and
+$p^\top Hq\le\|q\|_2+\|p\|_2$.
+For nonnegative unit test vectors $u,v$ apply the homogeneous form
+at index $k$ to $p_i=u_i|A_{ik}|$, $q_j=|B_{kj}|v_j$.
+This costs $\|p\|_2\|q\|_1+\|p\|_1\|q\|_2$.
+Summing in $k$ uses Cauchy--Schwarz, since
+$\sum_k\|p\|_2^2\le\|A\|^2$ by the scalar row bound,
+$\sum_k\|p\|_1^2\le\|A\|_{\reg}^2$, and likewise for $q$.
+
+\begin{proof}[Proof of Theorem 1]
+Choose $R>2$ so large that $R^{1/(2\alpha)-1}>4$.
+For all integers $j\ge j_0$ choose $t_j$ with $\omega(t_j)=R^{-j}$.
+Indeed $(s/t)\omega(t)\le\omega(s)\le\omega(t)$ for $0<s<t$
+gives continuity. Take $j_0\ge1$ large enough to work in the stated range.
+Use generators at level $j$ with regular bound $R^j$ and scalar bound
+$\tau_j=R^jt_j\le R^{-(1/\alpha-1)j}$.
+The sequence $\tau_j$ is nonincreasing by the ratio hypothesis.
+
+Fix $J\ge j_0$ and take a projective plane of order $q$ the first
+power of two at least $t_J^{-2}$, with mask $H$.
+We prove $\|H\circ L(G)\|\le C_R R^J$ for every transfer
+$L(G)=A+BG(I-DG)^{-1}C$ of S, Section 3.
+Zero all blocks of level at least $J$ to obtain $G_0$. The difference
+is $B(I-GD)^{-1}(G-G_0)(I-DG_0)^{-1}C$,
+of norm at most $4\tau_J$ by the block maximum bound.
+After masking this costs at most $4\sqrt{q+1}\,\tau_J\le 4\sqrt3 R^J$.
+
+Expand the remaining transfer as in S. Group equal levels before
+expanding. A word of total weight $s$ and largest letter $M<J$
+has $u=s-M$. If $u=0$ its cost is at most $R^M$.
+Otherwise split at the partial sum closest to $s/2$.
+Both weights are at least $u/2$ because the longest step is $M$.
+A segment of weight $w$ has scalar norm at most $R^{-(1/\alpha-1)w}$
+and regular norm at most $R^w$. The improved incidence bound therefore
+costs at most
+\[
+ 2R^{s-u/(2\alpha)}=2R^M R^{-(1/(2\alpha)-1)u}.
+\]
+Removing one largest letter and reinserting it bounds the count by
+$(u+1)2^u$. Sum first in $u$, then geometrically in $M<J$, and
+include the direct term. This gives the claimed constant.
+
+Use S, Section 4 with $c=(8C_R R^J)^{-2}$, increasing $C_R$ to at
+least one. Only the transfer bound enters that argument. The centered
+matrix of S, Section 5 has norm at most $t_J$, regular norm at most
+one and incidence pairing at least $n/4$. Thus we obtain $E_J$ on
+which all generators contract, witnessing the lower bound.
+For $X=(\bigoplus E_J)_2$ the two estimates at the same scale are
+\[
+ (8C_R)^{-1}R^{-J}\le\D_X(t_J)\le R^{-J}.
+\]
+Monotonicity between consecutive scales finishes the proof.
+\end{proof}
+
+\section{Consequences for universality}
+No countable family of uniformly curved spaces can contain, even up to
+isomorphism as subquotients, all separable uniformly curved spaces.
+Indeed for a proposed family $Y_i$ put
+$\omega(t)=\sqrt t+\sum_{i\ge1}2^{-i}\D_{Y_i}(t)$.
+The sum tends to zero by dominated convergence. The all-scale slow
+decay theorem of S gives $X$ with $\D_X/\omega\to\infty$.
+But an isomorphism with distortion $K$ to a subquotient of $Y_i$
+would give $\D_X\le K\D_{Y_i}$, by restriction and lifting finite
+tuples through the quotient with arbitrarily small norm excess.
+The same reasoning allows ultrapowers since each fixed finite matrix
+has unchanged amplification norm there.
+
+There are even continuum many pairwise incomparable examples under
+this relation. Write $x=\log(1/t)$ and take intervals
+$[2^k,2^{k+1}]$, $k\ge0$. For each infinite binary sequence mark
+the indices coding its finite prefixes under a fixed injection of
+finite strings into the positive integers. Define $f(1)=0$ and
+give $f$ slope $1/4$ on marked intervals and $1/8$ elsewhere.
+Take $\omega(t)=\exp(-f(x))$. The hypotheses of Theorem 1 hold.
+For two distinct sequences the marked sets intersect finitely.
+At the end of a marked interval unique to the first, the difference
+of their $f$ values is at least one eighth of the total length of
+all earlier intervals marked only by the first, since the current
+length exceeds the sum of all earlier lengths. These lower bounds
+diverge. Interchanging sequences gives divergence in the opposite
+direction. Thus neither modulus dominates the other up to constants.
+
+\section{One space with every intermediate limiting value}
+\begin{thm}
+There is a single separable superreflexive space $X$ on which
+the values of $\lim_{t\downarrow0}\D_{(X,N)}(t)$ for equivalent
+uniformly convex fully curved norms $N$ form exactly $(0,1)$.
+\end{thm}
+
+\paragraph{Signed incidences.}
+For $q=2^k$, $k\ge1$, work over the finite field of order $q$ and
+choose a nontrivial additive character $\chi$ with values $\pm1$.
+Use the real $n$ by $n$ matrix $W$, $n=q^2$, given by
+\[
+ W_{(m,b),(x,y)}={\bf1}_{y=mx+b}\chi(m^2x).
+\]
+Its support has no rectangle of four ones. Its norm is at most
+$\sqrt{2q}$. Indeed on the orthogonal frequency space
+$f(x,y)=g(x)\chi(uy)$ the output is
+$\chi(ub)\sum_x\chi((m^2+um)x)g(x)$. The frequency spaces exhaust
+the domain and have orthogonal images for distinct $u$. In each
+block the character rows have length $\sqrt q$ and are orthogonal
+unless equal, with multiplicity at most two by the quadratic equation.
+Thus $T=W/q$ has regular norm one, norm at most $\sqrt{2/q}$,
+and pairing $\sum W_{ab}T_{ab}=n$.
+
+\paragraph{Simultaneous norms.}
+Use a central label $O$ and leaves $A_j,B_i$ for positive integers
+$j,i$. For each label seek a squared seminorm on the same $\K^n$.
+Require regular contractions at every label and all level $j$
+generators at $A_j$ only, with regular bound $2^j$ and scalar bound
+$2^{-100j}$. Require scalar multiplication by $2^{-100j}$ to be
+contractive between $O$ and $A_j$ in both directions, and similarly
+by $2^{-i}$ between $O$ and $B_i$. We call these maps bridges.
+
+Fix $i$ and use the basis and target constraints of S, (2), only at
+$B_i$, with $c=(1+2^{1-i})^{-2}$. We claim feasibility for every $q$.
+Here are the changes to the proof of S, Section 4.
+Each variable now carries its label. Each has a bound following from
+finitely many constraints, since any vector is reached from a suitable
+scalar multiple at $B_i$ by at most two bridges, and the repeated
+basis bound applies there. Hence the same compactness and finite
+Farkas argument applies. The routing matrix matches equal vectors
+at equal labels. The bridge constraints have one input and one output,
+so in (3) they enter the regular block $R$ as one by one matrices
+with differently labelled ports. The damping argument is unchanged.
+The resulting seminorms have a common kernel by the two-way bridges.
+
+\paragraph{Cost of changing labels.}
+In the positive majorant for the eliminated connector replace all
+bridge scalars by one. This still gives a contraction by the energy
+argument in S, since the enlarged regular block has regular norm at
+most one and the damping factor is strictly below one.
+Each term of the positive inverse series follows a path of labels,
+changing labels only at a bridge. Hence a connector block between
+two labels is entrywise dominated by the corresponding enlarged
+positive block times the product of the bridge scalars along the
+unique simple path joining the labels. Here each block is the entire compression to the two labels, regardless of port multiplicity. This also bounds its regular
+norm by that product. For equal labels the empty product is one.
+
+Consider the transfer between external ports at $B_i$, masked by $W$.
+The direct term costs at most one. A word with letters
+$j_1,\ldots,j_l$ travels from $B_i$ through the corresponding $A$
+leaves and back. Its connector bounds therefore include at least
+one factor $2^{-i}$ and one factor $2^{-100M}$ for the largest
+letter $M$. For weight $s$ and $M\ge s/3$ the regular estimate
+costs at most $2^{-i}2^{s-100s/3}$. Otherwise split at the first
+partial sum reaching $s/3$, retaining the external factor $2^{-i}$.
+Both weights are at least $s/3$, so the improved incidence estimate
+applied to the support of $W$ costs at most
+$2^{-i}2^{1+s-101s/3}$. Signs do not affect a regular bound.
+After counting at most $2^{s-1}$ words at each weight, the sum of
+nonempty costs is below $2^{-i}$.
+
+Thus the final masked pairing estimate of S would give
+$n\le n(1+2^{-i})\sqrt c<n$ after damping is removed.
+This proves feasibility. The resulting finite quotient has, for
+each label, a norm equivalent to its central norm with constants
+depending only on that label. At $B_i$ the amplification of $T$
+has norm at least $\sqrt c$ by the basis test.
+
+\begin{proof}[Conclusion of Theorem 2]
+Take the Euclidean sum over all pairs $(i,k)$, using the central
+norm to define the underlying space. Each fixed label defines an
+equivalent norm on the entire sum. Write $d(N)=\lim_{t\downarrow0}
+\D_{(X,N)}(t)$. The generator tests and signed witnesses give
+\[
+ d(A_j)\le2^{-j},\qquad d(B_i)\ge(1+2^{1-i})^{-1}.
+\]
+Indeed the former bound already holds at $2^{-101j}$, while the
+latter uses the blocks with fixed $i$ and $k\to\infty$.
+Consequently $X$ is superreflexive by C applied to $A_1$.
+No equivalent norm has $d=0$ by comparison with $B_1$.
+
+Given $0<\lambda<1$, choose two labels with values strictly
+bracketing $\lambda$. Add to each norm a sufficiently small positive
+multiple of a fixed equivalent uniformly convex norm. By the sum
+argument in C the new norms are uniformly convex, and comparison
+preserves the strict inequalities for sufficiently small perturbations.
+Their convex combinations are uniformly convex by the same argument.
+The function $d$ is continuous on this path since nearby norms are
+within multiplicative factors tending to one uniformly on nonzero
+vectors. At an intermediate norm with $d=\lambda$ there is a strict
+gap at some scale, so C gives full curvature in this very norm.
+Conversely full curvature excludes $d=1$ by monotonicity.
+\end{proof}
+\end{document}
