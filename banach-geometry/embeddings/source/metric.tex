@@ -1,0 +1,668 @@
+\input{shared.tex}
+\hypersetup{pdftitle={Subpolynomial metric dimension reduction in Lp}}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+\drafttitle{METRIC GEOMETRY}
+{Subpolynomial metric dimension\\reduction in $L_p$}
+{For every $1<p<\infty$ and every $\epsilon>0$, any $n$ points
+of $L_p$ embed with distortion at most $1+\epsilon$ into
+$\ell_p^m$ with $m=n^{o(1)}$. Quantitatively, for
+$0<\epsilon<1/2$ one can take
+\[
+           m\le\exp\left(C_p
+              \left(\frac{\log(2n)}{\epsilon}\right)^{1/\min(p,2)}\right).
+\]
+This gives an affirmative answer to Question~1 of Eskenazis for
+all the exponents in the question. At the endpoint $p=1$, where
+a polynomial lower bound is known, we obtain $n^{1/K}$ times a
+polylogarithmic factor in dimension at distortion $O(K)$.
+We first control the pointwise differences by functions attached
+to the individual points, using a finite sequence of Gaussian
+observations. We then extend truncated scalar functions, average
+over logarithmic scales and sample the resulting differences.}
+
+\section{Main result}
+
+An embedding of a finite metric space $(M,d)$ into $\ell_p^m$
+has distortion at most $D$ if after a common rescaling it satisfies
+\[
+        d(x,y)\le\|F(x)-F(y)\|_p\le Dd(x,y)
+                                             \qquad(x,y\in M).
+\]
+The maps may be nonlinear and may depend on $M$.
+Constants denoted by $C_p,c_p$ may change from line to line and
+depend only on $p$. All logarithms are natural.
+
+\begin{thm}\label{main}
+Let $1\le p<\infty$, $r=\min(p,2)$ and $B=(\log(2n))^{1/r}$.
+Let $M$ consist of $n\ge2$ points in a real or complex scalar
+$L_p$ space.
+\begin{enumerate}
+\item For $0<\eps<1/2$, $M$ embeds in $\ell_p^m$ with distortion
+at most $1+\eps$ and
+\[
+                   m\le\exp(C_p B/\eps^{1/r}).
+\]
+\item For $K\ge1$, $M$ embeds in $\ell_p^m$ with distortion at
+most $C_p K$ and
+\[
+                m\le C_p (\log(2n))^{C_p}\exp(C_p B/K).
+\]
+\end{enumerate}
+The coordinates of the images may be taken to be real.
+\end{thm}
+
+In particular the first estimate gives $\log m/\log n\to0$
+whenever $p>1$ and the distortion is fixed above one. The
+conclusion holds even for $\eps=\eps(n)\to0$ provided
+$\eps(\log n)^{r-1}\to\infty$.
+For $p=1$, replace $K$ in the second estimate by a sufficiently
+large absolute multiple of $K$. This gives
+$m\le C(\log(2n))^C n^{1/K}$ with distortion at most $CK$.
+The distortion in this last statement depends on the prescribed
+power of $n$.
+
+\subsection*{Questions and earlier bounds}
+
+Eskenazis \cite[Question~1]{Esk}, following Naor \cite[Definition~15]{Naor},
+asks which $\ell_p$ spaces for $1<p<\infty$, $p\ne2$, admit
+bi-Lipschitz dimension reduction. The definition requires a
+single finite distortion and target subspaces of dimension
+$n^{o(1)}$ for \emph{all} $n$-point sets. Theorem~\ref{main}(i)
+gives this with coordinate subspaces at any fixed distortion
+above one. For $p=2$ the classical Johnson--Lindenstrauss lemma
+\cite{JL} gives the stronger bound $O(\eps^{-2}\log(2n))$.
+
+Naor \cite[Question~13]{Naor} asks whether $O_p(\log n)$
+dimensions suffice at bounded distortion if one allows arbitrary
+normed targets. The discussion following that question also
+asks about the weaker bound $o(n)$. Theorem~\ref{main} gives
+$o(n)$ for all the finite exponents, including one. The
+logarithmic question for arbitrary normed targets remains open
+here. When $p>2$ and the target must be $\ell_p^m$,
+Naor and Ren \cite[Section~1.1]{NR} give examples requiring
+\[
+             m\gtrsim_{p,D}
+                    \left(\frac{\log n}{(\log\log n)^2}\right)^{p/2}
+\]
+at fixed distortion $D$. In Proposition~\ref{lower} below we reduce the exponent
+of $\log\log n$ inside the parentheses from two to one.
+There is still a gap between this and
+Theorem~\ref{main}. For $p=1$, Brinkman and Charikar \cite{BC}
+and Lee and Naor \cite{LN} give an obstruction of the form
+$n^{c/D^2}$, so fixed distortion cannot give subpolynomial
+dimension in $\ell_1$. See also Regev's entropy argument
+\cite[Theorem~1.1]{Reg}.
+
+Charikar and Sahai \cite{CS} and Lee, Mendel and Naor \cite{LMN}
+give obstructions when linearity is imposed. Earlier linear-size
+bounds at fixed accuracy for general finite sets at $p=1$ and
+$0<p<2$ include those of Newman and Rabinovich \cite{New} and
+Schechtman \cite{Sch}, respectively. For a bounded subset satisfying
+an incompressibility assumption, Eskenazis \cite[Theorem~2]{Esk}
+proves an additive estimate. The use of a change of measure
+and a bound on all coordinates at once is pertinent to our sampling
+step. Here we must bound each difference \emph{relative to its own
+length}, with no assumption on the ratio between the largest and
+smallest lengths.
+
+\subsection*{Route through the proof}
+
+We may work with real functions $f_1,\dots,f_n\in L_p(\mu)$.
+For complex inputs take the real part after a uniform phase
+rotation on a new probability factor, scaled by a constant so
+that the $p$th power integrates to the original $p$th power.
+We may restrict the original measure to the union of the supports
+of the functions, a sigma-finite space.
+
+For every point we find a nonnegative function $G_i$ with
+$\|G_i\|_p\le C_p B$ such that
+\[
+           |f_i(t)-f_j(t)|\le d_{ij}\big(G_i(t)+G_j(t)\big).
+\]
+A direct maximum over all partners can cost a power of $n$.
+Instead we estimate how well an unknown label can be distinguished
+from another by a sequence of Gaussian observations. The total
+information about the label is at most $\log n$. Above two, the
+signal in an observation is obtained from the input by a power
+map centered using the current probabilities of the labels.
+
+At a fixed coordinate $t$ extend the values on the set
+$G_i(t)\le e^u$ with Lipschitz bound $2e^u$. Once $e^u$ exceeds
+both bounds for a pair, the difference on that pair is exact.
+We average the changes of these extensions against a bump of
+width $w$ in $u$. Integration by parts produces a leading
+term with the correct norm and an error of norm $O_p(B/w)$.
+A cancellation of the linear term in the error gives the
+dependence on $\eps$ in Theorem~\ref{main}. A final change of
+measure and a common Poisson sample preserve the differences
+as actual differences of scalar functions on $M$.
+
+
+\section{Vertex majorants by adaptive Gaussian observations}
+\label{majorant-mazur}
+
+\begin{lem}\label{nl-mazur}
+Let $1\le p<\infty$ and let $f_1,\ldots,f_n$ be distinct real
+functions in $L_p(\mu)$, with $n\ge2$ and
+$d_{ij}=\|f_i-f_j\|_p$. There are nonnegative measurable functions
+$G_i$ such that
+\[
+  |f_i(t)-f_j(t)|\le d_{ij}(G_i(t)+G_j(t))\quad\text{a.e.},\qquad
+       \max_i\|G_i\|_p\le C_p(\log(2n))^{1/\min(p,2)} .
+\]
+\end{lem}
+
+\begin{proof}
+Put $L=\log(2n)$. We take successive Gaussian observations of an
+unknown index which initially has the uniform law on
+$\{1,\ldots,n\}$. After observing a given history with posterior
+probabilities $\pi_j$, we choose a common function $c$ and Hilbert
+space signals $h_j$ so that
+\begin{equation}\label{nl-sig}
+       \sum_j\pi_j h_j=0,\qquad
+                     \|f_i-c\|_p^p\le C_p\|h_i\|_2^2 .
+\end{equation}
+The choices are as follows.
+
+If $1\le p<2$, take fixed vectors $z_j$ in a finite-dimensional
+Hilbert space with $\|z_i-z_j\|_2^2=d_{ij}^p$.
+These exist by the negative type of the $p$th power of $L_p$
+distance. Explicitly,
+$|a-b|^p=c_p\int_{\R} |e^{iua}-e^{iub}|^2 |u|^{-1-p}\,du$
+by scaling, with a finite positive normalizing constant. Integrate
+over the original measure, subtract one base point to obtain
+square integrable functions, and use their real linear span.
+Set $\bar z=\sum_j\pi_j z_j$ and $h_i=z_i-\bar z$. Choose $c=f_k$
+where $k$ minimizes $\|z_k-\bar z\|_2$, breaking ties by the least
+index. Then $\|f_i-c\|_p^p=\|z_i-z_k\|_2^2\le4\|h_i\|_2^2$, and
+\begin{equation}\label{nl-phi-low}
+                 \|h_i-h_j\|_2^2=d_{ij}^p.
+\end{equation}
+
+For $2\le p<\infty$ first work with functions on a finite
+set of atoms of positive finite mass. Use the real Hilbert space with the same weights
+and the $L_2$ norm. For $\Phi(x)=\operatorname{sgn}(x)|x|^{p/2}$
+choose $c$ coordinate by coordinate so that
+$\sum_j\pi_j\Phi(f_j-c)=0$, and put $h_i=\Phi(f_i-c)$.
+This $c$ is unique and measurable, being the minimizer in
+each coordinate of the weighted sum of the $(1+p/2)$th powers
+of distances from the $f_j$. We have equality in the norm
+estimate of \eqref{nl-sig} with constant one. Also
+\begin{equation}\label{nl-phi}
+       \|h_i-h_j\|_2^2
+       \le C_p d_{ij}^2\big(\|f_i-c\|_p+d_{ij}\big)^{p-2}.
+\end{equation}
+This follows from the scalar mean value estimate and H\"older,
+with the case $p=2$ immediate.
+
+In both cases all possible signals have norm bounded by some
+finite $B_0>0$, since each coordinate of the second center lies
+between the extreme given values. Given the history and index $i$
+take the next observation to be
+\[
+                 \sqrt{\delta}\, h_i+g
+\]
+where $g$ is a fresh standard Gaussian in the Hilbert space.
+Use a fixed step $\delta>0$ with $\delta B_0^2\le1/2$.
+Write $P_i^m$ for the history law after $m$ observations under
+index $i$, and $P^m=n^{-1}\sum_j P_j^m$ for its mixture.
+Denote by $c_\ell$ the center after $\ell$ observations.
+
+We use relative entropy $D$ with natural logarithms. Thus $D(P\|Q)=\int\log(dP/dQ)\,dP$ when $P$ is
+absolutely continuous with respect to $Q$. For every $i,m$,
+\begin{equation}\label{nl-entropy}
+      \delta\sum_{\ell=0}^{m-1}
+            \mathbb E_i\|f_i-c_\ell\|_p^p
+                 \le C_pD(P_i^m\|P^m)\le C_p\log n.
+\end{equation}
+For the second inequality use $P^m\ge P_i^m/n$.
+For the first, at a fixed history let $Q_i$ be the Gaussian
+observation law, $Q=\sum_j\pi_j Q_j$ and $\Gamma$ the centered
+standard Gaussian. Then
+\[
+ D(Q_i\|Q)
+ =\tfrac12\delta\|h_i\|_2^2
+          -\mathbb E_{Q_i}\log(dQ/d\Gamma)
+ \ge\tfrac12\delta\|h_i\|_2^2
+          -\log\sum_j\pi_j e^{\delta\langle h_i,h_j\rangle}.
+\]
+This uses Jensen and the Gaussian exponential identity.
+The last logarithm is at most
+$\delta^2 B_0^2\|h_i\|_2^2/2$ by Hoeffding's lemma, since
+$\sum_j\pi_j h_j=0$. Now use the chain rule for relative entropy
+and \eqref{nl-sig}.
+
+
+For a fixed pair $i,j$, use the same centers at each history under
+both hypotheses, as required in the chain rule. With $d=d_{ij}$
+and $s=m\delta$, if $1\le p<2$ then \eqref{nl-phi-low} gives
+$D(P_i^m\|P_j^m)=sd^p/2$. For $2\le p<\infty$,
+\eqref{nl-phi} yields
+\begin{align*}
+ D(P_i^m\|P_j^m)
+   &\le C_p d^2\delta\sum_{\ell=0}^{m-1}
+                  \mathbb E_i\big[\|f_i-c_\ell\|_p^{p-2}
+                                     +d^{p-2}\big]\\
+   &\le C_p\left((sd^p)^{2/p}L^{1-2/p}+sd^p\right).
+\end{align*}
+The second estimate is H\"older with \eqref{nl-entropy},
+with zeroth powers interpreted as one. In either case, for
+\[
+        s\le T_{ij}=c_p d^{-p} L^{-(p-2)_+/2}
+\]
+the two history distributions overlap in mass at least $1/2$
+by Pinsker's inequality, if $c_p>0$ is small enough.
+
+Take $N$ large enough that $N\delta\ge\max_{i\ne j}T_{ij}$,
+and define $A_i(t)^p=\delta\sum_{\ell=0}^{N-1}
+                  \mathbb E_i |f_i(t)-c_\ell(t)|^p$.
+The overlap, applied to the two distances from the same
+$c_\ell(t)$ on the common part of the histories, gives
+\[
+   A_i(t)^p+A_j(t)^p
+          \ge 2^{-p} T_{ij}|f_i(t)-f_j(t)|^p.
+\]
+Indeed we may use each $\ell$ with $\ell\delta<T_{ij}$.
+Take $G_i=2c_p^{-1/p} L^{(p-2)_+/(2p)} A_i$.
+Equation \eqref{nl-entropy} then gives the asserted norm bound.
+
+Finally, for $p\ge2$ approximate the original finite tuple in $L_p$
+by simple functions on a common finite partition for each approximation.
+Ignore the atom on which all the simple functions vanish and
+extend all majorants to it by zero. Eventually all labels remain
+distinct.
+The resulting majorants have weakly convergent subsequences by
+reflexivity. Their limits retain the bounds by weak lower
+semicontinuity and the weak closedness of the positive cone,
+since the normalized absolute differences converge strongly.
+\end{proof}
+
+
+\section{Extending scalar functions at logarithmic scales}
+
+Let $E$ contain one orientation of each pair of distinct labels.
+For $e=(i,j)$ write $D_e a=(a_i-a_j)/d_{ij}$ for a list of scalars
+$a$. In particular $u_e(t)=D_e f(t)$ has $L_p(\mu)$ norm one.
+Write $r=\min(p,2)$. In the rest of the argument we only use
+that the $G_i$ satisfy Lemma~\ref{nl-mazur} with an upper bound
+$H\ge 1$ for their norms.
+
+\begin{lem}\label{bands}
+For every $w\ge1$ there is a finite measure space $(\Omega',\nu)$
+and a list of measurable real functions $F_i$ on it such that,
+writing $z_e=D_e F$, for each pair we have
+\begin{align}
+  \nu\{z_e\ne0\}&\le 2 H^p,\qquad
+                   \|z_e\|_\infty\le C_p e^w,\label{bandsupport}\\
+  \|z_e\|_p&\le1+C_p H/w,\label{bandupper}\\
+  \|z_e\|_p&\ge c_p\quad\text{if }w\ge C_p\log(2H),\label{bandlower}\\
+  \left|\|z_e\|_p^p-1\right|
+            &\le C_p (H/w)^r\quad\text{if }w\ge H.\label{bandsharp}
+\end{align}
+For $p=1$ the lower bound is one for every $w\ge1$.
+\end{lem}
+
+\begin{proof}
+Fix $t$ outside a common null set. For each real $v$ let
+$I_v=\{i:G_i(t)\le e^v\}$. Define, with value zero if $I_v$ is empty,
+\[
+           b_i(v,t)=\min_{k\in I_v}\{f_k(t)+2e^v d_{ik}\}.
+\]
+This is the scalar Lipschitz extension formula. In particular
+$b_i(v,t)=f_i(t)$ when $i\in I_v$, and
+$|D_e b(v,t)|\le 2e^v$ for every $e$. All functions are
+jointly measurable by finiteness of the list.
+
+Choose a nonnegative smooth function $\psi$ supported on $[0,1]$
+with $\|\psi\|_p=1$ and put
+\[
+  \Theta_s(v)=w^{-1/p}\psi((v-s)/w),\qquad
+  a_i(t,s)=-\int_{\R}\partial_v\Theta_s(v)\,b_i(v,t)\,dv,\qquad
+                      V_e(t,s)=D_e a(t,s).
+\]
+In each integral $s\le v\le s+w$. Hence
+\begin{equation}\label{bandlinfty}
+             |V_e(t,s)|\le C_p e^{s+w}.
+\end{equation}
+Fix $e=(i,j)$ and set $A=A_e(t)=\max(G_i(t),G_j(t))$.
+If $A=0$, $u_e=0$ and $D_e b(v,t)=0$ for every $v$, so this
+point contributes nothing. Otherwise put $a=\log A$. For
+$v\ge a$ we have $D_e b(v,t)=u_e(t)$, whence
+\begin{equation}\label{bandformula}
+       V_e(t,s)=\underbrace{\Theta_s(a)u_e(t)}_{U(t,s)}
+           \ \underbrace{-\int_{-\infty}^a
+           \partial_v\Theta_s(v)\,D_e b(v,t)\,dv}_{R(t,s)}.
+\end{equation}
+Here $V_e=U+R$ and both terms vanish for $s>a$.
+Put $U=R=0$ when $A=0$. Since $\|\Theta_{\cdot}(a)\|_p=1$
+and $\|\partial_v\Theta_{\cdot}(v)\|_p=\|\psi'\|_p/w$, we obtain
+\[
+ \|U\|_{L_p(\mu\,ds)}=1,\qquad
+ \|R(t,\cdot)\|_p\le C_p A/w,\qquad
+                   \|R\|_{L_p(\mu\,ds)}\le C_p H/w.
+\]
+We used $\int A^p\,d\mu\le2H^p$.
+
+Set $d\nu(t,s)=e^{ps}d\mu(t)\,ds$ and $F_i(t,s)=e^{-s}a_i(t,s)$.
+The union over pairs of the sets $s\le\log A_e(t)$ with $A_e(t)>0$
+has finite $\nu$-measure, since the measure for a single pair
+is at most $2H^p/p$. Restrict to this union. The norms of $z_e$
+in $L_p(\nu)$ are exactly those of $V_e$ in $L_p(\mu\,ds)$.
+This proves \eqref{bandsupport} and \eqref{bandupper}.
+
+To see \eqref{bandlower}, first integrate \eqref{bandformula} in
+$s$ at fixed $t$. The integral of $R$ vanishes since
+$\int\partial_v\Theta_s(v)\,ds=0$. Fubini applies by the
+bound $2e^v$ on the half-line $v\le a$. Therefore
+\[
+            \int_{\R} V_e(t,s)\,ds=w^{1-1/p}\|\psi\|_1 u_e(t).
+\]
+This gives the assertion at $p=1$ immediately. For $p>1$,
+the integral of $|V_e(t,s)|$ over $s<a-2w$ is at most
+$C_p e^{-w}A$ by \eqref{bandlinfty}. Its $L_p(\mu)$ norm
+is at most $C_p e^{-w} H$. When $w\ge C_p\log(2H)$ this is at
+most half of $w^{1-1/p}\|\psi\|_1$. Thus the remaining integral on
+$[a-2w,a]$ has $L_p(\mu)$ norm at least half the latter quantity.
+Apply H\"older on the interval of length $2w$ to obtain
+\eqref{bandlower}.
+
+It remains to show \eqref{bandsharp} for $p>1$. We have
+\[
+ \left|\int_{\R}\Theta_s(a)^{p-1}\partial_v\Theta_s(v)\,ds\right|
+       \le C_p |v-a|/w^2 .
+\]
+Indeed at $v=a$ the integral is zero by integration of
+$\psi^{p-1}\psi'$, and its derivative in $v$ is at most $C_p/w^2$
+in absolute value. Thus
+\[
+ \left|\int |U|^{p-2}U R\,ds\right|
+   \le \frac{C_p |u_e(t)|^{p-1}}{w^2}
+                   \int_{-\infty}^a(a-v)e^v\,dv
+   = \frac{C_p |u_e(t)|^{p-1} A}{w^2}.
+\]
+The integrand is defined as zero at $U=0$. Now use the scalar
+inequality
+\[
+ \big||U+R|^p-|U|^p-p|U|^{p-2}UR\big|
+           \le C_p |R|^r (|U|+|R|)^{p-r}.
+\]
+For $p\ge2$ it follows by two integrations and for $1<p<2$ by
+the $(p-1)$-H\"older continuity of the first derivative.
+Integrating and using H\"older bounds the total error by
+$C_p H/w^2+C_p(H/w)^r(1+C_p H/w)^{p-r}$.
+For $w\ge H\ge1$ this gives \eqref{bandsharp}. At $p=1$
+use the two direct bounds.
+\end{proof}
+
+
+\section{Sampling the differences together}
+
+We record the last step separately. Its purpose is to control the
+number of output coordinates independently of the total mass of
+the measure space. Only the measure of each difference support
+enters the bound.
+
+\begin{lem}\label{sample}
+Let $1\le p<\infty$ and let $F_1,\ldots,F_n$ be real measurable
+functions on a finite measure space $(\Omega',\nu)$. Suppose
+$z_e=D_eF$ satisfies
+\[
+           \|z_e\|_p\ge c_p,\qquad
+       \nu\{z_e\ne0\}\le S,\qquad
+                 \|z_e\|_\infty\le A
+\]
+for all pairs, with $S,A\ge1$. For $0<\eta<1/2$ there exist
+$y_i\in\ell_p^m$ such that
+\[
+  \left|\|D_e y\|_p^p-\|z_e\|_p^p\right|\le\eta\|z_e\|_p^p,
+  \qquad
+  m\le C_p\eta^{-3} S A^p\big(\log(2n/\eta)\big)^{p+1}.
+\]
+\end{lem}
+
+\begin{proof}
+Choose $\beta=c_p'\eta/S$ with a sufficiently small constant.
+Use a common Poisson sample $\Pi$ of intensity $\beta\nu$.
+Equivalently, take a Poisson number of draws of mean
+$\beta\nu(\Omega')$ with common law $\nu/\nu(\Omega')$,
+independent given the count. Write $N_e$ for the number of draws
+in $\{z_e\ne0\}$, with mean $\lambda_e\le c_p'\eta$.
+Set $J=\lceil C\log(2n/\eta)\rceil$. Form the random scalar list
+\[
+        Y_i=\mathbf1_{\{\max_e N_e\le J\}}\,
+                 \beta^{-1/p}\sum_{\omega\in\Pi}F_i(\omega).
+\]
+The same indicator multiplies the whole list. In particular
+$|D_eY|^p\le \beta^{-1} J^p A^p$.
+
+Before imposing the indicator, the event $N_e=1$ contributes
+$e^{-\lambda_e}\|z_e\|_p^p$ to the expected $p$th power of
+the normalized difference. Given the unique point in this
+support, the process off the support is independent with its
+original intensity there. The probability of a violation of the
+indicator is at most $n^2\Pr\{\operatorname{Poisson}(1)\ge J\}$,
+since the unique point adds at most one to each count. This
+is at most $\eta/10$ by the exponential moment bound and
+the choice of $C$. Thus the indicator preserves the required
+lower estimate. For the upper estimate, condition on $N_e$.
+Even without the indicator the contribution from $N_e\ge2$ is
+at most
+\[
+       \frac{\EE[N_e^p\mathbf1_{\{N_e\ge2\}}]}{\lambda_e}
+                        \|z_e\|_p^p
+              \le C_p\lambda_e\|z_e\|_p^p
+\]
+by convexity and the Poisson formula. Hence the expected $p$th
+power is within relative error $\eta/3$ of $\|z_e\|_p^p$.
+
+Take $m$ independent copies of the entire list and multiply
+the resulting coordinate vectors by $m^{-1/p}$. The summands
+before division by $m$ have uniformly positive means and are
+bounded by $\beta^{-1} J^p A^p$. The multiplicative Chernoff
+bound for bounded nonnegative variables gives relative error
+at most $\eta/3$ from each mean simultaneously with positive
+probability if $m\ge C_p\eta^{-2}\beta^{-1}J^p A^p\log(2n)$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $H=C_p B$ as supplied by Lemma~\ref{nl-mazur}. For (i)
+use $w=C_p' H/\eps^{1/r}$ in Lemma~\ref{bands} so that
+$\big|\|z_e\|_p^p-1\big|\le\eps/8$. Apply Lemma~\ref{sample} with
+$\eta=\eps/8$, $S=2H^p$ and $A=C_p e^w$. The distortion is at
+most $((1+\eps/8)/(1-\eps/8))^{2/p}\le1+\eps$.
+All polynomial factors in $H$, $1/\eps$ and $\log(2n)$ can
+be absorbed in $\exp(C_p w)$.
+
+For (ii) use $w=C_p'\log(2H)+H/K$ so the normalized norms
+are between $c_p$ and $C_p K$. Use $\eta=1/4$.
+Now the dimension is bounded by a fixed power of $\log(2n)$
+times $C_p\exp(C_p B/K)$, as claimed.
+\end{proof}
+
+\section{Lower bounds and scope}
+
+\subsection*{The cost of vertex majorants}
+
+The use of individual pointwise bounds in Lemma~\ref{nl-mazur}
+costs a factor growing with $n$. On the vertices of the
+$d$-dimensional Hamming cube with their coordinate representation
+in $\ell_p^d$, for each vertex $x$ and coordinate $j$ the pair
+$x,x^{(j)}$ obtained by flipping bit $j$ forces
+$G_x(j)+G_{x^{(j)}}(j)\ge1$. Thus
+$\max_x\|G_x\|_p\ge d^{1/p}/2$ by averaging. This proves sharpness
+of that lemma for $1\le p\le2$. The example is itself already
+logarithmic in dimension. It illustrates the gap between the
+optimal value of an intermediate bound for a given representation
+and the dimension required by a metric.
+
+Above two, there is also a lower bound of order
+$\sqrt{\log n/\log\log n}$ for Lemma~\ref{nl-mazur}. Here is the
+argument for $d\ge 3$. For $x,t$ on the Euclidean unit sphere in
+$\R^d$ with normalized surface measure $\sigma$, take
+\[
+             f_x(t)=\sqrt d\,\langle x,t\rangle.
+\]
+We have $\|f_x-f_y\|_{L_p(\sigma)}\le C_p |x-y|_2$.
+Indeed, writing a standard Gaussian vector as the product of its
+length and an independent uniform direction gives the moment bound
+by Jensen's inequality for the $p/2$ power of the squared length.
+Let $P$ round to the nearest point of a $1/(10\sqrt d)$-net
+$\mathcal N$ in this sphere. We can take
+$|\mathcal N|\le(1+20\sqrt d)^d$ by packing, with ties in $P$
+broken by a fixed order.
+
+For fixed $t$ let $y=x-2\langle x,t\rangle t$ be the reflection of
+$x$ and let $x$ be uniform. On the event
+$\sqrt d\,|\langle x,t\rangle|\ge 1/2$ one has
+$|x-y|_2\ge 1/\sqrt d$. The event has probability bounded below by
+an absolute constant by the second and fourth moments and
+Paley--Zygmund. Rounding perturbs the difference by at most
+$1/(5\sqrt d)$, so on this event
+\[
+  \frac{|f_{Px}(t)-f_{Py}(t)|}
+       {\|f_{Px}-f_{Py}\|_p}\ge c_p\sqrt d .
+\]
+The two rounded labels have the same marginal law for each $t$.
+For any majorants of these net functions we may therefore average
+their $p$th powers over both $x$ and $t$ to obtain
+\[
+  \max_{z\in\mathcal N}\|G_z\|_p^p
+          \ge\int\!\!\int G_{Px}(t)^p\,d\sigma(x)\,d\sigma(t)
+          \ge c_p d^{p/2}.
+\]
+Take $d$ of order $\log n/\log\log n$ with a small constant and,
+if necessary, add extra labels. This argument concerns majorants
+of the given representation. The underlying net metric itself is
+Euclidean up to a common factor.
+
+
+\subsection*{A lower bound for coordinate targets}
+
+A related argument improves the logarithmic factor in the
+lower bound \cite[(1), (2)]{NR}. The example and the concentration
+estimate are those of Naor and Ren. We integrate the tail in
+\cite[(5)]{NR} coordinate by coordinate.
+
+\begin{prop}\label{lower}
+Let $0<\theta\le 1$, $p\ge1$, $d\ge4$ and let $\mathcal N$ be a
+$1/\sqrt d$-net on the Euclidean unit sphere in $\R^d$. If
+$(\mathcal N,|\cdot|_2^\theta)$ embeds in $\ell_p^m$ with distortion
+$D$, then
+\[
+              m\ \ge\ \frac{1}{(C D)^p}
+                    \left(\frac{d}{1+p\theta}\right)^{p\theta/2}.
+\]
+In particular the exponent of $d$ in the upper bound of
+\cite[Theorem~1]{NR} is attained when $p\theta\ge2$ and $p,\theta,D$
+are fixed.
+\end{prop}
+
+\begin{proof}
+Normalize the embedding $T$ to be noncontracting. Round $x$ and
+$-x$ to $Px,P(-x)$ in the net. Their Euclidean distance is at least
+$2-2/\sqrt d\ge1$. Extend each real coordinate of $T$ to a
+function $g$ on the whole sphere with H\"older exponent $\theta$
+and constant $D$ by the scalar extension formula for the
+snowflaked metric. The spherical concentration inequality about
+a median $a$ gives
+\[
+          \sigma\{|g-a|>D u^\theta\}\le C e^{-cdu^2}
+                   \qquad(u>0).
+\]
+Integration gives
+$\|g-a\|_{L_p(\sigma)}\le CD((1+p\theta)/d)^{\theta/2}$,
+using the $p$th root of $\Gamma(1+p\theta/2)$.
+The error from rounding is at most $D d^{-\theta/2}$ pointwise.
+By the triangle inequality and symmetry,
+\[
+  \left(\int|g(Px)-g(P(-x))|^p\,d\sigma(x)\right)^{1/p}
+             \le C D ((1+p\theta)/d)^{\theta/2}.
+\]
+For complex coordinates apply the same bound to both parts.
+Sum the $p$th powers over the coordinates. The left side after
+summation is at least one.
+\end{proof}
+
+Taking $\theta=1$ and $d$ as in the previous example gives
+\[
+               m\ge c_{p,D}
+                  \left(\frac{\log n}{\log\log n}\right)^{p/2}
+\]
+for some $n$-point subsets of $L_p$, for all large $n$. The net
+has an isometric realization in $L_p$ by the spherical functions
+above after rescaling. If a realization in the sequence space
+$\ell_p$ is desired, apply Carath\'eodory's theorem to the
+continuous vector of all pairwise $p$th powers on the sphere and
+its integral. The resulting finite weighted average is realized
+by scaling each retained coordinate by the $p$th root of its
+weight. As in \cite{NR}, this lower bound concerns coordinate
+targets. It would fail for arbitrary $m$-dimensional subspaces
+of $L_p$ since the example lies in a Euclidean subspace.
+
+
+\subsection*{Open estimates}
+
+At $p=1$ the dependence on distortion in the dimension exponent
+lies between $c/D^2$ and $C/D$ at large fixed $D$. Closing this
+gap is a separate issue.
+
+Theorem~\ref{main}(i) permits full relative precision on arbitrarily
+small distances. A separate question is whether for $1<p<2$ one
+can reach $O_{p,\eps}(\log n)$ coordinates with this precision,
+or even $O_p(\log n)$ at some fixed distortion. The proof here
+does not settle those bounds.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BC} B.~Brinkman and M.~Charikar, \emph{On the impossibility
+of dimension reduction in $\ell_1$}, J.~ACM \textbf{52} (2005), 766--788.
+
+\bibitem{CS} M.~Charikar and A.~Sahai, \emph{Dimension reduction
+in the $\ell_1$ norm}, FOCS (2002), 251--260.
+
+\bibitem{Esk} A.~Eskenazis,
+\href{https://arxiv.org/abs/2109.06602}
+{\emph{$\epsilon$-isometric dimension reduction for incompressible
+subsets of $\ell_p$}}, Discrete Comput.\ Geom.,
+\href{https://doi.org/10.1007/s00454-023-00587-w}{doi:10.1007/s00454-023-00587-w}.
+We use the numbering of the arXiv text.
+
+\bibitem{JL} W.~B.~Johnson and J.~Lindenstrauss,
+\emph{Extensions of Lipschitz mappings into a Hilbert space},
+Contemp.\ Math.\ \textbf{26} (1984), 189--206.
+
+\bibitem{LMN} J.~R.~Lee, M.~Mendel and A.~Naor,
+\emph{Metric structures in $L_1$\textup{:} dimension, snowflakes,
+and average distortion},
+European J.\ Combin.\ \textbf{26} (2005), 1180--1190.
+
+\bibitem{LN} J.~R.~Lee and A.~Naor,
+\emph{Embedding the diamond graph in $L_p$ and dimension reduction
+in $L_1$}, Geom.\ Funct.\ Anal.\ \textbf{14} (2004), 745--747.
+
+\bibitem{Naor} A.~Naor,
+\href{https://arxiv.org/abs/1809.02376}{\emph{Metric dimension
+reduction\textup{:} a snapshot of the Ribe program}},
+Proceedings of the ICM, Rio de Janeiro 2018, Vol.~I, 759--837.
+
+\bibitem{NR} A.~Naor and K.~Ren,
+\href{https://arxiv.org/abs/2609.01079v1}
+{\emph{A threshold phenomenon for embeddings of Euclidean snowflakes
+and impossibility of dimension reduction}}, preprint, 2026.
+
+\bibitem{New} I.~Newman and Y.~Rabinovich,
+\href{https://arxiv.org/abs/1002.3541v3}
+{\emph{Finite volume spaces and sparsification}}.
+
+\bibitem{Reg} O.~Regev,
+\href{https://arxiv.org/abs/1108.1283v3}{\emph{Entropy-based
+bounds on dimension reduction in $L_1$}}.
+
+\bibitem{Sch} G.~Schechtman,
+\href{https://arxiv.org/abs/1110.2148v1}
+{\emph{Dimension reduction in $L_p$, $0<p<2$}}.
+\end{thebibliography}
+\end{document}

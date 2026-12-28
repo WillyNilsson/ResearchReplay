@@ -14,6 +14,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | When does small scalar spectral norm force small vector-valued spectral norm on regular graphs? | [The majorant criterion and all pairs of rates](embeddings/papers/graphgap.pdf) |
 | Can every curved norm be replaced by a fully curved one? | [Renorming and the sphere criterion](embeddings/papers/curved.pdf) |
 | Does uniform curvature imply a power bound? | [Pisier’s question and all possible rates of decay](embeddings/papers/moduli.pdf) |
+| Can a nonlinear map preserve all distances in $L_p$ within $1+\epsilon$ in fewer than every fixed power of the number of points, for $1<p<\infty$? | [Subpolynomial metric dimension reduction](embeddings/papers/metric.pdf) |
 | Can a linear map preserve any $n$ points of $L_1$ in a quarter as many coordinates? | [The linear dimension reduction profile](embeddings/papers/profile.pdf) |
 | How many coordinates must be sampled to preserve all pairwise distances? | [Sharp sampling bounds for sums of metric powers](embeddings/papers/sampler.pdf) |
 | Can a nearly Euclidean block basis be longer than the last coordinate of its first vector? | [Gowers’s question and sharp support bounds](embeddings/papers/gowers.pdf) |
