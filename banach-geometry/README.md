@@ -10,6 +10,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | What changes if every target norm uses counting measure? | [Collapse at arbitrary finite depth](embeddings/papers/levels.pdf) |
 | Can cotype two coexist with coarse universality? | [Optimal compression and exact universality](embeddings/papers/endpoint.pdf) |
 | Does the linear Kwapień–Schütt inequality imply its metric version? | [Six-page counterexample](embeddings/papers/ks.pdf) and [logarithmic strengthening](embeddings/papers/kslog.pdf) |
+| What is the sharp graph rate on the Pisier–Xu spaces? | [The two indices and the two logarithmic cases](embeddings/papers/px.pdf) |
 | When does small scalar spectral norm force small vector-valued spectral norm on regular graphs? | [The majorant criterion and all pairs of rates](embeddings/papers/graphgap.pdf) |
 | Can every curved norm be replaced by a fully curved one? | [Renorming and the sphere criterion](embeddings/papers/curved.pdf) |
 | Does uniform curvature imply a power bound? | [Pisier’s question and all possible rates of decay](embeddings/papers/moduli.pdf) |
