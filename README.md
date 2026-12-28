@@ -2,9 +2,11 @@
 
 **[Open problems and related results](open-problems/)** · [Public version history and private working dates](open-problems/HISTORY.md)
 
-**[Mixed norms and metric embeddings](banach-geometry/embeddings/)** · [Ordered exponents](banach-geometry/embeddings/papers/patterns.pdf) · [Radial bounds](banach-geometry/embeddings/papers/corners.pdf) · [Cotype and universality](banach-geometry/embeddings/papers/endpoint.pdf)
+**[Banach geometry and finite Ramsey theory](banach-geometry/embeddings/)** · [Mixed-norm classification](banach-geometry/embeddings/papers/patterns.pdf) · [Sharp bounds for mixed Lebesgue targets](banach-geometry/embeddings/papers/suffix.pdf) · [Finite-depth sequence targets](banach-geometry/embeddings/papers/levels.pdf)
 
-**[Six follow-up drafts in nonlinear Banach geometry](banach-geometry/)** · [Mixed norms](banach-geometry/papers/mixed.pdf) · [Uniform and coarse universality](banach-geometry/papers/universality.pdf) · [Net distance zero](banach-geometry/papers/nets.pdf)
+[Linear and metric KS inequalities](banach-geometry/embeddings/papers/ks.pdf) · [Cotype and universality](banach-geometry/embeddings/papers/endpoint.pdf) · [Lipschitz surjections](banach-geometry/embeddings/papers/simplex.pdf) · [Density Ramsey theorem](banach-geometry/embeddings/papers/lines.pdf) · [Monochromatic or rainbow](banach-geometry/embeddings/papers/canonical.pdf)
+
+[Six earlier nonlinear geometry drafts](banach-geometry/) · [Uniform and coarse universality](banach-geometry/papers/universality.pdf) · [Net distance zero](banach-geometry/papers/nets.pdf)
 
 These are AI-assisted research drafts for independent review. **We make no claim of priority for any result.** Literature searches are incomplete. Each project distinguishes formal proofs from written arguments and finite checks.
 

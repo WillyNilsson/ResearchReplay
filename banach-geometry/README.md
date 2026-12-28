@@ -1,6 +1,17 @@
 # Nonlinear Banach geometry
 
-The [28 December embedding manuscripts](embeddings/) extend the mixed-norm results, including the case of two-level targets. They also cover compression at cotype two and strict snowflakes of Lebesgue spaces.
+## [Newer manuscripts and reading guide](embeddings/)
+
+The newer papers give a classification for arbitrary finite iterations of Lebesgue norms, bounds for sequence targets, and results on metric universality and Ramsey theory. They include PDF and LaTeX files with [separate reproduction instructions](embeddings/#reproducing-the-manuscripts). All are AI-assisted working drafts for independent review. There is no claim of priority.
+
+| Question | Where to start |
+|---|---|
+| When can a map preserve small or large distances in a mixed norm? | [Ordered exponent test](embeddings/papers/patterns.pdf) and [full distance bounds](embeddings/papers/suffix.pdf) |
+| What changes if every target norm uses counting measure? | [Collapse at arbitrary finite depth](embeddings/papers/levels.pdf) |
+| Can cotype two coexist with coarse universality? | [Optimal compression and exact universality](embeddings/papers/endpoint.pdf) |
+| Does the linear Kwapień–Schütt inequality imply its metric version? | [Six-page counterexample](embeddings/papers/ks.pdf) and [logarithmic strengthening](embeddings/papers/kslog.pdf) |
+| How much can one Lipschitz map attain on every copy of a simplex? | [Sharp surjections and stability](embeddings/papers/simplex.pdf) |
+| Which finite distances are forced by color or density? | [Metric powers](embeddings/papers/shuffle.pdf), [spheres](embeddings/papers/canonical.pdf) and [mixed norms](embeddings/papers/lines.pdf) |
 
 ## Drafts of 27 December 2026
 
