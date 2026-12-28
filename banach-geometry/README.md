@@ -10,6 +10,7 @@ The newer papers give a classification for arbitrary finite iterations of Lebesg
 | What changes if every target norm uses counting measure? | [Collapse at arbitrary finite depth](embeddings/papers/levels.pdf) |
 | Can cotype two coexist with coarse universality? | [Optimal compression and exact universality](embeddings/papers/endpoint.pdf) |
 | Does the linear Kwapień–Schütt inequality imply its metric version? | [Six-page counterexample](embeddings/papers/ks.pdf) and [logarithmic strengthening](embeddings/papers/kslog.pdf) |
+| Does uniform curvature imply a power bound? | [Pisier’s question and all possible rates of decay](embeddings/papers/moduli.pdf) |
 | How many blocks suffice to witness arbitrary distortion in Hilbert space? | [The first Schreier family and all $\ell_p$ for $1<p<\infty$](embeddings/papers/schreier.pdf) |
 | Is every uniformly convex Banach lattice arbitrarily distortable? | [Maurey’s question and subquotients](embeddings/papers/distortion.pdf) |
 | Does the sphere of every uniformly curved space embed uniformly into Hilbert space? | [Uniform embeddings and operator estimates](embeddings/papers/curvature.pdf) |
