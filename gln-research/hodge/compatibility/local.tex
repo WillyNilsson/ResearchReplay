@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Local comparison for smooth proper cohomology in mixed characteristic},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Local comparison in mixed characteristic}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Qb}{\overline{\Q}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fss}{\mathrm{F\text{-}ss}}
+\newcommand{\Dpst}{D_{\mathrm{pst}}}
+\newcommand{\WK}{W_K}
+\newcommand{\trdoc}{https://github.com/WillyNilsson/ResearchReplay/blob/8d22624d201bfa04d6145fec9d5ff2d5d191b632/gln-research/hodge/semisimplicity/transfer.pdf}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Local comparison for smooth proper\\[2pt]
+cohomology in mixed characteristic\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+Local compatibility across primes for all smooth proper varieties over finite extensions of $\Q_p$ is equivalent to the test on varieties over number fields at their finite places. The reduction works before or after Frobenius semisimplification and includes the coefficient prime $p$. It preserves a finite diagram of maps and correspondences. The key is to approximate all the realizations being compared by \emph{one} number-field fiber, retaining the whole monodromy operator. A second argument uses one auxiliary prime to obtain uniformity over all finite local extensions and all coefficient primes on a single neighborhood. We give conditional applications to Fontaine's conjectures, to Shimizu's potentially good reduction locus, and to traces with algebraic correspondences. The number-field hypotheses and their proposed sources in the public \texttt{constantterm/gln} archive are stated separately.
+\end{abstract}
+
+\section{The comparison test}
+
+Let $K$ be a finite extension of $\Q_p$ with residue cardinality $q$. For $X/K$ smooth and proper and $i\ge0$, let
+\[
+ V_\ell^i(X)=H^i_{\et}(X_{\bar K},\Q_\ell),
+ \qquad D_\ell^i(X)=(r_\ell,N_\ell)=\WD_K(V_\ell^i(X)).
+\]
+We use the usual unfiltered construction, Grothendieck's for $\ell\ne p$ and Fontaine's via $\Dpst$ for $\ell=p$. We extend scalars to $\Qb_\ell$ when comparing classes. The Weil action has finite inertia and $r(\Phi) N r(\Phi)^{-1}=q^{-1}N$ for a geometric Frobenius lift $\Phi$. A fixed convention for tame parameters and monodromy is understood throughout. Under finite extensions we use the corresponding restriction of the pair, with the conventional rescaling of $N$ if parameters are renormalized. Write $M$ for the monodromy filtration centered at zero.
+
+In the sense of Fontaine \cite[\S\S2.4.1--2]{Fon}, \emph{compatibility} means that after embeddings in any common algebraically closed overfield, the pairs become isomorphic, including under conjugation by automorphisms fixing $\Q$. It is a statement about the isomorphism class. It does not assert a simultaneous matrix model over $\Q$. We call the comparison of the pairs $D^{\Fss}$ \emph{weak compatibility}. Frobenius semisimplification retains $N$. Equivalently, for every $w\in W_K$ and $j\in\mathbb Z$,
+\begin{equation}\label{eq:trace}
+ \Tr\big(r_\ell(w)\mid \gr_j^M D_\ell^i(X)\big)\in\Q
+ \quad\text{is independent of }\ell .
+\end{equation}
+This equivalence is Deligne's criterion \cite[Proposition 8.9]{Del}, see \cite[Lemma 3.7]{CL}.
+
+The distinction between the two comparisons is already visible for the trivial inertia action with $N=0$. A nontrivial unipotent Jordan block of size two for Frobenius and two copies of the trivial representation give the same traces on all graded pieces. They have different original Weil actions.
+
+\newpage
+\begin{theorem}\label{t:main}
+Fix $p$. For either choice of comparison, weak or ordinary, the following statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The comparison holds in all degrees for every smooth proper $X/K$ and every finite $K/\Q_p$.
+\item It holds for every smooth proper $Y/F$ over a number field, evaluated over $F_v$ at each $v\mid p$.
+\end{enumerate}
+The equivalence also holds with the requirement of one comparison isomorphism for each object in a finite diagram, compatible with the specified pullbacks, products, traces and algebraic correspondences. One uses the same diagram requirement on both sides.
+\end{theorem}
+
+For the diagram version take finitely many smooth proper varieties, their cohomology in finitely many degrees and the indicated operations with all necessary Tate twists. Identify the Tate lines using fixed bases. One can include products of the varieties, their K\"unneth maps, the unit, and classes of specified algebraic cycles with rational coefficients. Isomorphisms are required to respect these tensors. This version is a reduction. The weaker arithmetic inputs below do not supply such simultaneous tensor comparisons in general.
+
+\paragraph{Consequences of explicit inputs.}
+We isolate three classical statements over number fields. All concern smooth proper cohomology in individual degrees. We need them only at the indicated places. An identification of a coefficient closure with $\C$ is an abstract field isomorphism.
+
+\begin{description}[leftmargin=13mm,style=multiline]
+\item[(W)] For each $Y/F,i,v$ in (ii), the $D_\ell^i(Y_{F_v})^{\Fss}$ give one complex isomorphism class under \emph{all} identifications $\Qb_\ell\simeq\C$, including for $\ell=p$.
+\item[(S)] For the odd-dimensional double covers with full symplectic similitude group in \cite[Theorem 1(iii)]{Tr}, the actual local Weil Frobenius in middle degree is semisimple at strictly semistable places over $p$, for the coefficient prime in question.
+\item[(P)] The comparison in (W) holds also on the image of a cohomological idempotent defined by a degree-zero algebraic correspondence with coefficients in a number field $E$. Fix $E\hookrightarrow\C$ and compare under all compatible choices of coefficient embeddings. We require this for projectors idempotent on the chosen degree in every realization.
+\end{description}
+
+For statements concerning all coefficient primes take (S) at every $\ell$. By the double-cover reduction \cite[Theorem 1 and proof of Corollary 9]{Tr}, (S) implies semisimplicity of actual local Weil Frobenius for every smooth proper $X/K$, including at $\ell=p$. The broader Hypothesis 8 there suffices for (S).
+
+\begin{corollary}\label{c:fontaine}
+Assume \textup{(W)}. Then \eqref{eq:trace} holds for all the $X/K$ in Theorem \ref{t:main}. Under \textup{(S)} the Weil actions are Frobenius semisimple. Under both inputs the original pairs are compatible.
+\end{corollary}
+
+These are precisely the conclusions of Fontaine \cite[\S\S2.4.3--5, pp.~342--343]{Fon} for finite extensions of $\Q_p$, with their respective hypotheses. In the notation of \cite[Conjecture 3.8]{CL} they give the corresponding assertions for $H^i$ and $H_c^i$ in the smooth proper mixed-characteristic local case. We are not addressing infinite residue fields or general open or singular local varieties.
+
+\section{Common transport of the selected primes}
+
+\begin{lemma}\label{l:joint}
+Let finitely many smooth proper families over a smooth $K$-variety $S$ be given, with a finite diagram of relative cohomological operations as in Theorem \ref{t:main}. Let $x\in S(K)$. For every finite list of primes there is an admissible neighborhood $U$ of $x$ on which the following holds for all finite $L/K$ and $y\in U(L)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At each listed $\ell\ne p$ the rational Galois representations of the fibers at $y$ and $x_L$ are isomorphic over $L$.
+\item If $p$ is listed, the unfiltered $\Dpst$ modules of these fibers are isomorphic, with $\varphi,N,G_L$.
+\end{enumerate}
+The isomorphisms can be taken simultaneously in all degrees and to respect the diagram.
+\end{lemma}
+
+\begin{proof}
+Shrink to a small affinoid around $x$. For $\ell\ne p$ the rational relative cohomologies are lisse by smooth proper base change. View these systems analytically by restricting their finite \'etale covers, using a stable $\mathbb Z_\ell$-lattice, which exists by compactness of the image. Apply Kisin \cite[Corollary 4.10 and Proposition 5.2(2)]{Kis} with closed subspace $\{x\}$ and retraction the structure map. In characteristic zero the decency condition is automatic. After shrinking, the representation of $\pi_1(U,\bar x)$ factors through $G_K$ by the structure map, with the original representation at $x$. For a direct sum of the finitely many systems this gives a single identification with pullbacks of their fibers. This identification respects relative tensor maps, as these are already determined by their values at $\bar x$ on a connected neighborhood. Evaluation at $y$ gives (a). We apply this result separately at each of the finitely many primes.
+
+At $p$, first work on a small closed polydisc on which each Gauss--Manin connection has a full basis of horizontal sections. Such a polydisc exists by \cite[Theorem 9.7]{Shi}, using local \'etale coordinates at $x$. Apply Betts--Stix \cite[Theorem 3.3]{BS}. This identifies the unfiltered $\Dpst$ modules at the two points by the unique map inducing horizontal transport after de Rham comparison. The same horizontal bases work after scalar extension to $L$. Apply the theorem to the base-changed family and the two $L$-points. Every finite extension of $\Q_p$ is a completion of a number field, as recalled below.
+
+For clarity, the identifications are compatible with pullbacks, products, K\"unneth decompositions and trace pairings. These operations are horizontal in relative de Rham cohomology. For the trace one can also use its duality with the unit in degree zero on each component. Under the comparison of \cite[Propositions 3.19--3.20]{BS} they correspond to the \'etale operations. The trace uses the same fixed Tate-line comparison on both fibers, and geometrically disconnected fibers can be checked after splitting their components. The squares therefore commute after a faithful scalar extension and hence before it. This proves compatibility with proper pushforwards between smooth proper fibers by adjunction. Alternatively, the functorial evaluation on horizontal periods is given in \cite[Theorem 3.22, Lemma 3.25 and Corollary 3.26]{BS}. Algebraic correspondences presented by the smooth diagrams below use only those operations. Intersect the finitely many neighborhoods and take a smaller connected disc. Only the unfiltered module is transported at $p$.
+\end{proof}
+
+Here and below relative correspondences in a family are given by fixed finite diagrams of smooth proper families and maps, using pullback and trace. For cycles on a single smooth proper fiber this presentation costs no generality. Resolve each integral component of the cycle on a product in characteristic zero \cite{Hir}. The projections from the resolution give a roof
+\[
+ X_1 \xleftarrow{\ a\ } Z \xrightarrow{\ b\ } X_2
+\]
+with $Z$ smooth proper. By the projection formula the action is $b_*a^*$ with the appropriate degree and twist. This works also for a cycle class viewed as a map from a Tate line.
+
+\begin{lemma}\label{l:spread}
+A finite diagram over $K$ as above and a finite list of primes can be realized by a single diagram over a number field $F\subset K$ with $F_v=K$ in the following sense. In each listed realization there is an isomorphism as in Lemma \ref{l:joint} between the original and the completed diagram.
+\end{lemma}
+
+\begin{proof}
+First present cycles by roofs. By finite presentation spread the varieties and all maps over a finitely generated $\Q$-subalgebra of $K$. After shrinking its spectrum, the base $S$ is smooth integral affine over $\Q$ and the families are smooth proper of the desired relative dimensions. The given $K$-point $x$ lands over the generic point and survives the shrinking. Apply Lemma \ref{l:joint} over $S_K$.
+
+Choose a number field $k_0\subset K$ dense in $K$. Indeed, approximate the minimal polynomial over $\Q_p$ of a primitive generator by a monic polynomial over $\Q$, and take a nearby root in $K$ by Hensel's lemma. By Krasner's lemma this root generates $K$ over $\Q_p$. The number field it generates over $\Q$ is dense. At $x$ choose an \'etale chart to affine space defined on a Zariski open of $S$. The local analytic inverse carries sufficiently close tuples in $k_0$ to points $y$ in the common neighborhood of Lemma \ref{l:joint}. Such a point is algebraic over $k_0$ because the \'etale fiber is of finite type and dimension zero. Adjoin its coordinates to $k_0$ inside $K$. The resulting number field $F$ has the required completion since it contains $k_0$. Specializing at $y$ gives one diagram for the whole list.
+\end{proof}
+
+\paragraph{Coefficient fields.}
+Testing isomorphism under all identifications $\Qb_\ell\simeq\C$ suffices for compatibility over any common algebraically closed field $\Omega$ of characteristic zero as above. Indeed a pair of finite diagrams is recorded by finitely many matrices. For the Weil action take one Frobenius and representatives for inertia modulo a common open kernel. Include monodromies, the specified operations, and any fixed number field of coefficients. Embed the field generated by their entries in $\Omega$ over $\Q$ into $\C$. On each side the restriction to those entries extends to an identification $\Qb_\ell\simeq\C$ by transcendence bases, since both fields have transcendence degree the continuum over a countable subfield. One can first extend any given coefficient embedding to an algebraic closure inside $\Omega$. Existence of an isomorphism respecting all operations is a finite system of polynomial equations, using extra unknowns for determinant inverses. Solvability over one algebraically closed extension implies solvability over any other by the Nullstellensatz. This also applies to an object and its conjugate by an automorphism of $\Omega$ fixing the given coefficient field.
+
+\begin{proof}[Proof of Theorem \ref{t:main} and Corollary \ref{c:fontaine}]
+Only (ii) to (i) requires proof. Choose any two primes and identifications, allowing the same prime twice. Use Lemma \ref{l:spread} on this list. Apply (ii) at $v$ and transfer back the comparison to $X$. Since the same fiber is used for both primes, this proves the required statement. The argument works either on the original pairs or after Frobenius semisimplification. For the diagram version note that the unipotent part of Frobenius centralizes inertia and $N$, by taking a power centralizing inertia and using the scaling relation on $N$. Jordan decomposition is compatible with tensor products and equivariant linear maps. Thus the modified Weil actions still preserve the specified tensors with their twists.
+
+Under (W) the weak version now holds. Under (S) the double-cover result gives semisimplicity for a geometric Frobenius lift. Every Weil element then acts semisimply, since some positive power is a power of a fixed lift modulo the open inertia kernel. Indeed the lift acts by an automorphism of finite order on the finite inertia image. This proves Corollary \ref{c:fontaine}.
+\end{proof}
+
+\section{Correspondences on the graded pieces}
+
+\begin{theorem}\label{t:corr}
+Assume \textup{(P)}. Let $X/K$ be smooth proper of pure dimension $d$. For every degree-zero algebraic correspondence $T$ on $X$ over $K$ with rational coefficients, every degree $i$, every $j$ and every $w\in W_K$, the polynomial
+\[
+  \det\big(1-tT r_\ell(w)\mid \gr_j^M D_\ell^i(X)\big)
+\]
+lies in $\Q[t]$ and is independent of $\ell$. The same holds for any rational linear combination of words in finitely many such correspondences. Over a coefficient number field $E$ the polynomials lie in $E[t]$ and agree under compatible embeddings.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma \ref{l:spread} to the two realizations under comparison, including the roofs for the operators. On the common number-field fiber, composition of correspondences agrees with composition on cohomology. Fix $i$ and suppose the cohomology is nonzero. The resulting $T$ has one characteristic polynomial over the coefficient field by comparison with Betti cohomology, since cycle action is compatible with that comparison. Take a number field $E'$ containing its roots. For each distinct root $\alpha$, with multiplicity $m_\alpha$, let $e_\alpha(s)\in E'[s]$ be congruent to $1$ modulo $(s-\alpha)^{m_\alpha}$ and to $0$ modulo the other primary powers. By the Chinese remainder theorem and Cayley--Hamilton these give orthogonal cohomological idempotents $e_\alpha(T)$ summing to the identity in this degree. They are algebraic correspondences and work in every realization.
+
+Fix the embedding of $E'$ into $\C$, and on each side use the embedding of $E'$ into $\Qb_\ell$ determined by the chosen field identification. Since $T$ commutes with the Weil action and $N$, its primary decomposition is a direct sum of pairs. The monodromy filtration respects direct sums. On the $\alpha$-summand $T-\alpha$ acts nilpotently and commutes with $r_\ell(w)$, also on the graded pieces. Consequently for every $h\ge1$ we have
+\begin{equation}\label{eq:insert}
+ \Tr\big((T\,r_\ell(w))^h\mid\gr_j^M D_\ell^i\big)
+  =\sum_\alpha \alpha^h
+    \Tr\big(r_\ell(w^h)\mid\gr_j^M e_\alpha(T)D_\ell^i\big).
+\end{equation}
+The traces on the right are unchanged by Frobenius semisimplification. Indeed one removes a commuting unipotent factor, which leaves traces unchanged. Apply (P) separately to each primary projector with the fixed embedding of $E'$. The left hand sides agree for arbitrary compatible identifications of the two realizations. Newton's identities give the polynomials, whose coefficients belong to the initial coefficient field by invariance under all automorphisms of $\C$ over that field.
+\end{proof}
+
+The theorem does not determine the nilpotent part of $T$ on individual graded pieces. It permits noncommuting families by taking each word as a single operator. When the acting algebra is semisimple one can compare the actions together.
+
+\begin{corollary}\label{c:algebra}
+Under \textup{(P)}, a fixed finite-dimensional semisimple $\Q$-algebra acting by algebraic correspondences on $H^i$ can be included in the comparison after Frobenius semisimplification. Under \textup{(S)} as well, it can be included on the original pairs. This applies in particular to the action of any finite group of $K$-automorphisms of $X$.
+\end{corollary}
+
+\begin{proof}
+Take representatives for a basis of the algebra. The finitely many relations expressing its multiplication and unit on cohomology are preserved in the common approximation, since the isomorphisms respect the operators. Split the algebra over a number field. In each matrix factor apply (P) to its first diagonal matrix unit. The other matrix units reconstruct the whole block as the tensor product of its column module with this multiplicity space, with the Weil action and $N$ acting on the latter. This gives one comparison for the algebra. For a finite group use its group algebra in characteristic zero.
+\end{proof}
+
+\section{One neighborhood and one approximation for all primes}
+
+\begin{theorem}\label{t:uniform}
+Let $f:X\to S$ be smooth proper with $S/K$ smooth and let $x\in S(K)$. Assume \textup{(W)}. There is one admissible neighborhood $U$ of $x$ such that for every finite $L/K$, every $y\in U(L)$, every $i$ and every $\ell$ including $p$,
+\begin{equation}\label{eq:unif}
+ D_\ell^i(X_y)^{\Fss}\simeq D_\ell^i((X_x)_L)^{\Fss}.
+\end{equation}
+One can also arrange actual isomorphism of unfiltered $\Dpst$ modules at $p$. Under \textup{(S)} as well, the superscripts may be removed and for $\ell\ne p$ the rational $G_L$-representations themselves are isomorphic. Under \textup{(P)} the same neighborhood can preserve the inserted polynomials of Theorem \ref{t:corr} for all words in a given finite family of relative correspondences.
+\end{theorem}
+
+\begin{proof}
+Choose one auxiliary $\ell_0\ne p$ and apply Lemma \ref{l:joint} to $\ell_0,p$. For any $y,L$ as above the actual $G_L$-representations coincide up to isomorphism at $\ell_0$, simultaneously in all degrees. Now apply the pointwise comparison of Corollary \ref{c:fontaine} over $L$ twice, to the fiber at $y$ and to $(X_x)_L$. Using the same coefficient identification at $\ell_0$ for both comparisons gives \eqref{eq:unif} for all primes. There is no intersection of infinitely many neighborhoods. Apply Theorem \ref{t:corr} the same way for the inserted polynomials.
+
+Under (S) both sides are already Frobenius semisimple. For $\ell\ne p$ the original $G_L$-representation on the dense subgroup $W_L$ is recovered from the pair by restoring the inertia exponential, using a common choice of lift and tame parameter. The resulting isomorphism over $\Qb_\ell$ descends to $\Q_\ell$. Indeed the intertwiner space is cut out by linear equations over $\Q_\ell$, finitely many of which suffice in finite dimension. The determinant is nonzero somewhere on this space after scalar extension, hence somewhere over the infinite field $\Q_\ell$. Continuity gives the assertion for $G_L$.
+\end{proof}
+
+\begin{corollary}\label{c:one}
+Assume \textup{(W)} and \textup{(S)}. For a smooth proper $X/K$ there is a number field $F\subset K$ with $F_v=K$ and a single smooth proper $Y/F$ whose completed fiber has the same rational Galois representations in every degree at every $\ell\ne p$ and the same unfiltered $\Dpst$ modules at $p$ as $X$.
+\end{corollary}
+
+\begin{proof}
+Use the spread in Lemma \ref{l:spread} and take the algebraic point inside the neighborhood of Theorem \ref{t:uniform}. The comparison in this corollary is degree by degree. We do not assert that the Hodge filtration or the $p$-adic Galois representation stays fixed.
+\end{proof}
+
+\begin{corollary}\label{c:potential}
+Under \textup{(W)}, for a fixed degree of smooth proper cohomology and any finite extension of $K$, the following tests agree across all primes.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\hline
+$\ell\ne p$ & $\ell=p$ & Test on the pair\\ \hline
+Unramified & Crystalline & $r(I)=1$, $N=0$\\
+Unipotent inertia & Semistable & $r(I)=1$\\
+Potentially unramified & Potentially crystalline & $N=0$\\ \hline
+\end{tabular}
+\end{center}
+For every smooth proper family over a smooth $K$-variety and every degree, a cohomologically potentially good reduction locus exists in the sense of Shimizu \cite[Definition 10.13]{Shi}, in arbitrary relative dimension.
+\end{corollary}
+
+\begin{proof}
+The identifications in the table are the standard inertia and period-module criteria \cite{Fon,Shi}. Frobenius semisimplification changes neither Weil inertia nor $N$. Apply Corollary \ref{c:fontaine} over the extension itself. For the last statement take a classical point over its finite residue extension of $K$. If $N=0$ there, Theorem \ref{t:uniform} gives a neighborhood over that field where $N=0$ at every classical point. Its image under the finite \'etale projection is open. Vanishing of $N$ ascends and descends along finite extensions. The union of these images has precisely the desired classical points, as in \cite[Theorem 10.2]{Shi}.
+\end{proof}
+
+Thus one recovers the conclusion of \cite[Theorem 10.15]{Shi} beyond relative dimension two, subject to (W). This concerns the indicated cohomological tests. It gives no criterion for existence of a smooth proper model of $X$.
+
+\section{Source of the hypotheses and scope}
+
+Here is the proposed link to the public \texttt{constantterm/gln} release \cite{GL}. Links in this section refer to the pinned \texttt{Challenge.lean}. That file is a specification with placeholder proofs. For proof dispatch see the separate \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean\#L203-L232}{\texttt{Results/Main.lean}}. We have inspected the source interfaces. We have neither rebuilt the development nor certified its full interpretation in conventional arithmetic geometry. The applications above therefore retain the displayed hypotheses.
+
+\paragraph{(W).}
+The specification for \texttt{Results.hasse\_weil\_smooth\_proper} at \stmt{37692}{37697} includes \texttt{Proper.GoodReduction}. At \stmt{26765}{26768} the parameter family $U$ is chosen before the coefficient primes and the comparison isomorphisms in \texttt{IsLFunctionOutside} at \stmt{26760}{26763}. The good-place information has an exceptional set, but the realization clause at \stmt{26696}{26703} passes to \texttt{Etale.IsRealization} at \stmt{23896}{23904}. Its \texttt{weilDeligne} field quantifies over \emph{every} finite place. The comparison is after Frobenius semisimplification. See \stmt{1196}{1214} for the intertwining of $N$ and the Weil action. The two attachment predicates are separated at \stmt{9545}{9547}, with the inertia exponential at \stmt{1253}{1259} and the period-module action at \stmt{3826}{3838}. For varying component dimensions one takes the open and closed parts of each dimension.
+
+\paragraph{(S).}
+See \cite[Section 6]{Tr}. In \stmt{37681}{37682} the last conjunct of the weight--monodromy result includes \stmt{31303}{31310}, with local tests at \stmt{31265}{31274}. It concerns actual local Frobenius when the global cohomology representation is completely reducible. Full symplectic similitude group in the restricted test ensures that hypothesis. Purity and (W) alone would leave the unipotent part of Frobenius undetected.
+
+\paragraph{(P).}
+The same Hasse--Weil specification includes \texttt{ProperChow.Result} at \stmt{26957}{26959}. Its \texttt{Motives} clause at \stmt{26939}{26943} takes finite linear combinations of correspondences with number-field coefficients and a cohomological projector. Use twist zero. The definition of \texttt{IsAutomorphicMotive} at \stmt{24421}{24434} puts the parameter family after the coefficient embedding into $\C$ and before the varying realizations. See \stmt{24403}{24412} for the comparison and \stmt{24013}{24021} for the image. Idempotence is needed in each realization when using this clause. This is why the proof uses the common Betti characteristic polynomial. The direct good-place trace clause at \stmt{26931}{26937} alone would not have sufficed.
+
+\paragraph{Related work.}
+Approximation has precedents. Terasoma \cite[Lemma 1.1]{Ter} treats a finite set of primes in equal characteristic away from $p$. See \cite[\S\S5--6 and 10]{CL} for the equal-characteristic comparison problem and its qualifications. Kisin and Betts--Stix supply the two local transport theorems used here. In the pinned release \cite{GL} one can find single-prime approximations in the weight--monodromy argument, in \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/AllWeights/EtaleCohomology/WeightMonodromy/CohomologyStatements.lean\#L19-L26}{\texttt{LocalConstancy}} and \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/AllWeights/PadicHodgeTheory/LocalConstancy/Statement.lean\#L10-L20}{\texttt{LocalConstancyAtP}}. Their existential choices occur separately. For the use made here it is important to choose one fiber for both primes. For correspondence actions from the viewpoint of weight spectral sequences see \cite{Yos}. For earlier alternating-trace results and the low-dimensional case see \cite[\S10.2]{Shi}.
+
+The proposed deductions here concern common approximation, the passage to a uniform neighborhood, and the indicated applications of the number-field statements. We make no priority claim. The literature search is incomplete. This draft has had AI-assisted checks and has neither external peer review nor a formal verification of its proofs.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BS} L. A. Betts and J. Stix, \emph{Galois sections and $p$-adic period mappings}, \href{https://arxiv.org/abs/2204.13674v1}{arXiv 2204.13674v1}.
+\bibitem{CL} B. Chiarellotto and C. Lazda, \emph{Around $\ell$-independence}, \href{https://arxiv.org/abs/1608.03796v3}{arXiv 1608.03796v3}.
+\bibitem{Del} P. Deligne, \emph{Les constantes des \'equations fonctionnelles des fonctions $L$}, Lecture Notes in Math. 349 (1973), 501--597.
+\bibitem{Fon} J.-M. Fontaine, \emph{Repr\'esentations $\ell$-adiques potentiellement semi-stables}, \href{https://www.numdam.org/item/AST_1994__223__321_0.pdf}{Ast\'erisque 223 (1994), 321--347}.
+\bibitem{GL} Anonymous release, \href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}{\texttt{constantterm/gln}, revision \texttt{2e2c0bfdd88e}}. See also A. V. Sutherland's \href{https://math.mit.edu/~drew/gln/}{independent verification materials}.
+\bibitem{Hir} H. Hironaka, \emph{Resolution of singularities of an algebraic variety over a field of characteristic zero}, I and II, Ann. of Math. 79 (1964), 109--326.
+\bibitem{Kis} M. Kisin, \emph{Local constancy in $p$-adic families of Galois representations}, Math. Z. 230 (1999), 569--593. \href{https://people.math.harvard.edu/~kisin/dvifiles/locconstpap.dvi}{Author's version}.
+\bibitem{Tr} W. Nilsson, \emph{Testing Frobenius semisimplicity by degenerating double covers}, \href{\trdoc}{research draft, revision \texttt{8d22624d201b}}, 29 December 2026.
+\bibitem{Shi} K. Shimizu, \emph{A $p$-adic monodromy theorem for de Rham local systems}, \href{https://arxiv.org/abs/2003.10951v2}{arXiv 2003.10951v2}.
+\bibitem{Ter} T. Terasoma, \emph{Monodromy weight filtration is independent of $\ell$}, \href{https://arxiv.org/abs/math/9802051}{arXiv math/9802051}.
+\bibitem{Yos} T. Yoshida, \emph{On the action of algebraic correspondences on weight spectral sequences}, \href{https://arxiv.org/abs/1109.2208}{arXiv 1109.2208}.
+\end{thebibliography}
+\end{document}
