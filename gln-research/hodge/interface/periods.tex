@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={A test for semisimplicity with explicit period rings},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Frobenius on crystalline periods}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\Acr}{A_{\cris}}
+\newcommand{\Bcr}{B_{\cris}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OQ}{\overline{\Q}}
+\newcommand{\gln}{\textup{GLn}}
+\newcommand{\SSS}{\mathrm{SS}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} A test for semisimplicity with\\[2pt]
+explicit period rings\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+A test using degenerating double covers reduces semisimplicity over finite fields to a special case over number fields. We isolate the arithmetic input to that test in two statements about matrices with prescribed good-place polynomials. Away from the coefficient prime the conclusion involves just one Galois matrix. At the coefficient prime a power of crystalline Frobenius on the original invariants suffices. We compare the localization in the latter statement directly with the classical one, including at two. The accompanying Lean files check implications from specified external statements. The geometry and the interpretation of the formal objects remain ordinary mathematical arguments.
+\end{abstract}
+
+\section{Two explicit conclusions}
+
+Let $F,E$ be number fields, let $\ell$ be prime, set $\Omega=\overline{\Q}_\ell$ and fix $j:E\hookrightarrow\Omega$. Let $\rho:G_F\to\operatorname{GL}_r(\Omega)$ be continuous, completely reducible over $\Omega$ and unramified outside finitely many places. Assume that for some $w\in\Z_{\ge0}$ and every finite place $v$ outside a finite set $S$, the representation is unramified and
+\[
+  \det(X-\rho(g^{-1}))=jP_v(X),\qquad P_v\in\OO_E[X],
+\]
+where $g$ lifts arithmetic Frobenius at a prolongation of $v$. For every embedding $E\hookrightarrow\mathbb C$, require all roots of $P_v$ to have absolute value $q_v^{w/2}$, where $q_v=\#k(v)$.
+
+\begin{proposition}[Conditional arithmetic test]\label{prop:test}
+Assume the arithmetic statements specified in Section~\ref{sec:lean}. For every finite place $v$, \emph{including those in $S$}, we have the following conclusions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $v\nmid\ell$, the actual operator $\rho(g^{-1})$ is semisimple for every arithmetic Frobenius lift $g$ at every prolongation of $v$.
+\item If $v\mid\ell$, write $p=\ell$, $K=F_v$ and $q_v=p^f$. The operator $\varphi^f$ acts semisimply on
+\[
+ D_{\cris,K}(\rho)=
+ \big((\Omega\otimes_{\Q_p}\Bcr)^r\big)^{G_K}.
+\]
+The action is diagonal, with $\rho$ on columns and $G_K$ on periods. The coefficient field $\Omega$ in the tensor product has trivial action. No hypothesis of crystalline reduction at $v$ is imposed.
+\end{enumerate}
+\end{proposition}
+
+Here $D_{\cris,K}$ denotes the full space over $\Omega$, with all embeddings of the maximal unramified subfield $K_0$ retained. Semisimplicity on the full space implies semisimplicity on each component since $\varphi^f$ fixes $K_0$.
+
+\begin{corollary}\label{cor:transfer}
+With these external inputs, the test in \cite[Theorem 1\textup{(iv)}]{cover} holds. Consequently the conclusions of \cite[Corollaries 9 and 10]{cover} follow with the same arithmetic inputs.
+\end{corollary}
+\begin{proof}
+Start with the \emph{classical} geometric \'etale cohomology in the specified middle degree $m$ of the number-field cover. It is absolutely irreducible by the hypothesis of the test. Spread out smoothly and properly away from finitely many primes, also excluding the places over $\ell$. Smooth proper base change and the Weil conjectures \cite{Weil} give the required unramifiedness and polynomials with $E=\Q$ and $w=m$. The Galois representation with $\Q_\ell$ coefficients stays continuous upon extension to $\Omega$.
+
+At the strictly semistable place the test only requires the generalized weight-$m$ subspace of the kernel of monodromy. Away from $\ell$, geometric Frobenius on this kernel is the restriction of the operator in (a). The inertia exponential acts trivially there. At $p=\ell$ the kernel is the crystalline part of the semistable periods, since $B_{\st}^{N=0}=\Bcr$. Use the semistable comparison as in \cite{CK,cover}. For a representation defined over $\Q_p$ the invariants commute with this scalar extension. Indeed each vector uses only finitely many coefficients and one may use a linearly independent list of them. Apply (b) and restrict. This proves the test, and the remaining deductions are those of \cite{cover}.
+\end{proof}
+Thus no comparison between a formal construction of \'etale cohomology in the archive and the classical one enters this reduction. Nor does it need the identification of a Hodge filtration.
+
+\section{What the conditional Lean deductions use}\label{sec:lean}
+
+The links refer to the pinned specification \cite{GL}. Use the following projections, named here to make the dependencies reproducible.
+\begin{enumerate}[leftmargin=1.5em]
+\item The first part of \texttt{arithmetic\_representations\_de\_rham}, \stmt{37677}{37679}, with the hypotheses of \stmt{8549}{8564}.
+\item The last part of \texttt{weight\_monodromy\_theorem}, \stmt{37681}{37682}. We use the second conclusion of the \texttt{geometric} field in \stmt{31303}{31304}, with the predicates in \stmt{31265}{31274}.
+\item For (b), the period-ring and functor statements \texttt{periodRings}, \stmt{37757}{37757}. The relevant components are in \stmt{27149}{27170}, \stmt{27182}{27186}, \stmt{27198}{27206}, \stmt{27221}{27223} and \stmt{27256}{27260}.
+\end{enumerate}
+These statements use definitions and supporting facts of the specification. We treat them as external inputs. The specification contains proof placeholders. The separate proof archive \cite{GL} has declarations with proof terms. We have not rebuilt that archive or independently certified those terms.
+
+\paragraph{Number fields and lifts.}
+A maximal ideal $\mathfrak P$ in the integers of $\bar F$ over $v$ gives the prolongation. Its residue field is the union of the residue fields of the finite subextensions and is algebraically closed. The condition in \stmt{31247}{31248} is exactly
+\[
+  g(x)-x^{q_v}\in\mathfrak P\qquad (x\in\OO_{\bar F}).
+\]
+It implies $g^{-1}\mathfrak P=\mathfrak P$ since Frobenius on the residue field is injective. It specifies arithmetic Frobenius there. The projective limit of the finite-level inertia subgroups is the group acting as the identity on the residue field, as in the ramification condition of \stmt{23677}{23681}. The group topology is Krull and the matrix topology is the one from the $\ell$-adic norm. The complement condition on invariant subspaces in \stmt{8562}{8563} is complete reducibility. Extend $P_v$ arbitrarily over $S$. Input 1 supplies precisely the last field of \texttt{Model.Geometric} needed by input 2. This yields (a) without having to interpret the intermediate de Rham predicate.
+
+\paragraph{The local field.}
+For (b) take an embedding $e:\bar F\hookrightarrow\Omega$ inducing $v$. Then $K=\Q_p(e(F))$ is the completion in $\Omega$, by density and finite dimensionality. For $g\in G_K$ the rule $e(sx)=g(e(x))$ defines a unique $s\in G_F$, since $e(\bar F)$ consists of the elements algebraic over $e(F)$. Conversely this rule implies $g\in G_K$. Thus $R(g)=\rho(s)$ on $G_K$, extended arbitrarily elsewhere, satisfies \texttt{IsLocal} in \stmt{27378}{27381}. At \stmt{27016}{27018}, \texttt{HasDegree}$(g,0,0)$ is trivial residue action, so the subfield fixed by the indicated subgroup, intersected with $K$, is $K_0$. The degree used in the formula is $f=[K_0:\Q_p]$. The condition with indices $(0,f)$ is $\overline{g(x)}^{\,p^f}=\bar x$ for integral $x$, exactly the geometric Frobenius convention.
+
+\paragraph{Reassembling the components.}
+Here is the calculation behind \texttt{Above.lean}. Work internally with the period spaces of \stmt{27024}{27049}. Write $D_M$ for the semistable invariants after restriction to a finite extension $M/K$ in $\Omega$. Input 2 provides an operator $T$ on $\Omega^r$, semisimple for the chosen geometric lift $g\in G_K$, and a splitting field $M$. By input 3 and \stmt{27087}{27105}, for every $\tau\in G_{\Q_p}$ we have a linear injection $b_\tau$ with image the component \texttt{stPart} and
+\[
+   U b_\tau=b_\tau T,\qquad
+   U=\varphi^f\circ\operatorname{diag}(R,g).
+\]
+Here $\operatorname{diag}(R,g)$ means the diagonal action using $R(g)$ and $g$ on the periods. The \emph{same} $T$ works for all the embeddings.
+
+Choose a primitive element $a$ for $M_0/\Q_p$ and $[M_0:\Q_p]$ automorphisms $\tau$ with pairwise distinct values $\tau(a)$. The constants assertion of input 3 supplies a crystalline period $u$ mapping to the prescribed image of $a$ in the de Rham ring. Multiplication by its image in the semistable ring has eigenvalue $\tau(a)$ on $\im b_\tau$, by the defining equations of \texttt{stPart}. Thus the selected images are independent. Input 3 gives the upper bound $r[M_0:\Q_p]$ for $\dim_\Omega D_M$. The images therefore exhaust $D_M$. In particular the squarefree minimal polynomial of $T$ kills $U$ on $D_M$. Only existence of the period $u$ for this one scalar was used to separate the components.
+
+On $D_K\subset D_M$, the diagonal action of $g$ is the identity and $\varphi$ preserves $D_K$. Hence the \emph{original} $\varphi^f$ acts semisimply there. The injection of crystalline periods identifies their invariants with $D_K\cap\ker N$ by input 3. Frobenius preserves this intersection by $N\varphi=p\varphi N$, and on constants in $B_{\st}=B_{\cris}[X]$ its formula restricts to crystalline Frobenius. This proves the claimed semisimplicity with the specified crystalline ring. The next section identifies the ring and the two actions used in the conclusion.
+
+\section{Comparison of the crystalline ring}\label{sec:periods}
+
+We give a direct check because the specification localizes at a set of elements. It would be insufficient to exhibit just a map from the usual period ring to the stated one without controlling the effect on invariants.
+
+\begin{lemma}
+The ring of \stmt{1942}{1955}, with the actions of \stmt{1975}{2016}, is the usual $\Bcr$ with its Galois action and Frobenius.
+\end{lemma}
+
+\begin{proof}
+Put $C=\widehat{\overline{\Q}_p}$, $A=\Ainf=W(\OO_C^\flat)$, with $\OO_C^\flat=\varprojlim_{\varphi}\OO_C/p$. The definitions in \stmt{1831}{1895} give this ring, the usual $\theta:A\to\OO_C$, and the functorial Galois and Witt Frobenius actions. In \stmt{1919}{1936} one adjoins inside $A[1/p]$ the fractions $x^n/n!$ for $x\in\ker\theta$ and then completes $p$-adically. As $\ker\theta$ is principal this is exactly $\Acr$ \cite[\S5.1]{CK}.
+
+Fix a primitive tower $\epsilon=(1,\zeta_p,\zeta_{p^2},\ldots)$ and write $\mu=[\epsilon]-1$, where brackets denote Teichm\"uller lifts. The standard ring is $\Acr[1/\mu]$ \cite[\S1]{BMS}. Its definition is independent of the primitive tower since the ideal $(\mu)$ in $A$ is independent of that choice \cite[Lemma 3.23]{BMS}.
+
+To check the larger multiplicative set, put $v=[\epsilon^{1/p}]-1$ and
+\[
+  \xi=\sum_{i=0}^{p-1}[\epsilon^{1/p}]^i .
+\]
+Then $\mu=v\xi$, $\xi\in\ker\theta$ and $v^{p-1}\equiv\xi\bmod p$. Consequently
+\[
+  \frac{\mu^{p-1}}p=\frac{\xi^p}p+b\xi^{p-1}\quad(b\in A)
+\]
+belongs to $\Acr$ and is nilpotent modulo $p$. Indeed $\xi^p/p$ is integral by divided powers, and its $p$th power is in $p\Acr$ since $v_p((p^2)!)=p+1$. Also $\xi^p\in p\Acr$. This shows that $p$ becomes a unit upon inverting $\mu$.
+
+By the multiplicative inverse-limit description of the tilt, a nonidentity element $e$ with $e^\sharp=1$ is a tower of $p$-power roots of unity, with a first nonidentity term. Thus $e=(\epsilon')^{p^s}$ for some primitive tower $\epsilon'$ and $s\ge0$. Put $u_0=[\epsilon']-1$ and $u_{i+1}=(1+u_i)^p-1$. Each $u_i$ is a multiple of $u_0$, so $u_i$ and $u_i^{p-1}/p$ are integral and nilpotent modulo $p$. Now
+\[
+ u_{i+1}=p u_i
+ \left(1+\sum_{j=2}^{p-1}\frac1p\binom pj u_i^{j-1}
+                     +\frac{u_i^{p-1}}p\right).
+\]
+The parenthesis is a unit by completeness, including when $p=2$. Thus $[e]-1=u_s$ is invertible in $\Acr[1/\mu]$. Conversely the specified multiplicative set includes $\mu$. The universal property identifies the two localizations over $\Acr$.
+
+Finally \stmt{1975}{2016} first extends the Witt actions across inversion of $p$, then restricts to the divided-power subalgebra, completes and localizes. These are precisely the usual actions. The tensor products over $\Z_p$ in the definition of the invariant space are canonically the ones over $\Q_p$ because $p$ acts invertibly on both factors. The linear map on periods is scalar extension on coefficients, with no Frobenius on the first tensor factor. This proves the lemma and completes Proposition~\ref{prop:test}.
+\end{proof}
+
+\paragraph{Scope.}
+The implications in Section~\ref{sec:lean} have been separated from the interpretation in Section~\ref{sec:periods} and the geometric application. In particular a successful check of the Lean implications with the specification import does not certify the external inputs. No claim is made here of an independent proof of those inputs, external peer review or a complete search for prior work.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BMS} B. Bhatt, M. Morrow and P. Scholze,
+\emph{Integral $p$-adic Hodge theory}, \href{https://arxiv.org/abs/1602.03148v3}{arXiv 1602.03148v3}, \S1 and Lemma 3.23.
+\bibitem{CK} K. \v{C}esnavi\v{c}ius and T. Koshikawa, \emph{The $A_{\mathrm{inf}}$-cohomology in the semistable case}, \href{https://arxiv.org/abs/1710.06145v3}{arXiv 1710.06145v3}, \S5.1 and Theorem 9.5.
+\bibitem{GL} \href{\glnfile}{\texttt{constantterm/gln}, specification}, revision \texttt{2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}. See also \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Main.lean}{\texttt{Results/Main.lean}}. Line numbers in this paper refer to the specification.
+\bibitem{cover} W. Nilsson, \emph{Testing Frobenius semisimplicity by degenerating double covers}, AI-assisted research draft, \href{https://github.com/WillyNilsson/ResearchReplay/blob/e08f20f4e1ae3da6c9895f16899918c818d374e7/gln-research/hodge/semisimplicity/transfer.pdf}{revision e08f20f}, 29 December 2026.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil I}, Publ. Math. IH\'ES 43 (1974), 273--307.
+\end{thebibliography}
+\end{document}

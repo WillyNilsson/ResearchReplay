@@ -6,11 +6,12 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Explicit arithmetic test and Lean checks](interface/) | Two deductions from good-place polynomials to the actual Frobenius operator, using crystalline invariants at the coefficient prime | Mathlib verifies the linear algebra. The arithmetic deductions use external statements with placeholders |
 | [Local comparison in mixed characteristic](compatibility/) | A simultaneous number-field test for smooth proper cohomology, including the coefficient prime $p$ | The strong application to Fontaine §§2.4.3–5 uses the hypotheses W and S. Correspondence traces use P |
 | [Frobenius semisimplicity by double covers](semisimplicity/) | One number-field cover carries all degrees of a finite list of smooth projective inputs in fixed characteristic, up to explicit Frobenius scalings | The deduction of semisimplicity and the consequences for intersection complexes use the explicit external Hypothesis 8 |
 | [Sharp Hodge norm estimates under nef descent](nef/estimates.md) | Simultaneous sharp bounds in all degrees and an optimal constant of $(3+\sqrt5)/2$ in place of $25$ | Addresses [Zeng](https://arxiv.org/abs/2611.17841v1), Remark 3.4(3), Lemma 3.3 and Theorem 1.1 |
 | [Enlarging the degree-one space](nef/enlargement.md) | The construction preserves mixed Hodge–Riemann relations through every prescribed degree | Addresses Zeng, Remark 5.7(1) |
 
-The dates record public drafts. No priority claim is made. The literature search is incomplete. AI-assisted checks can miss errors. These drafts have neither external peer review nor a Lean verification of their proofs.
+The dates record public drafts. No priority claim is made. The literature search is incomplete. AI-assisted checks can miss errors. These drafts have no external peer review. The [Lean checks](interface/) cover only the indicated steps. The geometry and the classical interpretation of the arithmetic inputs have written arguments.
 
 Run `python3 nef/check_quartic.py` from this folder with SymPy installed to check the Gram matrices, polynomial identity and limiting example. The script tests the lower bound in dimension four. The general upper bound is a mathematical argument.

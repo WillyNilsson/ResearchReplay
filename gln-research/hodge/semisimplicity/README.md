@@ -12,6 +12,8 @@ The paper constructs a model with two blowups and no triple intersections. In th
 
 **Where the conditional step starts.** Theorem 1 is proposed as an equivalence using classical results. Hypothesis 8 is the extra arithmetic input for concluding semisimplicity. It concerns the actual Frobenius operator at a finite place for a globally semisimple geometric representation. Section 6 links the proposed source in the [pinned GLn challenge](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37681-L37682). We have not verified the entire identification of its formal definitions with the classical objects. The consequences for all smooth proper varieties and [de Cataldo–Haines–Li Conjecture 5.4.1](https://arxiv.org/abs/1602.00645) retain this hypothesis. The latter implication also uses the reduction given in their paper.
 
+**A narrower sufficient input.** The [companion note and Lean files](../interface/) derive the restricted test in (iv) from explicit arithmetic statements about good-place polynomials. This uses crystalline invariants at the coefficient prime. The formal implications have been checked with the upstream specification import, which contains proof placeholders. The classical comparison is written out.
+
 **Checks and scope.** Separate AI-assisted reviews covered the two blowup charts, special residue characteristic, Gysin pairing, crystalline comparison and Hilbert specialization. No external peer review, Lean verification of the reduction, or priority claim. No claim to prove the Tate conjecture.
 
 Build with a current TeX Live installation by running the following command in this directory.
