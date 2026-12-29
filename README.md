@@ -1,5 +1,7 @@
 # Mathematical manuscripts and reproducible checks
 
+**[GLn-inspired mathematics](gln-research/)** · [Three versions of the crossing problem](gln-research/crossing/Comparison.pdf)
+
 **[Quantum information · seven research drafts and checks](quantum-information/)** · [Binary tests and quantum evolution](quantum-information/binary.pdf) · [Entanglement and channel order](quantum-information/order.pdf)
 
 **[Open problems and related results](open-problems/)** · [Public version history and private working dates](open-problems/HISTORY.md)

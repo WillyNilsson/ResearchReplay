@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,xcolor,tikz,hyperref}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{quiet}{HTML}{476177}
+\definecolor{teal}{HTML}{006856}
+\definecolor{gold}{HTML}{B35620}
+\definecolor{mist}{HTML}{EBF4F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Willy Nilsson with substantial AI assistance},pdftitle={Three versions of the crossing problem}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.6pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\topline}[2]{\noindent{\small\sffamily\bfseries\color{teal}MATHEMATICAL REVIEW\hfill #1\ \ / \ 13}\par
+\vspace{-7pt}{\color{teal}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}{\sffamily\large\bfseries\color{ink}#1\par}\nopagebreak\vspace{-4pt}}
+\newcommand{\call}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\refg}[2]{\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/#1}{#2}}
+\newcommand{\Fo}[2]{\refg{GaussianModel/Foundations/#1}{#2}}
+\newcommand{\ro}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/#1}{#2}}
+\newcommand{\ra}[2]{\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/14-l-function-zeros/src/P/Framework/TensorValuations/DyadicCycleApproximation/#1}{#2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_\infty}
+\newcommand{\fracpart}[1]{\{#1\}}
+\newcommand{\atg}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\euc}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L#1}{#2}}
+\newcommand{\tx}{\tau}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\color{ink}
+\topline{01}{Three versions of the crossing problem}
+{\small\sffamily\color{quiet}Willy Nilsson with substantial AI assistance from ChatGPT and Codex \hfill 29 December 2026}\par
+The anonymous \href{https://github.com/constantterm/gln}{\texttt{constantterm/gln}} library, the earlier Alp\"oge--Anonymous--Claude work and OpenAI's Lean library ask three versions of one finite question. How many small networks around a square does it take to reproduce a pair of independent signals that cross?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\draw[teal,line width=1.6pt] (0,1.8)--(2.6,0);
+\draw[white,line width=5.8pt] (0,0)--(2.6,1.8);
+\draw[gold,line width=1.6pt] (0,0)--(2.6,1.8);
+\foreach \x/\y/\a/\col in {0/1.8/a/teal,2.6/1.8/b/gold,2.6/0/a/teal,0/0/b/gold}
+\node[draw=\col,text=\col,fill=white,circle,inner sep=3pt,line width=.9pt] at (\x,\y) {$\a$};
+\node[ink] at (1.3,-.67) {\sffamily\bfseries Two separate messages};
+\draw[quiet,->,thick] (3.4,.9)--(5,.9);
+\begin{scope}[xshift=6.6cm]
+\draw[ink,line width=.95pt] (0,0) rectangle (2.6,1.8);
+\node[above,teal] at (1.3,1.8) {$u$ bits};
+\node[right,teal] at (2.67,.9) {$v$ bits};
+\node[left,teal] at (-.07,.9) {$v$ bits};
+\node[above,teal] at (1.3,0) {$u$ bits};
+\foreach \x/\y/\a in {0/1.8/0,2.6/1.8/1,2.6/0/2,0/0/3}
+\node[rectangle,draw=ink,fill=white,inner sep=3.5pt,line width=.9pt] at (\x,\y) {$x_{\a}$};
+\node[ink] at (1.3,-.67) {\sffamily\bfseries A sum of edge networks};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Each message is a string of $w$ bits. The two diagonal wires pass without interacting. On the right each corner sees just its own label and its two adjacent wires, with $u+v\leq w$. A solution may add the outputs of many such squares. Different versions allow different small errors, coefficients and extra wires.
+
+\call{\textbf{Comparison.} After requiring arbitrarily high accuracy and taking the extra wire capacity to zero, the three formulations have the \emph{same worst-case exponential growth rate} for the number of terms. Pages 5--10 propose a sharp threshold when the six edges get additional capacity. For each fixed allowance above $12.132\ldots\%$ of the input width per edge, even an exact rational combination needs only a bounded number of Boolean networks. Below it the count grows exponentially at high precision.}
+
+\sub{What this explains}
+The anonymous library \Fo{PlanarCrossing/Main.lean\#L17-L20}{rules out a cheap crossing}. It uses this to \Fo{CostComplexityMeasures/Main.lean\#L26-L27}{construct costs} for matrices. Under the covering hypotheses, the average of the local costs bounds the global cost from above. This is a concrete point of contact with the earlier arithmetic tensor work. This comparison does not identify all the resulting costs, supply the higher-rank arguments, or give an independent proof of their main theorems.
+
+\sub{Scope and attribution}
+\href{https://doi.org/10.67347/pith.preprint.2026.000119}{Washburn} compared the earlier two rules. \href{https://hexagonmath.org/pdf/2612.04265v4\#page=95}{Eto, Appendix F} discusses that comparison, and \href{https://hexagonmath.org/pdf/2612.11294v1\#page=6}{Shunia, \S3} explains the new rule. Page 3 uses the rounding idea of \Fo{PlanarCrossing/ApproximateSpans.lean\#L91-L105}{\texttt{rounds\_of\_mem}}. No claim of priority. Twelve scalar and arithmetic lemmas have separate Lean proofs. The network translations and asymptotic deductions are written proofs.
+
+\newpage
+\topline{02}{The three costs at a fixed width}
+Fix $w\geq 1$ and let $[r]=\{0,\ldots,2^r-1\}$. An array has $n=2^{4w}$ entries indexed by $x\in [w]^4$. Write $X(x)=\mathbf{1}_{x_0=x_2}\mathbf{1}_{x_1=x_3}$. An edge network is the contraction
+\[
+ T(x)=\sum_{i,j\in[u]}\ \sum_{a,b\in[v]}
+ A(x_0,i,b)\,B(x_1,i,a)\,C(x_2,j,a)\,D(x_3,j,b).
+\]
+The two horizontal edges use $u$ bits each, and the two vertical edges use $v$ bits each. Indices of width zero have one value. Let $A_0,H\in\N$, $q=2^{A_0w}$. In each definition take the minimum count, allowing the empty sum when feasible. Each integer error array $z$ may depend on $x$.
+
+\sub{1 \quad Signed tables with dyadic coefficients}
+Let $d_w(A_0)$ be the minimum number of edge networks with $u+v=w$, entries of the four local tables in $\{-1,0,1\}$, and individual coefficients $2^{-h_j}$ for $h_j\in\N$, such that
+\[
+ \norm{X/q-\sum_j2^{-h_j}T_j-z}\leq q^{-2},\qquad z\in\Z^n.
+\]
+This is the count in \ra{DyadicFourCycleTable.lean\#L11-L30}{\texttt{DyadicCycleLowerBound}} (Sutherland's edition of the Alp\"oge collaboration).
+
+\sub{2 \quad Bounded integer tables with two errors}
+Let $o_w(A_0,H)$ be the minimum number of terms with $u+v\leq w$, integer table entries of magnitude at most $2^{Hw}$ and integer exponents $|e_j|\leq Hw$ such that
+\[
+ \norm{X-\sum_j2^{e_j}T_j-qz}\leq q^{-1},\qquad z\in\Z^n.
+\]
+The height rate $H$ can depend on the accuracy and desired count exponent but is fixed before $w$ grows. See \ro{PatchCrossing.lean\#L34-L81}{OpenAI's \texttt{CrossingRule} and \texttt{NoCrossing}}.
+
+\sub{3 \quad Integral vectors near a real span}
+For $\eta>0$, allow Boolean tables and two extra diagonal indices, each of size at most $2^{\eta w}$. Each corner also sees its incident diagonal index. The horizontal and vertical sizes are at most $2^{(\theta+\eta)w}$ and $2^{(1-\theta+\eta)w}$ respectively, for some $\theta\in[0,1]$ per term. The six edge sizes may differ. Call the resulting array thin.
+For a real subspace $W\subseteq\R^n$, put
+\[
+ L_\epsilon(W)=\spn_{\Q}\{y\in\Z^n:\exists v\in W,\ \norm{y-v}\leq\epsilon\}.
+\]
+Let $g_w(\eta,B_0)$ be the fewest thin arrays whose real span $W$ satisfies $X\in L_{2^{-B_0w}}(W)$. The rational span is taken \emph{after} rounding. See \Fo{PlanarCrossing/Defs.lean\#L11-L39}{the anonymous \texttt{CrossingBuilt}}. All minima are finite by summing indicators of the $2^{2w}$ entries where $X=1$, multiplied by $1/q$ in the first version.
+
+\newpage
+\topline{03}{Moving between the formulations}
+\sub{From one congruence to two nearby vectors}
+Suppose $\norm{X-u-qz}\leq q^{-1}$ for $u\in W$ and $z\in\Z^n$. Put $r=X-qz$. Then $r$ lies within $q^{-1}$ of $W$. Also
+\[
+ \norm{z-(-u/q)}\leq \big(\norm{X}+\norm{X-u-qz}\big)/q\leq 2/q.
+\]
+Thus $r,z$ are both integral generators in $L_{2/q}(W)$, so $X=r+qz$ is in that space. The same argument applies after multiplying the signed-table inequality by $q$. Both generators matter. For $X=(1,0)$ and $W=\R(1,-q)$ we have $X-q(0,1)\in W$ but $X\notin W$.
+
+A signed table is a difference of two Boolean tables. Expand the four factors to obtain at most $16$ Boolean contractions per term. For an integer table bounded by $2^{Hw}$, use positive and negative binary digits, at most $2(Hw+1)$ Boolean tables. All resulting coefficients are absorbed in the real span. Set the diagonal sizes to one and $\theta=u/w$. For $A_0>B_0$ and all sufficiently large $w$,
+\[
+ g_w(\eta,B_0)\ \leq\ \min\big\{16d_w(A_0),\, [2(Hw+1)]^4 o_w(A_0,H)\big\}.
+ \tag{1}
+\]
+
+\sub{From nearby vectors to bounded coefficients}
+Take $0<\eta\leq1/6$, $w\geq6$ and a minimizing family for $g=g_w(\eta,2A_0+5)$. For each term set $u=\lfloor\theta w\rfloor$, $v=w-u$ and $R=2^{\lceil\eta w\rceil+1}$. Pad horizontal indices with zeros and split each into a block label from $\{1,\ldots,R\}$ and a residual $u$-bit word. Do the same vertically with $v$ bits. The extra factor two covers the floor. Fixing those four block labels and the two diagonal indices gives at most $R^6$ ordinary Boolean networks. Their sum recovers the term by partitioning all six index ranges.
+
+The new span contains the old one. There are $J\leq R^6g\leq 2^{5w}$ generators $T_j$, each with entries bounded by $2^{2w}$ since $2u+2v=2w$. Here $g\leq2^{2w}$, and $6(\lceil\eta w\rceil+1)\leq w+12\leq 3w$.
+
+Write $X$ in a basis chosen from the nearby integral vectors, $X=\sum_i c_i y_i$, using at most $n$ vectors. Take $v_i\in W$ within $\epsilon=2^{-(2A_0+5)w}$ of $y_i$. In $X/q$, the integer parts $\lfloor c_i/q\rfloor y_i$ go into $z$. Replacing $y_i$ by $v_i$ in the remaining fractional terms costs at most $n\epsilon$ entrywise. Thus $X/q$ is within $n\epsilon$ of $\sum_j a_jT_j$ modulo integers, with no bound needed on the real $a_j$.
+
+\newpage
+\topline{04}{One exponential rate}
+Set $K=(2A_0+8)w$, $M=2^K$. Since the $T_j$ are integral, reduce $a_j$ modulo one and round down to $b_j/M$ with integers $0\leq b_j<M$. Including the preceding error, the total error modulo integers is at most
+\[
+ 2^{4w}2^{-(2A_0+5)w}+\frac{2^{5w}2^{2w}}{2^{(2A_0+8)w}}
+ \leq 2\cdot 2^{-(2A_0+1)w}\leq q^{-2}.
+\]
+Expanding each $b_j$ in binary uses at most $K$ signed-table terms. Alternatively multiply through by $q$, put $b_j$ into one of the Boolean tables and use exponent $A_0 w-K$ in each term. Both height bounds hold with $H=2A_0+8$. Consequently, for $0<\eta\leq1/6$ and $w\geq6$,
+\[
+ \max\left\{d_w(A_0)/K,\ o_w(A_0,2A_0+8)\right\}
+ \leq 2^{6(\lceil\eta w\rceil+1)}\,g_w(\eta,2A_0+5).
+ \tag{2}
+\]
+\sub{The order of the limits}
+For any nonnegative count $r_w$, put $\lambda(r)=\limsup_{w\to\infty}w^{-1}\log_2\max(1,r_w)$. Suppress $w$ inside $\lambda$. With $A_0,H$ nonnegative integers and $B_0,\eta$ positive reals, define
+\[
+ \gamma_d=\sup_{A_0}\lambda(d(A_0)),\quad
+ \gamma_o=\sup_{A_0}\inf_H\lambda(o(A_0,H)),\quad
+ \gamma_g=\sup_{\eta,B_0}\lambda(g(\eta,B_0)).
+\]
+Equation (1) gives $\gamma_g\leq\min(\gamma_d,\gamma_o)$ since the polynomial factors vanish on this scale for every fixed $H$. Equation (2) gives $\max(\gamma_d,\gamma_o)\leq\gamma_g+6\eta$ for every sufficiently small fixed $\eta$. Taking $\eta\downarrow0$ proves equality.
+
+\call{\textbf{Logical consequence.} The common rate is positive exactly when any one of the three obstructions holds. Indeed, an eventual upper bound at every positive exponent forces rate zero. Conversely, rate zero gives any desired eventual exponent by using a smaller one first. In the OpenAI version first choose $H$ making the limsup less than $1/(2D)$, then take $w$ large enough to absorb the floor in $2^{\lfloor w/D\rfloor}$. For the anonymous version, a zero rate works at exponent $\eta$ with slack $\eta$. Conversely, given a count exponent and slack, apply the rule with a smaller parameter than both.}
+
+{\small\color{quiet}For the anonymous rule, larger slack only enlarges the permitted class. For nonpositive precision exponents the zero span already works. The Lean file \texttt{ArithmeticBridge.lean} checks the two-generator argument, rounding and quantization for arbitrary finite vectors. The network expansions, inequalities (1)--(2) as a whole, and limit argument have not been formalized.}
+
+
+\newpage
+\topline{05}{When does extra capacity suffice?}
+Keep the target $X$ and the six-index Boolean construction on page 2. Measure each edge by the base-two logarithm of its alphabet size divided by $w$. Choose $s,a,b\ge0$ and $0\le c,d\le1$. Each term chooses $\theta\in[0,s]$ and has the following upper bounds.
+\begin{center}
+\begin{tabular}{c|c|c|c}
+horizontal edges & vertical edges & diagonal $02$ & diagonal $13$\\[3pt]
+$a+\theta$ each & $b+s-\theta$ each & $c$ & $d$
+\end{tabular}
+\end{center}
+Write $G_w(B)$ for the minimum count under the near-span rule at tolerance $2^{-Bw}$ and $E_w$ for the count when $X$ must lie in the exact rational span. Thus $G_w(B)\le E_w\le 2^{2w}$. Put $A=1-c$, $D=1-d$, $R=\sqrt{A^2+D^2}$.
+
+\call{\textbf{Proposed capacity theorem.} For every fixed $B>3$, the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $G_w(B)=2^{o(w)}$.
+\item $E_w=2^{o(w)}$.
+\item The two budgets satisfy
+\[
+  (A+D)/2\ \le\ s+\min(a,b),\qquad R\ \le\ s+a+b. \tag{3}
+\]
+\end{enumerate}
+More precisely $\log_2 G_w(B)\ge w\max\{0,A+D-2(s+\min(a,b)),R-s-a-b\}-O(1)$. The proof uses the cited spectral results as inputs.}
+
+\sub{The anonymous rule}
+Set $s=1$, $a=b=c=d=\eta$ for $0\le\eta\le1$. The cut test always passes. The second test becomes $\sqrt2(1-\eta)\le1+2\eta$, or
+\[
+  \eta\ge\tau:=\frac{3\sqrt2-4}{2}=0.1213203435\ldots
+\]
+At $\tau$ the exact count is subexponential. For any fixed $\eta>\tau$ it is even bounded independently of $w$ (page 9). Below $\tau$ the count at each fixed $B>3$ is at least $2^{w(\sqrt2-1-(2+\sqrt2)\eta)-O(1)}$. The percentage measures additional bits per input bit. Alphabet sizes grow exponentially in these widths.
+
+The original definition uses $\eta$ a second time as a permitted \emph{count} exponent. In particular its budget $2^{\eta w}$ fails for every $\eta<(\sqrt2-1)/(3+\sqrt2)$ at $B>3$ and all sufficiently large $w$. The cutoff $\tau$ concerns \emph{zero} count exponent. It does not settle the exact transition for that moving count budget.
+
+\sub{Why both tests matter}
+With no extra capacity, $s=1$ and $a=b=c=d=0$, the cut inequality holds at equality. The second test still fails since $\sqrt2>1$. Conversely, take $s=a=c=d=0$ and $b=2$. There is ample total capacity, but it all runs vertically. The second test passes and the first fails.
+
+\newpage
+\topline{06}{A lower bound that survives rounding}
+\sub{First reduce the rational span to two errors}
+Let $g=G_w(B)$, $W$ its real span and $B>3$. Take the representation $X=\sum_i f_i y_i$ by at most $n=2^{4w}$ nearby integral vectors as on page 3. Choose $0<\rho<B-3$ and put $j=\lfloor\rho w\rfloor$. Round each $f_i/2^j$ independently to an integer $k_i$ with the correct mean, using its floor and ceiling. Put $z=\sum k_i y_i$ and $u=\sum (f_i/2^j-k_i)v_i\in W$. By independence and variance at most $1/4$,
+\[
+ {\mathbb E}\|X/2^j-z-u\|_F^2\le\tfrac14\sum_i\|y_i-v_i\|_F^2
+       \le \tfrac14 n^2 2^{-2Bw}.
+\]
+Fix an outcome with squared error no larger than this bound. Here $\|\cdot\|_F$ is the Euclidean norm of all entries. Each generator has entries bounded by $2^{(2a+2b+2s+c+d)w}$ by counting internal assignments. In $2^ju$, round each real coefficient down to a multiple of $2^{-Kw}$ for a fixed integer $K>2a+2b+2s+c+d+5$. Since $g\le2^{2w}$ and $\sqrt n=2^{2w}$, the extra Frobenius error is at most $2^{-w}$. This yields
+\[
+ X=Z+2^j z+L,\qquad 2^{Kw} Z\text{ integral},\quad
+ \|L\|_F/\|X\|_F\le 2^{j+(3-B)w}/2+2^{-2w},
+\]
+where $\|X\|_F=2^w$, and $Z$ is a rational combination of the $g$ networks.
+
+\sub{The geometric input}
+Place the four sites at distinct points of the plane with intersecting diagonals. Normalize their convex hull to have half-perimeter one. Write $h,v$ for the sums of horizontal and vertical lengths, and $p,q$ for the diagonal lengths. The target costs $(p+q)w$. Apply OpenAI's \atg{2030-L2065}{modular approximation of shared labels} with base two, denominator exponent $Kw$ and high exponent $j$, using its \atg{1279-L1283}{modular plane theorem}. The crossing point as center gives $\chi=0$, so both correction costs vanish. The entropy is at most $\log_2 3$, while the multiplier
+\[
+ 1-\log_2(1+3\|L\|_F/\|X\|_F)-Kw/(Kw+j)
+\]
+tends to $\rho/(K+\rho)>0$. Thus the supremum of ordinary plane prices of $Z$ is at least $(p+q)w-O(1)$, uniformly in the shape. Rational network maps work over either $\R$ or $\mathbb C$. The finite estimate matters here because the denominator-to-modulus exponent ratio need not vanish.
+
+\newpage
+\topline{07}{The two tests and why they suffice}
+\sub{Necessity}
+A wire of size $m$ costs its length times $\log_2 m$. Each Boolean contraction is a local linear image of its six wires. A rational linear combination of $g$ images is an image of their direct sum, with each scalar absorbed at one site. Every plane price is therefore at most
+\[
+ w\{s\max(h,v)+ah+bv+cp+dq\}+\log_2 g .
+\]
+Compare with page 6. Rectangles of half-perimeter one tending to a segment have $(h,v,p,q)$ tending to $(2,0,1,1)$ or $(0,2,1,1)$. A rhombus of side $1/2$ has $h=v=1$ and $p^2+q^2=1$. Choose $(p,q)=(A,D)/R$ for $R>0$, taking a limit at a zero coordinate. These give exactly the three deficits on page 5. The bound zero is automatic.
+
+\sub{Sufficiency at every spectral point}
+An ordinary spectral point on rational four-tensors is a nonnegative function $\varphi$ preserving units, zero, direct sums and products, monotone under local linear images. Use $\log_2\varphi$ on nonzero tensors. The four-party binary shared label has price one. Binary wire prices form a pseudometric of diameter at most one, admitting a \atg{708-L725}{geodesic CAT(0) extension}. Define $h,v,p,q$ as before using these distances.
+
+Take $h\ge v$ first. Write $x_1,x_2,x_3,x_4$ for the cyclic sides. A consequence of the CAT(0) quadrilateral bound is $p^2+q^2\le x_1^2+x_3^2+2x_2x_4$, and likewise with pairs exchanged. Indeed subdivide sides 2 and 4 into $m,n$ equal pieces. Sum the ordinary squared quadrilateral inequality on the $mn$ pairs of subsegments, orienting them to telescope the cross distances. More explicitly, subdivide paths $1\to2$ and $0\to3$ with respective points $B_i,C_j$. In cell $(i,j)$, use diagonals $(B_i,C_{j+1})$ and $(B_{i+1},C_j)$. Sum the differences of squared diagonal and cross-side lengths to get $p^2+q^2-x_1^2-x_3^2\le nx_2^2/m+mx_4^2/n$. Optimize $m/n$ by density, including limits at zero. Adding gives
+\[
+ (p+q)^2+(p-q)^2\le h^2+v^2,\qquad |p-q|\le v
+\]
+where the second inequality follows by detouring along the other diagonal.
+
+Set $t=(p+q-h+v)_+$. Then $t^2+(p-q)^2\le2v^2$. For $t\le v$ this is immediate. Otherwise subtract $(h-v)^2+2t(h-v)$ from the first inequality. Cauchy--Schwarz gives
+\[
+ Ap+Dq \le \tfrac{A+D}{2}(h-v)+Rv \le s h+ah+bv .
+\]
+Exchange horizontal and vertical when $v\ge h$. This is the scalar step checked in \texttt{Capacity.lean}. Page 8 turns these inequalities into actual networks.
+
+\newpage
+\topline{08}{From all spectral tests to actual tables}
+Write $\HH,\VV$ for the products of the horizontal and vertical binary wires, $\PP,\QQ$ for the two binary diagonals, $X_1=\PP\QQ$, and $X=X_1^w$. Products group the corresponding local indices. Define
+\[
+ M=\max_{\varphi}\left[Ap+Dq-s\max(h,v)-ah-bv\right]_+ ,
+\]
+where the maximum is over all ordinary rational spectral points. The \atg{619-L632}{spectral comparison theorem} gives compactness and the following implication. Strict spectral inequalities everywhere between two fixed nonzero tensors imply restriction at every power with a fixed direct-sum multiplicity.
+
+\call{\textbf{Exact count exponent.} $\displaystyle\lim_{w\to\infty}\frac{\log_2 E_w}{w}=M$.
+The lower bound holds at every $w$, by the same direct-sum price argument as on page 7 applied to an exact representation at each $\varphi$.}
+
+\sub{A fixed block with controlled rational coefficients}
+Let $m\ge1$ and denote $\lfloor xm\rfloor$ by $[x]_m$. Take
+\[
+ T_m=\HH^{[a]_m}\VV^{[b]_m}\PP^{[c]_m}\QQ^{[d]_m}
+       \big(\HH^{[s]_m}\oplus\VV^{[s]_m}\big).
+\]
+Its price is at least $m(ah+bv+cp+dq+s\max(h,v))-8$ since each binary distance is at most one. Set $r_m=\lceil 2^{mM+9}\rceil$. Then $\varphi(X_1^m)<\varphi(r_m T_m)$ for all $\varphi$, where $r_m T_m$ denotes the direct sum of $r_m$ copies. For some $C_m$ and every $k$, $X_1^{mk}$ is therefore a local rational image of $C_m(r_m T_m)^k$.
+
+Fix a single large $k$ and this witness. Expand the direct sums. There are at most $C_m(2r_m)^k$ wire networks. A term with $j$ horizontal choices has extra widths $j[s]_m$ horizontally and $(k-j)[s]_m$ vertically. The allowed split covers both. Repeat this fixed block to cover $w$ bits, treating the remaining $<mk$ bits by listing their matching entries. Products add widths, and weighted averages of splits are allowed.
+
+Clear denominators in the finitely many local tables once per block. Repeated products then give integers of magnitude $2^{O_{m,k}(w)}$ up to scalar factors. Expanding signed binary digits costs $O_{m,k}(w^4)$ Boolean terms per network. The polynomial cost vanishes on the exponential scale. The limsup is at most
+\[
+ \frac{\log_2 C_m}{mk}+\frac{1+\log_2 r_m}{m}.
+\]
+Take $k$ arbitrarily large, then $m$ arbitrarily large. This proves the formula. When (3) holds, page 7 gives $M=0$, completing both directions of the capacity theorem.
+
+\newpage
+\topline{09}{Packing the terms above the cutoff}
+Fix $\eta>\tau$. Take $\eta'$ strictly between $\tau$ and $\min(1,\eta)$, and choose $\rho>0$ with $4\rho<\eta-\eta'$. We give the details because an arbitrary rational tensor map need not have Boolean entries, and two summands need not use the same split.
+
+\sub{Step 1 \quad Fix the blocks before letting the width grow}
+Use page 8 with allowance $\eta'$. There $M=0$. Choose $m$ and then $k$ once so that, before the digit expansion, there are at most $2^{\rho w}$ rational networks for all large $w$. This absorbs the bounded remainder count. At each site multiply by a common denominator for all tables of one block and use its corresponding power for repetitions. Hence one common scalar outside the whole sum suffices. Every integer table entry has at most $Cw$ bits for a fixed $C$. The remaining bits use only Boolean tables.
+
+\sub{Step 2 \quad Put compatible summands on the same wires}
+Group the summands in intervals of length at most $\rho$ according to their split parameter. In each group pad the six alphabets to their respective maxima, setting table entries to zero outside their old ranges. Relative to any split in that group the cost increases by at most $\rho w$ bits per side. The two diagonal bounds do not change.
+
+Add the summand index to three edges forming a spanning tree. At each vertex require all incident copies of that index to agree and use the selected table. Every assignment with nonzero weight has one common choice, and every original choice occurs exactly once. Contraction therefore sums the whole group. This costs at most $\rho w$ bits on each of the three edges.
+
+\sub{Step 3 \quad Convert signed tables to counts}
+Expand each of the four integer tables into positive and negative digits of radix $2^{\lfloor\rho w\rfloor}$. This gives a bounded number of terms because $C$ and $\rho$ are fixed. To realize a nonnegative digit at a vertex, append a fresh counter to its outgoing edge in the clockwise cycle. Require that counter to be less than the digit. The receiving table ignores this new counter. The four counters are independent, so summing over them multiplies the four digits. Each side pays at most $\rho w$ extra bits. Signs, radix powers and common denominators go into the rational span.
+
+\call{The total side increase is at most $3\rho w$. The number of groups and digits is bounded independently of $w$, proving $E_w=O_\eta(1)$. The proof supplies no practical constant or starting width. The strict slack is used for packing.}
+
+\newpage
+\topline{10}{The remaining gap and a sharp slope}
+In the equal-allowance model write $x=p+q$, $m=\max(h,v)$, $L=x+h+v$. By page 8 the exact rate is $M(\eta)=\max_\varphi[x-m-\eta L]_+$. Let $\lambda_B(\eta)$ be the limsup rate for the anonymous rule with slack $\eta$ and fixed $B>3$. We allow $\eta=0$ by the same definition. For $0\le\eta<\tau$,
+\[
+ (2+\sqrt2)(\tau-\eta)\ \le\ \lambda_B(\eta)\ \le\
+ M(\eta)\ <\ 4(\tau-\eta). \tag{4}
+\]
+The lower bound is page 5. For the upper bound, $x-m\le\tau L$ by page 7. Moreover $L\le4$ by \href{https://lemmata.iol.berlin/tensor-rank}{Khoruzhii's complete graph bound} for $K_4$ (also \href{https://arxiv.org/abs/2610.34273}{arXiv 2610.34273}). Indeed $L$ is the price of all six binary wires, and a spectral point is bounded by asymptotic rank, here $2^4$.
+
+\sub{Why equality forces a flat square}
+Suppose $x-m=\tau L$. Order $h\ge v$. Page 7 gives $x\le h-v+\sqrt2 v$, making $x-m-\tau L\le -2\tau(h-v)$. Thus $h=v$ and $x=\sqrt2 h$. Since a spanning tree can produce a shared bit of price one, $h>0$. The bound on $(p+q)^2+(p-q)^2$ gives $p=q$. By the \euc{222-L241}{squared quadrilateral inequality} and \href{https://arxiv.org/abs/0705.1042}{Ptolemy},
+\[
+ x^2\le\sum_i x_i^2 + 2(x_1x_3+x_2x_4)=h^2+v^2.
+\]
+Equality forces equality in the quadrilateral inequality. Opposite sides are equal and the four points fill a Euclidean square in the geodesic spectral extension. Its \atg{819-L849}{flat diagonal law} gives $1=h$ by half-perimeter. Thus $L=2+\sqrt2<4$. Compactness now gives the strict inequality in (4).
+
+\sub{First-order behavior and the common rate}
+As $\eta\uparrow\tau$, any convergent subsequence of maximizing spectral points has a limit with $x-m=\tau L$. Equivalently one can take subsequences of the compact image of the spectrum in the six distances. Hence $L\to2+\sqrt2$. Since $M(\eta)\le(\tau-\eta)L$ at a maximizer, both rates in (4) are asymptotic to $(2+\sqrt2)(\tau-\eta)$.
+
+\call{For the common rate of pages 2--4, monotonicity in slack gives $\gamma_g\le M(0)$. Sending $\eta$ to zero in the lower bound gives
+$\sqrt2-1\le\gamma_d=\gamma_o=\gamma_g<6\sqrt2-8$.
+These endpoints are approximately $0.4142$ and $0.4853$. This does not resolve the four-bit conjecture for arbitrary preflats.}
+
+\newpage
+\topline{11}{An exact formula with both errors}
+Keep the weighted budgets on page 5. Let $M_{\rm mod}$ be the maximum in the formula on page 8 restricted to \atg{1047-L1066}{modular spectral points}. Use OpenAI's \atg{938-L953}{two-error order} and spectral comparison for that order. Then
+\[
+  \sup_{B>0}\limsup_{w\to\infty}\frac{\log_2 G_w(B)}{w}=M_{\rm mod}.
+  \tag{5}
+\]
+\sub{From the spectrum to near spans}
+Use the block $T_m$ from page 8, now with $r_m=\lceil 2^{m M_{\rm mod}+9}\rceil$. Comparison gives $X_1^m\preceq_{\rm M} r_m T_m$. At power $k$ expand the direct sums in a witness of this order. There are at most $2^{\epsilon k}(2r_m)^k$ networks. Each local dyadic table of height $O(k)$ is a linear combination of $O(k)$ Boolean tables by clearing the common power of two and splitting signed digits. Their fourfold expansion therefore costs a polynomial factor.
+
+For any prescribed $B$, take order precision $j=Ck$ for an integer $C>Bm+1$. The argument of page 3 puts $X_1^{mk}$ in the near span with tolerance $2^{1-j}$. A remainder of fewer than $m$ bits costs a bounded number of indicators and preserves this tolerance by tensoring the two nearby vectors with the remainder target. For large $k$ it meets $2^{-Bw}$ at the full width $w$. The rate is at most $(\epsilon+1+\log_2 r_m)/m$. Send $m$ to infinity.
+
+\sub{From near spans to the spectrum}
+Take $\sigma$ strictly above the left side in (5). For every fixed required precision the count is eventually at most $2^{\sigma w}$. At width $w=mk$, page 3's fractional-part argument and page 4's grid rounding, applied directly to the six wires, give a two-error representation with the same count and any prescribed rate $Ck$. Indeed take $q=2^{Ck}$, initial $B>2C/m+5$ and a grid exponent $Kw$ with $K>2C/m+2a+2b+2s+c+d+4$. Each rounded coefficient has linear dyadic height and can be absorbed at one site.
+
+Take the block $T_m$ with all five floors replaced by ceilings, and $r=\lceil2^{\sigma m}\rceil$ copies. In its $k$th power each of the $r^k$ outer labels can choose a separate split. For a term of total split $\theta w$, take $\lceil\theta w\rceil$ horizontal units among $k\lceil sm\rceil$ flexible units, allowing arbitrary integer allocations \emph{within} each block. This requires replacing the two endpoint alternatives by the direct sum of all $\lceil sm\rceil+1$ integer splits. The vertical rounding detail is given on page 12.
+
+\newpage
+\topline{12}{The count budget and a parity test}
+Add one extra bit to each fixed side allowance per block. Then both rounded demands fit, since rounding the split up consumes less than one vertical bit. Each label selects the required summand in the product and kills the others. Pad with zeros, apply its tables and sum by forgetting the label. This is one local restriction with the required dyadic heights. So $X_1^m$ is below the enlarged supply in the modular order for every $m$. Applying any modular spectral point and dividing by $m$ charges at most $\sigma+O(\log(m+2)/m)$ beyond the allotted wire prices. Let $m\to\infty$ and then decrease $\sigma$ to prove (5).
+
+\sub{A different threshold for the original moving budget}
+In the equal-allowance model the infimum $\delta_*$ of the $\delta>0$ for which every fixed precision eventually fits $2^{\delta w}$ terms is therefore
+\[
+ \delta_*=\max_{\varphi\ {\rm modular}}\frac{x-m}{1+L},
+ \qquad
+ \frac{\sqrt2-1}{3+\sqrt2}\le\delta_*<\frac{4\tau}{5}.
+\]
+Here $m=\max(h,v)$ again. Below the maximum, (5) forces failure at some precision. Above it the rate is strictly below budget. The bounds follow from (4) and compactness as on page 10. Numerically the infimum lies between $9.3836\%$ and $9.7057\%$. Behavior exactly at the infimum is not determined.
+
+\sub{A consequence of Nilsson's finite estimate}
+At the square, suppose a modular spectral point $P$ of a modular flat satisfies the binary Frobenius estimate of \href{https://certxiv.org/pdf/certxiv:2612.00158v2.pdf\#page=2}{Nilsson, Theorem 1(2)}. For this input see \href{https://hexagonmath.org/pdf/2612.04265v4\#page=34}{Eto, Proposition 5.16 and Corollary 5.17}. Let $Y$ be \emph{any} integral lift of $X$ modulo two. By \href{https://hexagonmath.org/pdf/2612.04265v4\#page=45}{Eto, Theorem 7.11}, $P(Y)=2^{\sqrt2 w}$ at half-perimeter one. If $2^{Hw}Z$ is integral and $\|Y-Z\|_F\le 2^{-\epsilon w}$ with $0<\epsilon<H$ and $Hw$ integral, then
+\[
+ P(Y)\le\left(1+\frac{2}{2^{\epsilon/H}-1}\right)P(Z).
+\]
+Indeed $J=2^{Hw}(Y-Z)$ is congruent to $-2^{Hw}Z$ modulo $2^{Hw}$. For $J\ne0$, its log norm is at most $(H-\epsilon)w$. Apply \href{https://certxiv.org/pdf/certxiv:2612.00158v2.pdf\#page=3}{Nilsson, Lemma 2} at $z=2$, then use subadditivity. The case $J=0$ is immediate. Thus even a varying integral lift, with no bound on its entries, has the same square count obstruction at this accuracy. For instance, if $Z$ is a sum of $N$ ordinary networks of side widths $u+v\le w$, each has $P$-value at most $2^w$, giving $N\ge 2^{(\sqrt2-1)w}/(1+2/(2^{\epsilon/H}-1))$. This last result is conditional on the specified arithmetic input. It is separate from pages 5--10.
+
+\newpage
+\topline{13}{What remains to be determined}
+\sub{One question would settle the full curve}
+Equation (5) at equal allowance gives a convex function $F(\eta)$, the maximum of zero and the affine functions $x-m-\eta L$ of the modular spectrum. Since $L\le4$, it is continuous at zero. Consequently the common rate on page 4 is exactly $F(0)$, because the supremum there takes $\eta$ down to zero. The remaining issue is whether every modular spectral point on four parties satisfies
+\[
+  p+q-\max(h,v)\ \le\ \sqrt2-1 .
+\]
+An affirmative answer, together with $F(\tau)=0$, forces the whole curve to agree with the straight lower bound by convexity. A counterexample must have $m>1$ by $x\le\sqrt2m$ and cannot be a flat square. The same test over all ordinary spectral points would settle the exact Boolean span exponent too.
+\begin{center}
+\begin{tikzpicture}[x=0.642cm,y=5.1cm,font=\small]
+\fill[mist] (0,.48528137)--(12.132034,0)--(0,.41421356)--cycle;
+\draw[quiet,->] (0,0)--(13.45,0);
+\draw[quiet,->] (0,0)--(0,.56);
+\draw[teal,line width=1.2pt] (0,.41421356)--(12.132034,0);
+\draw[gold,line width=.9pt,dashed] (0,.48528137)--(12.132034,0);
+\draw[quiet,line width=.7pt,densely dotted] (0,0)--(12.5,.125);
+\node[left] at (0,.497) {$0.4853$};
+\node[left] at (0,.402) {$0.4142$};
+\node[below] at (0,0) {$0$};
+\node[below] at (12.132034,0) {$12.13\%$};
+\node[below] at (5.9,-.016) {\sffamily allowance per wire};
+\node[above,align=center,text=quiet] at (9.2,.35) {\sffamily Growth rate must lie\\[-1pt]\sffamily between the two lines};
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}The dotted line is the anonymous definition's moving count budget $\delta$. The shaded wedge is small but still leaves room for a different threshold. The upper endpoint at zero is excluded.}
+
+\sub{Prior work and limits}
+\href{https://aixiv.online/pdf/2612.06590\#page=17}{Houlberg, Corollary 6.3} already gives the equal-weight matching inequality. \href{https://hexagonmath.org/pdf/2611.01066v1\#page=8}{Sra, Lemma 4.1} studies rectangular crossings via ranks across two cuts. \href{https://certxiv.org/pdf/certxiv:2612.00137v2.pdf\#page=28}{Xu, \S3} fixes a network for its four-site cost theorem. Our terms can choose different splits. \href{https://certxiv.org/pdf/certxiv:2612.00175v2.pdf}{Nilsson's square theorem} treats all preflats and general integral lifts. Here the exact target is fixed and we need the sum law.
+
+The proposed contribution is the quantitative comparison for the three source definitions, including the weighted criterion for the Boolean near-span model. This is a research draft building on recent preprints. Neither priority nor full independent verification is established.
+\end{document}
