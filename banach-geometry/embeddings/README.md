@@ -1,6 +1,6 @@
 # Embeddings of mixed norms and general metric spaces
 
-Research drafts prepared for Willy Nilsson with substantial AI assistance from ChatGPT and Codex. The versions here are dated 28 December 2026. **No claim of priority is made.** Literature checks were targeted and incomplete. The arguments have been through internal AI-assisted review. None of these manuscripts has been formally verified in full or externally peer reviewed.
+Research drafts prepared for Willy Nilsson with substantial AI assistance from ChatGPT and Codex. The versions here are dated 28–29 December 2026. **No claim of priority is made.** Literature checks were targeted and incomplete. The arguments have been through internal AI-assisted review. None of these manuscripts has been formally verified in full or externally peer reviewed.
 
 ## Reading guide
 
@@ -13,6 +13,8 @@ The [graph paper](papers/graphgap.pdf) gives a quantitative characterization for
 The [renorming paper](papers/curved.pdf) gives a positive answer to [Pisier's Problem 2.2](https://arxiv.org/pdf/0802.0476v5#page=14), including the case of a merely curved space. Theorem 5 gives an equivalent sphere condition under superreflexivity. The map has to respect scalar phases. It need not be injective. Theorem 7 gives finite average distortion for a range of snowflakes, addressing a class of spaces in [Naor’s Question 15](https://arxiv.org/abs/1905.01280).
 
 The [curvature moduli paper](papers/moduli.pdf) gives a negative answer to [Pisier's Problem 2.3](https://arxiv.org/pdf/0802.0476v5#page=14), repeated by [Fantato and Ferenczi](https://arxiv.org/pdf/2612.37423v1#page=25). Every possible rate, up to universal factors, occurs in a space with Hilbert subspace and Hilbert quotient. Theorem 5 gives a sharp bound on distances under homeomorphisms of the unit spheres. [Hamad's Corollary 6.2](https://hexagonmath.org/pdf/2612.02179v2#page=9) already treats the distinct Problem 2.4.
+
+[Different critical exponents for Markov type and martingale type](papers/separation.pdf) asks how much a reversible random walk can tell us about general martingales. [OpenAI's superreflexivity theorem](https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf) establishes that the two best exponents exceed one together. Our proposed construction gives spaces where the best exponents differ, even with the Markov constant arbitrarily close to one. For example, a space can have Markov type two and fail martingale type at some exponent strictly below two. Sections 3–6 are the core of the argument. Section 7 proves that in the quadratic case the largest gap is of order $\epsilon$ when $M_2\le 1+\epsilon$.
 
 The [maximal inequality](papers/maximal.pdf) gives a proposed affirmative answer to [Naor, Peres, Schramm and Sheffield, Section 8, item 8](https://arxiv.org/pdf/math/0410422v1#page=23). A weak tail inequality for the final displacement of every stationary reversible chain implies the strong moment inequality for the largest excursion. Theorem 1 also treats higher moments using the sum of the actual jump costs along the path.
 
@@ -58,6 +60,7 @@ The [permutation test](papers/shuffle.pdf) treats individual finite metrics in p
 | [Which spaces preserve small spectral norms on regular graphs?](papers/graphgap.pdf) | Theorem 1 characterizes the graph test by a one-sided approximation. Theorem 4 separates it from uniform curvature. Theorem 8 gives the full range of pairs, and Theorem 9 proves the optimal $t\log(2/t)$ bound outside superreflexivity. | [TeX](source/graphgap.tex) |
 | [Curved norms, products of contractions and maps of spheres](papers/curved.pdf) | Theorem 1 proves full curvature in every equivalent uniformly convex norm on a curved space. Corollary 4 treats extensions, Theorem 5 gives the sphere criterion and Theorem 7 controls average distortion. | [TeX](source/curved.tex) |
 | [Curvature moduli of twisted Hilbert spaces](papers/moduli.pdf) | Theorem 1 realizes every admissible decay profile on matrices and on regular graphs. Corollary 2 answers Pisier’s Problem 2.3. Theorem 5 and Proposition 6 give the sharp logarithmic estimate for maps of unit spheres. | [TeX](source/moduli.tex) |
+| [Different critical exponents for Markov type and martingale type](papers/separation.pdf) | Theorem 1 separates the suprema. Theorem 2 prescribes slow divergence at a missing endpoint. Proposition 13 gives the sharp order near constant one, and Corollary 14 treats duals and extension. | [TeX](source/separation.tex) |
 | [Weak, strong and maximal Markov type](papers/maximal.pdf) | Theorem 1 gives the comparison. Sections 2–4 use extra leaves at the starting and stopping points of an excursion. | [TeX](source/maximal.tex) |
 | [A quantile criterion for maximal Markov type](papers/quantile.pdf) | Theorem 1 gives a fixed-quantile criterion. Corollary 3 applies it to edge Markov type two. Section 3 gives the change of path weights and two cuts. | [TeX](source/quantile.tex) |
 | [Sharp average distortion from coordinate spaces to the line](papers/averages.pdf) | Theorem 1 gives the joint estimates. The proof uses a tree of coordinate sets and independent exponential coordinates. | [TeX](source/averages.tex) |
@@ -125,5 +128,7 @@ The mixed-norm program takes up [Naor and Schechtman, Section 3](https://arxiv.o
 ## Reproducing the manuscripts
 
 Run `python3 verify.py` from this directory with pdfLaTeX and Poppler installed. The script checks the [digests](SHA256SUMS.txt), compiles each source three times with [shared.tex](source/shared.tex) and compares the extracted text of each page with its archived PDF. Running titles and pagination are applied separately and the comparison omits the margins. Tool versions can affect layout and extraction. These checks cover document reproduction only.
+
+For the separation paper, install the TikZ and caption packages for pdfLaTeX. Run [`python3 checks/separation_check.py`](checks/separation_check.py) separately to check selected identities on 36 finite reversible networks and seven binary tree examples using exact rational arithmetic. These tests do not verify the general inequalities or the limiting arguments.
 
 Use [the history of this directory](https://github.com/WillyNilsson/ResearchReplay/commits/main/banach-geometry/embeddings/) to identify specific public versions.

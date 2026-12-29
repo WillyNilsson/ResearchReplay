@@ -4,6 +4,8 @@
 
 **[Banach geometry and finite Ramsey theory](banach-geometry/embeddings/)** · [Mixed-norm classification](banach-geometry/embeddings/papers/patterns.pdf) · [Sharp bounds for mixed Lebesgue targets](banach-geometry/embeddings/papers/suffix.pdf) · [Finite-depth sequence targets](banach-geometry/embeddings/papers/levels.pdf)
 
+[Markov type and martingale type](banach-geometry/embeddings/papers/separation.pdf) · [Maximal Markov type](banach-geometry/embeddings/papers/maximal.pdf) · [Quantile criterion](banach-geometry/embeddings/papers/quantile.pdf)
+
 [Linear and metric KS inequalities](banach-geometry/embeddings/papers/ks.pdf) · [Cotype and universality](banach-geometry/embeddings/papers/endpoint.pdf) · [Lipschitz surjections](banach-geometry/embeddings/papers/simplex.pdf) · [Density Ramsey theorem](banach-geometry/embeddings/papers/lines.pdf) · [Monochromatic or rainbow](banach-geometry/embeddings/papers/canonical.pdf)
 
 [Six earlier nonlinear geometry drafts](banach-geometry/) · [Uniform and coarse universality](banach-geometry/papers/universality.pdf) · [Net distance zero](banach-geometry/papers/nets.pdf)
