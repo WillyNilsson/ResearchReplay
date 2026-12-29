@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Local and global products for perverse filtrations](multiplicativity/) | Counterexamples to both directions of Zhang's Conjecture 1.1 and sharp dimension ranges for each implication | Proper flat maps of smooth complex varieties. Only the motivic application uses the companion Chow paper |
 | [Two outer perverse degrees in relative Chow motives](relative/) | Functorial motivic perverse truncations for defect at most two, strong intersection complexes of threefolds in positive characteristic and an outer Tate isomorphism | Middle strict supports require a further dimension bound. No general motivic $t$-structure or absolute decomposition is assumed |
 | [Multidegrees and cohomological growth](dynamics/) | Numerical $G_r$, degreewise spectral comparison for finite correspondences, and dynamical comparison through dimension three including stationary iteration | The general bound on actual operators uses a semisimplicity hypothesis. The trace estimates do not require it |
 | [Perverse filtrations and the Lefschetz conjecture](perverse/) | A Laurent formula for algebraic splittings. Descent of $B$ under dominant morphisms in all characteristics and two single-cycle tests | Requires $B$ on the source. Acts on cohomology, with no relative support claim. Characteristic-zero descent was already available |

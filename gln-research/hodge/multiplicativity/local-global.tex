@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Local and global products for perverse filtrations},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Local and global products}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ra}{\mathbf r}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\bD}{\mathbf D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ssm}{\mathrm{ss}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\BM}{\mathrm{BM}}
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\ph}{\,{}^p\!H}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\pD}{{}^pD}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\HHom}{\operatorname{Hom}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\sm}{\mathrm{sm}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Local and global products\\[2pt] for perverse filtrations\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+We give a counterexample to the global-to-local implication of Zhang's Conjecture 1.1. A flat projective family of cubic surfaces, modified at two fibers and twisted by an elliptic curve, has multiplicative global perverse filtration. The local filtrations fail to be multiplicative along two disjoint curves. A connected \'etale base change of degree three destroys global multiplicativity. We also disprove the converse by a sevenfold over a threefold, using the mixed Chern class of a Poincar\'e line bundle. The dimensions in both directions are sharp. We prove the equivalence over smooth curves and the local-to-global implication for every smooth base of dimension at most two or relative dimension at most three. For surface fibrations we describe both obstructions by sheaves of component classes. The local condition is equivalent to vanishing of triple intersections in transverse one-parameter slices and, using relative Chow projectors, to multiplicativity of the motivic filtration.
+\end{abstract}
+
+\section{The question}
+
+Let $f:Y\to X$ be a proper flat surjection of smooth connected complex algebraic varieties of dimensions $b+r$ and $b$, respectively. We work with rational Betti cohomology. Put $K=Rf_*\Q_Y$ and use the normalization of Zhang \cite[(1)--(3)]{Zhang}. The global and local perverse filtrations are
+\begin{align*}
+ P_i H^*(Y)&=\im\left(\mathbb H^*(X,{}^p\tau_{\le b+i}K)\to\mathbb H^*(X,K)\right),\\
+ P_i H^*(Y_x)&=\im\left(H^*(({}^p\tau_{\le b+i}K)_x)\to H^*(K_x)\right).
+\end{align*}
+Multiplicativity means $P_i\cdot P_j\subset P_{i+j}$ under the usual cup product, in every pair of cohomological degrees. Zhang \cite[Conjecture 1.1]{Zhang} asks whether global multiplicativity is equivalent to local multiplicativity on every fiber. We address that general conjecture, which is separate from the theorems in \cite{Zhang} on Hilbert schemes of fibered surfaces.
+
+\begin{theorem}\label{negative}
+There is a flat projective surjection $Y^4\to X^2$ between smooth projective varieties with connected fibers and smooth cubic surface as general fiber for which the global filtration is multiplicative but the local one fails at every point of two disjoint elliptic curves. Global multiplicativity fails after a connected finite \'etale base change of degree three.
+\end{theorem}
+
+Write
+\[
+             M_i=\ph^{b+i}(K)[-b-i],\qquad 0\le i\le 2r .
+\]
+The decomposition theorem gives a splitting $K\simeq\bigoplus M_i$ \cite{BBD,dCM}. Indeed, by the stalk bound on fiber cohomology and duality, a strict support of codimension $c$ in $M_i$ requires $c\le i\le 2r-c$. We call the filtration \emph{multiplicative in the derived category} if
+\begin{equation}\label{bad}
+          M_i\otimes M_j \longrightarrow K\otimes K
+          \xrightarrow{\cup} K\longrightarrow M_k
+                    \quad\text{is zero whenever }k>i+j .
+\end{equation}
+This is independent of the splitting. It says that multiplication on the two truncations has zero composite with the quotient beyond their summed normalized index. It implies both global and all-fiber multiplicativity, by hypercohomology and by stalks.
+
+\begin{theorem}\label{reverse}
+There is a flat projective surjection $Y^7\to X^3$ of smooth projective varieties with connected fibers for which every local filtration is multiplicative but the global one is not. A second such family has the same local filtered cohomology rings and isomorphic derived direct image as an object, but has multiplicative global filtration.
+\end{theorem}
+
+\begin{theorem}\label{positive}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Over a smooth curve all three conditions are equivalent, in every relative dimension.
+\item On a smooth base of dimension at most two, all-fiber multiplicativity implies derived multiplicativity.
+\item If $r\le3$, all-fiber multiplicativity implies derived multiplicativity for any $b$. For $r\le1$ derived multiplicativity is automatic.
+\end{enumerate}
+\end{theorem}
+
+For fixed dimensions the full answer is therefore
+\[
+\begin{array}{c|l}
+ \text{implication valid for every such }f & \text{exact range}\\ \hline
+ \text{global}\ \Longrightarrow\ \text{all local} & b\le1\text{ or }r\le1\\
+ \text{all local}\ \Longrightarrow\ \text{global} & b\le2\text{ or }r\le3 .
+\end{array}
+\]
+Indeed the case of a point base is immediate. Either counterexample persists upon product with a smooth projective base factor and independently with a smooth projective fiber factor, by K\"unneth and smooth pullback. The first factor adds no normalized index, the second adds the ordinary cohomological degree. Thus every excluded dimension pair has a smooth projective counterexample with connected fibers. Sections~\ref{surfaces} and \ref{chow} treat the case $r=2$ in more detail. The counterexamples and all the cohomological statements are independent of the Chow lift in Section~\ref{chow}.
+
+\section{A cubic pencil and its twist}\label{pencil}
+
+In $\PP^3_{[x:y:z:w]}$ take six planes, using the same letters for their equations,
+\[
+ (A_0,A_1,A_2)=(x,y,z),\qquad
+ (B_0,B_1,B_2)=(w+y+2z,w+z+2x,w+x+2y).
+\]
+Cyclic permutation of $x,y,z$ generates a group $G$ of order three acting transitively on each triple. No four planes meet. For three $A$'s this follows by evaluating at $[0:0:0:1]$, and the three $B$'s meet at $[1:1:1:-3]$. With two $A$'s the coefficients of the remaining coordinate in the three $B$'s are distinct. All triple intersections are transverse.
+
+Resolve the pencil
+\[
+                     [A_0A_1A_2:B_0B_1B_2]
+\]
+by blowing up the nine lines $A_i\cap B_j$ in three stages in order of $j-i=0,1,2$ modulo three, taking strict transforms. Lines with both indices different are skew, so each stage consists of three disjoint smooth rational curves. A strict transform of a line is unchanged as a curve, since its intersections with preceding centers are finite. The smooth projective threefold $T$ so obtained carries the $G$-action.
+
+At an ordinary base point the pencil locally has the form $[u:v]$ and is resolved by blowing the line $u=v=0$. At an intersection of two $A$'s and a $B$ it has the form $[uv:z]$ up to a change of coordinates by a unit. Blow up, say, $u=z=0$. The chart $z=ua$ has map $[v:a]$, resolved by blowing the other strict line $v=a=0$. The chart $u=za$ has map $[av:1]$. Interchanging numerator and denominator treats the other triple base points. Each exceptional divisor dominates $\PP^1$ since over the general point of its line the map on the exceptional $\PP^1$ is an isomorphism. This gives a flat projective morphism
+\[
+                            g:T\longrightarrow\PP^1
+\]
+by integrality of $T$ and regularity of the curve.
+
+The fibers at $0,\infty$ are reduced unions of the three strict planes of the respective triples. Each has one transverse triple point, unaffected by the blowups. For $t\ne0,\infty$ the cubic $A_0A_1A_2=t B_0B_1B_2$ is irreducible. Otherwise it has a linear factor $H$, different from all six planes. For each $i$, the line $H\cap A_i$ must be a line $A_i\cap B_{j(i)}$. Distinct values of $j(i)$ would give two skew lines in $H$. Thus $j(i)$ is constant, forcing $H=B_j$, a contradiction. This excludes nonreduced cubics as well. Along the base lines these cubics are smooth by the same local equations. The blowups on them are along Cartier divisors, so the strict transforms are unchanged. The general member is smooth by generic smoothness. All fibers are connected.
+
+\subsection{Local failure}
+
+For maps to a smooth curve we have a simple description of the graded objects. A full-support summand of $M_i$ is a constructible sheaf in ordinary degree $i$, by the description of intermediate extension on a curve as the invariant-section sheaf shifted by one. A punctual summand lies in ordinary degree $i+1$.
+
+Write $D_0,D_1,D_2$ for the components over $0$. In the local filtration,
+\[
+           P_2 H^4(T_0)=0,\qquad
+           \alpha_i=c_1(\OO_T(D_i))|_{T_0}\in P_1 H^2(T_0).
+\]
+Indeed the kernel of specialization in degree two to a nearby smooth fiber is precisely $P_1$. A full-support summand in ordinary degree two injects into a nearby stalk, while a punctual summand dies. The vertical divisor classes specialize to zero. On the other hand
+\[
+                    \int_{D_2}\alpha_0\alpha_1
+                      =D_0 D_1 D_2=1 .
+\]
+This pairing uses the component as a cycle and does not require Poincar\'e duality on the singular fiber. The same calculation works at $\infty$.
+
+\subsection{The invariants and the quotient}
+
+On $H^*(T)^G$ we have
+\[
+                        P_1=P_0=g^*H^*(\PP^1).
+\]
+In fact $M_0=\Q_{\PP^1}$ by connectedness and the strict-support bound. The unit realizes this step. There is no full-support part of $M_1$ since a smooth cubic surface has zero $H^1$. At every parameter $H^4(T_t)$ is the permutation module on the components, with invariant dimension one. This follows by removing the lower-dimensional loci to compute top cohomology. The constant full-support part of grade four already gives one invariant class at every stalk. Thus the punctual summands of grade three have no invariants. Equivariant relative hard Lefschetz for an averaged ample class gives the same conclusion for grade one. Taking invariants is exact. One can equivalently apply perverse truncation to the direct summand of $Rg_*\Q$ given by the averaging projector.
+
+Every filtration step is a module over base cohomology, by the natural action on the hypercohomology of truncations. Thus the invariant filtration is multiplicative. For indices both at least two the sum is already at least four, and with an index at most one the corresponding factor is a base class.
+
+Now take an elliptic curve $E$ with $G$ acting by translation by a point of exact order three. Set
+\[
+   Y=(T\times E)/G,\qquad X=\PP^1\times (E/G),\qquad f:Y\longrightarrow X .
+\]
+The action is free, the quotients are smooth and projective, and the base change along $\PP^1\times E\to X$ is $g\times\id_E$ by the torsor identity. Thus $f$ is flat and projective with the stated fibers. The local filtrations agree with those of $g$. Indeed \'etale pullback is perverse-exact, and smooth pullback by the extra curve shifts the perverse indexing by one, canceled by the increase of $b$.
+
+With the same indexing the global filtered ring is
+\[
+          H^*(Y)\simeq H^*(T\times E)^G
+                     \simeq H^*(T)^G\otimes H^*(E),
+\]
+with the filtration on the first factor. Pullback and trace identify hypercohomology downstairs with the invariant part upstairs for the truncations and the full complex, compatibly with the maps between them. Apply exactness of invariants, K\"unneth for the truncated complexes and triviality of translations on $H^*(E)$. Global multiplicativity follows.
+
+Upstairs $c_1(\OO_T(D_i))$ belongs to $P_1 H^2(T)$. Its only possible higher component is a section of the full-support degree-two sheaf and is zero by restriction to the smooth locus. The product of two such classes cannot be in $P_2$ by restriction to $T_0$. This failure survives product with $E$. This proves Theorem~\ref{negative}.
+
+\section{Detecting products on the fibers}\label{positiveproof}
+
+We prove Theorem~\ref{positive}. Write $P_i^K=\ph^{b+i}K$, so $M_i=P_i^K[-b-i]$. We will use two facts about the splitting.
+
+\begin{lemma}\label{amplitude}
+For proper $f$ as in Section~1 we have
+\[
+             \cH^a(M_i)=0\qquad\text{unless}\qquad
+                   i\le a\le \min(2i,2r).
+\]
+We may choose a splitting pairing opposite normalized indices perfectly, with all other pairs orthogonal, for the Verdier trace pairing on $K$.
+\end{lemma}
+\begin{proof}
+The lower bound follows from the perverse bounds on a $b$-fold and the upper bound $2r$ from proper base change. To see the other upper bound it suffices to have a local isomorphism of rational perverse sheaves $P_i^K\simeq P_{2r-i}^K$. For projective $f$ this is relative hard Lefschetz. For completeness, duality on $K$ identifies the latter with the Verdier dual of the former. Locally each $P_i^K$ is polarizable as a pure Hodge module, so self-dual on the rational sheaf level \cite{Sai,Sch}. Indeed on a quasi-projective open take a smooth projective-over-base modification of the source by Chow's lemma and resolution. Pullback followed by degree-normalized trace splits the original object off the new one, also in Hodge modules, by the degree formula between smooth varieties. The projective direct image theorem and restriction of polarizations to pure subobjects give the assertion. Now
+\[
+                      M_i\simeq M_{2r-i}[2r-2i]
+\]
+locally, so the upper bound $2r$ on the latter unshifted object gives $2i$ on the former.
+
+Choose any decomposition inducing the identity on the graded pieces. The trace pairing $K\otimes K\to\Q_X[-2r]$ makes $K$ self-dual for $R\mathcal Hom(-,\Q_X[-2r])$. Relative to the perfect opposite-index pairing on the graded pieces, the transported form is given by a self-adjoint upper unitriangular endomorphism $G$ of the direct sum. Indeed a map from $M_i$ to $M_j$ vanishes for $i<j$, and the diagonal pairings are the induced dualities. Precompose the splitting by $G^{-1/2}$ using the finite binomial series in $G-1$. This gives the required isometry.
+\end{proof}
+
+With this splitting, the components in \eqref{bad} correspond to the trilinear cup and trace components of indices
+\[
+             i,j,l,\qquad l=2r-k,\qquad e=2r-i-j-l>0 .
+\]
+By symmetry we can rotate any one of these indices to the first input, or dualize any one into the output. The all-fiber hypothesis gives zero ordinary stalk maps for each of the three forbidden binary components.
+
+\begin{lemma}\label{detect}
+If one of $i,j,l$ is at most $e$, the all-fiber hypothesis kills this trilinear component. If one is strictly less than $e$, that component vanishes unconditionally.
+\end{lemma}
+\begin{proof}
+Put the given index first. Since $M_i$ is in ordinary degrees at most $2i$, the tensor $M_i\otimes M_j$ has perverse upper bound $b+2i+j$. This follows from the dimension bounds on the supports of the ordinary cohomology sheaves, since tensoring with a sheaf over a field does not increase a perverse upper bound. The target $M_k$ has perverse degree $b+i+j+e$. Only equality can contribute.
+
+In the equality case the map is a map from the top perverse cohomology to the perverse sheaf of the target, with common shift. If nonzero, project to a simple quotient in the target on which it is nonzero. The resulting perverse epimorphism is detected at a general point of its support of dimension $s$, in ordinary degree $b+k-s$ including the shift. Indeed the kernel has no stalk cohomology one degree higher there. The lower perverse degrees of the tensor have stalk bounds at most $b+k-s-1$ there, so the same map is detected on the original tensor. This contradicts the local hypothesis.
+\end{proof}
+
+If $r\le3$ every forbidden triple has an index at most one. For $r\le1$ it has an index zero. This proves part (c).
+
+\subsection{Base curves}
+
+In the description over a smooth curve used in Section~\ref{pencil}, if one input is a full-support summand, its ordinary degree is exactly its index. The same perverse bound as above kills every forbidden product with this input. The tensor of two punctual summands can contribute only when both are at the same point and $k=i+j+1$. In this case only a punctual target at that point can occur, since a perverse sheaf supported at a point has no maps to a full-support intermediate extension. This is just a linear map on the two stalks into the third. All its inputs are global classes and its output is detected on global cohomology, by the decomposition theorem applied to the three summands. Thus global multiplicativity implies derived multiplicativity. The other implications follow already from the definition and the bounds, since this map is also visible on the fiber. This proves (a).
+
+\subsection{Base surfaces}
+
+Take $b=2$ and decompose all three factors into simple strict-support constituents. A constituent supported at a point can be rotated into the output by duality. The map into this shifted skyscraper is detected on the stalk by adjunction, so is zero by hypothesis. For a nonpunctual constituent of $M_i$ the ordinary upper bound is $i+1$. Indeed the only possible higher degree $i+2$ would be degree zero of the underlying perverse sheaf. This vanishes for a nonpunctual intermediate extension on a surface, by the strict stalk inequalities at points and the usual bounds on positive-dimensional strata. With any such first input the tensor has perverse upper bound $b+i+j+1$, so the equality-case detection argument of Lemma~\ref{detect} applies. This proves part (b), completing Theorem~\ref{positive}.
+
+\section{A product invisible on every fiber}\label{reversal}
+
+We prove Theorem~\ref{reverse}. The point of the construction is that a vertical class can square to zero on every fiber and still have a nontrivial product in the wrong global perverse degree. The obstruction will be an ordinary mixed K\"unneth class on a product of curves.
+
+\subsection{The map}
+
+Let $B,S$ be smooth connected projective curves, and $Q$ a line bundle on $B\times S$ of degree zero on each $B\times\{s\}$. Our main choice will be an elliptic curve $B$, its dual $S=\Pic^0(B)$ and the normalized Poincar\'e bundle. Use projective spaces of lines. Put
+\[
+  \pi:A=\PP_{B\times S}(\OO\oplus Q^{\oplus3})\to B\times S,\quad
+  L=\OO_A(1)\otimes\pi^* Q,\quad N=(L^{-1})^{\oplus2}.
+\]
+The three projections of the tautological line to $Q$ give sections $v_1,v_2,v_3$ of $L$. Consider
+\[
+ \phi:N\longrightarrow\OO_A^2,\qquad
+ \phi=\begin{pmatrix}v_1&v_2\\v_2&v_3\end{pmatrix},\qquad
+ P=\PP_A(\OO\oplus N).
+\]
+Blow up the base ideal of the rational map $P\dashrightarrow\PP^2$ given in fiber coordinates by $[t:n]\mapsto [t:\phi(n)]$. Denote the result by $Y$ and the induced map together with projection to $S$ by
+\[
+                           f:Y\longrightarrow X=\PP^2\times S.
+\]
+Write $o=[1:0:0]$ and $Z=\{o\}\times S$.
+
+\begin{lemma}
+$Y$ is a smooth projective sevenfold. The map $f$ is flat with connected four-dimensional fibers. It is smooth over $X\setminus Z$ and has exactly two irreducible components in the fiber over each point of $Z$.
+\end{lemma}
+\begin{proof}
+The base locus in $t=0$ lies in $\PP_A(N)=A\times\PP^1$. For each direction $[a:b]$ of $n$ its equations in the three coordinates $v_i$ have matrix
+\[
+                          \begin{pmatrix}a&b&0\\0&a&b\end{pmatrix}
+\]
+of rank two. Thus it is a smooth projective-line bundle over $B\times S\times\PP^1$ of codimension three in $P$. The three sections form a regular sequence there. Hence the blowup is the graph defined by proportionality of $(t,\phi(n))$ with the target coordinates, as seen also in the three ordinary blowup charts.
+
+At target $[u:w]$ with $w\ne0$, one has $n\ne0$. Given its direction the condition on $A$ is $\det(w,\phi(n))=0$, a nonzero linear equation in the $v_i$ by the rank calculation. Writing $\phi(n)=\lambda w$ determines $t=\lambda u$, including when $\lambda=0$. Thus over $X\setminus Z$ we have a projective-plane bundle over $(X\setminus Z)\times B\times\PP^1$.
+
+At $(o,s)$ the equation is $\phi(n)=0$. The part $n=0$ is a copy $A_s$ of the fourfold over $s$. For $n\ne0$ the direction belongs to the center over $s$ and $t$ gives the line coordinate, yielding an irreducible four-dimensional locus. Its closure $C_s$ meets $A_s$ over the determinantal locus and does not contain $A_s$. This proves the fiber description, and miracle flatness gives flatness.
+\end{proof}
+
+\subsection{The local filtration}
+
+The zero section $j:A\hookrightarrow Y$ misses the center and has normal bundle $N$. Put $z=j_*1\in H^4(Y)$, so
+\begin{equation}\label{normal}
+                           j^*z=c_2(N)=c_1(L)^2.
+\end{equation}
+All cohomology local systems on $X\setminus Z$ are constant by the projective bundle formula. The construction is topologically locally a product along $S$. In fact, for a small disc $U\subset S$ the line bundle $Q$ is topologically trivial on $B\times U$, since its degree on $B$ is zero. Such a trivialization identifies the entire projective bundle and graph description with a product. In particular only $X$ and $Z$ occur as strict supports. One can also see this directly since the cohomology sheaves of each summand restrict to local systems on each of the two strata.
+
+Write $F_s=Y_{(o,s)}$. In ordinary degree $a$ of $F_s$ the full-support terms come from grade $a$ and the supported terms from grade $a-2$. Let $J$ be the kernel of specialization to a nearby smooth fiber. Restricting to a transverse disc and taking the canonical nearby-cycle map shows that this kernel is exactly the supported part. Indeed on a constant summand the map is an isomorphism and on a supported summand it is zero. The map is compatible with products, so $J$ is an ideal. With $J^a=J\cap H^a(F_s)$ we have
+\[
+ P_i H^a(F_s)=
+ \begin{cases}
+ 0&i<a-2,\\
+ J^a&a-2\le i<a,\\
+ H^a(F_s)&a\le i .
+ \end{cases}
+\]
+
+By the strict-support bound, $J$ starts in degree four. Since the fiber has two components, $J^8$ has dimension one. Relative hard Lefschetz from grade two to grade six gives $\dim J^4=1$. The class $z|_{F_s}$ belongs to $J^4$ since $z$ is vertical, and generates it by \eqref{normal} restricted to any projective three-space of $A_s$.
+
+Its square has zero integral on $A_s$, since $Q_s$ is topologically trivial and the fourth power of the hyperplane class on $\PP^3$ is zero. Its integral on the total fiber cycle is zero by flatness and comparison with a smooth fiber disjoint from $A$. Here one may also use that the cycle of any fiber is the pullback of a point of the smooth base, and all points have the same cohomology class. Since the multiplicity of $C_s$ is positive, the integral on $C_s$ is zero as well. Top cohomology is detected by the two fundamental components. Thus $J^4\cdot J^4=0$, so $J\cdot J=0$ by dimension. The formula for $P$ proves local multiplicativity at every such point. Smooth fibers are automatic.
+
+\subsection{The global pairing}
+
+Write $q=c_1(Q)$ and $\xi=c_1(\OO_A(1))$. Use the maps $Y\to B,S$ to suppress pullbacks. We have
+\[
+           z\in P_2 H^4(Y),\qquad
+           z\beta\eta\in P_3 H^6(Y)
+                     \quad(\beta\in H^1(B),\ \eta\in H^1(S)).
+\]
+Indeed for $i:Z\hookrightarrow X$ and $a:A\to S$ the Gysin map is
+\[
+                  i_*Ra_*\Q_A[-4]\longrightarrow K
+\]
+with twists suppressed. The degree-$h$ relative system on the left has perverse degree $1+h+4$, hence normalized index $2+h$. The projective bundle formula over $B\times S$ and K\"unneth place $1$ in relative degree zero and $\beta\eta$ in relative degree one for $a$. Apply functoriality and the projection formula.
+
+For the convention of lines $\pi_*\xi^3=1$ and $\pi_*\xi^4=-3q$. Hence
+\begin{equation}\label{poincare}
+ \int_Y z^2(z\beta\eta)
+      =\int_A(\xi+\pi^*q)^4\pi^*(\beta\eta)
+      =\int_{B\times S} q\,\beta\,\eta .
+\end{equation}
+For a Poincar\'e bundle this is nonzero for suitable $\beta,\eta$ by the perfect duality tensor. Complementary cohomological degrees in $P_i$ and $P_j$ are orthogonal for $i+j<2r=8$ by Verdier self-duality. In particular $z^2$ cannot belong to $P_4H^8(Y)$. This proves global failure.
+
+For $Q$ trivial, the map is a product of the same construction over $\PP^2$ with the two curves, one in the fiber and the other in the base. The construction over $\PP^2$ has multiplicative local filtrations by the same calculation with $B$ a point, or by restricting to the degree-zero factor of $B$. Therefore Theorem~\ref{positive}(b) and K\"unneth give global multiplicativity. The local filtered rings for the two choices of $Q$ agree by the topological product description. The following calculation verifies the direct image assertion and identifies the full obstruction.
+
+\begin{proposition}\label{mixed}
+For fixed curves $B,S$ the objects $K$ with their perverse truncations, forgetting cup products, are isomorphic for all the indicated line bundles. Global multiplicativity and derived multiplicativity each hold precisely when the $H^1(B)\otimes H^1(S)$ component of $q$ is zero.
+\end{proposition}
+\begin{proof}
+At fixed $s$ remove the topologically trivial factor $B$ from the graph description. In the resulting construction over $\PP^2$, put $v$ for cohomological degree two in the Poincar\'e polynomial. There is only even cohomology. The total space and its full-support contribution have respective polynomials
+\begin{align*}
+ &(1+v+v^2+v^3)(1+v+v^2)+(v+v^2)(1+v)^2,\\
+ &(1+v+v^2)^2(1+v).
+\end{align*}
+Use the projective bundle and blowup formulas, with center a projective-line bundle over a projective line, and the smooth fiber description. The difference is $v^2+v^3$. Thus the supported classes are generated in ordinary degrees four and six by $z$ and $z\xi$ on the central fiber. Both are nonzero by restriction to the zero section. Here $\xi$ on $Y$ denotes pullback by the bundle and blowup projections.
+
+Restoring $B$, the supported part is free over $H^*(B)$ on these two generators. Their products with classes from $B$ give global sections spanning every stalk, so the supported local systems over $Z$ are constant. All full-support systems were already constant. The decomposition theorem now gives the assertion about the objects.
+
+In a self-dual splitting each grade $M_i$ is a sum of constant systems on $X$ in degree $i$ and constant systems on $Z$ in degree $i+2$. For a forbidden product into grade $k>i+j$, two full-support inputs give zero by ordinary degree bounds. With a supported input and full-support output apply $i_Z^!\Q_X=\Q_Z[-4]$ for the inclusion $i_Z$ to get the same vanishing. A single supported input and supported output also give zero by degrees. With all three supported, the only possibilities are
+\[
+             k=i+j+2\quad\text{or}\quad k=i+j+1.
+\]
+The former is a map of local systems and is zero by local multiplicativity. The latter is an $\operatorname{Ext}^1$ on $S$. Since the supported grades are in $[2,6]$, its only possible triples are $2,2\to5$, $2,3\to6$ and $3,2\to6$. These are rotations of one trilinear component by self-duality.
+
+The supported grade two has rank one and grade three has coefficient space $H^1(B)$, generated respectively by the projections of $z$ and of the $z\beta$. The trilinear component therefore lies in $H^1(S)\otimes H^1(B)^\vee$ after fixing the grade-two generator. Equivalently, on $Z$ the input degrees are $4,4,5$ and the dualizing target $\Q_X[-8]$ restricts exceptionally to $\Q_Z[-12]$. This tensor is detected by \eqref{poincare} for all $\beta,\eta$, using Poincar\'e duality on $S$. Terms of lower grade in those three classes or with a full-support factor give zero by the preceding bounds, and the base action by $\eta$ preserves the decomposition. Thus vanishing of the mixed class kills the entire derived obstruction. The converse follows from \eqref{poincare}. This proves the proposition and Theorem~\ref{reverse}.
+\end{proof}
+
+\section{Surface fibrations and triple intersections}\label{surfaces}
+
+Assume $r=2$. There is an explicit comparison of the two obstructions in this case. For each prime divisor $D\subset X$ occurring as a strict support of $M_1$, write the corresponding parts of $M_1$ and $M_3$ as
+\[
+                        \cV_D[-2],\qquad \cW_D[-4].
+\]
+These are indeed shifts of ordinary sheaves on $D$, viewed on $X$. For the first use the lower bound on the support of dimension $b-1$ and Lemma~\ref{amplitude}. For the second use the local isomorphism by duality in that lemma. Only finitely many $D$ occur. Use a self-dual splitting.
+
+\begin{theorem}\label{obstruction}
+All forbidden components of cup product vanish except possibly the sheaf maps
+\[
+                 \mu_D:\cV_D\otimes\cV_D\longrightarrow\cW_D
+\]
+from $1,1$ to $3$ on a common divisor. They determine both multiplicativity conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The local condition on all fibers is equivalent to vanishing of every $\mu_D$, or just of its restriction to a dense smooth open of each $D$.
+\item The global condition is equivalent to vanishing of all the induced products
+\[
+        H^u(D,\cV_D)\otimes H^v(D,\cV_D)\longrightarrow
+                                      H^{u+v}(D,\cW_D).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Every forbidden trilinear component with a zero index vanishes by Lemma~\ref{detect}. Only $(1,1,1)$ remains. The perverse upper bound of $M_1\otimes M_1$ is $b+3$, with its top perverse cohomology supported on a proper closed subset by the ordinary degree bound on the smooth locus. Thus there is no map to a full-support summand of $M_3$, and the only other possible targets have divisorial support. At a general point of such a divisor $D$, a full-support part of $M_1$ has stalk upper bound one by strict support. Only two grade-one parts supported on $D$ itself can reach degree four there. The detection argument of Lemma~\ref{detect} therefore leaves exactly the stated maps, which are ordinary sheaf morphisms with a common shift. It also shows that their generic restrictions suffice. On a stalk the only possible failure is thus their ordinary product. On global cohomology the decomposition is a direct sum and the products are exactly the indicated maps of sheaf cohomology. This proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{slice}
+Suppose in addition $f$ is projective with connected general fiber. At a general point of each discriminant divisor take a transverse smooth curve slice, with smooth total threefold $T$ near its central fiber $\sum m_a D_a$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The local perverse filtrations are multiplicative at all points of $X$.
+\item On the general slices all intersections $D_a D_b D_c$ vanish, including repeated indices.
+\item The global perverse filtration is multiplicative on each of the general transverse curve slices.
+\end{enumerate}
+For a reduced simple normal crossings slice, (ii) says exactly that there are no triple points and that the total double curve $D_a\cap D_b$ has self-intersection zero on either component, for every pair. In particular geometric irreducibility over the generic point of every divisor suffices in general.
+\end{corollary}
+\begin{proof}
+Use a common stratification for the complexes and the map. A transverse slice at a general point is normally nonsingular for this stratification, so the normalized grading restricts to that of the slice by shifted perverse exactness and proper base change \cite{BBD,dCM}. Concretely, near a general point of a divisor the stratified normal form is the transverse problem with smooth tangential parameters. The transverse slice of $Y$ is smooth there by generic smoothness on the strata. One may use an algebraic curve in a quasi-projective neighborhood, shrinking it to avoid other exceptional parameters. This convention is understood in (iii).
+
+On a slice the group $P_1 H^2(T_0)$ is spanned by the restrictions of the classes of the $D_a$. To prove this let $n$ be the number of components. The dimension is $n-1$, by the description over a curve, top cohomology and relative hard Lefschetz as in Section~\ref{pencil}. All these divisor classes lie in the kernel of specialization. To see they have rank at least $n-1$, intersect with a relatively ample divisor $H$ and form the symmetric matrix $I_{ab}=H D_a D_b$. It satisfies $I m=0$ for the multiplicity vector $m$, since the fiber line bundle restricts trivially to the fiber. Its off-diagonal entries are nonnegative, positive precisely when the two components meet. The intersection graph is connected by connectedness of the fibers. Indeed apply Stein factorization and normality of the curve. For $x_a=m_a y_a$ we have
+\[
+                        x^t I x=-\sum_{a<b}m_a m_b I_{ab}(y_a-y_b)^2 .
+\]
+This gives the required rank.
+
+Here $P_2H^4(T_0)=0$ and top cohomology is detected by integration over the components. Thus the product of two classes in $P_1 H^2(T_0)$ vanishes exactly under the triple intersection test. Theorem~\ref{obstruction} and Theorem~\ref{positive}(a) give the equivalences. For simple normal crossings the three-distinct intersections count triple points and the two-distinct ones are the indicated self-intersections. The remaining cubes are determined by the fiber relation. With just one component the relation already gives the result.
+\end{proof}
+
+There is a useful sufficient condition for the global property alone when $b=2$. Suppose the monodromy on the components over the smooth open of each discriminant curve is transitive, still assuming projectivity and connected general fiber. The sheaf $\cW_D$ there is the complement of the constant line in the permutation system on those components. Indeed top fiber cohomology has this permutation description and grade four supplies the constant line. Relative hard Lefschetz identifies $\cV_D$ with $\cW_D$ up to twists. Thus neither has invariant sections. The intermediate extension description gives $H^0(D,\cV_D)=0$, and also $H^2(D,\cW_D)=0$ by duality, since the compactly supported sections of the dual system vanish as well. The maps of Theorem~\ref{obstruction}(b) are all zero by degree. Transitivity therefore suffices for global multiplicativity on such a base, even if a transverse triple intersection is nonzero.
+
+\section{A Chow criterion in relative dimension two}\label{chow}
+
+In this section take $f$ projective with $Y$ and $X$ smooth quasi-projective and $r=2$. We use the self-dual relative Chow projectors $\pi_i$ from \cite[Theorems 1, 3 and 10]{Rel}, indexed here by $0,\ldots,4$. In particular the projected Lefschetz powers between opposite indices are Chow isomorphisms with the appropriate twists. We use the motivic filtration convention of Maulik--Shen--Yin \cite[\S2.2.3]{MSY1}, \cite[Definition 2.1, Theorem 2.6(b)]{MSY2}.
+
+\begin{theorem}\label{mot}
+All-fiber multiplicativity is equivalent to the following identities in the rational Chow groups of the relative triple product, where $\Delta_{\sm}$ is the relative small diagonal and $m=b+2$.
+\begin{equation}\label{motmul}
+        \pi_k\circ\Delta_{\sm}\circ(\pi_i\otimes\pi_j)=0
+             \quad\text{in }\CH_m(Y\times_X Y\times_X Y)_\Q
+             \quad(k>i+j).
+\end{equation}
+Thus the test of Corollary~\ref{slice} also tests multiplicativity of the motivic filtration under its connectedness hypothesis.
+\end{theorem}
+\begin{proof}
+Put $W=Y\times_X Y\times_X Y$. The realization of the indicated binary correspondence acts by the corresponding component of cup product, giving one direction. For the other, we know by Theorem~\ref{positive} that the class vanishes in the derived realization. We also have, unconditionally,
+\[
+                 \Hom(M_i\otimes M_j,M_k[-1])=0
+                                     \qquad(k>i+j).
+\]
+In fact the trilinear argument now has deficit $e+1$ in place of $e$. Rotate a smallest index to the first position and use the strict perverse bound of Lemma~\ref{detect}. This is a Hom vanishing for the indicated objects, independent of the particular product map.
+
+For clarity the Borel--Moore identifications for binary composition are
+\[
+  H_{2m+a}^{\BM}(W,\Q)=\Hom(K\otimes K,K[-a])
+\]
+with twists omitted, by adjunction, proper base change, duality on $Y$ and the relative K\"unneth formula. They intertwine the three correspondence actions, the first two by precomposition and the last by postcomposition \cite[Lemma 2.2]{MSY1}. The proof does not require smoothness of the relative square. Chow composition uses the refined diagonals of the individual smooth middle factors. Hence the projected homology group one degree above the cycle class is zero as well.
+
+Use the Chow Lefschetz isomorphisms to move both input indices up to at least two and the output down to at most two. This gives an equivalent cycle of dimension $m+u$ with
+\[
+           u=(2-i)_++(2-j)_++(k-2)_+\ge 2+k-i-j\ge3 .
+\]
+Indeed an input below two is precomposed with the inverse from its opposite grade, and an output above two is postcomposed with its corresponding inverse. These are isomorphisms on the indicated corners, also on the two homology groups with degrees increased by $2u$. Since $\dim W=m+4$, the resulting cycle has codimension at most one.
+
+We recall the precise use of the divisor argument of \cite[Lemma 5, Theorem 6]{Rel}. In top dimension cycle classes are injective. For a divisor, including on a singular or reducible scheme, the kernel of cycle class is spanned by differences of fibers of cycles parametrized by smooth projective curves. Apply the three projectors again to each family. Refined point restriction commutes with their actions. Its mixed homology component with degree one on the parameter curve is now zero, since the projected group one degree above the cycle class is zero. Such a family of divisors has equal fibers in Chow by the same lemma, proved by passing to a smooth projective alteration and using the Picard variety of a product. This proves \eqref{motmul} after undoing the isomorphisms.
+\end{proof}
+
+This is multiplicativity of a filtration. It permits lower-grade components of products in a splitting. Neither the negative examples nor the dimension classification uses \cite{Rel}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BBD} A. A. Beilinson, J. Bernstein and P. Deligne, \emph{Faisceaux pervers}, Ast\'erisque 100 (1982).
+\bibitem{dCM} M. A. de Cataldo and L. Migliorini, \emph{The decomposition theorem, perverse sheaves and the topology of algebraic maps}, \href{https://arxiv.org/abs/0712.0349v2}{arXiv 0712.0349v2}.
+\bibitem{MSY1} D. Maulik, J. Shen and Q. Yin, \emph{Perverse filtrations and Fourier transforms}, \href{https://arxiv.org/abs/2308.13160v3}{arXiv 2308.13160v3}.
+\bibitem{MSY2} D. Maulik, J. Shen and Q. Yin, \emph{Algebraic cycles and Hitchin systems}, \href{https://arxiv.org/abs/2407.05177v3}{arXiv 2407.05177v3}.
+\bibitem{Rel} W. Nilsson, \emph{Two outer perverse degrees in relative Chow motives}, \href{https://github.com/WillyNilsson/ResearchReplay/tree/00b5747d8bc56474d7818f83399dd6f8977b3ec4/gln-research/hodge/relative}{companion research draft}, 29 December 2026.
+\bibitem{Sch} C. Schnell, \emph{An overview of Morihiko Saito's theory of mixed Hodge modules}, \href{https://arxiv.org/abs/1405.3096}{arXiv 1405.3096}, \S23.
+\bibitem{Sai} M. Saito, \emph{Mixed Hodge modules}, Publ. RIMS 26 (1990), 221--333.
+\bibitem{Zhang} Z. Zhang, \emph{Local multiplicativity of perverse filtrations}, \href{https://arxiv.org/abs/2504.19439v1}{arXiv 2504.19439v1}, p.~2, Conjecture 1.1. See also \href{https://doi.org/10.1112/tlm3.70032}{doi 10.1112/tlm3.70032}. We refer to the wording and numbering of the cited preprint.
+\end{thebibliography}
+\end{document}
