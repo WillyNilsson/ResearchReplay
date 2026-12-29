@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={A common local parameter from good-place polynomials},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} A common local parameter}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\Acr}{A_{\cris}}
+\newcommand{\Bcr}{B_{\cris}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OQ}{\overline{\Q}}
+\newcommand{\gln}{\textup{GLn}}
+\newcommand{\SSS}{\mathrm{SS}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Fss}{\mathrm{F\text{-}ss}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ggl}{\operatorname{Gal}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\tr}{\operatorname{tr}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} A common local parameter from\\[2pt]
+good-place polynomials\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+We give a conditional deduction of compatibility of the actual unfiltered Weil--Deligne parameters of smooth proper varieties over $p$-adic fields, including at the coefficient prime $p$. We use two projections of the arithmetic specification of \texttt{constantterm/gln}. The Lean deduction gives one family of complex parameters common to representations with matching polynomials at almost all places, under the conditions below. The input representations can be globally nonsemisimple. A separate semisimple clause, used only on special double covers, allows removal of Frobenius semisimplification from the geometric conclusion. We also obtain weight--monodromy and the comparison with cohomological projectors. We spell out the period-ring interpretation and which assertions the accompanying files check.
+\end{abstract}
+
+\section{Statement and status}
+
+For a number field $F$, fix continuous representations
+\[
+  \rho_\lambda:G_F\longrightarrow\GL_r(\Omega_\lambda),\qquad
+  \Omega_\lambda=\overline{\Q}_{\ell_\lambda},\qquad
+  \iota_\lambda:\Omega_\lambda\xrightarrow{\sim}\C .
+\]
+Here $\lambda$ indexes a nonempty family with repeated primes allowed, and the last maps are field isomorphisms. Assume each representation is geometric, meaning unramified outside a finite set and de Rham at the places above its coefficient prime. We can work with representations defined over finite extensions of the coefficient fields. Assume the characteristic polynomials of geometric Frobenius, transported by the $\iota_\lambda$, agree for each pair of indices away from finitely many places depending on the pair.
+
+For a finite place $v$ write $K=F_v$, $q=\#k(v)$ and $p=\operatorname{char} k(v)$. Let $D_{\lambda,v}$ denote the ordinary unfiltered Weil--Deligne pair of $\rho_\lambda$ over $K$, using the potentially semistable module at $\ell_\lambda=p$. Write $\Phi$ for a geometric Frobenius lift, with arithmetic degree $-1$ and $r(\Phi) N r(\Phi)^{-1}=q^{-1}N$. The superscript $\Fss$ means Frobenius semisimplification retaining $N$. It is applied to a local pair. Global semisimplification of $\rho_\lambda$ is a separate operation.
+
+\begin{hypothesis}\label{h:input}
+Use the following projections of the indicated specification \cite{GL}, with the defining objects interpreted as in Sections~\ref{s:read}--\ref{s:period} and the supporting declarations of the specification assumed valid.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The local datum existence clause in \texttt{Results.words}, \stmt{37621}{37621} and \stmt{8289}{8289}.
+\item For this same datum and $F$, the fields \texttt{Field.GeometricRepresentations} and \texttt{Place.Compatibility} from \texttt{Results.galois\_to\_automorphic}, \stmt{37661}{37662}, as defined at \stmt{24287}{24288} and \stmt{32017}{32018}.
+\end{enumerate}
+\end{hypothesis}
+
+In particular the hypotheses refer to formal arithmetic assertions, together with a classical interpretation of the types used. The proof does not identify a formal definition of \'etale cohomology with a classical one. We apply the arithmetic statements to matrices furnished by classical cohomology. The automorphic objects themselves will serve as witnesses. No mathematical interpretation of a normalization of their local correspondence beyond the explicit matrix clauses is needed.
+
+\begin{theorem}\label{t:common}
+Assume Hypothesis~\ref{h:input}. There is a family $P_v$ of complex Frobenius-semisimple Weil--Deligne parameters indexed by all finite places, chosen once, with the following conclusions for each $\lambda$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\rho_\lambda$ is completely reducible, then
+$\iota_\lambda D_{\lambda,v}\simeq P_v$ for every $v$.
+\item Suppose there is an integer $w$ such that at almost all $u$ every root of the good polynomial has absolute value $(\#k(u))^{w/2}$. Then
+\[
+             \iota_\lambda D_{\lambda,v}^{\Fss}\simeq P_v
+                      \qquad\text{for every }v .
+\]
+Moreover $D_{\lambda,v}$ has monodromy weight $w$, in the sense that the $j$-th graded piece for the monodromy filtration centered at zero has Weil weights $w+j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c:apps}
+Under the same arithmetic hypothesis for all number fields the following conclusions hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every smooth projective variety over a finite field, Frobenius is semisimple in all degrees, including in rational crystalline cohomology with the linear residue-degree power of Frobenius.
+\item For every smooth proper variety over a finite extension of $\Q_p$ its original Weil--Deligne pairs in each degree have semisimple Weil action, satisfy weight--monodromy and are compatible for all coefficient primes, including $p$. This is the strong compatibility assertion of Fontaine \cite[\S\S2.4.3--5]{Fon} in this setting.
+\item Over a number field the comparison applies to images of algebraic correspondences acting idempotently in the specified degree, with coefficients in a number field and compatible coefficient embeddings. Over a local field the characteristic polynomials with algebraic correspondence insertions on each monodromy-graded piece agree, as in \cite[Theorem 5]{Local}.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Scope of the checks.}
+The accompanying Lean files check the implication from the specification to a matrix statement. The specification contains proof placeholders. We do not certify its arithmetic assertions or the full proof library. The passage to the classical rings, the geometric steps and the consequences have written arguments. The consequences are conditional on the arithmetic input. In particular no end-to-end formal proof of Corollary~\ref{c:apps} is asserted.
+
+\section{One matching witness}\label{s:read}
+
+\begin{proof}[Proof of Theorem~\ref{t:common}, formal part]
+Choose one initial index. The existence field gives a family $\psi$ with $\texttt{Isobaric}\ \texttt{rec}\ \psi\ \texttt{.univ}$ and an equivalence of matching with isomorphism on this class of families. Apply it to $\psi$ itself using the identity intertwiners at the finite and infinite places. This supplies a witness $b$ for \texttt{Matching}, \stmt{23713}{23714}. Keep both $\psi$ and $b$ fixed and put $P_v=\psi_{\mathrm{fin}}(v)$.
+
+For another index only the root equality in \texttt{Eigenvalues}, \stmt{23683}{23685}, depends on the new Galois representation and complex identification. Intersect the two cofinite sets on which the initial matching and equality of characteristic polynomials hold. Substitution of those polynomials verifies the same witness $b$ for the new index. Apply \texttt{Place.Compatibility} to the original representation at this index. The \texttt{character} field at \stmt{31994}{31994} supplies existence of a pair at every place. For \emph{every} attached pair $V$, \stmt{31995}{31997} give
+\begin{itemize}
+\item $\texttt{IsoAfter}$ with correcting element one under global complete reducibility,
+\item $\texttt{Semisimplifies}$ and the displayed formal weight condition under $\texttt{Field.IsPure}$.
+\end{itemize}
+These are the statements proved in \texttt{Common.lean} as \texttt{commonOfClauses}, then \texttt{common} by the two projections of Hypothesis~\ref{h:input}. The family is chosen before quantifying over the new prime, identification and representation.
+\end{proof}
+
+\subsection*{Reading the finite-place conditions}
+
+The representation in \stmt{23677}{23681} is continuous with finite ramification and a de Rham predicate treated below. Continuity uses the Krull and $\ell$-adic topologies. The condition in \stmt{23683}{23685} on a prolongation $\mathfrak P$ reads
+\[
+  g(x)-x^{q_u}\in\mathfrak P\qquad (x\in\OO_{\overline F}).
+\]
+It implies $g^{-1}\mathfrak P=\mathfrak P$ by the injectivity of residue Frobenius. It specifies an arithmetic lift, and $g^{-1}$ gives the geometric convention. The inertia condition uses the subgroup acting trivially on the residue field. At a good place the polynomial does not depend on the lift or prolongation, since lifts differ by inertia and prolongations are conjugate by compactness and transitivity at finite Galois levels. Thus the usual good-place equality gives precisely the universal quantifiers used above. For \texttt{Field.IsPure}, \stmt{24164}{24167}, the filter quantifier is \emph{frequently} for the cofinite filter. Purity outside a finite set suffices since the finite places are infinite. The stable-complement predicate is ordinary complete reducibility over the specified algebraically closed field.
+
+The completion and the Weil group are at \stmt{8020}{8039}. The generators in the definition of the group are all arithmetic lifts, with their degree. Indeed the roots of $z^{q^n}=z$ for positive $n$ are the Teichm\"uller representatives including zero. The subgroup they specify by taking all arithmetic lifts and inverses contains inertia and one such lift, hence is the Weil group, with the topology from $G_K\times\Z_{\rm disc}$. Restriction at \stmt{31969}{31973} uses an embedding of the global algebraic closure into the local one. Its image is the set of elements algebraic over the embedded global field and is stable under $G_K$. Thus the compatibility equation describes ordinary restriction, up to conjugacy.
+
+For $\ell\ne p$ the classical Grothendieck pair itself gives a witness in \stmt{31935}{31937}. Fix a geometric lift $\Phi$, take a nonzero continuous tame $\ell$-adic character of inertia with additive values using a basis of $\Z_\ell(1)$, and extend this function arbitrarily off inertia. The inertia exponential formula gives
+\[
+                 \rho(\Phi^a s)=r(\Phi^a s)\exp(t(s)N)
+                         \quad(s\in I_K,\ a\in\Z).
+\]
+The Weil representation has open kernel. It suffices to insert this witness into a statement about every witness. At $\ell=p$ we instead use existence in the character field and identify the witness in Section~\ref{s:period}.
+
+\subsection*{The two matrix conclusions}
+
+In \stmt{31923}{31927} the intertwining equations identify the nilpotent operators. In the first clause they identify every Weil matrix without modification. In the second the matrix for $\Phi$ after change of basis is $A u^{-1}$, where $A=\iota_\lambda(r(\Phi))$ and $u$ is unipotent commuting with $A$. The target has semisimple Weil action by \stmt{8061}{8067}. By uniqueness of multiplicative Jordan decomposition $u$ is the unipotent part of $A$. It centralizes inertia by taking a power of $A$ centralizing the finite inertia image. It centralizes $N$ since $N$ is an eigenvector for conjugation by $A$ when nonzero. The exponent in the formula is the arithmetic degree, so the resulting pair on the whole group is exactly $D_{\lambda,v}^{\Fss}$ after transport.
+
+The weight condition in \stmt{8365}{8369} uses the sums $V_j$ of generalized eigenspaces of weight $w+j$, over all field embeddings in $\C$. An eigenvalue satisfying that absolute-value condition is algebraic. A transcendental value could be sent to a different absolute value by changing a transcendence basis. All embeddings of an algebraic number can likewise be extended. The stated spanning condition therefore gives the direct weight decomposition, and $N V_j\subset V_{j-2}$. The stated bijections $N^j:V_j\to V_{-j}$ for $j\ge0$ characterize the monodromy filtration by uniqueness. Its step $k$ is $\bigoplus_{j\le k}V_j$. This proves the claimed weight conclusion once the local pair is identified.
+
+\section{The coefficient-prime interpretation}\label{s:period}
+
+Here $p$ is the coefficient prime, $\Omega=\overline{\Q}_p$ and $C=\widehat{\Omega}$. We treat separately the global de Rham test and the local semistable witness in the specification. We use algebraic tensor products with the coefficient field, with trivial action on the coefficient side.
+
+\subsection*{The global de Rham condition}
+
+The ring in \stmt{2673}{2686} uses the integral closure $R$ of $\Z_p$ in $\Omega$. Density and the valuation criterion give equivariant isomorphisms
+\[
+           R/p^a R\simeq \OO_C/p^a\OO_C\qquad (a\ge1).
+\]
+The two tilts and Witt rings thus agree. The reduction of Fontaine's $\theta$ modulo $p^{n+1}$ uses the $n$-th ghost component on lifts of the relevant Witt coordinates as in \cite{Math}. One may choose those lifts in $R$ on both sides. The intersection of the displayed kernels in \stmt{2673}{2673} is therefore $\ker\theta$ by separatedness of $\OO_C$. Localizing at $p$, completing at this ideal and taking the fraction field give the usual $B_{\dR}^+$ and $B_{\dR}$, with the usual $\Q_p$-structure.
+
+Every lift in \stmt{2733}{2735} agrees on $\Ainf$ with the required Witt action, hence also on $\Ainf[1/p]$. It takes the first filtration ideal of $B_{\dR}^+$ into itself. Every element of $B_{\dR}^+$ is a sum of an element of $\Ainf[1/p]$ and one in that ideal. Thus the lift preserves the completed ring, and then all positive powers of its maximal ideal. It is continuous for this filtration and determined by density, and likewise on the fraction field. The usual lift satisfies these conditions.
+
+Given $e:\overline F\hookrightarrow\Omega$, the closure of $e(F)$ is a finite extension $K$ of $\Q_p$. The image of $\overline F$ is exactly the set of elements algebraic over $e(F)$. Thus the pairs of compatible automorphisms in \stmt{2775}{2781} parametrize $G_K$. For a de Rham representation over a finite extension $E/\Q_p$ the usual fixed periods span $B_{\dR}\otimes_{\Q_p}V_E$ over $B_{\dR}$. Their images and their coefficient multiples still consist of fixed periods and span after extending coefficients to $\Omega$. This gives the entire predicate in \stmt{2775}{2781}. In particular it applies to classical smooth proper cohomology and its direct factors by de Rham comparison, for example \cite[(3.8) and \S3]{BS}.
+
+For arbitrary continuous representations as in Theorem~\ref{t:common} one can always use a finite field of definition. The compact image is the union of its intersections with $\GL_r(E)$ for countably many finite extensions inside $\Omega$, by Krasner's lemma. Each intersection is closed. Baire's theorem gives one with nonempty interior, hence an open subgroup of finite index. Adjoining the entries of finitely many coset representatives suffices.
+
+\subsection*{The semistable algebra}
+
+The ring $\Bcr$ of \stmt{1942}{1955} and the maps of \stmt{1975}{2016} are identified in \cite[\S3]{Periods}. In particular the localization at the indicated set of Teichm\"uller differences gives the ordinary crystalline ring, also at two. For the extension of this calculation, the object \texttt{pb} at \stmt{2026}{2029} is a compatible tower $p^\flat$ of $p$-power roots of $p$ in the multiplicative inverse-limit description of the tilt. The quotient $\gamma(p^\flat)/p^\flat$ is uniquely determined by cancellation and is a tower of roots of unity of untilt one. For any tower $e$ of untilt one let $u=[e]-1$. Since $u\in\ker\theta$, we have
+\[
+           \frac{u^a}{a}=(a-1)!\,\frac{u^a}{a!}
+                   \in A_{\cris}^0\qquad(a\ge1)
+\]
+in the divided-power subalgebra, tending to zero $p$-adically. In \stmt{2018}{2024} multiplication by $n!$ in $\Ainf[1/p]$ is invertible, and $a\mid n!$ for $1\le a\le n$. The condition with $n!$ thus identifies exactly the partial sum through degree $n$ of $\log(1+u)$, then the limits modulo every $p$-power. Completeness and separatedness determine the specified logarithm. Consequently \stmt{2031}{2039} give the standard formulas
+\[
+ B_{\st}=\Bcr[X],\quad \gamma X=X+\log([\gamma(p^\flat)/p^\flat]),
+       \quad\varphi X=pX,\quad N=-d/dX,\qquad N\varphi=p\varphi N .
+\]
+The Frobenius on the coefficient side is the identity.
+
+\subsection*{Identifying a single component by dimension}
+
+The local reading in \stmt{31941}{31951} identifies the local algebraic closure with $\Omega$ by a field isomorphism continuous on the base field. It identifies the copies of $\Q_p$ by density, and then the valuations on algebraic elements by uniqueness. Conjugation identifies the local groups, and the restriction equations give the prescribed representation on $G_K$.
+
+Take the witness of \texttt{IsFontaineWeilDeligne} in \stmt{27087}{27105}, with splitting field $M$, embedding parameter $\tau$ and linear injection $b$. The equations in \stmt{27024}{27051} compute
+\[
+           D_M=((\Omega\otimes_{\Q_p}B_{\st})^r)^{G_M}
+\]
+with the diagonal action. Tensoring over $\Z_p$ in the definition gives the same answer because $p$ is invertible. This space is the extension of scalars of the ordinary semistable module with coefficients $E$ as above. Invariants commute with extending trivial coefficients by expanding each finite tensor in an independent list. For the unramified part, \texttt{HasDegree}$(g,0,0)$ in \stmt{27016}{27018} means inertia, so the subfield in question is $M_0$. The splitting condition says the dimension over $\Omega$ is $r[M_0:\Q_p]$. For $r>0$ this positive finite rank entails actual finite-dimensionality also in the convention of the specification. Thus the usual semistable comparison has full rank over $M$ by the ordinary dimension criterion. Rank zero is immediate.
+
+The critical definition of \texttt{stPart} takes a span and refers to two maps
+\[
+       h:B_{\st}\to B_{\dR},\qquad j:\Omega\to B_{\dR}
+\]
+at \stmt{26992}{26992} and \stmt{5805}{5805}. Only their types as unital $\Z_p$-algebra maps to a domain are needed. The target of \stmt{1959}{1971} is the usual localization of the complete discrete valuation ring $B_{\dR}^+$ from the completed integral ring. Inside $\Bcr$ take the standard copy of $M_0$ via the Witt constants. Both maps restricted to $M_0$ are $\Q_p$-embeddings. As $M_0/\Q_p$ is normal, all roots of a primitive element's minimal polynomial in the target already lie in $j(M_0)$. Thus $h|_{M_0}=j\circ\delta$ for some $\delta\in\ggl(M_0/\Q_p)$.
+
+For $c\in M_0$ substitute $a=\delta(c)\in M$ into \stmt{27087}{27088}. The resulting equation is linear, so every vector $x$ in the specified span, in particular in $\im b$, satisfies
+\[
+                          (1\otimes c)x=\tau(\delta(c))x .
+\]
+This gives inclusion in one ordinary $M_0$-component. All components of $D_M$ have equal dimension because the invertible semilinear Frobenius permutes them cyclically. Each has dimension $r$. Injectivity of $b$ therefore gives equality with the component, regardless of any other equations used in the span.
+
+Normality of $M/K$ gives the diagonal action of $G_K$ on $D_M$. Put $q=p^f$. For a Weil element $g$ of arithmetic degree $n$ take nonnegative integers $i,j$ with $i-j=fn$. The residue equation in \stmt{27016}{27016} holds, since it is $\overline{g(x)}^{p^j}=\bar x^{p^i}$. Therefore the two operator equations at \stmt{27094}{27096} identify the pair via $b$ with $N$ and the ordinary corrected action
+\[
+                        r(g)=\varphi^{-fn}\operatorname{diag}(\rho,g)
+\]
+on the chosen component. This holds for all Weil elements, including inertia.
+
+A power $\varphi^t$ changing the component intertwines the Weil action and rescales monodromy by a nonzero scalar. For a single pair such a rescaling does not alter its isomorphism class. Indeed choose $a>0$ so that $A=r(\Phi)^a$ centralizes finite Weil inertia, hence the whole Weil action. Then $AN=q^{-a}NA$. The generalized eigenspaces of $A$ are Weil stable. On each orbit of nonzero eigenvalues under multiplication by $q^{-a}$ choose a representative $\alpha$. Multiplying the space at $q^{-ak}\alpha$ by $c^k$ gives an automorphism commuting with the Weil action and conjugating $N$ to $cN$. This proves the identification for individual pairs, with no conclusion about a joint choice on a tensor category. Together with Section~\ref{s:read} this completes the proof of Theorem~\ref{t:common}.
+
+In particular this common parameter is determined up to isomorphism even if the original representation is neither pure nor completely reducible. Add its global semisimplification to the family. It is geometric by stability under subquotients, with unchanged good polynomials. Part (i) identifies the parameter with its local pair. This observation by itself gives no comparison with the local pair of an arbitrary impure extension.
+
+\section{Geometric consequences}
+
+\begin{proof}[Proof of Corollary~\ref{c:apps}]
+For a smooth proper variety over a number field in degree $i$, de Rham comparison and smooth proper base change give geometric representations. At good places outside the coefficient characteristics the Frobenius polynomials are rational and compatible and have weight $i$, by the Weil conjectures. One can use the zeta function with separation by weights, with purity inherited from projective alterations for the proper case. Thus Theorem~\ref{t:common}(ii) supplies comparison up to Frobenius semisimplification with all of $N$, and weight--monodromy. No global complete reducibility is used here.
+
+\paragraph{Recovering actual Frobenius.}
+Apply part (i) of the theorem just to the odd middle degrees of the full-monodromy covers of \cite{Real}. The full symplectic similitude group acts absolutely irreducibly, so the complete-reducibility hypothesis holds. The original geometric Frobenius is therefore semisimple on the unfiltered local pair. It is semisimple on $(\ker N)^{I_K}$ in particular, which over $\Q_p$ at the coefficient prime is the scalar extension of the crystalline invariants with $\varphi$. This verifies \cite[Theorem 2(ii)]{Real} for each pair of primes. The equivalence there gives (a). The argument uses existence of these specialized covers and their prescribed finite-field summands. Global complete reducibility of arbitrary smooth proper cohomology was not assumed.
+
+After a finite local extension use a proper strictly semistable alteration with projective strata and the pullback--trace splitting \cite{dJ}. On the weight spectral sequence \cite{RZ,Nak} every term on the first page now has semisimple Frobenius by (a), for both coefficient theories. The limiting pieces in any one total degree have distinct weights at distinct filtration indices. They split by primary decomposition, so the Frobenius on the abutment is semisimple. Restrict to the original direct factor. A positive power of any initial geometric lift is a power of a geometric lift over the extension up to inertia there, which acts trivially in the semistable Weil representation. An invertible matrix in characteristic zero with semisimple positive power is semisimple. This gives semisimplicity of the original lift. Finite Weil inertia then gives semisimplicity for every Weil element by taking powers. This part is the weight-spectral-sequence argument used in \cite{Trans}.
+
+For two coefficient choices over a finite extension $K/\Q_p$ spread out the given variety and approximate over a number field with completion $K$ on one common fiber, as in \cite[Lemmas 3 and 4]{Local}. The unfiltered local modules are unchanged at the two primes by Kisin away from $p$, and by Betts--Stix with Shimizu at $p$ \cite{Kis,BS,Shi}. The resulting comparison holds for all choices of complex identifications, including two choices at one prime. It holds in common algebraically closed overfields as well, by the finite-equation argument of \cite{Local}. Transfer weight--monodromy in the same way using one prime at a time. This proves (b).
+
+\paragraph{Projector images.}
+Let $e$ be a degree-zero algebraic correspondence with coefficients in a number field $E$ acting idempotently in degree $i$. Use compatible embeddings extending one $E\hookrightarrow\C$. The image is geometric, being a direct factor. To check common good polynomials, spread the variety and correspondence over a number-field open. Resolve cycle components in characteristic zero, realizing their actions by pullback and proper pushforward through smooth proper varieties. After shrinking, these operations have good specialization by smooth proper base change and duality.
+
+On a common good finite-field fiber outside the two coefficient characteristics write $F_0$ for geometric Frobenius. The common rational characteristic polynomials $P_j$ for distinct nonzero cohomological degrees are pairwise coprime by weights. Choose $C_i\in\Q[t]$ equal to one modulo $P_i$ and zero modulo the others, with their full multiplicities. Then $C_i(F_0)$ is the degree projector by Cayley--Hamilton. It is an algebraic correspondence on that fiber, using the graph with the convention for Frobenius pullback. For $a\ge0$,
+\[
+ \tr(F_0^a\mid\im(e|H^i))
+   =(-1)^i\sum_j(-1)^j\tr(eF_0^a C_i(F_0)\mid H^j).
+\]
+The right hand side is the signed intersection degree of a correspondence with the diagonal by Poincar\'e duality. It lies in $E$ and is independent of coefficients. Degree $a=0$ gives the dimension, and Newton's identities give the matching polynomials. Purity is inherited. Apply Theorem~\ref{t:common}(ii), then restrict the already semisimple local Weil action on the ambient cohomology. The zero-image case is immediate.
+
+Finally for a local algebraic endomorphism $T$ in this cohomological sense, take the simultaneous approximation with its presenting maps included. Its polynomial on the common number-field cohomology is common by Betti comparison. Over a splitting field take all primary projectors as polynomials in $T$, retaining the full powers of the primary factors. These are correspondences idempotent on this degree. On each primary image the difference from the scalar action is nilpotent and commutes with the Weil action and $N$, including on the monodromy grading. Thus on each graded piece the polynomial of $T r(g)$ for any Weil element $g$ is determined by the scalar and the polynomial of $r(g)$ on these images. This gives (c), with descent of the polynomial to $E$ by changing embeddings. It applies also to a fixed linear combination of words in finitely many correspondences. It does not assert that traces detect arbitrary nilpotent data of a correspondence.
+\end{proof}
+
+\paragraph{Relation to the other reductions.}
+In the notation of \cite{Local}, the above argument supplies \textup{(W)}, \textup{(S)} and \textup{(P)} with one arithmetic input. Thus the uniform neighborhood result and its application to potentially good reduction there also follow conditionally. The earlier calculation in \cite{Periods} starts with a more general arithmetic test without a prior de Rham hypothesis and proves the restriction to the original crystalline space in Lean. The present formal conclusion is a common family of local parameters for geometric inputs. The component and restriction arguments here are on paper.
+
+\section{Reproducibility and limitations}
+
+We used Lean 4.34.1, the pinned mathlib, and the statement environment \texttt{Challenge.lean} at revision \texttt{2e2c0bfdd88e} of \cite{GL}. The file \texttt{Common.lean} has no local proof placeholders. Both printed axiom reports contain \texttt{sorryAx}, including the theorem parameterized by the two fields. The types themselves depend on supporting declarations supplied with placeholders. A traversal in \texttt{TraceCommon.lean} from the final theorem reports 157 distinct direct references to that axiom, all in declarations named by the comparator. The only declarations under \texttt{Results} on that list are \texttt{words} and \texttt{galois\_to\_automorphic}. This syntactic count includes type dependencies and does not measure a minimal set of mathematical assumptions.
+
+Our script compiles the specification and this deduction. It does not compile the external solution or run the comparator. The independent verification materials in \cite{GL} concern a different check. In particular validity of a formal library and the adequacy of the classical interpretation are distinct questions. No priority claim is made. Literature searches and AI-assisted reviews are incomplete. The arguments have no external peer review.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Local} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/088efd1684ba8163b160c7bb55aa908bd292293f/gln-research/hodge/compatibility}{\emph{Local comparison for smooth proper cohomology in mixed characteristic}}, companion research draft.
+\bibitem{Periods} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/2d4949f2db92b71967c4ef56a3b4d40eb92688a3/gln-research/hodge/interface}{\emph{A test for semisimplicity with explicit period rings}}, companion research note.
+\bibitem{Math} Mathlib, \href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/RingTheory/Perfectoid/FontaineTheta.lean}{\texttt{RingTheory/Perfectoid/FontaineTheta.lean}}, revision \texttt{d13f23b723b8}, especially lines 75--137, with the files on perfection, untilts and the de Rham ring.
+\bibitem{Real} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/c78e44c102f004ab5f1b384048635d4bda16d985/gln-research/hodge/realization}{\emph{Finite-field cohomology on one double cover over $\Q$}}, companion research draft.
+\bibitem{dJ} A. J. de Jong, \emph{Smoothness, semi-stability and alterations}, Publ. Math. IH\'ES 83 (1996), 51--93.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten, Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. 68 (1982), 21--101.
+\bibitem{Nak} Y. Nakkajima, \emph{$p$-adic weight spectral sequences of log varieties}, J. Math. Sci. Univ. Tokyo 12 (2005), 513--661, and \emph{Signs in weight spectral sequences, monodromy-weight conjectures, log Hodge symmetry and degenerations of surfaces}, Rend. Sem. Mat. Univ. Padova 116 (2006), 71--185.
+\bibitem{BS} L. A. Betts and J. Stix, \emph{Galois sections and $p$-adic period mappings}, \href{https://arxiv.org/abs/2204.13674v1}{arXiv 2204.13674v1}.
+\bibitem{Kis} M. Kisin, \emph{Local constancy in $p$-adic families of Galois representations}, Math. Z. 230 (1999), 569--593. \href{https://people.math.harvard.edu/~kisin/dvifiles/locconstpap.dvi}{Author's version}.
+\bibitem{Shi} K. Shimizu, \emph{A $p$-adic monodromy theorem for de Rham local systems}, \href{https://arxiv.org/abs/2003.10951v2}{arXiv 2003.10951v2}.
+\bibitem{Trans} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/e08f20f4e1ae3da6c9895f16899918c818d374e7/gln-research/hodge/semisimplicity}{\emph{Testing Frobenius semisimplicity by degenerating double covers}}, companion research draft.
+\bibitem{Fon} J.-M. Fontaine, \emph{Repr\'esentations $\ell$-adiques potentiellement semi-stables}, \href{https://www.numdam.org/item/AST_1994__223__321_0.pdf}{Ast\'erisque 223 (1994), 321--347}.
+\bibitem{GL} Anonymous release, \href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}{\texttt{constantterm/gln}, revision \texttt{2e2c0bfdd88e}}. See also A. V. Sutherland's \href{https://math.mit.edu/~drew/gln/}{independent verification materials}.
+\end{thebibliography}
+\end{document}
