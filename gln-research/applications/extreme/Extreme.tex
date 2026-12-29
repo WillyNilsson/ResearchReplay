@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{navy}{HTML}{153B57}
+\definecolor{teal}{HTML}{01695D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=teal,
+  pdfauthor={Willy Nilsson},pdftitle={Extreme rays of squared CAT(0) distances on five points}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\xusec}[3]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex\#L#2}{#3}}
+\newcommand{\openfile}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\cost}{C_\infty}
+\title{\textbf{\color{navy}Extreme rays of squared CAT(0) distances on five points}}
+\author{Willy Nilsson}
+\date{Research draft \quad 29 December 2026}
+\newcommand{\HH}{H}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Cone}{\mathcal D}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the extreme rays of the cone of squared distance tables of up to five points in $\CAT$ spaces. The tree cases are marked stars and a tripod with unmarked center. For trees with any finite number of marks we determine the dimension of the smallest face and characterize extremality by a path test. The other five-point examples are planar configurations with a segment attached at a corner under an explicit diagonal condition. This planar family includes Petrunin's example and a boundary case with three collinear planar marks. This gives an answer up to five points to a question of Dylan Thurston. Exactly the boundary family is nonexposed. The cone admits a semidefinite lift of optimal block size three while a direct linear matrix inequality is impossible. We use Toyoda's four-point characterization to study quadratic forms with at most one negative eigenvalue. The proof reduces the nonsingular case to a graph of contacts and the singular case to a three-dimensional cone. With earlier tensor realization results, every extreme ray has a representative from a single spectral point over every field.
+\end{abstract}
+
+\section{The classification}
+
+Let $\Cone_m$ consist of the tables $D=(d_{ij}^2)_{i<j}$ of $m$ labeled points in arbitrary $\CAT$ spaces. We allow repeated points. The set is a convex cone, by dilation and Euclidean products. Dylan Thurston \cite{question} asked for its extreme rays. Petrunin \cite{petrunin} exhibited an obstruction to generation by trees using a planar quadrilateral with a segment attached. We give the following description.
+
+\begin{thm}\label{class}
+For $2\le m\le5$, a nonzero table generates an extreme ray of $\Cone_m$ if and only if, after identifying coincident labels, it has one of the following forms.
+\begin{enumerate}
+\item[(S)] Choose a marked center $p$ and put the other labels at positive distances on rays of a metric star rooted at $p$. Distances on a common ray are absolute differences and those on distinct rays are sums. This includes all line configurations.
+\item[(T)] On a tripod with \emph{unmarked} center take two distinct marks at positive distances on each of two arms, and one mark at positive distance on the third.
+\item[(P)] There are five distinct labels $p,u,v,w,x$. Choose noncollinear $p,u,v$ in the Euclidean plane and take
+\[
+ b\in (u,v),\qquad w=p+t(b-p),\quad t\ge1 .
+\]
+Keep all planar distances on $p,u,v,w$. Attach a segment of any positive length at $p$, with its other endpoint marked $x$. Thus $d(x,s)=d(x,p)+d(p,s)$ for every planar mark $s$.
+\end{enumerate}
+\end{thm}
+
+For $t>1$ the four planar marks are the vertices of a convex quadrilateral in cyclic order $p,u,w,v$. For $t=1$ the opposite vertex lies on $[u,v]$. All three types in the theorem are $\CAT$ configurations, by the tree property and gluing at a point \cite{glue}. Repeated labels cause no further cases. In a sum of squared tables a zero entry forces zero in each summand, identifying the same two labels. Hence a table is extreme precisely when its reduction to distinct labels is extreme.
+
+This problem concerns squares. For example, an ordinary line distance can split as a sum of many distinct cuts. Its squared table always spans an extreme ray here.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm,base/.style={draw=navy,line width=.9pt},
+  labeldot/.style={circle,fill=teal,inner sep=2pt},every node/.style={font=\small}]
+\begin{scope}
+ \draw[base] (-1.6,0)--(1.6,0) (0,-1.15)--(0,1.15);
+ \foreach \x/\y in {-1.6/0,1.6/0,0/-1.15,0/1.15,0/0} \node[labeldot] at (\x,\y) {};
+ \node at (0,-1.75) {(S) Marked center};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+ \draw[base] (-1.65,-1)--(0,0)--(1.65,-1) (0,0)--(0,1.15);
+ \foreach \x/\y in {-1.65/-1,1.65/-1,-.825/-.5,.825/-.5,0/1.15}
+  \node[labeldot] at (\x,\y) {};
+ \draw[fill=white,draw=navy] (0,0) circle (2pt);
+ \node at (0,-1.75) {(T) Unmarked center};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+ \fill[teal!9] (-.9,0)--(.25,1.05)--(1.65,0)--(.25,-1.05)--cycle;
+ \draw[base] (-2,0)--(-.9,0)--(.25,1.05)--(1.65,0)--(.25,-1.05)--(-.9,0);
+ \draw[teal,dashed] (-.9,0)--(1.65,0) (.25,1.05)--(.25,-1.05);
+ \node[labeldot,label=above:$p$] at (-.9,0) {};
+ \node[labeldot,label=above:$x$] at (-2,0) {};
+ \node[labeldot,label=above:$w$] at (1.65,0) {};
+ \node[labeldot,label=right:$u$] at (.25,1.05) {};
+ \node[labeldot,label=right:$v$] at (.25,-1.05) {};
+ \node at (0,-1.75) {(P) Planar part and segment};
+\end{scope}
+\end{tikzpicture}
+
+\small\itshape The disks are the marks. In (P) paths from $x$ enter the plane only at $p$.
+\end{center}
+
+\section{The face of a tree on any finite number of marks}\label{trees}
+
+In this section there is no bound on $m$. Take the minimal subtree spanned by the distinct marks, suppressing unmarked vertices of degree two. All its leaves are marked. Call a pair \emph{free} if both marks are leaves and the open path between them contains no mark. Write $f$ for the number of free pairs. A mark of degree at least two will be called internal.
+
+\begin{thm}\label{tree}
+The smallest face of $\Cone_m$ containing a squared tree table with $m\ge2$ distinct marks is exposed, allowing the entire cone as a face. Its dimension is
+\[
+  \begin{cases}
+  \binom m2,&\text{if there is no internal mark},\\
+  1+f,&\text{otherwise}.
+  \end{cases}
+\]
+In particular, for $m\ge3$ the table spans an extreme ray exactly when every path between leaves contains an internal mark. Every such ray is exposed.
+\end{thm}
+
+For example, use the same three leaves of a tripod throughout, without marking the center. With the leaves alone the squared table is interior. Add a mark along one arm. The two leaves on the other arms form the sole free pair, so the smallest face is two-dimensional. Add another mark along a second arm to get (T), an exposed ray. Thus the branching pattern alone cannot decide extremality.
+
+\begin{lem}\label{leaf}
+Suppose only the $n\ge2$ leaves of a finite metric tree are marked. Their distances, and all sufficiently small independent perturbations of those distances, are realizable in a real hyperbolic space of dimension $n-1$, with a common choice of curvature.
+\end{lem}
+\begin{proof}
+Root the tree at a nonleaf, subdividing an edge if necessary. Write $h_v$ for depth, $\ell>0$ for the least length of a terminal edge, and choose $\kappa>0$ with $e^{2\kappa\ell}>n+1$. Consider the two exponential distance matrices $E^\pm_{ij}=e^{\pm\kappa d_{ij}}$ on the leaves. These are instances of the tree product distance matrix \cite{product}. Put $u_i=e^{\kappa h_i}$. For an oriented edge $a\to b$ away from the root let $L_b$ be its descendant leaves. Then for any real vector $v$,
+\[
+ v^\top E^+v=(u^\top v)^2-
+ \sum_{a\to b}\big(e^{-2\kappa h_a}-e^{-2\kappa h_b}\big)
+       \left(\sum_{i\in L_b}u_iv_i\right)^2 .
+\]
+Indeed the common edges of two root paths telescope up to their last common vertex, also when the leaves coincide. On $u^\perp$, retaining just the terminal edges bounds this by $-(e^{2\kappa\ell}-1)\lVert v\rVert^2$. Since $E^-$ has entries of absolute value at most one, its quadratic form is bounded above by $n\lVert v\rVert^2$.
+
+Thus $C=(\cosh(\kappa d_{ij}))=(E^++E^-)/2$ is negative definite on $u^\perp$. Its diagonal is one, so it has one positive and $n-1$ negative eigenvalues. The same holds for all nearby distance lists. Diagonalization writes each such matrix as a Gram matrix for the form $s^2-|y|^2$ on $\R\times\R^{n-1}$. The vectors have norm square one and lie on the same sheet since their mutual pairings are positive. The hyperboloid model with distances scaled by $1/\kappa$ therefore realizes the prescribed distances in curvature $-\kappa^2$ \cite[Chapter I.2]{glue}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tree}]
+If there is no internal mark, Lemma~\ref{leaf} gives an open neighborhood also in squared coordinates. Otherwise consider every triple of marks $a,p,b$ with $p$ strictly between $a$ and $b$. For $s=d(a,p)/d(a,b)$ take the linear functional of squared distances
+\[
+  (1-s)D_{ap}+sD_{pb}-s(1-s)D_{ab}.
+\]
+It is nonnegative on all of $\Cone_m$, by realizing the triple in a Euclidean plane. There it is the squared distance of $p$ from $(1-s)a+sb$. Its vanishing forces the three squared distances to be in the given proportions, allowing all three to vanish.
+
+The sum of these functionals cuts out a face containing our table. For each internal mark $p$, all distances incident to $p$ have a common squared scale in this face. Indeed any two marks in different branches at $p$ form one of the triples with $p$, and two in the same branch can be compared using a mark in a different branch. All internal marks share this scale by their mutual distances. Every remaining nonfree pair contains an internal mark on its open path, so the same scale applies to it. This bounds the dimension by $1+f$.
+
+Cut the tree at every internal mark, keeping a copy of the mark in each incident piece. In each piece only the leaves are marked. Use Lemma~\ref{leaf} separately on each piece, varying just the free pairs of the original tree by arbitrary sufficiently small amounts. Each such pair belongs to one piece. Glue the resulting hyperbolic spaces at the copied marks following the original tree. This is successive gluing at points and preserves $\CAT$ \cite{glue}. Between different pieces every distance is a sum through the separating marks, so no changed distance is used there. Within a piece all prescribed distances are preserved by the gluing.
+
+This gives independent variation in every free squared coordinate. Overall positive scaling supplies one more independent direction. We have obtained a relative neighborhood in the indicated linear subspace, so the original table is in the relative interior of the exposed face just described. This proves both minimality and the formula.
+\end{proof}
+
+\section{Forms and their signs}
+
+On $\HH=\{z\in\R^m:\sum_i z_i=0\}$ define the symmetric bilinear form $B$ by
+\[
+ B(z,z)=-\sum_{i<j} D_{ij}z_i z_j.
+\]
+Write $B[z]=B(z,z)$, and let $f_i$ be the coordinate functional $z\mapsto z_i$ on $\HH$. This is a linear identification of tables with symmetric forms since $D_{ij}=B[e_i-e_j]$ and both spaces have dimension $\binom m2$. Put
+\[
+ K=\{z\in\HH:\ \#\{i:z_i>0\}\le2,\ \#\{i:z_i<0\}\le2\}.
+\]
+By Toyoda's theorem \cite{toyoda}, for $m\le5$ we have
+\begin{equation}\label{box}
+ D\in\Cone_m\quad\Longleftrightarrow\quad B[z]\ge0\ \text{ for every }z\in K.
+\end{equation}
+Indeed, normalizing the positive coordinates and the absolute values of the negative coordinates each to sum one gives precisely the four-point box inequalities, allowing vanishing coefficients. On each triple the entire zero-sum subspace lies in $K$, so the three distances are Euclidean and satisfy the triangle inequalities. This also handles pseudometrics by identification. See Lebedeva and Petrunin \cite{lp} for another proof of the five-point theorem and the associated-form viewpoint.
+
+In particular $\Cone_m$ is closed. A positive semidefinite $B$ decomposes into rank-one forms, all belonging to the cone. Thus only rank one can be extreme in that case, giving points on a line.
+
+Assume from now on that the labels are distinct and $B$ is indefinite. Every vector with $B[z]<0$ has at least three positive or at least three negative coordinates. These alternatives are disjoint for $m\le5$. Hence the open negative cone is disconnected. The negative index is exactly one, since a form with two or more negative squares has a connected negative cone by diagonalization. Call the component with at least three negative coordinates the future. In the quotient by the kernel the form has Lorentz signature. Two nonzero future null vectors there have strictly negative mutual pairing unless positively proportional, by equality in Euclidean Cauchy--Schwarz in coordinates $|z'|^2-z_0^2$. A future null vector here means a nonzero boundary vector of the future cone.
+
+For every kernel vector $k$, translation by $sk$ preserves the future for all real $s$. Thus $k$ has at most $m-3$ positive and at most $m-3$ negative coordinates. Nonzero kernel vectors have support at least three since $B[e_i-e_j]>0$. In particular the indefinite case requires $m\ge4$, and for four points the kernel is zero.
+
+For $m=5$ the kernel has dimension at most one. Otherwise, since every kernel vector has at least one zero coordinate, the kernel lies in a fixed hyperplane $\HH_x=\{z\in\HH:z_x=0\}$ by the finite union property of real vector spaces. The restriction to that three-dimensional space has rank at most one, hence exactly one and positive by distinctness. It represents four distinct points on a line. Its two-dimensional nullspace must be the entire kernel. But a nonendpoint on a line is a strictly positive convex combination of the other three points, giving a kernel relation with three coordinates of one sign, a contradiction.
+
+\section{A three-dimensional reduction}\label{singular}
+
+We first handle $m=4$ and the singular indefinite case for $m=5$. In both cases the quotient by the kernel has dimension three. The following elementary observation will be useful.
+
+\begin{lem}\label{walls}
+Let an invertible form of signature $(2,1)$ on a three-dimensional quotient have its future in a chamber specified by at most three strict linear inequalities. Suppose the preimage of that chamber misses $K$. If the pullback is extreme in \eqref{box}, the chamber has at least three walls on which the form is singular.
+\end{lem}
+\begin{proof}
+The form restricts to a positive semidefinite form on every bounding plane. A singular restriction has rank one since the form is invertible. To preserve its nonnegativity in a small two-sided perturbation $B\pm\varepsilon P$, it suffices to keep the kernel on the plane. This imposes two linear equations on $P$ per singular plane. With at most two such planes the six-dimensional space of forms therefore offers a perturbation independent of $B$. For small enough $\varepsilon$ both perturbed forms have the same signature and a common fixed future point of the original form is still negative. The negative component containing that point cannot cross any bounding plane. Hence the two negative components still miss the image of $K$, by its symmetry. The pullbacks give a nontrivial splitting, contrary to extremality.
+\end{proof}
+
+When the chamber is the positive octant and all three coordinate planes are singular, the form has the shape
+\begin{equation}\label{star}
+ 2\sum_{i=1}^3 r_i^2 X_i^2-\left(\sum_{i=1}^3 r_i X_i\right)^2,\qquad r_i>0.
+\end{equation}
+Indeed the diagonal entries are positive by the semidefinite two-by-two restrictions and invertibility. Write them as $r_i^2$. The off-diagonal entries are $\pm r_i r_j$ by singularity, and the null line on each coordinate plane must have a nonnegative representative since it lies on the boundary of one of the two opposite negative components. This forces the minus signs.
+
+For four points the future has exactly one positive coordinate, at a fixed label $p$ by connectedness. Taking $X_i=-z_i$ for the other three labels gives the required octant, whose preimage misses $K$. Lemma~\ref{walls} and \eqref{star} give a tripod with marked center $p$ and arm lengths $r_i$.
+
+\subsection{Five points with a kernel relation on three labels}
+
+Write the relation as $k_i=\alpha$, $k_j=\beta$, $k_o=-1$ with $\alpha,\beta>0$, $\alpha+\beta=1$ and two zero coordinates $x,y$. For every future $z$, both $z_x,z_y$ are strictly negative by considering $z+sk$ for large positive $s$. In the representative with $o$-coordinate zero the other two coordinates are
+\[
+ z_i+\alpha z_o,\qquad z_j+\beta z_o.
+\]
+Their sum is positive and one must be strictly negative. By connectedness we may take the second to be negative throughout. Thus quotient coordinates
+\[
+ X_1=-z_x,\qquad X_2=-z_y,\qquad X_3=-(z_j+\beta z_o)
+\]
+put the future in the positive octant. Its preimage misses $K$ because besides $x,y$ at least one of $j,o$ must be negative. By Lemma~\ref{walls} an extreme form is \eqref{star}. Relative to $i$ the first two arms carry $x,y$, and the third carries $j$ at distance $r_3$ and $o$ at distance $\beta r_3$. This is (S).
+
+\subsection{Five points with a kernel relation on four labels}
+
+Let the positive and negative pairs of coordinates of $k$ be $I,J$ and let $k_x=0$. Every future $z$ has $z_x<0$, again by large translates. Sort the two ratios $z_i/k_i$ on $I$ as $u_1\le u_2$ and those on $J$ as $v_1\le v_2$. We have
+\begin{equation}\label{sort}
+ u_1<v_1<u_2<v_2 .
+\end{equation}
+Indeed $u_1\ge v_1$ would give fewer than three negative entries of $z-v_1k$ since both $I$ entries are nonnegative and a $J$ entry vanishes. Likewise $u_2\ge v_2$ would give too few negative entries of $z-v_2k$ since neither $J$ entry is negative. Finally $u_2\le v_1$ would imply $\sum_{i\ne x}z_i\le0$ by comparing weighted averages, contrary to $z_x<0$.
+
+Thus the ordering within each pair is fixed on the connected future. Use the three strict inequalities $z_x<0$, $u_1<v_1$ and $u_2<v_2$ as the chamber. They are linear on the quotient and ensure at least one negative entry in each matched pair in addition to $x$. The preimage misses $K$. Write $i_s,j_s$ for the indices giving $u_s,v_s$ and put $\alpha_s=k_{i_s}$, $\beta_s=-k_{j_s}$, normalizing both sums of weights to one. The quotient coordinates are
+\[
+ X_1=-z_x,\qquad X_2=v_1-u_1,\qquad X_3=v_2-u_2,
+\]
+where the labels in the ratios are now fixed, also outside the future. They are independent. Indeed
+\[
+ X_1=(\alpha_2-\beta_2)(u_2-u_1)-\beta_1 X_2-\beta_2 X_3 ,
+\]
+so $\alpha_2>\beta_2$ by evaluating in the future. If all $X_i$ vanish, the four ratios coincide and the vector is a multiple of $k$.
+
+The chamber is thus an octant. For extremality Lemma~\ref{walls} forces \eqref{star} again. The vectors $e_{i_1}-e_x,e_{j_1}-e_x$ have coordinates $(1,-1/\alpha_1,0),(1,-1/\beta_1,0)$, and for $i_2,j_2$ the negative coordinate moves to the third position with denominators $\alpha_2,\beta_2$. Taking differences in \eqref{star} gives exactly (T). The lengths from the unmarked center are $r_1$ for $x$, $r_2/\alpha_1,r_2/\beta_1$ for the first pair and $r_3/\alpha_2,r_3/\beta_2$ for the second.
+
+It is important that the weights in the two pairs may differ. Equal weighted means at $z_x=0$ do not force equality in the weak interlacing of \eqref{sort}. For example $(u_1,v_1,u_2,v_2)=(0,1,2,3)$ works with $\alpha_2=3/4$ and $\beta_2=1/4$. Discarding this wall would miss (T).
+
+\section{Five points with an invertible indefinite form}\label{contacts}
+
+Here $B$ has signature $(3,1)$. A \emph{contact} is a future null ray in $K$, with representative $z$. Write $N_z$ for the negative coordinates and $Z_z$ for the zero coordinates, viewed as sets of labels.
+
+\begin{lem}\label{support}
+Every contact has $|N_z|=2$, and
+\begin{equation}\label{normal}
+ B(z,\cdot)=\sum_{j\in S_z} c_j f_j,\qquad
+ \varnothing\ne S_z\subseteq Z_z,\quad c_j>0 .
+\end{equation}
+For distinct contacts $z,w$ we have $S_z\cap N_w\ne\varnothing$.
+\end{lem}
+\begin{proof}
+Near a nonzero future null vector every negative vector belongs to the future, hence has at least three negative coordinates. If $|N_z|=1$, varying within the support, or moving one zero coordinate at a time with compensation in the support, produces at most two negative coordinates for either sign of a sufficiently small variation. These variations span $\HH$, so $B(z,\cdot)$ would vanish, impossible.
+
+Thus $|N_z|=2$. Variations within the support again have zero derivative, while increasing any one zero coordinate with compensation in the support gives a nonnegative derivative. This proves \eqref{normal}. The strictly negative mutual pairing of distinct future null rays now gives $S_z\cap N_w\ne\varnothing$.
+\end{proof}
+
+In particular the pairs $N_z$ are distinct. Form a simple graph $G$ on the five labels with one edge $N_z$ for each contact. Each edge has a common nonneighbor of its endpoints, since any positive label of $z$ is outside $S_z$ and cannot form another edge with a member of $N_z$. Hence every degree is at most three.
+
+\begin{lem}\label{perturb}
+Suppose a symmetric form $P$ satisfies
+\[
+ P(z,\cdot)\in\operatorname{span}\{f_j:j\in S_z\}
+\]
+at every contact. Then $B\pm\varepsilon P$ satisfy \eqref{box} for sufficiently small $\varepsilon>0$.
+\end{lem}
+\begin{proof}
+There are at most ten contacts. Near a chosen representative $z$ work in the affine chart $z+v$ where $v$ is perpendicular to $z$ for an auxiliary Euclidean inner product. At a nearby point in $K$ the two negative coordinates persist, so $v_j\ge0$ on $Z_z$. Put $s=B(z,v)$. By \eqref{normal}, $s\ge0$ and $|P(z,v)|\le C s$, while $P[z]=0$.
+
+On the space of these chart velocities satisfying $B(z,v)=0$, the restriction of $B$ is positive definite. Indeed the Lorentz tangent hyperplane at $z$ is positive semidefinite with kernel $\R z$, removed by our chart. By splitting off one complementary direction there are constants $c>0$ and $C'>0$ with
+\[
+ B[v]\ge c|v|^2-C's^2 .
+\]
+Thus for small $v$ we have $B[z+v]\ge s+c|v|^2$ and $|P[z+v]|\le 2Cs+C''|v|^2$. This gives the required domination locally. Use homogeneity and symmetry to cover both directions of all contacts. On the remaining closed part of the unit sphere in $K$, $B$ is strictly positive by compactness, completing the proof.
+\end{proof}
+
+Consequently an extreme form requires at least four contacts. With fewer, choose a nonzero linear functional vanishing at all contacts and take its square for $P$. Moreover if every $S_z$ has size two, extremality requires at least five contacts. Indeed each condition of Lemma~\ref{perturb} imposes at most two independent linear equations in the ten-dimensional space of forms. Four contacts leave room for a perturbation independent of $B$.
+
+\subsection{All supports have size two}
+
+Suppose there are at least five contacts. The complement of $G$ has at most five edges and diameter at most two by the common nonneighbor property. A connected five-vertex graph of diameter at most two with at most five edges is a star, a star with one added edge, or a five-cycle. Indeed the tree case is immediate. With one cycle, a four-cycle with a leaf has diameter three, and in the triangle case the remaining vertices must both be leaves attached to the same triangle vertex.
+
+If the complement is a five-cycle, every vertex is the unique common nonneighbor in $G$ of its two cycle neighbors. The corresponding contact then has these two negative coordinates and just that vertex positive. A null relation supported on three labels with one positive coefficient places the positive label between the other two. This follows by representing the triple in the Euclidean plane and reading the relation as an affine dependence. We would obtain a cycle in which every vertex lies between its two neighbors. This is impossible by strict convexity of squared distance to a fixed vertex along every nonconstant geodesic, applied at a vertex of maximum distance.
+
+In the two remaining cases $G$ is $K_4$ or $K_4$ minus one edge, together with an isolated label $p$. Each contact has $p$ as its only positive label by the same nonneighbor property. Thus $p$ lies between the ends of every edge of $G$. In the missing-edge case, say $uv$ is missing, use $P[z]=z_u z_v$. At every contact at least one of these coordinates is zero, and $P(z,\cdot)$ is supported on the zero labels, which are exactly $S_z$ since it has size two. This contradicts extremality by Lemma~\ref{perturb}. In the complete case the four other points are on distinct arms at $p$ as in (S).
+
+\subsection{A singleton support}
+
+Suppose $S_z=\{x\}$ for one contact. Every other edge of $G$ meets $x$. There are at least four edges and degrees are at most three, so the other three edges form a star at $x$. Denote its neighbors by $u,v,w$ and the remaining label by $p$. The common nonneighbor property for each edge at $x$ forces $p$ to be isolated. Up to renaming, $N_z=\{u,v\}$.
+
+For the contact at $xu$ the support in \eqref{normal} must contain both $v,w$ to meet the other star edges, and likewise at $xv,xw$. Hence $p$ lies between $x$ and each of $u,v,w$. Meanwhile $B(z,\cdot)=c f_x$ implies that the restriction to $\HH_x$ is positive semidefinite of rank two with kernel $\R z$, since this is the Lorentz tangent hyperplane. Therefore $p,u,v,w$ form a planar Euclidean configuration spanning the plane, with affine relation
+\begin{equation}\label{quad}
+ \gamma p+\delta w=\alpha u+\beta v,\qquad
+ \alpha,\beta>0,\quad\gamma,\delta\ge0,\quad\gamma+\delta=\alpha+\beta ,
+\end{equation}
+where the coefficients are the signed coordinates of $z$.
+
+If $\delta=0$, put $P[y]=y_w(\beta y_u-\alpha y_v)$. Then $P(z,\cdot)=0$ and at each of the other three contacts $P$ satisfies Lemma~\ref{perturb} since its derivative is supported on the remaining two neighbors. Thus an extreme form has $\delta>0$. It follows that $p,u,v$ are noncollinear and that $w$ is as in (P) with $t=(\alpha+\beta)/\delta$. All distances to $x$ are already fixed by the three betweenness relations. This completes necessity.
+
+\section{Extremality of the listed configurations}\label{suff}
+
+Cases (S) and (T) follow from Theorem~\ref{tree}. For (P) suppose $D=D^{(1)}+D^{(2)}$ in $\Cone_m$. Every nonnegative triple functional from the proof of Theorem~\ref{tree} that vanishes on $D$ vanishes on both summands. Hence each collinear triple splits in a common proportion.
+
+In (P) the three triples through $x,p$ force one split proportion on all distances from $p$ or $x$. Write $s$ for the proportion of their squares in $D^{(1)}$, so $P=B^{(1)}-sB$ vanishes on their difference vectors in the quadratic sense. The relation \eqref{quad} gives $B[z]=0$ for the corresponding vector $z$ supported on the planar marks. Each summand is nonnegative on $K$, so both vanish at $z$. In fact $B^{(1)}(z,\cdot)$ vanishes on $\HH_x$. For any direction there we can choose a sign so that the short one-sided variation stays in $K$. This is automatic for $\gamma>0$, and when $\gamma=0$ choose the sign giving nonnegative $p$-coordinate. Both one-sided derivatives are nonnegative and their sum is zero since $B(z,\cdot)$ vanishes on $\HH_x$.
+
+Thus $P|_{\HH_x}$ has zero diagonal in the basis $e_u-e_p,e_v-e_p,e_w-e_p$ and kills the vector $(-\alpha,-\beta,\delta)$, all of whose coordinates are nonzero. A symmetric three-by-three matrix with these properties vanishes, as is seen by multiplying its rows and columns by the three coordinates to get zero row sums. This settles the remaining three distances and proves Theorem~\ref{class}.
+
+\section{Exposure and a semidefinite lift}\label{exposed}
+
+An exposed ray is the zero set in the cone of a single nonnegative linear functional. The endpoint $t=1$ in (P) has a distinct convex-geometric behavior.
+
+\begin{thm}\label{exposure}
+The nonexposed extreme rays of $\Cone_5$ are exactly (P) with $t=1$. The cone admits a semidefinite lift using thirty positive semidefinite blocks of size three and linear constraints. It has no description by a linear matrix inequality in the ten table entries alone.
+\end{thm}
+
+\begin{proof}
+By \eqref{box}, every nonnegative linear functional on the cone is a nonnegative sum of evaluations $B\mapsto B[z]$ with $z\in K$. Indeed the conic hull of evaluations at unit vectors in $K$ is closed, since they form a compact set with value one on the auxiliary Euclidean form, and the assertion follows by separation.
+
+Theorem~\ref{tree} handles (S) and (T). For repeated labels, add evaluations on their differences to enforce the coincidences and use the exposing functional on a representative of each class. Thus summing the evaluations exposes the ray. In (P) with $t>1$, take the three triple relations through $x,p$ and the planar relation \eqref{quad}. Their vanishing suffices by the same zero-diagonal argument as in Section~\ref{suff}. Here all four coefficients in \eqref{quad} have strict signs, so vanishing on that relation forces the derivative of any admissible form to vanish in every direction of $\HH_x$.
+
+Consider (P) with $t=1$. On $\HH_x$ the form is positive semidefinite of rank two with kernel generated by $z$ from \eqref{quad} with $\gamma=0$. Directly,
+\[
+ B(z,e_x-e_p)=d(x,p)\big(\alpha d(p,u)+\beta d(p,v)-\delta d(p,w)\big)>0
+\]
+by strict convexity of distance to the off-line point $p$ on $[u,v]$. Hence $B$ is invertible and indefinite. By Lemma~\ref{support} the vector $z$ is future-oriented since its negative has only one negative coordinate. Its support $S_z$ in \eqref{normal} is $\{x\}$. Every other contact must have $x$ in its negative pair. The three collinear triples through $x,p$ already give three such contacts, the largest possible number by the degree bound. Thus these four evaluations are the only ones up to scale vanishing at $B$.
+
+We produce a different admissible table on which they all vanish. Keep the lengths from $p$ fixed and reduce $d(w,u)=r$ and $d(w,v)=s$ to $\sigma r,\sigma s$ for $\sigma<1$ sufficiently close to one. Form the two resulting Euclidean triangles at their common side $[w,p]$ and glue along that side. They remain nondegenerate. Let $c=d(w,p)$ and let $\theta,\psi$ be the new angles at $w$. The cosine law, using the original supplementary angles, gives
+\[
+ \cos\theta+\cos\psi=\frac{r+s}{2c}(\sigma-1/\sigma)<0.
+\]
+The sum of the distances from $u,v$ to a point moving from $w$ towards $p$ is convex with positive initial derivative $-\cos\theta-\cos\psi$. The shortest route from $u$ to $v$ therefore still passes through $w$, in the same proportion. Reattach $x$ at $p$ as before. Gluing gives a $\CAT$ space, all four evaluations vanish, and the new table is not proportional to the old one. This proves nonexposure.
+
+For the lift, there are fifteen choices of two disjoint unordered pairs on five labels, up to swapping the pairs. For each, the normalized test vectors form a square
+\[
+ z=a e_i+(1-a)e_j-b e_k-(1-b)e_l,\qquad 0\le a,b\le1.
+\]
+Split it along one diagonal. On each triangle, with the three vertex vectors as columns of $V$, nonnegativity is exactly copositivity of $V^\top B V$, meaning a nonnegative quadratic form on the nonnegative octant.
+
+For clarity, a symmetric copositive three-by-three matrix is a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. In size two a negative off-diagonal forces positive semidefiniteness by taking absolute values of the input vector, and the other case is immediate. In size three, with at most one negative off-diagonal pair use this fact on that pair and retain the other nonnegative entries. Otherwise permute so the first row has two negative off-diagonal entries. The first diagonal entry must be positive. Minimization in the first variable at fixed nonnegative remaining variables has a nonnegative optimizer, so the two-by-two Schur complement is copositive. Completing the square and using the size-two result gives the decomposition. The converse is immediate. This supplies the thirty blocks.
+
+Finally every extreme ray of a cone defined directly by a homogeneous linear matrix inequality is exposed. At a nonzero point on the ray, sum the evaluations of its matrix pencil on an orthonormal basis of its kernel. If this vanishes at another feasible point, that point's matrix kills the kernel as well. A small positive multiple of it can then be subtracted from the original point while preserving feasibility, forcing proportionality. An affine pencil defining a cone can be replaced by its homogeneous part, by taking the recession cone. Nonexposure above therefore rules out a direct description.
+\end{proof}
+
+\begin{cor}\label{soc}
+For $m=4,5$ the smallest possible maximum positive semidefinite block size in a semidefinite lift of $\Cone_m$ is three. Even allowing any finite number of second-order cone constraints of arbitrary dimensions does not suffice.
+\end{cor}
+\begin{proof}
+The upper bound follows from the lift in Theorem~\ref{exposure}, using just three partitions when $m=4$. For the lower bound we use a variant of the two-point zero pattern in the work of Fawzi and Averkov \cite{fawzi,averkov}. Use four line positions $(1,t,t^2,0)$ for $0<t<1$, repeating the last position if needed. Let $B_t$ be the corresponding form. For $0<a<b<1$ put
+\[
+ z_{ab}=(ab,-(a+b),1,-(1-a)(1-b)),
+\]
+padding by zero if needed. This is in $K$, and
+\[
+ B_t[z_{ab}]=(t-a)^2(t-b)^2 .
+\]
+Thus one nonnegative linear functional vanishes exactly at the chosen two parameters along this curve.
+
+Suppose the cone is an affine image of an affine slice of a finite product of second-order cones $\{(s,y):s\ge |y|\}$, allowing scalar nonnegative factors and free variables. Choose a lift $v_t$ for each parameter in a countably infinite subset. Pass successively to an infinite subset for each factor so that the coordinates there are all zero, all nonzero on the same ray, or pairwise nonproportional and nonzero. This is possible by considering the classes of proportionality.
+
+Take three distinct surviving parameters $a,b,t$ with $a<b$. The midpoint $v=(v_a+v_b)/2$ satisfies $v+\varepsilon(v-v_t)$ feasible for all sufficiently small positive $\varepsilon$. Indeed the affine constraints persist and in each factor either we stay on the same ray or the midpoint is interior by strictness of the triangle inequality for nonproportional boundary vectors. All-zero factors remain zero. But evaluation at $z_{ab}$ on the image gives $-\varepsilon(t-a)^2(t-b)^2$, a contradiction. This excludes block size two since the positive semidefinite two-by-two cone is linearly isomorphic to a second-order cone.
+\end{proof}
+
+\section{Products of trees and tensor prices}
+
+\begin{cor}\label{decomp}
+Every five-point $\CAT$ metric embeds isometrically in a Euclidean product of at most ten spaces of the three kinds in Theorem~\ref{class}. The configurations of type (P) admit no such embedding using only trees.
+\end{cor}
+\begin{proof}
+Normalize by the sum of squared distances. This gives a compact convex base of $\Cone_5$ by \eqref{box}. The finite-dimensional extreme point theorem and Carath\'eodory's theorem give at most ten extreme summands. Dilation absorbs each coefficient and the Euclidean product realizes the sum of squares.
+
+For (P), extremality would force every nonconstant tree factor to give the same metric up to scale. But on the four planar marks the sum $d(p,w)+d(u,v)$ strictly exceeds both opposite pair sums, by the strict triangle inequalities through the crossing point, including when that point is $w$. This violates the tree four-point condition. This recovers Petrunin's obstruction \cite{petrunin} and includes the boundary family.
+\end{proof}
+
+We next record a consequence of earlier tensor results. Fix a field. A spectral point $\phi$ on $m$-site tensors is a normalized nonnegative real semiring homomorphism monotone under local linear images. Its pair price $p_\phi(i,j)$ is the base-two logarithm of its value on the binary wire $e_1\otimes e_1+e_2\otimes e_2$ between sites $i,j$, with trivial factors elsewhere.
+
+\begin{cor}\label{wire}
+Over every field and for $2\le m\le5$, every extreme ray of $\Cone_m$ contains the table $(p_\phi(i,j)^2)_{i<j}$ of a single spectral point. Consequently a homogeneous linear inequality on \emph{squared} pair prices holds for all spectral points precisely when it holds for all $\CAT$ distances squared on these labels.
+\end{cor}
+\begin{proof}
+We use two external facts from OpenAI \cite{oai}, also stated in Xu \cite{xu}. Spectral pair prices satisfy the four-point comparison, and Euclidean plane placements of distinct labels have all distances given simultaneously by a positive multiple of a single point's pair prices. This gives the line and planar pieces. For (T) use the book realization in \cite{oai,xu}. The three rays perpendicular to the spine at a common point, one in each page, form precisely a tripod. Coincident labels may be reinstated by grouping all sites at each identical location before evaluation, which preserves sums and products up to local isomorphism and zero padding, and gives price zero within each group.
+
+For completeness we derive the needed special case of Grenfell's gluing theorem \cite{grenfell}. Suppose $d=s p_f$, $s>0$, on the old sites, one of them $p$. Attach a new point $x$ at distance $r>0$ from $p$ with all paths to old sites going through $p$. Partition the sites into $A=\{p,x\}$ and its complement. Grouping $A$ as the old site $p$ gives $f$ on the grouped system. For the other grouping, collapsing the complement of $A$, take the flattening rank at $x$. Grenfell's opposite-groupings theorem gives simultaneous interpolation of these two log evaluations on all binary wires, with respective weights $s/(s+r)$ and $r/(s+r)$. The theorem's support hypothesis holds. After grouping and passage to the concise spaces, the grouped leg of a binary wire is either one-dimensional or one leg of a binary identity tensor. In the latter case the symmetry action contains the full general linear group, with inverse transpose on the other leg. Thus it spans the endomorphism algebra over the algebraic closure.
+
+Multiplying the interpolated prices by $s+r$ leaves the old distances unchanged and gives $r+d(p,j)$ from $x$ to each old site $j$. For (P) apply this once. For (S) first realize a single ray by a line, taking the ray with two labels beyond the center first if needed. When there are just two rays the configuration is already a line. With three or more rays and up to five labels, each remaining ray needs only one new point. This proves the first assertion. The second follows from \eqref{box} and generation by extreme rays.
+\end{proof}
+
+The conclusion here uses the conic hull of squared prices. A companion paper \cite{single} treats individual five-point tables by a different argument. This proof does not require that result.
+
+\section*{Scope and reproducibility}
+
+The five-point bound enters through Toyoda's theorem and the sign count in the negative cone. For trees Theorem~\ref{tree} has no limit on the number of marks. For general configurations the classification from six marks onward remains open here. This draft was prepared with substantial AI assistance for mathematical arguments, literature review, code and typesetting. The proof is written, with no numerical step needed. The companions \texttt{check\_extreme.py} and \texttt{check\_trees.py} check finite graph cases, examples, leaf signatures and face dimensions by exact arithmetic. It does not constitute a formal verification of the proof or of the external inputs. We make no priority claim.
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{question}
+Dylan Thurston, \href{https://mathoverflow.net/q/204724}{\emph{What are the extremal CAT(0) metrics?}}, MathOverflow, 2015.
+\bibitem{petrunin}
+Anton Petrunin, \href{https://mathoverflow.net/a/406833}{answer to \emph{What are the extremal CAT(0) metrics?}}, MathOverflow, 2021, updated 2022.
+\bibitem{glue}
+Martin R. Bridson and Andr\'e Haefliger, \href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{\emph{Metric Spaces of Non-Positive Curvature}}, Theorem II.11.1, 1999.
+\bibitem{product}
+R.~B. Bapat and S. Sivasubramanian, \href{https://www.math.iitb.ac.in/~krishnan/final_product_distance_matrix_weights.pdf\#page=2}{\emph{Product distance matrix of a tree with matrix weights}}, Linear Algebra and its Applications 468 (2015), 145--153. See p.~146 for the scalar construction.
+\bibitem{single}
+Willy Nilsson, \emph{Every five-point $\CAT$ metric is a spectral wire metric}, companion research draft, 2026.
+\bibitem{toyoda}
+Tetsu Toyoda, \href{https://arxiv.org/pdf/1907.09074\#page=2}{\emph{An intrinsic characterization of five points in a $\CAT$ space}}, Theorem 1.3, 2020.
+\bibitem{lp}
+Nina Lebedeva and Anton Petrunin, \href{https://arxiv.org/pdf/2009.09522\#page=1}{\emph{5-point $\CAT$ spaces after Tetsu Toyoda}}, 2021.
+\bibitem{fawzi}
+Hamza Fawzi, \href{https://arxiv.org/abs/1610.04901}{\emph{On representing the positive semidefinite cone using the second-order cone}}, 2018.
+\bibitem{averkov}
+Gennadiy Averkov, \href{https://arxiv.org/abs/1806.08656}{\emph{Optimal size of linear matrix inequalities in semidefinite approaches to polynomial optimization}}, 2019.
+\bibitem{oai}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 2026.
+\openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L170-L179}{Spectral metric comparison} and \openfile{lean/OAI/LinearAlgebra/SpectralBooks/SpectralBookTheorem.lean\#L29-L49}{spectral book theorem}.
+\bibitem{xu}
+Yaqi Xu, \href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026. See \xusec{02-framework}{442-L469}{spectral comparison} and \xusec{04-five-point}{521-L546}{the book realization theorem}, using two pages for a plane.
+\bibitem{grenfell}
+Mack Grenfell, \href{https://hexagonmath.org/2612.03435v2}{\emph{Shared-label prices in the asymptotic spectrum of tensors}}, 2026. We use \href{https://github.com/macklpgr/shared-label-prices/blob/17e99620a7ebd7129174dffd065ee2f1da740adf/paper/gluing.tex\#L33-L52}{the opposite-groupings theorem}.
+\end{thebibliography}
+\endgroup
+\end{document}
