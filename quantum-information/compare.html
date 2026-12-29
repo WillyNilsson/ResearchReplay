@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What binary tests miss · Experiment comparison</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--paper:Canvas;--dim:color-mix(in srgb,var(--ink) 70%,var(--paper));--fine:color-mix(in srgb,var(--ink) 15%,var(--paper));--ok:light-dark(#006557,#78daca);--no:light-dark(#973d0a,#f7b487);--line:light-dark(#2d54a2,#b3c9ff);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;width:min(950px,100%);padding:clamp(16px,4vw,48px);background:var(--paper);color:var(--ink)}
+h1,h2,p{margin:0}h1{font:500 clamp(31px,5.5vw,51px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:10px 0 15px;max-width:760px}
+header p{max-width:720px;color:var(--dim)}h2{font-size:18px;margin:6px 0 8px}small,footer,summary{color:var(--dim);font-size:14px}
+.kicker{font-size:12px;letter-spacing:.13em;color:var(--line);font-weight:650;text-transform:uppercase}
+nav{display:flex;flex-flow:row wrap;gap:8px;margin:20px 0 12px}
+button{border:1px solid var(--fine);border-radius:8px;background:var(--paper);font:inherit;font-weight:500;min-height:44px;font-size:14px;padding:8px 14px;color:var(--ink)}
+button[aria-pressed=true]{color:var(--line);border-color:var(--line);background:color-mix(in srgb,var(--line) 7%,var(--paper))}
+button:hover{border-color:var(--line)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:12px 0 8px}
+.control{padding:10px 0;border-top:1px solid var(--fine)}
+label{display:flex;justify-content:space-between;font-size:15px;gap:12px}
+output{color:var(--line);font-variant-numeric:tabular-nums;font-weight:600}
+input{width:100%;margin:1px 0;accent-color:var(--line);height:34px}
+#finding{font:500 clamp(20px,3vw,26px)/1.32 Georgia,serif;margin:4px 0 12px}
+.result{border-left:3px solid var(--line);padding-left:16px;margin:14px 0 24px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:15px;border-bottom:1px solid var(--fine);padding:11px 0 11px 10px}
+thead th{font-size:13px;font-weight:500;color:var(--dim);vertical-align:bottom}
+th:first-child{text-align:left;padding-left:0}tbody th{font-weight:450}
+td.ok{color:var(--ok);font-weight:620}td.no{color:var(--no);font-weight:620}
+.barcell{width:31%;padding-left:18px}.track{background:var(--fine);height:9px;position:relative;border-radius:4px}
+.interval{position:absolute;height:100%;right:0;background:color-mix(in srgb,var(--ok) 55%,var(--paper));border-radius:3px}
+.mark{position:absolute;top:-5px;height:19px;width:2px;background:var(--line);margin-left:-1px}
+details{padding:15px 0}summary{cursor:pointer}details p{font-size:14px;margin-top:8px}footer{margin-top:16px}a{color:var(--line)}
+@media(max-width:600px){.controls{gap:15px}.barcell,.barkey{display:none}th,td{font-size:14px;padding-left:6px}th:first-child{width:51%}input{height:44px}label{flex-wrap:wrap;gap:0 6px;font-size:14px}nav{gap:6px}button{font-size:13px;padding:6px 10px}}
+@media(max-width:380px){label{display:block}output{display:block}h2{font-size:16px}th,td{font-size:13px}thead th{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+ <div class="kicker">Quantum information &nbsp; / &nbsp; Two signals</div>
+ <h1>Can one device reproduce the other?</h1>
+ <p>Each device receives one of two labels. It emits a pure signal or the same blank symbol for either label. At zero overlap, the signals can be told apart perfectly. At overlap one, they are identical.</p>
+ </header>
+ <nav aria-label="Examples">
+ <button data-example="0" aria-pressed="true" type="button">Three choices win</button>
+ <button data-example="1" aria-pressed="false" type="button">Memory wins</button>
+ <button data-example="2" aria-pressed="false" type="button">Two noisy devices</button>
+ <button data-example="3" aria-pressed="false" type="button">Full simulation</button>
+ </nav>
+ <div class="controls">
+  <section class="control"><h2>Source device</h2>
+    <label for="u">Signal overlap <output for="u" id="ou"></output></label>
+    <input id="u" type="range" min="0" max="100" step="1" value="50">
+    <label for="e">Erasure rate <output for="e" id="oe"></output></label>
+    <input id="e" type="range" min="0" max="100" step=".25" value="0">
+  </section>
+  <section class="control"><h2>Target device</h2>
+    <label for="v">Signal overlap <output for="v" id="ov"></output></label>
+    <input id="v" type="range" min="0" max="100" step="1" value="0">
+    <label for="f">Erasure rate <output for="f" id="of"></output></label>
+    <input id="f" type="range" min="0" max="100" step=".25" value="25">
+  </section>
+ </div>
+ <div class="result" aria-live="polite">
+   <h2 id="finding"></h2>
+   <small id="why"></small>
+ </div>
+ <h2>Minimum target erasure for each comparison</h2>
+ <small>A pass means the source matches or beats the target on every test of that kind. <span class="barkey">The vertical mark shows your target rate. The shaded interval shows all passing rates.</span></small>
+ <table>
+ <thead><tr><th scope="col">Comparison</th><th scope="col" class="barcell">0% &nbsp; to &nbsp; 100%</th><th scope="col">Minimum</th><th scope="col">Result</th></tr></thead>
+ <tbody id="results"></tbody>
+ </table>
+ <details><summary>How the thresholds work</summary>
+ <p>The table applies Theorems 2.3 and 2.4 in <a href="binary.pdf">What binary tests miss in quantum evolution</a>. Each test compares two quantities, each proportional to the chance of receiving a signal. Both must be at least as large at the source. When the target always gives the same state, all tests pass. Percentages are rounded for display only.</p>
+ <p>One simulator means one physical quantum channel that converts the two source outputs into the corresponding target outputs. In a measurement test you may choose a different measurement for each task. A quantum memory is an extra system retained by the observer.</p>
+ <p>For example, when the source has no erasure and the target signals are orthogonal, all binary tests with memory pass at erasure equal to the squared source overlap. A single physical simulator requires erasure at least equal to the overlap itself.</p>
+ </details>
+ <footer>Willy Nilsson · Public draft with AI assistance · 29 December 2026<br>Illustration of the proposed formulas. The analytic proofs and separate numerical checks accompany this comparison.</footer>
+ <noscript>Enable JavaScript locally to change the comparison.</noscript>
+</main>
+<script>
+(() => {
+  const el=id=>document.getElementById(id);
+  const names=['Binary, no memory','All outcomes, no memory','Binary with memory','One physical simulator','Information about the label','Information about a classical message','Information with quantum memory'];
+  const ids=['u','e','v','f'];
+  const defaults=[[50,0,0,25],[0,20,60,0],[65,12,35,46],[50,0,0,50]];
+  const buttons=Array.from(document.querySelectorAll('button[data-example]'));
+  function coeff(c){
+    const s=1-c*c, p=(1-c)/2;
+    const h=p===0?0:-p*Math.log(p)-(1-p)*Math.log1p(-p);
+    const a=c===1?0:c===0?1:s*Math.atanh(c)/c;
+    return [[Math.sqrt(s),s],[Math.sqrt(s),1-c],[1,s],[1,1-c],[h,s],[a,s],[1,s]];
+  }
+  function compare(u,e,v,f){
+    const A=coeff(u), B=coeff(v);
+    return names.map((name,i)=>{
+      const need=v===1?0:Math.max(0,1-(1-e)*Math.min(A[i][0]/B[i][0],A[i][1]/B[i][1]));
+      return {name,need,pass:f+1e-12>=need};
+    });
+  }
+  const pct=x=>Number((100*x).toFixed(2))+'%';
+  function update(){
+    const vals=ids.map(id=>Number(el(id).value));
+    const [u,e,v,f]=vals.map(a=>a/100);
+    ids.forEach((id,j)=>{
+      const msg=j%2?pct(vals[j]/100):(vals[j]/100).toFixed(2);
+      el('o'+id).textContent=msg;
+      el(id).setAttribute('aria-valuetext',msg);
+    });
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(defaults[j].every((x,k)=>x===vals[k]))));
+    const rows=compare(u,e,v,f);
+    const [basic,ordinary,quantum,whole]=rows.map(z=>z.pass);
+    const headline=whole?'One device can reproduce the other.':quantum?'Three choices reveal what binary tests miss.':ordinary?'A single qubit of memory reveals the difference.':basic?'Two ordinary choices miss the difference.':'An ordinary two-choice test already detects a failure.';
+    el('finding').textContent=headline;
+    el('why').textContent=whole?'All seven comparisons pass for these settings.':quantum?'Even with quantum memory, every two-choice test passes. A three-choice test without memory can still favor the target.':ordinary?'Every measurement without memory can be reproduced, even with many outcomes. Adding a qubit makes two choices enough.':basic?'Either a third choice or a qubit of memory lets the target win a test.':'For some pair of prior probabilities the target identifies the input label more reliably.';
+    const area=el('results');
+    area.replaceChildren();
+    rows.forEach(row=>{
+      const tr=document.createElement('tr');
+      const name=document.createElement('th');name.scope='row';name.textContent=row.name;
+      const bar=document.createElement('td');bar.className='barcell';bar.setAttribute('aria-hidden','true');
+      const track=document.createElement('div');track.className='track';
+      const segment=document.createElement('div');segment.className='interval';segment.style.width=100*(1-row.need)+'%';
+      const mark=document.createElement('div');mark.className='mark';mark.style.left=100*f+'%';
+      track.append(segment,mark);bar.append(track);
+      const val=document.createElement('td');val.textContent=pct(row.need);
+      const test=document.createElement('td');test.className=row.pass?'ok':'no';test.textContent=row.pass?'Pass':'Fail';
+      tr.append(name,bar,val,test);area.append(tr);
+    });
+  }
+  ids.forEach(id=>el(id).addEventListener('input',update));
+  buttons.forEach((b,j)=>b.addEventListener('click',()=>{ids.forEach((id,k)=>{el(id).value=defaults[j][k]});update()}));
+  update();
+})();
+</script>
+</body>
+</html>

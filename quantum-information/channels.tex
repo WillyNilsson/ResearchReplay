@@ -1,0 +1,1169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={One maximally entangled input for every Renyi order},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries One maximally entangled input\\[3pt]
+for every R\'enyi order\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We construct two finite quantum channels for which one full
+maximally entangled input beats the sum of the separately
+regularized minimum output R\'enyi entropies by an arbitrarily
+large amount, simultaneously at every order from zero to infinity.
+The ratio tends to the optimal value $1/2$ whenever
+$(1-1/\alpha)\log r$ tends to infinity for input dimension $r$.
+We also prescribe the exact first failure of additivity at every
+order, using rational mixed-unitary channels whose second iterate
+is completely depolarizing. At a fixed message rate, one additional
+input in each entangled group can separate exponentially small
+success from exponentially small error. The proofs use the cubic
+operators of Sen, Lami and Rubboli and estimates of Wang.
+\end{abstract}
+
+\section{A reflection with small product matrix elements}\label{cost}
+How much can a joint input lower the entropy of two output states?
+We study a comparison allowing each individual channel to optimize
+over arbitrarily long blocks, with one maximally entangled vector
+as the competing joint input. The constructions have three stages.
+Theorem~\ref{orders} treats conjugate channels at prescribed ranks.
+Theorem~\ref{allorder} gives a common input including rank and
+von Neumann entropy, using a pair that need not be conjugate.
+Theorem~\ref{delaythm} controls all orders and the block length
+at which additivity first fails. Corollary~\ref{depth} gives a
+finite communication consequence.
+
+All Hilbert spaces are finite dimensional and complex.
+A channel is a completely positive trace-preserving map.
+For a Stinespring isometry we call the map obtained by tracing
+out the second tensor factor its first output channel. Write
+$\|\cdot\|_\alpha$ for the Schatten norm. Logs in this section and
+Section~\ref{channels} are natural. The last two sections use bits.
+\paragraph{The cubic operator.}
+Use $p=11$, $\gcd(K,6)=1$, $q=p^K$, $F=\F_{q^2}$, $m=Kn$,
+$N=p^m$, $W=F^n$. Take a generator $c$ of $\F_{p^2}^\times$ and
+$0\ne\kappa\in\F_{p^2}$ with $\kappa^p=-\kappa$.
+Let $\chi(t)=\exp(2\pi i t/p)$ and let $\mathrm{tr}$ be field trace
+to $\F_p$. Write
+\[
+ [x,y]=\sum_i\mathrm{tr}(\kappa x_i^q y_i),\qquad
+ f(y)=\sum_i\mathrm{tr}(c y_i^3).
+\]
+Use the Weyl system $U_x U_y=\chi([x,y]/2)U_{x+y}$,
+$\Tr U_x=N{\bf1}_{x=0}$, tensorized from a single coordinate.
+In one coordinate the example is
+\[
+ V_K=q^{-1}\sum_{y\in F}\chi(\mathrm{tr}(c y^3))
+           (\bar U_y\otimes U_y)^{\otimes2}S_{13},
+\]
+where $S_{13}$ swaps registers one and three.
+Here the laboratories are registers $1,2$ and $3,4$.
+Set $d_0=q^2$ and let $\Gamma$ denote partial transpose in Bob's
+laboratory. We use the qualitative result of Sen, Lami and Rubboli
+\cite[Lemma 3 and Sections 4--5]{SLR}. Their Hermitian $V_K$
+satisfies
+\begin{equation}\label{gamma}
+ \max_{u,v,u',v'}
+ |\ip{u\otimes v}{V_K^{\otimes n}(u'\otimes v')}|
+ \le\gamma_K^n,\qquad \gamma_K\longrightarrow0
+\end{equation}
+on grouped unit vectors, with arbitrary entanglement within each
+laboratory. No numerical decay exponent is required.
+\begin{lem}\label{reflection}
+$J=V_K^\Gamma$ is a Hermitian unitary. Its trace is $d_0$, and each
+partial trace of either $J$ or $V_K$ is $I_{d_0}$. For both operators
+the bound \eqref{gamma} holds with the same $\gamma_K$.
+\end{lem}
+\begin{proof}
+Group the registers temporarily in the order $1,3,2,4$. For a matrix
+$M$ put $\operatorname{vec}(M)=\sum_{ij}M_{ij}|i\rangle|j\rangle$.
+The vectors $b_y=q^{-1/2}\operatorname{vec}(\bar U_y)$ form an
+orthonormal basis by Weyl orthogonality. Since partial transpose of
+the swap is $|\operatorname{vec}(I)\rangle\langle\operatorname{vec}(I)|$,
+\[
+ \big((\bar U_y\otimes\bar U_y)S_{13}\big)^{\Gamma_3}
+      =q\,|b_y\rangle\langle b_{-y}|.
+\]
+Indeed the left multiplier becomes $\bar U_y\otimes I$ and the
+right multiplier becomes $I\otimes \bar U_y^{\mathsf T}$.
+Consequently
+\[
+ J=\sum_y\chi(\mathrm{tr}(cy^3))\,|b_y\rangle\langle b_{-y}|
+                  \otimes U_y\otimes U_y^{\mathsf T}.
+\]
+It permutes orthogonal summands by unitary maps and is Hermitian
+since $V_K$ is. For either partial trace of $V_K$ the unswapped
+register being traced forces $y=0$. The claim for $J$ follows.
+Finally partial transpose interchanges the bra and ket vectors in
+Bob's laboratory and conjugates them. This preserves the supremum
+in \eqref{gamma} at every length.
+\end{proof}
+
+Let $W$ be a bipartite Hermitian contraction with
+\begin{equation}\label{inj}
+ |\ip{x\otimes y}{W^{\otimes j}(x'\otimes y')}|\le\delta^j
+ \quad(j\ge1)
+\end{equation}
+for grouped unit vectors, with $0<\delta<1$. This bound persists
+after tensoring with identities on arbitrary local spectator spaces.
+Indeed tracing out the extra coordinates of an outer product of two
+unit vectors in one laboratory gives a matrix of trace norm at most
+one, by trace norm duality. Expanding both resulting matrices in
+singular vectors proves the assertion. Consequently the absolute
+expectation of $W$ on any $j$ positions, with identities elsewhere,
+in a state of Schmidt number at most $r$ is bounded by
+$\min(1,r\delta^j)$. Here Schmidt number at most $r$ means a mixture
+of pure states of Schmidt rank at most $r$. For each pure term use
+the Schmidt expansion and the squared sum of the Schmidt coefficients,
+which is at most $r$.
+
+
+Here and below local isometric embeddings can pad the supporting
+subspaces to arbitrary larger dimensions. All the inner product
+bounds persist because projecting back on each side is a contraction.
+\section{Sharp regularized channel bounds}\label{channels}
+For $1<\alpha\le\infty$ put $u=1-1/\alpha$, with $1/\infty=0$.
+Let $S_\alpha(\sigma)=-u^{-1}\log\|\sigma\|_\alpha$, with the
+Schatten norm. For a finite-dimensional channel $\mathcal N$ set
+\[
+ s_\alpha(\mathcal N)=\lim_{n\to\infty}
+ \frac1n\min_\omega S_\alpha(\mathcal N^{\otimes n}(\omega)).
+\]
+Product inputs and subadditivity give existence. Each individual
+channel can already use inputs entangled across arbitrarily many
+copies. This is stronger as a test of nonadditivity than comparing
+one use with two or even any prescribed finite blocklengths.
+
+\begin{thm}\label{orders}
+Fix $1<\alpha_0<\infty$. There are $b>0$ and $C<\infty$ such that
+for every sufficiently large $d$ and every integer $d^{2-b}\le r\le d^2$
+there is an isometry $\C^r\to\C^d\otimes\C^d$ whose first output
+channel $\mathcal N$ satisfies, simultaneously for
+$\alpha_0\le\alpha\le\infty$,
+\begin{equation}\label{sharpchannel}
+ \frac{\log(d^2/r)}u-Cd^{-b}
+ \le s_\alpha(\mathcal N)
+ \le s_\alpha(\mathcal N\otimes\bar{\mathcal N})
+ \le \frac{\log(d^2/r)}u .
+\end{equation}
+The two right inequalities hold for every such isometry.
+\end{thm}
+
+For example, at $r=\lfloor d^2/2\rfloor$ each of the two individual
+rates and the joint rate approach $(\log2)/u$. Thus the ratio of
+the joint rate to the sum approaches $1/2$, the smallest possible
+value. Taking $r=\lceil d^{2-b}\rceil$ gives a gap of order
+$\log d$ from the sum and a vanishing absolute difference from
+the larger individual rate. The same channel and its conjugate work
+throughout the prescribed interval. The parameter $b$ can depend
+on the cutoff.
+
+The comparison depends on what is regularized. Hayden and Winter
+\cite{HW} gave a limiting half ratio for a single-use comparison
+at a fixed order above one. See also \cite{LLNW} for all orders
+taken separately. For a common input Zhen et al.\ \cite{ZZCW}
+obtain a gap approaching one bit over all orders with a real
+isometry in the one-use versus two-use comparison.
+Shou and Gorshkov \cite{SG} and Zhen, Chen and Wang \cite{ZCW}
+give arbitrarily large uniform gaps on intervals starting at any
+fixed strictly positive order. These comparisons do not give
+lower bounds after optimizing the two individual channels over
+arbitrary block lengths.
+
+For regularized minima, see Cubitt, Chen and Harrow \cite{CCH} at
+order zero and Sen, Lami and Rubboli \cite[Proposition 3]{SLR} at
+infinity. Collins and Youn \cite{CY} work in an infinite-dimensional
+commuting-operator setting. The covariant construction in \cite{Wang}
+gives a comparison at order one. Wang \cite{WE} also supplies
+the low-order input \eqref{rankgap} below. For the delayed problem,
+\cite{WD} gives exact additivity up to a prescribed length on an
+interval extending above one. We use both works explicitly and
+distinguish the moving-order limit from the Shannon endpoint.
+
+\subsection{Universal inequalities}
+A channel specified by an isometry with range $S\subset A\otimes B$
+has minimum output R\'enyi entropy equal to the minimum entropy of
+the Schmidt probabilities of a unit vector in $S$. This follows
+by convexity of the Schatten norm. Tensor products of channels
+correspond to tensor products of ranges, grouped by laboratory.
+
+For subspaces $S\subset A\otimes B$, $T\subset A'\otimes B'$, start
+with any pure vector in $S\otimes T$. Measure $A'$ in a basis.
+The reduced state on $BB'$ is unchanged on average, so some outcome
+has Schatten norm at least the original norm. In that pure branch
+measure $B'$ in a basis and repeat the argument on $A$. The resulting
+vector belongs to $S$, and its entropy has not increased. Interchanging
+the roles gives the other bound. This works at every tensor power,
+so the joint rate is at least the larger individual one.
+
+Let $P$ be the rank-$r$ orthogonal projection onto $S$ in the theorem.
+The unit vector $\operatorname{vec}(P)/\sqrt r$ belongs to
+$S\otimes\bar S$. Its squared overlap with
+$\operatorname{vec}(I)/d$ is $r/d^2$, and the latter vector is a
+product across $AA':BB'$. This gives a largest squared Schmidt
+coefficient at least $r/d^2$ and hence the last inequality of
+\eqref{sharpchannel} by repetition.
+
+\subsection{The mass of a small number of eigenvalues}
+Use just one fixed $K$ so large that $J$ from Lemma~\ref{reflection}
+has \eqref{inj} with $\delta^{u_0}\le1/16$, $u_0=1-1/\alpha_0$,
+and $d_0^{-1}\le1/16$. Only the qualitative limit $\gamma_K\to0$
+is needed here. Let $J_i$ act on the $i$th of $\ell$ disjoint pairs.
+Write the two signs as $(-1)^{x_i}$ for $x_i\in\F_2$. For a nonempty
+set $L\subseteq\F_2^\ell$ take the projection onto these joint outcomes,
+\[
+ P_L=\sum_{x\in L}\bigotimes_{i=1}^{\ell}\frac{I+(-1)^{x_i}J_i}{2}
+    =\sum_{v\in\F_2^\ell}\widehat{1_L}(v)J^v,
+ \qquad J^v=\prod_{i:v_i=1}J_i ,
+\]
+where $\widehat{1_L}(v)=2^{-\ell}\sum_{x\in L}(-1)^{v\cdot x}$.
+Write $|v|$ for Hamming weight and set
+\[
+ B_L(z)=\sum_v|\widehat{1_L}(v)|z^{|v|}.
+\]
+We may enlarge each laboratory by arbitrary local spectator spaces
+and extend by zero on unused dimensions as in Section~\ref{cost}.
+
+\begin{lem}\label{mass}
+For any subspace of the resulting range of $P_L$, its channel obeys
+\[
+ s_\alpha(\mathcal N)\ge-u^{-1}\log B_L(\delta^u).
+\]
+In fact every output on $n$ copies has Schatten $\alpha$ norm
+at most $B_L(\delta^u)^n$.
+\end{lem}
+\begin{proof}
+Let $\psi$ be a unit vector in the $n$-fold tensor product of the
+subspace. For the decreasing eigenvalues $(\lambda_i)$ of the reduced
+state the sum $\sum_{i\le j}\lambda_i$ is the maximum squared overlap
+with a unit vector of Schmidt rank at most $j$, by Schmidt truncation.
+This is at most the maximum expectation of $P_L^{\otimes n}$ on
+such a vector, with the local enlargements understood.
+Expand the projection. A term of total Hamming weight $w$ has
+expectation in modulus at most $\min(1,j\delta^w)$ by \eqref{inj}
+and the spectator argument. This is at most $j^\theta\delta^{w\theta}$
+for $0\le\theta\le1$. Summing gives
+\[
+ \sum_{i\le j}\lambda_i\le j^\theta B_L(\delta^\theta)^n,
+ \qquad \lambda_j\le j^{\theta-1}B_L(\delta^\theta)^n .
+\]
+For finite $\alpha$ take $0<\theta<u$. Summation of $\alpha$th powers
+bounds the Schatten norm by
+\[
+ \left(\sum_{j\ge1}j^{-\alpha(1-\theta)}\right)^{1/\alpha}
+ B_L(\delta^\theta)^n .
+\]
+Apply this dimension-independent estimate to arbitrarily many copies
+of the given vector, with $\theta$ fixed. The prefactor disappears on
+taking roots. Now send $\theta$ up to $u$. At infinity take
+$j=\theta=1$. Convexity extends the estimate to mixed inputs.
+\end{proof}
+
+A short special case illustrates the argument. Use $\ell=1$, the
+positive eigenspace and no enlargement, now letting $K$ grow. Its
+relative dimension is $(1+d_0^{-1})/2$ and the norm bound has base
+$(1+\gamma_K^u)/2$. The universal inequalities already give the
+sharp limiting ratio. The next step treats prescribed dimensions
+and obtains vanishing error even when the violation grows.
+
+\subsection{Choosing the dimension by binary linear constraints}
+Put $m=\lfloor\ell/16\rfloor$. For all sufficiently large $\ell$
+there is a surjection $H:\F_2^\ell\to\F_2^m$ such that every nonzero
+$H^{\mathsf T}y$ has weight at least $\ell/4$ and the transpose is
+injective. Indeed, for a uniform binary matrix and fixed $y\ne0$
+its image is uniform. If $X$ is its weight then
+\[
+ \Pr\{X\le\ell/4\}\le 3^{\ell/4}\E 3^{-X}
+       =(2\cdot 3^{-3/4})^\ell .
+\]
+The union bound works since $2^{1/16}2\cdot 3^{-3/4}<1$.
+
+Choose $L=H^{-1}(B)$ with $B$ any $k$ out of $2^m$ syndromes and
+$\beta=k2^{-m}$. Averaging on the kernel shows the only possible
+Fourier support is the image of $H^{\mathsf T}$. The constant
+coefficient is $\beta$, and all the others have magnitude at most
+$\beta$. Consequently for $z\le1/16$, $z\ge0$,
+\[
+ B_L(z)\le\beta(1+\varepsilon_\ell),\qquad
+ \varepsilon_\ell=2^m16^{-\ell/4}\le2^{-15\ell/16}.
+\]
+Since $d_0^{-2}\Tr J=1/d_0$, the normalized trace of $P_L$ differs
+from $\beta$ by at most $\beta\varepsilon_\ell$ as well.
+
+\begin{proof}[Proof of Theorem~\ref{orders}]
+Take $\ell=\lfloor\log d/(2\log d_0)\rfloor$, $d_1=d_0^\ell$
+and $f=(d_1\lfloor d/d_1\rfloor/d)^2$. Enlarging by identities and
+then zero as above multiplies the normalized trace by $f$, with
+$1-f\le2d^{-1/2}$. Put $b=(\log2)/(128\log d_0)$.
+Then $2^{-m}=O(d^{-4b})$ and $\varepsilon_\ell=O(d^{-4b})$.
+Write $\lambda=r/d^2\ge d^{-b}$. Round
+$\lambda/(f(1-\varepsilon_\ell))$ up to the next multiple of $2^{-m}$
+to choose $\beta$. If this would exceed one, then
+$\log(1/\lambda)=O(d^{-4b})$ and any range of the prescribed dimension
+works by nonnegativity. Otherwise the projection has rank at least $r$.
+Use any $r$-dimensional subspace of it. Uniformly for $u\ge u_0$,
+\[
+ B_L(\delta^u)\le
+ \left(\frac{\lambda}{f(1-\varepsilon_\ell)}+2^{-m}\right)
+ (1+\varepsilon_\ell)
+ \le\lambda(1+O(d^{-3b})).
+\]
+Lemma~\ref{mass} proves the required lower bound. The preceding
+universal inequalities complete the proof.
+\end{proof}
+
+
+\subsection{One projection for every order and rank}
+A change in how one rounds the set of syndromes gives a useful
+uniform estimate. There are absolute $c,C>0$ such that for any
+large $d$ and $1\le r\le d^2$ one may choose the same channel
+for all $u\in(0,1]$ satisfying
+\begin{equation}\label{coarse}
+ s_\alpha(\mathcal N)\ge
+ -\frac1u\log\big(r/d^2+Cd^{-cu}\big).
+\end{equation}
+Use $\delta,d_0^{-1}\le1/16$, $\ell,m,f$ as above. In the initial
+rounding take the \emph{first} $\beta 2^m$ syndromes in binary
+order. Keep this range fixed and, for the estimate only, round
+$\beta$ up to a multiple $\beta'$ of $2^{-m'}$ with
+$m'=\lfloor um\rfloor$. The larger containing projection depends
+on just the first $m'$ syndrome bits and has at most $2^{m'}$
+Fourier coefficients with the same lower weight bound off zero.
+Its polynomial at $\delta^u$ is therefore at most
+\[
+ \left(\frac{r/d^2}{f(1-\varepsilon_\ell)}+2^{-m}+2^{-m'}\right)
+ (1+2^{m'}16^{-u\ell/4})\le r/d^2+Cd^{-cu}.
+\]
+The case of initial overflow uses nonnegativity as above.
+This proves \eqref{coarse}. In particular for $r/d^2$ tending
+to a point of $(0,1)$, the limiting half ratio for the conjugate
+pair holds whenever $u\log d\to\infty$.
+
+
+\section{One Bell input and all R\'enyi orders}\label{all}
+In this section all logarithms and entropies are in \emph{bits}, except
+where $\ln$ or $\exp$ is used. Write $S_0$ for log rank, $S_1$ for
+von Neumann entropy and $S_\alpha(\rho)=(1-\alpha)^{-1}\log\Tr\rho^\alpha$
+for $0<\alpha<1$. Use the same regularization $s_\alpha$ as in
+Section~\ref{channels}. It is nonincreasing in $\alpha$.
+Let $\Phi_r$ be the standard maximally entangled state of Schmidt
+rank $r$ on two input spaces of dimension $r$.
+
+\begin{thm}\label{allorder}
+There is a sequence of pairs of finite channels $X_1,X_2$ with equal
+input dimension $r$ within each pair. With
+$H_\alpha=S_\alpha((X_1\otimes X_2)(\Phi_r))$ one has
+\begin{equation}\label{allgap}
+ \inf_{0\le\alpha\le\infty}
+ \big[s_\alpha(X_1)+s_\alpha(X_2)-H_\alpha\big]\longrightarrow\infty .
+\end{equation}
+Along the same sequence, for every choice $1<\alpha\le\infty$ with
+$u\log r\to\infty$, $u=1-1/\alpha$, one has
+\begin{equation}\label{allratio}
+ \frac{s_\alpha(X_1\otimes X_2)}
+ {s_\alpha(X_1)+s_\alpha(X_2)}
+ \ \longrightarrow\ \frac12,\qquad
+ \frac{H_\alpha}{s_\alpha(X_1)+s_\alpha(X_2)}
+ \ \longrightarrow\ \frac12 .
+\end{equation}
+For the gap alone the input, output and environment qubit counts
+can each be taken linear in the desired gap plus one.
+\end{thm}
+
+The two individual minima already allow arbitrary block lengths.
+The comparison uses just one joint input, with no selection of a
+different branch as the order changes. We do not obtain conjugate
+channels here, or the ratio $1/2$ at order one. A channel paired
+with itself has exactly twice its own regularized value.
+
+\subsection{An input at low orders}
+We specify precisely what is used from Wang's construction
+\cite[Lemma 5 and Appendix A]{WE}. For two channels $P_i$ on
+the same input dimension there are positive numbers $a_1,a_2,B$
+such that
+\begin{equation}\label{rankgap}
+ s_1(P_i)>a_i,\qquad
+ a_1+a_2=B+2,\qquad
+ \rank((P_1\otimes P_2)(\Phi))\le2^B .
+\end{equation}
+Here and below $\Phi$ uses the entire common input.
+In Wang's notation take $b=16560$, $N=5b$ and
+$a_1=10$, $a_2=2N+22$, $B=2N+30$. For any input on $n$ copies
+the first channel's retained entropy conditional on its flags is
+at least $nb/1656$ on average, and the independent flags add
+positive entropy. For the second, the mean conditional purity is
+at most $(Z_*2^{-N})^n$, $Z_*<3$, and the flag has $N+24$ bits
+per use. Jensen's inequality gives $s_1(P_2)\ge 2N+24-\log Z_*$.
+The Bell rank is $2^{N+3}$ in each of $8\cdot2^{N+24}$ orthogonal
+sectors. These are the estimates in the appendix. A capacity upper
+bound alone would require a further argument.
+
+We record the right continuity input, also available quantitatively
+in \cite[Proposition 6]{WC}. For a fixed finite channel $P$,
+\begin{equation}\label{right}
+ \lim_{\alpha\downarrow1}s_\alpha(P)=s_1(P).
+\end{equation}
+Here is a proof to make the uniformity in block length explicit.
+Let $R$ be its range projection and $d_*$ the smaller laboratory
+dimension. It suffices to treat $0<r'<s_1(P)$. Choose $0<v<1/2$
+so $r'+h_2(v)+2v\log d_*<s_1(P)$, where $h_2$ is binary entropy in
+bits. On the spectrum of $H=\sum_{i=1}^n(I-R_i)$ approximate the
+all-pass projection by $q(H)$, with $\ell=\lfloor\eta n\rfloor$,
+$m=\lfloor vn/2\rfloor$, $0<\eta<v/2$, and
+\[
+ q(t)=\prod_{j=1}^{\ell}(1-t/j)
+ \frac{T_m((n+\ell-2t)/(n-\ell))}
+      {T_m((n+\ell)/(n-\ell))}.
+\]
+Here $T_m$ is the Chebyshev polynomial of the first kind. The
+polynomial is one at zero, zero at $1,\ldots,\ell$, and on the
+other integers through $n$ is bounded in modulus by
+$2\binom{n-1}{\ell}\exp(-2m\sqrt{\ell/n})$. Indeed the first factor
+has modulus $\binom{t-1}{\ell}$ there, and
+$\operatorname{arcosh}((1+x)/(1-x))\ge2\sqrt{x}$. Since
+$h_2(\eta)=o(\sqrt{\eta})$, a sufficiently small fixed $\eta$ makes
+the operator error at most $e^{-cn}$ for large $n$, with $c>0$.
+
+Expand in a local operator basis containing the identity on the
+smaller side. Only strings supported on at most $vn$ sites occur,
+so at most $2^{n(h_2(v)+2v\log d_*)}$ product operators are needed.
+Applied to a vector of Schmidt rank at most $2^{nr'}$, $q(H)$
+therefore gives rank at most $2^{n(s_1(P)-\xi)}$ for some $\xi>0$.
+If a unit vector of that input rank had squared projection norm
+at least $e^{-cn}$, the normalized polynomial image and normalized
+projection would be within $2e^{-cn/2}$ in norm. The latter is a
+range vector with all but $O(e^{-cn})$ of its Schmidt weight on
+at most $2^{n(s_1(P)-\xi)}$ entries. Its entropy is at most
+$n(s_1(P)-\xi)+1+O(e^{-cn})n\log d_*$, a contradiction.
+
+Thus, for $j=\lfloor2^{nr'}\rfloor$, every range vector has its
+first $j$ probabilities summing to at most $e^{-cn}$. Its reduced
+Schatten norm is at most $e^{-cn}+j^{-u}$, using the trace on
+the head and maximum entry $1/j$ on the tail. This holds also for
+mixed inputs. Taking roots gives $s_\alpha(P)\ge
+\min\{c/(u\ln2),r'\}$. Sending $r'$ up proves \eqref{right}.
+
+\subsection{Entangled inputs across different factors}
+Fix one reflection $J$ from Lemma~\ref{reflection} of local
+dimension $d_0$ with $\delta=\gamma_K<1$. We use only this
+qualitative inequality. For an integer $l\ge1$ let $N_l$ be the
+channel of an isometry onto the full range of
+$Q_l=(I+J^{\otimes l})/2$, with copies grouped by laboratory.
+We may also use its conjugate throughout.
+
+\begin{lem}\label{mix}
+Let $U$ have range projection $R$ on $a$ by $b$ and set
+$D=(ab)^2$. Fix $0<\theta<1$ and $1<\alpha\le\infty$.
+For any input to $U^{\otimes h}\otimes\bigotimes_{i=1}^n N_{l_i}$
+the output Schatten $\alpha$ norm is at most
+\begin{equation}\label{mixnorm}
+ 2^{-hu\,c_\alpha(U)}
+ \prod_{i=1}^n\frac{1+\delta^{\theta u l_i}}2,
+ \qquad
+ c_\alpha(U)=(1-\theta)s_\alpha(U)-\theta\log D .
+\end{equation}
+\end{lem}
+\begin{proof}
+Expand the $Q_{l_i}$ factors. For a test vector $x$ of unit norm and
+Schmidt rank at most $j$ and a term $Z$ containing $w$ copies of
+$J$ and identities elsewhere, the modulus of
+$\langle x|R^{\otimes h}\otimes Z|x\rangle$ has two bounds.
+First it is at most
+\[
+ \langle x|R^{\otimes h}\otimes I|x\rangle
+ \le j^u2^{-hu s_\alpha(U)} .
+\]
+Measure the spectators in local bases. Each conditional vector
+has rank at most $j$. Its projection probability is at most the
+largest sum of the first $j$ Schmidt probabilities among unit
+range vectors, by normalizing the projection and using Schmidt
+truncation. H\"older's inequality gives the displayed bound.
+
+Second, expand each $R$ in at most $D$ product matrix units with
+coefficients of modulus at most one. These units contract locally.
+Thus \eqref{inj} with spectators bounds product matrix elements
+by $D^h\delta^w$. The sum of Schmidt amplitudes is at most $\sqrt j$.
+Together with contraction this gives the second bound
+$\min(1,jD^h\delta^w)\le j^u D^{hu}\delta^{wu}$.
+Raise the first estimate to $1-\theta$ and the second to $\theta$.
+Summing the expansion, the first $j$ Schmidt probabilities of any
+range vector have sum at most $j^u$ times \eqref{mixnorm}.
+The $j$th is therefore at most $j^{-1/\alpha}$ times that expression.
+For finite $\alpha$, summing powers gives an extra factor
+$(1+\ln d)^{1/\alpha}$ with $d$ the full dimension on one side.
+Apply the estimate to arbitrarily many copies of the given vector
+and take roots. The factor disappears since $d$ is then replaced by
+$d^n$ for $n$ copies. At infinity take $j=1$. Convexity completes
+the proof for unrestricted inputs.
+\end{proof}
+
+\subsection{Erasing one block and distributing the other across scales}
+\begin{proof}[Proof of Theorem~\ref{allorder}]
+Put $a=8(B+1)$ and $t_i=a-a_i$. Append a fixed maximally
+mixed $t_i$-qubit register to each $P_i$, producing $U_i$. Set
+\[
+ B'=B+t_1+t_2,\qquad A_i=a-\tfrac14,\qquad
+ A_1+A_2=B'+\tfrac32 .
+\]
+The two output dimensions are individually at most $2^{B'}$ by
+\cite[Lemma 5]{WE}, and the joint Bell rank is at most $2^{B'}$.
+Fix $\theta>0$ so small that
+$\theta(\log D_i+\log d_{{\rm out},i})\le1/8$ for both $U_i$ in
+Lemma~\ref{mix}. By \eqref{right} we have $c_\alpha(U_i)\ge A_i+1/8$
+when $0<u\le u_*$ for some $u_*>0$. For every $u>0$ the appended
+register gives $c_\alpha(U_i)\ge7/8$.
+
+Use an integer parameter $L$ tending to infinity. Put
+$u_j=2^{j-L}$ for $0\le j\le L$. Thus $u_0=2^{-L}$ in this proof.
+For all large $L$, whenever $u\ge u_0$,
+\begin{equation}\label{oldbound}
+ u c_\alpha(U_i)\ge u_0(A_i+1/8),
+\end{equation}
+using the first estimate up to $u_*$ and the second thereafter.
+Choose a fixed $C\ge1$ with
+$\log(1+\delta^{\theta C})\le1/4$. Put
+\[
+ l_j=\lceil C/u_j\rceil,\quad
+ D_j=d_0^{l_j},\quad
+ H=(C+1)\log d_0,\quad
+ f_j(u)=1-\log(1+\delta^{\theta u l_j}).
+\]
+Thus $\log D_j\le H/u_j$, $f_j(u)\ge0$, and $f_j(u)\ge3/4$
+when $u\ge u_j$. Take $m_0=M$ copies at the first scale and
+$m_j=1$ elsewhere, with $M$ an integer greater than $32(H+1)$.
+A fixed integer $K_0>16H(M+1)+64$ will suffice. Write
+\[
+ k=K_0/u_0,\quad p_i=2^{-K_0 A_i},\quad
+ \mathcal T_i(\omega)=(1-p_i)U_i^{\otimes k}(\omega)
+              \oplus p_i(\Tr\omega)|e\rangle\langle e| .
+\]
+The flag $e$ is orthogonal to the retained output. Define
+\[
+ \mathcal R=\bigotimes_{j=0}^L N_{l_j}^{\otimes m_j},\qquad
+ X_1=\mathcal T_1\otimes\mathcal R,\qquad
+ X_2=\mathcal T_2\otimes\bar{\mathcal R}.
+\]
+The two input dimensions agree. Order the bases compatibly so that
+the full Bell input factors into Bell inputs on the indicated pairs.
+
+\paragraph{Individual lower bounds.}
+In $n$ uses, condition on the independently sampled erasures. For
+$s$ retained batches there are $ks$ old factors and $nm_j$
+reflections at scale $j$. The conditioned input on the remaining
+factors may be mixed and entangled. Lemma~\ref{mix} still applies.
+By the triangle inequality and the binomial formula the norm is at
+most
+\[
+ \left[(p_i+(1-p_i)2^{-ku c_\alpha(U_i)})
+       2^{-\sum_jm_j f_j(u)}\right]^n.
+\]
+Consequently \eqref{oldbound} gives, with
+$\varepsilon=\log(1+2^{-K_0/8})<1/8$,
+\begin{equation}\label{lowerall}
+ u s_\alpha(X_i)\ge K_0 A_i+\sum_j m_j f_j(u)-\varepsilon
+ \qquad(u\ge u_0).
+\end{equation}
+
+\paragraph{One joint output.}
+For the Bell input the first two batches have rank at most
+$4\cdot 2^{k B'}$, summing over the four erasure patterns.
+For one erasure this uses the dimension of the surviving output,
+and for no erasures it uses the rank in \eqref{rankgap} with the
+appended registers. The same density matrix has a largest eigenvalue
+at least $p_1p_2$ from the double erasure. Each new pair has rank
+at most $D_j^2$ and largest eigenvalue at least
+$\rank(Q_{l_j})/D_j^2=(1+D_j^{-1})/2$, by vectorization in
+Section~\ref{channels}. Entropies add on this product output. Hence
+\begin{align}
+ H_0 &\le kB'+2+2H(M+1)/u_0,\label{rankall}\\
+ u H_\alpha &\le K_0(A_1+A_2)+
+        \sum_{j=0}^L m_j\min(1,2Hu/u_j)\qquad(0<u\le1).
+        \label{upperall}
+\end{align}
+These estimates apply to the very same output, including its flags.
+
+For all orders up to the one corresponding to $u_0$, use monotonicity
+from \eqref{lowerall} at $u_0$ and the rank bound \eqref{rankall}.
+The gap is at least
+\[
+ [3K_0/2-2\varepsilon-2H(M+1)]/u_0-2\ge k .
+\]
+For $u\ge u_0$ call $j$ active when $u\ge u_j$ and write
+$T=\sum_{j:\,u_j\le u}m_j=M+\lfloor\log(u/u_0)\rfloor$.
+The sum of $2Hu/u_j$ on the inactive scales is at most $4H$.
+Subtracting \eqref{upperall} from the sum of \eqref{lowerall}
+therefore gives
+\[
+ u\,[s_\alpha(X_1)+s_\alpha(X_2)-H_\alpha]
+ \ge T/2-4H-2\varepsilon\ge T/4 .
+\]
+If $u\ge\sqrt{u_0}$ then $T\ge M+L/2-1$, while for $u<\sqrt{u_0}$
+we have $T/u\ge M/\sqrt{u_0}$. This proves \eqref{allgap}.
+
+Finally $\log r\asymp 1/u_0$ by the old input dimension and
+$\sum_jm_j\log D_j\le H(M+1)/u_0$. On active scales
+$\sum_jm_j(1-f_j(u))=O(1)$ uniformly, since the deficiencies are
+bounded by a constant times $\delta^{\theta C u/u_j}$ and $u/u_j$
+doubles at each step towards smaller scales. Thus if $u\log r\to\infty$,
+$T\to\infty$, each individual rate times $u$ is at least $T-O(1)$
+and the joint Bell entropy times $u$ is at most $T+O(1)$.
+The universal inequalities give \eqref{allratio}.
+To obtain a prescribed gap alone take parallel copies of any one
+successful fixed pair. The Bell input repeats and each regularized
+individual value scales exactly, by taking a subsequence in the limit.
+\end{proof}
+
+\subsection{One channel used twice}
+Write $h_\alpha$ for the single-use minimum. The same construction
+also gives the following statement for the conventional comparison.
+\begin{cor}\label{self}
+There are finite channels $Z$ with input dimension $d_{\rm in}$
+for which
+\[
+ \inf_{0\le\alpha\le\infty}
+ \left[2h_\alpha(Z)-S_\alpha\bigl(Z^{\otimes2}(\Phi_{d_{\rm in}})\bigr)\right]
+ \longrightarrow\infty .
+\]
+The ratio of the Bell output entropy to $2h_\alpha(Z)$ tends to
+$1/2$ when $u\log d_{\rm in}\to\infty$.
+\end{cor}
+\begin{proof}
+First use the flagged sum $X_1\oplus X_2$ with orthogonal input
+summands, measuring the summand and keeping an output flag. Its
+single-use minimum is the smaller of the two minima. Indeed every
+mixture over the flags has entropy at least the minimum conditional
+entropy, at every order (including rank). Let $F$ swap the two
+input summands. With $P_\pm=(I\pm F)/2$, the symmetric unitary
+$T=P_++iP_-$ satisfies $TT^{\mathsf T}=F$. Precompose the channel
+with conjugation by $T$ to obtain $Z$. Two applications on the
+standard full Bell input now select the two opposite ordered pairs
+with probabilities $1/2$, with the Bell input inside each pair.
+Thus the output entropy is $H_\alpha+1$ at every order.
+The individual lower bounds used above are identical for $i=1,2$
+because $A_1=A_2$. They therefore apply also to $h_\alpha(Z)$,
+and the same proof gives divergence after subtracting one bit.
+For the ratio use also that the joint entropy is at least the
+larger of the two individual single-use minima, by the local
+measurements in Section~\ref{channels}.
+\end{proof}
+The corollary compares one use with two. Regularizing both sides of
+a comparison of a single channel with its own square would give
+equality identically.
+
+
+\subsection{How close to one can the order be?}\label{moving}
+The scale in \eqref{allratio} is exact for this choice of channels.
+Recall $a=8(B+1)$, so $t_i=a-a_i\ge7a/8$ and $A=A_i=a-1/4$. Write $s_i=s_\alpha(X_i)$, $s_{12}=s_\alpha(X_1\otimes X_2)$, and
+$w=\max(0,1-1/\alpha)$, interpreted as zero at order zero.
+For large $L$, uniformly in the order,
+\begin{equation}\label{transition}
+ \frac{c}{1+\log(1+w\log r)}
+ \le \frac{s_{12}}{s_1+s_2}-\frac12
+ \le \frac{H_\alpha}{s_1+s_2}-\frac12
+ \le \frac{C'}{1+\log(1+w\log r)}
+\end{equation}
+for positive absolute constants. Here $s_1,s_2$ with numerical
+subscripts abbreviate the two channel rates at the chosen order.
+
+To check the lower bound first take $u\ge u_0$ and let
+$s_R=s_\alpha(\mathcal R)$. For any joint input on any number of
+uses, condition on the erasures on both sides. Retain the uniform
+padding of all surviving old batches. It factors independently.
+The rest is a tensor product of channels applied to a possibly
+entangled input, one channel being the full first orientation
+of the reflection part. Discarding all other factors in the
+minimum-entropy bound and summing the pattern norms gives
+\[
+ u s_{12}\ge u s_R-\sum_{i=1}^2\log[p_i+(1-p_i)2^{-ku t_i}]
+ \ge u s_R+K_0(t_1+t_2)-2 .
+\]
+Conversely, using independent inputs for the two parts of one
+channel and retaining just its all-erased contribution in the
+norm gives $u s_i\le K_0 A+u s_R$. The Bell estimate on reflections
+gives $u s_R\le T+4H$ by the universal inequalities.
+Thus $u(s_{12}-\max_i s_i)\ge K_0(t_1+t_2-A)-2>0$.
+This gives the first bound of \eqref{transition} in this regime
+since $T\asymp1+\log(1+w\log r)$. The upper bound follows from
+\eqref{lowerall} and \eqref{upperall} with the summable deficiencies.
+
+At the remaining orders, monotonicity at $u_0$ gives
+$s_{12}\ge k(t_1+t_2-2/K_0)$. Each individual log output dimension
+is at most $k(a+B)+1+H(M+1)/u_0$ using the bounds on $P_i$.
+The ratio is therefore at least $1/2$ plus a fixed positive
+margin, and is at most one by the proved gap.
+The denominator in \eqref{transition} is bounded here.
+This proves the assertion only for this sequence. In particular it
+does not preclude a different construction at order one.
+
+\subsection{All block lengths for the flagged channel}
+With $Z$ as in Corollary~\ref{self}, for every positive integer $b$
+one has
+\[
+ \left\lceil b/2\right\rceil\min_i s_\alpha(X_i)
+ \le h_\alpha(Z^{\otimes b})
+ \le \left\lfloor b/2\right\rfloor H_\alpha+(b\bmod2)h_\alpha(Z).
+\]
+Indeed condition on the measured word after undoing the input
+unitary. Discard the less frequent letter in the entropy lower bound.
+This argument applies also at orders at most one, since a local
+measurement of a pure state has some branch of no greater entropy
+by concavity (at zero, by rank). Conversely, prescribe opposite
+letters and Bell inputs in each pair and optimize any leftover
+letter. Thus if $u\log r\to\infty$,
+\[
+ \sup_{b\ge1}\left|
+ \frac{h_\alpha(Z^{\otimes b})}{\lceil b/2\rceil h_\alpha(Z)}-1
+ \right|\longrightarrow0 .
+\]
+Here the individual one-use minimum, multiplied by $u$, also lies
+between $T-O(1)$ and $T+O(1)$ by the single-use lower and Bell
+bounds. At all orders and every $b\ge2$ the per-use drop is at least
+$(2h_\alpha(Z)-H_\alpha)/3$, which diverges uniformly.
+
+
+\section{Prescribing the first failure at all orders}\label{delay}
+This section again uses bits. For a channel $Z$ write
+$c_m(Z)=\chi(Z^{\otimes m})/m$ for the Holevo information per use.
+Wang \cite[Theorem 1]{WD} prescribes the first failure of additivity
+simultaneously for Holevo information and minimum output entropy
+on a fixed interval from zero to an order above one. We retain
+the scaling in qubits and extend the order interval. Our one-use
+minimum is allowed to depend on the order.
+
+\begin{thm}\label{delaythm}
+Given integers $N,\Delta,g\ge1$, put $n=N+\Delta$.
+There are two rational mixed-unitary channels $Z,Z_0$ on the same
+$O(gn^2/\Delta)$ qubits whose squares under composition are completely
+depolarizing. For every $0\le\alpha\le\infty$ they satisfy
+\begin{align*}
+ h_\alpha(Z_0^{\otimes m})/m&=h_\alpha(Z_0) &&(m\ge1),\\
+ h_\alpha(Z^{\otimes m})/m&=h_\alpha(Z_0) &&(1\le m\le N),\\
+ h_\alpha(Z^{\otimes m})/m&<h_\alpha(Z_0)-g &&(m\ge n).
+\end{align*}
+The per-use Holevo informations agree through $N$ uses, are
+constant for $Z_0$, and satisfy $c_m(Z)>c_1(Z_0)+g$ for $m\ge n$.
+At each indicated length one input certifies the entropy equality
+or strict upper bound at every order. In particular $\Delta=1$
+prescribes the exact first failure. No claim is made about
+intermediate lengths for $\Delta>1$.
+\end{thm}
+
+\subsection{Resources for the two order ranges}
+Use Wang's estimates \cite[Equations (5)--(7)]{WD} before padding.
+There are absolute positive constants $c,C,e,\ell_0$ and a fixed
+negative power of two $v$ with $\alpha_*=(1-v)^{-1}\in(1,2)$ such
+that for each sufficiently large even $M$ there are rational channels
+$P,Q$ on at most $CM$ input and output qubits, numbers
+$0\le U,V\le CM$, and an input $\omega$ with
+\begin{align}
+ h_{\alpha_*}(P^{\otimes i})&\ge i(U+cM),\nonumber\\
+ h_2(P^{\otimes i}\otimes Q^{\otimes l})
+   &\ge iU+lV-(i+l)e,\label{ingredients}\\
+ S_0((P\otimes Q)(\omega))&\le U+V+\ell_0 .\nonumber
+\end{align}
+Here $h_2$ denotes the order-two minimum, the powers are arbitrary
+nonnegative integers and empty factors are omitted. Choose $v$
+small enough to stay within the cited interval. By applying the
+bounds to all multiples of the counts, the same lower bounds hold
+for the regularized minima at $\alpha_*$. The constants can be
+enormous, and we claim no practical dimension.
+
+Put $L=n-1$ and choose
+\[
+ q=\lceil16(g+1)n/\Delta\rceil,\quad
+ F_1=q-4,\quad F_2=\Delta(q-4),\quad G=2g+3+1/v .
+\]
+Choose an even $M=O(q)$ in the range of \eqref{ingredients} with
+\[
+ cM/8\ge 1+(G+\ell_0+2e+1)n/\Delta+2q/v .
+\]
+As in Wang's argument set integer targets
+\[
+ x=\lfloor U+cM/2\rfloor,\qquad
+ y=\lceil L(U+V+\ell_0)-Lx+nG\rceil .
+\]
+The second target may be negative. Only a nonnegative difference
+involving it will specify a dimension.
+
+For higher orders fix $0<\theta_0<1$ with $14C\theta_0\le c/8$.
+Take one fixed reflection $J$ with $\delta^{v\theta_0}\le1/4$.
+Use the binary linear map of Section~\ref{channels} of length
+$16q$ with $q$ check bits. The union bound there is less than
+one for every such $q$. Take $W$ to be the channel of the full
+zero-syndrome projection
+\[
+ \Pi=2^{-q}\sum_{a\in\F_2^q}J^{H^{\mathsf T}a},
+ \qquad |H^{\mathsf T}a|\ge4q\quad(a\ne0).
+\]
+Its rank fraction is at least $2^{-q}$ since all the traces are
+positive. Thus the Bell output on $W,\bar W$ has a largest
+eigenvalue at least $2^{-q}$. The qubit count is $O(q)$.
+Define
+\[
+ f(\theta)=-\log\left(2^{-q}
+      \sum_a\delta^{v\theta|H^{\mathsf T}a|}\right)
+ \ge \min(q,8q\theta/\theta_0)-1 .
+\]
+In particular $f(\theta_0)\ge q-1$ and
+$L f(\theta_0\Delta/n)\ge F_2$. For the latter, if
+$8\Delta\ge n$ use $L\ge\Delta$. Otherwise use
+$L\ge n/2$ to obtain $L f\ge4\Delta q-n$.
+
+With $B=P^{\otimes i}\otimes Q^{\otimes jL}$,
+Lemma~\ref{mix} gives
+\begin{equation}\label{wordD}
+ v h_{\alpha_*}(B\otimes W^{\otimes r})
+ \ge v[s_{\alpha_*}(B)-7CM\theta(i+jL)]+r f(\theta).
+\end{equation}
+Indeed use the whole $B$ as one channel and expand each $\Pi$
+in the proof of that lemma. The sum of the weighted absolute
+coefficients is precisely $2^{-f(\theta)}$. The output and
+environment qubit counts of $B$ are at most $CM(i+jL)$ and
+$2CM(i+jL)$, respectively, the latter by the Choi rank bound.
+This accounts for $7CM(i+jL)$ in the interpolation loss.
+The bound also applies with all $W$ factors conjugated, or
+with one set of factors absent.
+
+\subsection{A channel with three input summands}
+\begin{proof}[Proof of Theorem~\ref{delaythm}]
+Let $B_1=P$, $B_2=Q^{\otimes L}$, $W_1=W$, $W_2=\bar W^{\otimes L}$,
+and $(x_1,x_2)=(x,y)$. Choose a positive integer $t=O(nq)$
+divisible by $1/v$ so that $vt>\max_i F_i$ and
+\begin{equation}\label{Dpad}
+ t-x_i\ge\log\dim{\rm out}(B_i)+\log\dim{\rm out}(W_i)
+ \qquad(i=1,2).
+\end{equation}
+Write $\nu_k=I/2^k$ for the uniform state on $k$ qubits.
+The channel measures the input summand. In summand $i=1,2$ the
+input is the tensor product of the inputs of $B_i,W_i$. Make
+an independent random choice, recorded in orthogonal output sectors.
+\begin{itemize}
+\item With probability $1-p_i$ retain only the first input, apply
+$B_i$ and append $\nu_{t-x_i}$.
+\item With probability $p_i=2^{-(vt-F_i)}$ retain only the second
+input and apply $W_i$.
+\end{itemize}
+The sender can select the summand but cannot control this random
+choice. A third summand prepares the fixed density matrix
+\[
+ \tau=(1-2^{-vt})\nu_t+2^{-vt}|0\rangle\langle0|.
+\]
+For $\alpha>1$,
+$\min(ut,vt)-1\le u S_\alpha(\tau)\le\min(ut,vt)$,
+by the triangle inequality, dimension and the largest eigenvalue.
+
+\paragraph{Exact minima at short lengths.}
+Take any input on a word of $1\le m\le N$ nonconstant summands.
+In one pattern of random choices let $i,j$ count the retained
+$B_1,B_2$ summands and $a,b$ count the retained $W_1,W_2$ summands.
+Write $s=i+j$, so $s+a+b=m$. This pattern has probability at most
+$2^{-(a+b)vt+aF_1+bF_2}$. Its conditional state $\xi$ may result
+from a joint input entangled across all surviving channels.
+We claim
+\begin{equation}\label{Dshort}
+ v S_{\alpha_*}(\xi)\ge svt+aF_1+bF_2+3m .
+\end{equation}
+The independent padding contributes $v(st-ix-jy)$ exactly.
+
+If $j=0$ use $\theta=\theta_0$ in \eqref{wordD}.
+The surplus over $ix$ in the first bracket there is at least
+$i(cM/2-7CM\theta_0)$, worth at least $3i$ after multiplying
+by $v$. If $b=0$, the $a$ new factors give at least
+$a(q-1)=aF_1+3a$. Otherwise keep the $bL$ conjugate factors and
+discard the $a$ opposite ones in the minimum-entropy lower bound.
+Since $a+b\le n-\Delta$, one has $bL\ge a+b\Delta$, and hence
+$bL(q-1)\ge aF_1+bF_2+3(a+b)$. This proves \eqref{Dshort}.
+
+If $j\ge1$ put $\theta=\theta_0\Delta/n$ and
+$D=jn-s=jL-i$. Then $D\ge j\Delta$, $D\ge n-s$, and
+$i+jL\le2jn$. By \eqref{ingredients} and the definitions of
+$x,y$, the surplus over $ix+jy$ in the bracket of \eqref{wordD}
+is at least
+\begin{align*}
+ &D(x-U)-jn(G+\ell_0+2e+1)-7CM\theta(i+jL)\\
+ &\hspace{8pt}\ge D[3cM/8-1-(G+\ell_0+2e+1)n/\Delta]
+ \ge 2qD/v .
+\end{align*}
+Keep the $bL$ conjugate factors, contributing at least $bF_2$,
+and discard the other orientation. Since $a\le D$ and
+$qD\ge q\Delta\ge32n$, the surplus $2qD$ covers $aF_1+3m$,
+proving \eqref{Dshort}.
+
+Multiplying conditional norms by their probabilities and summing
+over at most $2^m$ patterns gives norm at most $2^{-mvt-2m}$.
+At orders at most $\alpha_*$ the entropy is therefore at least
+$mt$. For higher orders use monotonicity of the Schatten norm to
+get $uS_\alpha\ge mvt$. Both bounds dominate $mS_\alpha(\tau)$.
+Constant summands tensor out and mixtures over words cannot lower
+the minimum. Using only the constant summand attains it.
+
+\paragraph{One input at the longer lengths.}
+At length $n$ take $L$ first summands and one second. On the first
+inputs use $\omega^{\otimes L}$ pairing each $P$ with a $Q$.
+On the second inputs independently pair each $W$ with $\bar W$
+using Bell vectors. In the pattern using only the $B_i$, the
+output has log rank at most
+$nt-Lx-y+L(U+V+\ell_0)\le n(t-G)$.
+Replacing a site by $W_i$ traces out its unpadded $B_i$ output,
+multiplying rank by at most that output dimension. The independent
+new outputs have rank at most the product of their dimensions.
+The lost padding compensates both costs by \eqref{Dpad}. Summing
+over patterns, the full output $\sigma$ has $S_0(\sigma)\le
+n(t-G)+n$. The all-$W_i$ pattern has weight
+$2^{-nvt+LF_1+F_2}$ and a conditional eigenvalue at least $2^{-Lq}$.
+Thus $u S_\alpha(\sigma)\le nvt-\Delta q+4(L+\Delta)$.
+For $\alpha\le\alpha_*$ the gap
+$S_\alpha(\tau)-S_\alpha(\sigma)/n$ is at least
+$G-1-1/v>2g$. For larger orders it is at least
+$[\Delta q/n-4(L+\Delta)/n-1]/u>2g$. Repeat this input on
+complete $n$-blocks and fill the remainder with constant summands.
+At least half the positions lie in complete blocks for $m\ge n$.
+
+\paragraph{Rationality and the final two channels.}
+Approximate the isometry of $W$ by one with rational real and
+imaginary entries, using exact conjugation in the other orientation.
+Such isometries are dense by extending to a unitary, avoiding $-1$
+in its spectrum by a small phase, and approximating a skew-Hermitian
+matrix in the Cayley transform. There are finitely many short
+nonconstant words to check at $\alpha_*$. Their optimal norms
+are continuous by compactness, so the strict margin above permits
+this approximation. The long estimates use only the unchanged
+range and output dimensions of the new factors and the unchanged
+old channels. There is no continuity argument for rank. All
+probabilities are dyadic and the old channels are rational.
+
+Apply the mixed-unitary extension of \cite[Lemma 2]{WD} to this
+channel and to the constant $\tau$ channel with the same enlargement
+parameters. In that lemma the uniform environment and label add the
+same fixed entropy per use at every order, and a label allows Pauli
+rotations on the data output. The indicated inputs embed with
+fixed labels. The Holevo information per use equals the log
+dimension of the enlarged data register minus the original minimum
+output von Neumann entropy per use. The label is uniform and
+independent after one use, so two successive applications are
+completely depolarizing. The lemma gives rational maps and its
+entropy identities hold at infinity also by taking limits.
+Input and output qubit counts before extension are $O(nq)$.
+Choosing the powers of two in the lemma within a factor two of
+their required sizes preserves this order. This proves the theorem.
+\end{proof}
+
+
+
+\subsection{Finite messages and the number of inputs entangled together}
+A codeword of entanglement depth at most $k$ is a convex combination
+of products over partitions of the input positions into groups of
+size at most $k$. The partitions may vary. We allow arbitrary joint
+decoding, without shared entanglement. Related capacity questions
+with a product-average hypothesis are studied in
+\cite[Theorem S7.2]{Das}. The argument below concerns finite message
+sets. The part using just rank and one order above one would also
+apply to the earlier channels of \cite{WD}.
+
+\begin{cor}\label{depth}
+The channels in Theorem~\ref{delaythm} can be chosen so that for
+one integer rate $R>c_1(Z)+g$ and every $m\ge n$, the following
+hold for $2^{mR}$ equiprobable messages.
+\begin{itemize}
+\item On $Z$ some code of depth at most $n$ has maximum error
+at most $2^{-mg}$.
+\item On $Z$ every code of depth at most $N$ has average success
+at most $2^{-mg}$. On $Z_0$ the same upper bound holds without
+a restriction on encoding depth.
+\end{itemize}
+The success upper bounds also hold at shorter lengths.
+\end{cor}
+\begin{proof}
+Run the theorem with gain $g'=8g/v$, a constant multiple of $g$,
+so $G=16g/v+3+1/v$. Let $D$ be the data dimension of the extension
+and $d$ the full dimension including uniform ancillary registers.
+Put $B=\log D-t$, $R=B+4g/v$. These are integers. Write $u=v/2$,
+$\beta=(1-u)^{-1}$. Increase $t$ by a constant if needed so that
+\[
+ t-S_\beta(\tau)\le u^{-1}\log(1+2^{-ut})<1 .
+\]
+This follows from the same triangle bound before losing one bit.
+Thus $\log d-h_\beta(Z)=\log D-S_\beta(\tau)<B+1$ for both
+channels. It also bounds the one-use Holevo information above.
+
+For $A=2^{mR}$, any code under either restriction has outputs
+$\rho_x$ with $\|\rho_x\|_\beta\le2^{-um h_\beta(Z)}$ by the
+short minima, multiplicativity on products and convexity.
+For decoding effects $E_x$, H\"older and concavity give
+\[
+ P_{\rm succ}\le 2^{-um h_\beta(Z)} A^{-1}
+                  \sum_x(\Tr E_x)^u
+ \le 2^{-um h_\beta(Z)}(d^m/A)^u\le2^{-mg}.
+\]
+
+Conversely put $a=\lfloor m/n\rfloor$. The rank $r$ of the
+designated long output, including the uniform ancillary registers,
+satisfies $r/d^m\le 2^{-mB-an(G-1)}$. Random Pauli labels produce
+signals with this rank and average output $I/d^m$, without
+changing the grouping of the input. Draw $2A$ independent signals,
+with output support projectors $P_x$. Use decoding effects
+$S^{-1/2}P_x S^{-1/2}$ with $S=\sum_xP_x$ on its support and
+complete the measurement arbitrarily. For any unit vector $\psi$
+in the range of $P_x$ the success probability is at least
+\[
+ |\langle\psi,S^{-1/2}\psi\rangle|^2
+ \ge \langle\psi,S\psi\rangle^{-1}
+ \ge 1-\sum_{y\ne x}\langle\psi,P_y\psi\rangle .
+\]
+Use $P_x\ge|\psi\rangle\langle\psi|$ and scalar Jensen in the
+spectral resolution of $S$. Averaging over the outputs and then the
+codebook gives expected mean error at most $(2A-1)r/d^m$.
+Keep the better half of a codebook attaining this bound and
+reassign the unused effects. The maximum error is at most
+$4A r/d^m\le 2^{2+4mg/v-an(G-1)}\le2^{-mg}$ since $an>m/2$.
+\end{proof}
+
+There is also an exact comparison at a different message count.
+For $Y=Z^{\otimes m}$ or $Z_0^{\otimes m}$ and $A=D^{2m}$,
+\[
+ P^\star_{\rm succ}(Y,A)= (d^m/A)\,2^{-h_\infty(Y)} .
+\]
+Here $h_\infty(Y)$ denotes the order-infinity minimum output
+entropy of a channel, distinct from the separable support of a
+positive operator. The upper bound follows by summing the traces
+of the decoder effects. To attain it, choose all $A$ data Pauli
+labels of a minimizing embedded input. For a top eigenvector $\psi$
+of its data output use the effects
+$(D^m/A)U_x|\psi\rangle\langle\psi|U_x^\dagger$ on the data,
+tensored with ancillary identity. Pauli averaging makes them sum to
+identity. The top data eigenvalue is $d^m/D^m$ times the full one,
+giving the formula. Thus the optimal success probabilities agree
+through $N$ uses, and that of $Z$ exceeds that of $Z_0$ by a factor
+greater than $2^{mg}$ from length $n$ on. Both probabilities can
+be small in this second comparison.
+
+
+
+\subsection{An alternative using only the binary entropy input}
+The all-order conclusion can be separated from the quantitative
+input \eqref{ingredients} of \cite{WD}, at the cost of a larger
+dimension. We keep the elementary mixed-unitary extension.
+For the entropy and Holevo assertions of Theorem~\ref{delaythm}
+one then obtains $O(gn^3/\Delta^2)$ qubits.
+
+In fact let $b$ be even of order $n/\Delta$, with
+$b\ge10^6n/\Delta$, and take the binary pair $P_b,Q_b$ of
+\cite[Lemma 5 and Appendix A]{WE}. The first channel has
+$s_1(P_b)\ge b/1656$. There is a dyadic $v\asymp 1/b$ for which
+$s_{\alpha_*}(P_b)\ge b/4000$, with $\alpha_*=(1-v)^{-1}$.
+To see the uniformity use the proof of \eqref{right} at $r'=b/4000$.
+There the degree fraction can be fixed at $10^{-6}$ since
+$\log d_*\le b+2$. The Chebyshev error exponent can thus be fixed
+independently of $b$. The final head and tail estimate in that proof
+gives the claimed order interval. Choose $1/v$ a power of two.
+The uniform seed and the mean conditional purity in Appendix A
+give $s_2(Q_b)\ge10b+24-\log3>10b+22$ by summing the squared
+flag weights. The Bell rank has log $10b+30$.
+
+Group $k$ copies of this pair. In place of \eqref{ingredients} use
+$P=P_b^{\otimes k}$, $Q=Q_b^{\otimes k}$, $M=kb$,
+$U=0$, $V=k(10b+22)$, $c=1/4000$, $e=0$ and $\ell_0=8k$,
+with an absolute $C$ for the dimensions. The mixed lower bound
+follows by discarding the $P$ factors. The rank input is the full
+Bell state. The condition on $M$ holds for a sufficiently large
+$k=O(q)$. Indeed after moving $8kn/\Delta$ to the left,
+$k(b/32000-8n/\Delta)$ dominates a constant times $kb$,
+and the remaining right hand side is $O(qb)$ since $1/v=O(b)$.
+The binary maps are rational in the computational basis. Their
+probabilities are rational, the control measurements are products
+of Pauli eigenprojections, and the displacements are Pauli matrices
+up to immaterial phases.
+
+To achieve $\delta^{v\theta_0}\le1/4$ use $O(b)$ copies of one
+fixed reflection as a single tensor-product involution. Its trace
+is still the local dimension and its grouped matrix-element
+parameter is the corresponding power. The interpolating
+$\theta_0$ is fixed. Now $W$ uses $O(qb)$ qubits and all targets,
+padding and input and output registers fit in $O(nqb)$ qubits.
+The remaining inequalities in the proof are unchanged. This
+alternative is useful for tracking which estimates in the recent
+preprints are necessary for the stronger dimension bound.
+
+\paragraph{Scope.}
+The conjugate-pair argument uses the grouped matrix-element
+estimate \eqref{gamma}. The uniform gap also uses the binary
+pair in \cite{WE}. The sharper dimension bound for delayed failure
+uses \eqref{ingredients} from \cite{WD}. These inputs are cited
+results. The size estimates are asymptotic and give no practical
+implementation. We leave open whether the sharp half ratio can
+be attained in the limit at the von Neumann order.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{CCH} T. S. Cubitt, J. Chen and A. W. Harrow,
+\emph{Superactivation of the asymptotic zero-error classical capacity
+of a quantum channel}, \href{https://arxiv.org/abs/0906.2547}{arXiv:0906.2547}.
+\bibitem{CY} B. Collins and S.-G. Youn, \emph{Additivity violation of
+the regularized minimum output entropy},
+\href{https://arxiv.org/abs/1907.07856}{arXiv:1907.07856}.
+\bibitem{Das} S. Das, \emph{Classical capacity of quantum channels.
+Optimal signals and regularization},
+\href{https://arxiv.org/abs/2612.29236}{arXiv:2612.29236}.
+\bibitem{HW} P. Hayden and A. Winter,
+\emph{Counterexamples to the maximal $p$-norm multiplicativity conjecture
+for all $p>1$}, \href{https://arxiv.org/abs/0807.4753}{arXiv:0807.4753}.
+\bibitem{LLNW} D. Leung, B. Lovitz, I. Nechita and P. Wu,
+\emph{Counterexamples to additivity of minimum output $p$-R\'enyi
+entropy of quantum channels for all $p\ge0$},
+\href{https://arxiv.org/abs/2607.15210}{arXiv:2607.15210}.
+\bibitem{SG} L. Shou and A. V. Gorshkov,
+\emph{A constructive violation of additivity of minimum output von
+Neumann entropy}, \href{https://arxiv.org/abs/2609.23946}{arXiv:2609.23946}.
+\bibitem{SLR} S. Sen, L. Lami and R. Rubboli,
+\emph{The regularised relative entropy of entanglement is not additive},
+version 1, \href{https://doi.org/10.5281/zenodo.25251362}{doi:10.5281/zenodo.25251362}.
+\bibitem{Wang} J. Wang, \emph{Classical capacity of quantum channels
+is extensively superadditive},
+\href{https://hexagonmath.org/2612.00345v2}{Hexagon 2612.00345v2}.
+\bibitem{WC} J. Wang,
+\emph{Noncomputability of quantum, private and classical capacities},
+\href{https://hexagonmath.org/2612.02176v1}{Hexagon 2612.02176v1}.
+\bibitem{WD} J. Wang, \emph{Arbitrarily delayed violations of additivity
+of classical capacity},
+\href{https://hexagonmath.org/2612.01559v1}{Hexagon 2612.01559v1}.
+\bibitem{WE} J. Wang, \emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/2612.01377v1}{Hexagon 2612.01377v1}.
+\bibitem{ZCW} G. Zhen, R. Chen and X. Wang, \emph{Closed-form
+arbitrary-gap R\'enyi nonadditivity above any positive order via direct
+products of free groups and high-girth graphs},
+\href{https://arxiv.org/abs/2610.06533}{arXiv:2610.06533}.
+\bibitem{ZZCW} G. Zhen, C. Zhu, R. Chen and X. Wang, \emph{Almost one
+bit violation of minimum-output R\'enyi entropy additivity simultaneously
+at all orders}, \href{https://arxiv.org/abs/2609.18747}{arXiv:2609.18747}.
+\end{thebibliography}
+\endgroup
+\end{document}

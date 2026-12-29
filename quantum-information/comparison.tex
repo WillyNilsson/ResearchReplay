@@ -1,0 +1,1045 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={An additive comparison for the regularized relative entropy of entanglement},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries An additive comparison for the regularized\\[3pt]
+relative entropy of entanglement\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We construct a computable additive quantity $G$ between half
+the regularized relative entropy of entanglement $E$ and $E$
+itself. It is strongly superadditive and monotone on average under
+local operations and classical communication. The factor two is
+optimal, yet $2G\ge E+E^2/[4(m-1)]$ in every fixed smaller local
+dimension $m\ge2$, using nats. For prescribed marginal values we
+determine exactly the infimum of the joint value. It is the larger
+of the maximum and half the sum. The entire interval above that
+endpoint up to the sum is realized by products of full-rank states
+with positive partial transpose. The endpoint is excluded as soon
+as two values are positive. We obtain the corresponding result
+for local instruments. The lower inequalities and the constructions
+establishing sharpness have separate dependencies.
+\end{abstract}
+
+\section{Comparing relative entropies of entanglement}
+All systems are finite dimensional and complex. Use natural logarithms,
+unless a base is displayed. For density matrices on $A\otimes B$ put
+\[
+ \ER(\rho)=\min_{\sigma\in\SEP(A:B)}D(\rho\|\sigma),\qquad
+ E(\rho)=\lim_{n\to\infty}\frac{\ER(\rho^{\otimes n})}{n},
+\]
+grouping copies by laboratory. Here $D(\rho\|\sigma)=
+\Tr\rho(\log\rho-\log\sigma)$ on the support of $\rho$, with value
+$+\infty$ for failed support containment, also for subnormalized
+positive $\sigma$. Tensoring comparisons gives subadditivity and
+the existence of the limit. Sen, Lami and Rubboli \cite{SLR}
+give states violating full additivity and strong monotonicity of $E$.
+We ask how far these properties can fail.
+
+For $X\ge0$ on any such pair write
+\[
+ h(X)=\max_{\tau\in\SEP}\Tr X\tau,\qquad
+ g(X)=h(X\otimes\bar X)^{1/2},\qquad
+ \hh(X)=\sup_{j\ge1}h(X^{\otimes j})^{1/j}.
+\]
+The bar denotes conjugation in a product basis. The choice of basis is
+irrelevant to $g$. Consider
+\[
+ L_n(\rho)=\sup_{X>0}
+ \bigl(\Tr\rho^{\otimes n}\log X-\log g(X)\bigr),\qquad
+ G(\rho)=\sup_{n\ge1}\frac{L_n(\rho)}{n}.
+\]
+The one-block expression appears in Yang's bound for conditional
+entanglement of mutual information \cite[Theorem 4.1]{Yang}.
+The use of tensor blocks and permutation-invariant comparisons follows
+the general strategy of Fang, Fawzi and Fawzi \cite{FFF}. See also
+Beigi, Rubboli and Tomamichel \cite[Proposition 9]{BRT} for product
+additivity under tensor stability of comparison sets and positive
+polars. Here we identify an explicit comparison family and give
+the argument directly.
+
+\begin{thm}\label{sandwich}
+The function $G$ is convex, additive on products, monotone on average
+under finite-outcome local operations and classical communication
+(LOCC), and equals the entropy of entanglement on pure states.
+For every state $\omega$ on $A_1\cdots A_k:B_1\cdots B_k$,
+\begin{equation}\label{sum}
+ G(\omega)\ge\sum_{i=1}^k G(\omega_{A_iB_i}),\qquad
+ E(\omega)\ge\tfrac12\sum_{i=1}^k E(\omega_{A_iB_i}).
+\end{equation}
+Writing $d=\dim(A\otimes B)$ and $a_n=d^2\log(n+1)$, one has
+\begin{align}
+ L_n/n\le G\le(L_n+a_n)/n,\qquad
+ L_n/n\le E\le(2L_n+a_n)/n,\label{finite}\\
+ E/2\le G\le\min(E,\EI),\qquad
+ \sum_j p_j E(\rho_j)\le2 E(\rho).\label{sharp}
+\end{align}
+Here $\EI$ is conditional entanglement of mutual information and the
+last inequality is for every finite-outcome LOCC instrument on $\rho$.
+There is a terminating algorithm for computing $G$ on rational inputs
+to any given positive rational additive accuracy.
+\end{thm}
+
+\begin{thm}\label{attain}
+Assuming the example and joint upper bound in \cite{SLR}, the coefficient of the $E$ bound in \eqref{sum} and the factor in
+the instrument inequality in \eqref{sharp} are best possible, already with two systems or one
+local flag bit, respectively. The ratio $E/\EI$ can approach two.
+Among all additive minorants $F\le E$, the best universal guarantee
+$F\ge cE$ is $c=1/2$. The same holds for minorants monotone on
+average under LOCC. In either class without the minorant constraint
+the smallest relative error $\delta$ in $|F-E|\le\delta E$ is $1/3$.
+\end{thm}
+
+The correlated comparison of Mazzola, Renner and Sutter
+\cite[Corollary 5.2]{MSR}, also \cite[Theorem 2.2]{MRS}, bounds a joint measure from below by its
+value on the product of the marginals. Our second bound in
+\eqref{sum} compares with the \emph{sum} of their values.
+The distinction is relevant precisely because $E$ can be nonadditive.
+Our finite interval for $E$ does not give arbitrary-accuracy
+computation of $E$.
+
+\section{An additive comparison}
+\subsection{The positive support function}
+We use the tensor theorem \cite[Theorem 1]{Nil} in the form
+\begin{equation}\label{mult}
+ g(X\otimes Y)=g(X)g(Y),\qquad h(X)\le g(X)\le\sqrt{h(X^2)}.
+\end{equation}
+The two inequalities also follow by testing an optimizer with its
+conjugate and by $2X\otimes\bar X\le X^2\otimes I+I\otimes\bar X^2$.
+All the one-copy marginals of grouped separable states are separable.
+
+On the $n$-copy pair put
+\[
+ \cK_n=\operatorname{conv}
+ \left\{\theta^{1/4} A\theta^{1/4}:
+ \theta=\theta_{A^n}\otimes\theta_{B^n}
+ \text{ a product density matrix},\quad A\ge0,\quad\Tr A^2\le1\right\}.
+\]
+This compact set consists of subnormalized positive operators by
+Cauchy--Schwarz, contains $\SEP_n$ by taking $A=\sqrt\theta$, and is
+invariant under simultaneous permutations. Products of generators
+are generators, including across different systems.
+
+\begin{lem}
+For $X\ge0$ the support of $\cK_n$ at $X$ is $g(X)$.
+\end{lem}
+\begin{proof}
+Optimization in $A$ gives $\max_\theta\|\theta^{1/4}X\theta^{1/4}\|_2$,
+using the Hilbert--Schmidt norm. On the other hand, vectorization of
+a local pure product test on $X\otimes\bar X$ gives
+$\Tr X C X C^\dagger$, with $C=C_A\otimes C_B$ and each factor of
+Hilbert--Schmidt norm one. Write $C=UP$ in product polar form,
+extending partial isometries to unitaries. Hilbert--Schmidt
+Cauchy--Schwarz for $P^{1/2}XP^{1/2}$ and
+$P^{1/2}U^\dagger XUP^{1/2}$ bounds that value by the geometric
+mean of the values at $P$ and $UPU^\dagger$. Positive factors
+therefore suffice, exactly $C=\sqrt{\theta}$. Taking the square root
+proves the lemma.
+\end{proof}
+
+\subsection{The cost of passing to measurements}
+For either $\mathcal C_n=\cK_n$ or $\SEP_n$ denote its support by $s_n$
+on positive matrices, put $R=\rho^{\otimes n}$ and define
+\[
+ U_n^{\mathcal C}=\min_{\sigma\in\mathcal C_n}D(R\|\sigma),
+ \qquad
+ M_n^{\mathcal C}=\sup_{H>0}\{\Tr R\log H-\log s_n(H)\}.
+\]
+We claim
+\begin{equation}\label{pinch}
+ 0\le U_n^{\mathcal C}-M_n^{\mathcal C}\le a_n .
+\end{equation}
+Indeed, optimizing the scale of $H$ and applying Sion's minimax
+theorem gives
+\[
+ M_n^{\mathcal C}=\min_{\sigma\in\mathcal C_n}
+ \sup_{H>0}(\Tr R\log H+1-\Tr\sigma H)
+ =\min_{\sigma\in\mathcal C_n} D_M(R\|\sigma),
+\]
+where $D_M$ is relative entropy optimized over finite measurements.
+The objective is continuous, concave in $H$, affine in $\sigma$, with
+compact minimizing set. For the last equality use spectral measurement
+of $H$ in one direction. For the converse use operator Jensen on
+$H=\sum_i t_i M_i$ for a measurement $(M_i)$ and positive numbers $t_i$,
+then optimize the $t_i$. This applies to subnormalized second
+arguments. Lower semicontinuity gives a minimizer, and data processing
+gives the first inequality of \eqref{pinch}.
+
+Average a measured minimizer over simultaneous permutations, which
+preserves optimality by convexity. Its powers lie in the invariant
+algebra spanned by symmetrized words on $d^2$ matrix units. Hence it
+has at most $(n+1)^{d^2}$ distinct eigenvalues, by polynomial
+interpolation of its spectral projections. Pinch $R$ in these
+eigenspaces to obtain $R'$. The entropy drop
+$D(R\|\sigma)-D(R'\|\sigma)=D(R\|R')$ is at most $a_n$ by
+$R\le(n+1)^{d^2}R'$ and operator monotonicity of the logarithm.
+The commuting pair $R',\sigma$ is read by one projective measurement
+on $R,\sigma$. This proves \eqref{pinch}.
+
+By \eqref{mult}, product tests make $L_n=M_n^{\cK}$ superadditive,
+while $U_n^{\cK}$ is subadditive. Their normalized limits agree by
+\eqref{pinch}. Thus $G=\lim_n U_n^{\cK}/n\le E$ and the first
+bound of \eqref{finite} holds. Taking $X=\sqrt H$ in the definition
+of $L_n$ gives $2L_n\ge M_n^{\SEP}$ by \eqref{mult}. Hence
+$nE\le U_n^{\SEP}\le2L_n+a_n$. This proves \eqref{finite}.
+Yang's test inequality \cite[Theorem 4.1]{Yang} gives
+$L_n\le \EI(\rho^{\otimes n})\le n\EI(\rho)$, using product extensions
+in the infimum
+\[
+ 2\EI(\rho)=\inf_{\omega_{ACBD}:\,\omega_{AB}=\rho}
+ \left(I(AC:BD)_\omega-I(C:D)_\omega\right).
+\]
+Here $I(A:B)=S(A)+S(B)-S(AB)$ and $S$ denotes von Neumann entropy.
+
+\subsection{Products, mixtures and local operations}
+Use a product of the $k$ block tests for the marginals in the
+definition of $L_n(\omega)$. Its logarithm is a sum and the
+denominator factors by \eqref{mult}. Dividing by $n$ and taking
+limits gives the first assertion in \eqref{sum}. For product inputs
+the reverse inequality follows by tensoring $\cK_n$ comparisons.
+This proves additivity. The second assertion now follows from
+$E/2\le G\le E$.
+
+For a finite mixture, expand its $n$-fold power into words on the
+components. Minimum relative entropy to a fixed convex comparison
+set is convex in the target by joint convexity. In each word reorder
+and tensor the comparisons for each group of identical states. A
+group of size $j$ contributes at most $jG(\rho_i)+d^2\log(j+1)$ by
+\eqref{pinch}, with zero contribution for $j=0$. Averaging and
+dividing by $n$ proves convexity.
+
+For a deterministic LOCC channel $\Lambda$, the map
+$\Lambda^{\otimes n}\otimes\bar\Lambda^{\otimes n}$ preserves grouped
+separability. Therefore
+$g((\Lambda^{\otimes n})^*X)\le g(X)$.
+By Jensen for its unital adjoint,
+$\log((\Lambda^{\otimes n})^*X)\ge(\Lambda^{\otimes n})^*\log X$.
+This proves monotonicity of $L_n$ and $G$.
+
+For a locally flagged state $\Omega=\sum_j p_j|j\rangle\langle j|
+\otimes\rho_j$ we have
+\begin{equation}\label{flags}
+ G(\Omega)=\sum_j p_jG(\rho_j).
+\end{equation}
+Convexity and free local flags give $\le$. For $\ge$, sort $n$ copies
+by the flags, reserving $\lfloor n(p_j-\eps)_+\rfloor$ outputs of
+each type. On any shortage output separable states instead. The
+shortage probability tends to zero, so each reserved marginal tends
+to its intended state. Apply monotonicity and strong superadditivity,
+using lower semicontinuity of $G$ on the fixed marginal spaces since
+it is a supremum of continuous functions. Additivity gives
+$G(\Omega^{\otimes n})=nG(\Omega)$. Divide by $n$ and let $\eps$
+decrease to zero. A flagged instrument now gives monotonicity on
+average and the last bound of \eqref{sharp}.
+
+On a bipartite pure state with Schmidt entropy $S$, the separable
+diagonal comparison gives $G\le E\le S$. For $S>\eps>0$, project
+the tensor power onto its Schmidt terms of probability at most
+$e^{-n(S-\eps)}$ and normalize. The retained probability $w_n$
+tends to one. The resulting pure projector $P$ satisfies
+$g(P)=h(P)\le e^{-n(S-\eps)}/w_n$ since largest squared Schmidt
+coefficients multiply. Use $X=I+e^{n(S-\eps)}P$ in $L_n$.
+The support formula gives $g(X)\le1+1/w_n$, while the expected
+logarithm is $w_n\log(1+e^{n(S-\eps)})$. Let $n\to\infty$ and then
+$\eps\to0$. Product states are immediate.
+
+\subsection{Effective evaluation}
+Choose $n$ so that $a_n/n$ is below half the prescribed accuracy.
+To evaluate $U_n^{\cK}$, replace each feasible $\sigma$ by
+$(1-\eta)\sigma+\eta I/d^n$ for rational $0<\eta<1$. This raises
+the minimum by at most $-\log(1-\eta)$ by operator monotonicity.
+On $[\eta/d^n,1]$ use the Taylor expansion of $\log x$ about one
+through degree $m$. Its uniform error is bounded by
+$(1-\eta/d^n)^{m+1}/((m+1)\eta/d^n)$.
+The entropy of the rational target is computable by algebraic
+eigenvalue isolation, taking $0\log0=0$. Carath\'eodory's theorem
+allows $d^{2n}+1$ generators per mixture. Positivity, product
+conditions and the fourth roots, via positive auxiliary variables,
+give a compact semialgebraic optimization for the polynomial term.
+Real quantifier elimination and bisection deliver the residual
+accuracy. The procedure can be computationally prohibitive. For
+entangled inputs $G>0$ follows already from
+$2L_1\ge M_1^{\SEP}>0$, using an informationally complete measurement
+and compactness. This finishes Theorem~\ref{sandwich}.
+
+
+\subsection{A strict comparison in every finite dimension}\label{strictsec}
+For strictness we use an average of independent copies. Its
+centrality will allow a scalar optimization even when the relevant
+tests do not commute.
+\begin{thm}\label{strictG}
+With $m=\min(\dim A,\dim B)\ge2$, $e=E(\rho)$ and $t=\exp(e)$,
+\begin{equation}\label{strictcompare}
+ 2G(\rho)\ \ge\ e-\log\min_{0\le s\le1/(m+1)}
+ \left(\frac{1-t/m}{1-s}+\frac{t/m}{1+(m-1)s}\right)
+ \ \ge\ e+\frac{e^2}{4(m-1)}.
+\end{equation}
+In particular equality $2G=E$ is possible only on separable states.
+\end{thm}
+\begin{proof}
+Assume $m\ge2$ and let $d$ be the total dimension. All invariance in
+this proof refers to simultaneous permutations of the $n$ copies.
+Use two comparison operators. The first is a positive definite
+separable $A_n$ of polynomial trace dominating every invariant
+separable subnormalized state. For example take the sum of the
+vertices of a maximum-volume simplex in the affine hull of the
+invariant separable states, all vertices in the set. Replacing one
+vertex by a member of the set multiplies volume by the absolute
+value of the corresponding barycentric coordinate. Each coordinate
+is therefore at most one, giving domination. There are polynomially
+many vertices by the invariant algebra bound in \eqref{pinch}.
+In particular $A_n\ge I/d^n$. Abbreviate $A_n$ by $A$ in this proof.
+
+For the second operator use postselection \cite{CKR}.
+Let $\mu$ be the law obtained by reducing a Haar unit vector in
+$\C^d\otimes\C^d$ to the first factor and put
+\[
+ \Omega=\int \tau^{\otimes n}d\mu(\tau),\qquad
+ P_n=\binom{n+d^2-1}{d^2-1}.
+\]
+An invariant state $\eta$ is dominated by $P_n\Omega$. Indeed the
+unit vector $\operatorname{vec}\sqrt\eta$ lies in the symmetric
+subspace of the $n$ system-reference pairs. Its projector is
+dominated by the symmetric projection, which is $P_n$ times the
+Haar average of the tensor-power pure projectors. Trace out the
+reference. Alternatively writing the symmetric projection as the
+average of pair permutations shows that $\Omega$ is a linear
+combination of copy permutations. In particular it commutes with
+every invariant operator. Applying domination to the normalized
+top eigenspace projection gives
+\begin{equation}\label{dom}
+ \|Y\|_\infty\le P_n\Tr\Omega Y
+ \quad\text{for invariant }Y\ge0.
+\end{equation}
+Write $Z=\Omega^{-1}A$ and $R=\rho^{\otimes n}$. Then
+\[
+ -\Tr R\log Z=D(R\|A)-D(R\|\Omega)\ge ne-\log\Tr A-\log P_n ,
+\]
+using $D(R\|A/\Tr A)\ge ne$.
+
+\paragraph{The test inequality.}
+For any invariant positive definite separable score $L$ with
+$h(L)\le1$ and any invariant $X>0$,
+\begin{equation}\label{strictdual}
+ g(X)^2\le\Tr A X L^{-1}X .
+\end{equation}
+In fact $g(X)^2$ is the maximum of $\Tr X C X C$ over positive
+product matrices $C$ of Hilbert--Schmidt norm one, as shown in
+Section 2. Cauchy--Schwarz on the trace of the square of
+$L^{1/2}CX L^{-1/2}$ bounds it by $\Tr CLC X L^{-1}X$.
+Here $CLC$ is separable with trace at most one. Averaging this
+matrix over copies preserves the trace pairing with the invariant
+factor and gives a matrix dominated by $A$.
+
+\paragraph{Constructing the score.}
+Write $a(\tau)=\min\{\lambda:\tau\le\lambda\sigma,\ \sigma\in\SEP\}$.
+Then
+\[
+ a(\tau)=\max_{H\ge0,\ h(H)\le1}\Tr\tau H,\qquad
+ 1\le a(\tau)\le m .
+\]
+Here $\log a$ is the max-relative entropy of entanglement \cite{Datta}.
+The formula follows by separating the closed convex downward hull
+$\{\sigma-T:\sigma\in\SEP,T\ge0\}$, whose finite supporting
+functionals are positive. Every feasible $H$ satisfies $H\le m I$
+by Schmidt expansion and Cauchy--Schwarz on its matrix elements.
+Thus the maximum is on a compact set and $a$ is continuous.
+Also $t\le a(\rho)$ by logarithmic monotonicity.
+
+Fix $s$ as in \eqref{strictcompare}. For an optimizer $H$ at
+$\tau$ set $W=(1-s)I+sH$. It is a positive definite separable
+score with $h(W)\le1$. Indeed $H+mI$ is separable. With Alice
+the smaller side, $H+I\otimes\Tr_A H$ is separable by averaging the
+positive products $|v\rangle\langle v|\otimes\langle v|H|v\rangle$
+over Alice's unit sphere and multiplying by $m(m+1)$, by the
+symmetric projection formula on two copies. Also $\Tr_A H\le mI$.
+Using the chord of $x\mapsto(1-s+sx)^{-1}$ on $[0,m]$ gives
+\[
+ \Tr\tau W^{-1}\le f_s(a(\tau)),\qquad
+ f_s(a)=\frac{1-a/m}{1-s}+\frac{a/m}{1+(m-1)s}.
+\]
+By Carath\'eodory in the invariant trace-one slice, exactly
+\[
+ \Omega=\sum_{j=1}^b q_j\tau_j^{\otimes n},\qquad q_j>0,\quad
+ \sum_j q_j=1,\quad b\le P_n .
+\]
+Indeed the tensor-power image is compact, and the invariant
+Hermitian space has dimension at most $P_n$ by orbit sums in
+a real Hermitian tensor basis. The same count gives $\Tr A\le P_n$.
+For $a_j=a(\tau_j)$ take the corresponding scores $W_j$ and put
+\[
+ L=\sum_j q_j W_j^{\otimes n},\qquad
+ Y_j=q_j\Omega^{-1}\tau_j^{\otimes n}.
+\]
+The bound $h(L)\le1$ follows from $h(W\otimes X)=h(W)h(X)$ for
+positive separable $W$ and positive $X$. Expand $W$ in positive
+product terms and condition a grouped product vector on each term.
+
+Since $\Omega$ is central, the $Y_j$ are positive and sum to $I$.
+We have $\tau_j^{\otimes n}\le a_j^n A$ by the definition of $a$
+and domination by $A$. Thus for $0\le p\le1$ we have
+$Y_j\le Y_j^p\le q_j^p a_j^{np} Z^p$ by operator monotonicity,
+using $Y_j\le I$ at zero. By \eqref{dom},
+\[
+ \|Y_j^{1/2}L^{-1}Y_j^{1/2}\|_\infty
+ \le q_j P_n\Tr\tau_j^{\otimes n} L^{-1}
+ \le P_n f_s(a_j)^n ,
+\]
+using $L^{-1}\le q_j^{-1}(W_j^{-1})^{\otimes n}$. Multiply on the
+left and right by $Y_j^{1/2}$. Cauchy--Schwarz and
+$\sum_j q_j^p\le b^{1-p}$ give the commuting majorant
+\[
+ L^{-1}\le b\sum_j Y_j L^{-1}Y_j
+ \le P_n^{3-p}\left[\max_{1\le a\le m} f_s(a)a^p\right]^n Z^p .
+\]
+Choose $X=Z^{-(1+p)/2}$ in \eqref{strictdual}. The trace factor
+$\Tr A X Z^p X=\Tr\Omega=1$. Hence using this $X$ in $L_n$ yields
+\[
+ 2L_n\ge(1+p)\ER(R)-n\log\max_{1\le a\le m} f_s(a)a^p
+ -(5+p)\log P_n .
+\]
+With $t_n=\exp(\ER(R)/n)\le a(\rho)\le m$, take
+$p=t_ns/(1+(m-1)s-t_ns)$, which is in $[0,1]$.
+Differentiation gives the maximum at $a=t_n$. In particular
+$2L_n\ge\ER(R)-n\log f_s(t_n)-6\log P_n$.
+Divide by $n$ and take limits, proving the first
+bound of \eqref{strictcompare}.
+
+For $1\le t\le4m/(m+3)$ the minimizing $s$ has
+$(1+(m-1)s)/(1-s)=\sqrt{(m-1)t/(m-t)}$, giving
+$f_s(t)=(\sqrt{(1-1/m)(1-t/m)}+\sqrt t/m)^2$.
+Applying $-\log x\ge1-x$ to the square root bounds the gain below by
+\[
+ \frac{(\sqrt t-1)^2}{m}+
+ \left(\sqrt{1-1/m}-\sqrt{1-t/m}\right)^2
+ \ge\frac{(\log t)^2}{4(m-1)},
+\]
+since the last square is at least $(t-1)^2/[4m(m-1)]$.
+Above the transition the minimum is
+$(1+1/m)(1-t/(2m))$, at $s=1/(m+1)$.
+Its negative logarithm has derivative
+$1/(2m-t)\ge(\log t)/(2(m-1)t)$ by $\log t/t\le1/\mathrm e$.
+This proves the same bound there.
+\end{proof}
+
+\section{An extremal family}
+The construction here is the cubic Weyl example of \cite{SLR}.
+We change the density assigned to the score. For integers $K$ coprime
+to six let $q=11^K$, $D=q^4$, and let $V_K$ be their Hermitian
+operator on $\C^{q^2}\otimes\C^{q^2}$. The inputs we use are
+\begin{align}
+ \|V_K\|_\infty\le2,\qquad
+ \Tr V_K=\sqrt D,\qquad \Tr V_K^2=D,\label{vprops}\\
+ \max_{u,v,u',v'}|\ip{u\otimes v}{V_K^{\otimes n}(u'\otimes v')}|
+ \le\gamma_K^n,\qquad\gamma_K\to0 .\label{gamma}
+\end{align}
+Here the maximum is over unit vectors grouped by laboratory.
+See \cite[Sections 4--5]{SLR}. The qualitative limit suffices here.
+
+Fix $0<t<1/2$ and set $T=I+tV_K$, $m_0=1+t/\sqrt D$,
+$\rho=T/(Dm_0)$ and $c_K=\log D-S(\rho)$.
+Here we replace the squared score of \cite[Eq.~(125)]{SLR} by a linear one.
+Expansion and partial trace of the unused factors in \eqref{gamma}
+give $h(T^{\otimes n})\le(1+t\gamma_K)^n$.
+Testing with $T^{\otimes n}$ in $M_n^{\SEP}$ and using the product
+of marginals as a comparison gives
+\begin{equation}\label{defect}
+ c_K-\delta_K\le E(\rho)\le I(A:B)_\rho\le c_K,\qquad
+ \delta_K=\log(1+t\gamma_K)-\log m_0=o(1).
+\end{equation}
+For a uniformly selected eigenvalue $v$ of $V_K$ counted with multiplicity,
+$x=(1+tv)/m_0$ has mean one, variance $t^2(1-D^{-1})/m_0^2$ and
+$0<x\le2$. Thus
+$c_K=\E[x\log x]\ge t^2(1-D^{-1})/(4m_0^2)$
+by the lower bound $1/2$ on the second derivative. In particular
+$c_K$ stays bounded away from zero.
+
+We use \cite[Theorem 3]{SLR} for the joint upper bound
+\[
+ E(\rho)\le E(\rho\otimes\bar\rho)\le
+ \log D-S(\rho)=c_K .
+\]
+The lower bound is discarding. Conjugation preserves $E$ and $G$,
+so $E(\rho\otimes\bar\rho)/(2E(\rho))\to1/2$ and
+$G(\rho)/E(\rho)\to1/2$. Also
+$2\EI(\rho)\le I(A:B)_\rho$ by the trivial extension, giving
+$E(\rho)/\EI(\rho)\to2$. Extra separable marginals give sharpness
+for any fixed $k\ge2$ in \eqref{sum}.
+
+For $\Omega$ carrying equal flags for $\rho,\bar\rho$ one has
+$E(\Omega)=E(\rho\otimes\bar\rho)/2$ as in
+\cite[Section 8.1]{SLR}. Indeed, dephasing the flag gives exact averaging
+for the unregularized relative entropy of entanglement by the chain rule
+for classical blocks. For a word of length $n$ with $j$ zeros, its
+unregularized value lies between the values of $\min(j,n-j)$ and
+$\max(j,n-j)$ conjugate pairs by discarding. Both averages divided
+by $n$ tend to the stated half value by binomial concentration.
+Reading the flag gives the sharp instrument example.
+
+If $|F-E|\le\delta E$ and $F$ is additive, the conjugate pair
+implies $2(1-\delta)\le1+\delta$ in the limit. The flag gives the
+same inequality for monotonicity on average. Hence $\delta\ge1/3$,
+with equality attained by $4G/3$. For minorants the same argument
+gives $c\le1/2$, attained by $G$. This proves
+Theorem~\ref{attain}.
+
+\subsection{A local compression refinement}
+The conjugate bound in \cite[Theorem 3]{SLR} also yields
+\begin{equation}\label{real}
+ E(\rho\otimes\bar\rho)\le I(A:B)_\rho .
+\end{equation}
+In particular $E\le I/2$ on states locally unitarily equivalent to
+their conjugates. For arbitrary $\rho$ the optimal universal upper
+bound is $E\le I$, by \eqref{defect}.
+
+Here are details about continuity in this reduction. For
+$\eta=(1-u)\alpha+u\beta$, expanding tensor powers, using the entropy
+of mixing bound in $\ER$, and discarding all $\beta$ factors in
+each word gives
+$E(\eta)\ge(1-u)E(\alpha)-H_2(u)$ with binary entropy in nats.
+Convexity follows by the word argument for $G$ with
+$\ER(\alpha^{\otimes j})/j\to E(\alpha)$, using boundedness for
+small $j$. For states of trace distance $v=\|\alpha-\beta\|_1/2$,
+write the common state
+$(\alpha+(\beta-\alpha)_+)/(1+v)=(\beta+(\alpha-\beta)_+)/(1+v)$
+as two mixtures. The two bounds give
+\[
+ |E(\alpha)-E(\beta)|\le v\log d+(1+v)H_2(v/(1+v)).
+\]
+Project $\rho^{\otimes n}$ onto the product of its two local spectral
+typical subspaces, of dimensions at most $e^{n(S(A)+\eps)}$ and
+$e^{n(S(B)+\eps)}$. Success tends to one by the union bound. The
+normalized projection $\rho_n$ approaches $\rho^{\otimes n}$ in trace
+distance, by projecting a purification. Thus $S(\rho_n)=nS(\rho)+o(n)$
+by entropy continuity, and the same $o(n)$ error applies to $E$ on
+the conjugate pair by the bound above. Apply the cited theorem inside
+the two reduced spaces, divide by $n$ and send $\eps$ to zero.
+Local isometries preserve $E$ by local decoding on the image.
+
+
+\subsection{Reflections and transpose pairs}
+Write $d_0=q^2$ for the local dimension, $\pi_d=I/d^2$ for white
+noise on $d$ by $d$, and $\Gamma$ for partial transpose on Bob.
+A state is PPT if its partial transpose is positive semidefinite.
+\paragraph{Inputs and notation.}
+Use $p=11$, $\gcd(K,6)=1$, $q=p^K$, $F=\F_{q^2}$, $m=Kn$,
+$N=p^m$, $W=F^n$. Take a generator $c$ of $\F_{p^2}^\times$ and
+$0\ne\kappa\in\F_{p^2}$ with $\kappa^p=-\kappa$.
+Let $\chi(t)=\exp(2\pi i t/p)$ and let $\mathrm{tr}$ be field trace
+to $\F_p$. Write
+\[
+ [x,y]=\sum_i\mathrm{tr}(\kappa x_i^q y_i),\qquad
+ f(y)=\sum_i\mathrm{tr}(c y_i^3).
+\]
+Use the Weyl system $U_x U_y=\chi([x,y]/2)U_{x+y}$,
+$\Tr U_x=N{\bf1}_{x=0}$, tensorized from a single coordinate.
+In one coordinate the example is
+\[
+ V_K=q^{-1}\sum_{y\in F}\chi(\mathrm{tr}(c y^3))
+           (\bar U_y\otimes U_y)^{\otimes2}S_{13},
+\]
+where $S_{13}$ swaps registers one and three.
+\begin{lem}\label{reflection}
+$J=V_K^\Gamma$ is a Hermitian unitary. Its trace is $d_0$, and each
+partial trace of either $J$ or $V_K$ is $I_{d_0}$. For both operators
+the bound \eqref{gamma} holds with the same $\gamma_K$.
+\end{lem}
+\begin{proof}
+Group the registers temporarily in the order $1,3,2,4$. For a matrix
+$M$ put $\operatorname{vec}(M)=\sum_{ij}M_{ij}|i\rangle|j\rangle$.
+The vectors $b_y=q^{-1/2}\operatorname{vec}(\bar U_y)$ form an
+orthonormal basis by Weyl orthogonality. Since partial transpose of
+the swap is $|\operatorname{vec}(I)\rangle\langle\operatorname{vec}(I)|$,
+\[
+ \big((\bar U_y\otimes\bar U_y)S_{13}\big)^{\Gamma_3}
+      =q\,|b_y\rangle\langle b_{-y}|.
+\]
+Indeed the left multiplier becomes $\bar U_y\otimes I$ and the
+right multiplier becomes $I\otimes \bar U_y^{\mathsf T}$.
+Consequently
+\[
+ J=\sum_y\chi(\mathrm{tr}(cy^3))\,|b_y\rangle\langle b_{-y}|
+                  \otimes U_y\otimes U_y^{\mathsf T}.
+\]
+It permutes orthogonal summands by unitary maps and is Hermitian
+since $V_K$ is. For either partial trace of $V_K$ the unswapped
+register being traced forces $y=0$. The claim for $J$ follows.
+Finally partial transpose interchanges the bra and ket vectors in
+Bob's laboratory and conjugates them. This preserves the supremum
+in \eqref{gamma} at every length.
+\end{proof}
+
+Let $W$ be a bipartite Hermitian contraction with
+\begin{equation}\label{inj}
+ |\ip{x\otimes y}{W^{\otimes j}(x'\otimes y')}|\le\delta^j
+ \quad(j\ge1)
+\end{equation}
+for grouped unit vectors, with $0<\delta<1$. This bound persists
+after tensoring with identities on arbitrary local spectator spaces.
+Indeed tracing out the extra coordinates of an outer product of two
+unit vectors in one laboratory gives a matrix of trace norm at most
+one, by trace norm duality. Expanding both resulting matrices in
+singular vectors proves the assertion. Consequently the absolute
+expectation of $W$ on any $j$ positions, with identities elsewhere,
+in a state of Schmidt number at most $r$ is bounded by
+$\min(1,r\delta^j)$. Here Schmidt number at most $r$ means a mixture
+of pure states of Schmidt rank at most $r$. For each pure term use
+the Schmidt expansion and the squared sum of the Schmidt coefficients,
+which is at most $r$.
+
+
+Put $Y=(J-I/d_0)/3$ and $Y^\Gamma=(V_K-I/d_0)/3$.
+Both have zero partial traces and operator norm at most one.
+Each satisfies \eqref{inj} for $\delta=(\gamma_K+d_0^{-1})/3$
+by expanding and using the spectator observation. Their
+normalized second moments are $(1-d_0^{-2})/9\ge1/12$.
+Hence the sharp examples above can already be chosen PPT with
+uniform marginals. The argument for \eqref{defect} also works for
+$J$ in place of $V_K$.
+\section{Sharp joint rates with prescribed marginals}\label{profiles}
+We now determine the best possible joint lower bound from the
+individual values alone. Local dimensions may vary and all logarithms
+are again natural. Write
+\[
+ b(x_1,\ldots,x_k)=\max\left\{\max_i x_i,\ \tfrac12\sum_i x_i\right\}.
+\]
+\begin{thm}\label{curve}
+For any nonnegative $e_1,\ldots,e_k$,
+\begin{equation}\label{optimalMarg}
+ \inf_{\omega:\,E(\omega_{A_i B_i})=e_i\ \forall i} E(\omega)
+ = b(e_1,\ldots,e_k).
+\end{equation}
+The same holds if $\omega$ must be a product of full-rank PPT states.
+For fixed $p_i>0$ summing to one, among states and finite-outcome
+LOCC instruments with outcome probabilities $p_i$ and conditional
+values $E(\rho_i)=e_i$, one has
+\begin{equation}\label{optimalInst}
+ \inf E(\rho)= b(p_1e_1,\ldots,p_ke_k).
+\end{equation}
+For the latter upper approximation it suffices to read a local
+classical register of a PPT state. These are infima over dimensions,
+without any assertion of attainment.
+\end{thm}
+
+Simply giving each pair of systems the same conjugate example can
+lead to unintended reductions inside one system. We first prove
+that arbitrarily many distinct labels can be kept separate. The
+argument interpolates between the elementary operator norm and a
+grouped product bound, with dimensions chosen successively.
+
+\begin{lem}\label{proflem}
+Given a finite number of labels, $U<\infty$ and $\varepsilon>0$,
+there are continuous paths $\tau_e(t)$ of full-rank PPT states,
+$0\le t\le1/2$, with uniform marginals, and information values
+$w_e(t)=I(A:B)_{\tau_e(t)}$ running from zero to at least $U$.
+For any chosen parameters and any nonnegative integer multiplicities
+$r_e,s_e$, writing $M_e=\max(r_e,s_e)$, one has
+\begin{equation}\label{signed}
+ \sum_e M_e(w_e-\varepsilon)
+ \ \le\
+ E\left(\bigotimes_e\tau_e^{\otimes r_e}\otimes
+              \bar\tau_e^{\otimes s_e}\right)
+ \ \le\ \sum_e M_e w_e .
+\end{equation}
+\end{lem}
+\begin{proof}
+Use letters $D_e^{-1}(I+tY_e)$ of total dimension $D_e=d_e^2$,
+where $Y_e=(J_e-I/d_e)/3$ is the centered reflection on a sufficiently
+large cubic system. The normalized second moment is at least $1/12$,
+both $Y_e$ and $Y_e^\Gamma$ are contractions, and the partial traces
+vanish. A letter at $t=1/2$ has information at least $1/192$ by
+the second derivative bound of Section 3. Use $N$ identical letters
+per state with $N>192U$. Put $\varepsilon'=\varepsilon/N$.
+
+Choose dimensions in increasing label order. We show that the
+separable support of a product of scores $I+tY_e$ and their
+conjugates is at most $e^{m\varepsilon'}$ for $m$ letters, provided
+each label occurs in only one orientation. For induction let $X$
+be the positive product of the $m$ earlier scores and let $D$ bound
+the earlier letter dimensions, with $D=1$ for an empty list.
+Expand $l$ new scores. A term of weight $j$ has operator part
+$X\otimes Z$, where $Z$ is a contraction containing $j$ copies of
+the new $Y$ or $j$ copies of its conjugate and identities. On a
+grouped product vector its absolute expectation is at most $h(X)$,
+since $-X\otimes I\le X\otimes Z\le X\otimes I$ and the remaining
+marginal is a product. Independently, expanding $X$ in product
+matrix units bounds this expectation by $(2D^2)^m\delta^j$, by
+\eqref{inj} for the new letter. Indeed its norm is at most $2^m$
+and at most $D^{2m}$ units occur.
+
+To track repeated steps, let there be $q$ labels. At each step
+choose $0<\theta<1$ with $\theta\log(2D^2)\le\varepsilon'/q$,
+then choose the new dimension so large that
+$\log(1+\delta^\theta/2)\le\varepsilon'/q$. This uses only
+$\gamma_K\to0$. Interpolating the two bounds and summing gives
+\[
+ h(\text{enlarged score})\le h(X)^{1-\theta}
+       (2D^2)^{m\theta}(1+\delta^\theta/2)^l .
+\]
+Since $h(X)\ge1$ by the normalized trace, the logarithmic increment
+is at most $(m+l)\varepsilon'/q$. Summing over the labels proves
+the asserted bound, uniformly in parameters and multiplicities.
+
+For the lower bound in \eqref{signed} discard the less frequent
+orientation of each label, breaking ties arbitrarily. Use the full
+product score of the remaining letters as a test against separable
+states in every outer tensor power, as in \eqref{defect}. The
+expectation of its logarithm is the sum of their informations.
+For the upper bound match conjugate pairs within each label, using
+\eqref{real} on each pair and $E\le I$ on each leftover. Apply
+subadditivity of $E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{curve}]
+Discarding and \eqref{sum} give the first lower bound. For the second,
+\eqref{sharp} gives the half-sum. Retain the output flag from a
+deterministic implementation of the instrument. In a word of $n$
+outputs containing $N_i$ occurrences of type $i$, discarding the
+other outputs gives unregularized relative entropy of entanglement
+at least $N_i e_i$. Average using the unregularized flag formula
+of Section 3, divide by $n$ and regularize. This gives $p_i e_i$
+for each $i$.
+
+Given $x_i\ge0$, place nonnegative weights on unordered pairs
+and private weights at vertices so that
+\begin{equation}\label{match}
+ w_i+\sum_{j\ne i}w_{ij}=x_i,\qquad
+ \sum_{i<j} w_{ij}+\sum_iw_i=b(x_1,\ldots,x_k).
+\end{equation}
+If one vertex has at least half the total, connect every other
+vertex to it with that vertex's full weight and leave the residual
+private. Otherwise partition a circle of circumference $\sum_i x_i$
+into intervals of lengths $x_i$. Let $w_{ij}$ be the length in
+interval $i$ whose antipode is in $j$. These weights are symmetric
+and give no loops. The all-zero case is immediate.
+
+First take $x_i=e_i$. Use one label per edge, with state $\tau$
+at one endpoint and $\bar\tau$ at the other. Each vertex receives
+its own additional private label. Set the information of each label
+equal to its weight in \eqref{match}, using $U=1+\sum e_i$ and
+sufficiently small $\varepsilon$ in Lemma~\ref{proflem}.
+The state at vertex $i$ is the product of its blocks. Its value
+is between $e_i-k\varepsilon$ and $e_i$ by \eqref{signed}.
+Increase the private information continuously by up to
+$(k+1)\varepsilon$. The value now reaches at least $e_i$, so by
+continuity it equals $e_i$ somewhere along the path. The path can
+be parametrized by information, since the letter information
+$\Tr[(I+tY)\log(I+tY)]/D$ is strictly increasing for $t>0$
+by its positive second derivative and zero derivative at zero.
+Adjust independently at each vertex. The product over vertices has
+value at most $b(e_1,\ldots,e_k)+k(k+1)\varepsilon$, as required.
+In fact the unadjusted product with $n_i$ copies at vertex $i$
+approximates
+\[
+ \sum_{i<j}w_{ij}\max(n_i,n_j)+\sum_i w_i n_i
+\]
+from below with error at most $k\varepsilon\sum_i n_i$ simultaneously
+for all multiplicities.
+
+Here is an exact reduction for instruments. Denote by $D_q(\xi)$
+the local mixture flagged on Alice, with $\xi$ active with probability
+$q$ and a fixed product white state otherwise. For any finite list
+and $0<c<\min_i p_i$ we have
+\begin{align}
+ E(D_q(\xi))&=qE(\xi),\nonumber\\
+ E\left(\sum_i p_i|i\rangle\langle i|\otimes
+              D_{c/p_i}(\xi_i)\right)
+ &=c E\left(\bigotimes_i\xi_i\right).\label{reduce}
+\end{align}
+Indeed in a word of $n$ flags the active counts $N_i$ satisfy
+$N_i/n\to c$ in mean. Up to free flags and white states the word
+consists of $N_i$ copies of $\xi_i$. By discarding, its unregularized
+value lies between the values of $\min_i N_i$ and $\max_i N_i$
+copies of $\bigotimes_i\xi_i$. Average using the unregularized flag
+formula, divide by $n$ and use convergence of the normalized values,
+which are bounded by the single-copy value. The first identity
+is the one-state case, with endpoints immediate.
+
+Apply the product conclusion with target values $p_i e_i/c$.
+Equalize dimensions by appending local maximally mixed systems and
+use \eqref{reduce}. The conditional values are exactly $e_i$, and
+homogeneity of $b$ gives the claimed infimum. Both flags can be
+on just one side. The input can be full rank and PPT. Read only the
+outer flag to realize the instrument.
+\end{proof}
+
+\begin{cor}\label{attaininterval}
+For products in \eqref{optimalMarg}, every value strictly above
+$b(e_1,\ldots,e_k)$ through $\sum_i e_i$ is realized by full-rank
+PPT factors. For flagged inputs in \eqref{optimalInst} the same
+holds from just above $b(p_1e_1,\ldots,p_ke_k)$ through $\sum_i p_i e_i$.
+The right endpoints are attained maxima within these respective
+classes, including when the two endpoints agree.
+\end{cor}
+\begin{proof}
+It suffices to treat products by \eqref{reduce}. The upper bound
+follows by subadditivity, and for flags by convexity. Omit zero
+values, using fixed white states there. Take one full-rank PPT
+state $\xi$ of value above $\max_i e_i$, possible by
+Lemma~\ref{proflem}. At each vertex use $D_{e_i/E(\xi)}(\xi)$.
+In any word only the total number of active copies of $\xi$
+matters, so the same counting argument gives the right endpoint.
+
+For intermediate values multiply all edge informations in the
+product construction by $z\in[0,1]$. At each vertex adjust the
+private information so the total information before dilution is
+$e_i+(k+1)\varepsilon$. This path is continuous. By \eqref{signed}
+the value $v_i(z)$ exceeds $e_i$, so use the continuous dilution
+$q_i(z)=e_i/v_i(z)$. Each vertex now has exactly its required value.
+At $z=1$ the previous joint upper bound still holds because dilution
+is local. At $z=0$ only distinct private labels remain active.
+In any word of active flags the unregularized value is bounded
+below by the regularized value, which by \eqref{signed} is at least
+the sum of the active private informations less $\varepsilon$ per
+active block. Averaging proves that the joint value at zero is
+within $O_k(\varepsilon)$ of the maximum. Taking $\varepsilon$
+small brackets any strictly intermediate value. Apply continuity
+in the fixed ambient space. The flagged products have full rank
+because both dilution probabilities are strictly positive for the
+nonzero targets.
+\end{proof}
+
+In fact one can also pass from flags back to products, without a
+limiting construction. For arbitrary fixed branch states $\xi_i$,
+\[
+ E\left(\sum_i p_i|i\rangle\langle i|\otimes\xi_i\right)
+ =E\left(\bigotimes_i D_{p_i}(\xi_i)\right).
+\]
+In each unregularized word the value is a function of the active
+counts. Changing a count by one changes the value by at most
+$\max_i\ER(\xi_i)$ by discarding and subadditivity. Both count
+laws concentrate in mean within $o(n)$ of $(np_i)_i$. Their
+averages therefore agree after division by $n$ and passage to the
+limit. Conversely apply \eqref{reduce} with $c=1/K$ and $K$
+copies of each prescribed product factor, for any integer
+$K>1/\min_i p_i$. This identifies the sets of attainable product
+and flagged values at the corresponding targets.
+
+
+
+\paragraph{The exact lower endpoint.}
+When at least two of the prescribed (weighted) values are positive
+and the largest is at least half the total, the lower endpoint is
+not attained in finite dimensions. Fix a dominant marginal and a
+different entangled one. Measure the latter with a fixed locally
+informationally complete product measurement. Its outcome law has
+strictly positive minimum relative entropy $b_0$ to the outcome laws
+of separable states, by injectivity and compactness. By the
+measurement argument of \cite{Piani}, one can add $b_0$ to the
+unregularized relative entropy of entanglement of the remaining
+systems as a lower bound for the joint value. Indeed, apply data
+processing and the classical flag formula for relative entropy.
+Conditional comparison states remain separable and convexity bounds
+the conditional costs below by the value of the remaining marginal.
+Iterating over the extra copies and regularizing adds $b_0$ to the
+dominant value. For an instrument word use all occurrences of the
+other branch in the same argument, adding its probability times
+$b_0$ after averaging. This proves strictness for each fixed input.
+
+At the other boundary use \eqref{strictcompare}. If $m_i$ is the
+smaller dimension of pair $i$, then
+\[
+ 2E(\omega)\ge\sum_i\left(e_i+\frac{e_i^2}{4(m_i-1)}\right)
+\]
+by strong superadditivity of $G$. Set the correction to zero
+for $m_i=1$. For instruments, monotonicity on average gives
+the same estimate with each term weighted by $p_i$ and dimensions
+taken on the corresponding branch. This excludes the half-sum
+whenever at least one contribution is positive.
+
+In particular, for both products and locally flagged inputs the
+exact attainable set is
+\[
+ \left(b(x),\ \sum_i x_i\right]
+\]
+if at least two contributions are positive, and the singleton
+$\{\sum_i x_i\}$ otherwise. This also holds with the full-rank
+PPT restriction, omitting unused flag sectors and padding
+nonuniform branch spaces locally with white states. For arbitrary
+correlated inputs or instruments, the same lower-endpoint exclusion
+holds. The upper endpoint here concerns just products and the
+specified flagged inputs.
+
+
+
+\section{Extensive sharpness with small local signals}\label{coding}
+The sharpness in Section 3 can coexist with a large information
+rate and a vanishing \emph{absolute} error, even under partial
+transpose. This uses one fixed cubic system. The sizes below are
+asymptotic and the exponents may be very small.
+
+\begin{thm}\label{codingthm}
+There are absolute $b,c>0$ such that for every sufficiently large
+$d$ there is a full-rank PPT state $\rho$ on $d$ by $d$ with uniform
+marginals having the following properties. For either
+$\sigma=\rho$ or $\sigma=\rho^\Gamma$, write $I_\sigma=I(A:B)_\sigma$
+and $\epsilon=d^{-b}$. Then $I_\sigma\ge c\log d$, and each of
+\[
+ E(\sigma),\quad E(\sigma\otimes\bar\sigma),\quad
+ 2G(\sigma),\quad 2\EI(\sigma)
+\]
+lies in $[I_\sigma-\epsilon,I_\sigma]$. For every nonzero positive
+separable effect $M$ across $A^n:B^n$,
+\begin{equation}\label{hide}
+ \left|\frac{\Tr M\sigma^{\otimes n}}{\Tr M\pi_d^{\otimes n}}-1\right|
+ \le(1+\epsilon)^n-1 .
+\end{equation}
+One can encode $\Omega(\log d)$ classical bits in such states with
+global decoding error at most $\epsilon$. The estimate holds also
+for products of different messages with the same transpose choice.
+On the natural sequence $d=d_0^\ell$ every set of fewer than
+$\lambda\ell$ elementary pairs has an exactly white marginal, for
+a fixed $\lambda>0$.
+\end{thm}
+\begin{proof}
+Set $t=1/2$, $R=2^{-21}$, $R'=2^{-20}$ and $\lambda=2^{-28}$.
+With binary entropy in bits,
+$h_2(\lambda)<R<R'<1-h_2(1/4)$. On a fixed sufficiently large
+cubic system use either centered observable $Y$ from the end of
+Section 3, interchanging $Y$ and $Y^\Gamma$ if necessary. Put $D=d_0^2$.
+Thus $Y$ is traceless with zero partial traces,
+$D^{-1}\Tr Y^2\ge1/12$, $\|Y\|_\infty\le1$, and \eqref{inj} holds
+with $\delta\le2^{-2/\lambda}$ by qualitative decay.
+
+Take nested binary codes $C\subset C'\subset\F_2^\ell$ of
+dimensions $k=\lfloor R\ell\rfloor$ and $k'=\lfloor R'\ell\rfloor$
+with minimum distances at least $\lambda\ell$ for $C^\perp$ and
+$\ell/4$ for $C'$. For a uniform nested pair, the two subspaces
+separately are uniform. A fixed nonzero word belongs to $C^\perp$
+with probability at most $2^{-k}$ and to $C'$ with probability
+at most $2^{k'-\ell}$. The Hamming ball counts and a union bound
+give existence. For each coset $a+C$ in $C'$ take
+\[
+ X_{a,Y}=\frac1{|C|}\sum_{z\in a+C}\bigotimes_{i=1}^{\ell}
+               (I+t(-1)^{z_i}Y),\qquad \sigma_{a,Y}=D^{-\ell}X_{a,Y}.
+\]
+Both transpose choices are positive definite. Code orthogonality gives
+\[
+ X_{a,Y}=I+\sum_{0\ne v\in C^\perp}
+       (-1)^{a\cdot v}t^{|v|}\bigotimes_i Y^{v_i}.
+\]
+This proves the claims on marginals. On a product of $n$ such
+scores, a term of total weight $j$ has grouped product matrix
+elements bounded by $\delta^j$ before its scalar coefficient,
+by \eqref{inj} with spectators. The sum of the weighted absolute
+coefficients off the constant in one block is at most
+$2^\ell(t\delta)^{\lambda\ell}\le2^{-\ell}$. Thus the modulus of
+any product expectation of the product of scores minus the identity
+is at most $(1+2^{-\ell})^n-1$. Normalize $M$ by its trace to get
+\eqref{hide}. This argument uses the grouped bound on all powers
+before summation. A one-copy separable estimate would not suffice.
+
+Each letter has entropy deficit at least $t^2/48$ by the second
+derivative estimate. Mixing costs at most $k\log2$ in entropy, so
+$I_\sigma\ge\ell(t^2/48-R\log 2)$. The product score test gives
+$E(\sigma)\ge I_\sigma-\log(1+2^{-\ell})$. Apply discarding,
+\eqref{real}, \eqref{sharp} and $2\EI\le I$ for the other assertions.
+
+For decoding, measure the signs $(I\pm Y)/2$ on the letters and
+write $B_i$ for the results. Given $z$ they are independent with
+means $(-1)^{z_i}\mu$, $\mu=t\Tr Y^2/D\ge1/24$.
+Maximize $\ell^{-1}\sum_i(-1)^{z'_i}B_i$ over $C'$,
+rejecting as white noise below $\mu/2$. The true word misses the
+threshold with probability at most $e^{-\ell\mu^2/8}$. A distinct
+word can tie or beat it only if the signed sum on their differing
+coordinates is nonpositive. By distance and the bounded-sign tail
+bound this has probability at most $e^{-\ell\mu^2/8}$. On white noise
+each word exceeds or meets the threshold with at most that probability.
+Since $R'\log2<\mu^2/8$, a union bound gives exponential reliability
+and the decoded coset carries $k'-k$ bits.
+
+For arbitrary large $d$ take $\ell=\lfloor\log d/(2\log d_0)\rfloor$
+and $d_1=d_0^\ell$. Tensor $X_{a,Y}-I$ with local identities of
+dimension $\lfloor d/d_1\rfloor$ and extend by zero, then add the
+full identity and divide by $d^2$. Local compression preserves the
+estimates. The active fraction
+$f=(d_1\lfloor d/d_1\rfloor/d)^2\ge1-2/\sqrt d$ multiplies the
+mutual information and adds at most $1-f$ to decoding error.
+A sufficiently small fixed $b$ absorbs all these errors.
+\end{proof}
+
+For a separable measurement on a message string the two outcome laws
+obey $P\le(1+\epsilon)^n Q$ relative to white noise. Thus
+$D(P\|Q)\le n\log(1+\epsilon)$ for every $n$. Averaging over any
+prior and subtracting the divergence of its average output gives
+the same bound on the accessible information under such measurements.
+This is compatible with high global distinguishability. It gives no
+such conclusion for arbitrary PPT measurements. For the separation
+between regularized separably measured and unrestricted quantities
+on antisymmetric states see \cite{LR}. The features here include
+PPT, a growing unrestricted rate, and the two transpose choices.
+
+\paragraph{Dependencies.}
+The comparison and strict inequality use no cubic estimate. The
+extremal examples and the profiles use the grouped estimate and
+conjugate-pair theorem of \cite{SLR}. The identification of the
+positive support is proved directly. We rely on \cite{Nil} for
+its tensor law and on \cite{Yang} for the bound involving $\EI$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BRT} S. Beigi, R. Rubboli and M. Tomamichel,
+\emph{Additivity of quantum relative entropies as a single-copy
+criterion}, \href{https://arxiv.org/abs/2507.05696}{arXiv:2507.05696}.
+\bibitem{CKR} M. Christandl, R. K\"onig and R. Renner,
+\emph{Post-selection technique for quantum channels with applications
+to quantum cryptography}, \href{https://arxiv.org/abs/0809.3019}{arXiv:0809.3019}.
+\bibitem{Datta} N. Datta, \emph{Max-relative entropy of entanglement,
+alias log robustness}, \href{https://arxiv.org/abs/0807.2536}{arXiv:0807.2536}.
+\bibitem{FFF} K. Fang, H. Fawzi and O. Fawzi,
+\emph{Efficient approximation of regularized relative entropies
+and applications}, \href{https://arxiv.org/abs/2502.15659}{arXiv:2502.15659}.
+\bibitem{LR} L. Lami and B. Regula,
+\emph{Distillable entanglement under dually non-entangling operations},
+\href{https://arxiv.org/abs/2307.11008}{arXiv:2307.11008}.
+\bibitem{MRS} G. Mazzola, R. Renner and D. Sutter, \emph{Replica
+entanglement equals entanglement cost},
+\href{https://arxiv.org/abs/2612.25104}{arXiv:2612.25104}.
+\bibitem{MSR} G. Mazzola, D. Sutter and R. Renner,
+\emph{Robust generalized quantum Stein's lemma},
+\href{https://arxiv.org/abs/2605.16500}{arXiv:2605.16500}.
+\bibitem{Nil} W. Nilsson, \emph{Two tests at a time. Sharp repetition
+bounds for separable quantum inputs},
+\href{https://certxiv.org/abs/certxiv:2612.00141v2}{certXiv:2612.00141v2}.
+\bibitem{Piani} M. Piani,
+\emph{Relative entropy of entanglement and restricted measurements},
+\href{https://arxiv.org/abs/0904.2705}{arXiv:0904.2705}.
+\bibitem{SLR} S. Sen, L. Lami and R. Rubboli,
+\emph{The regularised relative entropy of entanglement is not additive},
+version 1, \href{https://doi.org/10.5281/zenodo.25251362}{doi:10.5281/zenodo.25251362}.
+\bibitem{Yang} D. Yang, \emph{Conditional entanglement of mutual
+information is dimension-independent faithful},
+\href{https://arxiv.org/abs/2612.41308}{arXiv:2612.41308}.
+\end{thebibliography}
+\endgroup
+\end{document}

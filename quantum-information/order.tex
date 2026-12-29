@@ -1,0 +1,1299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={How entanglement orders quantum channels},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries How entanglement orders quantum channels\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We characterize the post-processing order on quantum channels
+by the behavior of a single entanglement measure when a channel
+acts on only part of one laboratory. Either geometric entanglement
+or entanglement of formation suffices, with polynomial bounds
+on both memory dimensions. For formation one may even require
+positive definite inputs fixed by partial transpose and with
+arbitrarily small mutual information. This answers a question
+on detecting failures of CP divisibility,
+including noninvertible evolutions. The finite geometric test
+combines known results on premeasurement and channel comparison.
+For formation we give a qubit encoding of guessing probabilities.
+A different construction realizes these probabilities as
+normalized formation deficits on large systems. It yields sharp
+comparison coefficients and exact limiting laws for dephasing
+and discarding local registers.
+\end{abstract}
+
+\section{Testing channel order by entanglement}\label{orderstart}
+A question of Ko{\l}ody\'nski, Rana and Streltsov
+\cite[p.~5]{KRS} asks whether entanglement can witness failure
+of CP divisibility for all evolutions, including noninvertible
+ones beyond qubits. We give an affirmative answer in their
+tripartite setting. There are two conclusions about
+the size and nature of the probes.
+
+\begin{itemize}
+\item Fixed finite memories suffice. Either geometric
+entanglement or entanglement of formation alone is complete.
+The required dimensions have polynomial bounds independent of
+how small the failure is. For formation even positive definite
+inputs fixed by the partial transpose on Bob suffice, at an
+arbitrarily small positive input information budget.
+\item With growing memories the increase of formation under
+these symmetry and budget constraints can grow like the
+logarithm of the dimension for each fixed positive budget. The same
+construction gives sharp quantitative comparisons between
+channels.
+\end{itemize}
+
+\paragraph{Conventions.}
+All systems are finite dimensional over the complex numbers.
+Channels are completely positive trace preserving maps. An evolution
+is CP divisible if every later channel is a channel applied after
+each earlier one. We use natural logarithms, von Neumann entropy
+$S(\rho)=-\Tr\rho\log\rho$, binary entropy $H_2(x)=-x\log x-(1-x)\log(1-x)$,
+quantum relative entropy $D(\rho\|\sigma)=\Tr\rho(\log\rho-\log\sigma)$
+on nested supports and mutual information
+$I(X:Y)=S(X)+S(Y)-S(XY)$. Write $\|\cdot\|_1$ for trace norm,
+$\|\cdot\|_2$ for Hilbert--Schmidt norm and $\|\cdot\|_\infty$
+for operator norm. We use $\Gamma$ for partial transpose on Bob
+in the chosen bases. PPT means positive under this operation.
+The Schmidt rank of a pure state is the rank of either marginal.
+Entanglement of formation $E_{\rm F}$ is the least average
+entropy of a marginal over pure-state decompositions.
+
+Here $K$ is the system undergoing evolution. Alice holds $K$
+and an idle memory $A$, while Bob holds an idle memory $B$.
+We measure entanglement across the two laboratories. For a
+channel $\mathcal N:K\to L$, take an isometric implementation
+$K\to L F$ and write $\mathcal M:K\to F$ for its complement.
+Let $f_{\mathcal N}(\omega)$ denote the entanglement of formation
+on $LA:B$ after applying $\mathcal N$ to $K$ in $\omega$.
+The test for $\mathcal N_2$ to be a post-processing of
+$\mathcal N_1$ is
+\[
+  f_{\mathcal N_2}(\omega)\le f_{\mathcal N_1}(\omega)
+               \quad\text{for every allowed probe }\omega .
+\]
+An auxiliary memory on Alice is important. For example, two
+different projective measurements need not simulate each other
+although each destroys all entanglement between $K$ and $B$.
+
+\subsection{The finite test}\label{ftests}
+For an ensemble $(p_i,\sigma_i^{KE})_{i=1}^q$ let
+$\eta_i=(\mathcal M\otimes{\rm id}_E)(\sigma_i)$. Write
+\[
+ P_{\rm g}(p,\eta)=\max_{\substack{D_i\ge0\\\sum D_i=I}}
+                  \sum_i p_i\Tr D_i\eta_i .
+\]
+This is the best probability of identifying the label using
+the environment of the device and a reference. The comparison
+of channels by such guessing problems is established theory
+\cite{BD,Bus,Jen}. In particular, if $\mathcal N_2$ is not a
+post-processing of $\mathcal N_1$, there is an ensemble with
+$\dim E=b=\dim F_1$, $q=b^2$, for which the probability using
+$\mathcal M_1$ is strictly \emph{larger} than that using
+$\mathcal M_2$. We include a proof independent of the present
+subsection in the proof of Theorem~\ref{order}, at \eqref{weyl}.
+The reversed direction comes from passing to the complements.
+
+Write $E_{\rm G}$ for the convex roof of one minus the largest
+Schmidt probability, the linear geometric measure \cite{Geo}.
+It is monotone under local operations by the concavity of
+$1-\lambda_{\max}$ on the other marginal for pure inputs,
+followed by taking the convex roof. The same argument applies
+to formation with entropy in place of $1-\lambda_{\max}$.
+
+\begin{thm}[Finite memories]\label{fixed}
+Let $k=\dim K$ and $b=\dim F_1$. For either $E_{\rm G}$ or
+$E_{\rm F}$, $\mathcal N_2$ is a post-processing of
+$\mathcal N_1$ if and only if the entanglement after the second
+channel is at most that after the first on every input with
+the following bounds on idle dimensions:
+\[
+\begin{array}{c|cc}
+ &\dim A&\dim B\\ \hline
+ E_{\rm G} & k b^3 & b^2\\
+ E_{\rm F} & 4 k b^3 & 2b^2 .
+\end{array}
+\]
+One may always use $b\le k\dim L_1$ by choosing a minimal
+dilation. No PPT restriction is imposed in this finite test.
+\end{thm}
+
+\begin{proof}[Geometric test]
+Purify each $\sigma_i$ by $\phi_i$ on $KRE$ using
+$\dim R=k\dim E$. Prepare
+\[
+  \sum_i\sqrt{p_i}\,|i\rangle_C\,|\phi_i\rangle_{KRE}\,|i\rangle_B
+\]
+and trace out $E$. Alice keeps $K$ and $A=CR$. After a channel
+on $K$ the purifying system is $FE$. Rank-one measurements there
+give all pure ensembles. In Schmidt coordinates on the support,
+the transposes of the effects are the respective ensemble terms
+conjugated by the inverse square root of the output. Complete
+off the support by arbitrary rank-one effects.
+Conditional on any outcome, Bob is diagonal with the posterior
+label probabilities, since tracing Alice removes coherences
+between distinct $C$ values. Thus
+\begin{equation}\label{geomidentity}
+  E_{\rm G}(\text{output})=1-P_{\rm g}(p,\eta).
+\end{equation}
+Indeed averaging the largest posterior gives the optimal decision
+for that measurement, and any measurement can be refined to
+rank one with the same decision. Take the separating ensemble
+above. The reverse implication uses local monotonicity. This identity is Coles' premeasurement theorem
+\cite[Theorem~2(ii), Eq.~(15)]{Coles}, here with $C$ the
+measured label, $B$ the apparatus and $FE$ the outside system.
+Thus this first answer follows by combining existing results.
+Related links between discrimination and geometric coherence appear in
+\cite{Coher,Coher2}.
+\end{proof}
+
+
+\paragraph{From a maximum posterior to Shannon entropy.}
+A direct substitution of entropy in this argument gives minimum
+conditional entropy after measurement, which need not order
+channels as the largest posterior does. A qubit in the purifying
+system allows a different encoding. It turns the desired guessing
+probability into the leading nonconstant term of formation.
+
+\begin{proof}[Formation test in Theorem~\ref{fixed}]
+Take the same ensemble and put $\bar\sigma=\sum_i p_i\sigma_i$.
+Index $q$ axes in the real plane by $j=1,\ldots,q$, with angles
+$\theta_j=\pi j/q$ and unit vectors $a_j$. Put
+$\Gamma_j=\cos\theta_j\,X+\sin\theta_j\,Y$ for the Pauli
+matrices on a qubit $Q$. For $0\le t\le1$ let $B$ be the
+uniform classical pair $(j,z)$ with $z=\pm1$ and conditional
+state on $KEQ$
+\begin{equation}\label{axissignals}
+ \frac12\Big[\bar\sigma\otimes I
+     +z\big((1-t)\bar\sigma+t p_j\sigma_j\big)\otimes\Gamma_j\Big].
+\end{equation}
+Positivity follows from $0\le p_j\sigma_j\le\bar\sigma$.
+Purify $BKEQ$ by Alice's memory $A$, which needs dimension
+at most $4qk\dim E$. Trace out $EQ$. This specifies a probe
+independent of $\mathcal N$.
+
+After $\mathcal N$, the Bob and purifying marginal on $BFEQ$
+is classical on $B$ with $\sigma_j$ replaced by $\eta_j$.
+Thus by the ensemble argument, or Koashi--Winter \cite{KW},
+formation is $\log(2q)$ minus the largest obtainable mutual
+information between $B$ and a measurement outcome on $FEQ$.
+Refinement to rank one cannot lower this information.
+
+Set $\bar\eta=\sum p_i\eta_i$ and for a measurement effect $T$
+on $FEQ$ let $w=\Tr T(\bar\eta\otimes I)/2$ be its probability.
+Ignore zero weights. Define
+\[
+  x_j(t)=
+  \frac{\Tr T\big(((1-t)\bar\eta+t p_j\eta_j)\otimes
+              \Gamma_j\big)}{2w},\qquad
+  v_j=\frac{\Tr T(p_j\eta_j\otimes I)}{2w}.
+\]
+The conditional probability of $(j,z)$ is
+$(1+zx_j(t))/(2q)$. Thus the information equals the average,
+with weights $w$, of
+\[
+  R_t(T)=\frac1q\sum_j h(x_j(t)),\qquad
+  h(x)=\log 2-H_2((1+x)/2).
+\]
+Here $x_j(0)=r\cdot a_j$ for some $|r|\le1$ by the Bloch
+disk representation of the conditional qubit functional.
+Moreover
+\begin{equation}\label{axisbound}
+ |x_j(t)|\le(1-t)|r\cdot a_j|+t v_j,\qquad
+ |x_j(t)-x_j(0)|\le2t .
+\end{equation}
+
+The maximum of $R_0$ is
+$C_q=q^{-1}\sum_j h(a_1\cdot a_j)$, attained precisely at
+$r=\pm a_i$. Indeed
+$h(x)=\sum_{n\ge1}x^{2n}/(2n(2n-1))$ on $[-1,1]$.
+For each power, averaging $\cos^{2n}$ over the axes retains
+only frequencies divisible by $2q$, all with nonnegative
+coefficients. The frequency $2q$ occurs already at $n=q$.
+Moving inside the disk strictly decreases the maximum.
+
+Choose $i$ giving the nearest axis to $r$, breaking ties
+arbitrarily. We claim uniformly over effects and channels
+\begin{equation}\label{axisloss}
+ R_t(T)\le C_q-\frac{t\log(1/t)}{2q}(1-v_i)+O_q(t).
+\end{equation}
+Away from fixed neighborhoods of the maximizers there is a
+strict gap at zero, so this follows from uniform continuity
+for small $t$. Near a maximizer change sign if necessary so
+$r\cdot a_i=1-\delta$ with $\delta$ small. The sum of the terms
+$j\ne i$ is bounded above by its value at $a_i$ and $t=0$ plus
+$O_q(\delta+t)$. Indeed these terms have bounded derivatives
+to order two near that axis, their sum at $t=0$ has zero
+tangential derivative by reflection symmetry, and
+$|r-a_i|^2\le2\delta$. Use \eqref{axisbound} for the change in
+$t$. For the matched term the loss is at least
+\[
+  H_2\big(((1-t)\delta+t(1-v_i))/2\big).
+\]
+Shrink the neighborhood and then the $t$ range so the derivative
+of $H_2$ throughout this interval absorbs the entire constant
+times $\delta$ from the other terms. This is possible since
+$H_2'(x)\to+\infty$ as $x\downarrow0$, while the other derivative
+bounds are fixed on the original neighborhood. What remains is
+at least $H_2(t(1-v_i)/2)$, proving \eqref{axisloss}.
+
+Grouping $\Tr_Q T/2$ by the chosen index gives a measurement
+on $FE$, assigning zero-weight effects arbitrarily. Consequently the average of $v_i$ is at most
+$P_{\rm g}(p,\eta)$. Conversely take an optimal guessing
+measurement and, on guess $i$, measure $Q$ along $a_i$. For
+every resulting effect $r=\pm a_i$, $|x_i(t)|=1-t(1-v_i)$
+and the other terms change by $O_q(t)$. Thus \eqref{axisloss}
+is attained up to $O_q(t)$ since
+$H_2(tu/2)=tu\log(1/t)/2+O(t)$ uniformly on $0\le u\le1$.
+We have proved
+\[
+  f_{\mathcal N}=\log(2q)-C_q+
+    \frac{t\log(1/t)}{2q}\big(1-P_{\rm g}(p,\eta)\big)+O_q(t).
+\]
+For the separating ensemble the second formation therefore
+exceeds the first for sufficiently small positive $t$. The
+required precision may depend on the pair, but the memory
+dimensions do not. This proves the remaining test.
+\end{proof}
+
+\begin{cor}\label{acc}
+Let $\mathcal M_1,\mathcal M_2$ be any channels with common input,
+the first with output dimension $b$. Then $\mathcal M_1$ is a
+post-processing of $\mathcal M_2$ precisely when it never gives
+larger accessible Shannon information about a uniform signal
+label, allowing an idle reference. It suffices to test $2b^2$
+equiprobable signals with reference dimension $2b$.
+\end{cor}
+\begin{proof}
+Post-processing pulls measurements back. Otherwise the separating
+ensemble for the guessing comparison, with the qubit modulation
+\eqref{axissignals}, gives strictly more accessible information
+after $\mathcal M_1$ for small $t>0$. This comparison concerns
+the best classical information obtained by measuring the output.
+For earlier links between formation, environmental accessible
+information and time evolution see \cite{Fanchini}.
+\end{proof}
+
+
+\subsection{Finite probes fixed by partial transpose}\label{liftsect}
+The preceding formation test can be restricted further. We use
+a symmetric control subspace as in \cite{SP,PaVe}. The point of
+the following two antisymmetric coordinates is to preserve all
+strict formation comparisons, even when the gap is small.
+
+\begin{thm}\label{ptfinite}
+For any $u>0$ the formation test in Theorem~\ref{fixed} remains
+complete when restricted to positive definite probes satisfying
+$\omega^\Gamma=\omega$ and $I(KA:B)_\omega\le u$, with idle
+dimensions at most $16 k b^3$ for Alice and $16 b^2$ for Bob.
+Here $\Gamma$ denotes transpose on Bob in fixed coordinates,
+and $I$ denotes quantum mutual information. The bounds on
+dimension are independent of $u$.
+\end{thm}
+
+\begin{proof}
+Write the original polygon probe as $U\rho^\circ U^\dagger$,
+where $\rho^\circ$ is on $KA$ and $U:A\to AB$ is an isometry,
+acting trivially on $K$. Indeed, to purify \eqref{axissignals}
+and its uniform label, keep one copy of the label in $A$
+together with a purification of its conditional state. The map
+$U$ copies that label into $B$. Tracing $EQ$ before or after
+this copying gives the asserted representation with the
+dimensions already stated. It is preserved by every channel
+on $K$.
+
+Take four-dimensional controls $C,D$ on Alice and Bob respectively.
+Set $b_{ij}=(|ij\rangle-|ji\rangle)/\sqrt2$ and let $P_s$
+be the projection onto the symmetric control subspace. For a
+fixed $0<\alpha\le1$ let
+\[
+ \tau=\left(\alpha P_s/10+(1-\alpha)|00\rangle\langle00|\right)
+               \otimes\pi_{KAB}
+\]
+where $\pi$ is white noise. This state is separable since
+$P_s/10$ is the average of two identical Haar pure states
+tensored together, by the second moment or unitary invariance.
+Also $\tau^\Gamma$ is positive definite since twice $P_s$ is
+identity plus swap and the transposed swap is positive.
+For small $\varepsilon>0$ define
+\[
+ V_\varepsilon\chi=|01\rangle_{CD}|0\rangle_B\chi
+       +\varepsilon b_{23}\, U\chi,\qquad
+ \omega=\frac{\tau+\varepsilon V_\varepsilon\rho^\circ
+                       V_\varepsilon^\dagger}
+                  {1+\varepsilon(1+\varepsilon^2)}.
+\]
+Write $\lambda=\varepsilon/(1+\varepsilon(1+\varepsilon^2))$,
+$T=\log(1/\varepsilon^2)$ and $\rho=U\rho^\circ U^\dagger$.
+For every fixed channel we claim
+\begin{equation}\label{liftpt}
+ f_{\mathcal N}(\omega)=\lambda\varepsilon^2
+  \left[T+1+\log 2+f_{\mathcal N}(\rho)+o(1)\right].
+\end{equation}
+For the upper bound apply $V_\varepsilon$ to a pure ensemble
+of the channel output on $\rho^\circ$ which becomes optimal
+under $U$. Such ensembles correspond bijectively by the support
+of the isometry. The two terms of $V_\varepsilon$ are in
+orthogonal local sectors on both sides. For normalized $\chi$,
+their unnormalized entropy contribution, including the squared
+norm, is
+\[
+  (1+\varepsilon^2)H_2\big(\varepsilon^2/(1+\varepsilon^2)\big)
+      +\varepsilon^2(\log 2+E_{\rm pure}(U\chi)).
+\]
+Here $E_{\rm pure}$ is the entropy of the Schmidt probabilities.
+The first term is $\varepsilon^2(T+1+o(1))$. The other component
+of the mixture is separable, proving the upper bound.
+
+\paragraph{A lower bound on all decompositions.}
+Let $u_0$ be a normalized vector in the support of the channel
+output on $\omega$. Set
+$\chi=\sqrt2(\langle b_{01}|\otimes\langle 0|_B)u_0$,
+$w=\|\chi\|^2\le2$. The support lies in the sum of the
+control-symmetric subspace and the image of $V_\varepsilon$,
+using the new system in place of $K$. Its antisymmetric
+coordinates satisfy
+\[
+ \langle b_{01}|u_0\rangle=|0\rangle_B\chi/\sqrt2,\qquad
+ \langle b_{23}|u_0\rangle=\varepsilon U\chi,\qquad
+ \langle b_{ij}|u_0\rangle=0\quad(i<2\le j).
+\]
+We show uniformly on such vectors with $w>0$ that
+\begin{equation}\label{lowerpt}
+  E_{\rm pure}(u_0)\ge\varepsilon^2w
+  [T+1+\log 2+E_{\rm pure}(U\chi/\sqrt w)-o(1)] .
+\end{equation}
+Otherwise take a sequence violating the bracket by a fixed
+positive amount. Write $u_0=v+r$ with $v$ its leading product
+Schmidt term and $s=\|r\|^2$. Then
+$s\le-\log(1-s)\le E_{\rm pure}(u_0)\le C\varepsilon^2 w T$
+since Bob has fixed dimension. Hence $\log(1/s)\ge T/2$
+eventually, and $E_{\rm pure}(u_0)\ge s\log(1/s)$ gives
+$s=O(\varepsilon^2 w)$. The zero-tail case is also excluded
+by the minor estimate below.
+
+Write $v=(\sum_i |i\rangle x_i)\otimes(\sum_j |j\rangle y_j)$
+and $D_{ij}=x_i\otimes y_j-x_j\otimes y_i$.
+The product structure gives
+\[
+ \|D_{01}\|\,\|D_{23}\|
+ \le 2(\|D_{02}\|\|D_{13}\|+\|D_{03}\|\|D_{12}\|).
+\]
+Indeed on the two copies of the residual spaces put
+$\mathcal S=(I+F_A)(I+F_B)/4$ for the swaps of like factors.
+Then $\|\mathcal S(U_1\otimes U_2)\|\ge
+\|U_1\|\|U_2\|/2$. In the squared norm the three extra
+terms are pairings of positive reduced operators or a squared
+inner product. The scalar two-row minor identity gives
+\[
+  \mathcal S(D_{01}\otimes D_{23})=
+       \mathcal S(D_{02}\otimes D_{13}-D_{03}\otimes D_{12}).
+\]
+In fact contract both minors by the same product functional
+$p\otimes q$ and use that the squares $p\otimes p$ and
+$q\otimes q$ span the two symmetric squares. The triangle
+inequality proves the estimate.
+
+Here $\|D_{01}\|\ge\sqrt w-\sqrt{2s}$, and all four mixed
+minors are bounded by $\sqrt{2s}$ from the support constraints.
+Thus $\|\langle b_{23}|v\rangle\|=O(\varepsilon^2\sqrt w)$.
+Also $w\le1+O(\varepsilon)$ because a product of norm at most
+one has squared overlap at most $1/2$ with the $b_{01}$
+projection. This follows by reducing to the two controls,
+then decomposing their product state into pure products.
+Consequently $z=s/(\varepsilon^2w)$ lies between
+$1-O(\varepsilon)$ and a constant. Splitting off the first
+Schmidt probability now gives
+\[
+ \frac{E_{\rm pure}(u_0)}{\varepsilon^2w}=
+ z[T-\log w+1-\log z+E_{\rm pure}(r/\sqrt s)]
+                         +O(\varepsilon^2 w).
+\]
+Since $-\log w\ge-O(\varepsilon)$ and $zT\ge T-o(1)$,
+a violation requires $z\to1$. But the $b_{23}$ coordinate then
+forces $r/\sqrt s$ to approach $b_{23} U\chi/\sqrt w$ in norm,
+since its projection differs by $o(1)$ from a unit vector.
+Entropy continuity in fixed dimension contradicts the violation.
+This proves \eqref{lowerpt} even for arbitrarily small $w$.
+
+In any pure ensemble the corresponding unnormalized $\chi$
+projectors, averaged with the ensemble probabilities, sum to
+$\lambda$ times the channel output on $\rho^\circ$.
+This follows by applying the $01$ contraction, which kills
+the filler. Thus the weights $w$ average to $\lambda$ and the
+normalized images under $U$ give an ensemble of the original
+output with weights rescaled by $w/\lambda$. Averaging
+\eqref{lowerpt}, with zero contribution at $w=0$, proves
+\eqref{liftpt}.
+
+\paragraph{Exact symmetry.}
+The transpose $\omega^\Gamma$ is $O(\varepsilon^2)$ in
+operator norm from the full-rank separable state
+\[
+  \nu=\big(\tau^\Gamma+\varepsilon V_0\rho^\circ V_0^\dagger
+       \big)/(1+\varepsilon)
+\]
+since the leading product part is fixed by transposition.
+For fixed $\alpha>0$ the least eigenvalue of $\nu$ stays
+bounded away from zero. Thus $\omega^\Gamma>0$ and
+$(\omega^\Gamma)^{1/2}\nu^{-1/2}=I+O(\varepsilon^2)$ by
+smoothness of the positive square root. Apply this last
+operator to a pure product ensemble of $\nu$, absorbing the
+squared norms into its weights. Every normalized output vector
+is within $O(\varepsilon^2)$ of a product, hence has Schmidt
+tail $O(\varepsilon^4)$. Its entropy is $O(\varepsilon^4 T)$.
+By local monotonicity this bounds $f_{\mathcal N}(\omega^\Gamma)$
+for every channel.
+
+Use the conjugate flags of \cite[Lemma III.1]{HLLM} on Bob.
+With $|\pm i\rangle=(|0\rangle\pm i|1\rangle)/\sqrt2$ put
+\[
+ \Xi=\tfrac12\omega\otimes|{+i}\rangle\langle{+i}|
+      +\tfrac12\omega^\Gamma\otimes|{-i}\rangle\langle{-i}|.
+\]
+Transposition swaps the terms. Bob reads an orthogonal flag,
+so by convexity and monotonicity on average, formation averages
+exactly. Consequently
+\[
+ f_{\mathcal N_2}(\Xi)-f_{\mathcal N_1}(\Xi)
+ =\tfrac12\varepsilon^3
+   [f_{\mathcal N_2}(\rho)-f_{\mathcal N_1}(\rho)+o(1)] .
+\]
+At $\varepsilon=0$, sending $\alpha$ to zero gives a product
+state across the two laboratories. For prescribed $u>0$ first
+fix $\alpha>0$ sufficiently small, then take $\varepsilon>0$
+small enough to have information strictly below $u$ and preserve
+the strict increase. An arbitrarily small further white
+admixture makes the invariant input positive definite, retaining
+both strict inequalities by continuity. For formation this
+continuity follows by using close purifications and the same
+ensemble measurement in both directions, as detailed in
+the proof of Theorem~\ref{transfer}. The controls multiply
+Alice's idle dimension by four and Bob's by eight. This proves
+the stated bounds.
+\end{proof}
+
+
+\section{Probes with a logarithmic entanglement increase}\label{shield}
+We describe the two families of unitaries used below.
+On each side take data dimension $d$ and auxiliary dimension
+$s$. For $q$ fixed labels, use $q$ binary words $c_i$ of length
+$L=\lceil 96\log_2\log m\rceil$ with distances at least $L/4$.
+Two independent words violate this with probability at most
+$e^{-L/8}$ and a union bound suffices. Put $s=2^L$ and take
+$d$ of order $m/s$, with the constant specified below. We use
+the phased swap from the theory of private states
+\cite[Eq.~(10)]{HPHH}, \cite[Eq.~(9)]{CH}.
+On one auxiliary qubit pair let
+\[
+ F=\sum_{a,b=0}^1(-1)^{ab}|ab\rangle\langle ba|,
+ \qquad V_i=\bigotimes_{\nu=1}^L F^{(c_i)_\nu}.
+\]
+Thus $F$ is a Hermitian unitary and $F^\Gamma$ is supported on
+the equal-index plane and has norm $\sqrt2$. For
+$r_{ij}=|c_i-c_j|$ (Hamming distance) the partial transpose of
+$V_i V_j^\dagger$ is supported on a diagonal projection $T_{ij}$
+of rank fraction $2^{-r_{ij}}$ and has norm $2^{r_{ij}/2}$.
+The projection is the tensor product of equal-index projections
+at differing positions and identities elsewhere.
+
+\paragraph{The data unitaries.}
+There exist unitaries $U_i$ on $\C^d\otimes\C^d$ such that,
+for all $i\ne j$ and $U=U_iU_j^\dagger$,
+\begin{equation}\label{randomU}
+ \|U^\Gamma\|_\infty\le C,\qquad
+ \sup_{\operatorname{SR}(v),\operatorname{SR}(w)\le J}
+ |\langle v,U w\rangle|\le\delta,\qquad
+ \delta=(s(\log m)^3)^{-1},\quad J=\lfloor d\delta^2/(\log m)^3\rfloor .
+\end{equation}
+The supremum is over unit vectors, with Schmidt rank on the
+two data factors. In particular $\log J=\log m-O(\log\log m)$.
+
+To prove this choose independent Haar unitaries.
+Each relative unitary is Haar in dimension $N=d^2$. For every
+fixed matrix $B$ of Hilbert--Schmidt norm one,
+\[
+ \Pr\{|\Tr B^\dagger U|>t\}\le4e^{-cNt^2}.
+\]
+For a direct proof use the polar decomposition of a square complex
+Gaussian matrix $G$ of independent entries of variance $1/N$.
+Conditional expectation given its Haar polar unitary equals $aU$,
+by unitary invariance, with $a=\E\Tr|G|/N\ge c>0$.
+Indeed $\|G\|_2^2\ge N/2$ and $\|G\|_\infty\le C$ together with
+probability tending to one, by the scalar exponential tail and
+a $1/4$-net on both unit spheres for the operator norm. On this
+event $\Tr|G|\ge N/(2C)$. Apply conditional Jensen to the
+exponential moments of real and imaginary parts and then use the
+Gaussian tail estimate. For $U^\Gamma$ a matrix element between
+fixed unit vectors also has this form since partial transpose is
+a Hilbert--Schmidt isometry. The same two-net argument with
+threshold a sufficiently large constant proves the first assertion.
+For the second use nets of radius $\delta/4$ on the two rank-$J$
+sets. They have log size $O(dJ\log(C/\delta))$ by
+\cite[Lemma III.7]{HLW}. The union bound at threshold $\delta/2$
+has exponent $-c d^2\delta^2$, which absorbs both nets and
+the $q^2$ choices. Approximation costs at most $\delta/2$.
+
+Put $W_i=U_i\otimes V_i$. For unit vectors $v,w$ of Schmidt
+rank at most $J$ on these combined systems, $i\ne j$,
+\[
+  |\langle v,W_iW_j^\dagger w\rangle|\le s\delta .
+\]
+Indeed each data slice in fixed auxiliary coordinates has
+Schmidt rank at most $J$ by local contraction. Apply
+\eqref{randomU} to the slices and bound the matrix of absolute
+entries of $V_i V_j^\dagger$ by its Hilbert--Schmidt norm $s$,
+using the lists of lengths of the slices as test vectors.
+
+
+\subsection{Larger probes and logarithmic gaps}
+For growing memories we can realize the whole guessing experiment
+as the leading term of formation, uniformly in the chosen channel.
+
+\begin{thm}[From guessing to formation]\label{transfer}
+Fix any finite ensemble $(p_i,\sigma_i^{KE})_{i=1}^q$. There
+are square states $\omega_m$ with $\omega_m^\Gamma=\omega_m$,
+with $K$ on Alice and
+$I(KA:B)_{\omega_m}=O(1)$, such that
+\begin{equation}\label{guessing}
+ f_{\mathcal N}(\omega_m)=
+ \big[1-P_{\rm g}\big(p,((\mathcal M\otimes{\rm id}_E)
+              \sigma_i)_i\big)\big]\log m+O(\log\log m).
+\end{equation}
+The same states and error work simultaneously for all channels
+on $K$, independently of their output sizes. The constants can
+be chosen using just the dimensions and the number of labels.
+Take $m$ divisible by $\dim K$.
+\end{thm}
+\begin{proof}
+Purify each $\sigma_i$ by $\phi_i$ on $KRE$ using a common
+$R$ of dimension $\dim K\dim E$. Let $H$ be the two data and
+two auxiliary systems of Section~\ref{shield}, dimension
+$D=d^2s^2$. We use $q$ codewords, $L=\lceil96\log_2\log m\rceil$,
+$s=2^L$, $d=\lfloor m/(q\,\dim(KR)\,s)\rfloor$. Use
+\eqref{randomU} with $\delta=1/(s(\log m)^3)$ and the same
+formula for $J$. Then $\log J=\log m-O(\log\log m)$.
+Write $W_i=U_i\otimes V_i$ acting on $H$. For a copy $H'$ of
+$H$, let $\Phi_D$ be the normalized maximally entangled vector.
+First form the pure state
+\[
+  \sum_i\sqrt{p_i}\,|i\rangle_C\,|\phi_i\rangle_{KRE}
+           (W_i\otimes I_{H'})|\Phi_D\rangle_{HH'}.
+\]
+Trace out $EH'$ to obtain $\tau$. Alice has $CKR$ and her half
+of $H$, and Bob has the other half. We can embed locally into
+the claimed square, leaving $K$ untouched.
+
+\paragraph{Ensembles.}
+After acting by the isometry of $\mathcal N$, an environment
+purifying the output is $FEH'$. Rank-one measurements there give
+all its pure ensembles. Indeed in Schmidt coordinates the
+transposes of the measurement effects on the support are the
+ensemble terms conjugated by the inverse square root of the
+output. Complete off that support arbitrarily by rank-one
+effects. This is the usual ensemble argument in \cite{KW}.
+It suffices throughout to take finite measurements, by compactness
+and the finite-dimensional convex hull theorem.
+
+Write $\eta_i=(\mathcal M\otimes{\rm id}_E)\sigma_i$. For the
+upper bound measure $FE$ to guess $i$ optimally, refining to
+rank one with the same decision. For guess $j$ measure $H'$ in
+the conjugate of the basis $W_j^\dagger|a,b\rangle$ for a product
+basis $|a,b\rangle$ on $H$. For each combined outcome the branch
+with correct guess yields a fixed pure Bob vector. The contributions
+to Bob add positively since tracing Alice removes $C$ coherences.
+Hence the average largest eigenvalue of the conditional Bob states
+is at least $P_{\rm g}(p,\eta)$. Entropy at largest eigenvalue
+$\lambda$ is at most $\log 2+(1-\lambda)\log m$, giving the
+desired upper bound for $\tau$.
+
+\paragraph{Lower bound against all joint measurements.}
+Let the rank-one effects on $FEH'$ be $|z_y\rangle\langle z_y|$
+and define maps $A_y:FE\to H$ by
+\[
+  (A_y)_{a,l}=D^{-1/2}\langle z_y|l,a\rangle,\qquad
+  \sum_y A_y^\dagger A_y=I_{FE}.
+\]
+The identity follows by summing first over $y$ and then over
+the $D$ coordinates $a$. Conditional on label $i$, the
+subnormalized state on $H$ for outcome $y$ is precisely
+$W_i A_y\eta_i A_y^\dagger W_i^\dagger$, by contraction with
+$\Phi_D$. Let $P_y$ project onto the first $J$ eigenvectors of
+the resulting total Bob state, and put
+$Q_{yi}=W_i^\dagger(I\otimes P_y)W_i$.
+
+Every vector supported on $I\otimes P_y$ has Schmidt rank at
+most $J$, so the slicing argument of Section~\ref{shield} gives
+$\|Q_{yi}Q_{yj}\|_\infty\le s\delta$ for $i\ne j$. Thus
+\[
+  \sum_i Q_{yi}\le c_m I,\qquad c_m=1+(q-1)s\delta .
+\]
+Indeed the map summing vectors from their ranges has Gram matrix
+with identity diagonal and off-diagonal norms at most $s\delta$.
+The sum of the top $J$ Bob eigenvalues, averaged over outcomes,
+is therefore
+\[
+ \sum_i p_i\Tr\Big(\eta_i\sum_y A_y^\dagger Q_{yi} A_y\Big)
+ \le c_m P_{\rm g}(p,\eta).
+\]
+The operators in parentheses, divided by $c_m$, sum to at most
+identity and can be completed to a measurement. Each remaining
+normalized probability is at most $1/J$, giving average entropy
+at least $(1-c_m P_{\rm g}(p,\eta))\log J$.
+
+\paragraph{PPT correction.}
+The $(i,j)$ block of $D\tau$ is
+$\sqrt{p_i p_j}\Tr_E|\phi_i\rangle\langle\phi_j|\otimes
+ W_i W_j^\dagger$. The first factor has norm at most one by
+Cauchy--Schwarz on the $E$ slices. The diagonal blocks are
+products across the laboratories. For each pair $i<j$ add to
+both diagonal blocks of $D\tau$ the operator
+\[
+  C\,2^{r_{ij}/2} I_{KR}\otimes I_{\rm data}\otimes T_{ij}.
+\]
+Each transposed off-diagonal block is supported inside the
+indicated auxiliary projection on both sides, with norm at most
+the displayed scalar by \eqref{randomU}. Thus each repaired
+two-sector off-diagonal part has positive partial transpose
+as a sum with its correction, by the two-by-two block
+inequality, for either sign of the off-diagonal part.
+The added operators are diagonal in product bases and their
+total trace divided by $D$ is $O(2^{-L/8})$ since $q$ and
+$\dim(KR)$ are fixed. After normalization we have
+$\omega_m=(1-\epsilon)\tau+\epsilon\zeta$ for a separable
+$\zeta$ and $\epsilon=O(2^{-L/8})=O((\log m)^{-12})$.
+Before padding, $\tau$ is unitarily equivalent to a state on
+$CKR$ tensored with white noise on $H$. Its entropy is at least
+$\log D$. Relative entropy to white before padding is therefore
+at most $\log(q\,\dim(KR))$. Convexity, with extra cost bounded
+by $2\epsilon\log m$, gives the mutual information bound.
+
+We obtain the promised symmetry $\omega_m^\Gamma=\omega_m$. Write $X$ for
+the off-diagonal part of $D\tau$ and $B_0$ for the correction.
+Replace $B_0$ by $B_0+X^\Gamma$, which is positive with the
+same trace by the pairwise argument. The new correction need
+not be separable. Either choice preserves \eqref{guessing}.
+To see this directly, purify the mixture with orthogonal flags
+on an enlarged environment. Its purification is within trace
+distance $\sqrt\epsilon$ of the embedded purification of $\tau$.
+After the same channel isometry and rank-one measurement on the
+two environments, the classical outcome and Bob states have
+trace distance $t\le\sqrt\epsilon$. Their average conditional
+entropies differ by at most
+\[
+ t\log m+(1+t)H_2(t/(1+t)).
+\]
+Indeed add the negative or positive part of their difference
+to the respective states to get the same operator of trace
+$1+t$. Conditional entropy given a classical outcome lies in
+$[0,\log m]$, and mixing raises the average by between zero
+and the mixing entropy, by the entropy of mixing in each block
+and concavity of $H_2$. Apply this to both descriptions after
+normalizing. Take a minimizing measurement on each side in
+turn. This proves \eqref{guessing} uniformly.
+\end{proof}
+
+
+
+\begin{cor}\label{tag}
+With the same conclusion one can simultaneously require
+\[
+ I(\text{Alice output}:B)=H(p)+\sum_i p_i S(\eta_i)
+                          -S\Big(\sum_i p_i\eta_i\Big)+o(1)
+\]
+uniformly for the same channels and $\eta_i$ as in the proof.
+Thus the correlation counts the remaining conditional Shannon
+entropy of a classical label with quantum side information,
+whereas the formation deficit counts the probability of guessing
+it. If $P_{\rm g}=1$, the corresponding output can be required
+to be exactly separable.
+\end{cor}
+\begin{proof}
+Append a $q$-dimensional register to Bob's part of $H$, including
+a copy in $H'$. Replace $W_i$ by $W_i\otimes Z^i$ on this space
+with $Z$ the diagonal cyclic phase. Use $D=q(ds)^2$ and insert
+identity on the new register in the corrections. All dimension
+bounds still fit and the slicing estimate is unchanged, by
+Cauchy--Schwarz on the diagonal phase coordinates. Tracing Bob
+annihilates all off-diagonal label blocks since $\Tr Z^{i-j}=0$.
+Before correction, Alice's output entropy is therefore
+$\log(ds)+H(p)+\sum_i p_i S(\eta_i)$ by purity in each branch.
+Bob is white on dimension $qds$. The environment $FEH'$ has state
+$(\sum_i p_i\eta_i)\otimes I_{H'}/D$ since Alice includes the
+label, proving the formula before correction. By revealing and
+then forgetting a binary mixture flag the correction changes
+information by at most $2\epsilon\log m+2H_2(\epsilon)$.
+Finally, perfect guessing means orthogonal environment supports
+for all positive-weight labels. Tracing the environment kills
+every off-diagonal term, including its partial transpose on Bob.
+Only the separable diagonal terms remain.
+\end{proof}
+
+
+\section{One entanglement measure detects every failure of channel order}\label{compsect}
+Fix channels $\mathcal N_i:K\to L_i$ with complements
+$\mathcal M_i:K\to F_i$. For an input $\omega$ on $KA:B$ let
+\[
+ m=\min\{\dim(KA),\dim B\},\quad \ell=\log m,\quad
+ f_i=f_{\mathcal N_i}(\omega),\quad d_i=\ell-f_i.
+\]
+We call $d_i$ a deficit relative to the initial dimensional
+maximum. It is nonnegative by local monotonicity of formation.
+Indeed, for local Kraus outcomes on a pure input, entropy
+concavity on Bob bounds the average entanglement by its initial
+value. Apply this to a minimizing ensemble and use convexity.
+We also use $z_i=1-E_{\rm G}(\text{output }i)$.
+For channels $\mathcal S,\mathcal T$ write
+$\mathcal S\le_{\rm cp}\mathcal T$ if their difference in the
+order $\mathcal T-\mathcal S$ is completely positive.
+
+\begin{thm}[Sharp comparison]\label{order}
+Put $b=\dim F_1$ and define
+\[
+ c_*=\min\{c:\mathcal M_1\le_{\rm cp}c\,\Theta\mathcal M_2
+                    \text{ for some channel }\Theta:F_2\to F_1\}.
+\]
+Then $1\le c_*\le b^2$. The smallest $c$ such that
+\[
+                 d_1\le c\,d_2+O(1)
+\]
+for all inputs is $c_*$. This stays true with error $o(\ell)$
+and even testing only square states fixed by Bob's partial
+transpose, of bounded mutual information. The same constant is
+optimal in the exact inequality $z_1\le c\,z_2$, attained on
+finite probes of the geometric size in Theorem~\ref{fixed}.
+In particular
+\begin{equation}\label{iff}
+ \mathcal N_2=\Lambda\mathcal N_1\text{ for some channel }\Lambda
+ \quad\Longleftrightarrow\quad
+ f_2\le f_1\text{ on all such tests}.
+\end{equation}
+If this order fails, a sequence of such tests satisfies
+\[
+ f_2-f_1\ge (c_*-1)b^{-2}\log m-O(\log\log m).
+\]
+Constants may depend on the fixed channels.
+\end{thm}
+
+\begin{proof}
+Use unnormalized Choi matrices
+$J_{\mathcal T}=\sum_{i,j}|i\rangle\langle j|\otimes
+\mathcal T(|i\rangle\langle j|)$. Complete positivity is their
+positive semidefiniteness, by reshaping a positive rank-one
+decomposition into Kraus operators. The minimum defining $c_*$
+is attained by compactness. Trace preservation gives the lower
+bound. For the upper bound use $\Theta$ preparing $I/b$.
+Indeed $J_{\mathcal M_1}\le b I$ by pinching in any basis of
+$F_1$ at cost $b$ and using $\Tr_{F_1}J_{\mathcal M_1}=I$.
+The pinching inequality follows by averaging the $b$ cyclic
+diagonal phase conjugations, one of which is the identity.
+
+\paragraph{Universal inequality.}
+Let $\Theta$ attain the minimum and $p=1/c_*$. Purify the
+input by $E$. Use a rank-one measurement on $F_1 E$ realizing
+a minimizing ensemble for $f_1$. To simulate it on $F_2 E$,
+first apply $\Theta$ to $F_2$. At every outcome the simulated
+subnormalized Bob state dominates $p$ times the true one.
+This uses the CP inequality on the input marginal $KBE$, with
+$BE$ untouched. In particular domination holds even with
+quantum side information.
+
+The effective effects on $F_2 E$ have rank at most the number
+$h$ of Kraus operators of $\Theta$. Thus each simulated
+conditional joint state is a mixture of at most $h$ pure states
+and each conditional Bob state has rank at most
+\[
+ \min\{\dim B,h\,\dim L_2\,\dim A\}
+ \le C m,\qquad C=\max\{1,h\,\dim L_2/\dim K\}.
+\]
+Average simulated Bob entropy is at least $f_2$ by convexity
+and the marginal entropy bound. The simulated classical and
+Bob state is a mixture of the true one with weight $p$ and a
+positive residual with weight $1-p$. In each outcome the
+residual support is inside the simulated one. Mixing entropy
+and concavity of $H_2$ on the posterior weights give
+\begin{equation}\label{mixop}
+ f_2\le p f_1+(1-p)\log(Cm)+H_2(p).
+\end{equation}
+This proves the upper inequality including the case $p=1$.
+For the geometric measure use a measurement optimal for that
+measure instead. The objective $z_i$ is the maximum sum of the
+largest eigenvalues of the subnormalized Bob states. Refining
+any measurement can only increase that sum by subadditivity
+of $\lambda_{\max}$, so arbitrary measurements are allowed.
+Domination gives $z_2\ge p z_1$ exactly.
+
+\paragraph{A sharp ensemble.}
+We include the short channel comparison argument to specify
+the normalization. It is the guessing approach to quantum
+statistical comparison \cite{BD,Bus,Jen}. We have
+\[
+ c_*=\max_{H\ge0,\ \Tr H=1}
+ \frac{\Tr H J_{\mathcal M_1}}
+ {\max_\Theta \Tr H J_{\Theta\mathcal M_2}} .
+\]
+Indeed the CP order gives one inequality. For $0<c<c_*$,
+separate $J_{\mathcal M_1}$ from the closed convex set
+$c\{J_{\Theta\mathcal M_2}\}-\{X:X\ge0\}$, closed by compactness
+of the first set. A separating functional bounded above on
+the set must be positive, so can be normalized to trace one.
+The denominators are at least $1/b$ by the white replacer,
+giving attainment.
+
+For a maximizing $H$ take $E$ a copy of $F_1$ and the $b^2$
+equiprobable signals
+\[
+ \sigma_u=(I\otimes V_u)H^{\mathsf T}(I\otimes V_u^\dagger),
+\]
+with full transpose in the Choi bases. The $V_u$ are cyclic
+shifts times phases on $E$. For any channel $\mathcal T:K\to Y$
+the guessing probability after $\mathcal T\otimes{\rm id}_E$ is
+\begin{equation}\label{weyl}
+ g_{\mathcal T}=\frac1b\max_{\Psi:Y\to E}
+                      \Tr H J_{\Psi\mathcal T}
+\end{equation}
+where $\Psi$ runs over channels. Average the measurement over
+the Weyl action, translating the outcome with the signal. Its
+effects are then conjugates of a positive seed $P$ on $YE$.
+Normalization is $\Tr_E P=I_Y/b$ by averaging shifts and phases.
+These seeds are exactly $(\Psi^*\otimes{\rm id})\Phi_b$ by the
+Choi correspondence for unital CP adjoints, with $\Phi_b$ here
+the normalized Bell projector. The success probability equals
+the overlap for the identity signal. Expanding in coordinates,
+$\Tr\Phi_b[(\mathcal S\otimes{\rm id})H^{\mathsf T}]
+ =\Tr H J_{\mathcal S}/b$, proving \eqref{weyl}.
+
+Taking $\Psi={\rm id}$ for $\mathcal M_1$ gives
+$g_{\mathcal M_1}\ge c_* g_{\mathcal M_2}$ and pulling the
+measurement back through $\Theta$ proves the reverse inequality.
+Also $g_{\mathcal M_2}\ge b^{-2}$. Theorem~\ref{transfer} gives
+$d_i/\ell\to g_{\mathcal M_i}$ on the same probes. This proves
+sharpness and the quantitative gap. Equation~\eqref{geomidentity}
+gives $z_i=g_{\mathcal M_i}$ exactly on the finite geometric
+probe, proving the exact assertion.
+
+\paragraph{Exact order.}
+By trace preservation $c_*=1$ means precisely
+$\mathcal M_1=\Theta\mathcal M_2$. Taking complements reverses
+post-processing. Indeed dilate a cascade by composing the two
+isometries and discard the environment of the second step to
+obtain the first complement. Any two complements of a channel
+simulate one another by local channels, since their Kraus
+families are isometric expansions of a common minimal one.
+This last assertion follows by factoring the same positive Choi
+matrix in the two ways and using polar decomposition, with an
+arbitrary trace-preserving completion off the isometry range.
+Apply the cascade argument to the complements as well to get
+the converse. Thus $c_*=1$ is exactly the left side of
+\eqref{iff}, and \eqref{mixop} and the gap prove the equivalence.
+\end{proof}
+
+
+\begin{cor}[A finite test for homogeneous inequalities]\label{cone}
+For any fixed finite list of channels and nonnegative weights
+$a_i,b_i$ of positive totals $a,b$, put
+$\mathcal M_a=\bigoplus_i(a_i/a)\mathcal M_i$ and similarly
+for $\mathcal M_b$. Then
+\[
+  \sum_i a_i d_i\le \sum_i b_i d_i+o(\ell)
+ \quad\text{for all inputs}
+ \quad\Longleftrightarrow\quad
+ a\mathcal M_a\le_{\rm cp} b\,\Theta\mathcal M_b
+\]
+for some channel $\Theta$. This is a finite semidefinite
+feasibility test. When feasible, $O(1)$ error suffices. When
+infeasible, square probes fixed by Bob's partial transpose
+violate the inequality by order $\ell$. Equivalently, the same
+weights give an exact inequality on the $z_i$ for all states,
+or on the guessing probabilities $g_{\mathcal M_i}$ for all
+ensembles.
+\end{cor}
+\begin{proof}
+Use channels selecting $i$ with the respective probabilities
+and sending a copy of the label to both output and environment.
+Orthogonal local flags give exactly the weighted averages of
+formation, by convexity and by reading the flag. Their complements
+are the indicated direct sums. Apply Theorem~\ref{order} with
+$c=b/a$, noting that the constraint is linear in the Choi matrix
+of $\Theta$ with a positive semidefinite slack. The same flag
+identity holds for $z_i$ and for guessing, and necessity follows
+from the same separating Weyl ensemble. If either total
+is zero the decision is immediate from nonnegativity and product
+inputs.
+\end{proof}
+
+\begin{cor}[Small correlations and time evolution]\label{revival}
+On square probes with $\omega^\Gamma=\omega$ and
+$I(KA:B)_\omega\le u$, the supremum of $f_2-f_1$ is zero for a
+post-processing, and otherwise is at least
+\[
+     c_0\min(1,u)\log m\qquad(c_0>0)
+\]
+uniformly over $u>0$ for large $m$ divisible by $\dim K$.
+Consequently a finite-dimensional family of channels is CP
+divisible precisely when, for all such probes, formation across
+the evolving laboratory and Bob is nonincreasing at all pairs
+of times. This holds with arbitrarily small positive input
+information budget and needs no invertibility.
+\end{cor}
+\begin{proof}
+For the lower bound take the witnesses
+of Theorem~\ref{order} at a fixed fraction of the available
+dimension, with $I\le C_0$ for a fixed positive $C_0$.
+With probability $\min(1,u/C_0)$ use the witness and otherwise
+a product of an Alice state and the same Bob marginal. Retain
+an orthogonal flag in Alice's idle memory. The common Bob
+marginal makes information average exactly. The Bob marginal
+is fixed by transposition, and the two output formations
+average exactly. Hence even an arbitrarily small weight works
+without a budget-independent error. The ordered case uses
+local monotonicity and a product input. Finally CP divisibility
+means precisely the existence of a channel taking each earlier
+map to each later one by composition. Apply \eqref{iff} to each
+pair.
+\end{proof}
+
+\paragraph{Context and limits.}
+The guessing characterization of divisibility is due to
+Buscemi and Datta \cite{BD}. See also \cite{Bus,Jen} for
+channel comparison, \cite{DeS} for correlation witnesses, and
+\cite{KRS} for a tripartite negativity test covering invertible
+evolutions and qubit cases. On our symmetric probes negativity vanishes throughout the
+evolution since every output remains PPT across the indicated
+cut. Finite memories suffice to witness a strict increase by
+Theorem~\ref{ptfinite}, whereas growing memories allow
+logarithmic gaps. The probe may depend on the pair of
+times. We make no assertion about derivatives at a prescribed time
+or about a single finite probe working for every pair.
+
+There is also a direct compatibility formulation. Channels
+$\mathcal N,\mathcal T$ on the same input can be the two
+marginals of one joint channel precisely when
+$f_{\mathcal T}\le f_{\mathcal M}$ on all the indicated probes,
+where $\mathcal M$ complements $\mathcal N$. Indeed compatibility
+is equivalent to $\mathcal T$ being a post-processing of
+$\mathcal M$ \cite{HM}. Dilate the joint channel, so keeping the
+other output and the environment complements $\mathcal N$, then
+discard the environment. Conversely process the environment
+of $\mathcal N$ to build the second marginal. Apply
+Theorem~\ref{order}.
+
+
+
+\begin{cor}[An exact distance]\label{diam}
+Write subscript $0$ for the operation discarding $K$, and set
+\[
+  \Delta=\tfrac12\min_{\Theta:F_2\to F_1}
+        \|\mathcal M_1-\Theta\mathcal M_2\|_\diamond ,
+\]
+where the diamond norm is the trace norm induced on operators
+allowing arbitrary idle memory, and $\Theta$ ranges over
+channels. Then
+\[
+ \Delta=\max_{\omega}\frac{z_1-z_2}{z_0}
+       =\min\{a\ge0: f_2-f_1\le a(\ell-f_0)+O(1)
+                                  \ \text{on all inputs}\}.
+\]
+The maximum is attained within the geometric memory bounds of
+Theorem~\ref{fixed}. Sharpness in the formation comparison holds
+on square probes fixed by Bob's partial transpose with
+$\ell-f_0$ of order $\ell$.
+\end{cor}
+\begin{proof}
+Jen\v{c}ov\'a's theorem \cite[Theorem~1(iii)]{Jen} says precisely
+that $\Delta$ is the maximum over ensembles of
+$(g_{\mathcal M_1}-g_{\mathcal M_2})/g_{\rm id}$, and the same
+reference dimension $b$ and $b^2$ uniform messages suffice.
+Here the identity is the complement of discarding $K$. Thus
+the homogeneous inequality in Corollary~\ref{cone} with
+$d_1\le d_2+a d_0+O(1)$ holds precisely for $a\ge\Delta$,
+and equivalently for $z_1\le z_2+a z_0$. Attainment follows
+from \eqref{geomidentity} and Theorem~\ref{transfer}, using
+$g_{\rm id}\ge b^{-2}$ for these ensembles.
+\end{proof}
+It matters that the distance compares the \emph{complementary}
+channels and that the denominator uses the deficit after
+discarding. This is not a formula for the maximum unnormalized
+loss at a specified dimension.
+
+\paragraph{All normalized directions.}
+For a finite list including $0$, form $g(H)=(g_{\mathcal M_i})_i$
+using \eqref{weyl} with a common reference of dimension
+$b=\sum_i\dim F_i$ and $H$ any density matrix on
+$K\otimes\C^b$. Allowing unused output blocks does not change
+simulability because a channel can be completed arbitrarily
+there. The set of vectors $(z_i/z_0)_i$ for all finite probes
+is exactly
+\[
+  \operatorname{conv}\big\{g(H)/g_{\rm id}(H):H\ge0,\ \Tr H=1\big\}.
+\]
+It is also exactly the set of limits $(d_i/d_0)_i$ along
+sequences with $d_0\to\infty$, even restricted to square
+transpose-invariant probes. Indeed the displayed set is compact
+since $g_{\rm id}\ge b^{-2}$. Any separating affine inequality
+on the slice with coordinate zero equal to one homogenizes
+using that coordinate. Corollary~\ref{cone} and its flagged
+Weyl witnesses show that such an inequality holds for all
+probes in the geometric case, and up to vanishing normalized
+error for formation. Conversely every generator is realized
+by \eqref{geomidentity}, or in the limit by
+Theorem~\ref{transfer}. Finite convex combinations are obtained
+by local flags with probabilities proportional to the desired
+coefficients divided by the respective $g_{\rm id}$. In the
+formation construction reserve a constant fraction of the
+dimension per flag and pad locally, at cost $O(1)$ in $\ell$.
+This describes directions, leaving open the lengths achievable
+on a general ray.
+
+
+\section{How much one local register can hide}\label{locking}
+A single qubit can lock entanglement of formation
+\cite{Lock,CW}. We ask how the loss depends on the way the
+register is removed. The scale below is the dimensional maximum
+$\ell$, so losing a fraction of that scale can still remove
+all entanglement actually present.
+
+Write $k=\dim K$. For a channel $\mathcal M:K\to F$ put
+\[
+ c(\mathcal M)=\min\{\Tr T:J_{\mathcal M}\le I_K\otimes T\}
+     =\max_{Y\ge0,\ \Tr_K Y=I_F}\Tr Y J_{\mathcal M}.
+\]
+The constraints force $T\ge0$. The equality follows by
+semidefinite duality with strict feasibility on both sides.
+This is the entanglement-assisted communication value
+\cite[Theorem~6]{CGDJ}. Taking $\mathcal N_1=\mathcal N$,
+$\mathcal N_2={\rm id}$ in Theorem~\ref{order} gives
+$c_*=c(\mathcal M)$ since post-processing a constant channel
+produces a constant channel. Thus with $f$ the initial formation,
+\[
+ f\le c(\mathcal M)^{-1}f_{\mathcal N}
+       +(1-c(\mathcal M)^{-1})\ell+O_{\mathcal N}(1).
+\]
+In fact one family attains this slope simultaneously for every
+channel. Use $k^2$ equiprobable Bell signals on $KE$ in
+Theorem~\ref{transfer}. Then, uniformly in $\mathcal N$,
+\begin{equation}\label{allnoise}
+ f=(1-1/k^2)\ell+O_k(\log\ell),\qquad
+ f_{\mathcal N}=(1-c(\mathcal M)/k^2)\ell+O_k(\log\ell).
+\end{equation}
+Indeed the signals on $EF$ are the Weyl orbit of
+$J_{\mathcal M}/k$ on the first factor. The covariant
+measurement seeds are $Y/k$ by the same averaging as in
+\eqref{weyl}. This gives exactly $c(\mathcal M)/k^2$ for the
+guessing probability. For the input itself $E$ alone reveals
+no information. By Corollary~\ref{tag} the input can also have
+information $2\log k+o(1)$, with the discarded output exactly
+separable.
+
+\begin{thm}[Sector operations]\label{lock}
+Decompose $K=\bigoplus_j A_j\otimes B_j$ with dimensions
+$a_j,b_j$. Let $\mathcal N$ retain the sector and $A_j$,
+discarding $B_j$ and all inter-sector coherences. Put
+$D_*=\sum_j b_j^2$. The set of limiting pairs
+$(f_{\mathcal N}/\ell,f/\ell)$ is
+\[
+  \{(x,y):0\le x\le y\le 1-(1-x)/D_*\}.
+\]
+It suffices to use square inputs fixed by partial transpose
+on Bob. At $(0,1-1/D_*)$ the output can be exactly separable.
+Further, for the \emph{same} family in \eqref{allnoise}, the
+output formation is $(1-D_*/k^2)\ell+O_k(\log\ell)$ for every
+such decomposition, in every basis.
+\end{thm}
+\begin{proof}
+Use the isometry $|j,a,b\rangle\mapsto |j,a\rangle|j,b\rangle$.
+On the matching sector the complementary Choi matrix is
+$b_j\Pi_j$, where $\Pi_j$ is identity on $A_j$ tensored with
+the normalized Bell projector on $B_j$ and its copy.
+Use $T=\bigoplus_j b_j I_{b_j}$ and
+$Y=\sum_j(b_j/a_j)\Pi_j$ supported on matching sectors.
+Both objectives are $D_*$ and feasibility follows from
+$\Tr_K\Pi_j=(a_j/b_j)I_{b_j}$ in its sector. This proves
+necessity and the common-input assertion.
+
+To obtain the nontrivial vertex, use $D_*$ equiprobable
+signals indexed by a sector and one of its $b_j^2$ Bell labels.
+Use a common $E$ of dimension a common multiple of the $b_j$.
+In sector $j$ take a fixed pure $A_j$ state and the indicated
+Bell signal on $B_j$ and a $b_j$-dimensional factor of $E$,
+with white noise on the rest of $E$. This factorization of $E$
+may depend on $j$. All $E$ marginals are identical, while the
+environment and $E$ identify every message perfectly. Apply
+Theorem~\ref{transfer} and Corollary~\ref{tag}. The two
+remaining vertices $(0,0)$ and $(1,1)$ follow from a product
+and a nearly maximally entangled PPT example fixed by the
+transpose, placed entirely outside $K$. For the latter one can
+take equal-prior identical signals with increasing numbers of
+labels in Theorem~\ref{transfer}, using a diagonal sequence:
+for each fixed label count take $m$ sufficiently large. Local
+flags give convex combinations. Fixed-factor padding costs only
+$O(1)$ in the logarithm.
+\end{proof}
+
+\begin{cor}[Discarding and dephasing together]\label{triple}
+For one fixed $k$-dimensional register let $x,y,z$ denote
+limiting fractions of $\ell$ after discarding, after complete
+dephasing in a fixed basis and before acting, respectively.
+Write $s=1/k$, $r=1-s$. The exact region is
+\[
+  0\le x\le y\le z\le1,\qquad
+  y\le r+s x,\qquad z\le r+s y .
+\]
+Square probes fixed by Bob's partial transpose suffice.
+For $k=2$ one family gives $(x,y,z)=(0,1/2,3/4)$
+simultaneously for all dephasing bases.
+\end{cor}
+\begin{proof}
+Dephasing has $D_*=k$ and discarding has $D_*=k^2$.
+Dephasing twice in Fourier-conjugate bases is discarding
+followed by appending white noise, so the first inequality
+on losses follows by applying the dephasing result again.
+For $k\ge2$ the vertices are
+\[
+ (0,0,0),\quad (0,0,r),\quad (0,r,r),\quad
+ (0,r,1-s^2),\quad (1,1,1).
+\]
+Indeed the slice at $x=0$ is the indicated quadrilateral,
+and the other slices are its interpolations with $(1,1,1)$.
+The second vertex uses uniform signals equal to the tested
+basis states with trivial $E$. The third uses basis states
+of a Fourier-conjugate basis instead. The environment of
+dephasing now sees exactly the same uniform distribution for
+every signal, while discarding sends a perfectly distinguishable
+set to the environment. Theorem~\ref{transfer} gives both
+vertices. Equation~\eqref{allnoise} gives the fourth in every
+basis at once, with exact separability after discarding. Use
+the other two examples from the preceding proof and local flags.
+The case $k=1$ is immediate.
+\end{proof}
+
+\paragraph{History and scope.}
+The effect of locking is well established
+\cite{Guess,Lock,CW,FHS}. Without the PPT restriction, strong
+examples follow by combining existing ingredients. Start with
+\[
+  \frac{1}{\sqrt{Ld}}\sum_{i,x}|i,x\rangle_A|i\rangle_K|i,x\rangle_B U_i|x\rangle_E
+\]
+with $L$ bases of size $d$ and trace out $E$.
+Every rank-one measurement on $E$ gives entropy $\log L$ plus
+the average entropy in the $L$ bases. The uniform estimate of
+\cite[Theorem~16]{ALPZ} yields at least
+$\log L+(1-1/L)\log d-O(1)$ for appropriate bases, and
+dephasing $K$ leaves a separable mixture. Dephasing $k^2$
+labels can be implemented by adjoining, controlling and losing
+a white $k$-dimensional register \cite[Lemma~1]{Boes}.
+Thus we emphasize the simultaneous laws and the symmetry
+restriction. These are one-copy formation statements.
+
+
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{ALPZ} R. Adamczak, R. Lata{\l}a, Z. Pucha{\l}a and K. \.Zyczkowski,
+\emph{Asymptotic entropic uncertainty relations},
+\href{https://arxiv.org/abs/1412.7065}{arXiv:1412.7065}.
+\bibitem{BD} F. Buscemi and N. Datta,
+\emph{Equivalence between divisibility and monotonic decrease of information in classical and quantum stochastic processes},
+\href{https://arxiv.org/abs/1408.7062}{arXiv:1408.7062}.
+\bibitem{Boes} P. Boes, H. Wilming, R. Gallego and J. Eisert,
+\emph{Catalytic quantum randomness},
+\href{https://arxiv.org/abs/1804.03027}{arXiv:1804.03027}.
+\bibitem{Bus} F. Buscemi,
+\emph{Degradable channels, less noisy channels, and quantum statistical morphisms: an equivalence relation},
+\href{https://arxiv.org/abs/1511.08893}{arXiv:1511.08893}.
+\bibitem{CGDJ} E. Chitambar, I. George, B. Doolittle and M. Junge,
+\emph{The communication value of a quantum channel},
+\href{https://arxiv.org/abs/2109.11144}{arXiv:2109.11144}.
+\bibitem{CH} K. Horodecki and G. Murta, \emph{Bounds on quantum
+nonlocality via partial transposition},
+\href{https://arxiv.org/abs/1407.6999}{arXiv:1407.6999}.
+\bibitem{Coher} C. Xiong and J. Wu,
+\emph{Geometric coherence and quantum state discrimination},
+\href{https://arxiv.org/abs/1801.06031}{arXiv:1801.06031}.
+\bibitem{Coher2} A. Streltsov, U. Singh, H. S. Dhar, M. N. Bera and G. Adesso,
+\emph{Measuring quantum coherence with entanglement},
+\href{https://arxiv.org/abs/1502.05876}{arXiv:1502.05876}.
+\bibitem{Coles} P. J. Coles,
+\emph{Unification of different views of decoherence and discord},
+\href{https://arxiv.org/abs/1110.1664}{arXiv:1110.1664}.
+\bibitem{CW} M. Christandl and A. Winter,
+\emph{Uncertainty, monogamy, and locking of quantum correlations},
+\href{https://arxiv.org/abs/quant-ph/0501090}{arXiv:quant-ph/0501090}.
+\bibitem{DeS} D. De Santis and M. Johansson,
+\emph{Equivalence between non-Markovian dynamics and correlation backflows},
+\href{https://arxiv.org/abs/1906.06269}{arXiv:1906.06269}.
+\bibitem{Fanchini} F. F. Fanchini et al.,
+\emph{Non-Markovianity through accessible information},
+\href{https://arxiv.org/abs/1402.5395}{arXiv:1402.5395}.
+\bibitem{FHS} O. Fawzi, P. Hayden and P. Sen,
+\emph{From low-distortion norm embeddings to explicit uncertainty relations and efficient information locking},
+\href{https://arxiv.org/abs/1010.3007}{arXiv:1010.3007}.
+\bibitem{Geo} A. Streltsov, H. Kampermann and D. Bru{\ss},
+\emph{Linking a distance measure of entanglement to its convex roof},
+\href{https://arxiv.org/abs/1006.3077}{arXiv:1006.3077}.
+\bibitem{Guess} D. DiVincenzo, M. Horodecki, D. Leung, J. Smolin
+and B. Terhal, \emph{Locking classical correlation in quantum states},
+\href{https://arxiv.org/abs/quant-ph/0303088}{arXiv:quant-ph/0303088}.
+\bibitem{HLLM} M. Huber, L. Lami, C. Lancien and A. M\"uller-Hermes,
+\emph{High-dimensional entanglement in states with positive partial
+transposition}, \href{https://arxiv.org/abs/1802.04975}{arXiv:1802.04975}.
+\bibitem{HLW} P. Hayden, D. W. Leung and A. Winter,
+\emph{Aspects of generic entanglement},
+\href{https://arxiv.org/abs/quant-ph/0407049}{arXiv:quant-ph/0407049}.
+\bibitem{HM} T. Heinosaari and T. Miyadera,
+\emph{Incompatibility of quantum channels},
+\href{https://arxiv.org/abs/1608.01794}{arXiv:1608.01794}.
+\bibitem{HPHH} K. Horodecki, L. Pankowski, M. Horodecki and P. Horodecki,
+\emph{Low dimensional bound entanglement with one-way distillable cryptographic key},
+\href{https://arxiv.org/abs/quant-ph/0506203}{arXiv:quant-ph/0506203}.
+\bibitem{Jen} A. Jen\v{c}ov\'a,
+\emph{Comparison of quantum channels and statistical experiments},
+\href{https://arxiv.org/abs/1512.07016}{arXiv:1512.07016}.
+\bibitem{KRS} J. Ko{\l}ody\'nski, S. Rana and A. Streltsov,
+\emph{Entanglement negativity as a universal non-Markovianity witness},
+\href{https://arxiv.org/abs/1903.08663}{arXiv:1903.08663}.
+\bibitem{KW} M. Koashi and A. Winter, \emph{Monogamy of entanglement
+and other correlations}, \href{https://arxiv.org/abs/quant-ph/0310037}{arXiv:quant-ph/0310037}.
+\bibitem{Lock} K. Horodecki, M. Horodecki, P. Horodecki and
+J. Oppenheim, \emph{Locking entanglement measures with a single qubit},
+\href{https://arxiv.org/abs/quant-ph/0404096}{arXiv:quant-ph/0404096}.
+\bibitem{PaVe} K. F. P\'al and T. V\'ertesi,
+\emph{A class of genuinely high-dimensionally entangled states with a positive partial transpose},
+\href{https://arxiv.org/abs/1904.08282}{arXiv:1904.08282}.
+\bibitem{SP} E. Sindici and M. Piani,
+\emph{A simple class of bound entangled states based on the properties of the antisymmetric subspace},
+\href{https://arxiv.org/abs/1708.06595}{arXiv:1708.06595}.
+\end{thebibliography}
+\endgroup
+\end{document}

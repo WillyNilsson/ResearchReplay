@@ -1,0 +1,954 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={The entanglement cost of states close to white noise},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The entanglement cost of states\\[3pt]
+close to white noise\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We ask how much entanglement is needed to prepare many
+independent copies of a state whose eigenvalues differ from
+white noise by at most a relative error $\eta$. At local dimension
+$d$ the largest cost has order $\eta^2\log d$, for
+$d^{-a}\le\eta\le1/4$ and some absolute $a>0$. This remains
+true with exactly uniform marginals and both partial transposes
+fixing the state. The proof uses a high-degree test that excludes
+preparation by low Schmidt rank even with vanishing error.
+We give two ways to obtain the requisite power bound from the
+cubic operators of Sen, Lami and Rubboli. One gives explicit
+parameters. In particular there are states approaching white
+noise with vanishing mutual information but diverging cost.
+\end{abstract}
+
+\section{Preparation cost in growing dimension}
+A state can have vanishing total correlation and still require an
+unbounded supply of entanglement per copy. We prove this with
+pointwise spectral control in Theorem~\ref{noise} and with
+transpose symmetries in Corollary~\ref{invariant}. The proof
+must control preparations that entangle arbitrarily many copies
+together. The main step is Proposition~\ref{moment}, a lower bound
+using moments of a single observable.
+
+Use finite complex systems and natural logarithms. Write $S$ for
+von Neumann entropy, $I(A:B)=S(A)+S(B)-S(AB)$ and
+$D(\rho\|\sigma)=\Tr\rho(\log\rho-\log\sigma)$ for relative
+entropy on nested supports. Write $E$ for the regularized relative
+entropy of entanglement, the limiting relative entropy distance
+per copy to separable states. We use $E$ only to interpret the
+explicit parameter below. Norms with numerical subscripts are
+Schatten norms. LOCC denotes local operations and classical
+communication.
+
+For $T\ge0$ write $\hh(T)$ for the supremum over $j\ge1$
+of the $j$th root of the largest product-vector expectation of
+$T^{\otimes j}$, with the $j$ copies grouped by laboratory.
+
+The construction here is the cubic Weyl example of \cite{SLR}.
+For integers $K$ coprime
+to six let $q=11^K$, $D=q^4$, and let $V_K$ be their Hermitian
+operator on $\C^{q^2}\otimes\C^{q^2}$. The inputs we use are
+\begin{align}
+ \|V_K\|_\infty\le2,\qquad
+ \Tr V_K=\sqrt D,\qquad \Tr V_K^2=D,\label{vprops}\\
+ \max_{u,v,u',v'}|\ip{u\otimes v}{V_K^{\otimes n}(u'\otimes v')}|
+ \le\gamma_K^n,\qquad\gamma_K\to0 .\label{gamma}
+\end{align}
+Here the maximum is over unit vectors grouped by laboratory.
+See \cite[Sections 4--5]{SLR}. We give an explicit rate for
+\eqref{gamma} in Section~\ref{quant}.
+
+\section{An explicit rate for the cubic Weyl construction}\label{quant}
+The question at the end of \cite{SLR} asks, in particular, for an
+explicit estimate on $\gamma_K$. We track the losses in that proof,
+replacing successive maximizations by simultaneous decompositions.
+The small exponent below has no practical dimension implication.
+
+\begin{thm}\label{numerical}
+In \eqref{gamma} one may take
+\[
+ \gamma_K=2^{10/17}\,11^{-K/B_*},\qquad B_*=185\,360\,984\,100 .
+\]
+In particular $K=B_*+1$ suffices for the strict inequality in
+\cite[Eq.~(106)]{SLR} at $\Delta=0$. Hence local dimensions
+$11^{2(B_*+1)}$ suffice for strict nonadditivity of $E$.
+\end{thm}
+
+\paragraph{Inputs and notation.}
+Use $p=11$, $\gcd(K,6)=1$, $q=p^K$, $F=\F_{q^2}$, $m=Kn$,
+$N=p^m$, $W=F^n$. Take a generator $c$ of $\F_{p^2}^\times$ and
+$0\ne\kappa\in\F_{p^2}$ with $\kappa^p=-\kappa$.
+Let $\chi(t)=\exp(2\pi i t/p)$ and let $\mathrm{tr}$ be field trace
+to $\F_p$. Write
+\[
+ [x,y]=\sum_i\mathrm{tr}(\kappa x_i^q y_i),\qquad
+ f(y)=\sum_i\mathrm{tr}(c y_i^3).
+\]
+Use the Weyl system $U_x U_y=\chi([x,y]/2)U_{x+y}$,
+$\Tr U_x=N{\bf1}_{x=0}$, tensorized from a single coordinate.
+In one coordinate the example is
+\[
+ V_K=q^{-1}\sum_{y\in F}\chi(\mathrm{tr}(c y^3))
+           (\bar U_y\otimes U_y)^{\otimes2}S_{13},
+\]
+where $S_{13}$ swaps registers one and three.
+We use two specific inputs from \cite{SLR}, independent of their
+asymptotic conclusion.
+\begin{enumerate}
+\item Every product matrix element of $V_K^{\otimes n}$ equals
+\[
+ \Omega=\E_{y\in W}\chi(f(y))\,
+ \tau(A\alpha_y(B)C\alpha_y(J)),\quad
+ \tau=\Tr/N,\quad\alpha_y(X)=U_y XU_y^\dagger ,
+\]
+where the four matrices have Hilbert--Schmidt norm $\sqrt N$.
+For any of the four slots $M$,
+\begin{equation}\label{svd}
+ |\Omega|\le 2^{5n/8}\bigl(\|M\|_\infty/\sqrt N\bigr)^{1/4}.
+\end{equation}
+These are the index identity of Lemma 4 and the finite estimate
+(73) with rotation (77) in \cite{SLR}. They apply before any
+asymptotic hypothesis. By homogeneity, the estimate holds when
+all four Hilbert--Schmidt norms are at most $\sqrt N$.
+\item An isotropic $\F_p$-subspace $L_0\subset W$ on which
+$\sum_i\mathrm{tr}(c x_i y_i z_i)$ vanishes identically has
+$\dim L_0\le4m/5$ by \cite[Lemmas 11--13]{SLR}.
+\end{enumerate}
+We justify the subsequent constants explicitly. In particular we need
+no unspecified exponent in the polynomial Freiman--Ruzsa theorem.
+
+\subsection{The stabilizer bound}
+A stabilizer vector is a unit joint eigenvector for a Lagrangian of
+Weyl labels (an isotropic subspace of dimension $m$). Consider
+\[
+ B(u,v)=\frac1N\sum_{y\in W}\chi(f(y))
+       \prod_{j=1}^4\ip{u_j}{U_{\epsilon_j y}v_j},
+ \qquad \epsilon_j\in\{1,-1\}.
+\]
+It has modulus at most one on unit vectors by Cauchy--Schwarz and
+$\sum_y|\ip{u}{U_y v}|^2=N$. We first prove
+\begin{equation}\label{stab}
+ |B(u,v)|\le p^{-m/100}\quad\text{for eight stabilizer vectors}.
+\end{equation}
+Suppose its modulus is $p^{-r}>0$. For the $j$th pair let $L_j$ be
+the intersection of its two Lagrangians and put $t_j=m-\dim L_j$.
+By the Weyl character formula \cite[Eq.~(87)]{SLR} the $j$th factor
+is supported on a coset of $L_j^\perp$, has constant modulus
+$p^{-t_j/2}$ there, and on each coset of $L_j$ is a scalar times
+a character. These facts also follow by expanding both eigenprojections
+as character-weighted averages of Weyl operators and using their
+multiplication law.
+
+Write $T=\sum_jt_j$, $U=\bigcap_j L_j^\perp$, $s=\dim U$,
+$L=\bigcap_j L_j$, and $r_0=m-s+T/2$. Counting the common support,
+a translate of $U$, gives $r\ge r_0$. Since $s\le m+\min_j t_j$,
+$r_0\ge T/4$. The injection $U/L\to\bigoplus_j L_j^\perp/L_j$ gives
+\[
+ m-\dim L\le m-s+2T=r_0+3T/2\le7r_0.
+\]
+Partition the common support into cosets of $L$. On one such coset
+the normalized cubic phase sum has modulus at least $p^{-(r-r_0)}$,
+with the scalar amplitudes stripped off. After translation it is
+$\E_{y\in L}\chi(f(y)+Q(y))$ with $\deg Q\le2$.
+
+Let $\beta$ be the modulus of that average. For fixed $h\in L$ the
+first difference is a quadratic phase with polar form
+$H_h(x,y)=6\sum_i\mathrm{tr}(c h_i x_i y_i)$.
+Its bias is at most $p^{-\rank H_h/2}$, by squaring and averaging
+over translations. Therefore
+\[
+ \beta^4\le\left(\E_h p^{-\rank H_h/2}\right)^2
+ \le\E_h p^{-\rank H_h}=\E_{h,x,y\in L}\chi(H_h(x,y)).
+\]
+Thus the analytic rank of the trilinear form is at most
+$4(r-r_0)$. Lampert's theorem \cite[Theorem 1.2]{Lam} bounds slice
+rank by $5a+4\log_p(a+1)+29$ at analytic rank $a$. Intersect the
+kernels of the linear forms in a slice decomposition, in the same
+space $L$ for all three positions. This gives an isotropic space
+where the cubic polarization vanishes, so by input 2
+\[
+ m/5\le 7r_0+20(r-r_0)+4\log_p(4r+1)+29
+       \le20r+4\log_p(4r+1)+29.
+\]
+Apply this last bound to arbitrarily many tensor copies of the given
+eight stabilizers. The new value is the corresponding power, so
+$m,r$ both scale linearly. Dividing and taking the limit gives
+$m\le100r$ and proves \eqref{stab}.
+
+\subsection{The cost of extracting stabilizers}
+Put
+\[
+ P=256\cdot11^3+1=340\,737,\qquad
+ b_*=4+40P=13\,629\,484 .
+\]
+We claim that if $|B|\ge x>0$ on eight unit vectors, each of them
+has overlap at least $c_0 x^{b_*}$ with some stabilizer, for a
+universal $c_0>0$. We track the overlap proof of
+\cite[Lemma 8]{SLR}. Fix one pair $u,v$ and set $\lambda=x/2$.
+The set $A=\{y:|\ip{u}{U_y v}|\ge\lambda\}$ has size at least
+$\lambda N$, since the complementary contribution is at most
+$\lambda$ by Cauchy--Schwarz on two other factors. The sign of $y$
+can be absorbed by a change of variables in this count.
+
+Choose phases so all the inner products over $A$ align. The squared
+norm of the corresponding sum of translates of $v$ is at least
+$\lambda^2|A|^2$. Grouping terms by their difference, then applying
+Cauchy--Schwarz and Weyl orthogonality, bounds it above by
+$\sqrt{N\mathcal E(A)}$, where $\mathcal E$ denotes additive energy.
+Thus $\mathcal E(A)\ge\lambda^5|A|^3$. Reiher and Schoen
+\cite[Theorem 1.2]{RS} give $A'\subseteq A$ with
+\[
+ |A'|\ge\tfrac34\lambda^{5/2}|A|,\qquad
+ |A'-A'|\le C\lambda^{-20}|A'|.
+\]
+The Pl\"unnecke--Ruzsa bound \cite[Theorem 1.2]{Pet} gives
+$|A'+A'|\le C^2\lambda^{-40}|A'|$.
+Use the bounded-torsion polynomial Freiman--Ruzsa theorem
+\cite{PFR} with the explicit exponent in \cite{PFLean}.
+It covers $A'$ by $M\le11(C^2\lambda^{-40})^P$ cosets of a
+subspace $U$ with $|U|\le|A'|$.
+
+A coset $y_0+U$ contains at least $|A'|/M$ good labels.
+The average of $U_y|v\rangle\langle v|U_y^\dagger$ on that coset
+commutes with all $U_z$, $z\in U$, and has largest eigenvalue at
+least $\lambda^2/M$ by testing on $u$. If the restricted symplectic
+rank is $2a$, every nonzero eigenspace has dimension at least $p^a$.
+Indeed take a simultaneous eigenvector for the first elements of
+$a$ symplectic pairs and translate by the powers of their partners,
+which give distinct joint characters. Trace one now gives
+$p^a\le M/\lambda^2$.
+
+Choose a maximal isotropic subspace of $U$, of codimension $a$ there,
+and extend it to a Lagrangian $L'$ in $W$. Some coset $y_1+L'$
+contains at least $\lambda^2|A'|/M^2$ good labels. In a joint
+eigenbasis $(w_i)$ for $L'$, orthogonality of characters gives
+\[
+ \sum_i|\ip{u}{U_{y_1}w_i}|^2|\ip{w_i}{v}|^2
+ =\frac1N\sum_{y\in y_1+L'}|\ip{u}{U_y v}|^2
+ \ge\frac{\lambda^4|A'|}{NM^2}
+ \ge \frac{3\lambda^{15/2}}{4M^2}.
+\]
+Both lists are probabilities, so each has a coordinate at least
+this large. Taking square roots and using $15/4\le4$ proves the
+claim, since Weyl translates are stabilizers. The claim in the
+specified slot still holds for a vector of norm at most one with
+unit partners. Indeed normalization by its norm $s$ gives an
+overlap of at least $s c_0(x/s)^{b_*}\ge c_0x^{b_*}$ before
+normalization.
+
+\subsection{Two simultaneous decompositions}
+Given $0<x\le1$, decompose each unit vector separately by repeatedly
+subtracting its orthogonal projection onto a stabilizer with current
+overlap at least $\frac12 c_0x^{b_*}$. The sum of squared coefficients
+is at most one by telescoping squared norms, and each coefficient
+has at least the threshold magnitude. Thus the procedure terminates,
+the sum of absolute coefficients is at most $2c_0^{-1}x^{-b_*}$,
+the residual norm is at most one, and the approximant norm is at
+most two. Inserting a residual in its own slot gives modulus at most
+$x$ against arbitrary unit vectors in the other slots, by the
+overlap claim. Telescoping the eight replacements and applying
+\eqref{stab} to the expanded approximants gives
+\[
+ |B|\le255x+(2/c_0)^8x^{-8b_*}p^{-m/100}.
+\]
+Take $x=p^{-m/(100(8b_*+1))}$ and remove the absolute prefactor by
+applying the resulting inequality to tensor powers of the original
+eight vectors, with the same four signs. Thus
+\begin{equation}\label{generalb}
+ |B|\le p^{-m/C_*},\qquad C_*=100(8b_*+1).
+\end{equation}
+
+For $0<z\le1$, in each of the four normalized matrices $M/\sqrt N$
+keep singular values greater than $z$. Their sum is at most $1/z$,
+and the remainder has operator norm at most $z$.
+All the intermediate Hilbert--Schmidt norms are at most one in this
+normalization. Telescope using \eqref{svd}. On the four kept parts,
+expand into normalized rank-one matrices. Substitution of four terms
+$\sqrt N|u\rangle\langle v|$ in $\Omega$ gives exactly a sum $B$
+as in \eqref{generalb}, since $\tau$ contributes $1/N$ and the
+uniform label average $1/N^2$. Therefore
+\[
+ |\Omega|\le4\cdot2^{5n/8}z^{1/4}+z^{-4}p^{-m/C_*}.
+\]
+Choose $z=(2^{-5n/8}p^{-m/C_*})^{4/17}$ to obtain
+$|\Omega|\le5\cdot 2^{10n/17}p^{-m/(17C_*)}$.
+Tensor powers of the four input matrices remove the factor five.
+This gives Theorem~\ref{numerical} since $B_*=17C_*$.
+Indeed $B_*$ is a multiple of six, and at $K=B_*+1$ we have
+$\gamma_K<2/11$. For $a_K=2+1/K$ one has
+$2a_K\gamma_K+\gamma_K^2<1$, hence
+\[
+ \hh(a_K I+V_K)^2
+ \le (a_K+\gamma_K)^2
+ < a_K^2+1<\Tr (a_K I+V_K)^2/D .
+\]
+Apply \cite[Lemma 14]{SLR} to the density proportional to
+$(a_K I+V_K)^2$ for the final conclusion.
+
+\subsection{Smaller sufficient parameters}\label{dyadic}
+The preceding simple estimates suffice for the later constructions.
+Here is a quantitative refinement. Suppose that a nonempty set
+$A$ in an elementary abelian $11$-group satisfying
+$|A-A|\le D'|A|$ can be covered by at most $C(D')^{P'}$
+cosets of a subspace of size at most $|A|$. The argument above
+gives $P'=2P=681\,474$ by converting difference to sum doubling.
+The more recent theorem of Correia \cite{Correia} gives $P'=680$
+directly from difference doubling, since
+$188\lceil\log_2 11\rceil-72=680$. We state the dependence
+separately. No independent replay of the latter proof is assumed.
+
+\begin{prop}\label{numeric2}
+Put $B'=1700(32P'+7)$. In \eqref{gamma} one may use
+\[
+  \gamma_K=2^{2/17}(1+11^{-K/4})^{8/17}\,11^{-K/B'} .
+\]
+In particular the strict inequality in Theorem~\ref{numerical}
+already follows at the following sufficient parameters.
+\[
+\begin{array}{c|r|r}
+ P' & B' & K\\ \hline
+ 681\,474 &37\,072\,197\,500&24\,100\,000\,001\\
+ 680 &37\,003\,900&24\,100\,001
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Let $a(u)$ denote the largest absolute inner product of $u$
+with a stabilizer vector. Put $b=4P'+3/4$. We first claim that
+for $\|u\|,\|v\|\le2$,
+\begin{equation}\label{dyadfour}
+ \frac1N\sum_{y\in W}|\langle u,U_y v\rangle|^4
+ \le C_1(m+1)\min(a(u),a(v))^{1/b}.
+\end{equation}
+For unit vectors take a nonempty threshold set $A$ as above
+at $\lambda>0$, but retain $z=\lambda^4|A|/N$. The same
+Cauchy--Schwarz bound gives $\mathcal E(A)\ge z|A|^3$.
+Thus $0<z\le1$. By \cite[Theorem~1.2]{RS} there is $A'$
+of size at least $3z^{1/2}|A|/4$ with difference doubling
+at most $Cz^{-4}$. It admits a cover with at most
+$M=O(z^{-4P'})$ cosets. The preceding twirl and character
+calculation gives a squared overlap for each vector at least
+\[
+  \lambda^4|A'|/(NM^2)\ge 3z^{3/2}/(4M^2).
+\]
+Thus $\min(a(u),a(v))\ge c z^b$. Partition the absolute matrix
+elements into dyadic bins $[\lambda,2\lambda)$ starting at
+$\lambda=1/(2N)$ and ending at one. Each contributes at most
+$16z$ for its threshold, and the omitted tail contributes at
+most $1/(4N^2)$ by Weyl orthogonality. One stabilizer basis
+already gives overlap at least $N^{-1/2}$, so the tail is
+absorbed. Homogeneity proves \eqref{dyadfour} for the stated
+norms since $4>1/b$.
+
+H\"older across the four factors of $B$ and the geometric mean
+bound on the minimum give, for the eight vectors $w_i$ of
+norm at most two,
+\[
+  |B|\le C_1(m+1)\prod_{i=1}^8 a(w_i)^{1/(8b)} .
+\]
+For each original unit vector continue the greedy subtraction
+above at thresholds $2^{-j}$ for $j=1,2,\ldots$, always
+starting from the preceding residual. Write $w_{ij}$ for
+the difference of the residuals before and after stage $j$.
+It has norm at most two and $a(w_{ij})\le3\cdot 2^{-j}$.
+Its sum of absolute expansion coefficients is at most $2^j$
+by telescoping the squared norms. The residual tends to zero
+since its norm is at most $\sqrt N\,2^{-j}$ in a stabilizer
+basis.
+
+For a tuple of eight stages with sum $J$, the corresponding
+term of the multilinear expansion has modulus bounded by
+\[
+  \min\{2^J p^{-m/100},\ C_2(m+1)2^{-J/(8b)}\}
+\]
+by \eqref{stab} and the preceding estimate. There are at most
+$(J+1)^7$ tuples at that sum. Splitting at
+$(m\log_2 p/100)8b/(8b+1)$ and summing the geometric estimates
+gives a polynomial in $m+1$ times $p^{-m/[100(8b+1)]}$.
+The summable tail also justifies the infinite expansion.
+Removing the polynomial by tensor powers proves \eqref{generalb}
+with $C_*=100(8b+1)$.
+
+It remains to sharpen the prefactor in \eqref{svd}. In
+\cite[Eqs.~(53)--(58), (71)--(73)]{SLR}, write $M$ for the
+matrix in the second slot and $X_h=\alpha_h(M^\dagger)M$.
+Use $\E_J$ for unnormalized averaging over differences $h$
+with zero coordinates exactly in $J$, where $j=|J|$.
+For $Z=MM^\dagger$ one has
+\[
+  \E_J \|X_h\|_2^2/N
+  =\E_J\tau(Z\alpha_h Z)
+  \le q^{-2j}q^{-j}
+      \Tr\big[(q^{-(n-j)}\Tr_{J^c} Z)^2\big]
+  \le q^{-j}.
+\]
+Indeed enlarge the event to $h_J=0$, use the Weyl average
+on the remaining sites, and note that the positive matrix
+inside the square has trace $q^j$. Pointwise
+$\|X_h\|_2^2/N\le\|M\|_\infty^2$. Thus the fourth moment
+$\E_J\|X_h\|_2^4/N^2$ is at most
+$q^{-j}\|M\|_\infty^2$. Retaining this restricted average
+in the first factor of H\"older in \cite[Eq.~(72)]{SLR}
+gives an extra $q^{-j/4}$. The other two factors are unchanged.
+Consequently
+\[
+ |\Omega|^2
+  \le 2^{n/4}(1+q^{-1/4})^n
+       \big(\|M\|_\infty/\sqrt N\big)^{1/2}.
+\]
+The same rotations apply. In the four singular-value
+truncations replace $2^{5n/8}$ by
+$[2^{1/8}(1+q^{-1/4})^{1/2}]^n$. Balancing as before
+raises the bracket to the power $16/17$. This gives the
+claim since $B'=17C_*$.
+
+Both choices of $K$ are coprime to six and $K/B'>13/20$.
+One has $2^{2/17}<1.09$, $(1+11^{-K/4})^{8/17}<1.001$
+and $11^{-13/20}<0.211$ by taking powers. Hence
+$\gamma_K<0.231$ and $2(2+1/K)\gamma_K+\gamma_K^2<1$.
+\end{proof}
+
+\section{A reflection and the cost of states close to white noise}\label{cost}
+
+We write $d_0=q^2$ for the local dimension of the cubic construction,
+$\Gamma$ for partial transpose on Bob, and $\pi_d=I/d^2$ for white
+noise on $\C^d\otimes\C^d$. We measure entanglement in nats. The LOCC
+entanglement cost $E_{\mathrm C}$ is the infimum of rates $R$ at which
+maximally entangled resources of Schmidt rank at most $e^{nR}$ suffice
+to prepare $n$ copies with trace distance tending to zero. We take
+the infimum over asymptotically achievable rates, so integer rounding
+is immaterial. This is the regularized entanglement of formation
+\cite{HHT}. Our lower bound works even if one is given arbitrary
+mixtures of pure states of the indicated Schmidt rank.
+
+\begin{thm}\label{noise}
+There are absolute constants $a,c,C>0$ such that for every sufficiently
+large $d$ and every $d^{-a}\le\eta\le1/4$ the following holds.
+There is a state $\rho$ with both marginals equal to $I/d$ such that
+for each $\sigma\in\{\rho,\rho^\Gamma\}$,
+\begin{equation}\label{white}
+ (1-\eta)\pi_d\le\sigma\le(1+\eta)\pi_d,\qquad
+ E_{\mathrm C}(\sigma)\ge c\,\eta^2\log d .
+\end{equation}
+For every state $\sigma$ satisfying just the order bounds in
+\eqref{white}, $E_{\mathrm C}(\sigma)\le C\eta^2\log d$ throughout
+$0\le\eta\le1$.
+\end{thm}
+
+In particular one can take $\eta=(\log d)^{-1/4}$. Both states then
+approach white noise even in the displayed multiplicative sense,
+while both costs tend to infinity. Both have positive partial transpose
+(PPT) and hence zero distillable entanglement \cite{HHH}. Also
+$I(A:B)_\sigma\le D(\sigma\|\pi_d)\le\eta^2$, by $\log x\le x-1$ and
+the normalized second moment of $d^2\sigma-I$. The dimensions must
+vary. At each fixed dimension product projectors span the space of
+Hermitian operators. Averaging their local unitary orbits gives
+white noise, so it lies in the relative interior of the separable set
+by the supporting hyperplane theorem. Results on generic highly entangled subspaces and entanglement
+of formation \cite{HLW} motivate the distinction between one copy and
+a uniform bound on arbitrarily many copies. Wang \cite{WE} studies nonadditivity of entanglement cost. McBee
+\cite{McB} obtains exact multiplication of Schmidt number under
+tensoring with certain PPT states. The bound here survives approximate
+preparation and requires the cost of the partial transpose to grow too.
+
+\subsection{Partial transpose of the cubic operator}
+\begin{lem}\label{reflection}
+$J=V_K^\Gamma$ is a Hermitian unitary. Its trace is $d_0$, and each
+partial trace of either $J$ or $V_K$ is $I_{d_0}$. For both operators
+the bound \eqref{gamma} holds with the same $\gamma_K$.
+\end{lem}
+\begin{proof}
+Group the registers temporarily in the order $1,3,2,4$. For a matrix
+$M$ put $\operatorname{vec}(M)=\sum_{ij}M_{ij}|i\rangle|j\rangle$.
+The vectors $b_y=q^{-1/2}\operatorname{vec}(\bar U_y)$ form an
+orthonormal basis by Weyl orthogonality. Since partial transpose of
+the swap is $|\operatorname{vec}(I)\rangle\langle\operatorname{vec}(I)|$,
+\[
+ \big((\bar U_y\otimes\bar U_y)S_{13}\big)^{\Gamma_3}
+      =q\,|b_y\rangle\langle b_{-y}|.
+\]
+Indeed the left multiplier becomes $\bar U_y\otimes I$ and the
+right multiplier becomes $I\otimes \bar U_y^{\mathsf T}$.
+Consequently
+\[
+ J=\sum_y\chi(\mathrm{tr}(cy^3))\,|b_y\rangle\langle b_{-y}|
+                  \otimes U_y\otimes U_y^{\mathsf T}.
+\]
+It permutes orthogonal summands by unitary maps and is Hermitian
+since $V_K$ is. For either partial trace of $V_K$ the unswapped
+register being traced forces $y=0$. The claim for $J$ follows.
+Finally partial transpose interchanges the bra and ket vectors in
+Bob's laboratory and conjugates them. This preserves the supremum
+in \eqref{gamma} at every length.
+\end{proof}
+
+\subsection{A high-degree test for preparation cost}
+Let $W$ be a bipartite Hermitian contraction with
+\begin{equation}\label{inj}
+ |\ip{x\otimes y}{W^{\otimes j}(x'\otimes y')}|\le\delta^j
+ \quad(j\ge1)
+\end{equation}
+for grouped unit vectors, with $0<\delta<1$. This bound persists
+after tensoring with identities on arbitrary local spectator spaces.
+Indeed tracing out the extra coordinates of an outer product of two
+unit vectors in one laboratory gives a matrix of trace norm at most
+one, by trace norm duality. Expanding both resulting matrices in
+singular vectors proves the assertion. Consequently the absolute
+expectation of $W$ on any $j$ positions, with identities elsewhere,
+in a state of Schmidt number at most $r$ is bounded by
+$\min(1,r\delta^j)$. Here Schmidt number at most $r$ means a mixture
+of pure states of Schmidt rank at most $r$. For each pure term use
+the Schmidt expansion and the squared sum of the Schmidt coefficients,
+which is at most $r$.
+
+\begin{prop}\label{moment}
+If $\Tr W\sigma\ge\mu$, $0<\mu\le1/4$, let
+$t_*=1-\sqrt{1-\mu^2}$ and let $H_2$ denote binary entropy in nats.
+Then
+\begin{equation}\label{stronger}
+ E_{\mathrm C}(\sigma)\ge
+ t_*\log(1/\delta)-\tfrac12 H_2(t_*)
+ \ge t_*\log\frac{\sqrt{t_*}}{\sqrt{\mathrm e}\,\delta}.
+\end{equation}
+At every nonnegative rate strictly below the first bound, the
+trace distance to every preparation of that Schmidt number rate
+tends to one exponentially in the number of copies.
+\end{prop}
+The point is the quantitative estimate in terms of just one
+observable. The exponential strong converse for entanglement cost
+itself has been established separately \cite[Theorem 8]{WB}, see also \cite{PG}.
+We include the polynomial argument because a one-copy Schmidt
+number witness need not give a lower bound on asymptotic cost.
+
+\begin{proof}
+Measure $(I\pm W)/2$ on the $n$ positions and write $x$ for the
+average of the signs. The measurement distinguishes states and need
+not be local. On any state of Schmidt number $r\le e^{nR}$,
+symmetrize the sign law over permutations and denote its density
+relative to the fair sign law $\nu$ by $P$. The coefficient of the
+sign monomial indexed by a nonempty set $S$ is bounded in modulus
+by $r\delta^{|S|}$, by \eqref{inj} with spectators.
+
+Suppose $0\le R<t_*\log(1/\delta)-H_2(t_*)/2$. Choose
+$0<t<t_*$ sufficiently close that the inequality still holds
+with $t$. Take $k$ the greatest even integer at most $nt$,
+$\beta=k/n$, and truncate the sign expansion at degree $k$,
+calling the result $q$. It is a polynomial in $x$ of degree at
+most $k$, since a symmetric sum of monomials of degree $j$
+is a linear combination of
+$\binom{n(1+x)/2}{a}\binom{n(1-x)/2}{j-a}$.
+By orthogonality,
+\[
+ \epsilon=\|P-q\|_{L^2(\nu)}
+ \le e^{nR}\left(\sum_{j>k}\binom nj\delta^{2j}\right)^{1/2}
+ \le e^{-cn}.
+\]
+Indeed $\delta^2<e^{-H_2(t)/t}<t$, so
+$H_2(y)+2y\log\delta$ decreases for $y\ge t$. Constants in
+exponential errors can depend on the strict slack.
+
+\paragraph{Correcting the sign on a central interval.}
+Write $J_0(x)=\log2-H_2((1+x)/2)$. The grid probability of $x$
+under $\nu$ is between $(n+1)^{-1}e^{-nJ_0(x)}$ and $e^{-nJ_0(x)}$
+by the binomial type bounds. On the central grid
+$\mathcal J=\{|x|\le\sqrt{9\beta/2}\}$ put
+\[
+ G_0(x)=1+\sum_{j=1}^{k/2}\left(\frac{\mathrm e n x^2}{2j}\right)^j .
+\]
+Its mean on the full grid is at most $(n+1)^2$, since each summand
+is bounded by $e^{nx^2/2}$ and $J_0(x)\ge x^2/2$. On $\mathcal J$,
+$G_0(x)\ge e^{nJ_0(x)/2-1}$. For $x^2\le\beta$ take
+$j=\lfloor nx^2/2\rfloor$ or the constant term, using $J_0(x)\le x^2$.
+For $1\le y=x^2/\beta\le9/2$ take the last summand and use
+\[
+ \frac{J_0(x)}{x^2}\le\frac12+\frac{x^2}{12(1-x^2)}
+ \le\frac12+\frac9{276}<\frac{1+\log(9/2)}{9/2}
+ \le\frac{1+\log y}{y}.
+\]
+The first inequality follows by the power series and the second
+uses $\beta<1/16$. The pointwise error is at most
+$\epsilon\sqrt{n+1}\,e^{nJ_0(x)/2}$. Consequently
+$Q=q+\mathrm e\sqrt{n+1}\,\epsilon G_0$ is nonnegative on
+$\mathcal J$ and exponentially close in $L^1(\nu)$ to $P$.
+
+The original law has exponentially small mass outside $\mathcal J$.
+Indeed a cube polynomial of degree $k$ has
+$\|q\|_2\le3^k\|q\|_1$. To check this, write $q=f+\epsilon_n g$
+with $\epsilon_n$ the last sign. Expansion gives
+$\|q\|_4^2\le\|f\|_4^2+3\|g\|_4^2$ by Cauchy--Schwarz.
+Induction gives $\|q\|_4\le3^{k/2}\|q\|_2$ and interpolation gives
+the stated inequality. The fair-sign tail and Cauchy--Schwarz
+now give $\E_\nu{\bf1}_{\mathcal J^c}|q|
+\le\sqrt2\,e^{-9k/8}3^k(1+\epsilon)$, exponentially small.
+
+\paragraph{A mean bound on the grid.}
+For even $D$ with $D/n$ bounded away from one on the left,
+assume $\mathcal J$ has at least $D+1$ points. Every real polynomial
+$B$ of degree at most $D$, nonnegative on $\mathcal J$, satisfies
+\begin{equation}\label{grid}
+ \E_\nu{\bf1}_{\mathcal J}x B\le
+ \big[2\sqrt{(D/2n)(1-D/2n)}+o(1)\big]\E_\nu{\bf1}_{\mathcal J}B .
+\end{equation}
+Normalize the latter mean to one unless the assertion is trivial.
+The resulting polytope is compact, as evaluations at $D+1$ grid
+points determine the polynomial and each is bounded. An extreme
+point has at least $D$ tight constraints, hence exactly $D$ distinct
+simple roots on the grid. Interior runs of roots have even length
+by the signs at neighboring nonroots. The two boundary runs have
+the same parity. In the coordinate $j=n(1+x)/2$, pairing successive
+roots gives a positive multiple of
+\[
+ f(j)f(j+1)\quad\text{or}\quad
+ (j-j_{\min})(j_{\max}-j)f(j)f(j+1)
+\]
+for a polynomial $f$ of degree at most $D/2$, using the endpoints
+of $\mathcal J$. A pair $a,a+1$ is supplied by the factor $j-a-1$
+of $f(j)$. Compare the discrete moment problem in \cite{PYY}.
+The paired product is nonnegative on the whole integer grid.
+The indicator of $\mathcal J$ times the optional boundary weight
+is nonnegative and nonincreasing in $|x|$, so by the covariance
+inequality for oppositely monotone functions it cannot increase
+the mean of $|x|$ under the paired product. It suffices to bound
+the square root of the second moment under the latter on the full grid.
+
+Put $N=n+1$, let $F=f(\#\text{positive})$ on the $N$-cube,
+$T$ average a single uniformly chosen coordinate flip, and
+$z$ be the mean of the $N$ signs. Under uniform measure,
+\begin{align*}
+ \E_\nu f(j)f(j+1)&=\langle F,TF\rangle,\\
+ n^2\E_\nu x^2 f(j)f(j+1)
+ &=N^2\langle zF,TzF\rangle+\langle F,TF\rangle.
+\end{align*}
+Condition on the $n$ unflipped signs. The product of the two totals
+before and after the flip is $n^2x^2-1$. In the orthonormal basis
+of normalized sums of sign monomials at each level, $T$ has eigenvalues
+$\lambda_i=1-2i/N$ and multiplication by $z$ links levels $i,i+1$
+with entry $\sqrt{(i+1)(N-i)}/N$ by counting monomials. Input levels
+go up to $D/2$, output levels to $D/2+1$. The flip eigenvalues
+are bounded away from zero there for large $n$. The matrix
+$T^{1/2}zT^{-1/2}$ between these truncated spaces therefore changes
+each entry by a factor $\sqrt{\lambda_{i\pm1}/\lambda_i}=1+O(1/n)$.
+At most two entries in each row and column are nonzero. The Schur
+bound gives norm at most $2\sqrt{(D/2n)(1-D/2n)}+o(1)$.
+Apply this to $T^{1/2}F$ in the two identities to get \eqref{grid}.
+
+\paragraph{Separation.}
+Choose $t<t'<t_*$ with $t'<\sqrt{9t/2}$ and a threshold
+$2\sqrt{(t'/2)(1-t'/2)}<x_0<\mu$. Take even $D\sim t'n$.
+There are enough central points, since their number is
+asymptotic to $n\sqrt{9t/2}$. Apply \eqref{grid} to $Q(1+x)^s$
+for integers $0\le s<D-k$. With a constant $a<x_0$ above the
+limiting coefficient, this gives
+\[
+ \E_\nu{\bf1}_{\mathcal J}Q(1+x)^{s+1}
+ \le (1+a)\E_\nu{\bf1}_{\mathcal J}Q(1+x)^s .
+\]
+Iteration and division by $(1+x_0)^{D-k}$ show that the $Q$ mass
+above $x_0$ in $\mathcal J$ is exponentially small. The error estimates
+give the same conclusion for $P$ on the whole grid.
+On $\sigma^{\otimes n}$ the event has probability approaching one
+exponentially by independence. Every local protocol starting at
+Schmidt rank $r$ produces a state of Schmidt number at most $r$,
+including after discards by expansion in local bases.
+The probability difference lower bounds trace distance.
+Finally $H_2(t_*)\le t_*\log(\mathrm e/t_*)$ proves \eqref{stronger}.
+\end{proof}
+
+\subsection{All sufficiently large dimensions}
+\begin{proof}[Proof of Theorem~\ref{noise}]
+Take the largest admissible $K$ with $d_0=11^{2K}\le d$. Then
+$d_0>d/11^8$ since the gaps between integers coprime to six are at
+most four. On a $d_0$-by-$d_0$ pair put
+\[
+ W_0=(J-d_0^{-1}I)/3,\qquad W_0^\Gamma=(V_K-d_0^{-1}I)/3.
+\]
+Both are traceless contractions with zero partial traces. Each
+satisfies \eqref{inj} for $\delta=(\gamma_K+d_0^{-1})/3$, by expansion
+and the spectator observation. Tensor with local identities of
+dimension $\lfloor d/d_0\rfloor$ on each side and extend by zero on
+the unused part of each laboratory, in the chosen bases. Denote the
+results by $W,W^\Gamma$. This operation preserves the estimates,
+since compression to the used spaces is local. For $Y=W,W^\Gamma$,
+\[
+ d^{-2}\Tr Y^2
+  =\left(\frac{d_0\lfloor d/d_0\rfloor}{d}\right)^2
+    \frac{1-d_0^{-2}}9\ge\frac1{48}.
+\]
+Use $\rho=(I+\eta W)/d^2$. Both order bounds follow, as does a mean
+of at least $\eta/48$ for the matching observable on each state.
+By Theorem~\ref{numerical}, $\delta\le d^{-1/(3B_*)}$ for all
+sufficiently large $d$. Take $a=1/(12B_*)$ and $\mu=\eta/48$.
+Since $t_*\ge\mu^2/2$, the logarithm on the right in
+\eqref{stronger} is at least $a\log d$ uniformly in the stated
+range for large $d$. This proves the lower bound.
+
+
+For the converse put $M=\sqrt{d^2\sigma}$ and use its columns in a
+product orthonormal basis $(e_i)$ with weights $\|Me_i\|^2/d^2$,
+omitting zero columns. The weighted average deficit in overlap with
+their respective normalized product vectors satisfies
+\[
+ 1-d^{-2}\sum_i|\langle e_i,Me_i\rangle|^2
+ \le 1-(\Tr M/d^2)^2\le
+ \theta_\eta:=\frac{1-\sqrt{1-\eta^2}}2 .
+\]
+The last step uses the chord of $\sqrt x$ on $[1-\eta,1+\eta]$
+and the mean eigenvalue one of $M^2$. The deficits in largest
+Schmidt probability are smaller and at most $1-1/d$. Spreading
+the residual mass and using concavity and monotonicity on this
+interval gives, for $0\le\eta\le1$,
+\[
+ E_{\rm C}(\sigma)\le E_{\rm F}(\sigma)
+ \le H_2(\theta_\eta)+\theta_\eta\log(d-1).
+\]
+Here $d\ge2$ and $E_{\rm F}$ denotes entanglement of formation.
+For $\eta\le1/\sqrt{d^2-1}$, the Hilbert--Schmidt distance from
+white noise is at most $\eta/d$, so the state is separable by
+\cite[Corollary 3]{GB}. For larger $\eta$, $\log(1/\eta)\le\log d$
+and $\eta^2/4\le\theta_\eta\le\eta^2/2$, proving the order upper
+bound throughout. The lower endpoint $d^{-a}$ in the construction
+reflects the available rate in \eqref{gamma}. We assert no
+optimality of that endpoint.
+\end{proof}
+
+\subsection{States fixed by both partial transposes}\label{bothpt}
+
+\begin{cor}\label{invariant}
+The lower bound of Theorem~\ref{noise} can be attained up to an
+absolute constant by real states fixed by partial transposition on
+either side. They can simultaneously satisfy, uniformly in the
+indicated range,
+\[
+ I(A:B)_\rho\asymp\eta^2,\qquad
+ E_{\mathrm C}(\rho)\asymp\eta^2\log d .
+\]
+\end{cor}
+\begin{proof}
+Use the centered observable $W$ from the first proof on local
+dimension $d_2=\lfloor d/2\rfloor$. For $i,j\in\{0,1\}$ write
+$W_{ij}=\Gamma_A^i\Gamma_B^j W$, with $\Gamma_A,\Gamma_B$ the two
+partial transposes. All four operators are contractions, with
+zero partial traces, and satisfy \eqref{inj} since full transpose
+also preserves its supremum. Put
+\[
+ |v_i\rangle=(|0\rangle+(-1)^i\mathrm i |1\rangle)/\sqrt2,\qquad
+ F_i=|v_i\rangle\langle v_i|,\qquad
+ Z=\sum_{i,j=0}^1 F_i\otimes F_j\otimes W_{ij},
+\]
+grouping each flag with its laboratory and extending by zero outside
+the used $2d_2$ local dimensions. The flags are orthogonal and
+$F_i^{\mathsf T}=F_{1-i}$. Thus $Z$ is fixed by either partial
+transpose, is real, and has norm at most one. Set
+$\rho=(I+\eta Z)/d^2$. The marginals are uniform and the spectral
+bounds hold. The single-block observable $F_0\otimes F_0\otimes W$
+still satisfies \eqref{inj}, and has mean at least
+$\eta d_2^2/(48d^2)\ge\eta/432$ in $\rho$. For all sufficiently
+large $d$, $\delta\le d_2^{-1/(3B_*)}\le d^{-1/(4B_*)}$. Proposition~\ref{moment}
+therefore gives the claimed cost bound also at $\eta=d^{-a}$.
+
+The normalized second moment of $Z$ is bounded below by an absolute positive constant. The lower bound on $I$ follows by applying $x\log x\ge x-1+(x-1)^2/4$ on $[0,2]$ to the eigenvalues of $I+\eta Z$ and averaging. The upper bound follows from Theorem~\ref{noise} and the estimate following it.
+\end{proof}
+The conclusion concerns preparation cost with vanishing error.
+It makes no claim of maximal Schmidt number, which is excluded
+for such invariant states by \cite{HLLM}.
+
+\subsection{An independent way to obtain a power law}\label{gaussian}
+
+There is a way to dispense with the quantitative analysis in
+Section~\ref{quant} for Theorem~\ref{noise}. We record it because
+the two ingredients that need to be controlled under tensor powers,
+operator norm and product matrix elements, behave differently under
+partial transpose. In this argument one fixed cubic operator with
+$\max(\gamma_K,1/d_0)<1/16$ suffices. Its existence follows from
+the qualitative result of \cite[Lemma 3]{SLR}. We obtain some $a>0$
+without the specific value used above.
+
+Take $s$ copies of this fixed operator. Let $V_h$ be $V_K^{\otimes s}$
+conjugated on register group 2 by $U_h$, for $h\in F^s$ uniform.
+This multiplies the coefficient of each Weyl label $y$ by
+$\chi([h,y])$. Two elementary features will be useful.
+\begin{enumerate}
+\item All $V_h$ are simultaneously diagonalizable. Indeed
+$(\bar U_y\otimes U_y)^{\otimes 2}$ represent an abelian group
+and commute with the swap of the first and third groups.
+Every diagonal entry $v_h$ satisfies $|v_h|\le 2^s$ and
+$\E_h|v_h|^2=1$. The last identity follows by orthogonality in $h$
+since there are $q^{2s}$ terms of modulus $q^{-s}$.
+\item In the Bell description in Lemma~\ref{reflection}, all
+$V_h^\Gamma$ are block permutations with identical unitary blocks
+up to a scalar phase for each label. The zero label has phase one.
+\end{enumerate}
+
+Choose $L=32^s$ shifts $h_j$ so that on every simultaneous eigenvector
+$\sum_j|v_{h_j}|^2/L\le2$. Such a list exists for large $s$ by
+independent sampling. For any one of the $d_0^{2s}$ coordinates,
+Hoeffding's inequality bounds the failure probability by
+$\exp(-2L/16^s)$.
+
+Let $r=\lceil s\log d_0\rceil$ and take $L$ independent complex Gaussian
+$r$-by-$r$ matrices $G_j$ with independent centered circular entries
+of variance $1/r$. Write
+\[
+ A(z)=L^{-1/2}\sum_j z_jG_j,\qquad
+ H_j=\begin{pmatrix}0&G_j\\G_j^\dagger&0\end{pmatrix},\qquad
+ Z=L^{-1/2}\sum_j H_j\otimes V_{h_j},
+\]
+placing the auxiliary space on Alice's side. A single choice of matrices has both properties below.
+\begin{itemize}
+\item $\|G_j\|_\infty\le12$ for all $j$, and $\|A(z)\|_\infty\le12$
+for every vector of diagonal entries in item 1 and every vector of
+phases in item 2, including their conjugates.
+\item $\|A(z)\|_2^2\ge r/2$ for every vector of phases.
+\end{itemize}
+Here $\|\cdot\|_2$ denotes Hilbert--Schmidt norm. To verify existence,
+each matrix tested in the first item has independent circular entries
+of variance at most $2/r$. Use $1/4$-nets of size at most $9^{2r}$
+on the two complex unit spheres. An operator norm above 12 implies
+a net matrix element above 6 in modulus, giving failure probability
+at most $9^{4r}e^{-18r}$ per matrix. For phases the variance is exactly
+$1/r$, so $r\|A(z)\|_2^2$ is the sum of $r^2$ independent exponentials
+of mean one. Its lower tail at half the mean is at most
+$(e^{1/2}/2)^{r^2}$ by the exponential moment at $-1$. The union
+bound over $L+O(d_0^{2s})$ tests tends to zero.
+
+Consequently $Z$ and $Z^\Gamma$ have operator norm at most 12,
+using the two block descriptions separately. For the latter, each
+off-diagonal auxiliary block has the form $A(z)$ or
+$A(\bar z)^\dagger$ tensored with a unitary. Its normalized squared
+Hilbert--Schmidt norm is at least $1/2$, and the same is true of $Z$
+by partial transpose. Replace $V_{h_j}$ by $V_{h_j}-d_0^{-s}I$
+in $Z$. This centers both partial traces and changes either operator
+by at most $12d_0^{-s}$ in norm, by the zero phase label. Divide the
+result by 24 and call it $Y$. Both $Y$ and $Y^\Gamma$ are contractions
+with normalized squared Hilbert--Schmidt norm at least $1/(4\cdot24^2)$
+for large $s$.
+
+For an arbitrary tensor power, expand independently in the $L$
+summands and in the two terms of the centering. Each mixed word
+of uncentered factors is locally unitarily conjugate to copies of
+the original operator, with the remaining positions as spectators.
+The auxiliary factors act in one laboratory with norm at most 12
+per position. Hence \eqref{inj} holds for $Y$ and $Y^\Gamma$ with
+\[
+ \delta_s=\tfrac12\sqrt L\,(\gamma_K^s+d_0^{-s})
+ \le(\sqrt{32}/16)^s.
+\]
+Enlarge Bob's side by an identity of dimension $2r$, giving equal
+dimensions $2rd_0^s$. For arbitrary large $d$ take the largest such
+size at most $d$ and repeat the identity enlargement and zero extension
+of the preceding proof. The normalized squared Hilbert--Schmidt norm
+loses at most a factor four. Since $\log d=O(s)$, the bound is
+$\delta_s\le d^{-c'}$ for a fixed $c'>0$. Applying
+Proposition~\ref{moment} with the new constant lower bound on the
+normalized squared Hilbert--Schmidt norm proves Theorem~\ref{noise}
+with possibly different constants.
+
+\subsection{An immediate consequence for very small budgets}
+For all $n\ge m$ with $m$ sufficiently large and all $u>0$, there are PPT states on $m$ by $n$ systems with mutual information at most $u$ and preparation cost at least $c\min(1,u)\log m$.
+Take a state $\sigma$ from Theorem~\ref{noise} at fixed
+$\eta=1/4$ on local dimension $m-1$. Then
+$I(A:B)_\sigma\le1$ and $E_{\rm C}(\sigma)\ge c\log m$.
+On Alice's extra dimension use an orthogonal local flag
+$|\perp\rangle$ and let $p=\min(1,u)$. The state
+\[
+ \omega=p\sigma+(1-p)|\perp\rangle\langle\perp|\otimes\sigma_B
+\]
+is PPT, with $I(A:B)_\omega=pI(A:B)_\sigma$ by the entropy of
+orthogonal blocks. Bob's local dimension can be padded to $n$.
+Furthermore $E_{\rm C}(\omega)\ge pE_{\rm C}(\sigma)$. Indeed
+from $k$ copies measure the flags and retain the first
+$\lfloor k(p-\epsilon)\rfloor$ copies of $\sigma$, producing
+separable placeholders on shortage. For $0<\epsilon<p$ shortage has
+vanishing probability. Local processing contracts preparation errors,
+and any large desired output length can be obtained by choosing
+$k$ accordingly and discarding surplus. Let $\epsilon$ decrease to
+zero.
+
+
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{Correia} T. Correia,
+\emph{Optimal logarithmic exponents for the bounded-torsion
+polynomial Freiman--Ruzsa conjecture, the $U^3(\F_p^n)$
+inverse theorem, and a six-variable ternary bound},
+\href{https://doi.org/10.5281/zenodo.25602333}{doi:10.5281/zenodo.25602333}.
+See
+\href{https://github.com/Toolbloxindex/solved-problems/blob/315c64f/research/pfr-optimal-log-torsion/verify/lean4/PFRLogM/Manuscript.lean\#L8-L17}{statement of \texttt{paper\_logm}, revision \texttt{315c64f}}.
+\bibitem{GB} L. Gurvits and H. Barnum,
+\emph{Largest separable balls around the maximally mixed bipartite quantum state},
+\href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki,
+\emph{Mixed-state entanglement and distillation. Is there a
+bound entanglement in nature?},
+\href{https://arxiv.org/abs/quant-ph/9801069}{arXiv:quant-ph/9801069}.
+\bibitem{HHT} P. M. Hayden, M. Horodecki and B. M. Terhal,
+\emph{The asymptotic entanglement cost of preparing a quantum state},
+\href{https://arxiv.org/abs/quant-ph/0008134}{arXiv:quant-ph/0008134}.
+\bibitem{HLLM} M. Huber, L. Lami, C. Lancien and A. M\"uller-Hermes,
+\emph{High-dimensional entanglement in states with positive partial
+transposition}, \href{https://arxiv.org/abs/1802.04975}{arXiv:1802.04975}.
+\bibitem{HLW} P. Hayden, D. W. Leung and A. Winter,
+\emph{Aspects of generic entanglement},
+\href{https://arxiv.org/abs/quant-ph/0407049}{arXiv:quant-ph/0407049}.
+\bibitem{Lam} A. Lampert, \emph{Slice rank and analytic rank for
+trilinear forms}, \href{https://arxiv.org/abs/2404.19704}{arXiv:2404.19704}.
+\bibitem{McB} J. McBee, \emph{PPT states that multiply every Schmidt number},
+\href{https://hexagonmath.org/2612.01569v1}{Hexagon 2612.01569v1}.
+\bibitem{Pet} G. Petridis, \emph{New proofs of Pl\"unnecke-type
+estimates for product sets in groups},
+\href{https://arxiv.org/abs/1101.3507}{arXiv:1101.3507}.
+\bibitem{PFLean} The PFR project, bounded torsion statement,
+\href{https://github.com/teorth/pfr/blob/7849ee69585c43b67f166e11a00e6cb1a3c0bde5/PFR/TorsionEndgame.lean\#L974-L978}{\texttt{torsion\_PFR} in \texttt{TorsionEndgame.lean}},
+revision \texttt{7849ee69}, lines 974--978.
+\bibitem{PFR} W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244}{arXiv:2404.02244}.
+\bibitem{PG} M. Parentin and R. Ganardi, \emph{All about entanglement cost},
+\href{https://arxiv.org/abs/2612.27193}{arXiv:2612.27193}.
+\bibitem{PYY} R. Peled, A. Yadin and A. Yehudayoff,
+\emph{The maximal probability that $k$-wise independent bits are all 1},
+\href{https://arxiv.org/abs/0801.0059}{arXiv:0801.0059}.
+\bibitem{RS} C. Reiher and T. Schoen, \emph{Note on the theorem
+of Balog, Szemer\'edi, and Gowers},
+\href{https://arxiv.org/abs/2308.10245}{arXiv:2308.10245}.
+\bibitem{SLR} S. Sen, L. Lami and R. Rubboli,
+\emph{The regularised relative entropy of entanglement is not additive},
+version 1, \href{https://doi.org/10.5281/zenodo.25251362}{doi:10.5281/zenodo.25251362}.
+\bibitem{WB} N. Wyderka, R. Brinster, H. Kampermann, D. Bru{\ss}
+and T. V. Kondra, \emph{Correlations do not decrease entanglement
+cost}, \href{https://arxiv.org/abs/2612.27106}{arXiv:2612.27106}.
+\bibitem{WE} J. Wang, \emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/2612.01377v1}{Hexagon 2612.01377v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

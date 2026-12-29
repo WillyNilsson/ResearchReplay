@@ -1,0 +1,2105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={What binary tests miss in quantum evolution},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What binary tests miss in quantum evolution\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We construct a smooth evolution on a three-level quantum
+system for which every binary discrimination test contracts,
+even with arbitrary quantum memory, yet no completely positive
+trace-preserving propagator exists on a whole interval.
+A fixed experiment with three separable signals witnesses the
+failure, and ordinary positive propagators still exist. The example
+passes all sandwiched R\'enyi tests from order $1/2$ upwards,
+including fidelity, on every tensor power. For a family of
+classical, quantum and mixed registers we give sharp thresholds
+for binary, positive and physical simulation and compute the
+optimal joint simulation error at every length.
+In a second three-level evolution even positive propagation
+fails. It suffices there to use a fixed three-outcome measurement
+with no ancillary system. The underlying comparison is exact.
+For two pure states of overlap $c$, all binary tests of an
+erasure experiment can be simulated with arbitrary side
+information precisely at erasure probability at least $c^2$.
+A single channel requires probability at least $c$. We find
+the exact maximum gain in ordinary guessing probability
+across the entire two-signal family with flags, about $1.28$
+percentage points, and the sharp bounded-reward gain $3/128$.
+We give necessary and sufficient conditions for comparing
+any two such experiments, including erasure on both sides,
+under four choices of measurements and memory. We determine
+three corresponding information orders. Even mutual information
+with arbitrary references on every tensor power can miss the
+failure detected by three messages.
+A four-level example with classical outputs passes the same
+divergence tests while failing even positive divisibility.
+We prove the corresponding classical dimension bound.
+\end{abstract}
+
+\section{A three-level counterexample to binary detection}\label{qutrit}
+We first distinguish two questions about memory in a finite
+quantum evolution. A channel is a completely positive
+trace-preserving map. A family of such maps $\Lambda_t$,
+$t\ge0$, with $\Lambda_0={\rm id}$, is CP divisible if for
+every $s<t$ one can write $\Lambda_t=G_{t,s}\Lambda_s$
+with $G_{t,s}$ a channel. For positive divisibility we ask
+only for a positive trace-preserving propagator. All systems
+are finite dimensional and complex. We use the trace norm
+$\|X\|_1=\Tr\sqrt{X^\dagger X}$ and natural logarithms.
+
+CP divisibility implies that every binary discrimination
+experiment becomes no easier with time, even with arbitrary
+idle quantum memory. For an ensemble of two states with
+probabilities $p,1-p$, the success probability is
+$(1+\|p\rho_1-(1-p)\rho_2\|_1)/2$ by maximizing over a binary
+effect. Conversely any Hermitian matrix is a scalar times a
+difference of this form by taking its positive and negative
+parts. Thus absence of backflow in every such experiment is
+equivalent to
+\begin{equation}\label{binary}
+ \|(\Lambda_t\otimes{\rm id}_R)(H)\|_1
+ \le\|(\Lambda_s\otimes{\rm id}_R)(H)\|_1\quad (s<t)
+\end{equation}
+for every finite $R$ and every Hermitian $H$. This is a
+finite-time condition, equivalently nonpositivity of upper
+right derivatives for the smooth paths below. Ordinary
+two-sided derivatives of norms need not exist at zero crossings.
+
+The converse holds under important image assumptions
+\cite{CRS} and for qubit evolution by Chakraborty and
+Chru\'sci\'nski \cite[Theorem~6]{CC}. Rivas \cite[p.~8]{Riv}
+gave a counterexample for the system-only test of positive
+divisibility and asked if the qubit result for complete
+positivity fails in higher dimensions. The following gives a
+counterexample already at the next dimension.
+
+\begin{thm}\label{qutritthm}
+In every system dimension at least three, a smooth family starting
+at the identity can satisfy \eqref{binary} and be positively
+divisible while failing CP divisibility. On one open interval
+every ordered pair of distinct times fails the CP condition.
+One fixed three-message guessing experiment with separable
+signal states and just a qubit of memory improves strictly
+throughout that interval. Nevertheless
+both negativity and logarithmic negativity are nonincreasing
+on every input with arbitrary finite idle memories, for every
+fixed bipartition in which the evolving system lies on one side.
+Every sandwiched R\'enyi divergence of order at least $1/2$
+is nonincreasing on every pair of joint inputs, even on
+arbitrary tensor powers. The same holds for the Petz divergences
+of orders in $(0,2]$.
+\end{thm}
+
+\paragraph{The operator inequality.}
+Let $\mathcal R(X)=(\Tr X)I/2$ on a qubit, and let
+$\mathcal V$ be $(12\mathcal R-{\rm id})/11$ followed by
+conjugation by the first Pauli matrix. It is a Pauli channel,
+with probabilities $3/11,2/11,3/11,3/11$ in the order
+$I,X,Y,Z$. Write
+\[
+  \mathcal U_e(B)=(1-e)B\oplus e\Tr B
+\]
+for the channel with one orthogonal erasure symbol.
+
+\begin{lem}\label{qbit}
+For $0\le e\le48/55$ every binary effect after
+$\mathcal V\otimes{\rm id}_R$ is simulated by an effect after
+$\mathcal U_e\otimes{\rm id}_R$, for all input states
+simultaneously. In particular for every Hermitian $H$ one has
+\[
+  \|(\mathcal V\otimes{\rm id}_R)H\|_1
+           \le\|(\mathcal U_e\otimes{\rm id}_R)H\|_1 .
+\]
+\end{lem}
+\begin{proof}
+Absorb the last Pauli conjugation into the tested effect $P$,
+and put $a=\Tr_{\rm qubit}P/2$ and $A=I_2\otimes a$.
+Then $P\le I$ and $P\le4A$. Indeed pinching on the qubit
+costs at most two, by averaging with the phase flip, and each
+diagonal block is bounded above by their sum. The pullback
+of the effect is $Q=(12A-P)/11$.
+
+Put $w=(I+8A)^{-1}v$. Apply $P^{1/2}$ to $v=8Aw+w$ and
+use weighted Cauchy--Schwarz with factors $3/2$ and $3$. Thus
+\[
+  \langle v,Pv\rangle\le 96\langle w,A^2w\rangle+
+                   12\langle w,Aw\rangle
+             =\langle v,12A(I+8A)^{-1}v\rangle .
+\]
+Thus $Q\ge Y(A)$ where $Y(x)=96x^2/(11(1+8x))$. The
+function $Y$ is convex on $[0,1]$ by two differentiations,
+so $Y(x)+Y(1-x)\ge2Y(1/2)=48/55$. Put
+\[
+  F(x)=\frac{Y(x)}{Y(x)+Y(1-x)} .
+\]
+Then $Q\ge eF(A)$ and $I-Q\ge e(I-F(A))$, by the same
+estimate on $I-P$. No commutation of $A$ and $P$ has been used.
+Use $F(a)$ on the erasure symbol and
+$(Q-e F(A))/(1-e)$ on the surviving qubit, both effects by
+the two bounds. This implements the required pullback $Q$.
+Maximizing the pairing with a binary effect gives the trace of
+the positive part. Since total traces agree, this proves the
+norm comparison. The rule for choosing the effect is nonlinear.
+\end{proof}
+
+\paragraph{A second comparison in the environment.}
+Write $S\succeq T$ for complete binary dominance, that is,
+the amplified norm inequality \eqref{binary} with $S$ earlier
+and $T$ later. Equivalently, every joint effect after $T$ can
+be pulled back to a joint effect after $S$ giving the same
+operator on the input. Indeed the compact convex sets of
+pullbacks are compared by their support functions, the traces
+of positive parts of the outputs of Hermitian inputs.
+Write $T^c$ for the complementary channel, obtained by keeping
+the environment of an isometric implementation instead of the
+ordinary output. Any two choices simulate each other by channels.
+We will arrange both
+\[
+ S\succeq T,\qquad T^c\succeq S^c .
+\]
+An actual channel after $S$ gives these comparisons by keeping
+the earlier environment in the composite dilation. The two
+comparisons also persist under a common precursor. For the
+reverse order include the precursor's environment in the idle
+memory. Both orders tensorize by comparing one factor at a
+time. Finally, if $S$ dominates two alternatives in these two
+senses, it dominates any mixture. For the reverse comparison
+dilate the mixture with branch labels in the environment.
+Pinching the label there leaves the direct sum of the weighted
+complements. On each branch simulate the desired effect
+after $S^c$.
+
+\begin{lem}\label{elemcomp}
+For $0\le e\le 48/55$,
+\[
+ \mathcal U_e\succeq\mathcal V,\qquad
+ \mathcal V^c\succeq\mathcal U_e^c .
+\]
+Moreover $\mathcal V$ is a positive trace-preserving
+post-processing of $\mathcal U_e$.
+\end{lem}
+\begin{proof}
+The forward assertion is Lemma~\ref{qbit}. For a positive simulation
+send the flag to $I/2$ and apply
+$(\mathcal V-e\mathcal R)/(1-e)$ on the surviving qubit.
+This sends the Bloch ball into itself since $11(1-e)\ge1$.
+
+For the reverse assertion we give a general calculation. Let
+$J$ be the unnormalized Choi matrix of a channel $A\to B$,
+ordered input first, and put $I+H=d J^{\mathsf T}$ with
+$d=\dim B$, using the full transpose. Then $\Tr_B H=0$.
+A complement is
+\[
+ Z\longmapsto (I+H)^{1/2}(Z\otimes I_B/d)(I+H)^{1/2}.
+\]
+Indeed the isometry with coefficients
+$|i\rangle\mapsto\sum_{b,j}(\sqrt J)_{ib,j}|b\rangle|j\rangle$
+implements the channel. The complementary erasure channel
+survives with probability $e$. Its joint effects pull back
+to $M=eP+(1-e)F$ on the input and memory, where $F=I_A\otimes f$
+and $P$ is arbitrary. By spectral mixing take $P,f$ projections.
+Inflate $P,F$ by $I_B$ and $H$ by the memory identity. Only
+$F$ is required to commute with $H$.
+
+Let $k=\|H\|_\infty<1$ and define
+\[
+ C=M+FHF+(P-F)H(I-2F)(P-F)
+   =M+PH(I-2F)P+PHF+FHP.
+\]
+We have $\Tr_B C/d=M$ with the redundant identity suppressed.
+For $a=\|Px\|$, $b=\|Fx\|$,
+\[
+ \langle x,Cx\rangle\ge(e-k)a^2-2kab+(1-e)b^2.
+\]
+Thus $C\ge0$ if $e\ge k$ and $(e-k)(1-e)\ge k^2$.
+Complementing both projections replaces $C$ by $I+H-C$,
+so $(I+H)^{-1/2}C(I+H)^{-1/2}$ is an effect with the desired
+pullback. For $\mathcal V$, the four Pauli weights are
+$(3,2,3,3)/11$, so $k=3/11$ and the determinant slack
+at $e=48/55$ is $6/3025$. For smaller $e$ the complementary
+receiver can erase more often.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qutritthm}]
+Work first with a qutrit, the sum of a qubit subspace and
+one flag. Compress to the qubit by the channel $D$ which keeps
+the qubit block, discards cross terms and sends the flag to
+$I/2$. Regarding its output as embedded in the qutrit, $D^2=D$.
+Interpolate linearly from identity to $D$, then apply
+$\mathcal U_e$ after compression with $e$ increasing from zero
+to $48/55$. These parts are CP divisible. The first uses that
+the coefficients $1-u$ multiply on composing
+$(1-u){\rm id}+uD$, and the second uses further erasure.
+
+\paragraph{The final segment.}
+Use local time $t$ with $z=e^{-t/11}$ decreasing from one
+to $99/100$. On the compressed qubit put
+\[
+  \mathcal L_t=\exp(t(\mathcal V-{\rm id})),\qquad
+  r_t=\frac{7}{7+48z^{11}},\quad e_t=1-r_t,\qquad
+  \mathcal W_t=\mathcal U_{e_t}\mathcal L_t .
+\]
+Write $r=r_t$ when there is no ambiguity. These are channels
+by the Poisson expansion. Apply $\mathcal W_t$ after $D$.
+The definitions agree at the join.
+For $s<t$ put $h=t-s$ and $\beta=e_t/e_s$. Removing the
+zero-jump term of the Poisson expansion gives the channel
+\[
+ P_h=\sum_{j\ge1}\frac{h^j}{j!(\exp(h)-1)}\mathcal V^{j-1}.
+\]
+With $\iota$ the embedding of the qubit into the surviving plane,
+\begin{equation}\label{qgen}
+ \mathcal W_t=\beta\mathcal W_s+
+             (1-\beta)\iota P_h\mathcal V\mathcal L_s .
+\end{equation}
+Indeed $\beta r_s=r_t e^{-h}$ and $1-\beta=r_t(1-e^{-h})$.
+By Lemma~\ref{elemcomp} and the preceding closure properties,
+both binary comparisons follow, as does a positive propagator
+by mixing the identity with the indicated positive simulation.
+
+
+\paragraph{One experiment that improves.}
+Use three of the four Bell labels as equiprobable messages.
+For message $j$ prepare the equal mixture of the other three
+Bell states on the qubit subspace and an idle qubit. These
+signals are separable. Each is the average of three equal
+two-label mixtures from its support. Each such pair is locally
+unitarily equivalent to the two signs of
+$(|00\rangle\pm|11\rangle)/\sqrt2$, by diagonalizing the
+relative Pauli, so the mixture is separable.
+
+On $X,Y,Z$ the eigenvalues of $\mathcal L_t$ are $z^{12},z^{10},z^{10}$.
+Thus its Pauli probabilities in the order $I,X,Y,Z$ are
+\[
+  \tfrac14(1+z^{12}+2z^{10},\ 1+z^{12}-2z^{10},\ 1-z^{12},\ 1-z^{12}).
+\]
+Here $p_X\le p_Y=p_Z\le p_I$. Conditional on survival, all
+outputs are Bell diagonal so a Bell measurement with maximum
+likelihood decoding is optimal. The probability of a received
+label given message $j$ is $(1-p_i)/3$ where $i$ is the unique
+Pauli taking $j$ to that label up to phase. For three received
+labels one can choose a message with $i=X$. For the fourth
+the smallest available Pauli probability is $p_Y$. The erasure
+branch carries no information.
+Total success is
+\begin{equation}\label{three}
+ s(z)=\frac{1-r}{3}+\frac{r(4-3p_X-p_Y)}9
+     =\frac13+\frac{7z^{10}(3-z^2)}{18(7+48z^{11})}.
+\end{equation}
+Its derivative has the sign of
+$7(30-12z^2)-48(3z^{11}+z^{13})$, bounded above by $-4224/100$
+using $z^j\ge1-j/100$ on the whole interval. Hence success increases strictly
+with time. A CPTP propagator tensored with identity would pull
+each later measurement back to an earlier one, a contradiction.
+
+\paragraph{Junctions and dimensions.}
+Use three consecutive unit intervals. On each, interpolate
+the stated parameter over its range using fraction
+$g(u)/(g(u)+g(1-u))$ in local time $u$, where
+$g(u)=e^{-1/u}$ for $u>0$ and zero otherwise. Extend constantly
+afterwards. All derivatives at the joins agree. In larger
+dimension send the entire orthogonal complement of the qubit
+to $I/2$ in $D$, and use one flag thereafter. Propagators
+extend by measuring membership in the used subspace and
+preparing a fixed state on unused inputs.
+
+Finally take $H$ to be the initial state partially transposed
+on the side away from the evolution, with $R$ all idle
+registers. This transpose commutes with the dynamics. Thus
+both $(\|\rho^\Gamma\|_1-1)/2$ and $\log\|\rho^\Gamma\|_1$
+are nonincreasing by \eqref{binary}.
+\end{proof}
+
+The theorem concerns a smooth family starting at identity.
+The qubit minimality assertion uses \cite[Theorem~6]{CC} in
+that setting. The example changes its image on the last segment:
+the traceless qubit space stays fixed but the flag weight in
+every trace-one image changes. It therefore falls outside
+the image condition of \cite{CRS}. It does not contradict
+the guessing criterion of \cite{BD}, which allows more than
+two messages.
+
+
+\subsection{Which information measures miss the failure?}
+Let $\tau,\sigma$ denote joint input states, retaining any
+finite idle system. We use $D_\alpha^{\rm P}=(\log Q_\alpha^{\rm P})/
+(\alpha-1)$ and $\widetilde D_\alpha=(\log\widetilde Q_\alpha)/
+(\alpha-1)$ for the Petz and sandwiched R\'enyi divergences,
+where
+\[
+ Q_\alpha^{\rm P}(\tau,\sigma)=\Tr\tau^\alpha\sigma^{1-\alpha},
+ \qquad
+ \widetilde Q_\alpha(\tau,\sigma)=
+ \big\|\sigma^{(1-\alpha)/(2\alpha)}\sqrt\tau\big\|_{2\alpha}^{2\alpha}.
+\]
+Inverse powers are on the support. Above one the divergence
+is infinite unless $\tau$ is supported on $\sigma$. At one
+use the usual relative entropy, and at infinity take the
+limit. We state a general comparison to specify precisely
+the role of the two hypotheses.
+
+\begin{thm}\label{qseq}
+Suppose $S,T$ are channels with common input. For every joint
+input pair, the indicated divergences of the outputs cannot
+increase from $S$ to $T$ under the following hypotheses.
+\begin{enumerate}
+\item $S\succeq T$ suffices for $\widetilde D_\alpha$ at
+$1\le\alpha\le\infty$ and for $D_\alpha^{\rm P}$ at
+$0<\alpha\le 2$.
+\item $T^c\succeq S^c$ suffices for $\widetilde D_\alpha$ at
+$1/2\le\alpha<1$.
+\end{enumerate}
+In particular the path in Theorem~\ref{qutritthm} has
+both conclusions, including on every tensor power with
+arbitrary joint inputs. This includes monotonicity of root
+fidelity in the opposite direction.
+\end{thm}
+
+\paragraph{The weighted norm step.}
+Write $Z_L$ for a matrix after application of a channel $L$
+with identity on spectator registers. We allow a rectangular
+block $X$ by using different column and row spectator spaces
+and putting it in the off-diagonal of their direct sum.
+For $\rho\ge0$ on the row space, set
+\[
+ K_p(L)=\|\rho_L^{-1/b}X_L\|_p,\qquad
+ 1\le p\le2,\qquad 1/p+1/b=1 ,
+\]
+assuming $\operatorname{ran}X_L\subseteq\operatorname{supp}\rho_L$.
+Then $S\succeq T$ implies $K_p(T)\le K_p(S)$.
+
+Indeed for any partial isometry $V$ of the target block shape
+with $P=VV^\dagger$, pull the first effect back to the second
+in
+\[
+ \tfrac12\begin{pmatrix}P&V\\V^\dagger&V^\dagger V\end{pmatrix}
+ \quad\longmapsto\quad
+ \tfrac12\begin{pmatrix}P'&H\\H^\dagger&Q'\end{pmatrix}.
+\]
+Thus $\Tr V^\dagger X_T=\Tr H^\dagger X_S$ and
+$\Tr P\rho_T=\Tr P'\rho_S$. Twice the effect minus identity
+is a contraction, so $\|H\|_\infty\le1$. Also $HH^\dagger\le2P'$
+by squaring the effect. For finite $b\ge2$,
+\[
+ \|\rho_S^{1/b}H\|_b^b
+ =\Tr(H^\dagger\rho_S^{2/b}H)^{b/2}
+ \le\Tr H^\dagger\rho_S H\le2\Tr P\rho_T.
+\]
+Use scalar Jensen in an eigenbasis of the compressed matrix,
+mapping each vector by $H$ and assigning missing mass to
+eigenvalue zero. H\"older now gives
+\[
+ |\Tr V^\dagger X_T|\le K_p(S)(2\Tr P\rho_T)^{1/b}.
+\]
+For $p=1$ just use the polar partial isometry and $\|H\|_\infty\le1$.
+
+For a positive eigenvalue $\lambda$ of $\rho_T$ let
+$P_\lambda$ be its spectral projection. Take $V$ to be the
+polar partial isometry of one singular block of $P_\lambda X_T$
+with value $s>0$ and multiplicity $m$. The estimate becomes
+$\lambda^{-1/b}m^{1/p}s\le2^{1/b}K_p(S)$.
+The left side is that block's weighted norm. Sum by the triangle
+inequality, applying the argument on $n$ tensor copies.
+Only polynomially many blocks occur. Indeed the spectral
+projections of $\rho_T^{\otimes n}$ and of each corresponding
+compression of $(X_TX_T^\dagger)^{\otimes n}$ commute with
+permutations. For fixed row dimension $l$ the invariant
+matrix space has dimension at most $\binom{n+l^2-1}{l^2-1}$
+by counting simultaneous row and column index types. Distinct
+nonzero spectral projections of each operator are linearly
+independent. Tensorization of the hypothesis and multiplicativity
+of the norms let us take $n$-th roots, removing the polynomial
+and the factor $2^{1/b}$.
+
+\begin{proof}[Proof of Theorem~\ref{qseq}]
+\emph{Below one for the sandwiched divergence.}
+Let $N$ be either channel and $L=N^c$. Purify $\sigma,\tau$
+on the input, the idle system $R$ and additional purifiers
+as vectors $|s\rangle,|t\rangle$. Put
+$\rho=\Tr_R |s\rangle\langle s|$, $X=\Tr_R |s\rangle\langle t|$.
+After the channel isometry write the two vectors as coefficient
+matrices $B,A$ with rows indexed by ordinary output and $R$,
+and columns by environment and purifier. Thus
+\[
+ BB^\dagger=\sigma_N,\quad AA^\dagger=\tau_N,\quad
+ \rho_L=\overline{B^\dagger B},\quad X_L=\overline{B^\dagger A}.
+\]
+The support condition is automatic. Polar decomposition and
+$1/p-1/2>0$ give
+\[
+ K_p(L)=\|\sigma_N^{1/p-1/2}A\|_p,\qquad
+ K_{2\alpha}(L)^{2\alpha}=\widetilde Q_\alpha(\tau_N,\sigma_N)
+ \quad(1/2\le\alpha<1).
+\]
+Apply the weighted step from $T^c$ to $S^c$. Division by
+$\alpha-1<0$ gives the assertion.
+
+\emph{At and above one.}
+For $\alpha>1$ this follows directly from the known identity
+between regularized binary-test R\'enyi divergence and the
+sandwiched divergence \cite{MO,MH}. All binary probabilities
+of the target can be matched on the source, also on the
+tensor powers used in that identity. The endpoint limits
+give one and infinity. At one see also \cite{Fren}.
+
+\emph{The Petz divergences.}
+For positive outputs $A,B$ of the two inputs and a further
+output block $X$, assume first that both $A$ and $B$ are
+faithful on the common output support. With $t>0$ the trace
+norm of
+$\left(\begin{smallmatrix} A&hX\\ hX^\dagger&-tB\end{smallmatrix}\right)$
+at $h=0$ has, as coefficient of $h^2$,
+\[
+ 2\sum_{j,k}\frac{|\langle j|X|k\rangle|^2}{a_j+t b_k},
+\]
+in the respective eigenbases of $A,B$ with eigenvalues
+$a_j,b_k$. To see this, differentiate the positive spectral
+projection. Its derivative has zero diagonal blocks and its
+upper block solves $AZ+tZB=X$ by commutation. The derivative
+of the positive eigenvalue sum is the trace of the projection
+times the derivative of the matrix. The full trace is constant,
+giving the displayed coefficient. Under complete binary
+comparison this coefficient cannot increase, since the norms
+agree at zero. This argument also gives complete measured
+$\chi^2$ comparison by using equal diagonal states and $t=1$
+with a Hermitian difference in the off-diagonal, in the
+notation of \cite{Hir}.
+
+Set $X=A$ and halve the coefficient, calling the result $C(t)$.
+For $1<\alpha<2$, integrate $C(t)t^{\alpha-2}$ over $(0,\infty)$.
+For $0<\alpha<1$ integrate $(\Tr A-C(t))t^{\alpha-2}$.
+Substituting $t=a_j z/b_k$ termwise in each integral gives a
+positive scalar depending only on $\alpha$ times
+$\sum_{j,k}a_j^\alpha b_k^{1-\alpha}|\langle j|k\rangle|^2$.
+The directions after taking divergences agree. See also the
+general integral method in \cite{HMPB}. For boundary states
+add a positive multiple of their sum to each input, normalize
+and pass to the limit. On the common support this gives
+faithful pairs. Below one continuity of the positive powers
+suffices. Above one, support inclusion on the source passes to
+the target by matching effects. With inclusion, both supports
+of the perturbed denominators stay fixed, and without it the
+source bound is infinite. Take $\alpha\uparrow2$ for the
+remaining endpoint.
+\end{proof}
+
+\paragraph{Why both hypotheses matter.}
+In Theorem~\ref{puretest} below, take pure overlap $c\in(0,1)$
+and erasure $c^2$ on the target. For the two labels
+$\widetilde Q_\alpha$ drops from $c^{2\alpha}$ to $c^2$
+when $1/2\le\alpha<1$, despite complete binary dominance.
+In particular fidelity can detect that example. The additional
+environment comparison for Theorem~\ref{qutritthm} prevents
+this detection.
+
+\subsection{An exact many-copy separation}\label{binom}
+For channels $S,T$ let $d_n$ be the smallest half diamond
+distance between $T^{\otimes n}$ and a single channel applied
+after $S^{\otimes n}$. The decoder can process all $n$
+outputs jointly. The distance maximizes the trace distance
+(half trace norm) over joint inputs with a retained reference.
+The reference is unavailable to the decoder.
+This is the post-processing deficiency of \cite{Jen} with
+the half-norm convention.
+
+\begin{thm}\label{binoth}
+Take $S=\mathcal U_{48/55}$ and $T=\mathcal V$ from the
+three-level construction. For every $n\ge1$,
+\[
+ d_n=\operatorname{TV}\big(\operatorname{Bin}(n,2/11),
+                             \operatorname{Bin}(n,12/55)\big).
+\]
+Here $\operatorname{TV}$ is half the $\ell_1$ distance. Thus
+$d_1=2/55$, $d_n$ tends to one, and the first $n$ with
+$d_n>0.99$ is $3204$. Nevertheless every binary test of the
+target can be simulated on the source, with any memory. All
+the divergence comparisons in Theorem~\ref{qseq} hold
+at every block length.
+\end{thm}
+\begin{proof}
+For the upper bound send each erased position to $I/2$ and
+on survival apply a uniform choice of the three Pauli labels
+other than $X$. This is a Pauli channel with probability
+$q=12/55$ on $X$ and the remaining weight uniform on the
+other labels. The target has the same form with $p=2/11$.
+Mixtures of the same channels have half diamond distance
+at most the total variation of the mixing laws by the
+triangle inequality. For the two product laws the likelihood
+ratio depends only on the count of $X$ labels, giving the
+claimed upper bound.
+
+For the converse send independent halves of Bell pairs,
+keeping the other halves, then measure the Bell label on
+each output and its retained half. Let $K$ count the $X$
+labels. On the target $K$ has law $\operatorname{Bin}(n,p)$.
+For an arbitrary joint simulator, condition on the set of
+erased positions. The retained halves there are independent
+maximally mixed states in product with the entire decoder
+output. Tracing a Bell projector against a maximally mixed
+half gives $I/4$. Thus the erased positions alone contribute
+independent Bernoulli trials of parameter $1/4$, even if the
+decoder has entangled its outputs. Unconditionally their
+count is $\operatorname{Bin}(n,q)$, and the remaining count
+is nonnegative. Hence for every $k$ the simulated probability
+of $K\le k$ is at most the binomial distribution function at
+$q$. As $p<q$ the likelihood ratio is decreasing in $K$,
+so some such threshold attains total variation. This proves
+equality without presuming the simulator measures the flags.
+
+The limit follows from concentration at the two distinct
+means after dividing by $n$. The values are nondecreasing
+by discarding one trial. The exact numerical check uses
+\[
+ 55^n d_n=\sum_{j=0}^n\binom nj
+       \big(10^j45^{n-j}-12^j43^{n-j}\big)_+,
+ \qquad x_+=\max(x,0).
+\]
+The positive terms end at $j=639$ at both boundary lengths.
+Integer summation gives
+$0.98999480<d_{3203}<0.98999481$ and
+$0.99001014<d_{3204}<0.99001015$.
+The test and divergence claims follow by Lemma~\ref{elemcomp}
+and Theorem~\ref{qseq}.
+\end{proof}
+
+\paragraph{Static devices and an actual time path.}
+These two devices enter the proof of Theorem~\ref{qutritthm}.
+They are not asserted to be two times of that particular
+three-level path. They do occur as endpoints on a smooth
+five-level evolution. Compress onto a qubit by the idempotent
+channel $D$ as before, then increase erasure to $48/55$.
+On orthogonal summands of dimensions three and two use
+\[
+ (1-\theta)\mathcal U_{48/55}D\ \oplus\ \theta\mathcal V D,
+ \qquad 0\le\theta\le1,
+\]
+with the same smooth clocks. Forward binary dominance follows
+by reading the flag and replacing some first branches by second
+ones in the effect simulation. For the reverse comparison,
+a complementary channel pinched on its branch label gives
+the mixture of the two complements. In fact there are no
+off-diagonal environment blocks in this implementation, since
+the ordinary output summands are orthogonal. Apply the reverse
+binary comparison on the extra second branches. A positive
+propagator uses the positive map of Lemma~\ref{elemcomp}.
+For the three Bell mixtures above, success is affine in
+$\theta$, increasing from $1/3+7/495$ to $1/3+2/99$ by the
+same maximum likelihood calculation. Thus there is no channel
+between any two distinct times on this segment. The endpoint
+deficiencies are unchanged, since $D$ acts as the identity on
+the qubit and the used output subspaces can be embedded and
+retracted by channels.
+
+\subsection{Exact thresholds for classical and quantum blocks}\label{blockcomparison}
+The number $48/55$ has an explanation. The same calculation
+has a sharp form for a collection of quantum registers of
+possibly different sizes, with a classical label saying which
+register is present. We give the result for this entire family.
+
+Let the signal space be $\bigoplus_b\C^{d_b}$ and write
+\[
+ h=\sum_b d_b,\qquad D=\sum_b d_b^2\ge2,\qquad
+ \sigma=\bigoplus_b (d_b/D) I_{d_b}.
+\]
+Thus $h$ counts basis states and $D$ is the dimension of the
+block diagonal matrix algebra. Let $\mathcal E$ remove
+off-diagonal blocks, and $\mathcal R_\sigma(X)=(\Tr X)\sigma$.
+Use the channels
+\[
+ U_e(X)=(1-e)\mathcal E(X)\oplus e\Tr X,\qquad
+ V_a=(1+a)\mathcal R_\sigma-a\mathcal E,\qquad
+ 0\le a\le 1/(D-1).
+\]
+Output unitaries have no effect on the comparisons. A single
+block of size two with $a=1/11$ gives the earlier example up
+to such a unitary. If all blocks have size one the devices
+are classical. These formulas fix the replacement law. We do
+not optimize over other noise laws.
+
+\begin{thm}\label{paramlimit}
+Put $g=1-(D-1)a$ and $e_*=(1+a)g/(g+2a)$. The exact upper
+limits on erasure probability for simulation of $V_a$ from
+$U_e$ are as follows.
+\[
+\begin{array}{ll}
+ \text{One quantum channel}&e\le g,\\
+ \text{One positive trace-preserving map}&e\le1-(h-1)a,\\
+ \text{Every binary test with every idle memory}&e\le e_* .
+\end{array}
+\]
+The third row is equivalent to testing memories of dimension at
+most $2D-2$. Whenever it holds and $(2D-5)a\le1$, we also have
+$V_a^c\succeq U_e^c$, so all comparisons of
+Theorem~\ref{qseq} hold on every tensor power. This extra
+hypothesis is automatic for $D\le4$.
+For unrestricted joint channel simulation, at every length
+and every $e$,
+\[
+ d_n=\operatorname{TV}\left(\operatorname{Bin}(n,p),
+                        \operatorname{Bin}(n,\max\{p,q\})\right),
+ \qquad p=g/D,\quad q=e/D .
+\]
+\end{thm}
+
+\begin{proof}
+\emph{The two linear simulations.}
+Let $\Omega_b=\sum_{i=1}^{d_b}|b,i\rangle|b,i\rangle$.
+The Choi matrix of $V_a$ is
+$(1+a)I\otimes\sigma-a\sum_b|\Omega_b\rangle\langle\Omega_b|$.
+After conjugation by $I\otimes\sigma^{-1/2}$ its eigenvalues
+are $1+a$ and $g$. This proves complete positivity. The same
+calculation for $V_a-e\mathcal R_\sigma$ gives positivity of
+its Choi matrix when $e\le g$. Use $\sigma$ on erasure and
+the normalized residual channel on survival. Necessity follows
+also from the distance calculation below. At $e=1$ the only
+simulable member is the constant channel.
+
+If a positive map prepares $\tau$ on erasure, then
+$V_a(|i\rangle\langle i|)\ge e\tau$ for each block basis
+vector. Take its $i$-th entry and sum to get
+$e\le1+a-ah$. Conversely the positive operator
+$T=(1+a)\sigma-aI$ has this trace and is dominated by
+$V_a(\rho)$ for every state $\rho$, since $\mathcal E(\rho)\le I$.
+Use the normalized $T$ on erasure and the positive normalized
+residual map on survival. At zero erasure just use $V_a$.
+All flag maps here measure the flag first.
+
+\emph{Sufficiency for binary tests.}
+Take an effect on signal and memory, keeping its diagonal
+blocks $P_b$ since the other blocks do not contribute. Put
+\[
+ A_0=\sum_b\frac{d_b}D\Tr_{\C^{d_b}}P_b,\quad
+ A_b=I_{d_b}\otimes A_0,\qquad Q_b=(1+a)A_b-aP_b .
+\]
+Pinching in the signal basis costs at most $d_b$, by averaging
+over diagonal phase rotations. Hence $P_b\le D A_b$ and
+$P_b\le I$. Take the weighted harmonic mean of these two
+bounds, with weight $Da/(1+a)$ on the first. Invert after
+adding $\epsilon I$ to all three operators, average in the
+reversed order, invert again and let $\epsilon$ decrease to
+zero. For $a>0$ this gives
+\[
+ P_b\le (1+a)A_b(aI+gA_b)^{-1},\qquad
+ Q_b\ge Y(A_b),\quad Y(x)=\frac{(1+a)g x^2}{a+g x}.
+\]
+For $g>0$ convexity gives $Y(x)+Y(1-x)\ge2Y(1/2)=e_*$.
+Use the same flag fraction as in Lemma~\ref{qbit} evaluated
+at $A_0$, and the residual effect on each surviving block.
+The cases $a=0$ and $g=0$ are immediate for the asserted range.
+
+\emph{Necessity for binary tests.}
+If $D=2$ the signal is classical binary. The two input letters
+have output trace distance $a$ on $V_a$ and $1-e$ on $U_e$,
+giving the result. Take $D>2$, $B=D-2$. Use a memory
+$H\oplus L\oplus K$ of dimensions $2,B,B$. We construct
+two orthonormal frames $c_{bi}^{+},c_{bi}^{-}$ together
+forming a basis of $\C^{d_b}\otimes H$ in each block. Choose
+unit complex numbers $w_{bi}$ such that
+$\sum_{b,i}d_b w_{bi}=0$. This is possible by the polygon
+inequality, since $2\max_b d_b\le D$. Indeed rotating a new
+segment of length $s$ against a resultant of length $t$
+gives all lengths in $[|s-t|,s+t]$. Induction gives minimum
+resultant the excess of the longest length over the sum of
+the others, or zero. Set
+\[
+ c_{bi}^{\pm}=|i\rangle\otimes
+              (|0\rangle\pm w_{bi}|1\rangle)/\sqrt2 .
+\]
+For each sign the weighted partial trace
+$\sum_{b,i}(d_b/D)\Tr_{\C^{d_b}} |c_{bi}^{\pm}\rangle
+\langle c_{bi}^{\pm}|$ is $I_H/2$.
+
+We need orthonormal columns $\ell_{bi}$ in
+$\C^{d_b}\otimes L$ for each $b$ with weighted partial trace
+$I_L/B$ and zero weighted cross trace against $c^+$. To
+construct them, take the two rows with entries
+$\sqrt{2d_b/D}\,(c_{bi}^+)_{s,j}$, indexed by the two basis vectors $j$ of $H$, with $D$ columns indexed by $(b,s,i)$. The rows are
+orthonormal. Complete them to a unitary, writing $R$ for the
+$B$ remaining rows. Put
+\[
+  (\ell_{bi})_{s,j}=\sqrt{\frac{D}{B d_b}}\,R_{j,(b,s,i)} .
+\]
+The two partial trace assertions follow from row orthogonality.
+For the column assertion, sum the $(b,s,i),(b,s,i')$ entries
+of $R^\dagger R$ over $s$. Subtracting the contribution
+of the first two rows from the identity gives
+$(d_b-2d_b/D)\delta_{ii'}$, the required normalization.
+Make columns $k_{bi}$ on $K$ in the same way using $c^-$.
+
+For $0<\epsilon<1$ let $P_b$ project onto the vectors
+\[
+ \sqrt{1-\epsilon}\,c_{bi}^++\sqrt\epsilon\,\ell_{bi},
+ \qquad -\sqrt\epsilon\,c_{bi}^-+\sqrt{1-\epsilon}\,k_{bi}
+\]
+and the remainder of $\C^{d_b}\otimes K$ orthogonal to the
+$k_{bi}$. Now $A_0$ has scalar blocks
+$1/2,\epsilon/B,1-\epsilon/B$. Any simulating flag effect
+$f$ requires $Q_b\ge e I_{d_b}\otimes f$ and
+$I-Q_b\ge e I_{d_b}\otimes(I-f)$. Compress these inequalities
+to $(c_{bi}^+,\ell_{bi})$ and $(c_{bi}^-,k_{bi})$ respectively.
+In each case average the two-by-two matrices over $(b,i)$
+with weights $d_b/D$ before taking a Schur complement. This
+cancels the off-diagonal flag terms even for a nondiagonal $f$.
+Drop the nonnegative quantity subtracted at the lower right.
+For both $u=\Tr f_{HH}/2$ and $u=1-\Tr f_{HH}/2$ we obtain
+\[
+ \begin{pmatrix}
+ (1-a)/2+a\epsilon-eu&-a\sqrt{\epsilon(1-\epsilon)}\\
+ -a\sqrt{\epsilon(1-\epsilon)}&\epsilon(g+2a)/B
+ \end{pmatrix}\ge0 .
+\]
+Add the Schur inequalities before taking the limit to remove
+the possibly varying $f$. As $\epsilon\downarrow0$ this gives
+$e\le1-a-2a^2 B/(g+2a)=e_*$.
+
+\emph{The environment.}
+Put $r=1-e$, $k=(D-1)a$, $L_0=1-(D-2)a$. Normalizing the
+Choi matrix as above gives $I+H$ with eigenvalues $1+a,1-k$.
+It is real in the chosen bases and commutes with $I\otimes\sigma$.
+The complement therefore has the form
+\[
+  Z\longmapsto (I+H)^{1/2}(Z\otimes\sigma)(I+H)^{1/2}
+\]
+by the isometry of Lemma~\ref{elemcomp}. The partial expectation
+against $\sigma$ of $H$ is zero. On erasure the complement of
+$U_e$ retains the entire input, and on survival it retains only
+the block label. This follows by copying the label to the
+environment and putting the erasure branch in an orthogonal
+environment summand. Thus a joint effect pulls back to
+$M=eP+rF$ where $F=\bigoplus_b I_{d_b}\otimes f_b$ on input
+and memory. As before reduce to projections and inflate by
+identities. Then $[F,H]=0$.
+
+For a real $c$ set
+\[
+ C=M+FHF+c(P-F)H(I-2F)(P-F).
+\]
+Its partial expectation is $M$ and replacing $P,F$ by their
+complements sends $C$ to $I+H-C$. For $x$ put
+$y=(I-F)Px$, $z=FPx$ and $w=Fx$. Expansion gives
+\[
+ \langle x,Cx\rangle=e\|y\|^2+c\langle y,Hy\rangle+
+ \left\langle\binom zw,
+ \begin{pmatrix}eI-cH&cH\\ cH&rI+(1-c)H\end{pmatrix}
+ \binom zw\right\rangle .
+\]
+At an eigenvalue $u$ the determinant is $er+(e-c)u-cu^2$.
+In particular $c=e$ works for any such perturbation when
+$r\ge\|H\|_\infty^2$. For the stated range use instead
+$c=e/\max\{L_0,k\}$. Assume $a,e>0$, so $k<1$.
+We have $e\ge ck$, and $e-ca>0$ since $L_0=g+a>a$.
+
+When $L_0\ge k$ both determinants equal $e(r-ka/L_0)$,
+nonnegative since $r\ge1-e_*=a(1+k)/(g+2a)$ and
+$(1+k)L_0-k(g+2a)=(1+a)g$. When $L_0\le k$, the determinants
+at $a,-k$ are respectively $e(r-aL_0/k)$ and $e(r+1-2k)$.
+The first is nonnegative since $r\ge a$, and the second
+since $(2D-5)a\le1$ gives $e_*\le2g$. Thus
+$0\le C\le I+H$ by complementation. Conjugate by
+$(I+H)^{-1/2}$ to obtain the required effect. For $a=0$
+or $e=0$ a channel simulation already gives both comparisons.
+No necessity for the extra hypothesis on the reverse order
+is claimed.
+
+\emph{The exact distance.}
+Put $W=(D\mathcal R_\sigma-\mathcal E)/(D-1)$, a channel
+by the Choi calculation. We have
+$V_a=p\mathcal E+(1-p)W$ and
+$\mathcal R_\sigma=D^{-1}\mathcal E+(1-D^{-1})W$.
+When $q>p$, use $W$ on survival and $\sigma$ after erasure.
+This realizes the same mixture with $p$ replaced by $q$.
+Grouping the product mixtures by the number of copies of
+$\mathcal E$ gives the binomial upper bound. When $q\le p$
+the channel simulation is exact.
+
+Independently at each position sample $b$ with probability
+$d_b^2/D$ and send a normalized maximally entangled vector in
+that block, keeping the other half and the block choice.
+Count a hit when projection onto this same vector succeeds.
+On the target this has probability $p$, since $W$ gives no
+hits. At an erased site the effect induced on the decoder's
+output after averaging the reference is exactly
+\[
+  \bigoplus_b\frac{d_b^2}{D}\frac{I_{d_b}}{d_b^2}=I/D.
+\]
+Thus conditional on the erased set these sites give independent
+hits of probability $1/D$, regardless of the joint decoder.
+Their count alone has unconditional law $\operatorname{Bin}(n,q)$.
+For $q>p$ the threshold argument of Theorem~\ref{binoth}
+gives the reverse bound, including $p=0$. In particular no
+channel can simulate exactly when $e>g$.
+\end{proof}
+
+\paragraph{Sizes of the gaps.}
+With blocks of sizes $2,1$ and $a=1/10$, the three limits on
+$e$ are $3/5$, $4/5$ and $33/40$. Thus all three requirements
+can differ on a single family. For fixed $D\ge3$, the largest
+one-use error under complete binary dominance is
+\[
+ \max_a\frac{(D-2)a(1-(D-1)a)}{D(1-(D-3)a)}
+ =\frac{D-2}{D(\sqrt{D-1}+\sqrt2)^2}.
+\]
+Indeed use $e=e_*$ and differentiate in $a$. The unique
+maximizer is $a=1/(D-1+\sqrt{2(D-1)})$.
+For the qubit family the answer is $5/2-\sqrt6$.
+Across all these block models it is attained at $D=5$.
+To see this, put $s=\sqrt{D-1}$. The sign of the derivative
+in $s$ is the sign of $1+2s^2+2\sqrt2\,s-s^4$, negative
+and decreasing for $s\ge2$. Direct comparison at $D=3,4,5$
+finishes the check. The maximizing parameter at $D=5$ also
+satisfies the sufficient condition for the reverse comparison.
+
+For classical blocks, choose a uniform message from the $D$
+letters and transmit a uniform letter different from it.
+The best success on $U_e$ is $1/D+(1-e)/(D(D-1))$.
+On $V_a$ it is $(1+a)/D$, by guessing the received letter.
+Thus at the threshold the gain is $d_1/(D-1)$. In particular
+the three-letter example below gives a gain $1/48$ with no
+memory. These are explicit witnesses, with no assertion of
+optimality among all codes.
+
+Here are three exact crossings of $0.99$ for $d_n$ at $e=e_*$,
+all with both binary comparisons. The two middle probabilities
+are the parameters in Theorem~\ref{paramlimit}.
+\[
+\begin{array}{c|c|c|cc|c|c}
+ (d_b)&a&e_*&p&q&d_1&\min\{n:d_n>0.99\}\\\hline
+ (2)&1/11&48/55&2/11&12/55&2/55&3204\\
+ (2)&1/6&7/10&1/8&7/40&1/20&1344\\
+ (1,1,1,1,1,1)&1/7&4/7&1/21&2/21&1/21&752
+\end{array}
+\]
+Integer summation as in Theorem~\ref{binoth} gives
+$0.989986<d_{1343}<0.989987$ and
+$0.990004<d_{1344}<0.990005$ in the second row, and
+$0.989986<d_{751}<0.989987$ and
+$0.990006<d_{752}<0.990007$ in the last.
+The second qubit pair substituted into the five-level path
+still gives a strict three-message witness, with gain
+$(2a-(1-e_*))/9=1/270$ by the same Bell calculation.
+The classical row concerns a different device. The distances
+measure common simulation error, not guessing advantage.
+
+\paragraph{Every subinterval can have large simulation error.}
+For the orthogonally flagged segment
+$S_x=(1-x)U_e\oplus xV_a$, assume $q>p$ and write
+$q_x=(1-x)q+xp$. For $x<y\le1$,
+\[
+ d_n(S_x\to S_y)\ \ge\
+ \operatorname{TV}(\operatorname{Bin}(n,q_y),\operatorname{Bin}(n,q_x)),
+ \qquad\text{with equality for }y=1 .
+\]
+For the lower bound first process the desired output, keeping
+$V_a$ and using the product simulator above on $U_e$. This
+gives independent hits with probability $q_y$. On each source
+site the $V_a$ branch can be written
+$g\mathcal R_\sigma+(1-g)W$.
+Thus with total probability $(1-x)e+xg$ the source gets
+a replacement independent of the input, including erasures.
+The proof of Theorem~\ref{paramlimit} on these sites alone
+gives the lower bound. Keeping the $V_a$ branch and simulating
+the other branch gives the upper bound for $y=1$.
+Consequently the error tends to one between any two fixed
+distinct times on the moving five-level segment, however close
+the times. The statement is pointwise in that pair.
+
+\paragraph{A general endpoint formula.}
+For a full $d$-dimensional register, replace the target by
+any mixture of a Hilbert--Schmidt orthogonal unitary basis
+with law $\pi$. Put $b=e/d^2$ and choose $\gamma\in[0,1]$
+so $s_j=\max(b,\gamma\pi_j)$ sums to one. This is possible
+by continuity. The exact error is
+\[
+ d_n=\operatorname{TV}(\pi^{\otimes n},s^{\otimes n}).
+\]
+Indeed the uniform unitary law gives the white replacement
+channel by its Choi matrix. Use that replacement on erasure
+and the law $(s_j-b)/(1-e)$ on survival. For $0<e<1$ test
+on maximally entangled inputs, measure the induced orthonormal
+basis at each site and accept when the product of $\pi_j/s_j$
+is at least one. After any decoder, conditional on the erased
+set its letters there are independent uniform, also independent
+of the other measured letters. On surviving positions the
+proposed simulator uses only letters maximizing the ratio.
+It therefore maximizes acceptance conditional on any erased
+set and erased letters. Against this simulator the test gives
+exactly the displayed total variation. The two extreme erasure
+probabilities follow directly. No binary order assumption or
+multiplication law for the basis is needed.
+
+\section{Two pure signals and an erasure}\label{puresect}
+The preceding example retained positive divisibility.
+Here even this can fail, still on three levels. A precise
+difference between two thresholds explains why.
+
+\begin{thm}\label{puretest}
+Take two pure signals with absolute inner product $c$. The
+target returns their label with probability $1-e$ and a common
+erasure symbol with probability $e$. The following thresholds
+are exact.
+\begin{enumerate}
+\item Every binary test of the target with an arbitrary finite
+quantum memory can be simulated on the pure signals if and
+only if $e\ge c^2$.
+\item A single positive trace-preserving map taking both signals
+to their targets exists if and only if $e\ge c$. In this case
+a channel suffices.
+\end{enumerate}
+\end{thm}
+The second threshold is the usual two-state unambiguous
+discrimination bound \cite{IDP}. The use of erasure and pure
+signals has precedents in \cite{Mat,Riv}. The direction and the quantifier over memories matter.
+In Theorem~\ref{fourorders} we compare every pair of such
+experiments, with or without memory and with two or more outcomes.
+For the erasure-source, pure-target comparison without memory,
+see also \cite{Mat}. We prove the first part via a more general statement
+that also lets us interpolate in time.
+
+\begin{lem}\label{overlap}
+Let $0\le v<u<1$. Given two pure
+signals of overlap $u$, one can simulate every binary effect
+on two pure signals of overlap $v$ subject to a common erasure
+of probability
+\[
+ e=\frac{u^2-v^2}{1-v^2},\qquad r=1-e.
+\]
+The simulation is valid for arbitrary finite quantum side
+information. The erasure probability cannot be lowered.
+\end{lem}
+\begin{proof}
+Fix phases making both overlaps real nonnegative. Necessity
+uses only a scalar test. On survival project onto the first
+target vector and accept erasure as well. The first conditional
+acceptance is one, forcing a simulating effect to fix the first
+source vector. Its second acceptance must therefore obey
+$e+rv^2\ge u^2$.
+
+Let $\mathcal H$ be the memory, and let
+$J_i:\mathcal H\to\C^2\otimes\mathcal H$ attach the $i$th
+target vector, so $J_1^\dagger J_2=vI$. Write $T$ for the
+target effect on survival and $P$ for that on erasure,
+ignoring irrelevant cross blocks. By spectral decomposition
+and mixing it suffices to treat projections $T,P$. Put
+$P_i=J_i^\dagger T J_i$ and $Q_i=r P_i+eP$.
+We need to complete
+\[
+  0\le H=\begin{pmatrix}Q_1&Z\\Z^\dagger&Q_2\end{pmatrix}
+       \le \begin{pmatrix}1&u\\u&1\end{pmatrix}\otimes I.
+\]
+Indeed, if $V$ has the source vectors as columns in their
+plane, congruence by $V^{-1}\otimes I$ gives a physical
+effect with the desired compressions.
+
+Set $B_i=[\sqrt r J_i^\dagger T,\sqrt e P]$. For any memory
+operator $D$ write
+\[
+  K[D]=e(J_1D J_2^\dagger-J_2D J_1^\dagger).
+\]
+The skew sign in this formula is useful even for overlaps
+close to one. Define
+\[
+ uW=
+ \begin{pmatrix}
+  vI+K[I-2P]&\sqrt{r/e}\,K[P]J_2\\
+  \sqrt{r/e}\,J_1^\dagger K[P]&u^2 I
+ \end{pmatrix}.
+\]
+We have $B_iB_i^\dagger=Q_i$. Take $Z=B_1 W B_2^\dagger$.
+Multiplication gives
+\[
+ uZ=rvJ_1^\dagger T J_2+
+ rJ_1^\dagger\big[T K[I-2P]T+T K[P]+K[P]T\big]J_2
+ + e u^2P.
+\]
+Complementing both $P,T$ replaces the bracket by $K[I]$ minus
+itself, in the indicated order of multiplication. Since
+$J_1^\dagger K[I]J_2=e(1-v^2)I$ and $v^2+e(1-v^2)=u^2$,
+the two choices of $Z$ sum to $uI$. Thus it suffices to show
+$\|W\|_\infty\le1$. Indeed the positive block matrix with
+identity diagonal and off-diagonal $W,W^\dagger$, multiplied
+on the left by $\operatorname{diag}(B_1,B_2)$ and on the
+right by its adjoint, then gives $H\ge0$. The complemented
+effects give the other inequality.
+
+Split the memory by $P$. On its kernel the upper block of
+$uW$ has squared norm $v^2+e^2(1-v^2)\le u^2$, since $K[I]$
+is skew-adjoint with square $-e^2(1-v^2)I$. The lower block
+has norm $u^2$. On the range of $P$, set
+\[
+ X_i=\begin{pmatrix}\sqrt e\,J_i\\ -\sqrt r\,vI\end{pmatrix},
+ \qquad
+ C=\begin{pmatrix}vI-eJ_1J_2^\dagger&\sqrt{re}\,J_1\\
+       \sqrt{re}\,J_2^\dagger&eI\end{pmatrix}.
+\]
+Now $uW=C+X_2 X_1^\dagger$. Direct multiplication gives
+\[
+  X_i^\dagger X_i=u^2 I,\quad C^\dagger X_2=0,\quad
+  C^\dagger C=u^2 I-X_1X_1^\dagger .
+\]
+For the last identity use
+$J_1J_1^\dagger+J_2J_2^\dagger-
+v(J_1J_2^\dagger+J_2J_1^\dagger)=(1-v^2)I$
+on the signal plane tensored with the memory. Consequently
+$u^2W^\dagger W=u^2I-(1-u^2)X_1X_1^\dagger\le u^2 I$.
+This completes the simulation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{puretest}]
+Use $v=0$ in Lemma~\ref{overlap}, followed by any desired
+extra erasure. For the second assertion pull the target label
+measurement back to effects $T_1,T_2,T_*$. Zero
+misidentification forces $T_1u_2=T_2u_1=0$ on the source
+vectors. Thus $c=|\langle u_1,T_*u_2\rangle|\le e$ by
+Cauchy--Schwarz. Conversely on their plane take
+$T_1=(I-|u_2\rangle\langle u_2|)/(1+c)$ and the analogous
+$T_2$. Their sum is at most identity since the sum of the two
+pure projectors has smaller eigenvalue $1-c$. Measure and
+prepare the indicated labels, erasing on the residual effect.
+This achieves $e=c$ and extra random erasure gives every
+larger value. Orthogonal or identical signals give the two
+endpoints directly.
+\end{proof}
+
+\subsection{Four exact comparisons for a pair of signals}\label{four}
+Write $E(r,c)$ for the experiment returning one of two pure
+signals of overlap $0\le c<1$ with probability $0<r\le1$,
+and a common orthogonal flag otherwise. For two experiments
+write $(r_1,c_1)=(r_1,u)$ and $(r_2,c_2)=(r_2,v)$.
+Dominance means that each target measurement can be reproduced
+by a source measurement, simultaneously for both labels. With
+memory we allow measurements on signal and memory and require
+the conditional effects on the memory to agree. Without memory
+we ask for equality of the ordinary conditional probabilities.
+This is the decision problem comparison of binary experiments
+\cite{JenBin}. A fixed channel simulation of the whole
+device would suffice in all cases.
+
+\begin{thm}[Four orders]\label{fourorders}
+In each row, dominance of $E(r_2,v)$ by $E(r_1,u)$ holds
+exactly when \emph{both} quantities shown are at least as large
+for the source as for the target.
+\[
+\begin{array}{l|c|c}
+  \text{test}&\text{first quantity}&\text{second quantity}\\ \hline
+  \text{binary, without memory}&r\sqrt{1-c^2}&r(1-c^2)\\
+  \text{any outcomes, without memory}&r\sqrt{1-c^2}&r(1-c)\\
+  \text{binary, with memory}&r&r(1-c^2)\\
+  \text{any outcomes, with memory}&r&r(1-c)
+\end{array}
+\]
+Three outcomes suffice in either unrestricted row. A qubit
+suffices whenever memory is required. The last row is also
+equivalent to existence of a single channel, or even a positive
+trace-preserving map, taking both source states to their targets.
+Constant experiments are excluded from the table. They are
+dominated by every experiment and dominate only constant ones.
+\end{thm}
+
+\begin{proof}
+\emph{Binary tests without memory.}
+The support function of the convex set of achievable pairs of
+acceptance probabilities is the trace of the positive part of
+a real linear combination of the two states. Coefficients of
+like sign impose no condition. For opposite signs, normalize
+the absolute coefficients to sum to one and let $x\in[0,1]$ be
+their absolute difference. The trace norm of this combination,
+by the determinant on the signal plane, exceeds $x$ by
+\[
+  r\big[\sqrt{1-c^2+c^2x^2}-x\big]
+  =\frac{r(1-c^2)(1-x^2)}{\sqrt{1-c^2+c^2x^2}+x}.
+\]
+Thus $x=0$ and the limit after division by $1-x$ at $x=1$
+give the necessary conditions. They suffice. For $u\ge v$ the
+source denominator is smaller or equal. For $u<v$ divide numerator and
+denominator by $\sqrt{1-c^2}$ and use that the new denominator
+is nondecreasing in $c$.
+
+\emph{A qubit memory forces survival to decrease.}
+Use zero on target erasure. On survival project onto
+\[
+ \sqrt{1-h}\,|w_1\rangle|0\rangle+
+ \sqrt h\,|w_1^\perp\rangle|1\rangle,\qquad 0<h<1 ,
+\]
+where $w_1$ is the first pure target. The two conditional effects
+on the memory have distinct one-dimensional supports because
+$v<1$. A common positive contribution from source erasure
+must vanish. The first conditional effect has norm $r_2(1-h)$,
+so $r_1\ge r_2$ by taking $h$ to zero. Conversely when
+$r_1\ge r_2$, condition on source survival and compare to
+target survival $s=r_2/r_1$. For $u>v$ use
+Lemma~\ref{overlap}, followed by any extra erasure, since
+$s\le (1-u^2)/(1-v^2)$. For $u\le v$ even a channel can
+increase the overlap from $u$ to $v$, by attaching environment
+vectors of overlap $u/v$ to the targets and matching the
+source Gram matrix, with identity in the equal case. This
+proves the third row.
+
+\emph{Three outcomes force the last column for general tests.}
+A measurement can report a label without ever making an error
+or else abstain. Its largest average success for equal priors
+is $r(1-c)$ by the two-state unambiguous discrimination bound
+used in Theorem~\ref{puretest}. Indeed erasure must abstain,
+and the two conditional failure probabilities on survival
+have geometric mean at least $c$. This proves necessity even
+without memory. A positive trace-preserving simulation must
+obey this condition. It also requires $r_1\ge r_2$, since the
+common positive output from the source flag must be supported
+in the intersection of the target supports, hence at most on the flag.
+
+If $r_1\ge r_2$, these conditions suffice for a channel.
+On survival we need the standard two-state separation probability
+$s=r_2/r_1$ \cite[Eq.~(13)]{CB}. For $u>v$ use
+$s\le s_*=(1-u)/(1-v)$. Map the source vectors isometrically
+to $\sqrt{s_*}\,w_i|0\rangle+
+\sqrt{1-s_*}\,|*\rangle|1\rangle$, which have the same Gram
+matrix. Trace out the added register and apply extra erasure.
+For $u\le v$ use the overlap-increasing channel above. This
+proves the fourth row and all that remains in the second row
+when $r_1\ge r_2$.
+
+\emph{Simulating every ordinary measurement when $r_1<r_2$.}
+The first condition of the second row forces $u<v$. Put
+\[
+  s=r_1/r_2,\qquad
+  s_0=\sqrt{(1-v^2)/(1-u^2)},\qquad
+  t=s_0(1-u)/(1-v).
+\]
+Here $s\ge s_0$ and $t\ge1$. With probability $1-r_2$ common
+to both experiments reproduce the target flag measurement.
+On the remaining part the source has survival $s$, and we must
+simulate an arbitrary measurement of the pure targets.
+
+Let $p,q$ be the resulting two probability vectors. Two such
+laws are realizable on pure signals of overlap $v$ exactly when
+$\sum_i\sqrt{p_i q_i}\ge v$. Necessity is Cauchy--Schwarz
+on each effect. Conversely take purifications with components
+$\sqrt{p_i}|i\rangle|a\rangle$ and
+$\sqrt{q_i}|i\rangle|b\rangle$, choosing the common ancillary
+overlap to match $v$ after summing. The two vectors can then be
+obtained by an isometry, and measuring $i$ gives the laws.
+If the sum is zero then $v=0$ and no adjustment is needed.
+
+Set $\mu_i=(p_i+q_i)/2$, $z_i=|p_i-q_i|/(2\mu_i)$ on its
+support and $\phi(z)=1-\sqrt{1-z^2}$. Then
+$\E_\mu\phi(z)\le1-v$. Define
+\[
+  w=\min\{1,\ t^{-1}+(t-t^{-1})\phi(z)/2\}.
+\]
+Pointwise $w\ge z$ and
+\[
+  w\phi(z/w)=w-\sqrt{w^2-z^2}\le t\phi(z).
+\]
+Indeed before capping, $w$ is the average of $t\phi(z)$ and
+$(2-\phi(z))/t$, whose product is $z^2$. The displayed
+difference is the smaller number. At the cap use $t\ge1$.
+Furthermore
+\[
+  \E_\mu w\le (1+v)/(2t)+(1-v)t/2=s_0\le s.
+\]
+Increase the $w_i$ within $[z_i,1]$ to give mean $s$.
+The displayed difference can only decrease. Subtract the
+common law of mass $1-s$ with entries $\mu_i(1-w_i)$ from
+both $p,q$. The two nonnegative remainders have mass $s$ and
+their affinity is at least
+\[
+ s-\E_\mu[w\phi(z/w)]\ge s-t(1-v)=s-s_0(1-u)\ge su .
+\]
+Thus on source survival their normalizations are realized by
+one measurement. Use the removed common distribution on
+erasure. This finishes the second row.
+\end{proof}
+
+All separations in the table are witnessed by decision problems.
+For ordinary measurements, if a conditional probability table
+with $j$ columns cannot be simulated, separation from the compact
+convex set of source tables gives a real payoff matrix with $j$
+columns. Add a constant to each row to make entries nonnegative,
+then normalize to a joint law of input and message. This gives
+a guessing problem with $j$ messages. With memory the binary
+effect separation uses Hermitian coefficients instead, or
+equivalently the amplified trace norm as in \eqref{binary}.
+In particular the two middle tests are incomparable. From
+$E(1,1/2)$ to $E(3/4,0)$ every binary memory test passes but
+three ordinary outcomes suffice to show failure. In the reverse
+type of example $E(4/5,0)$ dominates $E(1,3/5)$ for every
+ordinary measurement but fails a binary qubit-memory test.
+
+\subsection{Which comparisons survive a change from guessing to entropy?}
+Let $X$ be the classical binary input and $Y_i$ the output of
+the $i$th experiment. Use von Neumann mutual information
+$I(A:B)=S(A)+S(B)-S(AB)$ with $S(\rho)=-\Tr\rho\log\rho$.
+Put $s_c=1-c^2$, $a_c=\operatorname{arctanh}(c)/c$ with
+$a_0=1$, and $h(p)=-p\log p-(1-p)\log(1-p)$.
+The following comparisons concern the usual more-capable,
+less-noisy and completely less-noisy orders, respectively
+\cite{HRF,TBR}. We specify the auxiliary registers explicitly.
+
+\begin{thm}\label{entropyorders}
+In each row, the inequality holds for all inputs of the
+specified kind exactly when both quantities in that row do
+not increase from the first experiment to the second.
+\[
+\begin{array}{l|c|c}
+ \text{comparison} & \text{first quantity}&\text{second quantity}\\\hline
+ I(X:Y_1)\ge I(X:Y_2) & r h((1+c)/2)&r s_c\\
+ I(U:Y_1)\ge I(U:Y_2) \quad (U\ \text{classical}) &r s_c a_c&r s_c\\
+ I(U:Y_1 C)\ge I(U:Y_2 C) \quad (C\ \text{quantum}) & r&r s_c
+\end{array}
+\]
+In the last row $U$ may be classical or quantum. A classical bit
+$U$ and qubit $C$ suffice to decide this row. It coincides with
+binary testing with memory and is preserved under tensor powers,
+even with arbitrarily correlated classical inputs and quantum
+side information.
+\end{thm}
+
+The pure-source, orthogonal-target case of the last row for
+classical $U$ is precisely the entropy comparison of Shi et al.
+\cite[Lemma~S2]{Shi}, with their erasure probability $1-r_2$
+and $r_1=1$. The threshold there is already $c_1^2$. The
+following argument uses simulation of effects and allows two
+arbitrary pure overlaps and flags on both sides. For earlier
+comparisons between pure and erasure channels see also
+\cite[pp.~6--7 and Appendix~A]{TBR}.
+
+\begin{proof}
+\emph{Without a reference.}
+At input probabilities $(1\pm x)/2$, the mutual information
+with the input is $rF_c(x)$ for
+\[
+  F_c(x)=h\left(\frac{1+\sqrt{c^2+s_c x^2}}2\right).
+\]
+Indeed the flag carries no information and the surviving
+conditional states are pure. The first row thus asks for
+pointwise comparison of two functions. The second asks that
+their difference be concave on $[-1,1]$, since the information
+with a classical $U$ is the Jensen gap for the signed biases
+conditioned on $U$. The functions are even.
+
+For $0\le x<1$ direct differentiation and substitution
+$z=y\sqrt{(1-x^2)/(1-x^2y^2)}$ give
+\begin{align*}
+ K_c(x)&=-\frac{1-x^2}{s_c}F_c''(x)\\
+ &=1+c^2(1-x^2)\int_0^1\frac{y^2\,dy}{1-(x^2+c^2(1-x^2))y^2}\\
+ &=\int_0^1\frac{w_x(z)}{1-c^2z^2}\,dz,\qquad
+ w_x(z)=\frac{1-x^2}{(1-x^2+x^2z^2)^{3/2}} .
+\end{align*}
+Here we used $\operatorname{arctanh}(b)/b=\int_0^1(1-b^2y^2)^{-1}dy$.
+We have $K_c(0)=a_c$ and $K_c(1-)=1$, the latter by bounded
+convergence before substitution. For $x_2>x_1\ge0$ the ratio
+$w_{x_2}/w_{x_1}$ decreases in $z$. Consequently if $u>v$ then
+$K_u/K_v$ decreases in $x$. Indeed this ratio is the mean of
+the increasing function $(1-v^2z^2)/(1-u^2z^2)$ with weights
+$w_x(z)/(1-v^2z^2)$. Tilting by a decreasing function lowers
+that mean, by integrating the product of opposite-signed
+differences over two independent draws. For $u<v$ the
+monotonicity reverses. Comparing the second derivatives at the
+two limits proves the second row.
+
+Using $F_c(1)=F_c'(0)=0$ and integrating twice gives
+\[
+ F_c(x)=\int_0^1(1-\max(x,t))(-F_c''(t))\,dt .
+\]
+The ratio of these kernels for $x_2>x_1\ge0$ is nondecreasing
+in $t$. The same averaging argument shows that $F_u/F_v$ is
+decreasing in $x$ for $u>v$, increasing for $u<v$ and constant
+for $u=v$. At $x=0$ the comparison is the first quantity in
+the first row. The ratio tends to $s_u/s_v$ as $x\uparrow1$
+because the small eigenvalue is asymptotic to $s_c(1-x)/2$
+and $h(z)\sim z\log(1/z)$ at zero. This proves that row.
+
+\emph{With a reference.}
+Complete binary testing of two channels implies the mutual
+information comparison with arbitrary references, even for
+quantum inputs. Indeed one can compare the trace norms of
+the outputs of each Hermitian pencil $(1-t)\rho+t\sigma$
+including the reference. Traces are equal, so the negative
+parts have ordered traces. By Frenkel's formula
+\cite[Theorem~6]{Fren}, relative entropy is the integral
+of these latter traces with weight $1/(|t|(t-1)^2)$ for
+normalized states. Apply this to $\rho_{UXC}$ and
+$\rho_U\otimes\rho_{XC}$, treating $UC$ as reference.
+Theorem~\ref{fourorders} proves sufficiency. Comparisons extend
+to tensor powers by replacing one channel at a time with all
+other outputs in the reference.
+
+For necessity let $U$ be classical with probabilities $1-p,p$
+and corresponding output states $\sigma,\rho$. For fixed states,
+\[
+ I(U:\text{output})=p\log(1/p)\Tr(\Pi_{\ker\sigma}\rho)+O(p).
+\]
+Indeed the eigenvalues emerging from zero in
+$(1-p)\sigma+p\rho$ are $O(p)$ and have sum
+$p\Tr(\Pi_{\ker\sigma}\rho)+O(p^2)$. This follows by
+differentiating the spectral projection onto that isolated
+cluster at zero. Its derivative has zero diagonal blocks
+by differentiating the projection identity. The other eigenvalues
+stay away from zero. The entropy expansion follows since
+$-x\log x$ is bounded for bounded $x\ge0$. Taking $X=U$
+and no reference gives coefficient $r_i s_{c_i}$.
+
+To force $r_1\ge r_2$, conditionally on $U=0$ take $X$ uniform
+with corresponding qubit memory vectors $|0\rangle$ and
+$\cos\theta|0\rangle+\sin\theta|1\rangle$. Given $U=1$
+use the first input with memory $|1\rangle$. For fixed
+$0<\theta<\pi/2$ the typical flag branch, when present, has
+full memory support. On survival the typical support tends as
+$\theta\downarrow0$ to the signal plane tensored with
+$|0\rangle$, since both pairs are linearly independent. The
+rare survival vector becomes orthogonal to that support.
+Taking $p\downarrow0$ first and then $\theta\downarrow0$ gives
+limiting coefficients $r_i$. This proves necessity.
+\end{proof}
+
+\paragraph{A consequence for the time-dependent examples.}
+Every pair of times in Theorem~\ref{qutritthm} and the next
+theorem obeys the mutual information comparison with arbitrary
+quantum references, including on all tensor powers. The same
+holds for the relative entropy of every pair of joint inputs.
+Thus none of these quantities detects the failure witnessed by
+three messages. Only the implication from binary testing to
+these entropic inequalities is being used for general channels.
+
+\subsection{A smooth path with no positive propagator}
+\begin{thm}\label{puredyn}
+There is a smooth qutrit evolution satisfying \eqref{binary}
+which fails positive divisibility on every nontrivial subinterval
+of its final moving segment. A single three-message test detects
+this with no idle memory and a fixed optimal decoder.
+\end{thm}
+\begin{proof}
+In a basis $1,2,*$ first interpolate from identity to the
+idempotent channel measuring the two classes $\{1,*\},\{2\}$
+and preparing their respective labels $1,2$. Use the same
+flat clocks as in Theorem~\ref{qutritthm}.
+Write $|\pm\rangle=(|1\rangle\pm|2\rangle)/\sqrt2$. Next
+send the classes to
+\[
+ |u_{1,2}(c)\rangle=\sqrt A\,|+\rangle\ \pm\sqrt B\,|-\rangle,
+ \qquad A=(1+c)/2,\quad B=(1-c)/2 ,
+\]
+as $c$ increases from zero to $a=1/4$. These signals start
+at the two respective labels. Increasing overlap from $v$
+to $u>v$ is possible by a channel. Append to each new vector
+an environment vector with pairwise overlap $v/u$.
+The resulting Gram matrix is the old one, so an isometry
+followed by discarding the environment suffices.
+
+On the final segment let $c$ decrease from $a$ to zero.
+Use the same pure signals with survival
+$R_c=(1-a^2)/(1-c^2)$ and otherwise output $|*\rangle$.
+For $v<u$ in this interval,
+\[
+ R_v/R_u=(1-u^2)/(1-v^2).
+\]
+Thus every later binary effect can be simulated earlier.
+On the old erasure use the later erasure effect. Conditional
+on old survival, apply Lemma~\ref{overlap} to the two
+surviving vectors with the displayed survival ratio.
+The effective effects on the memory agree for each class.
+This proves \eqref{binary} as in Lemma~\ref{qbit}, including
+arbitrary Hermitian input blocks. Hold the final map constant.
+
+Take messages $1,2$ and their equal mixture with priors
+$(p,p,q)=(4/15,4/15,7/15)$ respectively. Put $h=q/p-1=3/4$.
+Always assign erasure to the third message. In the $+,-$
+basis the third surviving state is $\operatorname{diag}(A,B)$.
+By averaging under the sign flip and interchange of the first
+two messages one can take the first two effects to be
+\[
+  \tfrac12\begin{pmatrix}x&\pm y\\
+                        \pm\bar y&z\end{pmatrix},\qquad
+ 0\le x,z\le1,\quad |y|\le\sqrt{xz}.
+\]
+The remaining effect is $\operatorname{diag}(1-x,1-z)$.
+Choose the maximizing $y=\sqrt{xz}$. The excess over always
+guessing the third message, divided by $pR_c$, is
+\[
+  -h(Ax+Bz)+2\sqrt{ABxz}.
+\]
+This is concave, with both partial derivatives nonnegative
+at $(1,1)$ since $B/A\ge3/5>h^2$. The tangent plane proves
+optimality there. The resulting decoder is just the fixed
+basis measurement in $1,2,*$, with success
+\[
+  q+p(1-a^2)\frac{\sqrt{1-c^2}-h}{1-c^2}.
+\]
+Its derivative in $c$ is
+$p(1-a^2)c(\sqrt{1-c^2}-2h)/(1-c^2)^2<0$ for $c>0$.
+This means a strict increase for every later time on the
+segment, including the endpoint. Even a positive trace-preserving
+propagator would pull back the three-outcome measurement,
+which is impossible.
+\end{proof}
+
+
+\paragraph{All starting overlaps.}
+The same construction works for any $0<a<1$, with the same
+fixed ensemble. More generally take $1/2\le h<1$ and
+$(p,p,q)=(1,1,1+h)/(3+h)$. Whenever $B/A\ge h^2$ the same
+basis decoder remains optimal by the tangent argument. When
+$B/A<h^2$, complete the square to get
+\[
+  -h(Ax+Bz)+2\sqrt{ABxz}
+   =(h^{-1}-h)Bz-h\big(\sqrt{Ax}-\sqrt{Bz}/h\big)^2 .
+\]
+The optimum is attained at $z=1,\ x=B/(Ah^2)$. The success
+probability in this range is therefore
+\[
+  q+\frac{p(1-a^2)(h^{-1}-h)}{2(1+c)}.
+\]
+It strictly increases as $c$ falls, and agrees with the previous
+formula at the switch. In particular with $h=1/2$ one fixed
+decoder works for every $a\le3/5$, including $a=1/2$ where
+the gap $a-a^2$ between the two erasure thresholds is largest.
+The four orders give another proof of the obstruction. The
+quantity $R_c(1-c^2)$ stays fixed, $R_c$ decreases, and
+$R_c(1-c)=(1-a^2)/(1+c)$ strictly increases.
+
+\paragraph{Explicit priors for the missing comparison.}
+In fact the same three preparations suffice whenever the
+quantity $C_i=r_i(1-c_i)$ increases. Let $S_i(h)$ be the
+optimal success at the priors above, with $0<h<1$. Then
+\[
+  C_i\le\frac{S_i(h)-q}{p(1-h)}
+       \le\frac{1+h}{2h} C_i.
+\]
+Use the feasible $x=B/A,\ z=1$ for the lower bound and the
+completed square for the upper bound. Thus if $C_2>C_1$,
+every $h$ strictly between $C_1/(2C_2-C_1)$ and one detects
+a failure, without any memory.
+
+\subsection{The largest undetected increase in an ordinary guessing game}
+Here the hypothesis tests allow arbitrarily large memories, but
+the guessing game whose increase we maximize has no memory.
+It allows any finite number of messages, arbitrary priors, and
+any stochastic encoding into the two input labels. In particular
+this is a question about a probability of success. Allowing
+general rewards in $[0,1]$ will change the answer.
+
+\begin{thm}[Sharp guessing bound]\label{bestgain}
+Fix $0<r_2<r_1\le 1$. Over all pairs $E(r_1,u),E(r_2,v)$
+satisfying binary dominance with memory, the largest increase
+in optimal guessing probability is
+\[
+ r_1\Delta(a),\qquad
+ s=r_2/r_1,\quad a=\sqrt{1-s},\qquad
+ \Delta(a)=\frac{(1-a)a^2}{4+3a+\sqrt{16+24a}} .
+\]
+It requires $u=a,v=0$. Three messages suffice. With no
+restriction on the survivals the maximum is
+\[
+ \frac{33-7\sqrt{21}}{72}=0.01280514\ldots ,
+\]
+about $1.28$ percentage points. At equal survivals, or for a
+constant target, the maximum is zero.
+\end{thm}
+
+\begin{proof}
+Both devices can read their erasure flag and on that event
+achieve $q$, the largest prior. Subtract the common contribution
+$(1-r_1)q$ and divide by $r_1$. We now compare a pure pair
+of overlap $u$ with a pair of overlap $v$ surviving with
+probability $s$. By Theorem~\ref{fourorders} we have
+$u\le\sqrt{1-s+sv^2}$.
+
+\paragraph{Decomposing the target decoder.}
+For a measurement on target survival write its two conditional
+laws on guesses as $m_i(1\pm b_i)$ with
+$\sum_i m_i=1$, $\sum_i m_i b_i=0$. Split $m$ into a convex
+combination of laws $n$ on at most two guesses, each with
+$\sum_i n_i b_i=0$. Indeed match the positive and negative
+masses $m_i|b_i|$, and take singletons at zeros.
+On a component the two laws $n_i(1\pm b_i)$ have affinity
+\[
+ w=\sum_i n_i\sqrt{1-b_i^2},\qquad
+ \E w=\sum_i m_i\sqrt{1-b_i^2}\ge v .
+\]
+The inequality is Cauchy--Schwarz on the original effects.
+The component laws can be obtained by measuring the two
+square-root probability vectors, whose overlap is $w$.
+The target payoff is the same convex combination of component
+payoffs, using the flag guess in every component.
+
+\paragraph{Matching the components on the source.}
+A pure pair of overlap $u$ can produce a flagged mixture of
+pure pairs of overlaps $x_j$ whenever their mean is at least
+$u$. Use coherent sums in the orthogonal branches with
+amplitudes equal to the square roots of their probabilities.
+Attach environment vectors with overlap $u/\E x_j$, using
+identical vectors if the mean is zero, then erase coherences
+between branches and discard the environment. The isometry
+exists by equality of the two Gram matrices.
+Thus the source may realize the same weights with overlaps
+$x(w)=\sqrt{1-s+sw^2}$, by convexity and monotonicity.
+The mixture weights are independent of the input label.
+
+Let $\mu_{xi}$ be the joint probability of input $x$ and
+message $i$, and $p_i=\sum_x\mu_{xi}$. For a component with
+guesses $i,j$ put
+\[
+ p=\frac{p_i+p_j}{2},\quad d=\frac{|p_i-p_j|}{2},\quad
+ L=\frac{|\mu_{1i}-\mu_{2i}-\mu_{1j}+\mu_{2j}|}{2}\le p.
+\]
+At pure overlap $z$, the best payoff using these two guesses
+is $p+d$ if $L\le d$, and otherwise
+\[
+ p+D(z),\qquad D(z)=\sqrt{L^2(1-z^2)+d^2z^2}.
+\]
+Indeed the difference of the two subnormalized states has
+trace of absolute value $2d$ and determinant
+$(d^2-L^2)(1-z^2)$ on the signal plane. Singletons and pairs
+with $p+D(w)\le q$ or $L\le d$ need only the most probable
+message on the source. When either guess has prior $q$, take
+$D=D(w)$ in the remaining case. Then
+\[
+ D(x(w))=\sqrt{sD^2+(1-s)d^2}\ge sD+(1-s)d,
+\]
+enough to match the target including its flag since $q=p+d$.
+
+\paragraph{The price of the third message.}
+Otherwise a distinct message has prior $q$. Write $D=D(w)$
+and $h=(q-p)/D$. We may take $0\le h<1$. Since $D\le p$,
+\[
+ (3+h)D\le 2p+q\le 1 .
+\]
+The target payoff above $q$ is at most $sD(1-h)$.
+Put $z(t)=\sqrt{w^2+(1-w^2)t^2}$. The source overlap
+$x(w)=z(a)$ can itself be split into pairs of overlaps
+$z(t)$ for any distribution with $\E t=a$, again by convexity.
+On each branch take the two guesses or take the constant
+guess, using
+$D(z(t))^2=(1-t^2)D^2+t^2d^2$. This gives at least $DG_a(h)$
+above $q$, where
+\[
+ G_c(h)=
+ \begin{cases}
+  \sqrt{1-c^2}-h,&h\le k_c=\sqrt{(1-c)/(1+c)},\\
+  (1-c)(h^{-1}-h)/2,&h\ge k_c .
+ \end{cases}
+\]
+For the first line take $t=a$. For the second, mix
+$t_0=(1-h^2)/(1+h^2)$ with $1$, putting mass
+$(1-a)/(1-t_0)$ at $t_0$ and guessing the constant at $1$.
+Consequently a positive increase in a component is bounded by
+\[
+ g(h)=\frac{s(1-h)-G_a(h)}{3+h}.
+\]
+This bound is attained for $u=a,v=0$, using the two labels
+and their equal mixture with priors proportional to
+$(1,1,1+h)$. The preceding two-dimensional decoder calculation
+gives exactly $G_a(h)/(3+h)$ above the largest prior for the
+source.
+
+\paragraph{Optimization and equality.}
+The first branch of $g$ is strictly increasing. On the second
+\[
+ g(h)=\frac{(1-a)(1-h)((1+2a)h-1)}{2h(3+h)} .
+\]
+The derivatives agree at $k_a$ and the derivative on the
+second branch has the sign of $3+2h-(5+8a)h^2$. Thus
+$h=3/(\sqrt{16+24a}-1)$ uniquely maximizes $g$, with value
+$\Delta(a)>0$. Equality requires $D=p$ on each component
+and $d\le hD<D$, hence $w=0$ and $v=0$. If $u<a$ and $v=0$,
+use the same proof with $G_u$ in place of $G_a$ on the source.
+It strictly increases for $h<1$ as the overlap decreases,
+excluding equality.
+
+At a positive second-branch maximum $h>1/3$. With $h$ fixed,
+maximize the quadratic in $a$, temporarily ignoring the branch
+condition. Its vertex is $(1+h)/(4h)$, giving the upper bound
+$(1-h)(3h-1)^2/[16h^2(3+h)]$. Its derivative has the sign of
+$3-7h^2$ on $(1/3,1)$. The maximizers
+$h=\sqrt{3/7}$, $a=(3+\sqrt{21})/12$ satisfy the branch
+condition and give the asserted value. The degenerate cases
+follow by exact simulation.
+\end{proof}
+
+For a rational example take $a=2/3$, $h=3/5$ and priors
+$(5,5,8)/18$. The optimal success increases from $40/81$
+to $41/81$ along the path of Theorem~\ref{puredyn} with this
+starting overlap. The ensemble is fixed and its optimal
+decoder changes along the path. This example is slightly
+below the optimum.
+
+\subsection{Bounded rewards and simulation by one channel}
+Let $B$ be the greatest target advantage in ordinary decision
+problems. The two labels have arbitrary prior, a measurement
+selects a decision, and its reward in $[0,1]$ can depend on
+that decision and the label. Write $\delta$ for the least,
+over channels from source to target, of the maximum of the two
+labelwise trace distances, with trace distance half the trace
+norm. The same quantity for experiments viewed as channels
+from a classical register is half the best diamond norm error.
+Indeed testing a single label gives the lower bound. On a
+joint input the outputs are sums over labels with positive
+memory coefficients, and the triangle inequality gives the
+upper bound. Simulating the device and then using any desired
+decision rule shows $B\le\delta$.
+
+\begin{thm}\label{risk}
+Put $t_c=\sqrt{1-c^2}$. If $r_1\ge r_2$, let $s=r_2/r_1$
+and $d=1-u$. For $s(1-v)\le d$ one has $B=\delta=0$.
+Otherwise
+\[
+  B=\delta=\tfrac{r_1}{2}\big[s t_v-\sqrt{d(2s-d)}\big].
+\]
+In particular, under binary dominance with memory, the maximum
+of either quantity is $3/128$. It is attained at
+$r_1=1,u=5/8,v=0,r_2=1-u^2$.
+
+For $r_1<r_2$ put $a=r_2t_v$ and $b=(r_1-r_2(1-v))_+$,
+where $x_+=\max(x,0)$. Then
+\[
+  2B=(a-r_1t_u)_+,\qquad
+  2\delta=\operatorname{dist}\big((a,b),\{(x,y):0\le x\le r_1 t_u,
+                                             \ x^2+y^2\le r_1^2\}\big)
+\]
+in Euclidean distance. In both regimes the optimum simulation
+error is unchanged if positive trace-preserving maps are allowed.
+\end{thm}
+\begin{proof}
+Represent pure signals of overlap $c$ by Bloch vectors
+$(\pm t_c,0,c)$, with the flag outside the qubit.
+First take $r_1\ge r_2$. The zero case is Theorem~\ref{fourorders}.
+In the remaining case use state separation from $u$ to
+$y=1-d/s>v$ with success $s$, erasing on failure. On success
+randomly apply the Pauli $X$ with probability $(1-v/y)/2$,
+preserving the transverse coordinate and changing the height
+to $v$. The source flag goes to the target flag.
+The labelwise trace distance is $r_2(t_v-t_y)/2$, as claimed.
+
+For a matching decision take equal label priors and rewards
+one for a correct label, zero for an error and $(1+h)/2$ for
+abstention, where $h=\sqrt{d/(2s-d)}$. Above always abstaining,
+the optimum on $E(r,c)$ is $rG_c(h)/2$. Indeed on survival
+the two label scores are given by the two equally weighted
+pure projectors and the abstention score by $(1+h)$ times
+their average with the same weight. This is the decoder
+calculation in Theorem~\ref{bestgain} with the normalization
+changed from $1/(3+h)$ to $1/2$. As $k_u\le h=k_y<k_v$,
+substitution gives exactly the desired difference. This
+ordinary decision also bounds every positive simulator from
+below. When $v=0$ the optimal simulator realizes the
+two-state error tradeoff for a fixed inconclusive rate
+\cite[Eq.~(13)]{Bagan}. Here the comparison also optimizes
+over possible changes of the flag probability.
+
+For binary dominance with memory we must have
+$s\le t_u^2/t_v^2$. A positive difference requires $u>v$
+and increases with $s$ in this range. Putting $s=t_u^2/t_v^2$
+gives
+\[
+ \frac{r_1(1-u)(u^2-v^2)}
+ {2t_v(1+u+\sqrt{1+2u+v^2})}.
+\]
+It decreases with $v^2$ since $(u^2-v^2)/t_v$ does.
+At $v=0,r_1=1$ the expression is
+$(1-u)(\sqrt{1+2u}-1)^2/4$, maximized at $u=5/8$.
+
+\paragraph{Higher survival on the target.}
+Let $p=r_2>q=r_1$. If $p t_v\le q t_u$, all ordinary
+measurements are simulated by Theorem~\ref{fourorders},
+since $u<v$ implies $(1-u)/t_u\ge(1-v)/t_v$. Otherwise
+choose $y>v$ with $pt_y=qt_u$. Every ordinary measurement on
+$E(p,y)$ can be simulated by the source, and the same random
+Pauli as above changes the height to $v$ at trace error
+$(pt_v-qt_u)/2$ from the target. Pull back each desired
+measurement this way. Ordinary equal-prior guessing attains
+the bound.
+
+For a single simulator dephase the flag and average under
+simultaneous exchange of the labels and under conjugation
+in the real bases on input and output. Conjugating on both
+sides preserves complete positivity by conjugating the Kraus
+matrices. Convexity shows the error cannot increase. The
+surviving blocks now have mass $R$ and unnormalized Bloch
+vectors $(\pm x,0,Z)$, with $x\ge0$ after a possible sign
+flip. Trace contraction gives $x\le qt_u$. If $L\le q$ of
+the mass comes from the original surviving signals, the
+common flag contribution has no transverse coordinate, so
+\[
+ |Z|\le R-L+\sqrt{L^2-x^2}\le R-q+\sqrt{q^2-x^2}.
+\]
+The second inequality uses monotonicity in $L$. These bounds
+hold also for positive maps. At $R=p$ every such point is
+attainable by a channel. On survival increase the pure overlap
+to $\sqrt{1-(x/q)^2}$ and use random $X$ conjugation to
+choose any allowed height in that part. Use the source flag
+to provide mass $p-q$ of any common diagonal signal and the
+remaining flag mass $1-p$.
+
+At general $R$ twice the error is
+\[
+ |R-p|+\max\{|R-p|,\sqrt{(x-a)^2+(Z-pv)^2}\}.
+\]
+Projecting $Z$ to the allowed height interval at $R=p$
+changes it by at most $|R-p|$. Thus fixing $R=p$ never
+hurts. Removing the common height allowance $p-q$ leaves
+the stated disk distance.
+\end{proof}
+
+\begin{cor}\label{orddef}
+If \emph{all} ordinary measurements can be simulated, the largest
+possible single-channel error $\delta$ in this family is
+\[
+ \max_{0<x<1}\frac{x}{1+x^2}
+       \big(\sqrt{1+(1-x)^2}-1\big)=0.06079255\ldots .
+\]
+\end{cor}
+\begin{proof}
+In the only nontrivial case $p>q$ and $a\le qt_u$. Here $b>0$
+and $a^2+b^2=q^2+2p(1-v)(p-q)>q^2$. The radial projection
+respects the transverse bound. Thus
+$2\delta=\sqrt{q^2+2p(1-v)(p-q)}-q$, decreasing in $q$.
+Use $u=0,q=p t_v$, then $p=1$, and put $x=\sqrt{(1-v)/(1+v)}$.
+The derivative vanishes precisely when
+$(1-2x-x^2)\sqrt{1+(1-x)^2}=x(1+x^2)$. The left side decreases
+to zero on $[0,\sqrt2-1]$ while the right side increases, and
+there are no later roots.
+\end{proof}
+
+The preceding two maxima impose different restrictions.
+The binary test with memory and the unrestricted ordinary
+test are incomparable, just as in Theorem~\ref{fourorders}.
+
+\paragraph{Consequences and related results.}
+On the image of the earlier map the later output defines a
+linear map because \eqref{binary} implies kernel inclusion.
+This map is trace preserving and contractive in trace norm
+at every matrix size. To include non-Hermitian inputs place
+the input and its adjoint in the two off-diagonal blocks of a
+Hermitian matrix, doubling the trace norm. At every size a
+positive input on the image has positive output, since its
+trace is preserved and its trace norm cannot grow. Yet in
+Theorem~\ref{puredyn} even a positive trace-preserving
+extension to the whole algebra is impossible. Compare the
+extension problem in \cite{HJRW} and the image assumption of
+\cite{CRS}. In particular the pure input span in this segment
+does not contain the full identity. Divisibility for the
+different order of composition in the Heisenberg picture
+\cite{Heis} is a separate question.
+
+Ko{\l}ody\'nski, Rana and Streltsov \cite{KRS} give a
+tripartite negativity test for invertible evolutions and qubits.
+Both qutrit paths above rule out its general extension with
+negativity. This leaves room for other entanglement measures.
+
+
+\section{A classical example with four outputs}\label{negative}
+We give two classical channels for which every binary test,
+even with arbitrary quantum memory, favors the first. The
+second cannot be obtained from it by post-processing. We then
+embed them in a smooth evolution starting at the identity.
+Here the moving part uses classical outputs throughout.
+The classical erasure and exclusion comparison builds on
+Bertschinger and Rauh \cite[Example~18]{BR}.
+
+\begin{thm}\label{neg}
+There is a smooth family of channels $(\Lambda_t)_{t\ge0}$ on a
+system of dimension four with $\Lambda_0={\rm id}$ such that
+for every finite auxiliary system $R$ and every Hermitian $X$
+on the system and $R$,
+\begin{equation}\label{tracemonotone}
+ t\longmapsto\|(\Lambda_t\otimes{\rm id}_R)(X)\|_1
+                 \quad\text{is nonincreasing},
+\end{equation}
+yet the family is not CP divisible. In fact at a pair of times
+no positive trace-preserving propagator exists. Negativity and
+logarithmic negativity across the evolving laboratory and any remote party are nonincreasing
+for all probes with arbitrary idle systems. Both divergence
+comparisons of Theorem~\ref{qseq} hold, even on all tensor
+powers. One fixed three-message test with no memory improves
+strictly on a whole interval where every forward positive
+trace-preserving propagator fails to exist.
+\end{thm}
+
+\begin{proof}
+Use a ternary classical input $x$. Channel $U$ reveals $x$
+with probability $3/8$ and gives an erasure symbol otherwise.
+Channel $V$ returns one of three labels $i$, with
+\[
+       p_{i|x}=\begin{cases}
+           1/6&i=x,\\
+           5/12&i\ne x .
+       \end{cases}
+\]
+Any post-processing of $U$ contains a common distribution of
+weight $5/8$ in the three output laws. Their common mass for $V$
+is only $\sum_i\min_x p_{i|x}=1/2$. This also rules out positive
+trace-preserving processing of the corresponding diagonal states:
+measure its output in the label basis.
+
+\paragraph{Every binary experiment can be simulated.}
+Let $P_1,P_2,P_3$ be arbitrary effects on $R$, the diagonal
+blocks of a binary effect after $V$. Put
+\[
+  A=(P_1+P_2+P_3)/3,\qquad
+  F=3A^2-2A^3,\qquad
+  Q_x=\sum_i p_{i|x}P_i=\tfrac54 A-\tfrac14P_x .
+\]
+Then $0\le F\le I$ and
+\begin{equation}\label{erasesandwich}
+       \tfrac58 F\le Q_x\le\tfrac58 F+\tfrac38 I .
+\end{equation}
+For $P=P_x$, weighted Cauchy--Schwarz on the two summands of
+$P^{1/2}v=P^{1/2}Av+P^{1/2}(I-A)v$ gives
+\[
+  P\le\tfrac52 APA+\tfrac53(I-A)P(I-A)
+    \le\tfrac52 A^2+5A(I-A)^2
+    =5A-\tfrac52 F.
+\]
+We used $P\le I$ in the first term and $P\le3A$ in the second.
+This proves the lower inequality. Apply it to $I-P_i$ to obtain
+the upper one, since $3(1-a)^2-2(1-a)^3=1-(3a^2-2a^3)$.
+No commutation of different effects was used.
+
+After $U$, use $F$ on erasure and
+$(Q_x-(5/8)F)/(3/8)$ on reading $x$. These are effects by
+\eqref{erasesandwich}. For each input they reproduce exactly the
+effective binary effect on $R$ after $V$. If $X_x$ are
+arbitrary Hermitian blocks on $R$, the supremum of the effect
+pairing after $V$ is thus at most the corresponding supremum
+after $U$. This supremum is the trace of the positive part.
+The total traces agree, giving the desired trace-norm inequality.
+The rule for $F$ is nonlinear in the tested effects. It need
+not implement a common physical channel.
+
+\paragraph{A smooth path.}
+Partition a four-element basis into three classes with $x$
+in class $x$ for $1\le x\le3$. Let $D$ measure the class and
+prepare $|x\rangle$. It is a channel with $D^2=D$. First
+interpolate linearly from identity to $D$. This part is CP
+divisible, since the maps $(1-a){\rm id}+aD$ compose by
+multiplying the coefficients $1-a$. Next apply erasure to
+$D$ with probability increasing from zero to $5/8$, using the
+fourth basis vector for erasure. This too is CP divisible by
+further erasing a fraction of the surviving labels. The end
+map is $UD$ in classical notation.
+
+\paragraph{The four-level step.}
+A disjoint flag for the last interpolation would require seven
+levels. To stay within four, use row-stochastic matrices and
+permute the columns of $V$ by a three-cycle, giving $T$.
+The entry $1/6$ in each column is now off the diagonal.
+Define for $t\ge0$
+\[
+ r(t)=\frac{3e^t}{5+3e^t},\qquad
+ L_t=\exp(t(T-I)),\qquad
+ W_t=\big(r(t)L_t,\ (1-r(t))\mathbf{1}\big),
+\]
+where $\mathbf{1}$ is the all-ones column. Take the family $W_t D$
+on this last segment. The matrix $L_t$ is stochastic by the
+Poisson expansion, and $W_0=U$. For $s<t$ put $b=t-s$, $e_t=1-r(t)$, $\beta=e_t/e_s$ and
+\[
+ P_b=\sum_{j\ge1}\frac{b^j}{j!(\exp b-1)}T^{j-1}.
+\]
+The same Poisson calculation as in \eqref{qgen} gives
+\[
+ W_t=\beta W_s+(1-\beta)(L_sT P_b,0).
+\]
+Indeed $\beta r(s)=r(t)\exp(-b)$ and
+$1-\beta=r(t)(1-\exp(-b))$. In Theorem~\ref{paramlimit} take
+three scalar blocks, $a=1/4$. The sharp erasure threshold
+is $5/8$, and the extra condition for the environment holds.
+Thus both binary comparisons apply to erasure at $e_s$ and
+$T$. The measured class followed by $L_s$ is a common
+precursor. The second branch processes $T$ further by $P_b$
+and the output embedding. The closure under precursors and
+mixtures proved before Lemma~\ref{elemcomp} gives both orders
+for these times. This includes the environment of the class
+measurement among the idle systems. The earlier intervals are
+CP divisible, so Theorem~\ref{qseq} applies on the whole path.
+
+For a stochastic matrix $W$ put $\mu(W)=\sum_j\min_x W_{xj}$.
+This common mass cannot decrease under stochastic processing.
+But $\mu(W_t)=1-r(t)+r(t)\mu(L_t)$ decreases strictly for
+$0\le t\le1/128$. Indeed $|(L_t-I)_{ij}|\le t$ and
+$|(L_tT-T)_{ij}|\le t$ by the Poisson formula. Hence every
+off-diagonal derivative of $L_t$ differs from its initial value
+by at most $2t$. Each column minimum is on the branch that
+starts with slope $1/6$, since the competing off-diagonal slope
+starts at $5/12$. Therefore $\mu(L_t)\le3t$,
+$\mu'(L_t)\le1/2+6t$ (derivative along the path), and
+\[
+  \frac{1}{r(t)}\frac{d}{dt}\mu(W_t)
+  \le -(1-r(t))(1-3t)+1/2+6t<0
+\]
+since $1-r(t)\ge3/5$ there. Every distinct pair of times on
+this segment thus fails even positive trace-preserving
+divisibility. Processing diagonal states and then reading
+their labels would give a stochastic processing.
+One fixed three-message experiment witnesses every such pair.
+Choose the message $i$ uniformly and encode it as an equal
+mixture of the two inputs $x\ne i$. For channel $W$ the best
+success probability is
+\[
+  \frac16\sum_j\max_i \sum_{x\ne i}W_{xj}
+                     =\frac{3-\mu(W)}6,
+\]
+which is strictly increasing here.
+
+On three consecutive unit intervals run the parameters of the
+three segments over their given ranges, ending the last at
+$1/128$. Use the smooth interpolation fraction
+$g(u)/(g(u)+g(1-u))$ in local time $u$, where $g(u)=e^{-1/u}$
+for $u>0$ and zero otherwise. Extend constantly thereafter.
+All derivatives at the joins agree.
+
+Take $R$ to include both idle memories and use the initial
+state partially transposed on Bob as $X$. Partial transpose
+there commutes with the dynamics. Thus negativity
+$(\|\rho^\Gamma\|_1-1)/2$ and logarithmic negativity
+$\log\|\rho^\Gamma\|_1$ never increase. The trace-norm
+contraction even holds for non-Hermitian inputs by placing
+$X,X^\dagger$ in opposite off-diagonal blocks on a further
+two-dimensional memory.
+\end{proof}
+
+\paragraph{Why the old classical parameters do not suffice.}
+At erasure probability $1/2$ and exclusion law
+$p_{x|x}=0$, $p_{i|x}=1/2$ otherwise, as in \cite{BR} up to
+relabelling, take the three Hermitian input blocks on a qubit
+to be $I+X,I-X,Z-I$ for Pauli $X,Z$. The erasure trace norm
+is $4$, while the exclusion trace norm is $2+2\sqrt2$.
+Thus those parameters fail with quantum memory. The noisy
+version and the operator bounds in \eqref{erasesandwich} matter.
+
+\begin{prop}\label{classicalmin}
+Four outputs of the earlier classical channel are necessary.
+For classical channels $A,B$ on the same input alphabet, if
+$A$ has at most three outputs and $\|xB\|_1\le\|xA\|_1$
+for all real row vectors $x$, then $B=AQ$ for a stochastic
+matrix $Q$.
+\end{prop}
+\begin{proof}
+The contraction puts the columns of $B$ in the column space of
+$A$. If $A$ has full column rank then $xA\mapsto xB$ is a
+well-defined mass-preserving contraction on the full output
+space. Images of probability vectors are probability vectors,
+as required.
+Otherwise $\rank A\le2$. Normalize each nonzero column of
+$A$ and $B$ by its sum, using that sum as a weight. The
+resulting points lie on one affine line or a single point.
+Every convex piecewise-linear function with finitely many
+pieces on a line is affine plus a nonnegative linear
+combination of absolute values of affine functions, by taking
+half the jumps in slope. These affine functions on normalized
+columns are restrictions of linear forms because the columns
+sum to one individually. Weighted sums of affine functions
+agree by stochasticity, and those of the absolute values are
+no larger on $B$ by hypothesis. For any matrix $H$ with
+columns $h_j$ of the shape of $B$, apply this to
+$\max_j h_j^{\mathsf T}x$ on the line. It gives
+\[
+  \langle H,B\rangle
+  \le \sum_i\max_j h_j^{\mathsf T}A_{\cdot i}
+  =\max_{Q\ {\rm stochastic}}\langle H,AQ\rangle .
+\]
+Separation proves the claim. This is the binary-experiment
+part of classical comparison expressed in column coordinates.
+\end{proof}
+
+
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BD} F. Buscemi and N. Datta,
+\emph{Equivalence between divisibility and monotonic decrease of information in classical and quantum stochastic processes},
+\href{https://arxiv.org/abs/1408.7062}{arXiv:1408.7062}.
+\bibitem{Bagan} E. Bagan, R. Mu\~noz-Tapia, G. A. Olivares-Renter\'ia and J. A. Bergou,
+\emph{Optimal discrimination of quantum states with a fixed rate of inconclusive outcomes},
+\href{https://arxiv.org/abs/1206.4145}{arXiv:1206.4145}.
+\bibitem{Hir} C. Hirche,
+\emph{Quantum estimation, channel orders, and private capacity},
+\href{https://arxiv.org/abs/2610.03706}{arXiv:2610.03706}.
+\bibitem{HMPB} F. Hiai, M. Mosonyi, D. Petz and C. B\'eny,
+\emph{Quantum $f$-divergences and error correction},
+\href{https://arxiv.org/abs/1008.2529}{arXiv:1008.2529}.
+\bibitem{MH} M. Mosonyi and F. Hiai, \emph{Test-measured R\'enyi divergences},
+\href{https://arxiv.org/abs/2201.05477}{arXiv:2201.05477}.
+\bibitem{MO} M. Mosonyi and T. Ogawa,
+\emph{Quantum hypothesis testing and the operational interpretation of the quantum R\'enyi relative entropies},
+\href{https://arxiv.org/abs/1309.3228}{arXiv:1309.3228}.
+\bibitem{BR} N. Bertschinger and J. Rauh,
+\emph{The Blackwell relation defines no lattice},
+\href{https://arxiv.org/abs/1401.3146}{arXiv:1401.3146}.
+\bibitem{CB} A. Chefles and S. M. Barnett,
+\emph{Quantum state separation, unambiguous discrimination and exact cloning},
+\href{https://arxiv.org/abs/quant-ph/9808018}{arXiv:quant-ph/9808018}.
+\bibitem{CC} S. Chakraborty and D. Chru\'sci\'nski,
+\emph{Information flow versus divisibility for qubit evolution},
+\href{https://arxiv.org/abs/1901.03476}{arXiv:1901.03476}.
+\bibitem{CRS} D. Chru\'sci\'nski, \'A. Rivas and E. St{\o}rmer,
+\emph{Divisibility and information flow notions of quantum Markovianity for noninvertible dynamical maps},
+\href{https://arxiv.org/abs/1710.06771}{arXiv:1710.06771}.
+\bibitem{Fren} P. E. Frenkel,
+\emph{Integral formula for quantum relative entropy implies data processing inequality},
+\href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
+\bibitem{Heis} F. Settimo and D. Chru\'sci\'nski,
+\emph{Divisibility of non-invertible quantum dynamics in the Heisenberg picture},
+\href{https://arxiv.org/abs/2610.07986}{arXiv:2610.07986}.
+\bibitem{HJRW} T. Heinosaari, M. A. Jivulescu, D. Reeb and M. M. Wolf,
+\emph{Extending quantum operations},
+\href{https://arxiv.org/abs/1205.0641}{arXiv:1205.0641}.
+\bibitem{HRF} C. Hirche, C. Rouz\'e and D. Stilck Fran\c ca,
+\emph{On contraction coefficients, partial orders and approximation of capacities for quantum channels},
+\href{https://arxiv.org/abs/2011.05949}{arXiv:2011.05949}.
+\bibitem{IDP} A. Chefles,
+\emph{Unambiguous discrimination between linearly-independent quantum states},
+\href{https://arxiv.org/abs/quant-ph/9807022}{arXiv:quant-ph/9807022}.
+\bibitem{Jen} A. Jen\v{c}ov\'a,
+\emph{Comparison of quantum channels and statistical experiments},
+\href{https://arxiv.org/abs/1512.07016}{arXiv:1512.07016}.
+\bibitem{JenBin} A. Jen\v{c}ov\'a,
+\emph{Comparison of quantum binary experiments},
+\href{https://arxiv.org/abs/1110.4792}{arXiv:1110.4792}.
+\bibitem{KRS} J. Ko{\l}ody\'nski, S. Rana and A. Streltsov,
+\emph{Entanglement negativity as a universal non-Markovianity witness},
+\href{https://arxiv.org/abs/1903.08663}{arXiv:1903.08663}.
+\bibitem{Mat} K. Matsumoto,
+\emph{An example of a quantum statistical model which cannot be mapped to a less informative one by any trace preserving positive map},
+\href{https://arxiv.org/abs/1409.5658}{arXiv:1409.5658}.
+\bibitem{Riv} \'A. Rivas,
+\emph{Unidirectional information flow and positive divisibility are nonequivalent notions of quantum Markovianity for noninvertible dynamics},
+\href{https://arxiv.org/abs/2209.03584}{arXiv:2209.03584}.
+\bibitem{Shi} Z. Shi, X. Ling, Q. Gu, Z. Du and X. Ma,
+\emph{Tight error tolerance thresholds for quantum key distribution},
+\href{https://arxiv.org/abs/2612.15380}{arXiv:2612.15380}, Lemma S2.
+\bibitem{TBR} A. Tikku, M. Berta and J. M. Renes,
+\emph{Non-additivity in classical-quantum wiretap channels},
+\href{https://arxiv.org/abs/2002.06580}{arXiv:2002.06580}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,5 +1,7 @@
 # Mathematical manuscripts and reproducible checks
 
+**[Quantum information · seven research drafts and checks](quantum-information/)** · [Binary tests and quantum evolution](quantum-information/binary.pdf) · [Entanglement and channel order](quantum-information/order.pdf)
+
 **[Open problems and related results](open-problems/)** · [Public version history and private working dates](open-problems/HISTORY.md)
 
 **[Banach geometry and finite Ramsey theory](banach-geometry/embeddings/)** · [Mixed-norm classification](banach-geometry/embeddings/papers/patterns.pdf) · [Sharp bounds for mixed Lebesgue targets](banach-geometry/embeddings/papers/suffix.pdf) · [Finite-depth sequence targets](banach-geometry/embeddings/papers/levels.pdf)

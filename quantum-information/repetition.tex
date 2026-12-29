@@ -1,0 +1,747 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdftitle={Collective simulation and exact parallel recovery},
+ pdfauthor={Willy Nilsson, public research draft}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hh}{h_\infty}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ER}{E_{\mathrm R}}
+\newcommand{\EI}{E_{\mathrm I}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Collective simulation and exact parallel recovery\par}
+\vspace{10pt}
+{\large Willy Nilsson}\\[5pt]
+{\small Public research draft with substantial AI assistance
+$\ \cdot\ $ 29 December 2026\\
+Written proofs for independent checking. No claim of priority.}
+\end{center}
+\begin{abstract}
+We study post-processing deficiency under parallel repetition.
+Let $d_n$ be the best half diamond error for simulating $n$
+copies of a target from the outputs of $n$ copies of a source
+by an arbitrary joint decoder. We prove
+$1-d_n\le(1-d_1^2)^{n/2}$ and show the exponential base
+is optimal at every fixed one-use error, even classically.
+For classical inputs, quantum observations and a classical
+target we give a one-use variational formula for the exact
+exponent, with finite polynomial factors. A mixture of
+independent measurements achieves this exponent, while a
+single fixed independent measurement need not. For recovering
+a classical label together with its arbitrary quantum state
+we obtain an exact product law at every block length.
+The proof extracts a completely positive component of the
+optimal decoded channel. We also quantify the number of
+messages needed to detect large normalized advantages when
+every binary test favors the source.
+\end{abstract}
+
+\section{Post-processing under repetition}\label{amp}
+Consider finite-dimensional channels $S:A\to B$ and $T:A\to C$.
+The input to the devices is fixed by the experimenter.
+The simulator receives the output of $S$ and may apply any
+channel $D:B\to C$. Use the post-processing deficiency
+\[
+ d(S,T)=\min_D\tfrac12\|T-DS\|_\diamond,\qquad
+ d_n=d(S^{\otimes n},T^{\otimes n}).
+\]
+Here juxtaposition means composition. The half diamond norm
+of the difference of channels is the greatest trace distance
+of their outputs on an input with an untouched reference,
+maximized over joint states. Trace distance is half the trace
+norm. We optimize over one collective decoder of all $n$
+outputs. The experimenter may choose correlated inputs, and
+the reference is withheld from the decoder. There is no
+encoder to optimize. See \cite{Rag,Jen,JC} for deficiency
+and statistical comparison.
+
+We obtain a sharp universal exponential bound in terms of
+$d_1$ alone. We then determine the exponent exactly for an
+arbitrary quantum observation of a classical input when
+the target is classical. One can use mixtures of independent
+measurements in place of arbitrary joint measurements at
+polynomial cost, and the mixing can be essential. Finally, for
+recovering both a classical label and an unknown quantum state
+we give a finite-block identity. This last result allows
+arbitrary joint recovery of independent, possibly different,
+fixed encodings.
+
+\section{Two universal bounds}
+Write $L\ge_{\rm cp} L'$ if $L-L'$ is completely positive, and
+define the maximum weight of an exact component by
+\[
+ w(S,T)=\max\{a:\ DS\ge_{\rm cp} aT\text{ for some channel }D\}.
+\]
+It is positive since a completely mixed replacement has
+positive definite Choi matrix. Use the unnormalized Choi
+matrix $J_L=\sum_{ij}|i\rangle\langle j|\otimes
+L(|i\rangle\langle j|)$ with the input first. In particular
+$J_L\ge0$ for completely positive $L$, and
+$\Tr_{\rm out}J_L=I$ for trace-preserving $L$.
+
+\begin{lem}[Positive scores]\label{posscore}
+The maximum of $\Tr W J_D$ over channels $D$ is multiplicative
+on tensor products of positive semidefinite scores $W$, even
+when one joint channel is allowed. Consequently $w$ is
+multiplicative.
+\end{lem}
+\begin{proof}
+For the first assertion the dual minimizes $\Tr Y$ subject
+to $Y\otimes I\ge W$. Strict feasibility gives equality of
+the optima. Every feasible $Y$ is positive, so tensoring the
+dual bounds proves the upper inequality. Product channels
+give the reverse. This is the positive-score product argument
+of Molina and Watrous \cite[p.~8]{MW}.
+
+For the second assertion, finite-dimensional minimax gives
+\[
+ w(S,T)=\inf_{Z\ge0,\ \Tr ZJ_T=1}\max_D\Tr ZJ_{DS}.
+\]
+Indeed for fixed $D$ the infimum is the greatest admissible
+weight by positive semidefinite order. A separating vector
+for any larger weight has nonzero expectation on $J_T$.
+The channel set is compact and both sets are convex. For
+each $Z$ the functional of $D$ is positive on the completely
+positive cone, so its score on $J_D$ is positive. Product
+data give product scores by linearity. Use product tests
+for the upper bound and product simulators for the lower.
+\end{proof}
+
+\begin{thm}[Sharp exponential bound]\label{rep}
+If $d=d_1$, then
+\[
+ w(S,T)^n\le 1-d_n\le (1-d^2)^{n/2}.
+\]
+For every fixed $0<d<1$ the supremum of
+$\limsup_n(1-d_n)^{1/n}$ among all finite pairs with
+$d_1=d$ equals $\sqrt{1-d^2}$, even restricting to classical
+channels. In particular any failure of exact simulation
+becomes asymptotically perfectly distinguishable.
+\end{thm}
+\begin{proof}
+Subtracting the component of weight $w<1$ leaves $1-w$
+times a channel. Thus $1-d\ge w$, also for $w=1$.
+Apply Lemma~\ref{posscore}.
+
+For the upper bound take one test with target acceptance
+$p$ and best simulated acceptance $q$ such that $p-q=d$.
+Such a test exists by minimax. A test prepares a state
+with reference and measures a binary effect on the joint
+output. Its payoff is linear in the channel, and the compact
+convex hull of tests can be implemented by retaining a
+classical label. The largest payoff difference at fixed $D$
+is the half diamond distance, giving the assertion. Equivalently
+the tests on a Choi matrix have the form
+$0\le H\le \sigma\otimes I$ for a density $\sigma$.
+Use the vector $(\sqrt\sigma\otimes I)\sum_i|ii\rangle$
+and conjugate $H$ by the inverse square root on the support.
+
+Repeat the test independently. For the target the number $N$
+of passes has law $P=\operatorname{Bin}(n,p)$. For any joint
+simulator let $Q$ be its law. For $t>0$, if $F$ is the pass
+effect, the positive score $I+(e^t-1)F$ on the tested state
+has optimum $1-q+qe^t$. It is a positive functional of the
+decoder's Choi matrix. The product test uses the tensor
+power of that score. Thus
+\[
+ \E_Q e^{tN}\le(1-q+qe^t)^n .
+\]
+This use of positive scores avoids any assumption of independence
+for simulated outcomes. Compare the threshold repetition results
+in \cite{Molina}. By Cauchy--Schwarz,
+\[
+ \begin{split}
+  1-\operatorname{TV}(P,Q)
+   &\le\sum_j\sqrt{P_j Q_j}
+      \le\sqrt{\E_P e^{-tN}\,\E_Q e^{tN}}\\
+   &\le[(1-p+pe^{-t})(1-q+qe^t)]^{n/2}.
+ \end{split}
+\]
+Minimizing gives $(\sqrt{pq}+\sqrt{(1-p)(1-q)})^n$, with
+boundary cases by limits. The squared base plus $(p-q)^2$
+is $1-(\sqrt{p(1-p)}-\sqrt{q(1-q)})^2$. The total variation
+distance lower bounds the error of this decoder, proving the
+upper bound on $1-d_n$.
+More generally, H\"older applied to
+$\sum_j P_j^\alpha Q_j^{1-\alpha}$ with exponential weights
+gives
+\[
+ 1-d_n\le
+ \big[p^\alpha q^{1-\alpha}+(1-p)^\alpha(1-q)^{1-\alpha}\big]^n,
+ \qquad 0<\alpha<1 .
+\]
+Indeed minimize $(1-p+p e^{-(1-\alpha)t/\alpha})^\alpha
+(1-q+q e^t)^{1-\alpha}$ at
+$e^t=[p(1-q)/(q(1-p))]^\alpha$ for $0<q<p<1$.
+
+\paragraph{Sharpness with fixed one-use error.}
+Fix any rational $q=k/m$ in $(0,1-d)$ and put $p=q+d$.
+The source is constant. The input labels are the $k$-subsets
+$A$ of $\{1,\ldots,m\}$. The target returns a uniform member
+of $A$ with probability $p$ and a uniform member of its
+complement otherwise. Dephasing the simulator output cannot
+hurt. For channels reading a classical input the maximum row
+trace distance is the half diamond distance, by conditioning
+on the input and using the triangle inequality with the
+subnormalized reference states.
+
+A simulator produces a fixed distribution on strings. Average
+it over independent permutations of the $m$ symbols at each
+position. This does not increase the maximum row distance
+and yields the uniform product distribution. On each row
+the likelihood ratio depends only on the count of membership
+in the prescribed sets. Hence $d_1=d$ and $1-d_n$ is the
+overlap $\sum_j\min(P_j,Q_j)$ for the two binomial laws of
+parameters $p,q$. The single term $j=\lfloor n/2\rfloor$ gives
+\[
+ \liminf_n(1-d_n)^{1/n}\ge
+  2\min\{\sqrt{p(1-p)},\sqrt{q(1-q)}\}.
+\]
+Take $q=(1-d)/2$ when rational. Otherwise take rationals
+approaching that number, keeping $p=q+d$ in every example.
+This proves the asserted supremum. The symmetric binary
+extremizer for the classical distance inequalities is known
+\cite{Sason}. Here symmetry forces it against collective
+simulation.
+\end{proof}
+
+The universal upper bound also follows from a known theorem.
+Use the same minimax input, so every processed state has
+trace distance at least $d$ from the target state. By the
+trace distance and fidelity inequalities its best root
+fidelity is at most $\sqrt{1-d^2}$. The generalized fidelity
+of recovery is multiplicative \cite[Proposition~2]{BT}.
+The opposite trace distance inequality on the product input
+gives the result. Our proof retains the individual probabilities
+$p,q$. In particular it uses no multiplicativity assertion
+about optimized worst-input fidelity for general channels.
+
+\section{Binary dominance and the number of messages}
+Assume that for every finite idle system and Hermitian $X$,
+\[
+ \|(T\otimes{\rm id})X\|_1\le\|(S\otimes{\rm id})X\|_1.
+\]
+We call this complete binary dominance. It persists on tensor
+powers, comparing one position at a time. Let an input ensemble
+have $m\ge2$ messages, arbitrary priors, and an untouched
+memory. Write $g_{\rm in},g_S,g_T$ for the respective optimal
+guessing probabilities. For an ensemble of subnormalized states
+$A_i$ summing to a density $A$, let $g_{\rm pg}$ be success
+using effects $A^{-1/2}A_i A^{-1/2}$ on the support of $A$,
+the pretty-good measurement.
+
+\begin{thm}\label{msgs}
+Under complete binary dominance,
+\[
+ g_S\ge g_{\rm pg}(S)\ge g_{\rm pg}(T)
+ \ge g_T^2+\frac{(1-g_T)^2}{m-1},\qquad
+ \frac{g_T-g_S}{g_{\rm in}}\le
+ \frac{\sqrt m-1}{\sqrt m+1}.
+\]
+Thus $g_T-g_S\le1/4$. Yet if $d_1>0$, the supremum of the
+normalized gain on $n$ copies tends to one. Any ensemble
+reaching $d_n$ must have at least
+$\big[2(1-d_1^2)^{-n/2}-1\big]^2$ messages.
+\end{thm}
+\begin{proof}
+For each $i$ and $t>0$ the trace norm of
+$\left(\begin{smallmatrix}A&hA_i\\hA_i&-t A\end{smallmatrix}\right)$
+has, as coefficient of $h^2$ at zero,
+\[
+ 2\sum_{j,k}\frac{|(A_i)_{jk}|^2}{\lambda_j+t\lambda_k},
+\]
+in an eigenbasis on the support of $A$, with eigenvalues
+$\lambda_j>0$. Indeed the derivative of the positive spectral
+projection has zero diagonal blocks and upper block $Z$
+satisfying $AZ+tZA=A_i$. Differentiate the positive
+eigenvalue sum using the projection, and use that the full
+trace is constant. The coefficient cannot increase from
+$S$ to $T$, since the norms agree at zero. Integrate the
+coefficients against $dt/(2\pi\sqrt t)$ to obtain
+\[
+ \|A^{-1/4} A_i A^{-1/4}\|_2^2
+  =\sum_{j,k}\frac{|(A_i)_{jk}|^2}{\sqrt{\lambda_j\lambda_k}} .
+\]
+This is the contribution of label $i$ to $g_{\rm pg}$.
+Thus even each such contribution cannot increase.
+
+For the last guessing inequality see \cite[Eq.~(12)]{Ren}.
+Here is a direct proof. Take an optimal measurement $M_i$,
+put $B_i=A^{-1/4}A_i A^{-1/4}$ and
+$C_i=A^{1/4}M_i A^{1/4}$. Both lists sum to $\sqrt A$,
+and $\sum_i\|C_i\|_2^2\le\sum_i\Tr AM_i=1$ by diagonalizing
+$A$ and using $\sqrt{\lambda_j\lambda_k}\le(\lambda_j+\lambda_k)/2$
+and $M_i^2\le M_i$. Subtract $\sqrt A/m$ from each entry
+in both lists. Cauchy--Schwarz gives
+$(g_T-1/m)^2\le(g_{\rm pg}(T)-1/m)(1-1/m)$.
+For a positive difference use $g_{\rm in}\ge g_T$ to bound
+the normalized gain by
+\[
+ 1-g_S/g_T\le1-\frac{m g_T+1/g_T-2}{m-1}
+ \le\frac{\sqrt m-1}{\sqrt m+1}.
+\]
+By Jen\v{c}ov\'a's theorem \cite[Theorem~1(iii)]{Jen} the
+supremum of this normalized gain over ensembles with idle
+memory is exactly $d(S,T)$. Apply Theorem~\ref{rep} and
+solve for $m$ on tensor powers. For approximate attainment
+one can use the actual normalized gain in place of $d_n$ in
+$m\ge ((1+d_n)/(1-d_n))^2$.
+\end{proof}
+
+The message lower bound concerns near-maximal normalized
+advantage. It does not bound the number needed for a strict
+increase. In particular a three-message witness for a single
+use is consistent with the bound. The factor $g_{\rm in}$
+in the denominator is essential.
+
+\section{The exact exponent for a classical target}
+Let $x\in\mathcal X$ specify a density $\rho_x$ and a desired
+law $P_x$ on $\mathcal Y$, with $J=|\mathcal X|$, $K=|\mathcal Y|$.
+The channels first read the classical input. The source
+outputs $\rho_x$ and the target outputs the classical law.
+Here
+\[
+ d_n=\min_{M^{(n)}}\max_{x^n}
+ \operatorname{TV}\big(P_{x_1}\otimes\cdots\otimes P_{x_n},
+                    Q^{(n)}_{x^n}\big),
+\]
+where $M^{(n)}$ is any POVM on the product system, with
+outcomes $y^n$, and $Q^{(n)}$ its laws on the product signals.
+Output dephasing and the maximum-row argument justify this
+description. It is important that the maximization includes
+\emph{all} input strings, not just repetitions of one label.
+
+Let $\mathcal Q$ be the compact convex set of single-system
+responses $q_{xy}=\Tr \rho_x M_y$. For $0<t<1$ put
+\[
+ A_x(q,t)=\sum_{y:P_{xy}>0}P_{xy}^t q_{xy}^{1-t},\qquad
+ R=\sup_{0<t<1}\min_{q\in\mathcal Q}\max_x[-\log A_x(q,t)] .
+\]
+This is finite by the uniform response. Set $B=J(K-1)$.
+
+\begin{thm}[A one-use formula]\label{cqrep}
+For all $n\ge1$,
+\[
+ \frac{\exp(-nR)}{e(e^2K)^B(n+1)^{3B+J-1}}
+ \le 1-d_n \le \exp(-nR).
+\]
+Thus $\lim_n -n^{-1}\log(1-d_n)=R$. The lower bound on
+overlap is achieved by randomizing over at most $(n+1)^{J-1}$
+measurements of the form $M^{\otimes n}$. The choice of mixture
+is independent of the actual input string. In contrast the
+converse allows any joint measurement.
+\end{thm}
+
+For a constant source the response set consists of common
+output laws, recovering the zero-rate case of the classical
+channel simulation exponent of Oufkir, Cao, Cheng and Berta
+\cite{OCCB}. The available observation here is an arbitrary
+family of quantum states tied to the input. This differs
+from assisted channel interconversion with encoding
+\cite{OYB} and from communication-assisted simulation in
+purified distance \cite{LLK}. The general composite Chernoff
+theorem \cite{FH} concerns sets of states and uses regularization.
+We give both directions directly for this experiment.
+
+\begin{proof}
+\emph{A tensor bound for the converse.}
+For fixed $t$ write $b=\max_q\min_x A_x(q,t)$.
+By minimax it is the minimum over priors $\pi$ of
+$\max_q\sum_x\pi_x A_x(q,t)$. Choose such a prior and
+a maximizer $q^*$ against it. Wherever $\pi_x P_{xy}>0$
+one has $q^*_{xy}>0$. Otherwise mixing in $\epsilon$ times
+the uniform law gains a positive constant times
+$\epsilon^{1-t}$ while losing at most order $\epsilon$.
+On those cells put $w_{xy}=\pi_x P_{xy}^t(q^*_{xy})^{-t}$,
+and use zero elsewhere. First-order optimality gives
+$\max_{q\in\mathcal Q}\sum w_{xy} q_{xy}=b$.
+
+With weights $w^{\otimes n}$ the best value is $b^n$ even for
+a joint measurement. Indeed the dual minimizes $\Tr H$ with
+$H\ge\sum_x w_{xy}\rho_x$ for every $y$. It is exact by strict
+feasibility and tensors by positivity, as in Lemma~\ref{posscore}.
+The scalar tangent inequality for $z^{1-t}$ at each positive
+entry of $(q^*)^{\otimes n}$ now gives
+\[
+ \sum_{x^n,y^n}\pi^{\otimes n}_{x^n}
+   (P^{\otimes n}_{x^ny^n})^t
+   (Q^{(n)}_{x^ny^n})^{1-t}
+ \le t b^n+(1-t)b^n=b^n .
+\]
+The smallest conditional overlap is at most this average
+since $\min(p,q)\le p^t q^{1-t}$. Infimize over $t$.
+
+\paragraph{One measurement for each possible composition.}
+An input type $f$ records the relative frequencies of the
+letters. To keep all denominators positive put
+$\epsilon=1/(n+1)$ and restrict to
+$\mathcal Q_\epsilon=(1-\epsilon)\mathcal Q+\epsilon U$
+with $U$ uniform. For each type consider
+\[
+ C_f(q,t)=-\sum_x f_x\log A_x(q,t).
+\]
+Extend to $[0,1]$ continuously, always summing on the support
+of $P_x$. This is convex in $q$ and concave in $t$, the latter
+by log-sum-exp. Hence
+\[
+ \min_{q\in\mathcal Q_\epsilon}\max_{0\le t\le1}C_f(q,t)
+ =\sup_{0<t<1}\min_{q\in\mathcal Q_\epsilon}C_f(q,t)
+ \le R+\log(1+1/n).
+\]
+For the last inequality mix a fixed-$t$ minimizer for the
+worst row with $U$. On the left choose a minimizing $q$ and
+then its maximizing $t$. Write $W_{xy}=P_{xy}^t q_{xy}^{1-t}/
+A_x(q,t)$ on the support and zero elsewhere. With $D$ denoting
+classical relative entropy averaged over $f$, differentiation
+gives
+\[
+ D(W\|P\mid f)=C_f+(1-t)C_f',\qquad
+ D(W\|q\mid f)=C_f-t C_f'.
+\]
+Both are at most $C_f$, including at endpoint maxima by
+one-sided derivatives.
+
+\paragraph{Rounding without a lower bound on target probabilities.}
+In each nonempty row of length $k=n f_x$ choose a pivot
+maximizing $P_{xy}$. Floor the counts $kW_{xy}$ elsewhere
+and put the remainder on the pivot to obtain a conditional
+type $V$. For $S=P$ or $q$ the pivot has probability at least
+$1/[K(n+1)]$. The increase in the cross entropy multiplied
+by $k$ is at most $(K-1)\log[K(n+1)]$ since all other counts
+decrease. For $h(z)=-z\log z$, off the pivot
+$h(W_{xy})-h(V_{xy})\le h(W_{xy}-V_{xy})$ by subadditivity.
+Also $k h(b/k)\le\log k+1/e$ for $0\le b\le1$. The pivot
+entropy loss is at most its mass increase since $h'\ge-1$.
+Thus
+\[
+ nD(V\|S\mid f)\le nR+1+B[2+\log K+2\log(n+1)].
+\]
+For a fixed input string the probability of this conditional
+type under either product response is at least
+$(n+1)^{-B}\exp[-nD(V\|S\mid f)]$. To see the counting
+factor, in each row the indicated counts form a mode under
+their own empirical law, as follows by comparing multinomial
+probabilities under unit transfers. There are at most
+$(n+1)^{K-1}$ count vectors per row. Change the law to $S$
+on that type. Both responses are constant on the type,
+so its contribution to overlap is the smaller probability.
+Finally mix the selected product measurements uniformly over
+at most $(n+1)^{J-1}$ input types. For each string the
+appropriate summand costs at most this mixing factor in
+overlap, proving the result.
+\end{proof}
+
+\paragraph{A common product mixture.}
+There is also a pointwise version, in the spirit of constrained
+de Finetti reductions \cite{LW}. Simultaneously symmetrize a
+joint response under coordinate permutations, which cannot
+increase the worst error. Let $\nu$ be normalized relative
+volume on $\mathcal Q$ of affine dimension $l$ (a point mass
+in dimension zero). Every symmetric response satisfies
+\[
+ Q^{(n)}(y^n|x^n)
+ \le e(n+1)^{JK-1+l}\int q^{\otimes n}(y^n|x^n)\,d\nu(q).
+\]
+Indeed for the joint type $F$ of these two strings maximize
+$\sum F_{xy}\log q_{xy}$ over the response set at $q_F$.
+It is positive on the required cells by feasibility of the
+uniform response. The nonnegative weights $F_{xy}/(q_F)_{xy}$
+there and zero elsewhere have maximum score one by the
+tangent inequality. Tensor this linear score as above.
+The terms corresponding to the \emph{joint} type class are
+identical. Its probability under the joint law $F^{\otimes n}$
+is at least $(n+1)^{-(JK-1)}$. Thus the left side is at most
+$(n+1)^{JK-1}q_F^{\otimes n}(y^n|x^n)$. On
+$(1-\epsilon)q_F+\epsilon\mathcal Q$ with $\epsilon=1/(n+1)$
+each likelihood is at least $e^{-1}$ times that at $q_F$,
+and this set has relative volume $\epsilon^l$. This proves
+the bound with the same mixture for all block lengths.
+
+\paragraph{Why randomization can matter.}
+Suppose the source is constant and $P_0=(1,0)$,
+$P_1=(1/2,1/2)$. For one fixed product law $(q,1-q)$ used
+throughout, the worst exponential cost is
+\[
+ \max\left\{-\log q,\ %
+  \sup_{0<t<1}-\log\big[2^{-t}(q^{1-t}+(1-q)^{1-t})\big]\right\}.
+\]
+The two constant input strings give the lower bound and the
+tilted conditional-type argument gives the reverse for
+$0<q<1$. One may restrict to $q\ge1/2$ by symmetry of the
+second term. The first term strictly decreases and the second
+strictly increases there, from zero to $\log 2$, so the best
+fixed product law has their common value $c>0$ at their
+unique crossing $q_*$. For each interior $t$ the first
+row cost $(1-t)(-\log q_*)$ is strictly less than $c$.
+Moving $q$ slightly toward $1/2$ thus makes both row costs
+strictly smaller than $c$. This improvement is uniform on
+compact interior intervals by continuity and a finite cover.
+At $t\uparrow1$ take any fixed interior law, and at
+$t\downarrow0$ take a fixed $q$ sufficiently close to one.
+Thus $R<c$. The comparison is against a single fixed
+independent law. The mixture may be chosen before seeing
+any output.
+
+\paragraph{A quantitative two-state example.}
+Take pure qubit vectors with absolute overlap $a\in(0,1)$
+and aim to output their classical label with probability
+$s=1-a^2$, otherwise an erasure. By symmetry one may
+average a one-use measurement with its swap to maximize
+the worst affinity. At common erasure probability $w\le a$
+its largest correct probability is
+\[
+ C(w)=\tfrac12\left(\sqrt{(1+a)/2-w}+
+                                  \sqrt{(1-a)/2}\right)^2 .
+\]
+This is the equal-prior inconclusive measurement formula
+\cite[Eq.~(13)]{Bagan}. Indeed use signal vectors
+$(\sqrt A,\pm\sqrt B)$ with $A=(1+a)/2$, $B=(1-a)/2$.
+The two guess effects have diagonals $(x,z)/2$ and opposite
+off-diagonals of modulus at most $\sqrt{xz}/2$, where
+$0\le x,z\le1$ and $Ax+Bz=1-w$. Choose the positive
+off-diagonal for the first guess with maximum modulus.
+For $w\le a$ the balanced split of $1-w$ would require
+$Bz\ge B$, so $z=1$ is optimal. For $w\ge a$ one can
+achieve $1-w$ by extra erasure, which cannot improve the
+affinity beyond the value at $a$ since $a^2<a$.
+
+Theorem~\ref{cqrep} therefore gives the exact exponent as
+\[
+ R=-\log\inf_{0<t<1}\max_{0\le w\le a}
+       \big[s^t C(w)^{1-t}+a^{2t}w^{1-t}\big].
+\]
+In this symmetric case a fixed product law suffices for
+the exponent. On $[0,a]$ the expression in brackets is
+concave in $w$ and convex in $t$, and minimax interchanges
+the extrema. The maximizing $w$ after interchange is
+positive. Indeed the infimum at $w=0$ is $s$, since
+$C(0)=(1+\sqrt s)/2>s$. At small positive $w$ the first
+term is at least $s$ and the second at least $\min(w,a^2)$.
+Thus both desired output probabilities have positive
+counterparts and the tilted type argument applies to
+this single measurement, without mixing.
+
+For an explicit certificate take $t=1/2$.
+Cauchy--Schwarz on $\sqrt{A-w},\sqrt w$ gives the maximum
+\[
+ b_{1/2}=\tfrac{\sqrt{1+a}}2\big(\sqrt{1+a^2}+1-a\big),
+ \qquad w=\frac{a^2(1+a)}{1+a^2}\le a .
+\]
+At $a=3/5$ one has $b_{1/2}<9906/10000$ by squaring, and
+\[
+ d_{500}\ \ge\ 1-b_{1/2}^{500}>0.99 .
+\]
+This is a finite bound against collective measurement of all
+500 signals. Every binary test of the target can nevertheless
+be reproduced on the source with arbitrary memory, even on
+these 500 copies. We give the short one-use calculation next.
+
+\paragraph{A binary test on this example.}
+To see the last assertion directly let $P_1,P_2,P$ be the
+effects on the idle memory after receiving labels one, two,
+or erasure. By mixing take projections. Put $e=a^2$,
+$Q_i=sP_i+eP$, $B_i=[\sqrt s P_i,\sqrt e P]$ and
+\[
+ W=a\begin{pmatrix} I-2P&\sqrt{s/e}\,P\\
+                     \sqrt{s/e}\,P&I\end{pmatrix}.
+\]
+Then $W^2\le I$ since both diagonal blocks are $a^2I+sP$
+and the off-diagonal blocks vanish. The block matrix with
+diagonal $Q_i=B_iB_i^\dagger$ and upper block
+\[
+ B_1 W B_2^\dagger
+  =a\big[eP+s(P_1P+PP_2+P_1(I-2P)P_2)\big]
+\]
+is positive by congruence. Complementing the three projections
+replaces that block by $aI-B_1WB_2^\dagger$. Hence the matrix
+is also bounded above by the Gram matrix of the two signals
+tensored with the memory identity. Congruence by the inverse
+of the matrix of signal columns gives an effect on their
+plane and the memory with conditional effects $Q_i$. Tensorize
+by applying the one-position comparison with the other
+registers included in the memory.
+
+\paragraph{Unflagged pure targets.}
+If the desired outputs for a classical input are pure states
+$\psi_x$ (rank-one projectors), an even shorter formula is
+available. Put $f=\max_D\min_x\Tr\psi_x D(\rho_x)$. Then
+\[
+  \tfrac12 f^n\le 1-d_n\le f^n .
+\]
+Indeed minimax gives a prior under which the average projection
+score cannot exceed $f$. On its product prior the maximum
+product projection score is $f^n$ by Lemma~\ref{posscore}.
+The projection test on a worst string gives the upper bound.
+Conversely use the product decoder and the trace distance
+upper bound $\sqrt{1-f^n}$ against a pure state, which follows
+by purifying. Thus the exponent is $-\log f$.
+
+\section{Exact recovery of a classical label and a quantum state}\label{hybrid}
+Here the target must return a label $i$ and the arbitrary
+quantum state in its space $K_i$, preserving entanglement
+with an external reference. Precisely, the input is on
+$\bigoplus_i K_i$. Both devices first read the block, discarding
+coherences between blocks. On block $i$ the source uses a
+fixed channel $S_i:K_i\to B$ and the target the identity into
+the indicated output block. The simulator receives only $B$.
+One block is ordinary full quantum recovery with fixed encoding.
+One-dimensional blocks give classical label recovery.
+
+For an instrument $(D_i)_i$ from $B$ to the corresponding
+blocks, the $D_i$ are completely positive and their summed
+trace is the input trace. For a state $\rho$ on $K_i$ define
+$F_i(D,\rho)$ to be the probability of reporting $i$ and
+passing the projection onto a purification of $\rho$ after
+the noise and recovery. Thus it is squared entanglement
+fidelity on the correct branch. Set
+\[
+ q=\max_{(D_i)}\min_i\min_{\rho\text{ on }K_i} F_i(D,\rho).
+\]
+
+\begin{thm}\label{recov}
+For this recovery problem
+\[
+ 1-d(S,T)=q=w(S,T).
+\]
+There is one decoder for which the decoded channel contains
+the exact target as a completely positive component of weight
+$q$. For any finite collection of these problems the optimal
+value $1-d$ for their parallel product equals the product
+of their individual values, with unrestricted joint decoding.
+\end{thm}
+
+For a single block the scalar equality of the optimal errors
+is due to Picozzi \cite{Pico}. His final-unitary result and
+parallel calibration in the low-error regime concern a more
+restricted correction. We use a nonunitary filter to obtain
+an actual completely positive component, handle multiple
+labels with a common decoder and give the product conclusion
+without an error threshold. Kraus rank can increase. A
+component of the composition need not be a success branch
+heralded by the decoder alone.
+
+\begin{proof}
+Pinch the decoder outputs into the desired blocks, which
+cannot increase the error. Testing a purification in a single
+input block and projecting onto the desired pure output gives
+$d\ge1-q$. We already know $1-d\ge w$. We show $w\ge q$.
+
+Take a maximizing instrument. Fix $i$ and let $A_j$ be Kraus
+operators of its correct subchannel $D_i S_i$ on $K_i$.
+Then $F_i(D,\rho)=\sum_j|\Tr\rho A_j|^2$. The set of vectors
+$(\Tr\rho A_j)_j$ is compact convex. Its closest point to
+zero has norm at least $\sqrt q$. We may take $q>0$ by the
+positive weight of a completely mixed replacement. Let $c$
+be the closest point normalized to unit length. The supporting
+hyperplane at that point gives
+\[
+ A=\sum_j\overline{c_j}A_j,\qquad
+ \operatorname{Re} A=(A+A^\dagger)/2\ge\sqrt q\, I .
+\]
+Extend the unit row to a unitary to make $A$ one Kraus operator.
+Every singular value of $A$ is at least $\sqrt q$ by
+Cauchy--Schwarz on $\langle x,Ax\rangle$. Therefore
+$L_i=\sqrt q\,A^{-1}$ is a contraction. Filter the reported
+output block $i$ by $L_i$, with a fixed state on failure to
+complete the decoder. The decoder uses only its reported
+label. On input block $i$ the corrected composition has a
+Kraus operator $\sqrt q\,I$ in the correct output block.
+All other terms are completely positive. Summing over the
+already measured input blocks proves $DS\ge_{\rm cp}qT$.
+Products of the problems have the same form, so
+Lemma~\ref{posscore} proves the last assertion.
+\end{proof}
+
+\paragraph{Why the input convention matters.}
+Let the target measure a qubit in the standard basis and
+let the source instead measure in a real basis rotated by
+$0<\theta<\pi/4$. The input may now be coherent between
+the target blocks. The optimal simulator may be dephased,
+and by simultaneous interchange of the labels and averaging
+it may have first effect $\operatorname{diag}(a,1-a)$ in
+the source basis. In that basis the first target effect
+is the projector onto $(\cos\theta,\sin\theta)$ up to a sign.
+For binary measurements the half diamond distance is the
+operator norm of the effect difference. Indeed testing an
+idle memory block against a contraction reduces the difference
+to the expectation of the effect difference tensored with a
+contraction, and an eigenvector suffices for equality. Minimize
+at $a=\cos^2\theta$, giving $d=\sin(2\theta)/2$.
+In contrast the component bound for the first effect is
+\[
+ \left(\frac{\cos^2\theta}{a}+
+       \frac{\sin^2\theta}{1-a}\right)^{-1}
+\]
+by rank-one domination. The other effect imposes the same
+bound. Its maximum $w=1/(1+\sin(2\theta))$ is strictly less
+than $1-d$. In particular the theorem does not follow merely
+from a classical target register.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{Bagan} E. Bagan, R. Mu\~noz-Tapia, G. A. Olivares-Renter\'ia and J. A. Bergou,
+\emph{Optimal discrimination of quantum states with a fixed rate of inconclusive outcomes},
+\href{https://arxiv.org/abs/1206.4145}{arXiv:1206.4145}.
+\bibitem{Jen} A. Jen\v{c}ov\'a,
+\emph{Comparison of quantum channels and statistical experiments},
+\href{https://arxiv.org/abs/1512.07016}{arXiv:1512.07016}.
+\bibitem{BT} M. Berta and M. Tomamichel,
+\emph{The fidelity of recovery is multiplicative},
+\href{https://arxiv.org/abs/1502.07973}{arXiv:1502.07973}.
+\bibitem{FH} K. Fang and M. Hayashi,
+\emph{Generalized quantum Chernoff bound},
+\href{https://arxiv.org/abs/2508.12889}{arXiv:2508.12889}.
+\bibitem{JC} A. Jen\v{c}ov\'a,
+\emph{A general theory of comparison of quantum channels (and beyond)},
+\href{https://arxiv.org/abs/2002.04240}{arXiv:2002.04240}.
+\bibitem{LW} C. Lancien and A. Winter,
+\emph{Flexible constrained de Finetti reductions and applications},
+\href{https://arxiv.org/abs/1605.09013}{arXiv:1605.09013}.
+\bibitem{LLK} Z. Lin, S.-B. Li and K. Li,
+\emph{Quantum channel simulation. Exact strong converse exponent and an explicit uniform protocol},
+\href{https://arxiv.org/abs/2612.39065}{arXiv:2612.39065}.
+\bibitem{Molina} A. Molina,
+\emph{Parallel repetition with a threshold in quantum interactive proofs},
+\href{https://arxiv.org/abs/2008.07445}{arXiv:2008.07445}.
+\bibitem{MW} A. Molina and J. Watrous,
+\emph{Hedging bets with correlated quantum strategies},
+\href{https://arxiv.org/abs/1104.1140}{arXiv:1104.1140}.
+\bibitem{OCCB} A. Oufkir, M. X. Cao, H.-C. Cheng and M. Berta,
+\emph{Exponents for shared randomness-assisted channel simulation},
+\href{https://arxiv.org/abs/2410.07051}{arXiv:2410.07051}.
+\bibitem{OYB} A. Oufkir, Y. Yao and M. Berta,
+\emph{Strong converse exponent of channel interconversion},
+\href{https://arxiv.org/abs/2509.15200}{arXiv:2509.15200}.
+\bibitem{Pico} D. Picozzi,
+\emph{Fidelity determines the minimum error of quantum recovery},
+\href{https://arxiv.org/abs/2611.07344}{arXiv:2611.07344}.
+\bibitem{Rag} M. Raginsky,
+\emph{Shannon meets Blackwell and Le Cam. Channels, codes, and statistical experiments},
+\href{https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf}{ISIT 2011}.
+\bibitem{Ren} J. M. Renes,
+\emph{Better bounds on optimal measurement and entanglement recovery, with applications to uncertainty and monogamy relations},
+\href{https://arxiv.org/abs/1707.01114}{arXiv:1707.01114}.
+\bibitem{Sason} I. Sason,
+\emph{Tight bounds for symmetric divergence measures and a refined bound for lossless source coding},
+\href{https://arxiv.org/abs/1403.7164}{arXiv:1403.7164}.
+\end{thebibliography}
+\endgroup
+\end{document}
