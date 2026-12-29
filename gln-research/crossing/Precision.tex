@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,tikz,booktabs,hyperref}
+\definecolor{blueink}{HTML}{075D65}
+\hypersetup{colorlinks=true,urlcolor=blueink,citecolor=blueink,linkcolor=blueink,
+pdfauthor={Willy Nilsson with substantial AI assistance},pdftitle={Accuracy thresholds for crossing two signals}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CAT}{\operatorname{CAT}(0)}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\atg}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\prc}{\mathcal P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\spanQ}{\operatorname{span}_{\Q}}
+\newcommand{\spn}{\operatorname{span}_{\R}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{\textbf{\color{blueink}Accuracy thresholds for crossing two signals}}
+\author{Willy Nilsson\\[-1pt]\small Research draft prepared with substantial AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the cost of approximating two crossing equality tests on a square as the number of required bits of accuracy varies. With one input width of flexible side capacity and no extra wires, the signed dyadic and bounded integer models have exponent $\sqrt{1+\min(1,(2A-1)_+)^2}-1$ at precision rate $A$, for the heights specified below. In particular every positive integer accuracy gives $\sqrt2-1$. For the different model that takes a rational span after rounding, we give an exact criterion for subexponential growth for all six wire budgets. With no slack its accuracy threshold is $1/2$. We determine the full exponent at high accuracy and retain a gap at intermediate accuracy. The proof pairs asymmetric restrictions with a two-parameter telescoping expansion. A determinant bound controls the number of independent rounding errors.
+\end{abstract}
+
+\section{The square and the main conclusions}
+
+At sites $0,1,2,3$ in cyclic order let each $x_i$ be a $w$-bit word. The target is
+\[
+ X(x_0,x_1,x_2,x_3)={\bf1}_{x_0=x_2}{\bf1}_{x_1=x_3}.
+\]
+A term is obtained by assigning a finite alphabet to each edge, multiplying four local tables and summing over the edge indices. A table sees its site word and the incident indices. An alphabet of size one costs zero. An edge width is the base-two logarithm of its alphabet size. All logarithms below are base two.
+
+First allow only the sides. The horizontal edges $01,23$ each have integer width $u$ and the vertical edges $12,30$ each have integer width $v$. Let $A>0$, $j=\floor{Aw}$, $q=2^j$. We extend the integer-rate definitions in \cite[p.~2]{comparison} to real $A$. All errors use the entrywise maximum norm, and $z$ is an arbitrary integer array.
+\begin{itemize}
+\item $d_w(A)$ is the least number of terms in
+$\norm{X/q-\sum_i 2^{-h_i}T_i-z}_\infty\le q^{-2}$.
+The local entries are $0,\pm1$, $u+v=w$, and $h_i$ are nonnegative integers.
+\item $o_w(A,H)$ is the least number of terms in
+$\norm{X-\sum_i 2^{e_i}T_i-qz}_\infty\le q^{-1}$.
+Here $u+v\le w$, the entries are integers of magnitude at most $2^{Hw}$ and the integer exponents satisfy $|e_i|\le Hw$.
+\end{itemize}
+Different summands may choose different widths. The first definition comes from the Alp\"oge collaboration \cite{alpoge}, the second from OpenAI \cite{patch}. An exponent means the limit of $w^{-1}\log\max(1,\text{count})$ when it exists.
+
+\begin{theorem}\label{main}
+For every fixed $A>0$, the exponent of $d_w(A)$ is
+\[
+      f(A)=\sqrt{1+\min(1,(2A-1)_+)^2}-1 .
+\]
+The same exponent holds for $o_w(A,H)$ for every fixed $H\ge A+3$. Its lower bound holds for every fixed $H\ge0$. In particular at every positive integer rate these exponents are $\kappa=\sqrt2-1$.
+\end{theorem}
+
+For our other counts allow all six edges. Fix $s,a,b\ge0$ and $0\le c,d\le1$. In each Boolean term choose $0\le t\le s$. The bounds on each edge width divided by $w$ are
+\[
+\begin{array}{c|c|c|c}
+ 01,23&12,30&02&13\\ \hline
+ a+t&b+s-t&c&d
+\end{array}
+\]
+as in \cite[p.~5]{comparison}. Actual alphabet sizes can be unequal. For $B>0$, let $W$ be the real span of the chosen terms and $\epsilon=2^{-Bw}$.
+\begin{itemize}
+\item $P_w(B)$ minimizes their number subject to $\norm{X-v}_\infty\le\epsilon$ for one $v\in W$.
+\item $G_w(B)$ minimizes their number subject to
+\[
+ X\in\spanQ\{y\text{ integral}:\exists v\in W,\ \norm{y-v}_\infty\le\epsilon\}.
+\]
+This is the rounding convention of \cite{gln}, with the indicated budgets. In particular $G_w(B)\le P_w(B)$.
+\end{itemize}
+
+Here is the result without extra edges, meaning $s=1$, $a=b=c=d=0$. Define
+\[
+  \ell(B)=\begin{cases}
+ 0&B\le1/2,\\
+ (2B-1)^2/(4B)&1/2\le B\le (1+\sqrt2)/2,\\
+ \sqrt2-1&B\ge(1+\sqrt2)/2.
+ \end{cases}
+\]
+\begin{theorem}\label{roundnoslack}
+Without extra edges $P_w(B)$ has exponent $f(B)$ and
+\[
+  \ell(B)\ \le\ \liminf_w \frac{\log G_w(B)}{w}
+     \ \le\ \limsup_w \frac{\log G_w(B)}{w}\ \le\ f(B).
+\]
+Thus $G_w(B)$ is subexponential exactly for $B\le1/2$. Its exponent equals $\kappa$ for $B\ge(1+\sqrt2)/2$. The latter is a sufficient accuracy, with no assertion of minimality.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=5cm, every node/.style={font=\small}]
+\draw[gray!25] (.35,.1)--(1.40,.1) (.35,.2)--(1.40,.2) (.35,.3)--(1.40,.3);
+\draw[gray!75,->] (.35,0)--(1.46,0) node[right] {$B$};
+\draw[gray!75,->] (.35,0)--(.35,.52) node[above] {Exponent};
+\draw[gray,dashed] (1,0)--(1,.414214) (1.207107,0)--(1.207107,.414214)
+                (.35,.414214)--(1,.414214);
+\foreach \x/\lab in {.50/{1/2},.75/{3/4},1/{1},1.207107/{(1+\sqrt2)/2}}
+  \node[below=2pt] at (\x,0) {$\lab$};
+\foreach \y/\lab in {.1/{0.1},.2/{0.2},.3/{0.3},.414214/{\kappa}}
+  \node[left=2pt] at (.35,\y) {$\lab$};
+\draw[blueink,very thick] plot coordinates {(0.35000,0.000000) (0.35875,0.000000) (0.36750,0.000000) (0.37625,0.000000) (0.38500,0.000000) (0.39375,0.000000) (0.40250,0.000000) (0.41125,0.000000) (0.42000,0.000000) (0.42875,0.000000) (0.43750,0.000000) (0.44625,0.000000) (0.45500,0.000000) (0.46375,0.000000) (0.47250,0.000000) (0.48125,0.000000) (0.49000,0.000000) (0.49875,0.000000) (0.50750,0.000112) (0.51625,0.000528) (0.52500,0.001249) (0.53375,0.002276) (0.54250,0.003606) (0.55125,0.005239) (0.56000,0.007174) (0.56875,0.009409) (0.57750,0.011941) (0.58625,0.014769) (0.59500,0.017890) (0.60375,0.021301) (0.61250,0.025000) (0.62125,0.028983) (0.63000,0.033247) (0.63875,0.037789) (0.64750,0.042605) (0.65625,0.047691) (0.66500,0.053043) (0.67375,0.058658) (0.68250,0.064530) (0.69125,0.070657) (0.70000,0.077033) (0.70875,0.083654) (0.71750,0.090516) (0.72625,0.097614) (0.73500,0.104943) (0.74375,0.112500) (0.75250,0.120279) (0.76125,0.128276) (0.77000,0.136486) (0.77875,0.144904) (0.78750,0.153527) (0.79625,0.162349) (0.80500,0.171367) (0.81375,0.180575) (0.82250,0.189968) (0.83125,0.199544) (0.84000,0.209297) (0.84875,0.219224) (0.85750,0.229319) (0.86625,0.239579) (0.87500,0.250000) (0.88375,0.260578) (0.89250,0.271308) (0.90125,0.282188) (0.91000,0.293213) (0.91875,0.304380) (0.92750,0.315684) (0.93625,0.327123) (0.94500,0.338693) (0.95375,0.350391) (0.96250,0.362213) (0.97125,0.374157) (0.98000,0.386218) (0.98875,0.398394) (0.99750,0.410682) (1.00625,0.414214) (1.01500,0.414214) (1.02375,0.414214) (1.03250,0.414214) (1.04125,0.414214) (1.05000,0.414214) (1.05875,0.414214) (1.06750,0.414214) (1.07625,0.414214) (1.08500,0.414214) (1.09375,0.414214) (1.10250,0.414214) (1.11125,0.414214) (1.12000,0.414214) (1.12875,0.414214) (1.13750,0.414214) (1.14625,0.414214) (1.15500,0.414214) (1.16375,0.414214) (1.17250,0.414214) (1.18125,0.414214) (1.19000,0.414214) (1.19875,0.414214) (1.20750,0.414214) (1.21625,0.414214) (1.22500,0.414214) (1.23375,0.414214) (1.24250,0.414214) (1.25125,0.414214) (1.26000,0.414214) (1.26875,0.414214) (1.27750,0.414214) (1.28625,0.414214) (1.29500,0.414214) (1.30375,0.414214) (1.31250,0.414214) (1.32125,0.414214) (1.33000,0.414214) (1.33875,0.414214) (1.34750,0.414214) (1.35625,0.414214) (1.36500,0.414214) (1.37375,0.414214) (1.38250,0.414214) (1.39125,0.414214) (1.40000,0.414214)};
+\draw[orange!80!black,thick,dashed] plot coordinates {(0.35000,0.000000) (0.35875,0.000000) (0.36750,0.000000) (0.37625,0.000000) (0.38500,0.000000) (0.39375,0.000000) (0.40250,0.000000) (0.41125,0.000000) (0.42000,0.000000) (0.42875,0.000000) (0.43750,0.000000) (0.44625,0.000000) (0.45500,0.000000) (0.46375,0.000000) (0.47250,0.000000) (0.48125,0.000000) (0.49000,0.000000) (0.49875,0.000000) (0.50750,0.000111) (0.51625,0.000512) (0.52500,0.001190) (0.53375,0.002134) (0.54250,0.003329) (0.55125,0.004765) (0.56000,0.006429) (0.56875,0.008310) (0.57750,0.010400) (0.58625,0.012689) (0.59500,0.015168) (0.60375,0.017829) (0.61250,0.020663) (0.62125,0.023664) (0.63000,0.026825) (0.63875,0.030139) (0.64750,0.033600) (0.65625,0.037202) (0.66500,0.040940) (0.67375,0.044808) (0.68250,0.048800) (0.69125,0.052914) (0.70000,0.057143) (0.70875,0.061484) (0.71750,0.065932) (0.72625,0.070484) (0.73500,0.075136) (0.74375,0.079884) (0.75250,0.084726) (0.76125,0.089657) (0.77000,0.094675) (0.77875,0.099777) (0.78750,0.104960) (0.79625,0.110222) (0.80500,0.115559) (0.81375,0.120970) (0.82250,0.126451) (0.83125,0.132002) (0.84000,0.137619) (0.84875,0.143301) (0.85750,0.149045) (0.86625,0.154850) (0.87500,0.160714) (0.88375,0.166635) (0.89250,0.172612) (0.90125,0.178643) (0.91000,0.184725) (0.91875,0.190859) (0.92750,0.197042) (0.93625,0.203273) (0.94500,0.209550) (0.95375,0.215873) (0.96250,0.222240) (0.97125,0.228650) (0.98000,0.235102) (0.98875,0.241595) (0.99750,0.248127) (1.00625,0.254697) (1.01500,0.261305) (1.02375,0.267950) (1.03250,0.274631) (1.04125,0.281346) (1.05000,0.288095) (1.05875,0.294878) (1.06750,0.301692) (1.07625,0.308538) (1.08500,0.315415) (1.09375,0.322321) (1.10250,0.329257) (1.11125,0.336222) (1.12000,0.343214) (1.12875,0.350234) (1.13750,0.357280) (1.14625,0.364353) (1.15500,0.371450) (1.16375,0.378573) (1.17250,0.385720) (1.18125,0.392890) (1.19000,0.400084) (1.19875,0.407301) (1.20750,0.414214) (1.21625,0.414214) (1.22500,0.414214) (1.23375,0.414214) (1.24250,0.414214) (1.25125,0.414214) (1.26000,0.414214) (1.26875,0.414214) (1.27750,0.414214) (1.28625,0.414214) (1.29500,0.414214) (1.30375,0.414214) (1.31250,0.414214) (1.32125,0.414214) (1.33000,0.414214) (1.33875,0.414214) (1.34750,0.414214) (1.35625,0.414214) (1.36500,0.414214) (1.37375,0.414214) (1.38250,0.414214) (1.39125,0.414214) (1.40000,0.414214)};
+\node[blueink] at (.65,.278) {$f(B)$};
+\draw[blueink,->] (.69,.266)--(.87,.244);
+\node[orange!80!black] at (1.18,.148) {$\ell(B)$};
+\draw[orange!80!black,->] (1.14,.155)--(.97,.218);
+\end{tikzpicture}
+
+\small The solid curve gives direct approximation. For a rational span after rounding the two curves bracket the possible exponents. At $B=3/4$ this gives $1/12$ to $\sqrt5/2-1$.
+\end{center}
+\section{A criterion at every accuracy}
+
+Consider first the smaller target of two diagonals carrying respectively $\floor{xw},\floor{yw}$ bits, for $0\le x,y\le1$. Keep the original edge budgets. For these two rates put
+\[
+  U=x-c,\qquad V=y-d,\qquad R_{xy}=\sqrt{U_+^2+V_+^2},
+\]
+\[
+    J(x,y)=\max\{0,\ U+V-2(s+\min(a,b)),\ R_{xy}-s-a-b\}.
+\]
+The two residuals in the linear test are signed. A spare diagonal can help route the other. For an ordinary rational four-party spectral point, denote by $h,v$ the sums of opposite horizontal and vertical binary wire prices, and by $p,q'$ the diagonal prices. The shared binary label has price one. Define
+\[
+ M(x,y)=\max_\phi\pos{Up+Vq'-s\max(h,v)-ah-bv}.
+\]
+For $L\in\R$ let $\prc_L=\{(x,y)\in[0,1]^2:x+y\le\max(0,L)\}$ and put
+\[
+ F(L)=\max_{\prc_L}J(x,y),\qquad M_*(L)=\max_{\prc_L} M(x,y).
+\]
+Each maximum only requires checking the two orders of the pair
+\[
+       \big(\min(1,L_+),\ \min(1,(L-1)_+)\big).
+\]
+Indeed both functions are convex and nondecreasing in each coordinate. On the upper boundary segment convexity gives an endpoint maximum. In particular these profiles are continuous and nondecreasing.
+
+\begin{theorem}\label{general}
+With the six edge budgets specified above,
+\begin{align*}
+ F(2B)&\le\liminf_w w^{-1}\log P_w(B)
+       \le\limsup_w w^{-1}\log P_w(B)\le M_*(2B),\\
+ r&\ge F(2B-r),\qquad r:=\liminf_w w^{-1}\log G_w(B).
+\end{align*}
+We have $F(L)=0$ exactly when $M_*(L)=0$. Hence either count is subexponential exactly when $F(2B)=0$. If
+\begin{equation}\label{wide}
+  s+\min(a,b)\ge\frac{\sqrt{(1-c)^2+(1-d)^2}}{\sqrt2},
+\end{equation}
+then $F=M_*$ everywhere, so $P_w(B)$ has exponent $F(2B)$ and $G_w(B)$ has exponent $F(2)$ for $B\ge1+F(2)/2$.
+\end{theorem}
+
+\paragraph{Equal allowances.}
+Set $s=1,\ a=b=c=d=\eta$ with $0\le\eta\le1$, and $\tau=(3\sqrt2-4)/2$. For $\eta\ge\tau$ both counts are subexponential at every $B>0$. For $0\le\eta<\tau$ the exact subexponential range for each is
+\begin{equation}\label{phase}
+     0<B\le B_0(\eta):=\frac{1+\eta+\sqrt{6\eta+3\eta^2}}2 .
+\end{equation}
+Indeed when $2B\le1$ the circle test passes. Between $1$ and $2$ the test is
+\[
+   (1-\eta)^2+(2B-1-\eta)_+^2\le(1+2\eta)^2 .
+\]
+When $2B\ge2$ it reduces to $\eta\ge\tau$. The linear test always passes here. This concerns zero growth exponent. The GLn formulation also uses $\eta$ as a permitted \emph{positive} count exponent, a different comparison.
+
+\section{Rectangular targets and exact spans}\label{rect}
+The following explains the inputs from earlier drafts. We write prices as base-two logarithms of normalized spectral evaluations. A binary wire has price at most one by the diagonal bound. For fixed $x,y$ the exact rational-span exponent for the smaller target is $M(x,y)$. This is the fixed-block argument of \cite[p.~8]{comparison} with unequal target powers. Here are details so that the effect of this change is explicit.
+
+Write $H,V_0$ for the products of the horizontal and vertical pairs of wires, $P,Q$ for the diagonals. At block size $m$ take the source
+\[
+ T_m=H^{\floor{am}} V_0^{\floor{bm}}P^{\floor{cm}} Q^{\floor{dm}}
+       (H^{\floor{sm}}\oplus V_0^{\floor{sm}}).
+\]
+Its price is at least $m(ah+bv+cp+dq'+s\max(h,v))-8$. Thus $N_m=\lceil 2^{mM(x,y)+9}\rceil$ direct-sum copies have strictly larger price than $P^{\floor{xm}}Q^{\floor{ym}}$ at every point. By \atg{619-L632}{spectral comparison} \cite{atg}, at every tensor power $k$ a further fixed multiplicity $C_m$ suffices for a rational restriction. Expanding direct sums gives at most $C_m(2N_m)^k$ rational networks with admissible splits. The split for a product is the average, weighted by block lengths.
+
+Fix $m,k$ and repeat this block $\floor{w/(mk)}$ times. The loss of target bits from rounding down is at most $w/m+mk+1$ on each diagonal. List those bits by a sum of their matching indicators, costing at most $2^{2(w/m+mk+1)}$ terms. Clear the finitely many local denominators per block. After repetition the local integer entries have $O_{m,k}(w)$ bits. Signed binary expansion at the four sites gives a polynomial number of Boolean terms per network, with scalars outside. Taking $w$, then $k$, then $m$ to infinity gives the asserted upper bound. The lower bound follows by the price of a direct sum of the allowed networks, absorbing each coefficient at one site.
+
+Rectangles approaching a segment and rhombi of half-perimeter one give $J\le M$, using the \atg{1279-L1283}{plane realization} and ordinary spectral comparison over $\Q$. In the rhombus use diagonals proportional to $(U_+,V_+)$ when nonzero, taking degenerate shapes by a limit. For rectangles let the opposite-side sums tend to $(2,0)$ and $(0,2)$, with both diagonals tending to one.
+
+Write $l=\max(h,v)$ and $n=\min(h,v)$. We claim
+\begin{equation}\label{signed}
+     Up+Vq'\le \tfrac12(U+V)_+(l-n)+R_{xy}n .
+\end{equation}
+For $U,V\ge0$ this is the metric estimate on page 7 of \cite{comparison}. Briefly, $\lvert p-q'\rvert\le n$ by detours and $(p+q')^2+(p-q')^2\le l^2+n^2$ by CAT(0) quadrilateral comparison and subdivision. Thus $t=(p+q'-l+n)_+$ satisfies $t^2+(p-q')^2\le2n^2$, by separating $t\le n$ and $t>n$. Cauchy--Schwarz gives \eqref{signed}. For $U\ge0\ge V$, use $2p\le l+n$ and $p-q'\le n$, writing the left side as $(U+V)p-V(p-q')$ if $U+V\ge0$ and bounding it by $U(p-q')$ otherwise. Symmetry and the nonpositive case finish the proof.
+
+The side cost is at least $(s+\min(a,b))(l-n)+(s+a+b)n$. Hence $J=0$ implies $M=0$. Under \eqref{wide} the first coefficient on the right of \eqref{signed} is at most $s+\min(a,b)$, so for $n\le1$ the price deficit is at most $J$. For $n\ge1$ the sharp four-site estimate \cite{sharp} gives
+\[
+  Up+Vq'\le R_{xy}\sqrt{p^2+(q')^2}
+       \le R_{xy}+\frac{R_{xy}}{\sqrt2}(l-1).
+\]
+The side cost is then at least $s+a+b+(s+\min(a,b))(l-1)$, yielding $M=J$. Notice that the zero test used no sharp four-site estimate.
+
+\section{Direct approximation by layers}\label{layers}
+
+We prove the upper bound $M_*(2B)$ for $P_w(B)$. Write $I$ for equality on $w$ bits. Then $X=I\otimes I$ on the two opposite pairs. A uniform reduction of both ranks wastes precision on entries where just one of the two equalities fails. Instead we use a sparse-grid expansion in the two accuracies, in the spirit of \cite{smolyak}.
+
+Fix an integer $N\ge2$ and set $r_i=i/N$ for $0\le i\le N$. Put $A_0=0$ and $A_N=I$. For $0<i<N$ take $m_i=2^{\floor{r_iw}}$ and choose a sign matrix $S_i$ of size $2^w$ by $m_i$ such that
+\[
+    A_i=m_i^{-1}S_i S_i^\top,\qquad
+    \norm{I-A_i}_\infty\le 4\sqrt w\,2^{-r_iw/2}.
+\]
+Indeed independent uniform signs give diagonal one. For each distinct row pair the tail at $t$ is at most $2\exp(-m_i t^2/2)$ by the exponential moment bound $\cosh h\le e^{h^2/2}$. The union bound over fewer than $2^{2w}$ pairs suffices. For $A_N$ the same factorization up to a scalar uses identity matrices. Each $A_i$ is thus a local image, up to scale, of equality on $\floor{r_iw}$ bits.
+
+For $\Delta_i=A_i-A_{i-1}$ we have $\norm{\Delta_i}_\infty\le8\sqrt w\,2^{-(i-1)w/(2N)}$. In
+\[
+             X=\sum_{1\le i,j\le N}\Delta_i\otimes\Delta_j
+\]
+retain pairs satisfying $(i+j-2)/N\le 2B+1/N$. The omitted part has norm at most $64wN^2\,2^{-Bw-w/(2N)}$. In particular it is at most $2^{-Bw}/2$ for all large $w$.
+
+Every retained product expands into at most four images of a smaller crossing with rates summing to at most $2B+3/N$. Use the exact spans of Section~\ref{rect} for these finitely many rates. Applying the sign matrices to Boolean tables gives integer tables of magnitude at most $2^w$, hence another polynomial factor after signed binary expansion. The factors $1/m_i$ stay outside. Thus the limsup is at most $M_*(2B+3/N)$. Now send $N$ to infinity. The extra factor $1/2$ in the error bound is available throughout for coefficient rounding.
+
+\section{Testing a shorter pair of signals}\label{lower}
+
+We record the common lower-bound step. Restrict each input pair to its first $2^{\floor{xw}}$ and $2^{\floor{yw}}$ labels respectively. Write $k=\floor{xw}$, $l=\floor{yw}$ and $Y$ for this smaller crossing. There are $2^{2(k+l)}$ entries, of which $2^{k+l}$ are ones. Thus for an error $L$,
+\begin{equation}\label{frob}
+  \frac{\norm L_F}{\norm Y_F}\le 2^{(k+l)/2}\norm L_\infty .
+\end{equation}
+The edge budgets still use $w$. Restriction of the four local outputs does not enlarge these budgets.
+
+Suppose the smaller target has a decomposition
+\[
+  Y=Z+2^j z+L
+\]
+where $z$ is integral, $Z$ is a linear combination of $g$ allowed networks with entries in $2^{-K}\Z$ after summation, $K=O(w)$, $j\ge \sigma w$ for a fixed $\sigma>0$, and the relative Frobenius error tends to zero. Then
+\begin{equation}\label{rectangle}
+ \log g\ge w J(x,y)-O(1).
+\end{equation}
+To see this use a convex plane quadrilateral of half-perimeter one, keeping the labels in cyclic order. Write $h,v,p,q'$ for the corresponding opposite side sums and diagonal lengths. The ordinary plane price of $Z$ is at most
+\[
+      w(s\max(h,v)+ah+bv+cp+dq')+\log g
+\]
+by local restriction of the direct sum. This bound holds for the supremum of the ordinary plane prices as well. On the other hand
+\atg{2030-L2065}{modular approximation of shared labels} \cite{atg} gives price at least $kp+lq'-O(1)$. Indeed the diagonals intersect, so their intersection gives zero correction cost $\chi$. The normalized width is one, the entropy is at most $\log 3$, and
+\[
+   1-\log(1+3\norm L_F/\norm Y_F)-K/(K+j)
+\]
+stays bounded away from zero. The same conclusion holds for arbitrary real $Z$ if $z=0$, with the last fraction omitted. Taking the two rectangle limits and the rhombus of Section~\ref{rect} proves \eqref{rectangle}. In particular the direct approximation with $x+y<2B$ satisfies this bound by \eqref{frob}. Maximization and continuity give the first lower bound in Theorem~\ref{general}.
+\section{How many independent rounding errors?}
+
+The rational span in $G_w(B)$ may use many near-integral vectors. Bounding their number just by the ambient dimension would lose two additional bits of precision per input bit. We use integrality twice, first to bound their dimension and then to round their coefficients.
+
+\begin{lemma}\label{volume}
+Along any unbounded sequence of widths let $g=2^{rw+o(w)}$ Boolean generators span $W$. Write $L_\epsilon(W)$ for the rational span in the definition of $G_w(B)$. If $r<\rho<2B$, then
+\[
+            \dim_{\Q} L_\epsilon(W)<\lceil2^{\rho w}\rceil
+\]
+for all sufficiently large widths in this sequence.
+\end{lemma}
+\begin{proof}
+Each generator $T_i$ is integral and has entries bounded by $2^{Cw}$, with $C=2a+2b+2s+c+d$, by counting edge assignments. For every nearby integer $y$ with approximant $v=\sum_i b_iT_i$ subtract $\sum_i\floor{b_i}T_i$ from both. The reduced integers together with the $T_i$ still span $L_\epsilon(W)$. Each has an approximant of norm at most $g2^{Cw}$ in the maximum norm.
+
+If $M=\lceil2^{\rho w}\rceil$ of these integers are independent, choose a nonsingular $M$ by $M$ minor of their row matrix. Its absolute determinant is at least one. Expand each row into approximant plus error. Terms with more than $g$ approximating rows vanish because their restrictions still have rank at most $g$. By Hadamard's inequality the absolute determinant is at most
+\[
+  2^M\big(\sqrt M\,g2^{Cw}\big)^g
+      \big(\sqrt M\,2^{-Bw}\big)^{M-g}.
+\]
+The logarithm divided by $wM$ has limsup at most $\rho/2-B<0$ since $g/M\to0$, a contradiction.
+\end{proof}
+
+Take a subsequence realizing the liminf $r$ for $G_w(B)$. If $2B\le r$ the desired lower bound is automatic. Otherwise fix $x,y$ with $x+y<2B-r$ and choose $r<\rho<2B-x-y$. By Lemma~\ref{volume} one can write $X=\sum_i b_i y_i$ using at most $M=\lceil 2^{\rho w}\rceil$ nearby integer vectors with approximants $v_i\in W$. Restrict the representation and its approximants to the smaller crossing $Y$ of Section~\ref{lower}.
+
+Pick $\sigma>0$ with $2\sigma+x+y+\rho<2B$, and put $j=\floor{\sigma w}$. Independently round $b_i/2^j$ to either adjacent integer $n_i$ with the correct mean. Put
+\[
+ Z=2^j\sum_i(b_i/2^j-n_i)v_i,\qquad z=\sum_i n_i y_i .
+\]
+Then $Y-Z-2^jz$ is the corresponding weighted sum of the approximation errors. Variances are at most $1/4$. Thus
+\[
+ \frac{\E\norm{Y-Z-2^j z}_F^2}{\norm Y_F^2}\le
+          \frac{M}{4}\,2^{2j+k+l-2Bw}\longrightarrow0 .
+\]
+Fix a good outcome. Round each of the $g$ coefficients of $Z$ in the original network list to a multiple of $2^{-K}$ for $K=\lceil(C+5)w\rceil$. Although the coefficients can be large, the rounding errors are bounded independently of them. Since $g\le2^{2w}$ by listing matching entries, the extra relative error is at most $2^{(k+l)/2}g2^{Cw-K}\le 2^{-2w}$. Now \eqref{rectangle} gives $r\ge J(x,y)$. This proves $r\ge F(2B-r)$ by continuity, completing the main inequalities of Theorem~\ref{general}.
+
+If $F(2B)>0$ they force $r>0$. If $F(2B)=0$ the upper bound also vanishes by Section~\ref{rect}. Under \eqref{wide}, $r\le F(2)$, so $B\ge1+F(2)/2$ forces $r\ge F(2)$. This completes Theorem~\ref{general}.
+
+Without extra edges,
+\[
+ F(L)=\sqrt{1+\min(1,(L-1)_+)^2}-1 .
+\]
+For $B>1/2$ the nonnegative root of $r=F(2B-r)$ lies either on the constant branch $r=\kappa$, or satisfies $(1+r)^2=1+(2B-1-r)^2$. This gives exactly $\ell(B)$, proving Theorem~\ref{roundnoslack}. If one instead requires \emph{subexponentially many} integer witnesses for the rational span, the rounding estimate works with $M=2^{o(w)}$ directly. Under \eqref{wide} this restricted version has the direct exponent $F(2B)$, since direct approximation uses just one witness.
+
+\section{The signed and integer models}
+
+We finish Theorem~\ref{main}. Use $s=1,\ a=b=c=d=0$. For the lower bound on $o_w(A,H)$ the exponent bound $|e_i|\le Hw$ gives $K=\lceil Hw\rceil$. Restrict to $x+y<2A$ in Section~\ref{lower}. The relative error vanishes by \eqref{frob}, and the coefficients and integer entries of the tables do not affect the price bound for a local linear map. Thus the liminf is at least $F(2A)=f(A)$.
+
+For $d_w(A)$ first multiply by $q$. We may take at most $2^{2w}$ terms by listing matching entries, padding unused edges with zeros. Each signed contraction has magnitude at most $2^{2w}$. Discard terms with $h_i>j+6w$. Their total contribution after multiplication by $q$ is at most $2^{-2w}$. The retained network sum has $K=6w$, and again \eqref{frob} and \eqref{rectangle} give the result.
+
+For both upper bounds take the direct construction of Section~\ref{layers} at $B=A$, with at most $g$ terms, where $g\le 2^{w-1}$ for large $w$ by choosing a sufficiently fine fixed grid. In fact $F(L)\le\kappa<1$ throughout. Rounding two arbitrary alphabet sizes up to powers of two could exceed the budget. In the block construction of Section~\ref{rect} every side alphabet is already a power of two, equal on opposite sides, with $u+v\le w$. This property survives all output maps and expansions, and we can enlarge one pair of sides to use equality.
+
+Write $V=\sum_i a_i T_i$ for the resulting approximation. Then $\norm{X/q-V/q}_\infty\le q^{-2}/2$. Reduce each $a_i/q$ modulo one, an integral change of the output array since $T_i$ is integral. Round down on the grid $2^{-L}$ with $L=2j+3w$. The extra error is at most
+\[
+      g\,2^{2w-L}\le q^{-2}/2 .
+\]
+Use the $L$ binary places to obtain signed dyadic terms. For the integer model multiply by $q$ and use the same expansion. Then $e_i=j-h_i$ with $1\le h_i\le L$ satisfies the required bound and table entries are Boolean. The factor $L$ does not change the exponent. Letting the fixed grid of approximation levels become arbitrarily fine proves the theorem.
+
+\section*{Proof status and open range}
+
+The zero-growth test for the rational span uses the plane lower bounds and the elementary two-budget sufficiency argument. The full positive upper exponents under \eqref{wide} also use the analytic estimate of \cite{sharp}. These are written arguments, conditional on the cited external inputs. The modular plane results themselves use earlier qualitative obstructions. We give quantitative consequences and do not propose an independent proof of those inputs.
+
+The remaining gap is specific to the rational span after rounding. At $B=1$ without slack its exponent bounds are $1/4$ and $\sqrt2-1$. Can many near-integer witnesses genuinely lower the exponent? The determinant argument bounds their number, while independent rounding still pays its square root. No formal verification of this paper or claim of priority is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{comparison}
+Willy Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/de23dbec8294e5378d383097345c862030e49967/gln-research/crossing/Comparison.pdf}{\emph{Three versions of the crossing problem}}, 29 December 2026, pp.~2--8.
+\bibitem{sharp}
+Willy Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/a94ce46ba7615accf1f341185123bbdc76f1db38/gln-research/crossing/SharpCrossing.pdf}{\emph{A sharp four-site inequality for spectral spaces}}, 29 December 2026, Theorem~1.
+\bibitem{alpoge}
+Levent Alp\"oge, Anonymous and Claude, \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/14-l-function-zeros/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean\#L11-L30}{dyadic cycle definition}, Sutherland edition.
+\bibitem{patch}
+OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean\#L34-L81}{\texttt{PatchCrossing.lean}}, bounded integer definition.
+\bibitem{gln}
+Anonymous, \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/PlanarCrossing/Defs.lean\#L11-L39}{\texttt{PlanarCrossing/Defs.lean}} and
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/PlanarCrossing/ApproximateSpans.lean\#L91-L105}{the rounding lemma}.
+\bibitem{atg}
+OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026. Pinned source revision \texttt{0364b3e0}. See \atg{619-L632}{spectral comparison}, \atg{1279-L1283}{modular flats} and \atg{2030-L2065}{modular approximation of shared labels}.
+\bibitem{smolyak}
+H.-J. Bungartz and M. Griebel, \href{https://www.cambridge.org/core/journals/acta-numerica/article/abs/sparse-grids/47EA2993DB84C9D231BB96ECB26F615C}{\emph{Sparse grids}}, Acta Numerica 13 (2004), 147--269. Background on multilevel truncation.
+\end{thebibliography}
+\endgroup
+\end{document}

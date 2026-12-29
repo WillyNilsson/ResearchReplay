@@ -8,6 +8,7 @@ This directory records research prompted by the [anonymous GLn release](https://
 
 | Draft | Proposed result | Scope |
 |---|---|---|
+| [Accuracy thresholds for crossing two signals](crossing/Precision.pdf) | The proposed exact growth rate at each accuracy in the two earlier models and the onset of exponential growth for the GLn convention. | The bounded integer upper bound assumes a stated height allowance. For the rational span after rounding the intermediate rate is still open. |
 | [A sharp four-site inequality](crossing/SharpCrossing.pdf) · [Proof status](crossing/) | A bound in terms of the cost of copying one label determines the crossing exponent $\sqrt2-1$. | Eleven scalar deductions in Lean. The projection and variance arguments are written proofs. |
 | [Three versions of the crossing problem](crossing/Comparison.pdf) | The three definitions give one limiting growth rate. The equal extra width required to eliminate exponential growth is about 12.132% per edge. | The first paper poses the problem addressed by the sharp four-site inequality. Twelve Lean lemmas. |
 | [Every five-point CAT(0) metric is a spectral wire metric](applications/single/) | A proposed answer for five sites to Xu's question about one spectral point, with a sharp $\sqrt2$ comparison to routing and a support test for graph targets. | Continues the four-site work of Houlberg. The geometry and interpolation are written proofs. |

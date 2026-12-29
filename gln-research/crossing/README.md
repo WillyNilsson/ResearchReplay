@@ -4,6 +4,19 @@
 
 Willy Nilsson with substantial AI assistance from ChatGPT and Codex · 29 December 2026
 
+## Accuracy thresholds
+
+**[Accuracy thresholds for crossing two signals](Precision.pdf)** · [Source](Precision.tex) · [Finite checks](check_precision.py)
+
+How much accuracy forces many terms? The new draft proposes the following results.
+
+* Without extra wires, the signed dyadic and bounded integer models have growth exponent $\sqrt{1+\min(1,(2A-1)_+)^2}-1$ for every fixed positive accuracy rate $A$ in the extension on page 1. For the upper bound in the integer model we use height rate $H\ge A+3$. In particular the originally defined positive integer rates all give $\sqrt2-1$ with these heights.
+* The same formula holds for direct entrywise approximation by a linear combination of Boolean networks. A two-parameter expansion uses smaller crossings of **different widths**. The matching test keeps one entire signal whenever possible and shortens the other.
+* The GLn convention allows a rational combination of separately rounded integer arrays. With no slack its count is subexponential exactly through accuracy rate $B=1/2$. From $B=(1+\sqrt2)/2$ on, the proposed exponent is exactly $\sqrt2-1$. **The intermediate exponent remains unresolved.** For instance at $B=1$ the bounds are $1/4$ and $\sqrt2-1$.
+* For arbitrary six-edge budgets Theorem 3 characterizes subexponential counts at every fixed accuracy. In the equal-slack setting of GLn, for $0\le\eta<(3\sqrt2-4)/2$, the zero-exponent range ends at $(1+\eta+\sqrt{6\eta+3\eta^2})/2$. Above or at the slack threshold every fixed accuracy admits zero exponent.
+
+The zero-growth test uses the earlier capacity argument. The full positive upper exponents also depend on the analytic four-site paper below. These are written arguments without independent certification. The plot on page 2 distinguishes a proved upper bound from an exact determination in the model with separate rounding.
+
 ## Update from the four-site argument
 
 **[A sharp four-site inequality for spectral spaces](SharpCrossing.pdf)** · [Source](SharpCrossing.tex) · [Formal scalar deductions](SharpScalar.lean)
@@ -42,6 +55,9 @@ From this directory, with Python 3, a TeX installation including Latin Modern, m
 ```sh
 shasum -a 256 -c SHA256SUMS
 python3 check_examples.py
+python3 -B check_precision.py
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Precision.tex
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Precision.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Comparison.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Comparison.tex
 lake exe cache get
@@ -51,7 +67,7 @@ lake env leanchecker --fresh -v Capacity
 lake env leanchecker --fresh -v SharpScalar
 ```
 
-The Python checks cover 1,515,080 integer tuples, two independent tests of the budget criterion, rational bounds on the threshold, 400 rounding outcomes, 20,800 allocations and two explicit contraction checks. They do not determine an optimum by computation.
+The precision script checks 600 budget profiles, 256 points on the fixed-point curve, 3,750 equal-allowance tests, 28,672 truncation identities and an exact rounding moment. The earlier Python checks cover 1,515,080 integer tuples, two independent tests of the budget criterion, rational bounds on the threshold, 400 rounding outcomes, 20,800 allocations and two explicit contraction checks. They do not determine an optimum by computation.
 
 The two original Lean modules compiled with Lean 4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` using existing compiled dependencies. Both passed fresh kernel replay. Their twelve named lemmas reported only `propext`, `Classical.choice` and `Quot.sound`. The finite encoding, probabilistic rounding estimate, external spectral inputs and limiting arguments remain written mathematics. We have no complete formalization, external referee report or priority claim.
 
