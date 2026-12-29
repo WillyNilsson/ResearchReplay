@@ -5,7 +5,7 @@ Willy Nilsson, with substantial AI assistance from ChatGPT and Codex in the math
 | Manuscript | Main question | Source |
 |---|---|---|
 | [What binary tests miss in quantum evolution](binary.pdf) | Can every two-message test miss a failure that three messages detect? | [TeX](binary.tex) |
-| [How entanglement orders quantum channels](order.pdf) | Can a single entanglement measure detect every failure of channel post-processing? | [TeX](order.tex) |
+| [How entanglement orders quantum channels](order.pdf) | How often can one device reproduce another, and can entanglement measure that probability? | [TeX](order.tex) |
 | [One maximally entangled input for every Rényi order](channels.pdf) | Can a common input witness an unbounded gap against separately regularized minima at all orders? | [TeX](channels.tex) |
 | [How much entanglement of formation can a small correlation hide?](formation.pdf) | What is the leading term at each mutual information budget? | [TeX](formation.tex) |
 | [The entanglement cost of states close to white noise](cost.pdf) | Can preparation remain expensive as a system approaches white noise? | [TeX](cost.tex) |
@@ -13,6 +13,8 @@ Willy Nilsson, with substantial AI assistance from ChatGPT and Codex in the math
 | [Collective simulation and exact parallel recovery](repetition.pdf) | How does the best simulation error behave under joint decoding? | [TeX](repetition.tex) |
 
 Each TeX file is self-contained. The papers share some arguments. The channel and cost papers and the sharpness examples in the additive comparison depend on recent preprints identified in their references. The binary counterexamples and finite entanglement tests can be read independently of those inputs. The [reference index](references.tsv) identifies the cited records and the drafts using them. Its metadata checks do not verify the cited proofs.
+
+The [revision history and diagnostic index](HISTORY.md) links the initial public snapshot, identifies prior results and describes the expanded proofs in the first two papers. The new checks were also run separately with Python 3.12.8 and NumPy 2.2.6. Use `--same-logs` on the recorded platform to require byte-for-byte agreement in every available test log.
 
 ## Reproduce the checks
 

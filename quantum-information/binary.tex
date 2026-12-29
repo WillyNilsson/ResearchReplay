@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
  pdftitle={What binary tests miss in quantum evolution},
- pdfauthor={Willy Nilsson, public research draft}}
+ pdfauthor={Willy Nilsson, research draft}}
 \newtheorem{thm}{Theorem}[section]
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
@@ -29,42 +29,75 @@
 {\LARGE\bfseries What binary tests miss in quantum evolution\par}
 \vspace{10pt}
 {\large Willy Nilsson}\\[5pt]
-{\small Public research draft with substantial AI assistance
+{\small Research draft, revised with substantial AI assistance
 $\ \cdot\ $ 29 December 2026\\
-Written proofs for independent checking. No claim of priority.}
+Written proofs for independent checking.}
 \end{center}
 \begin{abstract}
-We construct a smooth evolution on a three-level quantum
-system for which every binary discrimination test contracts,
-even with arbitrary quantum memory, yet no completely positive
-trace-preserving propagator exists on a whole interval.
-A fixed experiment with three separable signals witnesses the
-failure, and ordinary positive propagators still exist. The example
-passes all sandwiched R\'enyi tests from order $1/2$ upwards,
-including fidelity, on every tensor power. For a family of
-classical, quantum and mixed registers we give sharp thresholds
-for binary, positive and physical simulation and compute the
-optimal joint simulation error at every length.
-In a second three-level evolution even positive propagation
-fails. It suffices there to use a fixed three-outcome measurement
-with no ancillary system. The underlying comparison is exact.
-For two pure states of overlap $c$, all binary tests of an
-erasure experiment can be simulated with arbitrary side
-information precisely at erasure probability at least $c^2$.
-A single channel requires probability at least $c$. We find
-the exact maximum gain in ordinary guessing probability
-across the entire two-signal family with flags, about $1.28$
-percentage points, and the sharp bounded-reward gain $3/128$.
-We give necessary and sufficient conditions for comparing
-any two such experiments, including erasure on both sides,
-under four choices of measurements and memory. We determine
-three corresponding information orders. Even mutual information
-with arbitrary references on every tensor power can miss the
-failure detected by three messages.
-A four-level example with classical outputs passes the same
-divergence tests while failing even positive divisibility.
-We prove the corresponding classical dimension bound.
+Can every two-message experiment miss a failure of divisibility?
+In a smooth evolution on three levels, three orthogonal inputs
+and a fixed projective measurement give a strict increase in
+optimal guessing probability throughout an interval. No
+positive trace-preserving propagator exists there. Yet binary
+guessing never improves, even with arbitrary quantum memory.
+Every tensor power also passes all sandwiched R\'enyi tests
+of orders at least $1/2$ and all Petz tests of orders in
+$(0,2]$. A second three-level evolution separates positive
+from completely positive divisibility.
+
+We determine the sharp comparison of any finite channel with
+ideal transmission subject to erasure when each binary test
+can be simulated separately. The answer identifies conditional
+trace-distance expansion with one minus a known entropy
+contraction coefficient of the complementary channel. With
+a fixed memory bound, a two-vector criterion characterizes
+positive expansion simultaneously for ordinary, equal-marginal
+and conditional tests at all finite sandwiched orders above
+one and Petz orders strictly between one and two.
+For a family of input dimension $h$, the smallest memory
+that makes expansion vanish is $\lfloor h/2\rfloor+1$ at
+these orders.
+At relative entropy, Petz order two and max-relative entropy,
+it is $h$.
 \end{abstract}
+
+\paragraph{How to read the paper.}
+A physical propagator must work for all decisions at once.
+A binary comparison only asks that each yes-or-no measurement
+can be reproduced. We study both the gap between the two
+requirements and the exact information that binary comparisons
+still provide.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.72\linewidth}rl@{}}
+\hline
+Question & Result & Page\\ \hline
+Can positivity survive when complete positivity fails?
+ & \ref{qutritthm} & \pageref{qutritthm}\\
+Which divergences obey the binary comparison?
+ & \ref{qseq} & \pageref{qseq}\\
+What fraction of perfect transmission survives each test?
+ & \ref{expthm} & \pageref{expthm}\\
+How are maximum and minimum retention related?
+ & \ref{entropycoeff} & \pageref{entropycoeff}\\
+How much idle memory can change the answer?
+ & \ref{finiteref} & \pageref{finiteref}\\
+Does positivity depend on the R\'enyi order?
+ & \ref{petzconverse} & \pageref{petzconverse}\\
+Can retention be positive with no chance of recovery?
+ & \ref{minoutput} & \pageref{minoutput}\\
+How far apart can the simulation thresholds be?
+ & \ref{paramlimit} & \pageref{paramlimit}\\
+Can three messages detect failure without a memory?
+ & \ref{crossedthm} & \pageref{crossedthm}\\
+What changes for equally likely messages?
+ & \ref{uniformguess} & \pageref{uniformguess}\\
+Can every output be classical?
+ & \ref{neg} & \pageref{neg}\\ \hline
+\end{tabular}
+\end{center}
+\newpage
 
 \section{A three-level counterexample to binary detection}\label{qutrit}
 We first distinguish two questions about memory in a finite
@@ -287,7 +320,6 @@ By Lemma~\ref{elemcomp} and the preceding closure properties,
 both binary comparisons follow, as does a positive propagator
 by mixing the identity with the indicated positive simulation.
 
-
 \paragraph{One experiment that improves.}
 Use three of the four Bell labels as equiprobable messages.
 For message $j$ prepare the equal mixture of the other three
@@ -348,7 +380,6 @@ every trace-one image changes. It therefore falls outside
 the image condition of \cite{CRS}. It does not contradict
 the guessing criterion of \cite{BD}, which allows more than
 two messages.
-
 
 \subsection{Which information measures miss the failure?}
 Let $\tau,\sigma$ denote joint input states, retaining any
@@ -620,7 +651,2513 @@ deficiencies are unchanged, since $D$ acts as the identity on
 the qubit and the used output subspaces can be embedded and
 retracted by channels.
 
-\subsection{Exact thresholds for classical and quantum blocks}\label{blockcomparison}
+\section{How much information a channel retains}\label{sectretention}
+
+We now turn the comparison used for the dynamics into an exact
+calculation for arbitrary finite channels. The main results are
+the optimization in Theorem~\ref{expthm}, the operational identities
+in Theorem~\ref{entropycoeff}, the R\'enyi orders in
+Theorem~\ref{renext} and the exact reference dependence in
+Theorem~\ref{rprofile}. We then return to the block channels.
+
+\subsection{Conditional expansion and an exact erasure test}\label{expsection}
+
+How much distinguishability survives a channel after subtracting
+the information already held by a reference? Let $S$ have input
+$A$ of dimension $h\ge2$. For Hermitian $X$ on $A\otimes R$ put
+$X_R=\Tr_A X$ and $X_S=(S\otimes{\rm id}_R)(X)$. Define
+\[
+ \beta(S)=\inf_{R,X}
+ \frac{\|X_S\|_1-\|X_R\|_1}{\|X\|_1-\|X_R\|_1},
+ \qquad \|X\|_1>\|X_R\|_1 .
+\]
+This is the conditional expansion coefficient of Hirche,
+George, Nuradha and Wilde \cite[Definition~3, Eq.~(2.42)]{HGNW}
+for trace distance. Their convention takes arbitrary finite
+references and state differences, with positive finite denominator.
+Indeed $X\oplus(-X)$ on one more reference bit is a scalar
+multiple of a difference of orthogonal states, and doubles both
+differences of norms. The factor $1/2$ in trace distance cancels.
+Equivalently, $\beta(S)$ is the largest $e$ such that
+\[
+ S\succeq \big[X\longmapsto eX\oplus(1-e)\Tr X\big].
+\]
+The right side now uses $e$ as the probability of successful
+transmission. The equivalence follows by adding the norms of the
+two output blocks. Tests with zero denominator always give equality
+by contractivity and partial trace.
+
+\paragraph{The reverse Doeblin question.}
+Immediately after Proposition~9, \cite[p.~40]{HGNW} asks whether
+the reverse Doeblin lower bound of \cite[Proposition~33]{GHNW}
+for complete expansion also holds for conditional expansion.
+The TrureTuring project \cite{TTrecord} records a negative
+answer using half-depolarization of a qubit. For clarity we
+give the same phenomenon throughout the noisy family, also treated
+in \cite{HeTrace}. Set
+$S=(1-p){\rm id}+p\mathcal R$ with $0<p<1$ and
+$\mathcal R$ the white qubit replacement. For
+$X=\operatorname{diag}(1,-p/(2-p))$, one has $S(X)\ge0$,
+so $\beta(S)=0$. In the state formulation use the extra bit
+above. Yet the reverse Doeblin lower bound is at least $1-p$
+by taking the identity decoder in \cite[Eq.~(6.54)]{GHNW}.
+The complete expansion coefficient there is exactly $1-p$,
+as is clear by restricting to pairs with equal reference states.
+
+\begin{thm}\label{expthm}
+Let $N:A\to B$ be any complement of $S$. Write
+$G=J_N^{\mathsf T}$ with unnormalized Choi matrix, input
+first and full transpose. Then
+\begin{equation}\label{expSDP}
+ \beta(S)=\max\left\{\Tr Z:
+ \ Z\ge0,\quad
+ \begin{pmatrix}G&I_A\otimes Z\\ I_A\otimes Z&Q\end{pmatrix}\ge0,
+ \quad \Tr_B Q\le(\Tr Z)I_A\right\}.
+\end{equation}
+Write $\mathcal L=\{b\in B:A\otimes b\subseteq
+\operatorname{ran}G\}$. With $+$ denoting pseudoinverse and
+brackets denoting compression to $\mathcal L$, this equals
+\begin{equation}\label{expinverse}
+ \min_{\rho\text{ a state on }A}\Tr_{\mathcal L} K_\rho^{-1},
+ \qquad K_\rho=\big[\Tr_A[(\rho\otimes I_B)G^+]\big]_{\mathcal L}.
+\end{equation}
+Use zero if $\mathcal L=0$. For invertible $G$ simply use
+$G^{-1}$ and all of $B$. Moreover $\beta(S_1\otimes S_2)=\beta(S_1)\beta(S_2)$.
+A memory of dimension $h$ suffices for testing the norm inequality
+with arbitrary Hermitian inputs, or $2h$ for state differences.
+
+If $N=N\circ\mathcal P$ for pinching $\mathcal P$ onto
+designated input blocks in an adapted basis, the
+same sharp $e$ still applies when the failure flag also reports
+the block label. Precisely, $\beta(S)$ is the largest $e$ for which
+\[
+ S\succeq \big[X\longmapsto eX\oplus
+     (1-e)\textstyle\bigoplus_b\Tr X_{bb}\big] .
+\]
+\end{thm}
+\begin{proof}
+The value in \eqref{expinverse} is the complementary scalar
+in Xie's contraction theorem \cite[Theorem~1]{Xie1}.
+We identify it with the sharp binary comparison.
+We follow the filter approach of \cite{DH,TTrecord}. The
+scalar harmonic estimate in \cite{TTrecord} uses orthogonality
+of two modified ranges, and the maximally entangled test gives
+an upper bound that can be strict. We allow all Schmidt weights
+in the test and a matrix in place of the scalar correction.
+The first-order condition will make the two bounds agree.
+
+A complementary realization of $N$ is
+$X\mapsto\sqrt G(X\otimes I_B)\sqrt G$, by the Choi isometry
+of Lemma~\ref{elemcomp}. We can use it for $S$ since complementary
+realizations simulate one another by channels.
+
+\emph{Necessary rank-one tests.}
+First take $\rho$ faithful and choose a purification in $A\otimes R$
+with $\dim R=h$ and let $P$ be its rank-one projector. Test $P$
+on successful transmission and never accept on failure.
+To reproduce this test the complement must admit an operator
+$0\le C\le G\otimes I_R$ with $\Tr_B C=eP$, obtained by
+conjugating a joint effect by $\sqrt G$. Thus $C=VYV^\dagger$
+where $V$ attaches the purification to $B$ and $\Tr Y=e$.
+Indeed positivity makes the support of $C$ lie in
+$\operatorname{ran}P\otimes B$, with factors reordered.
+Full Schmidt rank says that $Vb$ lies in the range of
+$G\otimes I_R$ precisely when $b\in\mathcal L$, by taking
+the reference slices. Thus $Y$ is supported on $\mathcal L$.
+There $V^\dagger(G^+\otimes I_R)V$ compresses to $K_\rho$.
+The remaining condition is that
+$((G^+)^{1/2}\otimes I_R)V\sqrt Y$ be a contraction, equivalently
+$Y\le K_\rho^{-1}$ on that space. Hence $e\le\Tr_{\mathcal L}
+K_\rho^{-1}$. This extends to every $\rho$ by density, since
+$K_\rho\ge I_{\mathcal L}/\|G\|_\infty$. If $\mathcal L=0$
+the upper bound is zero, attained by always taking the failure
+branch. In the block case the complement can read the block
+by measuring the input factor in the displayed realization.
+
+\emph{From the minimizing state to the semidefinite program.}
+Take a minimizer $\rho_0$ in \eqref{expinverse} and put
+$Z=K_{\rho_0}^{-1}$ extended by zero, $D=I_A\otimes Z$,
+$Q=DG^+D$.
+The right derivative of $\Tr K_\rho^{-1}$ at $\rho_0$ toward
+any state $\nu$ is nonnegative, giving
+\[
+  \Tr\big(\nu\Tr_B Q\big)=\Tr(Z K_\nu Z)
+       \le\Tr(Z K_{\rho_0} Z)=\Tr Z .
+\]
+This is precisely the partial trace constraint. The remaining
+block inequality follows by the Schur complement since
+$\operatorname{ran}D\subseteq\operatorname{ran}G$.
+
+\emph{A test attaining every feasible lower bound.}
+Write $e=\Tr Z$. The block constraint implies
+$G-2D+Q\ge0$, whence $e\le1$ by partial trace.
+Let $F$ be the optimal sign projection for distinguishing the
+positive and negative inputs after reading the failure label
+and the reference. On input and reference it is block diagonal,
+with each diagonal block the signal identity times the positive
+spectral projection of $\Tr_{A_b} X_{bb}$. Use just one block
+for the ordinary failure flag. Then $F$ commutes with $G$ and
+$D$ after inflating by identities.
+
+The block constraint guarantees $\operatorname{ran} D
+\subseteq\operatorname{ran} G$. In the following formulas
+interpret inverse powers on that support, zero elsewhere.
+Set $L_\pm=\sqrt{X_\pm}\otimes I_B$ with factors reordered,
+$W_\pm=\sqrt G L_\pm$, and form
+\[
+ W'_+=W_+-G^{-1/2}(G-D)(I-F)L_+,\qquad
+ W'_-=W_--G^{-1/2}(G-D)F L_- .
+\]
+The two new ranges are orthogonal. Their cross product equals
+$L_+^\dagger D L_-=0$, since the term with both corrections
+vanishes by commutation with $F$. Project onto the range of
+$W'_+$ to accept the positive input. On the true outputs
+$W_\pm W_\pm^\dagger$ the sum of errors is bounded by
+$\sum_\pm\|W_\pm-W'_\pm\|_2^2$, with $\|\cdot\|_2$ the
+Hilbert--Schmidt norm. But
+\[
+ \Tr_B[(G-D)G^{-1}(G-D)]
+ \le\Tr_B(G-2D+Q)\le (1-e)I_A .
+\]
+Thus the error is at most
+$(1-e)\Tr[(I-F)X_++FX_-]$. This is precisely the optimal
+error for the target experiment, since it can distinguish
+$X_+,X_-$ perfectly on success. Subtracting twice the error
+from $\Tr |X|$ proves the required norm comparison.
+This proves the formulas, including singular matrices.
+Since the upper bound used only rank-one joint tests and the
+norm and effect formulations are equivalent at each fixed
+memory dimension, the stated memory bounds follow.
+
+\emph{Products.}
+Tensor products of feasible $Z$'s and of feasible $Q$'s are
+feasible for the product after reordering factors. Indeed the
+new block inequality is a principal compression of the tensor
+product of the old inequalities. Conversely the space
+$\mathcal L$ for a product is $\mathcal L_1\otimes\mathcal L_2$.
+To see this, membership in the range of $G_1\otimes G_2$ requires
+membership in the range of each factor tensored with the other
+whole space. Taking the input slices successively gives
+membership in both $\mathcal L_1\otimes B_2$ and
+$B_1\otimes\mathcal L_2$. Their intersection is the asserted
+product, and the converse is immediate. Product states in
+\eqref{expinverse} now give the opposite bound.
+\end{proof}
+
+\paragraph{A divergence interpretation.}
+This is the replacement-first radius in
+\cite[Proposition~9]{Xie1} applied to the complement.
+Specifically, writing $\mathcal R_\omega$ for replacement by
+a state $\omega$ on $B$, we have
+\[
+ -\log\beta(S)=\inf_\omega
+ \widehat D_2(\mathcal R_\omega\Vert N)
+\]
+for the geometric R\'enyi channel divergence in nats, with
+$-\log0=+\infty$. Indeed for $\Tr Z=e>0$ put
+$Z=e\omega^{\mathsf T}$ in \eqref{expSDP}. The generalized
+Schur complement requires the support of $I_A\otimes\omega$
+to lie in the support of $J_N$. It then gives exactly
+\[
+ e\,\big\|\Tr_B[(I_A\otimes\omega)J_N^+
+ (I_A\otimes\omega)]\big\|_\infty\le1,
+\]
+where $+$ denotes the Moore--Penrose inverse. The logarithm of
+this norm is the known order-two formula for the channel
+divergence \cite[Lemma~5]{FangFawzi}. Outside the support
+condition the divergence is infinite.
+
+\paragraph{Why optimize the test?}
+Take $G=\operatorname{diag}(1/2,1/2,1/4,3/4)$ in input-first
+order on two qubits. For a test with first input weight $x$,
+the objective in \eqref{expinverse} is
+\[
+ \frac1{4-2x}+\frac3{4+2x}=\frac{4-x}{4-x^2}.
+\]
+It is minimized at $4-2\sqrt3$, with value $(2+\sqrt3)/4$.
+The maximally entangled test gives the strictly larger $14/15$.
+The scalar choice $Z\propto I$ in \eqref{expSDP} gives only
+$3/4$. Thus even a four-entry diagonal example requires both
+optimizations to match these bounds.
+
+\subsection{Two directions for quadratic forms}\label{metrics}
+
+A quadratic form used to compare binary experiments has a
+useful symmetry. It can be controlled from the experiment
+itself or from its environment. This gives sharp information
+coefficients without optimizing over a reference of unknown size.
+
+For positive $A,B$ on two spaces and a rectangular $X$ mapping
+the second to the first, set
+\[
+ J_u(A,B;X)=\sum_{j,l}\frac{|X_{jl}|^2}{(1-u)a_j+u b_l},
+       \quad 0\le u\le1 .
+\]
+Use eigenbases with eigenvalues $a_j,b_l$ of $A,B$.
+We first suppose $X=P_A X P_B$ with $P_A,P_B$ the support
+projections and omit terms outside the supports. When a channel
+acts on a common factor, it acts on all three blocks, leaving
+the remaining row and column factors alone. We indicate this by
+a subscript. The support condition persists by applying the
+channel to a positive two-by-two matrix with diagonal $A,B$
+and off-diagonal a small multiple of $X$.
+
+\begin{lem}[Complementary comparison]\label{quadcomp}
+For all such triples,
+\[
+ J_u(A_T,B_T;X_T)\le J_u(A_S,B_S;X_S)
+\]
+if either $S\succeq T$ or $T^c\succeq S^c$. Each hypothesis
+suffices separately.
+\end{lem}
+\begin{proof}
+For the direct comparison expand at $v=0$ the trace norm of
+the Hermitian block matrix with diagonal $(1-u)A,-uB$ and
+upper right entry $vX$, after each channel. For $0<u<1$ the
+quadratic coefficient is $2J_u$ as in the proof of
+Theorem~\ref{qseq}. The constant terms agree. Continuity
+on the fixed supports gives the endpoints.
+
+For the other direction, it suffices to treat the two diagonal
+blocks as two separate purifications. Factor
+\[
+ A=HH^\dagger,\quad B=LL^\dagger,\quad X=H W L^\dagger
+\]
+with $H,L$ coefficient matrices of vectors, their columns
+indexed by respective purifiers. Such a $W$ exists by the
+support condition. After a channel isometry the same relations
+hold on the ordinary output with the environment added to each
+column space and with $W$ tensored by identity. Suppress this
+enlargement in the notation. Write $a=H^\dagger H$, $b=L^\dagger L$
+at this stage. They are transposes of the two states on the
+complementary side, allowing unnormalized vectors throughout.
+In their eigenbases the quadratic form on the ordinary side is
+\begin{align*}
+ \sum_{j,l}\frac{a_j b_l|W_{jl}|^2}{(1-u)a_j+u b_l}
+ &= \frac{\Tr W b W^\dagger}{1-u}
+   -\frac{u}{1-u}J_u(a,b;Wb),\qquad 0<u<1.
+\end{align*}
+This follows by singular value decomposition. Here $Wb$ can
+have rows outside the support of $a$. Keep them in the sum,
+with zero rows of $a$ assigned eigenvalue zero. The first term
+is independent of the channel. The last three blocks, after
+entrywise conjugation, are precisely the outputs on the
+complementary side for the two original purifying marginals
+and their second marginal multiplied on the left by
+$\overline W$ on its purifier. This multiplication commutes
+with the channel. To apply the direct comparison there, add
+$\epsilon I$ to each of the two original diagonal blocks,
+leaving the off-diagonal unchanged. At the output this adds
+positive operators faithful on the respective output supports.
+As $\epsilon\downarrow0$, the quadratic forms converge to the
+indicated sum. Indeed the inverse of the positive map
+$Y\mapsto(1-u)aY+uYb$ with the added terms decreases as
+$\epsilon$ increases, and
+\[
+ J_u(a,b;Z)=
+ \sup_Y\{2\Re\Tr Z^\dagger Y-(1-u)\Tr Y^\dagger aY
+                                  -u\Tr YbY^\dagger\}
+\]
+by completing squares, with a zero numerator contributing
+zero at a zero denominator. Taking the supremum and the
+increasing limit in either order gives the claim. The negative
+sign in the identity now reverses the complementary comparison.
+Use continuity on the ordinary side for $u=0,1$.
+\end{proof}
+
+\subsection{The most and the least relative entropy retained}\label{coefficientsection}
+
+Write $\mathcal E_e$ for ideal transmission with probability $e$
+and an orthogonal erasure otherwise. Its complement is
+$\mathcal E_{1-e}$ up to equivalence. Throughout this subsection
+$S$ has input $A$ of dimension $h\ge2$ and arbitrary output.
+For a divergence $D$ consider the ratios of
+\cite[Defs.~2 and~3]{HGNW},
+\[
+ \frac{D(\rho_S\Vert\sigma_S)}{D(\rho\Vert\sigma)}
+      \quad(\rho_R=\sigma_R),\qquad
+ \frac{D(\rho_S\Vert\sigma_S)-D(\rho_R\Vert\sigma_R)}
+      {D(\rho\Vert\sigma)-D(\rho_R\Vert\sigma_R)} .
+\]
+The states are on $AR$, with any finite $R$ retained.
+Use positive finite denominators and finite input divergences.
+The suprema are the complete and conditional contraction
+coefficients $\eta_D^c,\eta_D^\Delta$. Write
+$\check\eta_D^c,\check\eta_D^\Delta$ for the infima, the
+corresponding expansion coefficients.
+
+\begin{thm}[Complementary coefficients]\label{entropycoeff}
+For Umegaki relative entropy $D$,
+\begin{align}
+ \check\eta_D^c(S)=\check\eta_D^\Delta(S)&=\beta(S),
+                                       \label{mincoeff}\\
+ \eta_D^c(S)=\eta_D^\Delta(S)&=1-\beta(S^c).\label{maxcoeff}
+\end{align}
+The infima can be approached with $\dim R\le h$ and the
+suprema with $\dim R\le h^2$, always with equal reference
+marginals. The two values are computable by
+\eqref{expSDP}. The minimum retention and one minus the
+maximum retention multiply on products of channels.
+The same supremum and infimum are obtained using the ratio of
+output to input conditional mutual information
+$I(X:B|R)/I(X:A|R)$, where $B$ denotes the output.
+A binary classical $X$ suffices for both extrema.
+\end{thm}
+
+\paragraph{What is already known.}
+Xie \cite[Theorem~1, Proposition~6 and Theorem~7]{Xie1}
+gives the complete Umegaki contraction formula, its finite
+optimization, the $h^2$ memory bound and product law.
+The equality with conditional contraction and conditional
+mutual information is in \cite[Theorem~1]{Xie2}. See also
+\cite{Sandhu,TTrecord}, and \cite{Erik1,Erik2} for related
+special cases and estimates. In particular the question about
+a half-depolarized qubit in \cite[Eq.~(3.66)]{HGNW} has
+been addressed. The two coefficients in \eqref{maxcoeff}
+are $3/8$, while ordinary mutual information has coefficient
+$1/3$ by \cite[Theorem~2]{Xie2}, also reported in \cite{Sandhu}.
+For conditional minimum retention there is already a route by
+duality. Purify a tripartite input on $XAR$ with $D'$ and
+dilate $A$ into $B,E$. The chain rule and purity give
+\[
+ I(X:A|R)=I(X:B|R)+I(X:E|D'),\qquad I(X:A|R)=I(X:A|D').
+\]
+Here $I(X:B|R)=S(XR)+S(BR)-S(R)-S(XBR)$ with $S$ in this
+identity denoting entropy. Exchanging the conditioning system
+and the purifier exchanges the unrestricted complementary
+optimizations. Equal reference marginals need a separate
+argument, since independence from one conditioning system
+need not give independence from the other.
+
+Our use of these formulas is to identify the complementary
+coefficient with the binary erasure experiment, to prove
+sharpness of minimum retention even with equal marginals,
+and to treat the R\'enyi orders and their memory requirements.
+The following argument is self-contained given the binary
+comparisons. For unassisted expansion and relative comparison
+of two channels see \cite{Belzig,Iyer}.
+
+\begin{proof}
+\emph{The inequalities.}
+On an erasure channel the relative entropy is
+$eD(\rho\Vert\sigma)+(1-e)D(\rho_R\Vert\sigma_R)$.
+Apply Theorem~\ref{qseq} to $S\succeq\mathcal E_{\beta(S)}$
+for the lower bound. For the upper bound put $b=\beta(S^c)$.
+Then $S^c\succeq\mathcal E_b$, which gives the comparison
+from $\mathcal E_{1-b}$ to $S$ by taking the sandwiched
+orders up to one from below. Thus the inequalities hold
+even with the reference term subtracted.
+
+\paragraph{A common rank-one construction.}
+For a channel $L$ (retaining $R$) write $Q_L$ for the
+projection onto $\ker L(I-P)$, where $P$ is rank one
+on $AR$ with $\dim R=h$. Then
+\begin{equation}\label{kerinf}
+ \beta(L)=\inf_P b_L(P),\qquad b_L(P)=\Tr Q_L L(P).
+\end{equation}
+Indeed, for an effect to pull back to $eP$ it must vanish on
+the support of $L(I-P)$. Conversely $Q_L$ itself pulls back
+to $b_L(P)P$. Now use the sufficiency of all these tests from
+Theorem~\ref{expthm}. This extends the Bell kernel calculation
+in \cite{TTrecord} to all Schmidt weights.
+
+We can reduce $R$ to the support of $P_R$ without changing
+$b_L(P)$, since the omitted block of $I-P$ stays orthogonal
+on the reference. There is a state $\tau$ supported exactly
+on $P^\perp$ in this reduced space with $\tau_R=P_R$.
+In Schmidt coordinates let the unit vector of $P$ be
+$\sum_i\sqrt{\lambda_i}|i,i\rangle$ with $\lambda_i>0$.
+Choose $j(i)\ne i$ on $A$ and set, for small $\epsilon>0$,
+\[
+ \tau=\epsilon(I-P)+\sum_i
+ [\lambda_i-\epsilon(h-\lambda_i)]|j(i),i\rangle\langle j(i),i| .
+\]
+Each summand is positive and the reference marginal is as
+claimed. In particular $\ker L(\tau)=\ker L(I-P)$.
+
+For brevity put $T=L(\tau)$, $Y=L(P)$ and $T_t=(1-t)T+tY$.
+On $\operatorname{supp}(T+Y)$ write $Q$ for the kernel
+projection of $T$. For $0<t<1/4$ there are constants
+$c,C>0$ independent of $t$ with
+\[
+ c(I-Q+tQ)\le T_t\le C(I-Q+tQ)
+\]
+by writing $T_t=(1-2t)T+t(T+Y)$. Operator monotonicity of
+logarithm yields
+\[
+ D(Y\Vert T_t)=b_L(P)\log(1/t)+O(1),\qquad
+ 0\le D(T\Vert T_t)\le-\log(1-t).
+\]
+For $L=S$ use the input pair $P,(1-t)\tau+tP$.
+It has equal reference marginals and divergence $\log(1/t)$.
+This proves sharpness in \eqref{mincoeff}.
+
+\paragraph{The coherent test.}
+For the opposite extreme put $L=S^c$. Purify $\tau$ and $P$
+to vectors $|s\rangle,|v\rangle$ on $ARD'$ in disjoint
+orthogonal sectors of $D'$, of total dimension at most $h^2$.
+Use the coherent vector
+$\sqrt{1-t}|s\rangle+\sqrt t|v\rangle$ and the mixture
+obtained by removing the cross terms. Trace out $R$ in both.
+The retained reference is now $D'$ alone. The marginals on
+$D'$ are equal since $P\tau=0$.
+
+After $S$ the second state is still the dephasing of the
+first in the two sectors. The relative entropy to a dephased
+state is the entropy increase under dephasing, by taking the
+trace against the block diagonal logarithm. The entropy of
+the coherent output is the entropy of $T_t$ on the complement
+and $R$, by purity and the orthogonal sectors. The dephased
+entropy is the binary entropy $H_2(t)$ plus the weighted mean
+of the entropies of $T,Y$. The output divergence is therefore
+\[
+ H_2(t)-(1-t)D(T\Vert T_t)-tD(Y\Vert T_t).
+\]
+At the input the complementary states on $R$ coincide and the
+divergence is exactly $H_2(t)$. The ratio tends to
+$1-b_{S^c}(P)$. Equation~\eqref{kerinf} proves
+\eqref{maxcoeff}. The product laws follow from
+Theorem~\ref{expthm}.
+
+\paragraph{Conditional mutual information.}
+Take the pair $\omega_{XAR},\omega_X\otimes\omega_{AR}$ with
+reference $XR$. Subtracting the marginal relative entropy
+gives exactly the input conditional mutual information, and
+likewise at the output. For sharpness give a binary label
+probability $p$ of choosing the first member $\rho$ of any
+of the above equal-marginal pairs and $1-p$ of choosing the
+second member $\sigma$. Its conditional mutual information
+is the ordinary Holevo information since the label is
+independent of the reference. Dividing by $p$ and taking
+$p\downarrow0$ gives $D(\rho\Vert\sigma)$, also at the
+output. Indeed the Holevo information equals
+$pD(\rho\Vert\sigma)-D((1-p)\sigma+p\rho\Vert\sigma)$
+and the subtracted term is $O(p^2)$ on the fixed support.
+This is the binary-label principle of \cite[Theorem~1]{HGNW}.
+\end{proof}
+
+\subsection{Which R\'enyi orders give the same numbers?}\label{extension}
+
+Sandhu \cite{Sandhu} also reports the Petz contraction result
+below one. We give both conventions in one argument. The
+logarithm in a R\'enyi divergence matters. An erasure branch
+interpolates the powers $Q_\alpha$ linearly. After taking
+logarithms this gives a lower bound above one and an upper
+bound below one.
+
+\begin{thm}\label{renext}
+Under the conventions of Theorem~\ref{entropycoeff},
+\begin{enumerate}
+\item The contraction identity \eqref{maxcoeff} holds for
+$D_\alpha^{\rm P}$ with $0<\alpha<1$ and $\widetilde D_\alpha$
+with $1/2\le\alpha<1$.
+\item The expansion identity \eqref{mincoeff} holds for
+$D_\alpha^{\rm P}$ with $1<\alpha<2$ and $\widetilde D_\alpha$
+with $1<\alpha<\infty$.
+\end{enumerate}
+The same respective reference bounds suffice.
+\end{thm}
+
+\begin{proof}
+For the comparison of the Petz powers below one, the
+complementary hypothesis also suffices in
+Theorem~\ref{qseq}. Indeed by Lemma~\ref{quadcomp} we have
+the same inequalities for $J_u$ of the two states and their
+difference. For unequal supports approximate both inputs by
+mixing them with the same small amount of white noise.
+For equal supports, the choice of the first state as
+off-diagonal block used in Theorem~\ref{qseq} is also valid.
+Repeat the integral there and pass to the limit by continuity.
+For the sandwiched powers below one we use
+Theorem~\ref{qseq} directly. With $e=1-\beta(S^c)$ this bounds
+the output divergence from above by
+\[
+ \frac{\log(e\exp((\alpha-1)D_{\rm in})
+             +(1-e)\exp((\alpha-1)D_R))}{\alpha-1}
+ \le e D_{\rm in}+(1-e)D_R
+\]
+where $D_R$ denotes the marginal divergence. Above one use
+the direct binary comparison with $e=\beta(S)$ and reverse
+the two inequalities. It remains to prove sharpness.
+
+\paragraph{Below one.}
+Use the two sectors of $D'$ in the coherent test from
+Theorem~\ref{entropycoeff}. On the ordinary output and $D'$
+let $H,L$ be coefficient matrices of the images of
+$|s\rangle,|v\rangle$, with columns indexed by the complement
+and $R$. Write $A_0=HH^\dagger$, $B_0=LL^\dagger$ on their
+respective sectors and $X=HL^\dagger$. Compare the states
+\[
+ \frac{1}{1+z}
+ \begin{pmatrix}A_0&vX\\ vX^\dagger&zB_0\end{pmatrix},
+ \qquad
+ \frac{1}{1+z}
+ \begin{pmatrix}A_0&0\\0&zB_0\end{pmatrix}.
+\]
+Take these states first at the input, then at the output.
+They are positive for $|v|\le\sqrt z$, $v$ real, and the
+reference marginals agree. Work on the supports of $A_0,B_0$.
+
+For fixed $z>0$ the divergence has zero first derivative
+in $v$ at zero. Its quadratic coefficient is
+$(1+z)^{-1}\sum_{j,l}|X_{jl}|^2 k(a_j,z b_l)$, with positive
+eigenvalues $a_j,b_l$ of $A_0,B_0$. The scalar kernels are
+\begin{align*}
+ k_{\rm P}(a,b)&=
+ \frac{(a^\alpha-b^\alpha)(a^{1-\alpha}-b^{1-\alpha})}
+ {(1-\alpha)(a-b)^2},\\
+ k_{\rm S}(a,b)&=
+ \frac{\alpha}{1-\alpha}\,
+ \frac{a^\nu-b^\nu}{a^{1/\alpha}-b^{1/\alpha}},
+ \qquad \nu=(1-\alpha)/\alpha .
+\end{align*}
+Use continuous values at equality. To verify the coefficients,
+diagonalize the unperturbed blocks. In the trace expansion only
+an entry paired with its reverse contributes at second order,
+as is seen by expanding the resolvent in the functional calculus.
+For a single pair the change in the first diagonal entry of
+the $\alpha$-power has coefficient
+$[b^\alpha-a^\alpha-\alpha a^{\alpha-1}(b-a)]/(b-a)^2$.
+Multiply by $a^{1-\alpha}$ and add the exchanged term for
+Petz. For the sandwich the new diagonal entries before taking
+the power are $a^{1/\alpha},b^{1/\alpha}$ and the perturbation
+is multiplied by $(ab)^{\nu/2}$. The trace power is one at
+zero after normalization, so the logarithm leaves its quadratic
+coefficient unchanged.
+
+As $z\downarrow0$, both kernels at $(a,zb)$ tend to a positive
+constant depending on the order and convention times $1/a$.
+The resulting common form is
+\[
+ \Tr X^\dagger A_0^+ X
+  =\Tr L\operatorname{proj}(\operatorname{ran}H^\dagger)L^\dagger
+  =1-b_{S^c}(P).
+\]
+Here the column Gram matrices are transposes of the states
+$T,Y$ from the coherent test. At the input the form is one.
+Taking $v\to0$ first and then $z\downarrow0$ proves the lower
+bound on the two suprema by \eqref{kerinf}.
+
+\paragraph{Above one.}
+For the expansion use the pair $\tau,(1-t)\tau+tP$ from
+Theorem~\ref{entropycoeff}, whose input divergence is
+$-\log(1-t)$ in both conventions. Write $T=S(\tau)$,
+$Y=S(P)$, $T_t=(1-t)T+tY$, $J=P_T$ and $Q=I-J$
+on the joint support. We claim, for $0<\gamma<1$,
+\begin{equation}\label{inversecompress}
+ J T_t^{-\gamma}J=(T+tJ(Y-T)J)^{-\gamma}\big|_J
+                         +O(t^{2-\gamma})
+\end{equation}
+as operators on $\operatorname{ran}J$. For an elementary
+verification integrate resolvents $(T_t+xI)^{-1}$ against
+$(\sin\pi\gamma/\pi)x^{-\gamma}\,dx$ for $x>0$. This scalar
+formula follows by substitution or normalization at one.
+The off-diagonal blocks of $T_t$ are $O(t)$. By the Schur
+complement and the lower bound on $T_t$ in the preceding
+proof, the change in the compressed resolvent from ignoring
+those blocks is $O(t^2/((1+x)^2(t+x)))$. Its integral is
+$O(t^{2-\gamma})$.
+
+For Petz use $\gamma=\alpha-1$ in \eqref{inversecompress}
+and take the trace against $T^\alpha$. For the sandwich use
+$\gamma=1-1/\alpha$ in
+$\Tr[(T^{1/2}T_t^{-\gamma}T^{1/2})^\alpha]$.
+In either case the error is $o(t)$ and ordinary differentiation
+on the positive block gives
+\[
+ 1+(1-\alpha)t\Tr J(Y-T)J+o(t)
+   =1+(\alpha-1)t b_S(P)+o(t).
+\]
+Indeed in an eigenbasis of $T$ only the diagonal entries
+of the perturbation enter this first derivative.
+The output divergence is $t b_S(P)+o(t)$. Now use
+\eqref{kerinf}.
+\end{proof}
+
+\subsection{The exceptional endpoints}\label{endpoints}
+
+The exclusions in the expansion theorem have substance. Put
+$G=J_{S^c}^{\mathsf T}$ with input $A$ and complementary
+output $B$, and define
+\[
+ \mathcal L=\{b\in B:A\otimes b\subseteq\operatorname{ran}G\},
+ \qquad
+ C=\Tr_B[(I_A\otimes P_{\mathcal L})G] ,
+\]
+where $P_{\mathcal L}$ is orthogonal projection. The meaning
+of $A\otimes b$ is the span of $x\otimes b$ for all $x\in A$.
+We have $0\le C\le I_A$.
+\begin{prop}\label{extreme}
+For each of the following divergences the two expansion
+coefficients coincide.
+\begin{enumerate}
+\item For Petz at order two they equal $\lambda_{\min}(C)$.
+\item For the max-relative entropy they equal one if
+$\mathcal L\ne0$, zero otherwise.
+\item Below one in both data-processing ranges they equal one
+if $S$ admits a channel left inverse and zero otherwise.
+\end{enumerate}
+In particular the first two answers are both one if $G$ is
+invertible, even when $\beta(S)<1$.
+\end{prop}
+\begin{proof}
+\emph{Petz order two.}
+We include the linear algebra since simply passing to the
+limit in the infimum would give a wrong answer. Write
+$L=\sqrt G$ and use $S(H)=L(H\otimes I_B)L^\dagger$ as
+before, with identity on any reference understood. For a state
+$\sigma$ and a matrix $X=XP_\sigma$, let
+$D_X=X\sigma^{+1/2}$, where the exponent denotes the square
+root of the pseudoinverse. Then
+\begin{equation}\label{maximalmetric}
+ \Tr S(X)S(\sigma)^+S(X)^\dagger
+  =\|L(D_X\otimes I_B)\Pi_\sigma\|_2^2,\qquad
+ \Pi_\sigma=\operatorname{proj}
+   \big((\sqrt\sigma\otimes I_B)\operatorname{ran}L^\dagger\big).
+\end{equation}
+This follows from $M^\dagger(MM^\dagger)^+M$ being the
+projection onto $\operatorname{ran}M^\dagger$, with
+$M=L(\sqrt\sigma\otimes I_B)$. In particular
+$\Pi_\sigma\ge P_\sigma\otimes P_{\mathcal L}$. The right side
+is therefore at least $\Tr D_X^\dagger C D_X$, which is at
+least $\lambda_{\min}(C)\Tr X\sigma^+X^\dagger$.
+
+For an admissible input pair set
+$X=\rho-(I_A\otimes\rho_R\sigma_R^+)\sigma$.
+The quadratic form $\Tr X\sigma^+ X^\dagger$ is exactly
+$Q^{\rm P}_2(\rho,\sigma)-Q^{\rm P}_2(\rho_R,\sigma_R)$ by
+expansion. This centering commutes with the channel.
+Thus the output $Q$ is at least the convex combination of
+the input and marginal $Q$'s with input weight
+$\lambda_{\min}(C)$. Logarithmic concavity gives the desired
+bound on the conditional ratio.
+
+For sharpness let $|0\rangle$ be a least eigenvector of $C$
+and extend to an orthonormal basis including $|1\rangle$.
+Use a reference of size $h+1$ with an extra vector $|*\rangle$.
+Let $P=|\Phi\rangle\langle\Phi|$ for the maximally entangled
+vector in the first $h$ reference levels, and set
+\[
+ Z=|0,*\rangle\langle\Phi|
+       -h^{-1/2}|1,*\rangle\langle 1,0|+\text{adjoint},
+ \qquad \sigma_t\ \propto\ I-P+tP .
+\]
+Then $\Tr_A Z=0$ and $ZP=|0,*\rangle\langle\Phi|$.
+For fixed $t>0$ take $\rho=\sigma_t+vZ$ with $v\to0$.
+The ratio tends to the quotient of the forms
+in \eqref{maximalmetric} and $\Tr Z\sigma_t^{-1}Z$,
+because both powers equal one plus the respective form
+times $v^2$. The scalar normalizing $\sigma_t$ cancels.
+Multiplying both forms for the unnormalized base by $t$
+replaces $D_Z$ by $ZP+O(\sqrt t)$ before squaring.
+The compression of $\Pi_{\sigma_t}$ to $P\otimes B$
+converges to $P\otimes P_{\mathcal L}$. Indeed the intersection
+of $\operatorname{ran}L^\dagger$ (with reference) and
+$P\otimes B$ is exactly $P\otimes\mathcal L$, by the full
+Schmidt rank of $\Phi$. Keep a basis of this intersection
+and extend it to a basis of the range. On multiplying by
+$(I-P+\sqrt t P)\otimes I_B$, rescale the first basis vectors
+back to unit length. The remaining vectors converge to their
+linearly independent projections onto the orthogonal sector.
+This proves the assertion. Consequently the scaled denominator
+tends to one and the numerator to $\langle0|C|0\rangle$.
+
+\paragraph{Max-relative entropy.}
+A nonzero $\mathcal L$ is equivalent to $\beta(S)>0$ by
+\eqref{expSDP}. Indeed the range of $G$ must contain the range of
+$I_A\otimes Z$, and for any nonzero positive $Z$ supported on
+$\mathcal L$ sufficiently small scaling makes the quadratic
+Schur bound satisfy the linear partial trace constraint.
+If $\beta(S)>0$, comparison with erasure preserves the entire
+max-relative entropy, by the nonzero ideal branch and data
+processing. Otherwise take $P$ maximally entangled. No nonzero
+effect can pull back to a strictly positive multiple of $P$
+by the same support argument in the rank-one test. Hence
+$S(P)$ is supported on $S(I-P)$. For the pair
+$P,(1-t)\tau+tP$ used in Theorem~\ref{entropycoeff}, the output
+max-relative entropy stays bounded while the input value diverges.
+
+\paragraph{Below one.}
+Recovery implies equality by data processing. Otherwise there
+are orthogonal pure inputs with nonorthogonal output supports.
+Indeed, preservation of all such orthogonalities would give
+$\langle x|K_i^\dagger K_j|y\rangle=0$ for every $x\perp y$
+and all Kraus pairs. Then each product is scalar, since every
+vector is an eigenvector. Diagonalizing the scalar Gram matrix
+would give a mixture of isometries with mutually orthogonal
+ranges, reversible by reading the range. For the indicated
+orthogonal pair mix a vanishing amount of the first state into
+the second. The input divergences tend to infinity and the
+output divergences stay bounded in both conventions.
+\end{proof}
+
+\begin{thm}[Exact dependence on the reference]\label{rprofile}
+Write $\check\eta_{D,r}^c,\check\eta_{D,r}^\Delta$ for the
+expansion coefficients restricted to reference dimension
+at most $r$. For $F\subseteq A$ a linear subspace define
+\[
+ \mathcal L_F=\{b:F\otimes b\subseteq\operatorname{ran}G\},
+ \qquad C_F=\Tr_B[(I_A\otimes P_{\mathcal L_F})G].
+\]
+For $1\le r\le h$ we have
+\begin{align*}
+ \check\eta_{D_2^{\rm P},r}^c(S)
+ =\check\eta_{D_2^{\rm P},r}^\Delta(S)
+   &=\inf_{\dim F=r}\lambda_{\min}(C_F),\\
+ \check\eta_{D_{\max},r}^c(S)
+ =\check\eta_{D_{\max},r}^\Delta(S)
+   &=\begin{cases}
+     0&\text{if some $r$-dimensional $F$ has $\mathcal L_F=0$,}\\
+     1&\text{otherwise.}
+    \end{cases}
+\end{align*}
+Both stabilize at $r=h$. In particular the Petz endpoint
+requires no extra reference level.
+\end{thm}
+
+\begin{proof}
+For order two take any orthonormal basis $(\phi_i)$ of
+$\operatorname{supp}\sigma$ and let $F_i\subseteq A$ be the
+Schmidt support on $A$ of $\sigma^{+1/2}\phi_i$. Then
+$\dim F_i\le r$. With factors reordered, every vector
+$\sigma^{+1/2}\phi_i\otimes b$ for $b\in\mathcal L_{F_i}$
+belongs to $\operatorname{ran}L^\dagger$ with the reference
+included. Thus in \eqref{maximalmetric}
+\[
+ \Pi_\sigma\ge
+    \sum_i|\phi_i\rangle\langle\phi_i|\otimes P_{\mathcal L_{F_i}} .
+\]
+The summands are orthogonal. Their contributions to the
+squared norm are
+$\langle D_X\phi_i|(C_{F_i}\otimes I_R)D_X\phi_i\rangle$.
+Enlarging $F_i$ to dimension $r$ can only decrease $C_{F_i}$.
+Summing gives the lower bound on the form, and centering and
+logarithmic concavity apply as before.
+
+Conversely, fix $F$ of dimension $r$ and take $P=|\phi\rangle
+\langle\phi|$ maximally entangled between $F$ and $R$,
+$\dim R=r$. Choose $w=x\otimes y$ with $x$ a unit least
+eigenvector of $C_F$ and $y$ a unit reference vector. Adjust
+the phase so $\alpha=\langle\phi|w\rangle$ is real. Put
+\[
+ Z_0=|w\rangle\langle\phi|+|\phi\rangle\langle w|-\alpha P,
+ \qquad Q=I-P .
+\]
+Then $Z_0P=|w\rangle\langle\phi|$. Choose Hermitian $H$ on $R$
+so that $Z=Z_0-Q(I_A\otimes H)Q$ has zero partial trace over $A$.
+Indeed
+\[
+ \Tr_A Q(I_A\otimes H)Q
+     =(h-2/r)H+(\Tr H)I_R/r^2 .
+\]
+This linear map is invertible. It acts by $h-1/r$ on scalars
+and by $h-2/r$ on the traceless subspace, which is zero
+dimensional when $r=1$. The correction keeps $ZP=Z_0P$.
+Now take the base proportional to $Q+tP$ and compare with its
+perturbation by $vZ$, first letting $v\to0$.
+As in the projection limit above the compressed projection
+converges to $P\otimes P_{\mathcal L_F}$ since the Schmidt
+support of $\phi$ on $A$ is $F$. Thus the quotient of the
+two forms tends to $\langle x|C_F|x\rangle$ as $t\downarrow0$.
+
+For max-relative entropy, if every $\mathcal L_F$ is nonzero
+for $\dim F=r$, each unit vector $\phi$ on $AR$ admits a
+nonzero $b$ with $\phi\otimes b\in\operatorname{ran}L^\dagger$.
+Choose $v$ with $L^\dagger v=\phi\otimes b$.
+Then for any Hermitian $X$ on $AR$,
+$\langle v|S(X)|v\rangle=\|b\|^2\langle\phi|X|\phi\rangle$.
+Hence $S(X)\ge0$ implies $X\ge0$ at this reference size.
+All max-relative entropies are preserved by the order
+definition. Otherwise use the above maximally entangled $P$
+for an $F$ with $\mathcal L_F=0$. No nonzero positive
+multiple of $P$ can be pulled back, so $S(P)$ is supported
+on $S(I-P)$. The pair $P,(1-t)\tau+tP$ again gives ratio
+tending to zero. At $r=h$ the lower bounds for all larger
+references follow from Proposition~\ref{extreme}.
+\end{proof}
+
+\paragraph{Sharpness of the reference size.}
+Take $\dim B=h$ and
+$G=h(I-|\Phi_h\rangle\langle\Phi_h|)/(h^2-1)$ for a normalized
+maximally entangled vector in the standard bases. This is a
+valid transposed Choi matrix since $\Tr_B G=I_A$.
+Then $\mathcal L_F=(\overline F)^\perp$ and
+\[
+ C_F=\frac{h(h-r)I_A-P_{F^\perp}}{h^2-1}.
+\]
+For $1\le r<h$ both order-two expansion coefficients are
+$1-hr/(h^2-1)$, and both max-relative entropy coefficients
+are one. At $r=h$ all four vanish. Thus dimension $h$ is
+sometimes necessary at both endpoints.
+
+\section{Finite references away from the endpoints}\label{finiteref}
+
+We continue to write $\check\eta^c_{D,r}$ and
+$\check\eta^\Delta_{D,r}$ for the two expansion coefficients
+with reference dimension at most $r$. We first give a
+positivity criterion for Umegaki relative entropy. It gives
+an exact formula whenever the nonzero eigenvalues of the
+complementary Choi matrix coincide.
+
+\begin{thm}\label{finiteumegaki}
+Let $G=J_{S^c}^{\mathsf T}$ with input $A$ of dimension $h\ge2$
+and complementary output $B$. For $1\le r\le h$ put
+\[
+ m_r=\min_{\substack{F\subseteq A\\ \dim F=r}}\dim\mathcal L_F,
+ \qquad
+ \mathcal L_F=\{b\in B:F\otimes b\subseteq\operatorname{ran}G\}.
+\]
+Let $d$ be the smallest strictly positive eigenvalue of $G$.
+For Umegaki relative entropy $D$,
+\[
+ d m_r\ \le\ \check\eta^\Delta_{D,r}(S)
+ \ \le\ \check\eta^c_{D,r}(S)\ \le\ \|G\|_\infty m_r .
+\]
+Thus both coefficients vanish exactly when $m_r=0$.
+If $G=c\Pi$ for an orthogonal projection $\Pi$, both equal
+$cm_r$.
+\end{thm}
+
+\begin{proof}
+Use the realization $S(X)=\sqrt G(X\otimes I_B)\sqrt G$,
+with identities on the reference $R$ understood. We first
+show that, for every Hermitian $X$ on $AR$ with $\dim R\le r$,
+\begin{equation}\label{finitebinary}
+ \|S(X)\|_1\ge e\|X\|_1+(1-e)\|X_R\|_1,
+ \qquad X_R=\Tr_A X,\qquad e=dm_r .
+\end{equation}
+Here $e\le1$ because $G\ge d(P_F\otimes P_{\mathcal L_F})$
+for any $r$-plane $F$ and $\Tr_B G=I_A$.
+
+Let $E$ be the positive spectral projection of $X$ and
+$T=I_A\otimes 1_{(0,\infty)}(X_R)$. Decompose $AR$ into
+orthogonal common reducing subspaces $H_i$ of $E,T$, each
+of dimension at most two. Indeed diagonalize $TET$ on
+$\operatorname{ran}T$ and pair each eigenvector $v$ with
+$(I-T)Ev$ when this vector is nonzero. The nonzero partners
+are mutually orthogonal and $E^2=E$ gives invariance of each
+span. Diagonalize $E$ on the remaining subspace in $\ker T$.
+
+The span $A_i$ of the Schmidt supports on $A$ of vectors
+in $H_i$ has dimension at most $r$. In a two-dimensional
+block the two basis vectors use complementary reference
+subspaces, so their Schmidt ranks sum to at most $\dim R$.
+The one-dimensional case is immediate. Enlarging $A_i$ to
+an $r$-plane can only shrink $\mathcal L_{A_i}$. Hence we can
+choose an $m_r$-dimensional $B_i\subseteq\mathcal L_{A_i}$.
+Let $J$ project onto $\bigoplus_i H_i\otimes B_i$ with
+factors reordered. It commutes with $E,T$, lies in the support
+of $G$ with the reference included, and $\Tr_B J=m_r I_{AR}$.
+
+Put $W=\sqrt d\,(G^+)^{1/2}$, a contraction. Use the effect
+\[
+ T(I-WJW)+WEJW .
+\]
+Indeed $WJW$ commutes with $T$ and $0\le WEJW\le WJW$.
+Since $\sqrt G W$ is $\sqrt d$ times the support projection
+of $G$, the pullback of this effect is
+\[
+ T+d\Tr_B[(E-T)J]=(1-e)T+eE .
+\]
+Taking the trace against $X$ proves the comparison of the
+traces of the positive parts, hence \eqref{finitebinary}.
+Traces are preserved, so the same comparison holds for
+the negative parts. For states $\rho,\sigma$ apply it to
+$(1-t)\rho+t\sigma$ and integrate with weight
+$1/(|t|(1-t)^2)$ over the real line. By Frenkel's formula
+\cite[Theorem~6]{Fren} this gives
+\[
+ D(\rho_S\Vert\sigma_S)\ge
+ eD(\rho\Vert\sigma)+(1-e)D(\rho_R\Vert\sigma_R).
+\]
+This step uses no further reference dimension.
+
+For the upper bound choose a minimizing $F$, and let $P$
+project onto a maximally entangled vector between $F$ and
+an $r$-dimensional reference. Put $\tau=(I-P)/(hr-1)$,
+so $\tau_R=P_R=I_R/r$. Inside the support of $G$ with
+reference included, multiplication by $\sqrt G$ maps
+$\ker S(I-P)$ bijectively to
+\[
+ (\operatorname{ran}P\otimes B)\cap
+ (\operatorname{ran}G\otimes R)
+ =\operatorname{ran}P\otimes\mathcal L_F .
+\]
+The equality follows by taking reference slices. Thus the
+kernel projection $Q$ on that support has rank $m_r$.
+The pair $P,(1-t)\tau+tP$ has input divergence $\log(1/t)$.
+As in the proof of Theorem~\ref{entropycoeff}, its output
+divergence is $\Tr[Q S(P)]\log(1/t)+O(1)$. Indeed on the
+joint support the output mixture lies between fixed positive
+multiples of $I-Q+tQ$, so operator monotonicity of logarithm
+applies. Finally $S(P)\le G$ with the reference included,
+giving the asserted upper bound.
+\end{proof}
+
+\paragraph{The example with a one-dimensional kernel.}
+Return to the example following Theorem~\ref{rprofile}. Thus
+$A=B=\C^h$ and
+\[
+ G=c\Pi,\qquad c=\frac h{h^2-1},\qquad
+ \Pi=I-|\Phi_h\rangle\langle\Phi_h|,\qquad
+ |\Phi_h\rangle=h^{-1/2}\sum_{j=1}^h|j,j\rangle .
+\]
+Since $\mathcal L_F=(\overline F)^\perp$, both Umegaki
+coefficients equal $c(h-r)$. Thus the reference bound $h$ in
+Theorem~\ref{entropycoeff} is sharp for both infima. For
+finite R\'enyi orders strictly above one the same example can
+reach zero with a smaller reference.
+
+\begin{prop}\label{finiteabove}
+For this example, let $D$ be $D_\alpha^{\rm P}$ with
+$1<\alpha<2$ or $\widetilde D_\alpha$ with $1<\alpha<\infty$.
+Put $\gamma=\alpha-1$ for Petz and $\gamma=1-1/\alpha$ for
+the sandwiched divergence. For $1\le r\le h$,
+\[
+ \check\eta^\Delta_{D,r}(S)\le\check\eta^c_{D,r}(S)
+      \le \begin{cases}
+           c(h-2r+2^{-\gamma}) & 2r\le h,\\
+           0 & 2r>h .
+          \end{cases}
+\]
+In particular both vanish when $2r>h$. For the stated Petz
+orders both are at least $c(h-2r)_+$.
+\end{prop}
+
+\begin{proof}
+For the Petz lower bound it suffices to treat $2r<h$.
+Apply \eqref{finitebinary} at dimension $2r$ to the Hermitian
+matrix with diagonal blocks $\rho,-t\sigma$ and off-diagonal
+blocks $u\rho$, $t>0$. At $u=0$ the norms agree. Comparing
+the quadratic coefficients in $u$ and integrating against
+$t^{\alpha-2}$ as in Theorem~\ref{qseq} gives
+\[
+ Q_\alpha^{\rm P}(\rho_S,\sigma_S)\ge
+ e Q_\alpha^{\rm P}(\rho,\sigma)
+       +(1-e)Q_\alpha^{\rm P}(\rho_R,\sigma_R),
+ \qquad e=c(h-2r).
+\]
+For singular states first mix each with a small amount of
+their average and work on the common support. Support inclusion
+permits passage to the limit as in that theorem. Concavity of
+logarithm gives the result.
+
+\emph{The perturbation.}
+At $r=h$ the two infima vanish by Theorem~\ref{renext} and
+the Umegaki calculation above. For $1\le r<h$ put
+$n=h-r$ and $m=\min\{r,n\}$. Fix strictly positive
+probability vectors $\pi$ of length $r$ and $\omega$ of
+length $m$. In $AR$ take the orthogonal unit vectors
+\[
+ |v\rangle=\sum_{j=1}^r\sqrt{\pi_j}\,|j,j\rangle,\qquad
+ |w\rangle=\sum_{\ell=1}^m\sqrt{\omega_\ell}\,|r+\ell,\ell\rangle .
+\]
+Write $V,W$ for their projectors. For $s,\delta>0$ let
+\[
+ H=I-V-W+sW+\delta V,\qquad
+ X=|v\rangle\langle w|+|w\rangle\langle v| .
+\]
+Compare $H+uX$ with $H$, both divided by $\Tr H$.
+These are states for real $|u|\le\sqrt{s\delta}$, and their
+reference marginals coincide because the Schmidt supports
+on $A$ are disjoint. Keep the weights fixed while taking
+$u\to0$, then $\delta\downarrow0$, then $s\downarrow0$.
+Only afterwards will we vary $\pi,\omega$.
+
+\emph{The quadratic coefficient.}
+For a positive definite base $H$ with eigenvalues $a_i$
+and a traceless Hermitian perturbation $X$, the coefficient
+of $u^2$ in the normalized divergence is
+\[
+ \frac{1}{2\Tr H}\sum_{i,j}|X_{ij}|^2 k(a_i,a_j).
+\]
+Here the kernels from Theorem~\ref{renext} apply above one
+as well. Explicitly, with continuous values on the diagonal,
+\begin{align*}
+ k_{\rm P}(a,b)&=
+ \frac{(a^\alpha-b^\alpha)(a^{1-\alpha}-b^{1-\alpha})}
+ {(1-\alpha)(a-b)^2},\\
+ k_{\rm S}(a,b)&=
+ \frac{\alpha}{1-\alpha}
+ \frac{a^{1/\alpha-1}-b^{1/\alpha-1}}{a^{1/\alpha}-b^{1/\alpha}} .
+\end{align*}
+Indeed the two-entry differentiation there uses only
+positivity of the base. The two orientations of each entry
+account for the factor $1/2$, and the linear term vanishes
+by tracelessness. For fixed $b>0$, as $a\downarrow0$,
+\[
+ k(a,b)\sim C_\alpha a^{-\gamma}b^{\gamma-1},
+\]
+with $C_\alpha>0$ and $0<\gamma<1$. At the input the
+quadratic coefficient is $k(\delta,s)/\Tr H$.
+
+\emph{The small eigenvalues.}
+On $\operatorname{ran}\Pi$ with the reference included put
+\[
+ M_s=\Pi[(I-V-W+sW)\otimes I_B]\Pi,\qquad
+ y_\ell=\Pi(w\otimes e_{r+\ell})\quad(1\le\ell\le n),
+\]
+where $e_j$ are the standard basis vectors of $B$.
+The kernel of $M_s$ has orthonormal basis
+$v\otimes e_{r+\ell}$, $1\le\ell\le n$, by the Schmidt
+support of $v$. These are exact eigenvectors of $S(H)$
+at $c\delta$. The perturbation $S(X)$ takes them to
+$cy_\ell$, orthogonal to this kernel. On its orthogonal
+complement $S(H)$ tends to $cM_s$ with strictly positive
+spectrum at fixed $s$. Thus only entries joining the two
+sectors contribute after division by the diverging input
+coefficient. The ratio after the first two limits is
+\begin{equation}\label{finiteratio}
+ c\sum_{\ell=1}^{n}
+   \langle y_\ell|(sM_s^+)^{1-\gamma}|y_\ell\rangle .
+\end{equation}
+Indeed each positive eigenvalue $\mu$ of $M_s$ contributes
+the factor $c^2 k(c\delta,c\mu)/k(\delta,s)\to
+c(s/\mu)^{1-\gamma}$ on its eigenspace. The asymptotic is
+uniform on compact positive intervals.
+
+\emph{The kernel at the third limit.}
+Let $\mathcal K$ be the common kernel of the $M_s$ for $s>0$,
+and $\mathcal H=\ker M_0\ominus\mathcal K$, always inside
+$\operatorname{ran}\Pi$. A vector in $\ker M_0$ has the form
+$v\otimes b+w\otimes b'$. Orthogonality to the Bell vector
+on $AB$ requires
+\[
+ \sqrt{\pi_j}\,b_j+\sqrt{\omega_j}\,b'_{r+j}=0
+       \quad(1\le j\le m),\qquad b_j=0\quad(m<j\le r).
+\]
+Thus an orthonormal basis of $\mathcal H$ consists of
+\[
+ g_\ell=
+ \frac{\sqrt{\pi_\ell}\,w\otimes e_{r+\ell}
+       -\sqrt{\omega_\ell}\,v\otimes e_\ell}
+      {\sqrt{\pi_\ell+\omega_\ell}}
+       \quad(1\le\ell\le m)
+\]
+together with $w\otimes e_j$ for $j\notin\{r+1,\ldots,r+m\}$.
+The compression $\Lambda$ of $W\otimes I_B$ to $\mathcal H$
+is diagonal in this basis, with eigenvalues
+\[
+ \lambda_\ell=\frac{\pi_\ell}{\pi_\ell+\omega_\ell}
+       \quad\text{on }g_\ell
+\]
+and one on the remaining vectors.
+
+It follows that $sM_s^+\to\Lambda^{-1}$ extended by zero off
+$\mathcal H$. Indeed on the complement of $\mathcal K$,
+splitting off $\mathcal H$ first, the matrix has the form
+\[
+ M_s=\begin{pmatrix}s\Lambda&sD\\sD^\dagger&C+sE\end{pmatrix}
+ \qquad(C>0).
+\]
+The Schur complement of the second block is
+$s\Lambda+O(s^2)$, so after multiplying the inverse by $s$
+only the first diagonal block has a nonzero limit.
+If the second space is empty the limit is immediate.
+As $0<1-\gamma<1$, taking this power is continuous at the
+limit. For $\ell\le m$ the projection of $y_\ell$ onto
+$\mathcal H$ is $\sqrt{\lambda_\ell}\,g_\ell$.
+For $\ell>m$ it is $y_\ell=w\otimes e_{r+\ell}$ itself.
+Consequently \eqref{finiteratio} tends to
+\begin{equation}\label{finiteweights}
+ c\left(n-m+\sum_{\ell=1}^m
+       \left(\frac{\pi_\ell}{\pi_\ell+\omega_\ell}\right)^\gamma
+   \right).
+\end{equation}
+
+\emph{Choosing the weights.}
+When $2r\le h$ we have $m=r$. Take $\pi_j=\epsilon^2$ and
+$\omega_j=\epsilon$ for $2\le j\le r$, with the remaining
+mass in the first entry of each vector. As $\epsilon\downarrow0$
+the sum in \eqref{finiteweights} tends to $2^{-\gamma}$.
+For $r=1$ it already has this value. This is the infimum
+within \eqref{finiteweights}, since some $\pi_j\ge\omega_j$.
+When $2r>h$ we have $m=n<r$. Keep $\omega$ uniform and
+let $\pi$ tend to unit mass at its last entry. Every
+summand tends to zero, proving the claim.
+\end{proof}
+
+\subsection{The half-size threshold for Petz expansion}\label{halfpetz}
+
+At $h=2r$ the lower bound obtained by doubling the reference
+gives zero. In fact the two small eigenspaces that would be
+needed to lose all information cannot occur together in the
+centered problem. The following estimate also improves the
+lower bound on the other side of the threshold. The
+absolute constant here is independent of the order and dimensions.
+
+\begin{thm}\label{petzpos}
+For the channel of Proposition~\ref{finiteabove}, $1<\alpha<2$
+and $h\ge2r$, both Petz expansion coefficients with reference
+of dimension at most $r$ are at least
+\[
+ c\big(h-2r+\tfrac1{16}\big).
+\]
+In particular the least reference dimension giving zero
+expansion is $\lfloor h/2\rfloor+1$, for both coefficients.
+\end{thm}
+
+\paragraph{A compression estimate.}
+Take positive definite $M,N$ on $AR$, $r=\dim R$, and
+write $Z$ for an arbitrary operator on $R$ extended by identity
+on $A$. Set
+\[
+ X=MZ-(I-Z)N,\qquad
+ J=\sum_{i,j}\frac{|\langle v_i|X|y_j\rangle|^2}{a_i+b_j},
+\]
+using orthonormal eigenbases $Mv_i=a_i v_i$, $Ny_j=b_j y_j$.
+For primes, compress $M,N,X$ tensored with $I_B$ to the range
+of $\Pi$ and compute $J'$ on that space. Here $\Pi$ is
+inflated by the identity on $R$. We prove
+\begin{equation}\label{centergain}
+ J'\ \ge\ (h-2r+\tfrac1{16})J .
+\end{equation}
+
+Fix a right eigenvector $y$ of eigenvalue $b$, let $F$ be
+its Schmidt support in $A$, $L=F^\perp$, and write $P_L$
+for projection onto $L$ on the $A$ factor. Put
+\[
+ T=M+bI,\quad K=\Tr_A T^{-1},\quad w=T^{-1}Xy=Zy-bT^{-1}y,
+ \qquad t=\langle w|T|w\rangle .
+\]
+Each $y\otimes l$ with $l\in\overline L$ is an eigenvector of
+$N'$ at $b$. Summing their contributions over an orthonormal
+basis of $\overline L$ gives
+\begin{equation}\label{protectedcolumn}
+ (\dim L)t-
+ \Tr K^{-1}\Tr_A(P_L|w\rangle\langle w|P_L).
+\end{equation}
+Indeed, for the isometry $U$ adjoining the Bell vector on $AB$,
+the inverse of the compression of $T\otimes I_B$ to
+$\ker U^\dagger$, extended therefrom by zero, is
+\[
+ H-HU(U^\dagger H U)^{-1}U^\dagger H,\qquad H=T^{-1}\otimes I_B .
+\]
+Multiply on the compressed space to verify the identity.
+Here $U^\dagger H U=K/h$ and the contractions of
+$w\otimes l$ against the Bell vector are the corresponding
+slices of $P_L w$ divided by $\sqrt h$. This proves
+\eqref{protectedcolumn}. Since $|w\rangle\langle w|\le tT^{-1}$,
+the subtracted term is at most $rt$. These eigenvectors are
+orthogonal across all columns, and the column weights $t$ sum
+to $J$. Thus each column contributes at least $(h-2r)t$.
+
+\paragraph{Selecting a row and a column.}
+Suppose \eqref{centergain} fails with $J>0$. Give a pair
+$(i,j)$ probability $|\langle v_i|X|y_j\rangle|^2/
+((a_i+b_j)J)$. In each positive-weight column write
+\[
+ D=\Tr_A(P_L|w\rangle\langle w|P_L)/t,\qquad
+ d=r-\Tr K^{-1}D .
+\]
+Then $0\le D\le K$ and \eqref{protectedcolumn} gives
+$\E d<1/16$. For conditional pair probabilities $p_i$ in
+this column we have
+\[
+ 1-d\le\frac{\Tr D}{\Tr K}\le
+ \frac{\sum_i p_i/(a_i+b)}{\sum_i 1/(a_i+b)}
+ \le\max_i p_i .
+\]
+Indeed $I-K^{-1/2}DK^{-1/2}$ is positive of trace $d$,
+and $\|w\|^2/t=\sum_i p_i/(a_i+b)$.
+
+The probability of missing a designated maximum in the
+column is therefore less than $1/16$, and the probability
+that $d>1/7$ is less than $7/16$. The same bounds hold for
+rows by exchanging $M,N$ and using $I-Z^\dagger$ in place
+of $Z$, which replaces $X$ by $-X^\dagger$. The union bound
+gives a pair maximal in both directions with both $d$ values
+at most $1/7$. Call the vectors $v,y$ and their eigenvalues
+$a,b$. Scale $M,N$ so $a+b=1$. Both $J,J'$ scale by the
+same factor and the probabilities and $d$'s are unchanged.
+
+\paragraph{The incompatibility.}
+In the chosen column put
+\[
+ V=\Tr_A |v\rangle\langle v|,\qquad
+ E=T^{-1}-|v\rangle\langle v|\ge0,\qquad E_R=\Tr_A E .
+\]
+Write $w=\langle v|w\rangle v+w_0$, $w_0\perp v$.
+The conditional probability $p=|\langle v|w\rangle|^2/t$
+is at least $6/7$. Thus
+$|w_0\rangle\langle w_0|/t\le(1-p)E$ by applying
+Cauchy--Schwarz to $T^{1/2}w_0$. Consequently
+\[
+ \tfrac67(V+E_R)\le D\le\tfrac65 V+\tfrac12 E_R .
+\]
+For the upper bound apply weighted Cauchy--Schwarz to the
+two components of $w/\sqrt t$, using
+$(5/6)p+2(1-p)\le1$. Dropping $P_L$ under the partial trace
+can only increase the result. Hence $E_R\le V$. Also
+\[
+ \tfrac67(1+\Tr E)\le\|w\|^2/t\le p+(1-p)\Tr E
+ \quad\Longrightarrow\quad\Tr E\le\tfrac16 .
+\]
+Since $K-D\ge\Tr_A[(I-P_L)T^{-1}(I-P_L)]$, it follows that
+$\|(I-P_L)v\|^2\le(\Tr K)/7\le1/6$.
+
+Set $C=\max\{\|Zy\|,\|(I-Z^\dagger)v\|\}$. Then
+\[
+ 0<|\langle v|w\rangle|=|\langle v|X|y\rangle|
+ \le a\|Zy\|+b\|(I-Z^\dagger)v\|\le C .
+\]
+It follows that $\|w_0\|\le C\sqrt{(1-p)\Tr E/p}\le C/6$.
+Splitting $y=Zy+(I-Z)y$ gives
+\[
+ \|Ey\|
+ \le(\Tr E)\|Zy\|+\sqrt{\Tr E}\,\|E^{1/2}(I-Z)\|_2
+ \le C/6+C/2 .
+\]
+In fact the squared Hilbert--Schmidt norm here equals
+$\Tr[(I-Z)^\dagger E_R(I-Z)]$ on $R$, bounded by
+$\|(I-Z^\dagger)v\|^2$ since $E_R\le V$.
+Now the component of $Zy=w+bT^{-1}y$ perpendicular to $v$
+has norm at most $\|w_0\|+b\|Ey\|\le5C/6$. Its parallel
+component has squared norm at most $C^2/6$, since $Zy$
+lies in $F\otimes R$. Thus $\|Zy\|^2\le(31/36)C^2$.
+The swapped row argument gives the same bound on
+$\|(I-Z^\dagger)v\|^2$, contradicting $C>0$.
+This proves \eqref{centergain}.
+
+\begin{proof}[Proof of Theorem~\ref{petzpos}]
+For faithful inputs apply the estimate with $M=\rho$, $N=t\sigma$,
+$t>0$. Let $W$ solve
+$M_R W+W N_R=M_R$ and set $Z=I-W$, acting on the reference.
+Then $X=M-MW-WN$. Completing the square shows that $J$ is
+exactly $C(t)-C_R(t)$ in the Petz proof of
+Theorem~\ref{qseq}. Indeed the two cross terms subtract
+$2\Re\Tr W^\dagger M_R$ and the quadratic term adds
+$\Tr W^\dagger(M_R W+W N_R)=C_R(t)$. The same centering
+commutes with $S$ and the reference marginals are unchanged.
+The output difference is therefore $cJ'$. Integrate as in
+Proposition~\ref{finiteabove} and use logarithmic concavity.
+For singular inputs with support inclusion, first add a small
+common white admixture. In the eigenbasis of the denominator
+its former kernel contributes $O(\epsilon)$ to the input
+power sum. The output admixture is proportional to the
+identity on $\Pi$, so the same reasoning applies there and
+on the reference. Finally the bound is decreasing in $r$.
+\end{proof}
+
+\subsection{Order two for sandwiched expansion}\label{halfsand}
+\begin{prop}[Sandwiched order two]\label{sandpositive}
+For the channel of Proposition~\ref{finiteabove}, if $2r\le h$,
+\[
+ \check\eta^\Delta_{\widetilde D_2,r}(S)
+ \ \ge\ c\left(h-2r+\frac12\right).
+\]
+For equal reference marginals the exact answer is
+\[
+  \check\eta^c_{\widetilde D_2,r}(S)
+     = c\left(h-2r+\frac{1}{\sqrt2}\right).
+\]
+\end{prop}
+\begin{proof}
+Suppose $h\ge2r$ and $\dim R\le r$. Write
+\[
+ \widehat H=\Pi(H\otimes I_B)\Pi\big|_{\operatorname{ran}\Pi},
+ \qquad S(H)=c\widehat H ,
+\]
+where the reference is understood and tensor factors are reordered
+as necessary. We work first with a faithful denominator $\sigma$
+on $AR$, with orthonormal eigenvectors $v_j$ and eigenvalues $b_j$.
+
+\paragraph{A coordinate estimate.}
+Associate to a vector $v$ on $AR$ the linear map $V:B\to R$
+given by
+\[
+ Ve=\sqrt h\,(\langle\Phi_h|_{AB}\otimes I_R)(v\otimes e).
+\]
+Its Hilbert--Schmidt norm is $\|v\|$. Write $V_j$ for the
+map associated to $v_j$. In particular,
+$v\otimes e$ belongs to $\operatorname{ran}\Pi$ precisely
+when $Ve=0$. These
+$V_i$ form a Hilbert--Schmidt orthonormal basis of matrices
+from $B$ to $R$. Take $\dim R=r$ for the proof, with smaller
+dimensions allowed by the same decreasing lower bound.
+The upper bound follows from \eqref{finiteweights} with
+$\gamma=1/2$. Write $K_i$ for the
+projection onto $\ker V_i$, $F_i=I-K_i$, $k=h-2r$, and set
+\[
+  z_{ij}=\Tr K_i K_j-k,\qquad a_{ij}=(1-z_{ij})_+ .
+\]
+Here $z_{ij}\ge0$ by the dimension bound. For $0<u<1$ put
+$T_{ij}=(1-u)b_i+ub_j$ and $X_{ij}=\langle v_i|X|v_j\rangle$
+for an arbitrary matrix $X$. We first show
+\begin{align}
+ J_u(\widehat\sigma,\widehat\sigma;\widehat X)
+ \ \ge\ \sum_{i,j}|X_{ij}|^2
+ \left(\frac{k+z_{ij}}{T_{ij}}
+ +\frac{a_{ij}^2}{b_j+a_{ij}T_{ij}}
+ +\frac{a_{ij}^2}{b_i+a_{ij}T_{ij}}\right).
+ \label{sandtwoentry}
+\end{align}
+
+\paragraph{The selected columns.}
+For a fixed $j$, the vectors $v_j\otimes e$ for $e$ in an
+orthonormal basis of $\operatorname{ran} K_j$ are eigenvectors
+of $\widehat\sigma$ at $b_j$. Put
+$q_i=1/T_{ij}$, $x_i=X_{ij}$, $R_0=\sum_i q_i V_i V_i^\dagger$,
+$W=\sum_i q_i x_i V_i$. The sum of the contributions of these
+columns to the output form equals
+\begin{equation}\label{sandtwoloss}
+ (\Tr K_j)\sum_i q_i|x_i|^2
+   -\Tr R_0^{-1} W K_j W^\dagger .
+\end{equation}
+Indeed, for the isometry $U$ adjoining the Bell vector let
+$H=((1-u)\sigma+ub_j I)^{-1}\otimes I_B$.
+The inverse of the compression of $H^{-1}$ to $\ker U^\dagger$,
+extended by zero, equals
+$H-HU(U^\dagger H U)^{-1}U^\dagger H$, as verified by
+multiplication on that subspace. We have
+$U^\dagger H U=R_0/h$ and
+$U^\dagger H(Xv_j\otimes e)=We/\sqrt h$.
+Summing gives \eqref{sandtwoloss}.
+
+To bound the subtracted term use its variational expression
+\begin{equation}\label{sandtwovar}
+ \max_{Y=YK_j}\sum_i q_i
+ \left(2\Re\big[\bar x_i\Tr V_i^\dagger Y\big]
+               -\|V_i^\dagger Y\|_2^2\right),
+\end{equation}
+where $Y:B\to R$. This follows by completing the square,
+with optimizer $R_0^{-1}W K_j$. Fix a test $Y$.
+Choose an $r$-dimensional subspace of $\operatorname{ran}K_j$
+containing the range of $Y^\dagger$, possible since
+$\Tr K_j\ge h-r\ge r$. In this subspace choose a unit vector
+$e$ minimizing $\|Ye\|$ and complete to an orthonormal basis
+$e,e_2,\ldots,e_r$. Then $YY^\dagger\ge\|Ye\|^2 I_R$.
+Indeed when $Y$ has rank below $r$ the right side is zero,
+and otherwise this is the least singular value bound.
+
+The term $i=j$ has trace part zero since $V_jK_j=0$.
+Its negative part is at most
+\[
+  -b_j^{-1}\|Ye\|^2
+   =-b_j^{-1}\sum_{i\ne j}|\langle e|V_i^\dagger Y|e\rangle|^2 .
+\]
+Here $\|V_j\|_2=1$ and the equality is Parseval applied to
+$|Ye\rangle\langle e|$, whose $j$th coefficient vanishes.
+Thus this term supplies an extra quadratic cost for the
+$e$ coordinate of each remaining index.
+
+For $i\ne j$ put $p_i=\|F_i e\|^2$, $c_i=\langle e|V_i^\dagger Y|e\rangle$.
+The range of $V_i^\dagger Y$ is contained in $\operatorname{ran}F_i$.
+For each $e_l$ with $l\ge2$, completing the square bounds
+its contribution to \eqref{sandtwovar} by
+$q_i|x_i|^2\|F_i e_l\|^2$. For the $e$ coordinate, including
+the extra quadratic cost just obtained, the bound is
+\[
+ 2q_i\Re(\bar x_i c_i)
+ -\left(q_i/p_i+1/b_j\right)|c_i|^2
+ \le q_i|x_i|^2\left(p_i-\frac{p_i^2}{b_jq_i+p_i}\right).
+\]
+Indeed $\|V_i^\dagger Ye\|^2\ge |c_i|^2/p_i$ if $p_i>0$.
+When $p_i=0$ use the zero upper bound directly.
+Write $P$ for the projection onto the chosen $r$-plane.
+Then $\Tr F_iP\le\Tr F_iK_j$, and
+\[
+ \Tr K_j-\Tr F_iP\ge k+z_{ij},
+ \qquad \Tr K_j-\Tr F_iP\ge h-r-(r-1+p_i)=k+1-p_i .
+\]
+For $s>0$ the function $p\mapsto p^2/(s+p)$ increases with
+derivative at most one on $[0,1]$. Consequently
+\[
+ \Tr K_j-\Tr F_iP+\frac{p_i^2}{b_jq_i+p_i}
+ \ \ge\ k+z_{ij}+\frac{a_{ij}^2}{b_jq_i+a_{ij}} .
+\]
+For $p_i\ge a_{ij}$ use the first trace bound. For smaller
+$p_i$ the second trace bound supplies the difference.
+For $i=j$ we have $a_{jj}=0$ and $k+z_{jj}=\Tr K_j$.
+Substitution into \eqref{sandtwoloss} proves the selected
+column estimate, the first two terms of \eqref{sandtwoentry}.
+
+\paragraph{Adding the rows.}
+Applying this estimate to $X^\dagger$ with $1-u$ gives the
+selected row estimate, the first and third terms of
+\eqref{sandtwoentry}. The common entries of the selected
+rows and columns contribute exactly
+$\sum_{ij}|X_{ij}|^2\Tr K_iK_j/T_{ij}$, by summing the
+squared overlaps of their $B$ vectors. Subtract this
+intersection once and discard the remaining nonnegative
+entries, proving \eqref{sandtwoentry}.
+
+\paragraph{Conditional order two.}
+Pointwise, for every $X$, we now have
+\begin{equation}\label{sandquadratic}
+ J_u(\widehat\sigma,\widehat\sigma;\widehat X)
+ \ \ge\ \left(h-2r+\frac12\right) J_u(\sigma,\sigma;X).
+\end{equation}
+Indeed $T_{ij}\ge\min(b_i,b_j)$ and for $0\le a\le1$,
+$1-a+a^2/(1+a)=1/(1+a)\ge1/2$. Apply this in
+\eqref{sandtwoentry} with $a=a_{ij}$.
+To subtract the reference term, solve
+$(1-u)\sigma_R Y+uY\sigma_R=\rho_R$ and put
+\[
+ X=\rho-(1-u)\sigma(I_A\otimes Y)-u(I_A\otimes Y)\sigma .
+\]
+Then $\Tr_A X=0$ and
+\[
+ J_u(\sigma,\sigma;X)=J_u(\sigma,\sigma;\rho)
+                     -J_u(\sigma_R,\sigma_R;\rho_R).
+\]
+Indeed the form is induced by the inverse of
+$Z\mapsto(1-u)\sigma Z+uZ\sigma$ in the Hilbert--Schmidt
+inner product. The cross term between $X$ and $\rho-X$
+is zero by partial trace. The same identity holds at the
+output with the same $Y$, since $S$ acts on $A$ alone.
+Passing from the hats to $S$ multiplies the left side of
+\eqref{sandquadratic} by $c$. Integrate against
+$du/(\pi\sqrt{u(1-u)})$. The integral of
+$1/((1-u)a+ub)$ is $1/\sqrt{ab}$, by $u=t^2/(1+t^2)$.
+Thus the integrated form on $\rho$ is
+$\Tr\rho\sigma^{-1/2}\rho\sigma^{-1/2}=\widetilde Q_2(\rho,\sigma)$.
+This gives the stated comparison for the differences of
+powers. Concavity of logarithm gives the conditional claim.
+
+For support inclusion with a singular denominator, add
+vanishing white noise to the denominator only. This adds
+scalar identities on the reference and the compressed space.
+The numerator is supported on the original denominator at all
+three locations, so all three powers converge.
+
+\paragraph{Integration with a fixed numerator.}
+Integrate with $du/(\pi\sqrt{u(1-u)})$, keeping $X$ fixed.
+Relative to the input coefficient $1/\sqrt{b_i b_j}$ the
+right side of \eqref{sandtwoentry} gives, with
+$z=z_{ij}, a=a_{ij}, x=b_i/b_j$,
+\[
+ k+z+\frac{a^2}{\sqrt{1+a}}\left(
+        \frac{1}{\sqrt{a+x}}+\frac{1}{\sqrt{a+1/x}}\right)
+ \ \ge\ k+\frac1{\sqrt2}.
+\]
+If $z\ge1$ this is immediate. Otherwise $z=1-a$.
+For $a\le1/3$ the parenthesis is at least $1/\sqrt{1+a}$,
+so the excess over $k$ is at least $1/(1+a)\ge3/4$.
+For $1/3\le a\le1$ the parenthesis is at least $1/\sqrt a$.
+After squaring this last claim reduces to
+$1-a^2\le2a\sqrt{(a+x)(a+1/x)}$, true since
+$1-a\le2a$. Finally $1-a+a^{3/2}/\sqrt{1+a}$ is decreasing
+on $[0,1]$, as follows by differentiation, and equals
+$1/\sqrt2$ at one.
+
+Multiplication by $c$ converts the integrated output form
+to the one for $S$. Use $X=\rho-\sigma$. The input form
+is $\widetilde Q_2(\rho,\sigma)-1$, likewise at the output.
+Logarithmic concavity and the support approximation above
+give the desired complete coefficient. This argument uses a
+fixed numerator in the integral. The conditional centering
+in \eqref{sandquadratic} generally depends on $u$.
+\end{proof}
+
+\subsection{Order independence of positive conditional expansion}
+\label{condsand}
+
+At fixed reference dimension, the question of retaining a
+positive fraction of the conditional sandwiched divergence
+has the same answer at every finite order above one.
+The statement concerns positivity. The constants may depend
+on the order and dimensions.
+
+\begin{thm}\label{condsandthm}
+Let $S$ be any finite-dimensional channel, with input
+dimension at least two. Fix a finite reference bound $r$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\check\eta^\Delta_{\widetilde D_p,r}(S)>0$ for some
+      $1<p<\infty$.
+\item $\check\eta^\Delta_{\widetilde D_p,r}(S)>0$ for every
+      $1<p<\infty$.
+\item There is a constant $\kappa>0$ such that for every
+      reference dimension at most $r$, faithful joint state
+      $\sigma$, joint matrix $X$, and $0<u<1$,
+\begin{equation}\label{locquad}
+ J_u(S\sigma,S\sigma;S X)\ge\kappa J_u(\sigma,\sigma;X).
+\end{equation}
+\end{enumerate}
+Positive conditional expansion at any single Petz
+order $1<\alpha<2$ also implies all three assertions.
+Here $S$ includes the identity on the reference.
+\end{thm}
+
+\begin{cor}
+For the channel with $G=h(I-|\Phi_h\rangle\langle\Phi_h|)/(h^2-1)$,
+at every $1<p<\infty$ both sandwiched expansion coefficients
+are positive exactly when $2r\le h$.
+\end{cor}
+\begin{proof}
+Use \eqref{sandquadratic} and Theorem~\ref{condsandthm}
+for positivity, and Proposition~\ref{finiteabove} for vanishing.
+\end{proof}
+
+All constants below can depend on the channel, the fixed
+dimensions and the orders. We give first the linear algebra
+behind the local condition. Use subscripts $0,1,R$ for input,
+output and reference. At the output we work on
+$\operatorname{supp} S(I_A)\otimes R$, the same space for
+every faithful input with that reference.
+
+\paragraph{Changing local weights.}
+Let $\sigma_0$ be faithful, $\sigma_1=S(\sigma_0)$.
+In their respective eigenbases write $b_i,d_j$ for the
+eigenvalues. Let $M$ represent $S$ in the two matrix-unit
+bases, with input pairs $I=(i,k)$ and output pairs $J=(j,l)$.
+For a positive function $f$ of two positive numbers put
+\[
+  M^f_{JI}=M_{JI}\frac{f(b_i,b_k)}{f(d_j,d_l)} .
+\]
+For the following choices of $f$, a lower bound in Euclidean
+norm uniform in $\sigma_0$ for the first choice implies one
+for each of the others:
+\begin{align*}
+ f_*(x,y)&=\min(x,y)^{\xi/2}\max(x,y)^{(1-\xi)/2},
+                   && 0<\xi<1,\\
+ f_u(x,y)&=\sqrt{(1-u)x+uy},&& 0\le u\le1,\\
+ f^\gamma(x,y)&=(xy)^{\gamma/2}, &&0<\gamma<1 .
+\end{align*}
+The second lower bound is uniform also in $u$.
+
+Indeed every Kraus matrix $V$ of $S$ satisfies
+$|V_{ji}|\le\min(1,\sqrt{d_j/b_i})$, by trace preservation
+and $V\sigma_0V^\dagger\le\sigma_1$. Put
+$s=b_i/d_j,\ t=b_k/d_l$. Then
+\[
+ |M_{JI}|\lesssim
+      \min(1,s^{-1/2})\min(1,t^{-1/2}).
+\]
+Each of the three rescaled matrices has bounded entries.
+For $f_u$, the squared weight ratio is between $s$ and $t$.
+For $f_*$, in logarithmic coordinates the slopes in each
+argument are between $\omega$ and $1/2-\omega$, where
+$\omega=\min(\xi,1-\xi)/2$. Varying one coordinate at a time
+thus gives
+\[
+ |M^{f_*}_{JI}|
+  \lesssim \min(s,s^{-1})^\omega\min(t,t^{-1})^\omega.
+\]
+If $M^{f_*}$ is uniformly bounded below, Cauchy--Binet gives
+a maximal square minor with determinant bounded away from zero.
+Some permutation in its determinant expansion has product bounded
+away from zero, hence each corresponding entry is bounded
+away from zero. For these matched pairs $s,t$ are bounded
+above and below. Changing to either other weighting rescales
+rows and columns. The product of scaling factors is bounded
+above and below by evaluating it along this same permutation.
+The new minor therefore has a uniformly bounded inverse.
+This proves the assertion.
+
+\paragraph{From a single order to local comparison.}
+Suppose conditional expansion is positive at the indicated
+sandwiched or Petz order. Take the pair $\sigma_0+vX,\sigma_0$
+for traceless Hermitian $X$ and small real $v$. The output
+divergence is at least a fixed positive multiple of the
+input divergence, since the marginal divergence is unchanged
+and nonnegative. This also holds if the input conditional
+difference is zero, by data processing to the reference.
+Comparing second derivatives at zero gives
+\[
+  \sum_{j,l}|(SX)_{jl}|^2 k(d_j,d_l)
+       \gtrsim\sum_{i,k}|X_{ik}|^2 k(b_i,b_k)
+\]
+with the corresponding kernel of Proposition~\ref{finiteabove}.
+The same estimate holds on arbitrary Hermitian matrices:
+subtract $(\Tr X)\sigma_0$ and use $k(x,x)=p/x$ at order $p$,
+so the scalar contribution $p(\Tr X)^2$ is the same at each
+end and the cross term vanishes. It extends to arbitrary
+matrices by splitting into Hermitian and skew-Hermitian parts
+since the kernel is symmetric and real. Homogeneity, positivity
+and the kernel asymptotics there show that
+$k(x,y)\asymp f_*(x,y)^{-2}$ for $\xi=1-1/p$ in the
+sandwiched case and $\xi=p-1$ in the Petz case.
+Thus $M^{f_*}$ is uniformly bounded below. Changing to $f_u$
+proves \eqref{locquad}.
+
+Conversely, assuming \eqref{locquad}, integration with weight
+$du/(\pi\sqrt{u(1-u)})$ as after \eqref{sandquadratic} gives
+the lower bound for $f_*$ with $\xi=1/2$. Consequently
+$M^{f^\gamma}$ is uniformly bounded below for every fixed
+$0<\gamma<1$. We next show how to pass to the global
+conditional divergence. The reference term makes this step
+different from bounding a single weighted norm.
+
+We record two finite-dimensional facts. First, if $g$
+is a bounded analytic scalar function on the open unit vertical
+strip, continuous on its boundary and there bounded in modulus
+by one, then for any two fixed interior points $x,y$,
+\begin{equation}\label{stripgap}
+  1-\Re g(x)\asymp 1-\Re g(y).
+\end{equation}
+This follows by the three-lines theorem and Harnack's inequality
+for nonnegative harmonic functions. We use only real $x,y$.
+
+\begin{lem}\label{powercoords}
+Fix $0<\theta<2$. Let $D,U\ge0$ be square matrices and let
+$u_j$ be the eigenvalues of $U$. In any corresponding
+orthonormal eigenbasis and for $\delta>0$ the two bounds
+\[
+ \|D^{1/\theta}-U\|_2\lesssim\delta,\qquad
+ |(D-U^\theta)_{ij}|\lesssim
+      \delta\,\max(u_i,u_j,\delta)^{\theta-1}
+            \quad\text{for all }i,j
+\]
+imply one another, with constants changing only in terms of
+the original constant, dimension and $\theta$.
+\end{lem}
+\begin{proof}
+Put $A=D^{1/\theta}$. For a unit eigenvector $w$ of $A$
+with eigenvalue $x$, write $w_i=\langle i|w\rangle$.
+For the forward assertion $|x-u_i||w_i|\lesssim\delta$.
+To bound the $ij$ entry expand $A^\theta-U^\theta$ in the
+eigenbasis of $A$ as a sum of
+$(x^\theta-u_j^\theta)w_i\bar w_j$.
+By symmetry assume $u_j\ge u_i$ and put $m=\max(u_j,\delta)$.
+When $x>2m$, both overlaps are $O(\delta/x)$, giving
+$O(\delta^2x^{\theta-2})=O(\delta m^{\theta-1})$.
+When $x\le2m$ and $u_j\ge\delta$, the divided difference
+at $x,u_j$ is $O(m^{\theta-1})$. When $x\le2m$ and
+$u_j<\delta$, the trivial $O(m^\theta)$ bound suffices.
+
+Conversely, for each $w$ choose $j$ maximizing
+$|x-u_j||w_j|$. Let $m=\max(x,u_j)$. We can assume $m>\delta$.
+The eigenvector equation and the entry assumption imply
+\[
+ |x-u_j|\,m^{\theta-1}|w_j|
+ \lesssim\delta\sum_i \max(u_i,u_j,\delta)^{\theta-1}|w_i|
+\]
+by the two-sided scalar divided-difference estimate.
+For $\theta\ge1$ the sum is $O(m^{\theta-1})$.
+Indeed if $u_i>2m$, maximality gives $|w_i|\le 2m/u_i$,
+and $\theta<2$. For $\theta<1$ the same conclusion follows
+immediately if $u_j\ge x/2$. Otherwise we may assume
+$x>C\delta$ for a sufficiently large constant $C$, since
+the complementary range already gives the desired bound.
+Let $P$ project onto the indices with $u_i<x/2$.
+The $P$-block of $D$ has norm at most
+$(x/2)^\theta+O(\delta^\theta)$, while its cross block has
+norm $O(\delta x^{\theta-1})$. Projecting $Dw=x^\theta w$
+onto this subspace gives $\|Pw\|\lesssim\delta/x$.
+In particular $|x-u_j||w_j|\lesssim\delta$ here too.
+Summing the squared bounds over both eigenbases finishes.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{condsandthm}]
+Assume \eqref{locquad}. Fix $1<p<\infty$, first taking
+faithful input states. Write
+\[
+ a=1/p,\qquad \gamma=1-a,\qquad\theta=2a,\qquad
+ D_j=\sigma_j^{-\gamma/2}\rho_j\sigma_j^{-\gamma/2},
+ \qquad j=0,1,R .
+\]
+Scale $\rho$ and both its images by the same positive constant
+so that $\Tr D_R^p=1$. The ratio of the two differences of
+powers is unchanged. Set $Z=D_R$ and $d_j=\Tr D_j^p-1$
+for $j=0,1$. We will prove $d_0\lesssim d_1$.
+
+\paragraph{A common reference test.}
+Define, on the ordinary input or output together with $R$,
+\[
+ T_j(z)=\sigma_j^{z/2}
+ \left(I\otimes \sigma_R^{-z/2} Z^{pz}
+                    \sigma_R^{-z/2}\right)\sigma_j^{z/2},
+ \qquad U_j=T_j(1/2).
+\]
+On the imaginary axis $\|T_j(z)\|_\infty\le1$ and on the
+other boundary $\|T_j(z)\|_1\le1$. For the latter, after
+removing outer unitaries the map taking the middle
+reference matrix to the joint matrix is
+\[
+ H\mapsto\sigma_j^{1/2}
+     (I\otimes\sigma_R^{-1/2}H\sigma_R^{-1/2})\sigma_j^{1/2},
+\]
+a channel, applied to $Z^{pz}$ multiplied on both sides by
+unitaries. Thus $\|U_j\|_2\le1$ by Schatten interpolation.
+For completeness, pair $T_j(z)$ with
+$(U_j/\|U_j\|_2)^{2(1-z)}$ under the trace and apply
+three-lines. All the strip functions used here are bounded
+since imaginary powers are unitary.
+
+Apply \eqref{stripgap} to
+\[
+ g(z)=\Tr T_j(1-z)(D_j/\|D_j\|_p)^{pz}.
+\]
+The boundary estimates follow by trace duality. At $z=a$,
+cycling cancels the powers of $\sigma_j$, and partial trace
+gives $g(a)=1/\|D_j\|_p$. At $z=1/2$ complete the square
+to obtain
+\begin{equation}\label{refgap}
+ 1-(1+d_j)^{-1/p}\asymp
+    1-\|U_j\|_2^2+
+ \left\|D_j^{1/\theta}/\sqrt{1+d_j}-U_j\right\|_2^2 .
+\end{equation}
+
+\paragraph{Comparing the reference terms.}
+We claim
+\begin{equation}\label{refdual}
+ 1-\|U_0\|_2^2\lesssim 1-\|U_1\|_2^2 .
+\end{equation}
+Put $T=\sigma_R^{-1/4} Z^{p/2}\sigma_R^{-1/4}$
+and regard it also as a reference operator on either joint
+space. Then $U_j=\sigma_j^{1/4}T\sigma_j^{1/4}$, and the same
+definition on $R$ gives $U_R=Z^{p/2}$. With
+$X_j=[\sigma_j,T]$ define
+\[
+ I_j=\tfrac12\|[\sqrt{\sigma_j},T]\|_2^2
+   =\Tr\sigma_R T^2-\|U_j\|_2^2
+   =\frac1\pi\int_0^1\!\sqrt{u(1-u)}
+                  J_u(\sigma_j,\sigma_j;X_j)\,du .
+\]
+The integral follows in an eigenbasis from
+$\int_0^1\sqrt{u(1-u)}\,du/((1-u)x+uy)
+=\pi/(2(\sqrt x+\sqrt y)^2)$, for example by
+$u=t^2/(1+t^2)$ and partial fractions.
+Here $X_1=S(X_0)$ and $X_R=\Tr_A X_0$.
+The centering argument after \eqref{sandquadratic} works
+for arbitrary matrices in place of $\rho$, by orthogonality.
+Combined with \eqref{locquad}, it bounds the difference
+of the output and reference forms
+below by a fixed positive multiple of the corresponding input
+difference. Integrating gives $I_1-I_R\gtrsim I_0-I_R$,
+which is \eqref{refdual}.
+
+\paragraph{The weighted channel.}
+For Kraus matrices $V_k$ of $S$ including the idle reference set
+\[
+ W_k(z)=\sigma_1^{-z/2} V_k\sigma_0^{z/2},
+ \quad K_z(X)=\sum_k W_k(z)XW_k(z)^\dagger
+       \quad(z\text{ real in }K_z).
+\]
+Thus $D_1=K_\gamma(D_0)$ and $K_{1/2}^*(U_1)=U_0$.
+We need the uniform bound
+\begin{equation}\label{ordinarylower}
+ \|K_\gamma(X)\|_2\gtrsim\|X\|_2
+\end{equation}
+for arbitrary matrices. Indeed in eigenbases of the
+$\sigma_j$ the matrix of $K_\gamma$ is exactly $M^{f^\gamma}$
+above. Changing orthonormal bases preserves singular values.
+In particular $d_0+1\lesssim d_1+1$ by equivalence of norms.
+It suffices to treat $0\le d_1\le\delta^2\le1$ for arbitrary
+$\delta>0$ and prove $d_0\lesssim\delta^2$.
+
+\paragraph{The scales respected by the channel.}
+By \eqref{refgap} and \eqref{refdual},
+$1-\|U_j\|_2^2\lesssim\delta^2$ for both $j=0,1$, and
+$\|D_1^{1/\theta}-U_1\|_2\lesssim\delta$.
+Consider the analytic vector, with the direct sum of
+Hilbert--Schmidt inner products,
+\[
+ \mathcal H(z)=
+  \left(U_1^{1-z}W_k(1-z) U_0^z\right)_k .
+\]
+On the left boundary its squared norm is $\|U_1\|_2^2$
+by $\sum_k W_k(1)W_k(1)^\dagger=I$ and unitary imaginary
+powers. On the right it is $\|U_0\|_2^2$ by
+$\sum_k V_k^\dagger V_k=I$. At the center,
+\[
+ \|\mathcal H(1/2)\|_2^2
+       =\Tr U_1K_{1/2}(U_0)=\|U_0\|_2^2 .
+\]
+Pair $\mathcal H(z)$ with its fixed central vector and
+apply \eqref{stripgap}. The norm is at most one by
+three-lines, so at any fixed real $0<x<1$,
+\begin{equation}\label{stripvector}
+ \|\mathcal H(x)-\mathcal H(1/2)\|_2\lesssim\delta,\qquad
+ 1-\|\mathcal H(x)\|_2^2\lesssim\delta^2 .
+\end{equation}
+In particular $\Tr U_1^{2\gamma}K_\gamma(U_0^\theta)
+=\|\mathcal H(a)\|_2^2\ge1-O(\delta^2)$.
+The weighted channel $K_\gamma$ is Schatten $p$ contractive
+on positives by sandwiched data processing applied to the
+pair $\sigma_0^{\gamma/2}X\sigma_0^{\gamma/2},\sigma_0$
+and homogeneity. Put
+$D=K_\gamma(U_0^\theta)$ and $C=U_1^\theta$. Consequently
+\[
+ \|D^{p/2}-C^{p/2}\|_2^2
+ \lesssim \Tr[D^p+(p-1)C^p-pC^{p-1}D]
+  \le 1+(p-1)-p\|\mathcal H(a)\|_2^2\lesssim\delta^2 .
+\]
+For the first inequality expand in the two eigenbases and use
+$(x^{p/2}-y^{p/2})^2\lesssim x^p+(p-1)y^p-py^{p-1}x$.
+This scalar estimate follows by homogeneity, Taylor expansion
+at $x=y$ and compactness on $x+y=1$. Thus both $D_1$ and
+$K_\gamma(U_0^\theta)$ satisfy the first bound of
+Lemma~\ref{powercoords} with $U=U_1$.
+
+We next show that the weighted entry bounds pass backwards
+through $K_\gamma$. In the eigenbases of $U_0,U_1$ denote
+their eigenvalues, with a floor at scale $\delta$, by
+\[
+ t_i=\sqrt{u_{0,i}^2+\delta^2},\qquad
+ s_j=\sqrt{u_{1,j}^2+\delta^2}.
+\]
+Fix $0<\varepsilon<\min(a,\gamma)$.
+For every $k$ we have
+\begin{equation}\label{krausscales}
+ |(W_k(\gamma))_{ji}|
+ \lesssim \min\big((s_j/t_i)^{a-\varepsilon},
+                    (t_i/s_j)^{\gamma-\varepsilon}\big).
+\end{equation}
+To see this, replace each $U_j$ in $\mathcal H$ by
+$(U_j^2+\delta^2 I)^{1/2}$, keeping all $W_k$ unchanged.
+The boundary squared norms grow by at most a dimensional
+constant times $\delta^2$. The central squared norm cannot
+decrease, by positivity in the formula
+$\Tr U_1 K_{1/2}(U_0)$. Dividing the new vector by
+$\sqrt{1+C\delta^2}$, the argument for
+\eqref{stripvector} therefore still applies.
+Compare its $ji$ entry at $a$ and at $x$, where $x$ is
+$\varepsilon$ or $1-\varepsilon$. Since
+$\|W_k(1-x)\|_\infty\le1$ by three-lines on the individual
+Kraus matrices, we obtain
+\[
+ s_j^\gamma t_i^a |(W_k(\gamma))_{ji}|
+    \lesssim s_j^{1-x}t_i^x+\delta
+    \le 2s_j^{1-x}t_i^x
+\]
+up to a fixed factor. This is \eqref{krausscales}.
+
+\paragraph{Pulling the estimate back.}
+Index the matrix $M$ of $K_\gamma$ by output pairs
+$J=(j,l)$ and input pairs $I=(i,k)$, in these eigenbases.
+Put $s_J=\max(s_j,s_l)$ and $t_I=\max(t_i,t_k)$,
+where the weights on the right are single-index weights.
+By \eqref{krausscales} and boundedness of the remaining
+Kraus entry in each product,
+\[
+ |M_{JI}|\lesssim
+ \begin{cases}
+  (s_J/t_I)^{a-\varepsilon},&s_J\le t_I,\\
+  (t_I/s_J)^{\gamma-\varepsilon},&s_J\ge t_I .
+ \end{cases}
+\]
+Indeed use the input index realizing the maximum in the
+first case and the output index in the second.
+The matrix $M'_{JI}=s_J^{1-\theta}M_{JI}t_I^{\theta-1}$
+is uniformly bounded entrywise since
+$1-\theta+a=\gamma$ and $\theta-1+\gamma=a$.
+
+Moreover $M'$ is uniformly bounded below in Euclidean norm.
+By \eqref{ordinarylower} and Cauchy--Binet some maximal
+square minor of $M$ has determinant bounded away from zero.
+In its determinant expansion one permutation has product
+bounded away from zero and hence so do all the corresponding
+entries, as the entries are bounded. For these matched
+indices $s_J/t_I$ is bounded above and below by the preceding
+decay estimates. Rescaling the rows and columns therefore
+leaves this determinant bounded away from zero. The same
+minor of $M'$ now has a uniformly bounded inverse.
+
+Use the second bound of Lemma~\ref{powercoords} on the two
+output matrices already considered and subtract. This gives
+\[
+ |(K_\gamma(D_0-U_0^\theta))_J|
+      \lesssim\delta s_J^{\theta-1}.
+\]
+The lower bound for $M'$ implies
+$|(D_0-U_0^\theta)_I|\lesssim\delta t_I^{\theta-1}$.
+By the converse of Lemma~\ref{powercoords},
+$\|D_0^{1/\theta}-U_0\|_2\lesssim\delta$.
+Since $\|U_0\|_2\le1$ and $\|D_0^{1/\theta}\|_2^2=1+d_0$,
+normalizing the first matrix costs only $O(\delta)$.
+Equation~\eqref{refgap} now gives $d_0\lesssim\delta^2$,
+using also \eqref{refdual} and boundedness of $d_0$.
+
+Thus $d_0\lesssim d_1$, including $d_1=0$ by passage to the
+limit. Undo the common scaling of $\rho$ and apply concavity
+of logarithm to the resulting lower bound for differences of
+powers. For singular inputs with support inclusion, mix both
+states with a common vanishing amount of white noise. For the
+resulting pairs $\rho_\epsilon,\sigma_\epsilon$ we have
+$\rho_\epsilon\le C\sigma_\epsilon$ with $C$ fixed, also
+after either channel. Hence $0\le D_\epsilon\le
+C\sigma_\epsilon^{1-\gamma}$. Every subsequential limit $D$
+is supported on $\operatorname{supp}\sigma$ and satisfies
+$\sigma^{\gamma/2}D\sigma^{\gamma/2}=\rho$. This identifies
+the limit uniquely and gives convergence of all three powers.
+There are only finitely many reference sizes under consideration.
+This proves the claimed bound.
+\end{proof}
+
+\begin{cor}[A finite test for positivity]\label{decidability}
+In Theorem~\ref{condsandthm} one may equivalently ask for
+positive ordinary expansion of $S\otimes{\rm id}_r$ at
+one finite sandwiched order above one, allowing arbitrary
+joint state pairs without marginal restrictions. Another
+equivalent condition is a uniform positive lower bound for
+\[
+ \frac{\|(S\sigma)^{-1/4}(S X)(S\sigma)^{-1/4}\|_2}
+      {\|\sigma^{-1/4}X\sigma^{-1/4}\|_2}
+\]
+over faithful $\sigma$ and nonzero matrices $X$ on this
+one joint space. For channels given by algebraic numbers
+these positivity questions are decidable by real quantifier
+elimination.
+\end{cor}
+\begin{proof}
+A conditional bound implies an ordinary one since the
+reference divergence is preserved. Conversely the ordinary
+bound suffices for the Hessian argument. Smaller reference
+sizes embed isometrically by zero padding. The displayed
+test uses $f_*$ with $\xi=1/2$. Integrating the forms gives
+this bound, and the change of weights gives the reverse
+implication. For the decision statement fix the output support
+as above. Write the lower bound with one existential positive
+constant, universally quantified $\sigma,X$, and positive
+fourth roots and their inverses specified by polynomial
+matrix equations. All positivity constraints are real
+semialgebraic after splitting real and imaginary parts.
+This is a finite decision procedure, with no assertion of
+practical efficiency.
+\end{proof}
+
+\subsection{The Petz converse and a two-vector criterion}\label{petzgeometry}
+
+The same positivity test applies to the Petz powers strictly
+between one and two. The additional step is a comparison of
+quadratic forms with \emph{different} positive matrices on
+the two sides. The numerator has a particular dependence on
+both matrices. This dependence will be essential in the proof.
+
+As before $\dim A\ge2$. Fix a reference space $R$ of dimension $r$ and use $S$ also
+for its amplification, with joint input space $H=A\otimes R$.
+Restrict the output space to $\operatorname{supp} S(I_H)$.
+For a subspace $F$ of $H$ write $P_F$ for its projection and
+\[
+ E_F=\operatorname{proj}\ker S(I_H-P_F).
+\]
+Abbreviate $E_{\operatorname{span}(y)}$ and
+$E_{\operatorname{span}(x,y)}$ to $E_y$ and $E_{xy}$.
+
+\begin{thm}\label{petzconverse}
+The conditions of Theorem~\ref{condsandthm} are each equivalent
+to the following geometric condition.
+\begin{equation}\tag{G}\label{petzG}
+ \inf_{\substack{x,y\in H,\ x\perp y\\\|x\|=\|y\|=1}}
+   \big\|E_{xy}S(|x\rangle\langle y|)E_y\big\|_\infty>0 .
+\end{equation}
+Equivalently, require any one of the following expansion
+coefficients to be positive, at any one of the indicated
+orders. Then all are positive at every indicated order.
+\begin{itemize}
+\item Ordinary expansion on the amplified channel, expansion
+with equal reference marginals, or conditional expansion,
+with reference bound $r$.
+\item In each case use either $D_\alpha^{\rm P}$ with
+$1<\alpha<2$ or $\widetilde D_\alpha$ with
+$1<\alpha<\infty$.
+\end{itemize}
+The constants need not coincide. In particular positivity
+depends only on the support of the complementary Choi matrix,
+with the input and reference dimensions fixed.
+\end{thm}
+
+The infimum in \eqref{petzG} asks for a uniform bound.
+The ranks of the two projections may change as the vectors
+vary. We first prove the geometric equivalence independently
+of the comparison for Petz powers.
+
+\paragraph{Equal marginals already force the two-vector test.}
+Assume positive expansion for equal marginal pairs at
+one of these orders. Fix orthogonal unit vectors $x,y$ and
+for $0<t<1$ take
+\[
+ B_t=I-P_{xy}+tP_x+t^2P_y,\quad C_t=S(B_t),\quad
+ X=|x\rangle\langle y|,\quad H_0=X+X^\dagger .
+\]
+Use the analogous subscripts for input projections.
+Let $\|T\|_B$ denote the square root of the Hessian sum
+$\sum_{i,j}|T_{ij}|^2 k(b_i,b_j)$ used in
+Theorem~\ref{condsandthm}, with $b_i$ the eigenvalues
+of $B$. The same differentiation gives
+$\|S(T)\|_{C_t}\gtrsim\|T\|_{B_t}$ for every Hermitian
+$T$ with zero reference marginal. Homogeneity allows
+unnormalized bases.
+
+To enforce the constraint, diagonalize
+$\Tr_A H_0=\sum_j\lambda_j|v_j\rangle\langle v_j|$.
+For each $j$ choose a unit vector $a_j$ on $A$ such that
+$a_j\otimes v_j\perp y$, possible since $\dim A\ge2$.
+Put $Y=\sum_j\lambda_j|a_j,v_j\rangle\langle a_j,v_j|$.
+Then $Yy=0$, $\|Y\|_2\le2$, and $T=H_0-Y$ has zero
+reference marginal. With $\xi$ as in the Hessian argument,
+\[
+ \|Y\|_{B_t}^2=O(t^{-1}),\qquad
+ \|H_0\|_{B_t}^2\asymp t^{-1-\xi},\qquad 0<\xi<1 .
+\]
+Also $\|S(Y)\|_{C_t}\le\|Y\|_{B_t}$, by differentiating
+ordinary data processing for the traceless $Y$. By the
+triangle inequality and adjoint symmetry,
+$\|S(X)\|_{C_t}\gtrsim t^{-(1+\xi)/2}$ for small $t$.
+
+By the entry estimates for $M^{f_*}$ in
+Theorem~\ref{condsandthm}, some output entry
+$\langle e_j|S(X)|e_l\rangle$ in an eigenbasis of $C_t$
+has modulus bounded below and its two eigenvalues satisfy
+$d_j\asymp t$, $d_l\asymp t^2$. Indeed
+$f_*(t,t^2)=t^{(1+\xi)/2}$, so some entry of the corresponding
+column of $M^{f_*}$ is bounded away from zero. The decay in
+both eigenvalue ratios first gives comparability, and then
+the unweighted bound. All constants are uniform in $x,y$.
+
+Put
+\[
+ F_t=1_{[0,t^{1/2}]}(C_t),\qquad
+ L_t=1_{[0,t^{3/2}]}(C_t).
+\]
+For this fixed pair $F_t\to E_{xy}$ and $L_t\to E_y$.
+Indeed $C_t$ differs by $O(t)$ from $S(I-P_{xy})$.
+Also $C_t-t^2 S(P_y)$ has kernel $E_y$ and is at least
+$tS(I-P_y)$, so its nonzero eigenvalues are bounded below
+by a fixed positive multiple of $t$. In both cases the
+perturbation is smaller than the cutoff, and the cutoff is
+smaller than the positive spectral gap for small $t$.
+For example, the min--max principle gives the ranks and
+projecting the low eigenvector equations onto the positive
+spectral subspace gives convergence of the projections.
+
+The selected entry belongs to $F_t S(X)L_t$ for small $t$.
+Passing to the limit proves \eqref{petzG}. The spectral
+gaps used for convergence may depend on $x,y$, but the
+resulting lower bound does not.
+
+\paragraph{Recovering the faithful-base test.}
+Conversely let $\kappa>0$ be a lower bound in \eqref{petzG}.
+In an eigenbasis $v_i$ of a faithful $\sigma$ write
+$b_i$ for its eigenvalues. For $i\ne j$ put
+$x=v_i,y=v_j$ and choose unit vectors $e\in\operatorname{ran}E_{xy}$,
+$f\in\operatorname{ran}E_y$ attaining the norm in \eqref{petzG}.
+For every Kraus matrix $V$ we have
+$V^\dagger e\in\operatorname{span}(x,y)$ and
+$V^\dagger f\in\operatorname{span}(y)$. Cauchy--Schwarz over
+the Kraus terms gives $\langle f|S(P_y)|f\rangle\ge\kappa^2$,
+since $\langle e|S(P_x)|e\rangle\le1$.
+For any matrix $X$ set
+$Y=(S\sigma)^{-1/4}S(X)(S\sigma)^{-1/4}$.
+Testing at $f,f$ gives
+\[
+ \kappa^2 |X_{jj}|\le|\langle f|S(X)|f\rangle|
+ \le\|Y\|_2\langle f|S(\sigma)|f\rangle^{1/2}
+ \le b_j^{1/2}\|Y\|_2 .
+\]
+If $b_i\ge b_j$, testing at $e,f$ gives
+\[
+ \kappa |X_{ij}|\le |\langle e|S(X)|f\rangle|+|X_{jj}|
+             \lesssim (b_i b_j)^{1/4}\|Y\|_2 ,
+\]
+since $\langle e|S(\sigma)|e\rangle\le 2b_i$.
+Use $X^\dagger$ for the other orientation. Summing proves
+the weighted lower bound. The constants hereafter may
+depend on the channel and the fixed dimensions.
+
+\paragraph{A lifting consequence of (G).}
+Use a Kraus representation lifted from the original channel
+and stack the adjoints into
+$D e=\sum_k V_k^\dagger e\otimes|k\rangle$,
+with last space $B$. Then
+\[
+ S(X)=D^\dagger(X\otimes I_B)D .
+\]
+On the chosen output space $D$ is injective with bounded
+inverse on its range, since $D^\dagger D=S(I_H)$.
+Its range is invariant under every reference operator.
+In fact $D$ intertwines the action on the output reference
+with the same action on the input reference. Furthermore
+$e\in\operatorname{ran}E_F$ exactly when $De\in F\otimes B$.
+
+For any unit $\psi\in H$ and $v\in H$ with $\|v\|\le\sqrt r$
+there exist $c,d,b_0\in B$, all bounded in norm, with
+\begin{equation}\label{petzlift}
+ \begin{gathered}
+ \|b_0\|=1,\quad |\langle c|b_0\rangle|\gtrsim 1,\quad
+                       \langle d|b_0\rangle=0,\\
+ v\otimes c+\psi\otimes d\in\operatorname{ran}D,\qquad
+ \psi\otimes b_0\in\operatorname{ran}D .
+ \end{gathered}
+\end{equation}
+Indeed, write $v=\alpha\psi+\beta u$ with $u$ unit
+orthogonal to $\psi$. Apply \eqref{petzG} at $u,\psi$.
+The test vectors have images
+$u\otimes c+\psi\otimes d_0$ and $\psi\otimes b'$,
+with $\|c\|,\|d_0\|,\|b'\|\le\|D\|_\infty$
+and $|\langle c|b'\rangle|\ge\kappa$.
+Put $b_0=b'/\|b'\|$. For $\beta\ne0$, multiply the first
+image by $\beta$, write it as
+$v\otimes c+\psi\otimes(\beta d_0-\alpha c)$, and subtract
+the projection of its second term onto $\psi\otimes b_0$.
+This gives \eqref{petzlift} with the asserted bounds. For
+$v$ parallel to $\psi$, including $v=0$, retain $b_0$ and
+take $c=b_0$, $d=0$.
+
+\paragraph{Different positive matrices on the two sides.}
+For positive definite $M,N$ put
+\[
+ J(M,N;X)=\sum_{i,j}
+   \frac{|\langle x_i|X|y_j\rangle|^2}{a_i+b_j},
+ \qquad Mx_i=a_i x_i,\quad Ny_j=b_j y_j ,
+\]
+in orthonormal eigenbases. This is $J_{1/2}/2$ with these
+arguments. We claim that for any operator $Z$ on $R$,
+amplified by identity, and
+$X=MZ-(I-Z)N$,
+\begin{equation}\label{petzmixed}
+ J(M,N;X)\lesssim J(SM,SN;SX).
+\end{equation}
+We first take $Z,I-Z$ invertible. This restriction can be
+removed by perturbing $Z$ by a scalar and taking a limit.
+No constant will depend on either inverse.
+
+Write $\delta^2=J(SM,SN;SX)$. In particular for any output
+vectors $e,f$ we have
+\begin{equation}\label{petzcs}
+ |\langle e|S(X)|f\rangle|
+ \le\delta\left(\langle e|S(M)|e\rangle\|f\|^2+
+            \|e\|^2\langle f|S(N)|f\rangle\right)^{1/2}
+\end{equation}
+by weighted Cauchy--Schwarz. Fix a pair $x=x_i,y=y_j$
+with eigenvalues $a,b$. Denote their reference states by
+$P=\Tr_A |x\rangle\langle x|$, $Q=\Tr_A |y\rangle\langle y|$,
+and put $q=(\Tr P Q)^{1/2}$. For $0<\epsilon<1$ set
+\[
+ W=(P+\epsilon I_R)^{1/2},\qquad
+ L=\|W^{-1}Zy\|,\qquad E=\langle Zy|M|Zy\rangle .
+\]
+We have $\|W\|_\infty\le\sqrt2$ and
+$\|W^{-1}x\|^2=\Tr P(P+\epsilon I_R)^{-1}\le r$.
+
+Use \eqref{petzlift} with $v=W^{-1}x$ and
+$\psi=W^{-1}Zy/L$. Acting on the two images by the reference
+operators $W$ and $L Z^{-1}W$, respectively, gives test
+vectors with
+\[
+ De=x\otimes c+(Zy/L)\otimes d,\qquad Df=y\otimes b_0 .
+\]
+Since $\|Zy\|/L\le\sqrt2$, both vectors have bounded norm by
+the inverse bound on $D$. The term containing $d$ makes zero
+contribution to the matrix entry against $f$. The two diagonal
+energies in \eqref{petzcs} are $O(a+E/L^2)$ and $b$,
+respectively. Therefore
+\begin{equation}\label{petzfirst}
+ |\langle x|X|y\rangle|\lesssim
+               \delta\sqrt{a+b+E/L^2} .
+\end{equation}
+
+There is a second test with images $Zy\otimes b_0$ and
+$y\otimes b_0$, obtained by applying $Z$ to the latter.
+Its first vector has norm at most a constant times $\|Zy\|$.
+Write $B_0=E+b\|Zy\|^2$. By \eqref{petzcs} and the identity
+$Xy=(M+bI)Zy-by$,
+\begin{align*}
+ B_0&\le b|\langle Zy|y\rangle|+C\delta\sqrt{B_0}\\
+    &\le bL\sqrt{q^2+\epsilon}+C\delta\sqrt{B_0}.
+\end{align*}
+Indeed $\|Wy\|^2=q^2+\epsilon$.
+
+If $E/L^2\le 16(a+b)$, \eqref{petzfirst} already gives
+the desired bound $O(\delta\sqrt{a+b})$ on the entry.
+Otherwise $L\le\sqrt{B_0}/(4\sqrt{a+b})$. Substituting
+this in the last display and bounding $L$ once more gives
+\[
+ \|Zy\|\le\sqrt2 L
+ \le\frac{\sqrt2\,b}{16(a+b)}\sqrt{q^2+\epsilon}
+          +\frac{C'\delta}{\sqrt{a+b}} .
+\]
+Exchange $M,N$ and use $I-Z^\dagger$ in place of $Z$,
+replacing $X$ by $-X^\dagger$ and preserving $\delta$.
+Either we obtain the desired entry bound or we get this same
+estimate on $\|(I-Z^\dagger)x\|$ with $a$ in place of $b$.
+If both exceptional cases hold, use
+\[
+ q=\|P^{1/2}Q^{1/2}\|_2
+      \le \|Zy\|+\|(I-Z^\dagger)x\| .
+\]
+This follows by inserting $Z+(I-Z)$ between the square roots
+and using $\|P\|_\infty,\|Q\|_\infty\le1$. The sum of the
+two coefficients of $\sqrt{q^2+\epsilon}$ is $\sqrt2/16<1$.
+Absorbing the $q$ term bounds both norms by
+$O(\sqrt\epsilon+\delta/\sqrt{a+b})$. Hence in every case
+\[
+ |\langle x|X|y\rangle|
+ \le O\big((a+b)\sqrt\epsilon+\delta\sqrt{a+b}\big),
+\]
+using $|\langle x|X|y\rangle|\le
+a\|Zy\|+b\|(I-Z^\dagger)x\|$ in the exceptional case.
+Let $\epsilon\downarrow0$, square, divide by $a+b$ and sum
+over the fixed number of entries. This proves \eqref{petzmixed}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{petzconverse}]
+For faithful states take $M=\rho$, $N=t\sigma$ with $t>0$,
+solve $M_R Y+Y N_R=M_R$ on the reference, and put $Z=I-Y$.
+Then $X=M-MY-YN$. As in Theorem~\ref{petzpos} and
+\cite[Lemma~4]{Xie2}, completing
+the square gives
+\[
+ J(M,N;X)=J(M,N;M)-J(M_R,N_R;M_R).
+\]
+The output has the same reference states, and multiplication
+on either side by $Y$ commutes with the channel. Apply
+\eqref{petzmixed} and integrate with weight $t^{\alpha-2}$
+as in Theorem~\ref{qseq}. The comparison constant is
+independent of $t$. This gives, for some $0<e\le1$,
+\[
+ Q_\alpha^{\rm P}(\rho_S,\sigma_S)
+ \ge e Q_\alpha^{\rm P}(\rho,\sigma)
+        +(1-e)Q_\alpha^{\rm P}(\rho_R,\sigma_R).
+\]
+For singular inputs with support inclusion, mix both with
+the same vanishing amount of white noise. The resulting
+states satisfy $\rho_\epsilon\le C\sigma_\epsilon$ uniformly
+at all three locations. Since
+$\rho_\epsilon^\alpha\le\rho_\epsilon$, the contribution
+from a denominator eigenvalue $b$ tending to zero is at most
+$Cb^{2-\alpha}$. On the remaining spectral subspace continuity
+applies. Thus the comparison passes to the limit. Concavity
+of logarithm proves the conditional bound. Smaller reference
+sizes embed by zero padding. A conditional bound implies an
+ordinary one on the amplified channel, and an ordinary bound
+suffices for the Hessian argument of
+Theorem~\ref{condsandthm}. A conditional bound also applies
+to equal marginal pairs. This closes the implications.
+
+Finally \eqref{petzG} can be read using only $\operatorname{ran}D$.
+One maximizes $|\langle De|(X\otimes I)Df\rangle|$ for the
+two tests described above. The unit norm constraints on the
+test vectors may be imposed on their images under $D$ instead,
+at a cost of two fixed norm-equivalence factors. The image
+is the support of $D D^\dagger$, which in the indicated Kraus
+basis is the support of the transposed complementary Choi
+matrix tensored with $R$ (up to factor ordering). This proves
+the support assertion.
+\end{proof}
+
+\subsection{A classification when the complementary Choi matrix has nullity one}
+\label{onehole}
+
+The uniformity in \eqref{petzG} matters. A single missing
+direction gives examples where every pair passes the pointwise
+test and the infimum is still zero.
+
+\begin{cor}\label{holeclass}
+Suppose $\dim A=h\ge2$, $\dim B=m$ and the kernel of
+$G=J_{S^c}^{\mathsf T}$ is spanned by a unit vector $w$.
+If its Schmidt rank is less than $m$, all the expansion
+tests in Theorem~\ref{petzconverse} are positive with any
+reference. Otherwise $2\le m\le h$, and with reference bound
+$r$ these tests are positive exactly when
+\[
+             2r<m\quad\text{or}\quad 2r=m=h .
+\]
+In this latter full-Schmidt-rank setting, the equal-marginal
+and conditional coefficients at relative entropy, Petz order
+two and max-relative entropy are positive exactly when $r<m$.
+At $2r=m<h$ every pair in \eqref{petzG} has positive value.
+\end{cor}
+\begin{proof}
+In the first case $\mathcal L\ne0$, so use
+Theorems~\ref{expthm}, \ref{entropycoeff} and~\ref{renext}.
+In the second case $m=1$ is impossible since $\Tr_B G=I_A$.
+Write $w=\sum_{i=1}^m s_i|i,i\rangle$ in Schmidt bases with
+all $s_i>0$. For $v=\sum_{i=1}^h |i\rangle v_i\in A\otimes R$
+let $V:B\to R$ have columns $s_i v_i$, $1\le i\le m$.
+By the support description of Theorem~\ref{petzconverse},
+the test on orthogonal unit vectors $x,y$ is, up to fixed
+positive factors, the maximum of
+\[
+ |\langle c,b\rangle|\quad\text{subject to}\quad
+ Xc+Yd=0,\quad Yb=0,\quad
+ \|b\|\le1,\quad \|c\|^2+\|d\|^2\le1 .
+\]
+Here $X,Y$ are the respective column maps. These constraints
+express orthogonality of $x\otimes c+y\otimes d$ and of
+$y\otimes b$ to the missing direction in every reference
+slice. If $2r<m$ the two kernels have a common unit vector,
+so take $b=c$ that vector and $d=0$.
+
+At $2r=m$, this choice still works if either map has rank
+less than $r$. Otherwise let $u$ be a top left singular
+vector of $Y$. Some unit $b\in\ker Y$ satisfies
+$Xb\in\operatorname{span}(u)$, since $\dim\ker Y=r$.
+Take $c=b$ and solve $Yd=-Xb$ with
+$\|d\|\le\|X\|_\infty/\|Y\|_\infty$, then rescale $c,d$
+together. This gives pointwise positivity. If $h=m$,
+$\|Y\|_\infty\ge\min_i s_i/\sqrt r$, so the bound is uniform.
+
+If $r\ge m$ choose $Y$ injective. For $r<m$ put $k=m-r$.
+When $k<r$ choose $Y$ with first $r$ columns
+$e_1,\epsilon e_2,\ldots,\epsilon e_r$ in a reference
+basis and all other columns zero. Choose $X$ with first
+$r$ columns zero and remaining columns $e_2,\ldots,e_{k+1}$.
+These prescriptions give orthogonal $x,y$ with norms bounded
+above and below before normalization. The equation $Xc+Yd=0$
+then implies $\|P_{\ker Y}c\|=O(\epsilon)$.
+For $k=r$ and $h>m$ use instead the first $r$ columns
+$\epsilon e_1,\ldots,\epsilon e_r$ in $Y$ and the last
+$r$ columns $e_1,\ldots,e_r$ in $X$, all others zero.
+Give $y$ an extra unit component on the unused input coordinate
+$m+1$ before normalizing. The same estimate holds.
+Sending $\epsilon$ to zero proves vanishing in both cases.
+
+Finally $\min_{\dim F=r}\dim\mathcal L_F=(m-r)_+$ for
+$r\le h$, by contraction against $w$. When $\mathcal L_F$
+contains a unit $b$, the expectation of the support projection
+of $G$ on any unit product $a\otimes b$ is at least
+$1-\max_i s_i^2>0$. Multiplying by the least positive
+eigenvalue of $G$ gives a uniform lower bound for $C_F$.
+Apply Theorems~\ref{rprofile} and~\ref{finiteumegaki} and
+use stabilization for larger $r$.
+\end{proof}
+
+All full-Schmidt-rank dimension cases of this corollary occur. For example take
+$w$ maximally entangled on the first $m$ coordinates and
+$P$ their projection in $A$. Then
+\[
+ G=\frac m{m^2-1}(P\otimes I_B-|w\rangle\langle w|)
+                       +\frac1m(I_A-P)\otimes I_B
+\]
+is positive with $\Tr_B G=I_A$.
+
+\subsection{The output dimension needed to separate retention from recovery}
+\label{smallout}
+
+Belzig et al.\ \cite[Theorem~3.1]{Belzig} prove that for
+output dimension at most the input dimension, positive ordinary
+relative-entropy expansion forces a unitary channel. A larger
+output can carry an erasure flag. We now ask how large it
+must be for positive expansion when \emph{even probabilistic
+perfect recovery is impossible}. Write $d=\rank S(I_A)$ for
+the effective output dimension, and use a minimal complementary
+output $B$. The notation $\pi(S)$ below denotes the largest
+success probability of a completely positive trace-nonincreasing
+operation $\mathcal T$ with $\mathcal T S=\pi(S)\,{\rm id}_A$.
+
+\begin{thm}\label{minoutput}
+Suppose $\pi(S)=0$, $\dim A=h\ge2$ and $1\le r<h$.
+If either relative-entropy expansion coefficient in
+Theorem~\ref{finiteumegaki} is positive with memory bound $r$,
+then
+\[
+                        d\ge h(r+1)-1 .
+\]
+This is sharp for every such $h,r$. Equality requires
+$\dim B=r+1$ and a one-dimensional kernel of $G=J_{S^c}^{\mathsf T}$
+spanned by a vector of Schmidt rank $r+1$. The same minimum
+and equality description apply at Petz order two and
+max-relative entropy. For the open order ranges of
+Theorem~\ref{petzconverse}, positivity implies the strict
+bound $d\ge h(r+1)$ except when $h=2,r=1$.
+\end{thm}
+
+\begin{proof}
+Put $K=\operatorname{ran}G\subseteq A\otimes B$.
+Then $\dim K=d$ by the complementary realization or the
+Kraus stack $D$ for a trivial reference. Minimality means
+$K$ is contained in no $A\otimes B_0$ with $B_0$ a proper
+subspace of $B$. Write
+\[
+ L_x=\{b:x\otimes b\in K\},\qquad
+ L_F=\bigcap_{x\in F}L_x .
+\]
+All the positivity hypotheses imply $L_F\ne0$ whenever
+$\dim F=r$. For the open orders use $E_y\ne0$ in
+\eqref{petzG} with a vector $y$ of Schmidt support $F$
+and take its reference slices. For the other cases use
+Theorems~\ref{rprofile} and~\ref{finiteumegaki}.
+Conversely $L_A=0$ since $\beta(S)\le h^2\pi(S)$ by
+the Bell effect argument in Section~\ref{blockcomparison}.
+For $r=1$ the evaluation condition is a local linear
+dependence property in the sense of \cite{LLD}, applied
+to the operators $x\mapsto x\otimes b+K$ into the quotient.
+
+\paragraph{Counting the available directions.}
+For every $F$ of dimension $1\le j\le r$,
+$\dim L_F\ge r-j+1$. Otherwise one could extend $F$ by
+at most $r-j$ vectors, each strictly decreasing this
+dimension, until it vanished. Such a vector is available
+whenever $L_F\ne0$ since $L_A=0$. If every nonzero $x$ has
+$\dim L_x\ge r+1$, using a basis of $A$ gives $d\ge h(r+1)$.
+Otherwise let $\mathcal U$ be the nonempty open set where
+$\dim L_x=r$. This set is dense, since the rank of the
+evaluation map is maximal there and its minors are polynomials.
+
+\paragraph{At least two reference dimensions.}
+For $r\ge2$, any two of the $r$-planes $L_x$ on $\mathcal U$
+intersect in dimension at least $r-1$. Their common intersection
+is zero since $\mathcal U$ spans $A$. Take two distinct ones
+$P,Q$ and put $J=P\cap Q$, $B_0=P+Q$. Every other plane is
+contained in $B_0$ or contains $J$, by adding its intersections
+with $P,Q$. There is a plane not containing $J$, hence lying
+in $B_0$ and meeting $J$ in dimension $r-2$. Any plane
+containing $J$ but lying outside $B_0$ would meet that plane
+in dimension only $r-2$. Thus all lie in $B_0$.
+
+For $x\in A$ the maps $B_0\to(A\otimes B)/K$ given by
+$b\mapsto x\otimes b+K$ therefore have rank at most one,
+first on $\mathcal U$ and then everywhere. Their images
+lie in one line. Indeed if two nonzero maps have distinct
+image lines their defining linear functionals are proportional,
+since their sum has rank at most one. Comparing any third
+nonzero map with one of those two forces the same functional,
+contradicting $L_A=0$. Thus $K$ contains a hyperplane of
+$A\otimes B_0$, proving the bound. Equality gives $B=B_0$
+by minimality.
+
+\paragraph{One reference dimension.}
+For $r=1$, choose linear functionals on $B$ defining
+$P:B\to\C^2$ such that $P L_x$ takes at least two distinct
+line values on $\mathcal U$. This is possible since the
+$L_x$ have zero common intersection. Locally on $\mathcal U$
+a generating vector of $L_x$ varies continuously by solving
+a fixed full-rank minor. A linear equation on
+$(I_A\otimes P)K$ is given by two linear forms $a,b$ on
+$A$ with
+\[
+    a(x)u+b(x)v=0\qquad ((u,v)\in P L_x).
+\]
+In a nonzero equation these forms are independent.
+Otherwise $P L_x$ lies in one fixed line on a dense set,
+then throughout $\mathcal U$ by continuity. Any two equations
+give a determinant vanishing on a nonempty open set and
+thus identically. Since independent linear forms are coprime,
+the two equations are proportional. This proves
+$d\ge 2h-1$.
+
+At equality the projection on $K$ is injective with image a
+hyperplane. For the defining forms $a,b$ above take the
+inverse image $T(x)$ in $K$ of
+$x\otimes(b(x),-a(x))$. It is a homogeneous quadratic map.
+On a nonempty open set it belongs to $x\otimes B$, so this
+holds everywhere by polynomial identities. Thus
+$T(x)=x\otimes Lx$ for a linear map $L:A\to B$. Indeed
+the component identities $x_i T_j=x_j T_i$ give divisibility
+of $T_i$ by $x_i$ and a common linear quotient.
+The map $L$ vanishes on $\ker a\cap\ker b$ by injectivity
+of the projection, so has rank at most two. The $T(x)$ span
+$K$ since any equation on their projected span is proportional
+to the defining one by the same polynomial argument.
+Thus $B$ has dimension two by minimality and $L_A=0$.
+
+In both equality cases the missing direction must have
+full Schmidt rank on $B$, again since $L_A=0$. The examples
+after Corollary~\ref{holeclass} with $m=r+1$ attain this
+dimension and have $\pi(S)=0$, by $\pi(S)\le\beta(S)$ and
+$\mathcal L=0$. That corollary gives positivity at the
+three specified orders and rules it out in the open ranges
+at equality except for $h=2,r=1$.
+\end{proof}
+
+\paragraph{A consequence of the endpoint distinction.}
+For a channel $S$ take $N=S^c$. In the notation of
+\cite[Eqs.~(6)--(8)]{Xie2}, the largest output slice for $J_N$
+is the conjugate of $\mathcal L$, so the operator called $C$
+here equals $N^*(\overline{P_{\mathcal L}})$. Consequently
+\cite[Theorem~3]{Xie2} has the following interpretation.
+Complete Umegaki contraction for $N$ admits a maximizing sequence
+with input divergence bounded away from zero exactly when
+the Petz order-two and Umegaki expansion coefficients of $S$
+agree. Indeed the two quantities compared there are
+$1-\lambda_{\min}(C)$ and $1-\beta(S)$. This interpretation
+uses the cited nonvanishing theorem. The endpoint proofs do
+not depend on it.
+
+\section{Exact thresholds for classical and quantum blocks}\label{blockcomparison}
 The number $48/55$ has an explanation. The same calculation
 has a sharp form for a collection of quantum registers of
 possibly different sizes, with a classical label saying which
@@ -658,10 +3195,10 @@ $U_e$ are as follows.
 \end{array}
 \]
 The third row is equivalent to testing memories of dimension at
-most $2D-2$. Whenever it holds and $(2D-5)a\le1$, we also have
-$V_a^c\succeq U_e^c$, so all comparisons of
-Theorem~\ref{qseq} hold on every tensor power. This extra
-hypothesis is automatic for $D\le4$.
+most $2D-2$. The reverse comparison
+$V_a^c\succeq U_e^c$ holds exactly for $e\le (1+a)g/(g+a)$.
+Consequently all comparisons of Theorem~\ref{qseq} hold on
+every tensor power when the third row holds.
 For unrestricted joint channel simulation, at every length
 and every $e$,
 \[
@@ -783,53 +3320,34 @@ the possibly varying $f$. As $\epsilon\downarrow0$ this gives
 $e\le1-a-2a^2 B/(g+2a)=e_*$.
 
 \emph{The environment.}
-Put $r=1-e$, $k=(D-1)a$, $L_0=1-(D-2)a$. Normalizing the
-Choi matrix as above gives $I+H$ with eigenvalues $1+a,1-k$.
-It is real in the chosen bases and commutes with $I\otimes\sigma$.
-The complement therefore has the form
+The single-block expansion is the Datta--Holevo filter
+benchmark recorded in \cite{TTrecord}. We include the calculation
+for arbitrary block sizes. The complement of $U_e$ transmits the input with probability
+$e$ and reports the block label otherwise. Indeed one can
+copy the label on survival and keep the full input on erasure,
+with orthogonal environment flags. By Theorem~\ref{expthm}
+the reverse comparison is exactly
 \[
-  Z\longmapsto (I+H)^{1/2}(Z\otimes\sigma)(I+H)^{1/2}
+ V_a^c\succeq U_e^c \quad\Longleftrightarrow\quad
+ e\le\beta(V_a^c)=\frac{(1+a)g}{g+a}.
 \]
-by the isometry of Lemma~\ref{elemcomp}. The partial expectation
-against $\sigma$ of $H$ is zero. On erasure the complement of
-$U_e$ retains the entire input, and on survival it retains only
-the block label. This follows by copying the label to the
-environment and putting the erasure branch in an orthogonal
-environment summand. Thus a joint effect pulls back to
-$M=eP+rF$ where $F=\bigoplus_b I_{d_b}\otimes f_b$ on input
-and memory. As before reduce to projections and inflate by
-identities. Then $[F,H]=0$.
-
-For a real $c$ set
+To see the last equality, set $N=V_a$ and suppose first $g>0$.
+With $\Pi=\sum_b |\Omega_b\rangle\langle\Omega_b|/d_b$,
 \[
- C=M+FHF+c(P-F)H(I-2F)(P-F).
+ G=(I\otimes\sigma)[(1+a)(I-\Pi)+g\Pi],\qquad
+ G^{-1}=(I\otimes\sigma^{-1})[u(I-\Pi)+v\Pi],
+ \quad u=(1+a)^{-1},\quad v=g^{-1}.
 \]
-Its partial expectation is $M$ and replacing $P,F$ by their
-complements sends $C$ to $I+H-C$. For $x$ put
-$y=(I-F)Px$, $z=FPx$ and $w=Fx$. Expansion gives
-\[
- \langle x,Cx\rangle=e\|y\|^2+c\langle y,Hy\rangle+
- \left\langle\binom zw,
- \begin{pmatrix}eI-cH&cH\\ cH&rI+(1-c)H\end{pmatrix}
- \binom zw\right\rangle .
-\]
-At an eigenvalue $u$ the determinant is $er+(e-c)u-cu^2$.
-In particular $c=e$ works for any such perturbation when
-$r\ge\|H\|_\infty^2$. For the stated range use instead
-$c=e/\max\{L_0,k\}$. Assume $a,e>0$, so $k<1$.
-We have $e\ge ck$, and $e-ca>0$ since $L_0=g+a>a$.
-
-When $L_0\ge k$ both determinants equal $e(r-ka/L_0)$,
-nonnegative since $r\ge1-e_*=a(1+k)/(g+2a)$ and
-$(1+k)L_0-k(g+2a)=(1+a)g$. When $L_0\le k$, the determinants
-at $a,-k$ are respectively $e(r-aL_0/k)$ and $e(r+1-2k)$.
-The first is nonnegative since $r\ge a$, and the second
-since $(2D-5)a\le1$ gives $e_*\le2g$. Thus
-$0\le C\le I+H$ by complementation. Conjugate by
-$(I+H)^{-1/2}$ to obtain the required effect. For $a=0$
-or $e=0$ a channel simulation already gives both comparisons.
-No necessity for the extra hypothesis on the reverse order
-is claimed.
+Put $\tau=u+(v-u)/D=(g+a)/[(1+a)g]$. At $\rho=\sigma$
+in \eqref{expinverse} we get $K_\sigma=\tau\sigma^{-1}$.
+For the matching lower bound in \eqref{expSDP} take
+$Z=\sigma/\tau$ and $Q=(I\otimes Z)G^{-1}(I\otimes Z)$.
+Indeed $\Tr_B[(I\otimes\sigma)\Pi]=I/D$ and the same identity
+holds with the factors interchanged, so $\Tr_B Q=I/\tau$.
+At $g=0$ the support condition for $\omega$ in the preceding
+divergence formula forces $(I\otimes\omega)\Omega_b=0$
+for every $b$, impossible for a state. Finally
+$e_*\le (1+a)g/(g+a)$ throughout.
 
 \emph{The exact distance.}
 Put $W=(D\mathcal R_\sigma-\mathcal E)/(D-1)$, a channel
@@ -860,6 +3378,31 @@ gives the reverse bound, including $p=0$. In particular no
 channel can simulate exactly when $e>g$.
 \end{proof}
 
+\paragraph{A sharp distinction from heralded recovery.}
+We record the comparison and sharpness in \cite{TTrecord}
+to distinguish the two tasks. Let $\pi(S)$ be the largest $p$ such that a trace-nonincreasing
+completely positive decoder $R$ satisfies $R S=p\,{\rm id}$.
+Equivalently, one channel after $S$ can transmit perfectly
+with probability $p$ and report a failure flag otherwise.
+Then for input dimension $h\ge2$,
+\[
+       \pi(S)\le \beta(S)\le h^2\pi(S).
+\]
+The lower bound follows by simulating each binary test with this
+channel. For the upper bound put $\Phi$ equal to the normalized
+maximally entangled projector on $A\otimes A$. Pull back the
+test accepting $\Phi$ on successful transmission and never
+accepting on failure. The resulting effect $Q$ satisfies
+$(S^*\otimes{\rm id})(Q)=\beta(S)\Phi$. Give $R$ the Choi
+matrix $Q^{\mathsf T}/h$. It is trace-nonincreasing by
+$Q\le I$. By the composition rule for Choi matrices,
+$J_{RS}=\beta(S)\Phi/h$, giving the bound.
+The factor $h^2$ is optimal. In the single-block example
+$S=V_a^c$ of Theorem~\ref{paramlimit} with $D=h^2$,
+complementary channels reverse exact post-processing, so
+$\pi(S)=g$. Thus $\beta(S)/\pi(S)=(1+a)/(g+a)$ for $g>0$,
+which tends to $h^2$ as $g\downarrow0$.
+
 \paragraph{Sizes of the gaps.}
 With blocks of sizes $2,1$ and $a=1/10$, the three limits on
 $e$ are $3/5$, $4/5$ and $33/40$. Thus all three requirements
@@ -876,8 +3419,7 @@ Across all these block models it is attained at $D=5$.
 To see this, put $s=\sqrt{D-1}$. The sign of the derivative
 in $s$ is the sign of $1+2s^2+2\sqrt2\,s-s^4$, negative
 and decreasing for $s\ge2$. Direct comparison at $D=3,4,5$
-finishes the check. The maximizing parameter at $D=5$ also
-satisfies the sufficient condition for the reverse comparison.
+finishes the check.
 
 For classical blocks, choose a uniform message from the $D$
 letters and transmit a uniform letter different from it.
@@ -1462,7 +4004,6 @@ propagator would pull back the three-outcome measurement,
 which is impossible.
 \end{proof}
 
-
 \paragraph{All starting overlaps.}
 The same construction works for any $0<a<1$, with the same
 fixed ensemble. More generally take $1/2\le h<1$ and
@@ -1498,6 +4039,373 @@ Use the feasible $x=B/A,\ z=1$ for the lower bound and the
 completed square for the upper bound. Thus if $C_2>C_1$,
 every $h$ strictly between $C_1/(2C_2-C_1)$ and one detects
 a failure, without any memory.
+
+\subsection{A three-level separation that also passes the divergence tests}
+\label{crossed}
+
+For the two label inputs the root fidelity on the pure path
+is $1-(1-a^2)/(1+c)$, decreasing as $c$ falls. Randomizing the input
+lets us remove this limitation without increasing the system
+dimension or adding a memory to the three-message test.
+
+\begin{thm}\label{crossedthm}
+There is a smooth three-level evolution starting at identity
+that satisfies \eqref{binary} and both conclusions of
+Theorem~\ref{qseq}, also on every tensor power with arbitrary
+idle systems. On its last moving segment, one fixed three-message
+experiment with orthogonal pure inputs and a fixed projective
+measurement, with no idle system, has strictly increasing optimal
+success. No positive trace-preserving propagator can connect
+any two distinct times there. The path has a smooth unitary
+realization with a nine-dimensional environment in a fixed
+pure initial state.
+\end{thm}
+
+\paragraph{The device.}
+Before $E(r,c)$ flip its input label with probability
+$(1-\delta)/2$. On quantum inputs first measure in the
+two-dimensional label basis. On survival the two resulting
+states in the $+,-$ coordinates above are
+\[
+  \rho_\pm(c)=
+  \begin{pmatrix}A&\pm\delta\sqrt{AB}\\
+                  \pm\delta\sqrt{AB}&B\end{pmatrix},
+  \qquad A=(1+c)/2,\quad B=(1-c)/2 .
+\]
+They are strictly positive in their common plane for
+$0<\delta<1$ and $0\le c<1$. Set
+\[
+  k=(1-\delta^2)^{-1/2},\qquad
+  m=k(2-k),\qquad
+  r(c)=\exp\left(-\int_c^a \frac{2ku}{1-mu^2}\,du\right).
+\]
+Choose any $0<a\le1/k$ and decrease $c$ from $a$ to $0$.
+The complete binary order follows from Theorem~\ref{fourorders}
+before the common randomization. Indeed $r(c)$ and
+$r(c)(1-c^2)$ are increasing in $c$ since
+$k(1-c^2)-(1-mc^2)=(k-1)(1-kc^2)\ge0$.
+
+\paragraph{Why the complement works.}
+On the input label space let $Z=\operatorname{diag}(1,-1)$,
+$D_1=\sqrt{I+\delta Z}$ and $D_2=\sqrt{I-\delta Z}$, inflating
+by any memory. For a Hermitian input $H$ a complement has output
+\[
+ (1-r)H\ \oplus\ (r/2)B_c,\qquad
+ B_c=D(K_c\otimes H)D,\quad
+ K_c=\begin{pmatrix}1&c\\ c&1\end{pmatrix},\quad
+ D=\operatorname{diag}(D_1,D_2).
+\]
+Indeed the isometry on survival keeps the original label $i$
+in the environment and coherently appends the two possibilities
+$|u_j(c)\rangle|j\rangle$ with amplitudes $(D_j)_{ii}/\sqrt2$.
+The orthogonal erasure branch transfers the original label space
+to a disjoint environment summand. Set
+\[
+ W_c=D(K_c\otimes |H|)D,\qquad
+ g(c)=\|H\|_1-\tfrac12\|B_c\|_1 .
+\]
+We prove the following relative estimate independent of $H$
+and memory size. For invertible $H$ and $0<c\le1/k$,
+\begin{equation}\label{crosseddeficit}
+             0\le -g'(c)\le\frac{2kc}{1-mc^2}g(c).
+\end{equation}
+
+Write $U=\operatorname{sign}B_c$, $N=|B_c|$.
+For any positive $T$ commuting with $U$ we have
+\begin{equation}\label{crossedbound}
+  \Tr T W_c\le k\Tr T N .
+\end{equation}
+To see this, let $\kappa=\sqrt{(1+\delta)/(1-\delta)}$.
+The square of $W_c$ is at most
+$(1+\delta)D(K_c^2\otimes H^2)D$, while the square of $N$
+is at least $(1-\delta)D(K_c^2\otimes H^2)D$.
+Taking operator square roots gives $W_c\le\kappa N$.
+Also $W_c B_c^{-1} W_c=B_c$, so for
+$C=N^{-1/2}W_cN^{-1/2}$ one has $UCU=C^{-1}$.
+Its spectrum is contained in $[1/\kappa,\kappa]$ and hence
+$(C+UCU)/2\le(\kappa+\kappa^{-1})I/2=kI$.
+Conjugate by $N^{1/2}$ and trace against $T$ to obtain
+\eqref{crossedbound}.
+
+Decompose $U=U_d+J$ into its diagonal and off-diagonal blocks
+in the splitting of $K_c$. Then $JU_d+U_dJ=0$ and $J^2$
+commutes with $U$. Put $h=-g'(c)=\Tr U B'_c/2$. We have
+\[
+  2ch=\Tr J B_c
+     =\Re\Tr J(U_d+J)N=\Tr J^2 N .
+\]
+In particular $h\ge0$. For $F=\operatorname{sign}H$, introduce
+the error matrix
+\[
+ L=(UD-D(I\otimes F))(I\otimes |H|^{1/2})=L_d+L_o,
+\]
+again in diagonal and off-diagonal blocks. For every $v$,
+\[
+ \Tr (K_v\otimes I)L^\dagger L
+             =4\|H\|_1-2\Tr U B_v .
+\]
+This follows by expansion using $U^2=I$, $F^2=I$ and
+$D_1^2+D_2^2=2I$. Comparing the constant and linear terms
+in $v$ gives
+\[
+ \|L_d\|_2^2+\|L_o\|_2^2=4(g(c)+ch),\qquad
+ 2h\le\|L_d\|_2\|L_o\|_2.
+\]
+The second assertion uses Cauchy--Schwarz with the block swap
+$K'_v\otimes I$ and Hilbert--Schmidt norms. Furthermore
+\[
+ y:=\|L_o\|_2^2=\Tr J^2 W_c\le k\Tr J^2 N=2kch .
+\]
+Here $J^2$ is block diagonal, so the off-diagonal blocks of
+$W_c$ drop out. Since $h\le g(c)+ch$ and $kc\le1$, we have
+$y\le 2kch\le 2(g(c)+ch)$. The quadratic
+$y(4(g(c)+ch)-y)$ is increasing on this range. Consequently
+\[
+ 4h^2\le 2kch\big(4(g(c)+ch)-2kch\big).
+\]
+This proves \eqref{crosseddeficit}, including $h=0$.
+
+It follows that $r(c)g(c)$ is nondecreasing in $c$.
+Continuity extends this assertion to $c=0$ and singular $H$.
+The complementary trace norm is $\|H\|_1-r(c)g(c)$.
+This establishes the reverse comparison as $c$ decreases,
+for every joint Hermitian input.
+
+\begin{proof}[Proof of Theorem~\ref{crossedthm}]
+Measure the basis $1,2,*$, preserving the first two labels and
+sending the third to their fair mixture. Call this idempotent
+channel $D_0$. Interpolate from identity to $D_0$ as in
+Theorem~\ref{puredyn}. Increase the label flip probability from
+zero to $1/5$ while preparing the two orthogonal labels. This
+stage is CP divisible since successive binary symmetric channels
+multiply their biases. Increase $c$ from zero to $a$ on
+the pure signals following this fixed flip, without erasure.
+As before, an overlap increase is a channel. Now run the segment
+just constructed and freeze the endpoint, using flat smooth
+clocks at all joins. Take
+\[
+ \delta=3/5,\quad k=5/4,\quad a=5/13,\qquad
+ r(c)=\left(\frac{1-15a^2/16}{1-15c^2/16}\right)^{4/3}.
+\]
+Both comparisons persist through the common preprocessing $D_0$,
+including its environment as an idle system for the reverse
+comparison. Theorem~\ref{qseq} gives the divergence statement.
+
+Send the three basis states $1,2,*$ with priors
+$(p,p,q)=(5,5,7)/17$. The third signal becomes the fair
+mixture under $D_0$. Guess it on erasure,
+and measure in the original label basis on survival. Indeed
+the optimization in Theorem~\ref{puredyn} now maximizes
+$-b(Ax+Bz)+2\delta\sqrt{ABxz}$ with $b=q/p-1=2\delta/3$.
+Both tangent derivatives at $(1,1)$ are nonnegative since
+$B/A\ge4/9$. Hence the indicated fixed decoder
+is optimal with success
+\[
+ S(c)=q+p\delta r(c)(\sqrt{1-c^2}-2/3).
+\]
+With $s=\sqrt{1-c^2}$ its derivative is
+\[
+ S'(c)=\frac{p\delta r(c)c}{48s(1-15c^2/16)}
+         (75s^2-80s-3)<0\qquad (0<c\le a).
+\]
+Thus every later time in the moving segment gives a strict
+increase, excluding even positive trace-preserving propagation.
+The total increase is
+$[(2329/2704)^{4/3}-10/13]/17$,
+about $0.296$ percentage points.
+
+For the unitary realization write $\sigma_i(t)$ for the output
+on each basis input after the initial interpolation. A common
+isometry into system and environment is
+\[
+ V(t)|i\rangle=\sum_{j=1}^3
+        \sqrt{\sigma_i(t)}\,|j\rangle\otimes|i,j\rangle .
+\]
+Here the index $3$ denotes $*$. This implements the required
+measurement and preparation upon tracing out the environment.
+At the initial interpolation endpoint the environment vector
+$|3,3\rangle$ is unused. Thus for interpolation parameter $u$
+we can take
+\[
+ \sqrt{1-u}\,(I\otimes|3,3\rangle)+\sqrt u\,V_{\rm end},
+\]
+where $V_{\rm end}$ is the above isometry at $D_0$. With the
+flat clocks of Theorem~\ref{qutritthm} this joined isometry is
+smooth. The only square roots at a vanishing probability
+occur at the endpoints of the interpolation, the introduction
+of flips and the introduction of erasure. Each is the square
+root of a flat exponential clock times a smooth positive
+factor, or identically zero. The surviving plane is positive
+definite once the flip has been introduced. The skew-Hermitian
+matrix
+\[
+  G=\dot V V^\dagger-V\dot V^\dagger
+       -V(V^\dagger\dot V)V^\dagger
+\]
+satisfies $GV=\dot V$. Solving $\dot U=GU$ from identity
+therefore realizes the entire path with smooth bounded
+time-dependent Hamiltonian $iG$. Nine is minimal for this
+particular path with a pure initial environment. Inside
+the last segment the Choi matrix is the direct sum of the
+three positive definite $\sigma_i(t)$ and so has rank nine.
+\end{proof}
+
+\paragraph{A regularity boundary.}
+No counterexample starting at identity can be real analytic
+in time, even if one asks only for \eqref{binary} and failure
+of CP divisibility. Indeed \eqref{binary} gives increasing
+kernels, so a first singular time would force the determinant
+of the channel to vanish thereafter and hence identically.
+For invertible maps the trace-preserving propagator
+$\Lambda_t\Lambda_s^{-1}$ is completely positive, since
+\eqref{binary} gives trace-norm contraction on all Hermitian
+matrices at every amplification, and trace equals trace norm
+only for positive semidefinite Hermitian matrices. This
+excludes in particular a fixed finite environment with a
+time-independent Hamiltonian.
+
+\paragraph{The whole parameter range.}
+For every $0<\delta<1$ and $0<a\le 1/k$ the same conclusion
+holds with a fixed ensemble, allowing the optimal measurement
+to depend on $c$. Indeed take $b/\delta=\ell=1-1/(2k)$ and
+normalize the priors. For $B/A\ge\ell^2$ the same derivative
+has the sign of
+\[
+ k^2s^2-2k\ell s-(k-1)^2=(s-1)(k^2s+(k-1)^2).
+\]
+For $B/A<\ell^2$ the completed square in Theorem~\ref{puredyn}
+gives excess $p\delta(\ell^{-1}-\ell)r(c)(1-c)/2$.
+This too is strictly decreasing in $c$ since
+$1-mc^2-2kc(1-c)=(1-kc)^2$. The derivative can
+vanish at the endpoint $kc=1$ without affecting strict
+monotonicity. Hence every
+starting overlap below one is possible by choosing the flip
+probability appropriately.
+
+\paragraph{Scope.}
+The final segment is entanglement breaking and has
+two-dimensional linear image. Its Choi matrices can even
+be made positive definite from the outset of this segment
+by first adding a fixed erasure probability $1-\eta$ with
+$0<\eta<1$ and then using survival $\eta r(c)$. This multiplies
+the excess over $q$ by $\eta$ and preserves both comparisons.
+One cannot use three equal priors in an ordinary guessing
+test for this segment. Every output lies on the line segment
+between the first two outputs. For any equally likely finite
+list, the two extreme states alone suffice, since each
+intermediate effect can be split between the extreme labels
+with the same convex coefficients as its state. The mixing coefficients are fixed throughout the segment
+because the label probabilities at $D_0$ are fixed. The resulting
+value is thus a fixed multiple of binary guessing success.
+
+\paragraph{Why preserving the old binary threshold is insufficient.}
+For the Pauli input $H=X$ the two off-diagonal blocks of
+$B_c/2$ in input-label order are adjoints, one equal to
+\[
+ P_c=\tfrac12
+  \begin{pmatrix}k^{-1}&c(1+\delta)\\ c(1-\delta)&k^{-1}\end{pmatrix}.
+\]
+Thus $\|P_c\|_1^2=\Tr P_cP_c^\dagger+2\det P_c
+=1-\delta^2(1-c^2)$. Consequently $g(c)=2(1-\|P_c\|_1)$ and
+\[
+ -\frac{g'(c)}{g(c)}
+   =\frac{c}{1-c^2}\left(1+
+     \frac{1}{\sqrt{1-\delta^2(1-c^2)}}\right)
+   >\frac{2c}{1-c^2}\qquad(0<c<1).
+\]
+Using $r(c)(1-c^2)$ constant would fail the reverse comparison.
+It would also make the root fidelity of the two label outputs,
+$1-r(c)g(c)/2$, strictly decrease as $c$ falls. The bound
+\eqref{crosseddeficit} is sufficient, with no claim of sharpness.
+
+\subsection{Uniform messages and the size of the memory}\label{unif}
+For the same three-level evolution, one idle qubit is necessary
+and sufficient for a revival of optimal guessing with uniform
+messages. There is also a version without idle systems on
+four levels.
+
+\begin{cor}\label{uniformguess}
+For the last segment of Theorem~\ref{crossedthm} no uniformly
+distributed finite list of states of the three-level system
+alone has increasing optimal success. With a single idle qubit,
+three equally likely orthogonal pure inputs have strictly
+increasing optimal success throughout a nontrivial final interval.
+On four levels there is a smooth evolution from identity
+satisfying the same binary and divergence comparisons, with
+strictly increasing optimal success for three equally likely
+basis inputs, no idle system and a fixed projective decoder
+on the entire last moving segment.
+\end{cor}
+
+\begin{proof}
+The first assertion is the line-segment observation above.
+For the second, use the three orthogonal vectors
+\[
+ \sqrt{p_1}|1,0\rangle+\sqrt{1-p_1}|*,1\rangle,\qquad
+ \sqrt{p_2}|2,0\rangle+\sqrt{1-p_2}|1,1\rangle,\qquad
+ |*,0\rangle,\qquad (p_1,p_2)=(16/25,4/5).
+\]
+The preprocessing $D_0$ removes the cross terms, so the idle
+qubit is a classical flag at every time of interest. In the
+flag-one branch always guess the first input. Indeed its
+weight $9/25$ times the average output dominates $1/5$ times
+the first label output. On survival this follows by conjugating
+the matrices by $\operatorname{diag}(A^{-1/2},B^{-1/2})$ and
+using $1+\delta=8/5$. On erasure it is immediate.
+
+In the flag-zero branch guess the third input on erasure.
+On survival the three unnormalized alternatives, suppressing
+the uniform prior and survival factor, are
+$M=p_1\rho_+(c)$, $N=p_2\rho_-(c)$ and
+$D=\operatorname{diag}(A,B)$. The optimal upper bound
+$Y=(M+N+|M-N|)/2$ for the two-label test also dominates $D$
+for all sufficiently small $c$. Indeed at zero its eigenvalues
+are $4p_1/5,4p_2/5$, both strictly larger than $1/2$.
+Thus the binary Helstrom measurement is optimal on survival
+even with all three labels, since $\Tr Y$ bounds every such
+measurement. Put $z=c^2$, $b=p_1+p_2$ and $a_0=p_2-p_1$.
+Diagonalizing $M-N$, which has negative determinant near zero,
+gives
+\[
+ f(z)=\Tr Y=\tfrac12\left(b+
+ \sqrt{\delta^2 b^2(1-z)+a_0^2 z}\right).
+\]
+The total success is $(1-p_1+1+r(c)(f(z)-1))/3$. Since
+\[
+ \left.\frac{d}{dz}\big[r(\sqrt z)(f(z)-1)\big]\right|_{z=0}
+             =-\frac{251}{13500}\,r(0)<0 ,
+\]
+the optimum increases as $c$ falls to zero. The measurement
+at zero in particular beats every sufficiently close earlier
+optimum. If mixed inputs are allowed, dephasing the flag at
+preparation leaves this whole calculation unchanged.
+
+For the four-level version first pinch the original three
+levels from the extra level by interpolation with identity.
+Then independently transfer the first and second basis
+populations to the extra level with probability $2/7$ each.
+More precisely, increase this probability continuously from
+zero, using one diagonal no-transfer Kraus operator with
+entries $(\sqrt{1-t},\sqrt{1-t},1,1)$ and two transfer
+operators $\sqrt t\,|4\rangle\langle i|$ for $i=1,2$.
+This stage is CP divisible by multiplication of survival
+probabilities. Now apply the original path on the three-level
+block, preserving the extra level. Use flat clocks at all
+joins. The block action can be taken to delete cross terms
+since the initial pinching has already done so. Use separate
+orthogonal output and environment sectors for the two blocks.
+The ordinary and complementary trace norms are then sums
+of block norms. Both comparisons follow from those of
+the original path, including after the common initial
+operations.
+
+On the first three basis inputs with uniform priors, the
+surviving block has the original priors $(5,5,7)/17$ and total
+weight $17/21$. On the extra level the first two alternatives
+tie. Assign that level to the first outcome. Optimal success
+is $2/21+(17/21)S(c)$, with the same fixed projective
+measurement on the original block.
+\end{proof}
 
 \subsection{The largest undetected increase in an ordinary guessing game}
 Here the hypothesis tests allow arbitrarily large memories, but
@@ -1812,9 +4720,8 @@ different order of composition in the Heisenberg picture
 
 Ko{\l}ody\'nski, Rana and Streltsov \cite{KRS} give a
 tripartite negativity test for invertible evolutions and qubits.
-Both qutrit paths above rule out its general extension with
+All three qutrit paths above rule out its general extension with
 negativity. This leaves room for other entanglement measures.
-
 
 \section{A classical example with four outputs}\label{negative}
 We give two classical channels for which every binary test,
@@ -2030,55 +4937,94 @@ Separation proves the claim. This is the binary-experiment
 part of classical comparison expressed in column coordinates.
 \end{proof}
 
+\paragraph{Checks and scope.}
+The diagnostic scripts verify finite operator identities,
+the three-message decoder, the product and memory examples
+and selected binomial distances. In particular the
+three-message improvement of about $0.296$ percentage points
+in Theorem~\ref{crossedthm} is distinct from the optimized
+two-signal comparison in Theorem~\ref{bestgain}. Neither
+quantity is the many-copy channel simulation error.
 
+\paragraph{Authorship and verification.}
+Willy Nilsson used ChatGPT and Codex, including multiple AI
+agents, for conjectures, derivations, adversarial checks,
+literature searches, drafting and computer calculations.
+The proofs here are written arguments. The accompanying
+programs check selected finite examples and identities.
+They do not certify the universal statements. This draft carries
+no claim of priority or independent human peer review.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}
-\bibitem{BD} F. Buscemi and N. Datta,
-\emph{Equivalence between divisibility and monotonic decrease of information in classical and quantum stochastic processes},
-\href{https://arxiv.org/abs/1408.7062}{arXiv:1408.7062}.
 \bibitem{Bagan} E. Bagan, R. Mu\~noz-Tapia, G. A. Olivares-Renter\'ia and J. A. Bergou,
 \emph{Optimal discrimination of quantum states with a fixed rate of inconclusive outcomes},
 \href{https://arxiv.org/abs/1206.4145}{arXiv:1206.4145}.
-\bibitem{Hir} C. Hirche,
-\emph{Quantum estimation, channel orders, and private capacity},
-\href{https://arxiv.org/abs/2610.03706}{arXiv:2610.03706}.
-\bibitem{HMPB} F. Hiai, M. Mosonyi, D. Petz and C. B\'eny,
-\emph{Quantum $f$-divergences and error correction},
-\href{https://arxiv.org/abs/1008.2529}{arXiv:1008.2529}.
-\bibitem{MH} M. Mosonyi and F. Hiai, \emph{Test-measured R\'enyi divergences},
-\href{https://arxiv.org/abs/2201.05477}{arXiv:2201.05477}.
-\bibitem{MO} M. Mosonyi and T. Ogawa,
-\emph{Quantum hypothesis testing and the operational interpretation of the quantum R\'enyi relative entropies},
-\href{https://arxiv.org/abs/1309.3228}{arXiv:1309.3228}.
+\bibitem{Belzig} P. Belzig, L. Gao, G. Smith and P. Wu,
+\emph{Reverse-type data processing inequality},
+\href{https://arxiv.org/abs/2411.19890}{arXiv:2411.19890}.
 \bibitem{BR} N. Bertschinger and J. Rauh,
 \emph{The Blackwell relation defines no lattice},
 \href{https://arxiv.org/abs/1401.3146}{arXiv:1401.3146}.
-\bibitem{CB} A. Chefles and S. M. Barnett,
-\emph{Quantum state separation, unambiguous discrimination and exact cloning},
-\href{https://arxiv.org/abs/quant-ph/9808018}{arXiv:quant-ph/9808018}.
+\bibitem{BD} F. Buscemi and N. Datta,
+\emph{Equivalence between divisibility and monotonic decrease of information in classical and quantum stochastic processes},
+\href{https://arxiv.org/abs/1408.7062}{arXiv:1408.7062}.
 \bibitem{CC} S. Chakraborty and D. Chru\'sci\'nski,
 \emph{Information flow versus divisibility for qubit evolution},
 \href{https://arxiv.org/abs/1901.03476}{arXiv:1901.03476}.
-\bibitem{CRS} D. Chru\'sci\'nski, \'A. Rivas and E. St{\o}rmer,
-\emph{Divisibility and information flow notions of quantum Markovianity for noninvertible dynamical maps},
-\href{https://arxiv.org/abs/1710.06771}{arXiv:1710.06771}.
-\bibitem{Fren} P. E. Frenkel,
-\emph{Integral formula for quantum relative entropy implies data processing inequality},
-\href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
-\bibitem{Heis} F. Settimo and D. Chru\'sci\'nski,
-\emph{Divisibility of non-invertible quantum dynamics in the Heisenberg picture},
-\href{https://arxiv.org/abs/2610.07986}{arXiv:2610.07986}.
-\bibitem{HJRW} T. Heinosaari, M. A. Jivulescu, D. Reeb and M. M. Wolf,
-\emph{Extending quantum operations},
-\href{https://arxiv.org/abs/1205.0641}{arXiv:1205.0641}.
-\bibitem{HRF} C. Hirche, C. Rouz\'e and D. Stilck Fran\c ca,
-\emph{On contraction coefficients, partial orders and approximation of capacities for quantum channels},
-\href{https://arxiv.org/abs/2011.05949}{arXiv:2011.05949}.
+\bibitem{CB} A. Chefles and S. M. Barnett,
+\emph{Quantum state separation, unambiguous discrimination and exact cloning},
+\href{https://arxiv.org/abs/quant-ph/9808018}{arXiv:quant-ph/9808018}.
 \bibitem{IDP} A. Chefles,
 \emph{Unambiguous discrimination between linearly-independent quantum states},
 \href{https://arxiv.org/abs/quant-ph/9807022}{arXiv:quant-ph/9807022}.
+\bibitem{CRS} D. Chru\'sci\'nski, \'A. Rivas and E. St{\o}rmer,
+\emph{Divisibility and information flow notions of quantum Markovianity for noninvertible dynamical maps},
+\href{https://arxiv.org/abs/1710.06771}{arXiv:1710.06771}.
+\bibitem{DH} N. Datta and A. S. Holevo,
+\emph{Complementarity and additivity for depolarizing channels},
+\href{https://arxiv.org/abs/quant-ph/0510145}{arXiv:quant-ph/0510145}.
+\bibitem{LLD} C. de Seguins Pazzis, \emph{Local linear dependence seen through duality I},
+\href{https://arxiv.org/abs/1306.1845}{arXiv:1306.1845}.
+\bibitem{Erik1} L. Eriksson,
+\emph{Common support and complete contraction with quantum side information},
+\href{https://airr.science/papers/ARR-2026-564FZ70CSN83KACD/versions/v3/}{AIRR.SCIENCE, v3} (2026), preprint.
+\bibitem{Erik2} L. Eriksson,
+\emph{Complete contraction of unital qubit channels and order-constrained depolarization},
+\href{https://airr.science/papers/ARR-2026-77DGRYDGXD8MDSY2/versions/v4/}{AIRR.SCIENCE, v4} (2026), preprint.
+\bibitem{FangFawzi} K. Fang and H. Fawzi,
+\emph{Geometric R\'enyi divergence and its applications in quantum channel capacities},
+\href{https://doi.org/10.1007/s00220-021-04064-4}{Commun. Math. Phys. (2021)},
+\href{https://arxiv.org/abs/1909.05758}{arXiv:1909.05758}.
+\bibitem{Fren} P. E. Frenkel,
+\emph{Integral formula for quantum relative entropy implies data processing inequality},
+\href{https://arxiv.org/abs/2208.12194}{arXiv:2208.12194}.
+\bibitem{GHNW} I. George, C. Hirche, T. Nuradha and M. M. Wilde,
+\emph{Quantum Doeblin coefficients: Interpretations and applications},
+\href{https://doi.org/10.22331/q-2026-05-22-2115}{Quantum 10, 2115 (2026)},
+\href{https://arxiv.org/abs/2503.22823}{arXiv:2503.22823}.
+\bibitem{HeTrace} Z. He,
+\emph{Conditional trace expansion can vanish under partially depolarising noise},
+\href{https://doi.org/10.5281/zenodo.25027245}{Zenodo 25027245} (2026), preprint.
+\bibitem{HJRW} T. Heinosaari, M. A. Jivulescu, D. Reeb and M. M. Wolf,
+\emph{Extending quantum operations},
+\href{https://arxiv.org/abs/1205.0641}{arXiv:1205.0641}.
+\bibitem{HMPB} F. Hiai, M. Mosonyi, D. Petz and C. B\'eny,
+\emph{Quantum $f$-divergences and error correction},
+\href{https://arxiv.org/abs/1008.2529}{arXiv:1008.2529}.
+\bibitem{HGNW} C. Hirche, I. George, T. Nuradha and M. M. Wilde,
+\emph{Conditional contraction coefficients and their applications to quantum networks},
+\href{https://arxiv.org/abs/2608.27171}{arXiv:2608.27171}.
+\bibitem{HRF} C. Hirche, C. Rouz\'e and D. Stilck Fran\c ca,
+\emph{On contraction coefficients, partial orders and approximation of capacities for quantum channels},
+\href{https://arxiv.org/abs/2011.05949}{arXiv:2011.05949}.
+\bibitem{Hir} C. Hirche,
+\emph{Quantum estimation, channel orders, and private capacity},
+\href{https://arxiv.org/abs/2610.03706}{arXiv:2610.03706}.
+\bibitem{Iyer} S. Iyer, P. Wu, P. Belzig and G. Smith,
+\emph{Quantum $f$-divergences and their local behaviour: an analysis via relative expansion coefficients},
+\href{https://arxiv.org/abs/2510.06183}{arXiv:2510.06183}.
 \bibitem{Jen} A. Jen\v{c}ov\'a,
 \emph{Comparison of quantum channels and statistical experiments},
 \href{https://arxiv.org/abs/1512.07016}{arXiv:1512.07016}.
@@ -2091,15 +5037,38 @@ part of classical comparison expressed in column coordinates.
 \bibitem{Mat} K. Matsumoto,
 \emph{An example of a quantum statistical model which cannot be mapped to a less informative one by any trace preserving positive map},
 \href{https://arxiv.org/abs/1409.5658}{arXiv:1409.5658}.
+\bibitem{MH} M. Mosonyi and F. Hiai, \emph{Test-measured R\'enyi divergences},
+\href{https://arxiv.org/abs/2201.05477}{arXiv:2201.05477}.
+\bibitem{MO} M. Mosonyi and T. Ogawa,
+\emph{Quantum hypothesis testing and the operational interpretation of the quantum R\'enyi relative entropies},
+\href{https://arxiv.org/abs/1309.3228}{arXiv:1309.3228}.
+\bibitem{TTrecord} The Omega Institute, TrureTuring,
+\emph{Hirche, George, Nuradha and Wilde, conditional contraction coefficients},
+\href{https://github.com/the-omega-institute/trureturing/blob/25df7392fcbab78f20659aaa75330cef21723b08/Library/QuantumChannels/hirchegeorgenuradhawilde2026conditional.md}{proof library and source notes}
+at revision \texttt{25df7392fcbab78f20659aaa75330cef21723b08},
+including the
+\href{https://github.com/the-omega-institute/trureturing/tree/25df7392fcbab78f20659aaa75330cef21723b08/Blueprint/D5/S3/Quantum/Divergence/ConditionalExpansion}{conditional expansion results} (2026).
 \bibitem{Riv} \'A. Rivas,
 \emph{Unidirectional information flow and positive divisibility are nonequivalent notions of quantum Markovianity for noninvertible dynamics},
 \href{https://arxiv.org/abs/2209.03584}{arXiv:2209.03584}.
+\bibitem{Sandhu} H. Sandhu,
+\emph{Exact reference-assisted entropy contraction from the Choi matrix},
+\href{https://doi.org/10.5281/zenodo.24218265}{Zenodo 24218265} (2026), preprint.
+\bibitem{Heis} F. Settimo and D. Chru\'sci\'nski,
+\emph{Divisibility of non-invertible quantum dynamics in the Heisenberg picture},
+\href{https://arxiv.org/abs/2610.07986}{arXiv:2610.07986}.
 \bibitem{Shi} Z. Shi, X. Ling, Q. Gu, Z. Du and X. Ma,
 \emph{Tight error tolerance thresholds for quantum key distribution},
 \href{https://arxiv.org/abs/2612.15380}{arXiv:2612.15380}, Lemma S2.
 \bibitem{TBR} A. Tikku, M. Berta and J. M. Renes,
 \emph{Non-additivity in classical-quantum wiretap channels},
 \href{https://arxiv.org/abs/2002.06580}{arXiv:2002.06580}.
+\bibitem{Xie1} Y. Xie,
+\emph{Exact complete relative-entropy contraction of finite quantum channels},
+\href{https://doi.org/10.5281/zenodo.24047595}{Zenodo 24047595} (2026), preprint.
+\bibitem{Xie2} Y. Xie,
+\emph{Exact information contraction and nonvanishing divergence for finite quantum channels},
+\href{https://doi.org/10.5281/zenodo.24068417}{Zenodo 24068417} (2026), preprint.
 \end{thebibliography}
 \endgroup
 \end{document}
