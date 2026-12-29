@@ -12,7 +12,7 @@ For a proper flat map of smooth complex varieties, define the loss to be the sma
 | On the fibers when the global filtration is multiplicative | $\max(0,\min(b-1,u))$ |
 | Globally when all fiber filtrations are multiplicative | $\max(0,\min(b-2,u-1))$ |
 
-Theorem 1 also classifies every possible pair of global and local losses at fixed dimensions. The examples can be taken projective with connected fibers. The paper does not classify all triples that also specify the derived loss.
+Theorem 1 also classifies every possible pair of global and local losses at fixed dimensions. The examples can be taken projective with connected fibers. The [subsequent paper](../three-losses/) treats all triples that also specify the derived loss.
 
 **Algebraic cycles can behave differently.** Theorem 2 gives a family over projective $c$-space in relative dimension $2c$ where all three cohomological losses vanish. The loss is $c-1$ on rational Chow groups for every motivic perverse filtration lifting the truncations. The construction uses a degree-zero line bundle of infinite order on an elliptic curve. The paper also gives an integral relative Chow decomposition of a family of graph closures, and a formula transferring the effect of a divisor to the three cohomological tests.
 

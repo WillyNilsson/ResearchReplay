@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Three ways to detect a product](three-losses/) | All triples of global, stalk and derived losses at fixed dimensions, including arbitrarily large losses invisible on both ordinary tests | Projective examples with abelian general fiber and simply connected base. A separate construction has reduced fibers |
 | [De Rham Wu classes and Frobenius square classes](wu/) | Proposed characteristic-two extension of the Elsenhans–Jahnel square theorem, a formula at a negative root and deformation invariance of the abstract Hodge exponent modulo two | Uses Carmeli–Feng. The de Rham calculation works for classes without crystalline lifts. The odd-prime Wu argument is separate |
 | [Sharp bounds for products in perverse filtrations](product-loss/) | All possible pairs of global and local losses, and arbitrarily large losses on rational Chow groups with zero derived loss | The graph construction has an integral relative Chow splitting. The filtration on Chow groups uses rational coefficients |
 | [Local and global products for perverse filtrations](multiplicativity/) | Counterexamples to both directions of Zhang's Conjecture 1.1 and sharp dimension ranges for each implication | Proper flat maps of smooth complex varieties. Only the motivic application uses the companion Chow paper |
