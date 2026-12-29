@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Sharp bounds for products in perverse filtrations](product-loss/) | All possible pairs of global and local losses, and arbitrarily large losses on rational Chow groups with zero derived loss | The graph construction has an integral relative Chow splitting. The filtration on Chow groups uses rational coefficients |
 | [Local and global products for perverse filtrations](multiplicativity/) | Counterexamples to both directions of Zhang's Conjecture 1.1 and sharp dimension ranges for each implication | Proper flat maps of smooth complex varieties. Only the motivic application uses the companion Chow paper |
 | [Two outer perverse degrees in relative Chow motives](relative/) | Functorial motivic perverse truncations for defect at most two, strong intersection complexes of threefolds in positive characteristic and an outer Tate isomorphism | Middle strict supports require a further dimension bound. No general motivic $t$-structure or absolute decomposition is assumed |
 | [Multidegrees and cohomological growth](dynamics/) | Numerical $G_r$, degreewise spectral comparison for finite correspondences, and dynamical comparison through dimension three including stationary iteration | The general bound on actual operators uses a semisimplicity hypothesis. The trace estimates do not require it |
