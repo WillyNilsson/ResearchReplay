@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Testing Frobenius semisimplicity by degenerating double covers},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Frobenius semisimplicity by double covers}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Testing Frobenius semisimplicity\\[2pt]
+by degenerating double covers\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+We propose a reduction of semisimplicity of Frobenius over finite fields to a test on smooth double covers of products of two projective spaces over number fields. The test only uses middle cohomology with a completely reducible \emph{global} Galois action. Two blowups produce a strictly semistable model. The difference of two families of planes in its first exceptional component detects the primitive middle cohomology of an auxiliary variety dominating the original variety. This works also in characteristic two and for rational crystalline cohomology. The construction needs no lift of the given variety. The reduction uses classical geometry. We also record the consequence for de Cataldo--Haines--Li Conjecture 5.4.1. Its application to the conjecture is conditional on a stated local semisimplicity input, whose proposed connection with the recent \texttt{constantterm/gln} archive we describe separately.
+\end{abstract}
+
+\section{A restricted test}
+
+Fix a residue prime $p$ and a coefficient prime $\ell$, allowing $\ell=p$. Over a finite field $k$ of cardinality $q=p^f$, write $H^i$ for rational geometric $\ell$-adic cohomology with geometric Frobenius if $\ell\ne p$, and for crystalline cohomology with $p$ inverted and operator $\varphi^f$ if $\ell=p$. Write $\mathrm{SS}_{p,\ell}$ for the assertion that these operators are semisimple for every smooth projective variety over every such $k$ in all degrees. Throughout, semisimplicity is over an algebraic closure of the coefficient field. We mean the actual operator throughout.
+
+For a strictly semistable variety over a finite extension $K/\Q_p$ we use a lift of geometric Frobenius on the generic cohomology for $\ell\ne p$, and $\varphi^f$ on $D_{\st}$ for $\ell=p$. In the first case the semisimplicity test is independent of the lift. Indeed the unipotent inertia action has the form $\exp(tN)$, and a Frobenius lift conjugates $N$ to $q^{-1}N$. Changing the lift thus changes the operator by conjugation by an exponential of $N$. This also identifies the test with the one using the unsimplified Weil--Deligne operator.
+
+\begin{theorem}\label{thm:test}
+For fixed $p,\ell$, the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathrm{SS}_{p,\ell}$ holds.
+\item Local Frobenius acts semisimply in middle degree for smooth projective double covers $W$ of $\PP^n\times\PP^c$ over number fields $F$, at places $v\mid p$ of strictly semistable reduction, provided the global action of $G_F$ on $H^{n+c}_{\et}(W_{\bar F},\overline{\Q}_\ell)$ is completely reducible.
+\end{enumerate}
+For \textup{(ii)} it suffices to test the covers constructed in Sections \ref{sec:geometry}--\ref{sec:hilbert}, with branch bundle $\OO(2a,2a)$ for sufficiently large $a$, two successive blowups and no triple intersections. One may require absolute ramification index five at $v$.
+\end{theorem}
+
+The direction from finite fields to a strict semistable model is standard. In the weight spectral sequence the first page consists of sums of twisted cohomologies of smooth proper strata. One may use smooth projective strata for our models. In general the smooth proper case follows from the smooth projective one by alterations and the pullback--trace splitting \cite{dJ}. Each row is pure of weight its second index, by the Weil conjectures and Katz--Messing \cite{Weil,KM}. Thus a semisimple action on the first page gives a semisimple action on each graded piece of the abutment. In any fixed total degree the different rows have disjoint spectra, so the operator on the abutment is semisimple as well. This argument uses the $\ell$-adic or crystalline spectral sequence as specified in Section \ref{sec:detect}.
+
+We prove the converse. Passing to finite extensions of $k$ is harmless. An invertible linear operator in characteristic zero is semisimple if a positive power is semisimple. The same applies after extending the coefficient field in crystalline cohomology. The proof proceeds by induction on dimension $d$. Dimension zero is immediate. In degrees below $d$, weak Lefschetz for a smooth hyperplane section gives an injection into cohomology of lower dimension. Higher degrees follow by duality. In the crystalline case weak Lefschetz follows also by rigid localization and duality, since the smooth affine complement has cohomology zero above its dimension \cite{Bert}. We will use hard Lefschetz, including its crystalline form \cite{KM}. We can pass to geometrically connected components when convenient.
+
+\section{Realizing an auxiliary variety in a singular locus}\label{sec:geometry}
+
+Let $X/k$ be smooth projective of dimension $d\ge1$. Embed $X$ in $\PP^n$ with $c=n-d>0$ and set
+\[
+ S=\PP^n\times\PP^c,\qquad Y=X\times\PP^c,\qquad
+ m=\dim S=d+2c,\qquad L=\OO_S(a,a).
+\]
+Choose $a$ sufficiently large. All generic choices below require only nonempty Zariski open conditions, so a finite residue extension suffices. Choose a nonzero section $a_0\in H^0(S,I_Y L)$ and a general section $f_0\in H^0(S,I_Y L^2)$. The image of $f_0$ modulo $I_Y^2$ is a section of $N^*_{Y/S}\otimes L^2$. Let $Z$ be its zero scheme on $Y$.
+
+\begin{lemma}\label{lem:aux}
+We may arrange that $Z$ is smooth of dimension $d$ and that $g:Z\to X$ has generic degree $(2a)^c$ over each component. The only singular points of the double cover $z^2+a_0z=f_0$ in the total space of $L$ are the points of $Z$ on the zero section.
+\end{lemma}
+
+\begin{proof}
+The normal section is general by Serre vanishing for $I_Y^2 L^2$. Sufficient positivity separates its first jets everywhere on $Y$. For instance, first make the given vector bundle globally generated by twisting, and then tensor with a very ample bundle separating first jets. At a fixed point, vanishing costs $c$ conditions and failure of surjectivity of the differential costs a further $\dim Y-c+1$. The incidence has dimension strictly less than the parameter space. This proves transversality in any characteristic.
+
+On $\{x\}\times\PP^c$ the normal section can be any tuple of $c$ forms of degree $2a$, by global generation of $N^*_{X/\PP^n}(2a)$. Require a finite complete intersection at a chosen geometric point of each component of $X$. Generic fibers then have length $(2a)^c$, by the projective dimension theorem and B\'ezout. Hence $g_*[Z]=(2a)^c[X]$. Vertical components do not affect this equality. In particular $g_*g^*=(2a)^c$ on cohomology.
+
+Over $Y$ the equation forces $z=0$ at geometric points, and the differential there is $-df_0$. Off $Y$ a singular point must satisfy $2z+a_0=0$. The space of candidate pairs $(s,z)$ has dimension at most $m$ even in characteristic two, where $a_0$ cuts out a proper divisor and $z$ is free. At a fixed candidate the value and first derivatives in the base impose $m+1$ independent affine conditions on $f_0$. Indeed away from $Y$ one can multiply generators of a fixed twist of $I_Y$ by sections separating first jets. Thus general $f_0$ has no further singular points.
+\end{proof}
+
+Choose a section $h$ of $L$ cutting a smooth ample divisor $D$ on $Z$. Choose $g_0$ of $L^2$ cutting $D$ transversely, avoiding it if it is zero dimensional. Very ampleness suffices for both choices.
+
+After the necessary residue extensions write $k=\F_q$. Take a number field with a completion unramified over $\Q_p$ and residue field $k$, for example $\Q(\mu_{q-1})$ at a place above $p$. Adjoin $\pi$ with $\pi^5=p$, and call the resulting field $F$. The unramified degree is $f$ since the order of $p$ modulo $q-1$ is $f$ for $q>2$, with $\Q$ sufficing for $q=2$. At the corresponding place $v$, $K=F_v$ has residue field $k$ and absolute ramification index five. Lift the coefficients of $a_0,f_0$ to $A,F_0$ over the unramified local ring. Write $H,G$ for lifts of $h,g_0$. On the evident lifts of $S,L$ form
+\begin{equation}\label{eq:cover}
+ \cW:\qquad z^2+(A-\pi H)z-F_0-\pi^4G=0 .
+\end{equation}
+This is finite locally free of rank two over the product of projective spaces, hence projective over the valuation ring. The generic fiber $W$ is smooth for a general lift $G$. Section \ref{sec:hilbert} explains the extra global condition on this lift. No lift of $X$ has been assumed.
+
+\section{Two blowups}\label{sec:model}
+
+\begin{proposition}\label{prop:model}
+There is a projective strictly semistable model of $W$ whose special fiber consists of three smooth parts $B,E,E_2$, with crossings only between $B,E$ and between $E,E_2$. There is a proper map $\alpha:E\to Z$. The intersection $E\cap E_2$ maps into $D$, and over $Z\setminus D$ the map $\alpha$ is a family of smooth even-dimensional quadrics.
+\end{proposition}
+
+\begin{proof}
+Work locally at $Z$, trivializing $L$. Choose regular equations $u_1,\ldots,u_c$ for $Y$ and write $f_0=\sum_i u_i v_i$, $a_0=\sum_i u_i a_i$. The restrictions of the $v_i$ to $Y$ cut $Z$ transversely, so $u,v$ are part of \'etale coordinates on $S$. We can lift these functions locally over the unramified coefficient ring, with residual errors in $p\OO_K$. In the ambient total space replace the lifted $v_i$ by $v_i-a_i z$. The coordinate change is invertible on the conormal space along $Z$. With the new coordinates the equation becomes
+\begin{equation}\label{eq:local}
+ z^2-\pi H z-\sum_i u_i v_i-\pi^4G+\pi^5 R=0
+\end{equation}
+for a regular function $R$. At $D$ we can include $H$ among the remaining coordinates, since $h|_Z$ cuts $D$ transversely.
+
+Blow up the smooth center $Z$ in the ambient space and take the strict transform. In each chart put $(\pi,z,u,v)=\lambda(T,Z_0,U,V)$, with one of the projective coordinates normalized to 1. The ambient relation is $\pi=\lambda T$. After division by $\lambda^2$ the equation is
+\begin{equation}\label{eq:first}
+ Z_0^2-H T Z_0-\sum_i U_i V_i-\lambda^2 T^4G+\lambda^3 T^5R=0 .
+\end{equation}
+The quotient is nonzero modulo the prime exceptional parameter, so this is the strict transform. Denote the first exceptional part by $E_1$, and the transformed old fiber by $B$. On $E_1$ we get projective quadrics of dimension $2c$ over $Z$. At $T=0$ the equation is
+\[
+ Z_0^2-\sum_i U_iV_i=0.
+\]
+It defines a smooth odd quadric of dimension $2c-1$ even in characteristic two. In fact the $U_i,V_i$ cannot all vanish in projective space on this locus. A derivative in a coordinate other than $\lambda,T$ thus proves transversality at the crossing. Away from the center the original special fiber was smooth. In $T=1$ the first exceptional part is smooth except at $Z_0=U=V=h=0$. These points form one section over $D$, disjoint from $B$.
+
+Blow up that section in the ambient chart. The equation there is
+\[
+ Z_0(Z_0-H)-\sum_i U_i V_i-\pi^2G+\pi^3 R=0 .
+\]
+Substitute $(\pi,Z_0,H,U,V)=\mu(T',z',h',u',v')$ and divide by $\mu^2$. The new exceptional part $E_2$ has equation over $D$
+\begin{equation}\label{eq:second}
+ z'(z'-h')-\sum_i u'_i v'_i-g_0|_D\,T'^2=0
+       \quad\text{in a local }\PP^{2c+2}\text{-bundle}.
+\end{equation}
+The pair $z',z'-h'$ is hyperbolic over every residue field. At infinity $T'=0$ we get a smooth even quadric of dimension $2c$, giving transverse intersection with the strict transform $E$ of $E_1$. In $T'=1$ singular points of individual fibers can occur at $z'=h'=u'=v'=g_0=0$. At each such point a derivative along $D$ is nonzero by transversality of $g_0|_D$. Thus the total space of $E_2$ is smooth, which is all that is needed.
+
+At either crossing the equation eliminates a smooth coordinate independent of the two crossing parameters. The remaining equation is $\pi=\lambda T$ or $\pi=\mu T'$ \'etale locally. The smooth parts of the special fiber give smooth charts. The second blowup missed $B$, hence no triple intersection occurs. The two projections give the asserted map $\alpha$ and the description over $D$. One can index disconnected parts by their components.
+\end{proof}
+
+\section{Detecting primitive classes}\label{sec:detect}
+
+The next step ensures that the desired information survives both arrows on the first page of the weight spectral sequence. Merely exhibiting $Z$ in a special fiber does not suffice.
+
+\begin{lemma}\label{lem:delta}
+There exists $\Delta\in\CH^c(E)_{\Q}$ such that
+\[
+ \Delta|_{B\cap E}=0,\qquad
+ \alpha_*(\Delta^2)=2(-1)^c[Z].
+\]
+\end{lemma}
+
+\begin{proof}
+We first describe two families of planes on $E_1$. The normal bundle of $Z$ in the ambient space of \eqref{eq:cover} is
+\[
+ N_{Z/S}\oplus L|_Z\oplus\OO_Z .
+\]
+The last summand is the $\pi$-direction. The splitting follows from the constant thickening modulo $\pi^2$ over $W(k)/p=k$, and the splitting of the line direction along the zero section. In these coordinates the initial quadratic is
+\[
+ z^2+\big(a_1(\xi)-T h\big)z-f_2(\xi),
+\]
+where $a_1,f_2$ are the transverse linear and quadratic terms along $Z$. Both vanish on the rank-$c$ subbundle $N_{Z/Y}$ of $N_{Z/S}$, since both sections vanish on $Y$ and $df_0|_Z=0$. The unramified lifts introduce no extra quadratic terms because $p=\pi^5$.
+
+The two loci
+\[
+  \xi\in N_{Z/Y},\quad z=0,\qquad\text{and}\qquad
+  \xi\in N_{Z/Y},\quad z=hT
+\]
+are projective $c$-plane bundles. Take their strict transforms $C_+,C_-$ on $E$ and set $\Delta=[C_+]-[C_-]$. At $T=0$ both restrict with multiplicity one to $\PP(N_{Z/Y})$, and the second blowup does not meet that locus.
+
+To compute the pushforward in codimension zero it suffices to work on each generic fiber. There the two maximal planes in a smooth $Q^{2c}$ meet in a hyperplane. Their sum has class the $c$th power of the hyperplane class, by cutting with the $c$ linear equations $\xi\in N_{Z/Y}$. The square of one plane has degree
+\[
+ [x^c]\frac{(1+x)^{c+1}}{1+2x}=\frac{1+(-1)^c}{2},
+\]
+by the normal sequence of the plane in the quadric. The square of their sum has degree two. It follows that the square of their difference has degree $2(-1)^c$, as claimed. This number is nonzero with our coefficient conventions even when $p=2$ or $\ell=2$.
+\end{proof}
+
+Write $L_D$ for cup product with the divisor class of $D$ on $Z$. The space
+\[
+ P^d(Z)=\ker\big(L_D:H^d(Z)\longrightarrow H^{d+2}(Z)(1)\big)
+\]
+has nondegenerate pairing by hard Lefschetz. Also $i^*P^d(Z)=0$ for $i:D\hookrightarrow Z$. Indeed $i_*i^*=L_D$, and $i_*:H^d(D)\to H^{d+2}(Z)(1)$ is injective by duality and weak Lefschetz in degree $d-2$. In degree $d=1$ the target of restriction is zero.
+
+\begin{proposition}\label{prop:detect}
+The Frobenius module $P^d(Z)(-c)$ injects into a subquotient of the middle cohomology of the generic fiber, with the local operator specified above.
+\end{proposition}
+
+\begin{proof}
+Use the Rapoport--Zink spectral sequence \cite{RZ} for $\ell\ne p$. For $\ell=p$ use the rational log crystalline weight spectral sequence with its restriction and Gysin differential \cite[pp.~81--83]{Nakk}, and semistable comparison \cite[Theorem 9.5]{CK} on the completion of our proper strictly semistable model. In this case the abutment is Hyodo--Kato cohomology with $\varphi^f$, identified with the corresponding $D_{\st}$. In the prime-to-$p$ case take the action of a lift of geometric Frobenius. Write $Y_i$ for the components of the special fiber.
+
+There are only columns $-1,0,1$. In bidegree $(0,m)$ the second page is
+\begin{equation}\label{eq:middle}
+\frac{\ker\left(\bigoplus_i H^m(Y_i)
+                 \longrightarrow\bigoplus_{i<j} H^m(Y_i\cap Y_j)\right)}
+     {\im\left(\bigoplus_{i<j}H^{m-2}(Y_i\cap Y_j)(-1)
+                 \longrightarrow \bigoplus_i H^m(Y_i)\right)} .
+\end{equation}
+The maps are alternating restrictions and Gysin maps respectively. No differential of order at least two enters or leaves this middle column. Consequently \eqref{eq:middle} is a Frobenius-equivariant subquotient of the required cohomology. This step uses no weight--monodromy conjecture.
+
+Define $T$ on $P^d(Z)(-c)$ to have component $\alpha^*a\cup\cl(\Delta)$ on $E$ and zero elsewhere. The cycle class and twist make this map Frobenius-equivariant. At $B\cap E$ its restriction vanishes by Lemma \ref{lem:delta}. At $E\cap E_2$ the map to $Z$ factors through $D$, where the restriction of $a$ vanishes. Thus $T$ lands in the numerator of \eqref{eq:middle} and pairs to zero with every incoming Gysin class by adjunction. Yet the projection formula gives
+\[
+ \langle T(a), T(b)\rangle = 2(-1)^c\langle a,b\rangle .
+\]
+The right hand side is nondegenerate on the primitive space. Hence the composite into \eqref{eq:middle} is injective.
+\end{proof}
+
+By Proposition \ref{prop:detect}, local Frobenius semisimplicity for $W$ implies semisimplicity on $P^d(Z)$. By induction and weak Lefschetz it holds on $H^{d-2}(Z)$. Hard Lefschetz gives the direct sum of $P^d(Z)$ and $L_D H^{d-2}(Z)(-1)$ in middle degree. Thus $H^d(Z)$ is semisimple, and the pullback in Lemma \ref{lem:aux} proves the assertion for $H^d(X)$.
+
+\section{Choosing a completely reducible global specialization}\label{sec:hilbert}
+
+We still need to secure the global hypothesis in Theorem \ref{thm:test}(ii). Merely spreading a local variety to a number field would not do this. We use the freedom left in $G$.
+
+\begin{lemma}\label{lem:meridian}
+Over a number field, let $\mathcal U$ be the open subset of the affine space of sections $s$ of $L^2$ on $S$ with smooth zero divisor. For $a$ sufficiently large, the geometric monodromy of the family $z^2=s$ on the anti-invariant part of middle cohomology under the deck involution is absolutely irreducible or that part is zero.
+\end{lemma}
+
+\begin{proof}
+Work first over $\mathbb C$. The discriminant in the affine parameter space is an irreducible hypersurface with general point corresponding to one ordinary node. Indeed sections with a marked singular point form a vector bundle over $S$ of codimension $m+1$ in the trivial bundle. The image is closed by properness of $S$. Degenerate quadratic part at the marked point and the existence of a second distinct singular point each give incidences of smaller dimension, using separation of second jets and of pairs of first jets. These separation conditions hold uniformly for sufficiently large $a$, for example by relative Serre vanishing on the Hilbert schemes of bounded length. Thus the general fiber of the incidence projection is a single point. At a section with a unique ordinary node the critical point varies locally by the implicit function theorem, and the critical value has nonzero differential. This gives a smooth point of the discriminant and an ordinary one-parameter smoothing transverse to it.
+
+The fundamental group of the complement is normally generated by a meridian about such a point. Indeed fill a loop by a disk in the affine space, then perturb the disk relative to its boundary to miss the bad locus of complex codimension at least two and meet the smooth discriminant transversely. All positive meridians there are conjugate. On the double cover the transverse degeneration has a single ordinary node, so a meridian $M$ satisfies $\operatorname{rank}(M-1)\le1$ by Picard--Lefschetz \cite{SGA7}. Meanwhile the loop $s\mapsto e^{2\pi it}s$, $0\le t\le1$, acts by the deck involution via the trivialization $z\mapsto e^{\pi it}z$.
+
+In the anti-invariant space a nonzero stable subspace cannot be fixed by all meridians, since the scaling loop acts by $-1$. Thus it contains the whole image of $M-1$ for some meridian, then the images for all its conjugates. The quotient has trivial monodromy and the scaling loop acts by $-1$ there too. The quotient is therefore zero. The same argument applies after extension of coefficients to $\overline{\Q}_\ell$ by the comparison of Betti and \'etale monodromy in characteristic zero.
+\end{proof}
+
+The invariant summand is the pullback of $H^m(S)$, by the finite quotient map and the averaging projector over a characteristic-zero field. It is a sum of Tate lines, or zero. Hence the arithmetic monodromy representation is completely reducible. Indeed the finite cover has one or two points on each geometric fiber, on which the involution acts transitively. The invariant part of the direct image of the constant sheaf is constant, and higher direct images vanish. This proof works also over $\Q_2$.
+
+\begin{lemma}\label{lem:hit}
+For each fixed $\ell$, one can choose the number-field lift $G$ in \eqref{eq:cover} so that the image on middle cohomology at that rational parameter equals the full arithmetic monodromy image up to conjugacy.
+\end{lemma}
+
+\begin{proof}
+Over $F$ completing the square gives the branch section
+\[
+ s=F_0+\pi^4G+\tfrac14(A-\pi H)^2.
+\]
+Varying $G$ gives an affine isomorphism of parameter spaces. The required congruence on $G$ is a nonempty open condition at $v$ and meets the smooth locus. This use of $1/4$ is entirely on the generic fiber.
+
+Let $\Gamma$ be the compact image of $\pi_1(\mathcal U)$ on middle cohomology over $\Q_\ell$. It has an open normal pro-$\ell$ subgroup $P$ that is topologically finitely generated. Indeed choose a stable lattice and intersect with a sufficiently deep principal congruence subgroup, using the closed subgroup theorem for compact $\ell$-adic Lie groups \cite{DDMS}. The Frattini subgroup $\Phi(P)$ is open in $P$ and normal in $\Gamma$. A closed subgroup $J$ surjecting to $\Gamma/\Phi(P)$ equals $\Gamma$. In fact $J\cap P$ maps onto $P/\Phi(P)$ and hence equals $P$, and $J$ maps onto $\Gamma/P$.
+
+Apply Hilbert irreducibility with weak approximation over $F$ to the connected finite \'etale cover corresponding to this finite quotient \cite{Serre}. We obtain an $F$-point in the prescribed open set at $v$ for which the fiber of the cover is connected. Equivalently, set $G=G_{\rm ref}+\pi T$ for a fixed integral lift and apply integral Hilbert irreducibility to the coefficient tuple $T$ \cite[Theorem 1.2]{Zyw}, using a primitive element for the generic extension and excluding the discriminant and denominators. The quotient action is regular, so connectedness gives surjectivity of the specialized image on the quotient. That image is compact, hence closed, and the preceding argument applies.
+\end{proof}
+
+Lemmas \ref{lem:meridian} and \ref{lem:hit} give exactly the global hypothesis of Theorem \ref{thm:test}(ii), with the congruence needed for the two blowups unchanged. The induction after Proposition \ref{prop:detect} now proves the theorem. The lift may depend on $\ell$. No simultaneous Hilbert irreducibility across infinitely many coefficient primes is required.
+
+\section{Consequences and the arithmetic input}\label{sec:input}
+
+\begin{hypothesis}\label{hyp:gl}
+For a smooth projective variety over a number field, if its degree-$i$ geometric $\ell$-adic cohomology is completely reducible under the absolute Galois group of the number field, then at every finite place the Frobenius operator of its unmodified Weil--Deligne representation is semisimple. At places above $\ell$ the representation is Fontaine's.
+\end{hypothesis}
+
+\begin{corollary}\label{cor:all}
+Under Hypothesis \ref{hyp:gl}, Frobenius is semisimple in every degree of smooth proper cohomology over every finite field, including rational crystalline cohomology. It is also semisimple on the unmodified Weil--Deligne representations in all degrees of smooth proper cohomology over every finite extension of $\Q_p$ and for all $\ell$, including $p$.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from Theorem \ref{thm:test} and alteration. For the second, after a finite extension and a generically finite proper alteration of the generic fiber we may use a proper strictly semistable model \cite{dJ}. The argument for (i) implying (ii) in Theorem \ref{thm:test} gives semisimplicity there. Pullback and degree-normalized trace give the original cohomology as a summand over the extension. The unfiltered Weil--Deligne functor respects this splitting and restriction of fields. A sufficiently large power of any chosen geometric Frobenius belongs to the Weil group of the extension. On the semistable alteration the Weil inertia is trivial, hence so is that on the summand over the extension. The indicated power therefore acts semisimply. Semisimplicity descends along a positive power.
+\end{proof}
+
+\begin{corollary}\label{cor:ic}
+Assume Hypothesis \ref{hyp:gl}. For $\ell\ne p$ the assertion of de Cataldo--Haines--Li \cite[Conjecture 5.4.1]{dCHL} follows. For every proper map $f:X\to Y$ of varieties over a finite field and every closed point $y$ of $Y$, Frobenius acts semisimply on
+\[
+  H^*\bigl(X_{\bar y},\mathrm{IC}_X|_{X_{\bar y}}\bigr).
+\]
+In particular $Rf_*\mathrm{IC}_X$ is semisimple and Frobenius semisimple over the finite field in their terminology.
+\end{corollary}
+
+\begin{proof}
+First let $Z$ be any proper variety over a finite field, allowing singularities. Using alterations of the successive proper matching objects, choose a proper hypercover $Z_\bullet\to Z$ by disjoint unions of smooth projective varieties. Proper cohomological descent gives
+\[
+ E_1^{a,b}=H^b(Z_a)\ \Longrightarrow\ H^{a+b}(Z).
+\]
+Each row is pure of weight $b$ with semisimple Frobenius by Corollary \ref{cor:all}. The same disjoint-spectra argument as before gives semisimplicity on the abutment.
+
+For completeness we recall the remaining reduction, which is given by the authors immediately after their conjecture. Choose a smooth alteration $a:X'\to X$ on each component of the support. By \cite[Theorem 2.1.2]{dCHL} the intersection complex splits off the proper direct image of the corresponding constant complex on $X'$ over the finite field, with the appropriate shifts. Proper base change and the preceding paragraph for the fibers of $fa$ give the assertion for the summand. Apply \cite[Theorem 2.1.1]{dCHL}. This addresses the intersection complex in Conjecture 5.4.1. Their further Questions 5.4.2 allow arbitrary simple mixed perverse sheaves.
+\end{proof}
+
+\paragraph{Why this hypothesis.}
+The public formal challenge \cite{GL} has a clause with precisely this intended scope. In the pinned \texttt{Challenge.lean}, see \texttt{Results.weight\_monodromy\_theorem} (\stmt{37681}{37682}). Its last conjunct takes the predicate \texttt{AtEveryPlace}. The \texttt{geometric} and \texttt{cohomology} fields at \stmt{31303}{31310} assert geometricity for the indicated cohomology representations and semisimplicity of the local operators if the global representation is semisimple. The stable-complement condition is at \stmt{19490}{19492}. The tests away from and above the coefficient prime are at \stmt{31265}{31274}. Away from $\ell$ the test is on an inverse arithmetic Frobenius lift. Above $\ell$ it uses the local period-module operator at a geometric lift. In the semistable case this is $\varphi^f$ after scalar extension. The proof of the reduction uses only these conventions for strictly semistable models.
+
+This paragraph identifies the proposed external input. A comparison of Lean declarations and an identification of their definitions with the classical objects are separate tasks. The challenge file specifies statements with placeholder proofs. The proof development is separate. We have inspected the relevant source interfaces, without rebuilding that development or certifying the full classical dictionary. We therefore retain Hypothesis \ref{hyp:gl} explicitly. Neither purity alone nor knowledge of a Frobenius-semisimplified parameter implies this hypothesis.
+
+\paragraph{Scope.}
+The converse direction of the test, in particular the explicit detector in Proposition \ref{prop:detect} and the completely reducible specialization, is the proposed contribution. The forward use of alterations and weight spectral sequences is standard, compare \cite[\S1]{BL}. No surjectivity of cycle maps, Tate conjecture, or integral comparison is asserted. This draft has had AI-assisted adversarial checks, with special attention to characteristic two, the second exceptional divisor and the two arrows of \eqref{eq:middle}. It has not been independently peer reviewed or formalized. The prior-work search is incomplete.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Bert} P. Berthelot, \emph{Finitude et puret\'e cohomologique en cohomologie rigide}, Invent. Math. 128 (1997), 329--377.
+\bibitem{BL} L. A. Betts and D. Litt, \emph{Semisimplicity of the Frobenius action on $\pi_1$}, \href{https://arxiv.org/abs/1912.02167}{arXiv 1912.02167}.
+\bibitem{CK} K. \v Cesnavi\v cius and T. Koshikawa, \emph{The $A_{\mathrm{inf}}$-cohomology in the semistable case}, \href{https://arxiv.org/abs/1710.06145}{arXiv 1710.06145}, Theorem 9.5.
+\bibitem{DDMS} J. Dixon, M. du Sautoy, A. Mann and D. Segal, \emph{Analytic Pro-$p$ Groups}, 2nd ed., Cambridge University Press, 1999.
+\bibitem{dCHL} M. A. de Cataldo, T. J. Haines and L. Li, \emph{Frobenius semisimplicity for convolution morphisms}, \href{https://arxiv.org/abs/1602.00645}{arXiv 1602.00645}, \S5.4.
+\bibitem{dJ} A. J. de Jong, \emph{Smoothness, semi-stability and alterations}, Publ. Math. IH\'ES 83 (1996), 51--93.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{GL} Anonymous release, \href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}{\texttt{constantterm/gln}, revision \texttt{2e2c0bfdd88e}}. See also A. V. Sutherland's \href{https://math.mit.edu/~drew/gln/}{independent verification materials}.
+\bibitem{KM} N. Katz and W. Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Nakk} Y. Nakkajima, \emph{$p$-adic weight spectral sequences of log varieties}, J. Math. Sci. Univ. Tokyo 12 (2005), 513--661, and \emph{Signs in weight spectral sequences, monodromy-weight conjectures, log Hodge symmetry and degenerations of surfaces}, Rend. Sem. Mat. Univ. Padova 116 (2006), 71--185, especially pp.~81--83.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten, Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. 68 (1982), 21--101.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed., A K Peters, 2008, Chapter 3.
+\bibitem{SGA7} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II}, SGA 7 II, Lecture Notes in Math. 340, Springer, 1973, especially Expos\'es XV and XVII.
+\bibitem{Zyw} D. Zywina, \emph{Hilbert's irreducibility theorem and the larger sieve}, \href{https://arxiv.org/abs/1011.6465}{arXiv 1011.6465}.
+\end{thebibliography}
+\end{document}
