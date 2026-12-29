@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Local Weil-Deligne representations on a double cover over Q},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Local representations on one double cover}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OOQ}{\overline{\Q}}
+\newcommand{\GL}{\operatorname{GL}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Local Weil--Deligne representations on\\[2pt]a double cover over $\Q$\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\HK}{\mathrm{HK}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\field}{\overline{\Q}_\ell}
+\newcommand{\var}{\operatorname{pr}}
+\newcommand{\ssfl}{\mathrm{SS}_{p,\ell}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\Galp}{G_{\Q_p}}
+
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\WMC}{\mathrm{WM}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{abstract}
+Can the local cohomology of arbitrary smooth projective varieties over $p$-adic fields be found on a single variety over $\Q$ with globally irreducible middle cohomology? We obtain simultaneous subquotients in one middle degree of a double cover of projective space, with explicit normalization, for every coefficient prime. The construction preserves finite Weil inertia, the monodromy operator and the full Frobenius action. It allows input at several residue characteristics. For surfaces and curves we obtain direct summands. In general the universal direct summand assertion is equivalent to weight--monodromy. We express the obstruction to weight--monodromy using one arrow of $N$ at a rational eigenvalue, and locate that obstruction in a symmetric form on a boundary quotient. A failure would give arbitrarily high central local pole orders on rational varieties of geometric Picard number two in every sufficiently large odd dimension. For Frobenius-semisimple local parameters, monodromy weight and the condition of being a unit away from $p$ characterize direct realization up to normalization.
+\end{abstract}
+
+\section{The local data and the global variety}
+
+Let $K$ be a finite extension of $\Q_p$ with residue cardinality $q$ and Weil group $W_K$. Write $H^i(X)$ for the Weil--Deligne module of a smooth projective $X/K$, with coefficients extended to $\field$. We use geometric \'etale cohomology and, for $\ell=p$, the unfiltered module from $D_{\pst}$. Write $F$ for geometric Frobenius and $I$ for Weil inertia. In our convention
+\[
+ FN F^{-1}=q^{-1}N,\qquad F|_{\Q_\ell(-1)}=q .
+\]
+The Weil action has finite inertia. We do not semisimplify $F$. For an integer $m$ put
+\[
+ H^i(X)[m]=H^i(X)\otimes\chi_{K,m-i},\qquad
+ \chi_{K,j}(F)=q^{j/2},\qquad \chi_{K,j}|_I=1
+\]
+where $\chi$ has $N=0$. Fix a square root of $p$ and use its powers throughout. When $m-i$ is even this is the twist $-(m-i)/2$. The half powers for even $i$ and odd $m$ are essential for weight normalization, already for a point. The brackets here denote this normalization alone.
+
+We say a module has \emph{monodromy weight} $w$ if $\operatorname{gr}^N_j$ for the monodromy filtration centered at zero has Weil weights $w+j$. Use all complex embeddings for the weights. Write $\WMC_{p,\ell}$ for the assertion that $H^i(X)$ has monodromy weight $i$ for all such $X$, all $i$ and all $K/\Q_p$ finite.
+
+Take $m=2^h-1$, $h\ge2$. Call $R=r+1$ admissible if $r$ is an odd prime with $r^2\equiv1\bmod 2^{h-1}$. These degrees are unbounded. For a degree-$R$ form $f$ in $m+1$ variables with smooth zero locus let $V_f\to\PP^m_\Q$ be its double cover, and put $H_{p,\ell}(f)=H^m(V_{f,\Q_p})$. Full monodromy means that the algebraic monodromy of the global middle cohomology is $\GSp$ for every $\ell$.
+
+\begin{theorem}\label{t:main}
+Consider a finite list of smooth projective varieties $X_b/K_b$ of dimensions at most $D$, over finite extensions $K_b/\Q_{p_b}$. Repetitions and different $p_b$ are allowed. Take any $m$ as above with $m>2D$. For every sufficiently large admissible $R$, an integral congruence class of forms $f$ gives smooth branch and full monodromy, and the following hold for every $p,\ell$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The actual normalized module
+\begin{equation}\label{e:list}
+       \bigoplus_{b:\,p_b=p}\ \bigoplus_{i=0}^{2\dim X_b}
+             \Ind_{W_{K_b}}^{W_{\Q_p}} H^i(X_b)[m]
+\end{equation}
+is a subquotient of $H_{p,\ell}(f)$.
+\item It is a direct summand if $\WMC_{p,\ell}$ holds. The construction is independent of whether this hypothesis holds.
+\item For $D\le2$ the direct summand conclusion holds unconditionally. For $D\le3$ it suffices to assume monodromy weight three for the degree-three inputs at $(p,\ell)$.
+\end{enumerate}
+In each assertion the list may be repeated at least $\lfloor R/R_0\rfloor^m$ times for a fixed $R_0$ depending on the list and $m$. Arbitrary congruences may be imposed at other finitely many primes. In the resulting class one can impose maximal twisted adelic image on a relative density-one subset in the sense of \cite[Theorem 2]{Adel}.
+\end{theorem}
+
+Thus all degrees of any finite collection of local surfaces occur on a single sevenfold. A threefold suffices for curves. The uniformity concerns the variety and the congruence class. The splitting maps may vary with the coefficient prime. There is no filtered or integral splitting assertion. Induction uses the usual norm factor on conjugate copies of $N$, as explained below. After restriction to $K_b$ the summand at the identity coset recovers the original data up to the given normalization.
+
+\begin{theorem}\label{t:equiv}
+For fixed $p,\ell$, the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\WMC_{p,\ell}$.
+\item The direct summand conclusion of Theorem~\ref{t:main} at $(p,\ell)$ for every finite list.
+\item For every smooth projective odd-dimensional $X/K$ of dimension $d$ as above, $H^d(X)[m]$ is a direct summand of the restriction to $K$ of $H_{p,\ell}(f)$ for some smooth double cover as above. One may drop the monodromy and degree conditions on the double cover, keeping its odd dimension and smooth branch.
+\item For every $a\ge1$ and smooth projective $Y/\Q_p$ of pure dimension $2a-1$, allowing geometric disconnection,
+\begin{equation}\label{e:vanish}
+     \left(H^{2a-1}(Y)(a)\right)^{W_{\Q_p},\, N=0}=0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+At $\ell\ne p$ the last test uses ordinary Galois invariants. At $\ell=p$ it uses the unfiltered crystalline eigenspace $\varphi=p^a$ before twisting. It needs one rational eigenvalue in each odd middle degree. Section~\ref{s:obstruction} identifies the test inside the geometry of Theorem~\ref{t:main}. Theorem~\ref{t:poles} gives a test on rational varieties over $\Q$. None of these criteria establishes the universal vanishing in \eqref{e:vanish}.
+
+\paragraph{Strategy.}
+A smooth affine open with free normal bundle retains the required primitive cohomology. On a bounded part of that open we take a product with a split affine quadric. The product persists inside nearby double covers. Relative cup products give maps into their proper cohomology. The primitive part survives as a quotient even if lifting classes with compact support introduces an extension. A one-step weight gap splits this extension for monodromy-pure inputs and boundary. The cohomological argument is local. The global group assertions enter only in the final choice of the polynomial.
+
+\section{Two algebraic preparations}
+
+\begin{lemma}\label{l:gap}
+An extension $0\to B\to A\to P\to0$ of Weil--Deligne modules with monodromy weights $d-1$ on $B$ and $d$ on $P$ splits uniquely.
+\end{lemma}
+
+\begin{proof}
+Assume $P\ne0$. Apply $\operatorname{Hom}(P,-)$ internally and pull back the line of the identity. Its kernel $L=P^\vee\otimes B$ has monodromy weight $-1$ by the tensor rule for nilpotent strings \cite[Proposition 1.6.9]{Weil}. Thus the weights on $\ker N_L$ are at most $-1$ and those on $L/N_LL$ at least $-1$, using the underlying vector spaces without an extra twist. Lift the identity to an inertia-invariant $e$ by averaging. Since $Fe-e\in L$, the class of $Ne$ in $L/N_LL$ has eigenvalue $q^{-1}$ if nonzero. Its weight would be $-2$. Hence we can change $e$ by an element of $L^I$ to have $Ne=0$. Now $Fe-e$ belongs to $(\ker N_L)^I$, where $F-1$ is invertible. A unique final adjustment there gives an invariant lift, proving the lemma.
+\end{proof}
+
+\paragraph{Reduction to a single middle degree at each $p$.}
+Let $d$ be the least positive odd integer at least $D$. Then $2d+1\le m$ since $(m-1)/2$ is odd. Over each input field, work componentwise on components of fixed dimension $n$. Hard Lefschetz reduces degree $i$ to $j=\min(i,2n-i)$ with a Tate twist, which cancels in the normalization to $d$. Make an intermediate finite extension $L/K_b$ of even absolute residue degree. Over $L$ one can take a good reduction elliptic curve $E$ with scalar geometric Frobenius $q_L^{1/2}$ on $H^1$. Indeed over $\F_{p^2}$ take a curve with Frobenius $[p]$ by \cite[Theorem 4.1]{Wat}, lift a smooth Weierstrass equation to the Witt vectors and base change. This gives the prescribed scalar for either initial choice of square root, also at $p=2$.
+
+In the product $X_{b,L}\times E\times\PP^d$ take the K\"unneth factor of degree $j$ on the first variety, degree $\epsilon=0$ for odd $j$ or $1$ for even $j$ on $E$, and degree $d-j-\epsilon$ on $\PP^d$. For $\epsilon=1$ use either line of a basis. This realizes the desired normalized representation over $L$ as a direct summand of $H^d$. Cut by successive smooth ample sections of one polarization down to dimension $d$. Restriction followed by Gysin is hard Lefschetz in this degree and gives a retraction after inversion. Take separate copies for all requested degrees.
+
+Regard each resulting variety as a $\Q_p$-scheme by composition with the finite \'etale map of fields and take their disjoint union $X$. Its geometric components over the smaller field give the induced cohomology. Explicitly, in the induced space with symbols $g\otimes v$ we have
+\[
+        N(g\otimes v)=|g|^{-1}g\otimes Nv,\qquad |F_{\Q_p}|=p^{-1}.
+\]
+This follows from the covariance of $N$. The component description also applies at $p$ by compatibility of the potentially semistable functor with restriction and direct sums. The normalization commutes with restriction. Induction of a restricted module contains the original module as a summand by tensoring it with the constant line inside the finite permutation module, split by averaging. This proves that $H^d(X)$ contains the sum in \eqref{e:list} normalized first to $d$. No passage to a finite extension is left in the conclusion.
+
+\begin{lemma}\label{l:pair}
+Over $\Q_p$ there are a smooth projective $d$-fold $Z$, a smooth very ample divisor $D_Z$ and a closed immersion $U=Z\setminus D_Z\hookrightarrow\A^m$ with free normal bundle of rank $2s=m-d$. The complement is the affine chart of a projective embedding with $D_Z$ at infinity. The primitive subspace of $H^d(Z)$ contains a nondegenerate direct summand $P$ isomorphic to $H^d(X)$. The construction is simultaneous in $\ell$, and $P$ is the sum of its parts on geometric components of $Z$.
+\end{lemma}
+
+\begin{proof}
+We recall the construction of \cite[Lemma 4]{Real}, now over an infinite field of characteristic zero. Take a very ample bundle $H$ on $X$. A general matrix gives
+\[
+ 0\longrightarrow B_0\longrightarrow (H^{-1})^{2d+1}
+                    \longrightarrow\OO_X^{d+1}\longrightarrow0
+\]
+since failure of surjectivity has codimension $d+1$ at a fixed point. On $Y=X\times\PP^{2d}$ put $L=H\boxtimes\OO(1)$ and cut out $j:Z\hookrightarrow Y$ by a general section of
+\[
+              A=\var_X^*(T_X\oplus B_0)\otimes L^a,\qquad a\gg0 .
+\]
+First jets are generated, so the zero scheme is smooth of dimension $d$. Every geometric fiber over $X$ is nonempty by the projective dimension theorem applied to $2d$ forms on $\PP^{2d}$. A general $L$-section on $Z$ gives $D_Z$.
+
+We detail the cohomology argument. Write $c=2d$, $u:\PP(A^\vee)\to Y$ for the bundle of lines, with quotient $u^*A\to\OO(1)$, kernel $\mathcal K$ and hyperplane class $\xi$. The section gives a smooth ample hypersurface $M'$ in this projective bundle. Smoothness follows from transversality over $Z$ and relative linearity elsewhere, and ampleness follows from the large twist. On the restriction $u_Z$ over $Z$ write $i_Z$ for its immersion into $M'$. With the usual degree shifts and Tate twists put
+\[
+          I_Z=i_{Z*}u_Z^*,\qquad J_Z=(-1)^{c-1}u_{Z*}i_Z^* .
+\]
+The normal bundle of $i_Z$ is $\mathcal K$ restricted there. The self-intersection formula and the coefficient $(-1)^{c-1}$ of $\xi^{c-1}$ in $c_{c-1}(\mathcal K)$ give $J_Z I_Z=1$. Also
+\[
+ I_Z j^*z=(u^*z\,c_{c-1}(\mathcal K))|_{M'},
+ \qquad J_Z(v|_{M'})=(-1)^{c-1}j^*u_*v .
+\]
+The first formula uses the regular zero locus on $M'$ of the induced $\mathcal K$-section.
+
+In middle degree $d+2c-2$ the ambient restriction is injective with nondegenerate image by hard Lefschetz. The first formula and its leading coefficient give injectivity of $j^*$ in degree $d$. Both formulas show that the self-adjoint idempotent $I_ZJ_Z$ preserves the ambient image and cuts out exactly $I_Zj^*H^d(Y)$ there. Thus $j^*H^d(Y)$ is nondegenerate. In degrees $0\le k<d$ use weak Lefschetz on $M'$ in degree $k+2c-2$ and both formulas to get the isomorphism $j^*:H^k(Y)\simeq H^k(Z)$. In particular the geometric components correspond.
+
+Write $\lambda=c_1(L)$. The projective bundle formula, or division by $c_1(H)+c_1(\OO(1))$ in the second variable, gives
+\[
+             H^d(Y)=\var_X^*H^d(X)\oplus\lambda H^{d-2}(Y)(-1).
+\]
+The second term restricts onto the entire Lefschetz summand of $H^d(Z)$ and is nondegenerate there. Its orthogonal complement inside $j^*H^d(Y)$ gives $P$. The construction is componentwise, and is equivariant on the full sum. Every primitive class restricts to zero on $D_Z$, by adjunction and weak Lefschetz in degree $d-2$ on the divisor.
+
+On $U$ the bundle $L$ is trivial. The Euler sequence and the tangent sequence for the zero locus give in $K_0(U)$
+\[
+ [T_U]=[T_X]+(2d+1)[H^{-1}]-1-[T_X]-[B_0]=d .
+\]
+Project the very ample embedding of $Z$ generally to $\PP^{2d+1}$ retaining the coordinate of $D_Z$, adding redundant coordinates if needed. The closure of the secants from each pair of geometric components has dimension at most $2d+1$ and is not contained in the hyperplane of that coordinate. A general center inside that hyperplane misses all these closures, including tangent lines, by dimension. Append zero coordinates to reach $\PP^m$. The affine normal bundle on $U$ has trivial reduced class and rank $m-d>d$.
+
+For clarity, equality of classes with a free module gives stable freeness by adding a complement to the auxiliary projective module. To cancel a free summand use any unimodular row $(a_1,\ldots,a_n)$ of length $n\ge d+2$. Choose constants $b_i$ outside the closure of the image of $(-a_i/a_n)_{i<n}$ on $a_n\ne0$, of dimension at most $d$. The first $n-1$ entries $a_i+b_i a_n$ then generate the unit ideal. Elementary operations make the last entry one and clear the others. Applying this to a split projection onto a free summand and iterating proves freeness.
+\end{proof}
+
+\section{Relative cohomology on bounded analytic domains}\label{s:relative}
+
+We specify the comparison facts being used, since the maps to be constructed must retain $N$ and the original Frobenius. For smooth quasi-compact rigid domains take geometric cohomology and for a pair $(B,T)$ take the fiber of the restriction of complexes. On a domain in an analytified smooth variety use its induced dagger structure when taking overconvergent cohomology.
+
+\begin{itemize}
+\item Away from $p$ use geometric rigid \'etale cohomology, first with $\ZZ/\ell^n$ coefficients, then derived inverse limit and inversion of $\ell$. We use descent, proper comparison, and invariance for a product with a closed disc \cite{Hub,BV}. For the pair of proper varieties $(Z,D_Z)$ the usual relative algebraic comparison follows by taking the fiber. Its cohomology is that of $U$ with compact supports.
+\item At $p$ use geometric dagger Hyodo--Kato cohomology with $(\varphi,N,G_{\Q_p})$ and its cup product \cite[\S5.3, Proposition 5.12 and (5.17)]{CN1}. We use descent and the comparison with dagger de Rham cohomology after scalar extension. Invariance under a closed disc follows by the integration homotopy on overconvergent forms, first on affinoids and then by descent. On smooth proper varieties the comparison with $D_{\pst}$ follows from \cite[Proposition 3.1 and Lemma 4.14]{CN2} and \cite[Theorem 6.4 and (6.5)]{CN3}. We use no comparison of ordinary $p$-adic \'etale cohomology on a closed disc with its de Rham cohomology.
+\end{itemize}
+
+All restrictions, products and excisions are taken with their operators. At $p$ one may check injectivity or nonvanishing after the de Rham comparison. The operator maps themselves always come from Hyodo--Kato theory. We use only finite admissible covers. The corrected Weil action at $p$ on the geometric Hyodo--Kato space uses the usual power of $\varphi$ to cancel the semilinear action of a Weil element on the maximal unramified field.
+
+\subsection*{A collar of a smooth divisor}
+
+Write $x_i$ for the affine coordinates from Lemma~\ref{l:pair} and use $\|x\|=\max_i|x_i|$. Choose $A_U$ sufficiently large in $|\Q_p^\times|$. On $Z^{\an}$ put
+\[
+ U_0=\{\|x\|\le A_U\},\qquad T_Z=\{\max_{i\ge1}|X_i|\ge A_U |X_0|\},
+ \qquad C_Z=U_0\cap T_Z .
+\]
+Then restriction $H^*(T_Z)\to H^*(D_Z)$ is an isomorphism, also after taking a product with any smooth quasi-compact factor. Indeed, cover $T_Z$ by the finitely many unit charts where $|X_j|$ attains the maximum. In each, $t=X_0/X_j$ has smooth zero locus. On the smooth affine chart take a regular vector field with derivative of $t$ equal to one modulo $t$, possible since $dt$ generates a direct summand on the zero locus. Dividing by that derivative gives a vector field with derivative exactly one near the zero locus. On bounded charts its flow for sufficiently small times converges uniformly, taking the zero locus to the level of $t$ at time $t$.
+
+Here are analytic details of this use of a flow. On slightly enlarged bounded charts with the denominator bounded away from zero the derivation is bounded in an affinoid presentation. For small time its exponential converges by the bound on $p$-adic factorials, with inverse at the negative time. The algebra homomorphism property follows by the iterated Leibniz rule. The displacement of each of the finitely many coordinate functions is strictly less than one for sufficiently small time. Thus unit inequalities and all equalities on overlaps are preserved, in both directions. The construction works on a strict neighborhood, giving the dagger maps as well. If a chart has empty zero locus in the bounded region, compactness excludes it for a sufficiently small tube. We obtain locally a product with a closed disc. Restriction to its zero section gives the isomorphism by disc invariance. The restriction maps agree on overlaps, so finite \v Cech descent proves the claim without requiring compatible choices of vector field.
+
+In particular the preimage $A_P$ of $P$ under $H^d(Z,T_Z)\to H^d(Z)$ sits in
+\begin{equation}\label{e:ext}
+ 0\longrightarrow B\longrightarrow A_P\longrightarrow P\longrightarrow0,\qquad
+ B=\coker\big(H^{d-1}(Z)\longrightarrow H^{d-1}(D_Z)\big).
+\end{equation}
+This uses the vanishing on $D_Z$ in Lemma~\ref{l:pair}. The group $B$ is a direct summand of $H^{d-1}(D_Z)$ since restriction followed by Gysin on $H^{d-1}(Z)$ is hard Lefschetz.
+
+At $p$ the relevant cohomology is finite and $\varphi$ is invertible by the long exact sequence. For precision, the subquotient argument below needs only equivariance on the relative group. Its image in a proper group has finite Weil inertia. To apply Lemma~\ref{l:gap} to \eqref{e:ext} with pure ends, one can also check finiteness of inertia directly. On an open subgroup of inertia acting trivially on both ends, $\sigma-1$ on $A_P$ factors through a $(\varphi,N)$-map $P\to B$. Any such map is a vector in the smooth semilinear module $P^\vee\otimes B$ and is therefore fixed by the Galois group of a finite extension. It would be an $N=0$ vector with corrected Frobenius eigenvalue one there. This is impossible in monodromy weight $-1$. Hence that subgroup acts trivially. The argument applies unchanged to pullbacks of the extension to pure direct factors. Away from $p$ we use the exact Weil--Deligne functor on the algebraic relative pair and the maps of local Galois representations.
+
+\subsection*{A split quadric}
+
+Use the smooth split quadric of dimension $2s=m-d$
+\[
+ Q=\{y^2=w^2+\textstyle\sum_{j=1}^s t_jt_{s+j}\}
+              \ \subset\ \PP^{2s+1}.
+\]
+The reflection changing only the sign of $w$ fixes $D_Q=\{w=0\}$ pointwise. It exchanges the two maximal linear spaces $y=\pm w$, $t_1=\cdots=t_s=0$ in opposite rulings. Their difference spans the anti-invariant line $\Q_\ell(-s)$ of $H^{2s}(Q)$, with nonzero square by the intersection pairing on a split quadric. For $A_Q$ sufficiently large put
+\[
+  Q_0=\{w=1,\ \|t\|\le A_Q\},\qquad
+  T_Q=\{\|t\|\ge A_Q |w|\},\qquad C_Q=Q_0\cap T_Q .
+\]
+On $T_Q$ one of the $t_i$ has maximal absolute value since $|y|\le\max(|w|,\|t\|)$. The preceding collar calculation applies, or one can solve for the paired variable in the chart $t_i=1$. Thus the reflection acts trivially on the cohomology of $T_Q$. The anti-invariant line lifts uniquely in the minus eigenspace of $H^{2s}(Q,T_Q)$ by the relative exact sequence. This is equivariant, including at the prime two, since the coefficient fields have characteristic zero.
+
+\section{Putting the product inside a double cover}
+
+\begin{lemma}\label{l:analytic}
+For every sufficiently large even $R$ there is a nonempty $p$-adic open set of degree-$R$ forms such that for each smooth associated double cover $V$ there is a finite admissible cover $V^{\an}=D'\cup T'$ and an isomorphism of pairs
+\begin{equation}\label{e:pairs}
+ (D',D'\cap T')\simeq
+ (U_0\times Q_0,\ (C_Z\times Q_0)\cup(U_0\times C_Q)).
+\end{equation}
+It is defined over $\Q_p$ and holds also with the induced dagger structures. One may simultaneously use at least $\lfloor R/R_0\rfloor^m$ disjoint copies of this pair for a fixed $R_0$, with $D'$ their union.
+\end{lemma}
+
+\begin{proof}
+Let $\mathfrak a$ be the ideal of $U\subset\A^m$. Take polynomials $F_i$, $1\le i\le2s$, in $\mathfrak a$ lifting a basis of $\mathfrak a/\mathfrak a^2$, and a generating set $G_j$ of $\mathfrak a$. There are a polynomial $g\equiv1\bmod\mathfrak a$, coefficients $a_{ji}$ and a matrix $b$ with
+\[
+         gG_j=\sum_i a_{ji}F_i,\qquad dF\,b=1\bmod\mathfrak a .
+\]
+Indeed $\mathfrak a/(F_i)$ has support disjoint from $U$ by Nakayama, and the conormal sequence splits on the smooth affine $U$.
+
+With $A_U,A_Q$ fixed, choose $\eta>0$ small and then $\delta=|\lambda|A_Q$ much smaller, with $\lambda\in\Q_p^\times$. Use value-group radii. Put
+\[
+ S_0=\{\|x\|\le A_U,\ \|G(x)\|\le\eta,\ \|F(x)\|\le\delta\}.
+\]
+Here $|g-1|<1$ and $\|G(x)\|\le C\delta<\eta$. The $G$ inequalities exclude extraneous components and have no boundary on this domain. There is an analytic isomorphism
+\[
+ U_0\times\{\|\xi\|\le\delta\}\ \xrightarrow{\ \sim\ }\ S_0,\qquad
+ (u,\xi)\mapsto x=u+b(u)v,\qquad F(x)=\xi .
+\]
+Solve the last equation for small $v$ at $v=0$ where the Jacobian is one. In the reverse direction solve $u+b(u)v=x,\ F(u)=0$ near $(x,0)$. The Jacobian there has determinant up to sign $\det(dF(x)b(x))$ close to one by the $G$ bound. This inverse is uniformly bounded, and the residual is bounded by $\delta$.
+
+More explicitly, on the bounded polydisc all Taylor coefficients of the polynomial systems admit fixed bounds. The Jacobian inverse uses a convergent geometric series since $dF b-1$ has entries in $\mathfrak a$. The same bounds hold in affinoid presentations with coordinates $F_i/\delta$ and $G_j/\eta$ of norm at most one. Choose a fixed small ball where the nonlinear remainder composed with the initial Jacobian inverse has Lipschitz constant less than one, and then choose $\delta$ so the initial correction lies inside it. Iterating gives the unique small solution with displacement $O(\delta)$. The relations with $g$ imply $G(u)=0$ for the reverse solution. These estimates also give $\|G(x)\|<\eta$ in the forward direction. Uniqueness proves the two maps inverse. The strict estimates persist on slightly enlarged domains and the displacement is strictly below $A_U$, preserving the equality boundary.
+
+Use $t_i=F_i(x)/\lambda$ and the polynomial
+\[
+             f_0(x)=1+\sum_{j=1}^s t_jt_{s+j}.
+\]
+On the pullback of $S_0$, the equation $y^2=f_0(x)$ gives exactly $U_0\times Q_0$. A sufficiently close perturbation has equation
+\[
+ y^2=1+\sum_j t_jt_{s+j}+E(u,t)
+\]
+where the norm and Lipschitz constant of $E$ can be made arbitrarily small on a slightly enlarged region. Scale $(t,y)$ from the unperturbed equation by a factor $\rho$ close to one satisfying
+\[
+                      \rho^2=1+E(u,\rho t).
+\]
+The equation for $z=\rho-1$ is a contraction $z\mapsto(E(u,(1+z)t)-z^2)/2$ on a sufficiently small ball of radius less than $|2|$, including when $p=2$. The inverse divides $(t,y)$ by the square root of $1+E(u,t)$ close to one. Both maps preserve $\|t\|=A_Q$. This proof allows any sufficiently small analytic perturbation on the enlarged region.
+
+For the other region use the union of $\|x\|\ge A_U$ in homogeneous coordinates with the domains in the bounded polydisc given by $\|G(x)\|\ge\eta$ or $\|F(x)\|\ge\delta$. Pull back to the double cover. These weak inequalities give a finite admissible cover by rational domains on standard charts. The only equalities on the overlap with the first region are the two boundaries in \eqref{e:pairs}, with their union as asserted.
+
+\paragraph{Repetition.}
+Let $R_0\ge1$ bound the degree of $f_0$, put $b=\lfloor R/R_0\rfloor$, and choose $b$ distinct integers $\beta_i$. For a polynomial $P_0(x)=\prod_i(x-\beta_i)$ set $w_i=v_p(P_0'(\beta_i))$. Choose $a$ so large that $n_i=a-w_i>0$ and $n_i>v_p(\beta_i-\beta_j)$ for $j\ne i$. On $x=\beta_i+p^{n_i}v$ we have
+\[
+ p^{-a}P_0(x)=p^{-w_i}P_0'(\beta_i)v
+                  \prod_{j\ne i}\left(1+\frac{p^{n_i}v}{\beta_i-\beta_j}\right).
+\]
+This polynomial maps the unit disc in $v$ isomorphically to the unit disc by an invertible linear term and a strictly contracting error. The inverse works also on a slightly enlarged disc. The boundary maps to the boundary. Multiply by a constant of absolute value $A_U$ to get a polynomial $h$ mapping each of the disjoint discs onto the required coordinate disc.
+
+Substitute $h$ in each variable of $f_0$. The degree is at most $bR_0$. The $b^m$ product polydiscs give disjoint copies of the construction. After pullback by the local inverses any sufficiently small coefficient perturbation still satisfies the analytic bounds on all copies, since there are finitely many. For $T'$ intersect the opposite closed regions for the individual copies, including the exterior of each product polydisc in its opposite region. Their intersections with the copies give exactly the same boundaries because the discs are disjoint. Homogenize to degree $R$ throughout. This proves the lemma.
+\end{proof}
+
+\section{Proof of the realization theorem}
+
+Set
+\[
+               T=(T_Z\times Q)\cup(Z\times T_Q)
+                         \quad\text{in } (Z\times Q)^{\an}.
+\]
+On each copy the bounded pair of Lemma~\ref{l:analytic} is also the compact region and its overlap with $T$ in $Z\times Q$. Apply Mayer--Vietoris to the two coverings, taking fibers over the respective opposite regions. Excision gives an isomorphism
+\[
+ \bigoplus_{\text{copies}} H^*(Z\times Q,T)\ \simeq\ H^*(V,T')
+\]
+with relative cup products, and the products between different copies are zero. External cup with the relative anti-invariant line of $Q$, followed by excision and forgetting supports, gives a map
+\begin{equation}\label{e:map}
+          \bigoplus_{\text{copies}} A_P(-s)\ \xrightarrow{\ \theta\ }\ H^m(V).
+\end{equation}
+
+\begin{lemma}\label{l:pairing}
+The pairing on the target of \eqref{e:map} pulls back on each copy to the pairing on $P(-s)$ times nonzero scalars on geometric components. These pairings are mutually orthogonal. In particular the radical on the source of \eqref{e:map} is the sum of the copies of $B(-s)$.
+\end{lemma}
+
+\begin{proof}
+The relative top group $H^{2m}(Z\times Q,T)$ maps isomorphically to $H^{2m}(Z\times Q)$. Indeed the two pieces of $T$ and their intersection have the cohomology of
+\[
+           D_Z\times Q,\qquad Z\times D_Q,\qquad D_Z\times D_Q
+\]
+by the collar comparisons, of dimensions $m-1,m-1,m-2$. Thus $H^{2m-1}(T)=H^{2m}(T)=0$. The ordinary product on $Z\times Q$ now computes the relative product. The square of the quadric line is nonzero.
+
+It remains to show that each of these relative top lines maps nontrivially to $H^{2m}(V)$. Choose a geometric point in the interior of the corresponding region in each component, away from the boundary. One can take a point of $U$ over a finite extension and $t=0$, $y=1$ on $Q$, increasing the initial radii if necessary. Transport it by the isomorphism of pairs. For its image $x$ on $V$, the top class supported at $x$ maps into $H^{2m}(V,T')$ with nonzero absolute image, by the degree of a point. It maps to zero on all other relative factors by restriction. These statements follow away from $p$ by restricting the algebraic relative pair $(V,V\setminus\{x\})$ and using proper comparison on $V$. At $p$ make this nonvanishing check after passage to dagger de Rham cohomology. The algebraic de Rham class with support restricts to the indicated relative pair, with nonzero absolute image by proper de Rham comparison. No assertion identifying the two cohomologies of $V\setminus\{x\}$ is required. This proves nonvanishing on each component, and the result follows from relative multiplicativity and the componentwise nondegeneracy in Lemma~\ref{l:pair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Let $J$ be the image of \eqref{e:map} and $C$ the image of the sum of $B(-s)$. Lemma~\ref{l:pairing} shows that the kernel of $\theta$ lies in that sum. Thus $J$ has radical $C$ and
+\begin{equation}\label{e:red}
+                      J/C\simeq\bigoplus_{\text{copies}}P(-s)
+\end{equation}
+as actual Weil--Deligne modules. In particular this gives the subquotient assertion by the preliminary normalized reduction. Under $\WMC_{p,\ell}$, $P$ and $B$ have the weights in Lemma~\ref{l:gap}. Compose the resulting section of \eqref{e:ext} with \eqref{e:map} after twisting. The image is nondegenerate by the pairing lemma and splits by orthogonal projection.
+
+More generally, suppose $B$ has monodromy weight $d-1$ and we need just a direct factor $P_0$ of $P$ with monodromy weight $d$. Take also the image of the adjoint idempotent for the nondegenerate pairing induced on $P$ by Lemma~\ref{l:pairing}, with twists removed. It pairs perfectly with $P_0$ and has the same monodromy weight. Apply Lemma~\ref{l:gap} to the pullback of \eqref{e:ext} to each of the two factors. The two lifts still pair perfectly after \eqref{e:map}, so the second lift gives a retraction of the first by duality. This works even when $P_0$ itself is isotropic.
+
+For $D\le3$ we have $d\le3$ and $\dim D_Z\le2$. Weight--monodromy for dimensions at most two is known at every coefficient prime by Rapoport--Zink and the crystalline results of Mokrane and Nakkajima, with alterations and trace \cite{RZ,Mok,Nak,dJ}. See also \cite[after Conjecture 1.13]{Sch} and \cite[after Conjecture 1.1]{BKV}. Degrees with complementary lower degree $j\le2$ reduce to that case by restriction to a smooth $j$-dimensional ample complete intersection and hard Lefschetz. Induction preserves monodromy weight, as is seen by restriction to a common finite Galois extension. Thus the preceding two-factor argument proves (c).
+
+Finally take $R_0$ common to all the prescribed $p$. At each $p$ multiply the local polynomial by a sufficiently large even power of $p$ to make it integral. This is a local coordinate change on the double cover, and the open neighborhood then contains a coefficient congruence class. Use the Chinese remainder theorem with the conditions of \cite[Theorem 1]{Sym} away from the prescribed primes to obtain smooth branch and full monodromy throughout a single integral class. Include also the two auxiliary prime conditions of \cite[Theorem 2]{Adel} away from all existing conditions. Its exceptional set of density zero inside that progression still has density zero after the finitely many additional congruences. This proves the final assertion.
+\end{proof}
+
+\section{The single Tate eigenvalue}
+
+\begin{proof}[Proof of Theorem~\ref{t:equiv}]
+Theorem~\ref{t:main} and the identity coset give (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii). A smooth double cover $z^2=f$ of branch degree $2c$ is dominated by the smooth ordinary projective hypersurface $t^{2c}=f$ via $z=t^c$. Pullback splits by degree-normalized trace. The hypersurface has weight--monodromy by Scholze \cite[Theorems 1.14 and 9.6]{Sch} away from $p$ and by Binda--Kato--Vezzani \cite[Theorems 1.2 and 5.6]{BKV} at $p$. Monodromy filtrations commute with direct sums. Restriction to a finite extension and the specified unramified normalization preserve the assertion with the corresponding weight shift. Thus (iii) implies the conjecture for every odd middle degree. For even middle degree take the product with an elliptic curve with good reduction and use the K\"unneth factor with its $H^1$, which has weight one and $N=0$. All other degrees reduce to the middle case by hard Lefschetz and smooth ample cuts. This proves (i).
+
+For (i) $\Rightarrow$ (iv) use the weights at most $2a-1$ on the untwisted $\ker N$, whereas $p^a$ has weight $2a$. We give the converse explicitly.
+
+\paragraph{A wrong weight gives a vector one step too high.}
+Reduce a failure to middle degree $d$ on a smooth projective $d$-fold. Make a finite extension over which finite Weil inertia acts trivially, a semistable alteration exists and geometric components split. Failure persists under finite extension by taking Frobenius powers. Every eigenvalue here is an algebraic integer of nonnegative Weil weight. Indeed pullback to the alteration splits by trace. The weight spectral sequence has terms from the cohomology of smooth proper strata with twists by nonpositive integers \cite{RZ,Mok,Nak}. Apply the finite-field weight and integrality theorems \cite{Weil,KM} and proper comparison at $p$. One can equivalently do the calculation over any further common finite extension.
+
+For detecting the weights only, replace $F$ by its semisimple part. The relation with $N$ is unchanged, since the unipotent part centralizes $N$. The module is now a sum of homogeneous strings with $N$ lowering the weight by two at each step. This follows, for example, by choosing homogeneous Jordan bases for the nilpotent operator along the orbits of multiplication of eigenvalues by $q$. A string has center equal to the average of its top and bottom weights. Monodromy weight $d$ means all centers equal $d$. Poincar\'e duality pairs centers $d+r$ and $d-r$, so a failure gives a string of length $l$ with center $d+r$ for some integer $r\ge1$.
+
+Put $n=r+l-2\ge0$. Tensor with $\operatorname{Sym}^n H^1(E)$ for a split Tate elliptic curve $E$. This is a geometric direct summand in the product with $n$ copies of $E$. The Tate curve gives the length-two string of weights zero and two at every coefficient prime, by the Tate curve calculation or the weight spectral sequence for a split polygon and weight--monodromy for curves. Its symmetric power is the string of length $n+1$ centered at $n$. The elementary tensor rule
+\[
+  \operatorname{Sym}^{l-1}\otimes\operatorname{Sym}^{r+l-2}
+                       \ \supset\ \operatorname{Sym}^{r-1}
+\]
+for the standard two-dimensional $\mathfrak{sl}_2$-module gives a string of length $r$ with center $e+r$, where $e=d+n$. Its bottom has weight $e+1$. The actual kernel of $N$ therefore contains a Frobenius eigenvector of eigenvalue $\alpha$ of weight $e+1$. Indeed the generalized eigenspace in that kernel is nonzero before semisimplification and hence contains an eigenvector.
+
+\paragraph{Removing the eigenvalue.}
+Write $w=e+1$. The algebraic integer $q^w/\alpha$ is a complex conjugate of $\alpha$. A $w$-th root $\beta$ of it is a $q$-Weil algebraic integer of weight one. Honda--Tate \cite{Hon,Tat} gives an abelian variety over $\F_q$ with this Frobenius eigenvalue on $H^1$, including in rational crystalline cohomology by \cite{KM}. After a finite residue extension choose a smooth ample complete-intersection curve whose $H^1$ contains the indicated $H^1$ by weak Lefschetz. If the abelian variety is a curve take it itself. The curve lifts to the Witt ring, by successive smooth liftings since $H^2(T)=0$ on a curve, lifting a polarization since $H^2(\OO)=0$, and projective formal existence. This gives a good reduction curve over a finite extension of the local field.
+
+Tensor with $w$ copies of its $H^1$. If the additional residue degree is $u$, the eigenvalues on the chosen lines give
+\[
+                        \alpha^u\beta^{wu}=q^{wu}.
+\]
+The product has middle degree $e+w=2w-1$, with an actual inertia-fixed $N=0$ eigenvector which becomes invariant after twisting by $w$. Regard the product as a $\Q_p$-scheme by composition. The induced invariant, by Frobenius reciprocity and the formula for $N$ on induction, contradicts \eqref{e:vanish}. This proves (iv) $\Rightarrow$ (i).
+\end{proof}
+
+\section{A central Euler factor on rational varieties}\label{s:rational}
+
+The vanishing test has a version over the rational numbers. The size of an allowed exceptional pole can even be an arbitrary function of dimension.
+
+For a smooth projective $M$-fold $T/\Q$ put
+\[
+  D_{p,\ell}(T,t)=\det\!\left(1-tF\ \middle|\
+            \ker\!\left(N\mid H^M(T_{\Q_p})\right)^I\right).
+\]
+Here the notation inside the determinant means the inertia invariants of the kernel of $N$. After a choice of complex coefficient embedding the inverse of $D_{p,\ell}(T,p^{-s})$ is the middle local Euler factor with this coefficient convention. In odd dimension $M$, $s=(M+1)/2$ is the central argument. We only evaluate a polynomial at the rational number $p^{-(M+1)/2}$. No continuation of a global $L$-function is involved.
+
+\begin{theorem}\label{t:poles}
+Fix $p,\ell$. The following dichotomy holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\WMC_{p,\ell}$ holds, the central argument gives no pole for any smooth projective odd-dimensional $T/\Q$.
+\item If $\WMC_{p,\ell}$ fails, then for every sufficiently large odd $M$ and every $k\ge1$ there is a smooth projective $\Q$-rational $M$-fold $T/\Q$ of geometric Picard number two for which the pole order is at least $k$. One may take a single blowup of $\PP^M$ in a smooth geometrically integral center of very ample canonical bundle. Its dimension can be fixed independently of $M$ and $k$.
+\end{enumerate}
+Consequently it suffices to bound the pole orders in this class separately in each of an unbounded sequence of odd dimensions, with no restriction on the growth of the bounds.
+\end{theorem}
+
+\begin{proof}
+Part (a) is immediate from the kernel weight bound. Suppose the conjecture fails. The proof of Theorem~\ref{t:equiv} produces an odd $d=2a-1$ and a smooth projective geometrically connected $d$-fold $Y$ over a finite extension $L/\Q_p$ with a nonzero invariant in $H^d(Y)(a)$ killed by $N$. For geometric connectedness one can choose a component after a further finite extension and project to a nonzero component of the vector.
+
+At this one coefficient prime we may realize the same local data by a smooth projective geometrically connected $Y_0$ over a number field $E$ with a place $v$ satisfying $E_v=L$. For completeness, embed a number field dense in $L$ by approximating the minimal polynomial of a primitive element and using Krasner's lemma. Spread a projective embedding and equations over a smooth finite type base over that field with an $L$-point giving $Y$. This uses the smooth locus at the generic point of the finitely generated field of definition and spreading out, shrinking to smooth projective geometrically connected fibers. In an \'etale chart near the point, approximate the coordinates by algebraic numbers in the dense subfield and lift locally by the inverse function theorem. This gives a point over a finite extension inside $L$ still dense in $L$. For $\ell\ne p$ the local representations agree by \cite[Corollary 4.10 and Proposition 5.2]{Kis}. For $\ell=p$ choose a small disc with a full horizontal basis of the Gauss--Manin connection \cite[Theorem 9.7]{Shi} and use \cite[Theorem 3.3]{BS} for the unfiltered module. See \cite[Lemmas 3 and 4]{Local} for the simultaneous version.
+
+Take $W=\operatorname{Res}_{E/\Q}Y_0$ and let $U'=W^{k+1}$. These are smooth projective geometrically integral varieties, by the product description after finite Galois extension and descent of an external tensor product polarization. Over $\Q_p$, the K\"unneth summands of $H^d(W)$ with degree $d$ on one factor and degree zero on the others include $\Ind_{W_L}^{W_{\Q_p}} H^d(Y)$, from the orbit at $v$. The summands for different factors are distinct because $d>0$. Induction carries the normalized invariant to an invariant by Frobenius reciprocity. Therefore $H^d(U')(a)$ has at least $k+1$ independent such vectors.
+
+Take a smooth geometrically integral $d$-dimensional complete intersection $Z'\subset U'$ of sufficiently high equal degrees over $\Q$. This is possible by Bertini, with at least one cut. Its canonical bundle is very ample by adjunction for sufficiently high degree. Hard Lefschetz and Gysin split the restriction on $H^d$ as before. Embed $Z'$ in $\PP^M_\Q$ for any $M\ge2d+1$, by a general linear projection or adding zero coordinates. Let
+\[
+                       T=\operatorname{Bl}_{Z'}\PP^M .
+\]
+This is $\Q$-rational, with geometric Picard group generated freely by the exceptional divisor and the pullback of a hyperplane. For odd $M$ put $j=(M-d)/2$. The blowup formula has a direct summand
+\[
+                H^d(Z')(-j)\ \subset\ H^M(T),\qquad 1\le j<M-d .
+\]
+It is defined by the projective bundle and Gysin maps and is compatible with the unfiltered local functor. Since $a+j=(M+1)/2$, the indicated eigenvalue has geometric multiplicity at least $k$ on $(\ker N)^I$. Its algebraic multiplicity, the pole order, is at least as large.
+\end{proof}
+
+\section{Where a failure would occur}\label{s:obstruction}
+
+Apply the above construction to $Y/\Q_p$ in \eqref{e:vanish} with $d=2a-1$ and $P$ the copy of $H^d(Y)$ itself, omitting all initial padding. Use one copy and write $m=d+2s=2b-1$. Take inertia invariants of \eqref{e:red}, an exact operation by averaging. Denote the resulting ambient space, subspace, radical and quotient by
+\[
+            H=H_{p,\ell}(f)^I,\qquad J,\qquad C,\qquad P'=J/C .
+\]
+Thus $P'\simeq (H^d(Y)(-s))^I$. The restricted pairing on $H$ is perfect, and $J$ again has radical $C$ by averaging. Write $+$ and $-$ for generalized eigenspaces of $F$ at $p^b$ and $p^{b-1}$. These spaces pair perfectly in $H$. Monodromy weight $m$ on the target gives
+\[
+                          N:H_+\xrightarrow{\ \sim\ }H_- .
+\]
+Indeed the two weights are $m+1$ and $m-1$ and the corresponding graded pieces of the monodromy filtration identify with those weight spaces via primary decomposition. The isomorphism of graded pieces respects the indicated eigenvalues with the norm shift.
+
+\begin{proposition}\label{p:ob}
+On $\mathcal D=C_-/NC_+$ there is a symmetric form
+\[
+             \mathcal B(\bar x,\bar y)=\langle N^{-1}x,y\rangle .
+\]
+There are a canonical isomorphism and inclusion
+\begin{equation}\label{e:rad}
+ \ker(N:P'_+\to P'_-)
+       \ \simeq\ (C_-\cap NJ_+)/NC_+\
+       \subseteq\operatorname{rad}(\mathcal B).
+\end{equation}
+The last inclusion is equality for the analogous construction with $J$ replaced by $C^\perp$. In particular $\WMC_{p,\ell}$ is equivalent to $C_-\cap NJ_+=NC_+$ for one such construction for every test input. Nondegeneracy of $\mathcal B$ in each case suffices.
+\end{proposition}
+
+\begin{proof}
+Isotropy of $C$ and skew-adjointness of $N$ show the displayed form is well defined. It is symmetric since the original pairing is alternating. Lift a class of the kernel to $z\in J_+$ and send it to $Nz$ modulo $NC_+$. This is well defined and injective since $N$ is injective on $H_+$. The image is the middle term of \eqref{e:rad}. It pairs to zero against $C_-$ because $J\perp C$. Conversely the inverse under $N$ of an element representing the radical pairs to zero against $C_-$, hence against all of $C$ by the generalized eigenvalue pairing. This proves the assertion for $C^\perp$. Finally any nonzero kernel in \eqref{e:rad} contains an actual eigenvector, which is exactly a violation of \eqref{e:vanish} after removing the twist. Apply Theorem~\ref{t:equiv}.
+\end{proof}
+
+The space $\mathcal D$ is a quotient of the corresponding space $B'_- / NB'_+$ for $B'=(B(-s))^I$. If $B$ has monodromy weight $d-1$, only strings of length one of $B'$ at this eigenvalue contribute to that source. This gives another sufficient condition by absence of that primitive eigenvalue.
+
+\paragraph{Why boundary purity alone cannot finish the argument.}
+Here is an abstract example, with no claim of geometric realization. Take any positive odd integer $k\le m$. Let $H$ have basis $v_i,w_i$ for $0\le i\le k$, trivial Weil inertia, eigenvalue $p^{(m-k)/2+i}$ on both vectors at index $i$, and $N$ lowering the index by one, killing index zero. Give it the alternating form determined by
+\[
+           \langle v_i,w_{k-i}\rangle=(-1)^i
+\]
+with other pairings between the two strings zero, and each string isotropic. The module has monodromy weight $m$. The space $C=\langle v_0,\ldots,v_{k-1}\rangle$ is isotropic of monodromy weight $m-1$. Yet $C^\perp/C$ consists of the classes of $v_k,w_0$, with $N=0$ and weights $m+k,m-k$. For $k=1$ the symmetric form above is identically zero on a line. Even an injective map from a pure boundary with the correct weight thus leaves a geometric nondegeneracy question.
+
+\section{An inverse problem for local parameters}\label{s:inverse}
+
+We can characterize the Frobenius-semisimple parameters occurring in this construction, up to normalization. In particular no condition on the finite inertia group needs to be added to the numerical conditions below. By a Weil--Deligne module over $\OOQ$ we mean one with finite Weil inertia and algebraic coefficients, with the convention for $N$ of Section 1. A $p$-unit means an algebraic number that is a unit at every finite place away from $p$.
+
+\begin{theorem}\label{t:inverse}
+Let $D_0$ be a Frobenius-semisimple Weil--Deligne module over $\OOQ$ for $K/\Q_p$ and let $w$ be an integer. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D_0$ has monodromy weight $w$ and all Frobenius eigenvalues are $p$-units.
+\item For some smooth odd-dimensional double cover of projective space over $\Q$ with smooth branch, say of dimension $m$, the normalization $D_0\otimes\chi_{K,m-w}$ is a direct summand of the restricted middle Weil--Deligne module over $K$ at some coefficient prime and embedding.
+\item For every sufficiently large $m=2^h-1$, and every sufficiently large admissible branch degree in that dimension, one can take a single congruence class of smooth covers with full monodromy for which
+\[
+           \Ind_{W_K}^{W_{\Q_p}}(D_0\otimes\chi_{K,m-w})
+                       \quad\text{splits off }H_{p,\ell}(f)
+\]
+for every $\ell$ and every embedding $\OOQ\hookrightarrow\field$. The ambient representation here has its actual Frobenius.
+\end{enumerate}
+The last assertion works for any finite list at once, with the repetition and adelic conclusions of Theorem~\ref{t:main}.
+\end{theorem}
+
+\begin{proof}
+Condition (iii) implies (ii). The ambient weight in (ii) is $m$ by the hypersurface argument of Theorem~\ref{t:equiv}. Semistable alteration and the weight spectral sequence give integrality of all Frobenius eigenvalues after taking a positive power. Poincar\'e duality on the same middle degree gives integrality also for $q^m$ divided by each eigenvalue, after taking that power. Thus they are units away from $p$. Removing the unramified normalization proves (i).
+
+Assume (i). Over a finite extension $L/K$ kill the finite inertia, for example by taking the field cut out by an open normal subgroup of the absolute Galois group meeting inertia inside the given kernel. Frobenius remains semisimple since a positive power is a power of the initial Frobenius. Decompose into strings
+\[
+                    \alpha,\ \alpha q_L,\ldots,\alpha q_L^{l-1}
+\]
+with $\alpha$ the bottom eigenvalue. Its weight is $w-l+1$. Choose a common odd integer $d$ greater than all the lengths so large that $\alpha'=q_L^{(d-w)/2}\alpha$ is integral for each string. This is possible by the $p$-unit condition. Then $r=d-l+1>0$, and any $r$-th root of $\alpha'$ is a weight-one Weil integer. By the same Honda--Tate and lifting argument as in Theorem~\ref{t:equiv}, after finite extension a good reduction curve supplies that eigenline with the corresponding power of Frobenius. Its $H^1$ is Frobenius-semisimple at every coefficient prime. Indeed finite-field Frobenius is central in the semisimple rational endomorphism algebra of the Jacobian over its field of definition, so its minimal polynomial is squarefree. The cohomological eigenvalue lists agree at all primes. Use $r$ such factors, then $l-1$ split Tate curves and the symmetric-power summand on the latter. This gives exactly the normalized string in degree $d$ of a product of $d$ curves. One may take all needed residue extensions jointly, and include all conjugate choices and enough copies to avoid any multiplicity issue. Further restriction merely raises the eigenvalues and retains the strings. Induction and the averaging retraction recover the prescribed inertia over the original fields.
+
+\paragraph{Lifting the products without a conjecture.}
+For each curve $C_i$ take a finite nonempty reduced divisor $D_i$ containing the support of the zeros and poles of a rational differential, enlarging it until very ample. The tangent bundle on $U_i=C_i\setminus D_i$ is trivial. Use its affine chart and tube $T_i$ as in Section~\ref{s:relative}. The exact sequence
+\[
+  0\longrightarrow H^0(D_i)/H^0(C_i)\longrightarrow
+        H^1(C_i,T_i)\longrightarrow H^1(C_i)\longrightarrow0
+\]
+splits by Lemma~\ref{l:gap} using only weights for finite sets and curves. Take external relative products on $Z=\prod_i C_i$. For the opposite region $T_Z$ use the union of the inverse images of all the $T_i$. This gives a lift of the complete tensor $\bigotimes_i H^1(C_i)$, whose pairing in $H^d(Z)$ is nondegenerate by K\"unneth.
+
+The product affine embedding of $U=\prod_i U_i$ gives the desired cutoff by coordinate bounds. Rescale to a common radius. For products over finite extensions use composition to $\Q_p$ and disjoint union as before. To obtain an affine embedding over $\Q_p$ retain the affine coordinates of each product extended by zero on the others, and adjoin the integral idempotents of the components and integral generators of the constant field extensions. These functions generate the affine algebra and the extra coordinates have absolute value at most one. Over the geometric components this gives exactly the chosen cutoff and its conjugates. The tangent bundle remains trivial. Append enough zeros to make the normal bundle free and take any sufficiently large $m$ in the stated sequence.
+
+Apply Lemma~\ref{l:analytic}, which used only the free normal bundle and the coordinate cutoff. The relative top-degree argument of Lemma~\ref{l:pairing} still applies. An intersection of $a$ distinct pieces of the opposite region, including the quadric piece when present, has the cohomology of a proper variety of dimension $m-a$ by the collar calculations. In \v Cech degree $a-1$ its largest possible total degree is $2(m-a)+a-1\le2m-2$. The interior point argument is unchanged. Hence the lifted tensor splits off after the additional twist $-(m-d)/2$. Choose the final form exactly as for Theorem~\ref{t:main}. This proves (iii).
+\end{proof}
+
+\begin{corollary}\label{c:inverselocal}
+For an individual smooth projective $X/K$ and $i$, one can choose one smooth cover over $\Q$ as above realizing $H^i(X)[m]$ after Frobenius semisimplification of the input, with all of $N$, as a direct summand of the actual local middle degree at every coefficient prime at which $H^i(X)$ has monodromy weight $i$. Conversely such a splitting at a prime implies that weight assertion there.
+\end{corollary}
+
+\begin{proof}
+For sufficiency choose a common finite extension admitting a semistable alteration. This kills the finite Weil inertia action at all primes by the trace splitting. The possible Frobenius eigenvalues over this extension belong to a fixed finite set up to embeddings by the weight spectral sequence and finite-field compatibility of its strata. String lengths and multiplicities are bounded by the common Betti number. Include in the preceding construction every possible string of the correct weight over that extension, with sufficient multiplicity. Recover the input by induction and restriction as above. Frobenius semisimplification commutes with these restrictions and preserves the weights on the monodromy filtration. This also proves necessity by the pure ambient weight.
+\end{proof}
+
+This last argument gives a direct summand for the actual input whenever Frobenius is semisimple on it. The direct assertion of Theorem~\ref{t:main}(b) under the general weight hypothesis retains even arbitrary Frobenius Jordan blocks. The two arguments use different information.
+
+\paragraph{Scope.}
+The proofs use classical comparison, alteration and monodromy results and the indicated companion drafts. No general arithmetic reciprocity assertion is an input. This AI-assisted research draft has no external peer review or formal verification. The literature search is incomplete. In particular we make no priority claim for the criteria or the methods used in their proofs.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Real} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/c78e44c102f004ab5f1b384048635d4bda16d985/gln-research/hodge/realization}{\emph{Finite-field cohomology on one double cover over $\Q$}}, companion research draft.
+\bibitem{Adel} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/c2f2b266f86c0ff29fe35482ba6dff1b7f54a77a/gln-research/hodge/adelic}{\emph{Maximal adelic images for double covers of projective space}}, companion research draft.
+\bibitem{Sym} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/fd12bf3cc707ef280e0ed947704125d761db1fed/gln-research/hodge/symplectic}{\emph{Full symplectic monodromy at every coefficient prime}}, research draft.
+\bibitem{CN1} P. Colmez and W. Nizio\l, \emph{On $p$-adic comparison theorems for rigid analytic varieties, I}, \href{https://arxiv.org/abs/1905.04721v2}{arXiv 1905.04721v2}.
+\bibitem{CN2} P. Colmez and W. Nizio\l, \emph{On the cohomology of $p$-adic analytic spaces, I: The basic comparison theorem}, \href{https://arxiv.org/abs/2104.13448v3}{arXiv 2104.13448v3}.
+\bibitem{CN3} P. Colmez and W. Nizio\l, \emph{On the cohomology of $p$-adic analytic spaces, II: The $C_{\st}$-conjecture}, \href{https://arxiv.org/abs/2108.12785v4}{arXiv 2108.12785v4}.
+\bibitem{dJ} A. J. de Jong, \emph{Smoothness, semi-stability and alterations}, Publ. Math. IH\'ES 83 (1996), 51--93.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{KM} N. Katz and W. Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten, Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. 68 (1982), 21--101.
+\bibitem{Wat} W. C. Waterhouse, \emph{Abelian varieties over finite fields}, \href{https://www.numdam.org/item/ASENS_1969_4_2_4_521_0.pdf}{Ann. Sci. \'Ecole Norm. Sup. (4) 2 (1969), 521--560}.
+\bibitem{BKV} F. Binda, H. Kato and A. Vezzani, \emph{On the $p$-adic weight-monodromy conjecture for complete intersections in toric varieties}, \href{https://arxiv.org/abs/2207.00369v2}{arXiv 2207.00369v2}.
+\bibitem{Sch} P. Scholze, \emph{Perfectoid spaces}, \href{https://arxiv.org/abs/1111.4914}{arXiv 1111.4914}.
+\bibitem{BV} F. Bambozzi and A. Vezzani, \emph{Rigidity for rigid analytic motives}, \href{https://arxiv.org/abs/1810.04968v2}{arXiv 1810.04968v2}, proof of Proposition 1.12.
+\bibitem{Hub} R. Huber, \emph{\'Etale cohomology of rigid analytic varieties and adic spaces}, Aspects of Mathematics E30, 1996, Example 0.1.1(ii).
+\bibitem{Mok} A. Mokrane, \emph{La suite spectrale des poids en cohomologie de Hyodo--Kato}, Duke Math. J. 72 (1993), 301--337, especially Th\'eor\`eme 5.3 and Corollaire 6.2.3.
+\bibitem{Nak} Y. Nakkajima, \emph{$p$-adic weight spectral sequences of log varieties}, J. Math. Sci. Univ. Tokyo 12 (2005), 513--661, and \emph{Signs in weight spectral sequences, monodromy-weight conjectures, log Hodge symmetry and degenerations of surfaces}, Rend. Sem. Mat. Univ. Padova 116 (2006), 71--185.
+\bibitem{Hon} T. Honda, \emph{Isogeny classes of abelian varieties over finite fields}, J. Math. Soc. Japan 20 (1968), 83--95.
+\bibitem{Tat} J. Tate, \emph{Classes d'isog\'enie des vari\'et\'es ab\'eliennes sur un corps fini (d'apr\`es T. Honda)}, S\'eminaire Bourbaki, Expos\'e 352, 1968--69.
+\bibitem{Local} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/088efd1684ba8163b160c7bb55aa908bd292293f/gln-research/hodge/compatibility}{\emph{Local comparison for smooth proper cohomology in mixed characteristic}}, companion research draft.
+\bibitem{BS} L. A. Betts and J. Stix, \emph{Galois sections and $p$-adic period mappings}, \href{https://arxiv.org/abs/2204.13674v1}{arXiv 2204.13674v1}.
+\bibitem{Kis} M. Kisin, \emph{Local constancy in $p$-adic families of Galois representations}, Math. Z. 230 (1999), 569--593. \href{https://people.math.harvard.edu/~kisin/dvifiles/locconstpap.dvi}{Author's version}.
+\bibitem{Shi} K. Shimizu, \emph{A $p$-adic monodromy theorem for de Rham local systems}, \href{https://arxiv.org/abs/2003.10951v2}{arXiv 2003.10951v2}.
+\end{thebibliography}
+\end{document}
