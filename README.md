@@ -12,6 +12,8 @@
 
 [Six earlier nonlinear geometry drafts](banach-geometry/) · [Uniform and coarse universality](banach-geometry/papers/universality.pdf) · [Net distance zero](banach-geometry/papers/nets.pdf)
 
+**[Research notes and review history](research-notes/)** · [Planar transport](research-notes/01-bourgain/) · [Markov type](research-notes/02-markov/) · [Honeycomb walks](research-notes/03-honeycomb/)
+
 These are AI-assisted research drafts for independent review. **We make no claim of priority for any result.** Literature searches are incomplete. Each project distinguishes formal proofs from written arguments and finite checks.
 
 Willy Nilsson, with AI assistance from ChatGPT and Codex. The [Borel equidecomposition project](proofatlas/borel) contains two research manuscripts and a Lean 4 project with its own [reproduction instructions](proofatlas/borel/README.md#reproduce). The main theorem in Lean proves a conditional deduction from the measurable matching and null-charge hypotheses. The analytic inputs and the full manuscripts have not been formally verified.
