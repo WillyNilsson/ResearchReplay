@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{blueink}{HTML}{075D65}
+\hypersetup{colorlinks=true,urlcolor=blueink,citecolor=blueink,linkcolor=blueink,
+pdfauthor={Willy Nilsson with substantial AI assistance},pdftitle={Projection by adding a polytope one vertex at a time}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CAT}{\operatorname{CAT}(0)}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\atg}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Projection by adding a polytope one vertex at a time}
+\author{Willy Nilsson\\[-1pt]\small Research draft prepared with substantial AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lower bound for the cost of a shared binary label can use a different Euclidean region for each supporting direction and level. In particular one may fold distinct pages of a book independently onto either side of the spine. The cost dominates the normalized Euclidean mean width of each folded list. This proves a special case of a weighted four-point inequality. We show that its general form is equivalent to the sufficiency of cut and rhombus bounds for all nonnegative weights. We also obtain a short proof of a projection bound for different slabs when their common base meets the convex hull.
+\end{abstract}
+
+\section{A comparison with several Euclidean regions}
+
+In a complete geodesic spectral space let $\delta(Y)$ denote the cost of a shared binary label at the nonempty finite set $Y$. We use monotonicity, invariance under adjoining a point of the geodesic convex hull, the transport bound by the sum of the distances moved, and
+\[
+ \delta(B\cup\{z\})-\delta(B)
+   \le \delta(A\cup\{z\})-\delta(A)\qquad
+   (\varnothing\ne A\subseteq B).
+\]
+On a convex Euclidean region the cost is the normalized width
+\[
+ W(Z)=c\,\E\max_{z\in Z}\ip Gz,\qquad c=\sqrt{2\pi},
+\]
+for a standard Gaussian vector $G$. These are the \atg{633-L725}{transport and convexity laws}, \atg{750-L769}{copying bound} and \atg{819-L842}{flat diagonal law} in OpenAI, \emph{Arithmetic tensor geometry}, source revision \texttt{0364b3e0}. Invariance under adjoining a convex-hull point follows from joint convexity and monotonicity, using transport for limits.
+
+Let $V$ be a Euclidean flat of dimension $d\ge1$ with origin in the closed convex hull of $Y$. Suppose finitely many nonempty subsets $Y_k\subseteq Y$ each lie with the whole flat $V$ in a convex Euclidean region. Each region has its own coordinates $V\oplus E_k$ with $V$ identified in the given way, and we write its points of $Y_k$ as $(u_{ki},w_{ki})$. Let $\theta$ be uniform on the unit sphere of $V$ and $R$ be independent with the law of the length of a standard Gaussian vector of $V$. Let $g_k$ be standard Gaussian in $E_k$ independent of both. Set
+\[
+ T_k(\theta,R,g_k)=\max_i \big(R\ip{\theta}{u_{ki}}+\ip{g_k}{w_{ki}}\big),
+ \qquad
+ J_k(\theta,t)=\E_{R,g_k}\big[R \mathbf 1_{\{T_k>Rt\}}\big].
+\]
+
+\begin{theorem}\label{th:poly}
+With this notation
+\begin{equation}\label{eq:poly}
+ \delta(Y)\ \ge\ c\,\E_{\theta}\int_0^\infty
+                    \max_k J_k(\theta,t)\,\mathrm dt .
+\end{equation}
+The maximum is taken after averaging over $R,g_k$ and before integrating over direction or level.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be a polytope in $V$ with the origin in its interior and vertex set $L$. Write $h(\theta)=\max_{v\in L}\ip{\theta}{v}$ and denote by $C_v$ the directions uniquely maximized at $v$. Ties have measure zero. Define
+\[
+ f(t)=\delta(Y\cup tL).
+\]
+This function is Lipschitz by transport. It satisfies $f(0)=\delta(Y)$ by the hypothesis on the origin, and $f(t)\ge tc\,\E[R h(\theta)]$ for $t\ge0$. Fix $t>0$. Keep all old points and adjoin $(t+\epsilon)v$ one at a time, for $\epsilon>0$. By the copying bound, the cost of this addition is bounded above using just $Y_k\cup tL$, with $k$ freely chosen for each vertex. The width formula in that region gives the upper bound
+\[
+ c\,\E\big[(t+\epsilon)R\ip{\theta}v
+             -\max(tRh(\theta),T_k)\big]_+ .
+\]
+Here and below the positive part is taken inside the expectation. Divide by $\epsilon$ and pass to the right derivative at any point of differentiability. The integrand after division is bounded by $R\norm v$. For almost all directions the limit is zero unless $\theta\in C_v$, where it equals $R h(\theta)\mathbf 1_{\{T_k\le tR h(\theta)\}}$. Since one may delete the old points after the additions, we obtain
+\[
+ c\,\E[Rh]-f'(t)\ \ge\
+ c\sum_{v\in L}\max_k \E_\theta
+  \big[\mathbf 1_{C_v}h(\theta)J_k(\theta,t h(\theta))\big].
+\]
+Integrating from $0$ to any $b>0$, the integral of the left side is at most $f(0)$.
+
+Now choose a sequence of polytopes whose vertices form successively finer nets on the unit sphere. Their support functions tend uniformly to one and the maximum diameter of their cells $C_v$ tends to zero, since
+$\norm{\theta-v}^2=2(1-h(\theta))$ on $C_v$. For almost every $(\theta,t)$,
+\[
+ h(\theta)J_k(\theta,t h(\theta))\ \longrightarrow\ J_k(\theta,t)
+\]
+for each $k$. Indeed for fixed $\theta$ the nonincreasing function $J_k(\theta,\cdot)$ has at most countably many discontinuities. The functions are bounded by $\E R$, so convergence holds in $L^1$ on the sphere times $[0,b]$. Replacing a function by its average on each cell in $\theta$ contracts $L^1$ and converges to the identity in $L^1$, first for continuous functions by uniform continuity and then by density. The finitely many resulting cell averages therefore converge in $L^1$ to the respective $J_k$. Their maximum converges in $L^1$ as well. This is precisely the sum on the right after integration. The case $d=1$ simply uses the two vertices of $[-1,1]$ throughout. Finally send $b$ to infinity by monotone convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:projection}
+If every $Y_i=(u_i,w_i)$ lies in its own Euclidean region over $V$, still with the origin in the closed convex hull of $Y$, then $\delta(Y)\ge W(\{u_i\})$.
+\end{corollary}
+
+\begin{proof}
+Use singleton subsets. For fixed $\theta$, choose an index maximizing $\ip{\theta}{u_i}$ and retain it at every level. Its integral is $\E_{R,g_i} (R\ip{\theta}{u_i}+\ip{g_i}{w_i})_+\ge (\E R)\ip{\theta}{u_i}$. Integrate over $\theta$.
+\end{proof}
+
+\section{Folding pages onto either side of a flat}
+
+Let $T$ be a star made by gluing intervals $[0,r_j]$ at the origin. Distances along an arm are ordinary distances and between arms are sums of the two heights. Give $V\times T$ the Euclidean product metric. We suppose the whole product embeds isometrically into the spectral space. Each pair of arms with the common base spans a convex Euclidean region. Assign to each arm an arbitrary sign $\sigma_j\in\{-1,1\}$. A point $Y_i$ on arm $j(i)$ has base coordinate $u_i\in V$ and height $a_i\ge0$. Put
+\[
+   Z_i=(u_i,\sigma_{j(i)} a_i)\in V\oplus\R .
+\]
+
+\begin{theorem}\label{th:fold}
+For every finite nonempty list in this product and every assignment of signs to the arms,
+\[
+                 \delta(\{Y_i\})\ \ge\ W(\{Z_i\}).
+\]
+\end{theorem}
+
+\begin{proof}
+If all points lie on one arm, the claim is the flat diagonal law. If $d=0$, the width is the diameter of the folded points on a line and the claim follows from the diameter bound. Otherwise the convex hull meets the base, by a segment between two arms. Choose such a base point as origin. Use all singleton and two-point subsets in Theorem~\ref{th:poly}.
+
+At fixed $(\theta,t)$ the event
+\[
+ \max_i\big(R\ip{\theta}{u_i}+\sigma_{j(i)}a_i g\big)>Rt
+\]
+for a standard scalar Gaussian $g$ is a union of upper and lower tails. A point of zero height with $\ip{\theta}{u_i}>t$ makes this the full event. Otherwise the upper tails are nested, and the largest one is determined by the least value of $(t-\ip{\theta}{u_i})/a_i$ among positive-height points assigned positive sign. The same least-ratio rule determines the largest lower tail among those assigned negative sign. These choices do not depend on $R>0$. Thus at most two points suffice, and if both signs occur the two chosen points lie on distinct arms. The corresponding region in the product has exactly this folded Gaussian law. The integrand $\max_k J_k$ dominates the weighted probability of the displayed event. Integrating from zero to infinity gives the expectation of the positive part of the maximum, which bounds its expectation from above. This proves the claim.
+\end{proof}
+
+\section{Application to a four-site problem}
+
+Label four sites $0,1,2,3$ in cyclic order. Write $p=\dd_{02}$, $q=\dd_{13}$, $m=\max(\dd_{01}+\dd_{23},\dd_{12}+\dd_{30})$, and $D=\delta(\{Y_0,Y_1,Y_2,Y_3\})$.
+
+\begin{corollary}\label{cor:crossing}
+Suppose the four points lie in a product as in Theorem~\ref{th:fold}. Then
+\[
+                 (p+q-m)_+^2\le 2(D-p)(D-q).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose the signs to preserve both diagonal lengths. A diagonal with positive heights in distinct arms requires opposite signs for those two arms. There are at most two such requirements, hence the graph on arms with these edges is bipartite. Same-arm and zero-height diagonals impose no requirements. The folding is nonexpanding, so neither side sum increases.
+
+Let $Z_i$ be the resulting Euclidean vectors. Put
+\[
+  U=(-Z_0+Z_1+Z_2-Z_3)/4,\qquad
+  V'=(-Z_0-Z_1+Z_2+Z_3)/4 .
+\]
+By averaging the list with $(-Z_{i+2})$ and using convexity and reflection invariance of width,
+\[
+  D\ \ge\ W(\{Z_i\})\ \ge\ W(\{\pm U\pm V'\})
+     =2\norm U+2\norm{V'} .
+\]
+Both signs in the set vary independently. By the triangle inequality $m\ge4\max(\norm U,\norm{V'})$. Put $s=2\max(\norm U,\norm{V'})$ and $t=2\min(\norm U,\norm{V'})$. Then $p^2+q^2=2(s^2+t^2)$ and $p,q\le s+t$. It suffices to check the assertion at $D=s+t$ and $m=2s$. If $p+q>2s$, expanding and cancelling reduces the desired inequality to
+\[
+  2(s-t)(2s-p-q)\le0 .
+\]
+This proves the claim.
+\end{proof}
+
+The same inequality holds for four sites in an isometrically embedded product of a Euclidean space and a metric tree when the two projected diagonal paths meet. Root the tree at a common point of the paths. Assign signs to the components away from the root, with opposite signs at the two ends of each projected diagonal having two nonzero heights. There are at most two requirements and no loops. Each site has height equal to its distance from the root. The folding is nonexpanding, preserves both diagonals, and has the same width bound as in Theorem~\ref{th:fold}. Indeed that proof uses only singletons and pairs in different components, for which the required flat regions are products with a segment through the root. A geodesic between opposite sites meets the base. This does not cover disjoint projected paths in a general tree.
+
+\section{An equivalent family of weighted inequalities}
+
+Assume $D>0$ and divide all prices by $D$, so now $D=1$. Write $h=\dd_{01}+\dd_{23}$, $v=\dd_{12}+\dd_{30}$, $m=\max(h,v)$ and $n=\min(h,v)$. We use $0\le p,q\le 1$, $m\le 2$, and the CAT(0) matching estimate $2(p^2+q^2)\le m^2+n^2$. The last estimate follows from quadrilateral subdivision, as in the \href{https://github.com/WillyNilsson/ResearchReplay/blob/a94ce46ba7615accf1f341185123bbdc76f1db38/gln-research/crossing/SharpCrossing.pdf}{companion four-site draft}, proof of Theorem~1.
+
+\begin{proposition}
+For this quadruple the following conditions are equivalent.
+\begin{enumerate}
+\item $(p+q-m)_+^2\le2(1-p)(1-q)$.
+\item For every $A,B,s,\alpha,\beta\ge0$, with $R=\sqrt{A^2+B^2}$,
+\begin{multline*}
+ Ap+Bq-sm-\alpha h-\beta v\le{}\\
+ \max\big\{0,\ A+B-2(s+\min(\alpha,\beta)),\ R-s-\alpha-\beta\big\}.
+\end{multline*}
+\end{enumerate}
+For the converse it is enough to test $\alpha=\beta=0$ and $s=A+B-R$.
+\end{proposition}
+\begin{proof}
+Put $\gamma=s+\min(\alpha,\beta)$ and $\lambda=\max(\alpha,\beta)$, so the side cost is at least $\gamma m+\lambda n$. When $m+n\le2$ take $u=(m-n)/2$, $w=n$. The triangle inequalities give $|p-q|\le n$. For $t=(p+q-m+n)_+$ we have $t^2+(p-q)^2\le2n^2$, immediately if $t\le n$, and otherwise by expanding $(p+q)^2+(p-q)^2\le m^2+n^2$. Applying Cauchy--Schwarz to $(A+B,A-B)$ and $(t,p-q)$ yields
+\[
+            Ap+Bq\le u(A+B)+wR .
+\]
+When $m+n\ge2$ take $u=m-1$ and $w=2-m$. If $p$ or $q$ is at most $u$, then $(p-u)_+^2+(q-u)_+^2\le w^2$ since both prices are at most one. If both exceed $u$ but $p+q\le m$, the two positive parts sum to at most $w$. In the remaining case use
+\[
+ (p-u)^2+(q-u)^2-w^2=(p+q-m)^2-2(1-p)(1-q)\le0 .
+\]
+Cauchy--Schwarz gives the same displayed bound. In either range $u,w\ge0$, $u+w\le1$, $2u+w=m$ and $w\le n$. Subtracting the side cost bounds the result by $u(A+B-2\gamma)+w(R-\gamma-\lambda)$, as desired.
+
+Conversely, suppose condition 1 fails. Necessarily $p+q>m$. Also $m>1$, since for $m\le1$ we have $(p+q-m)^2-2(m-p)(m-q)=p^2+q^2-m^2\le0$. Take $u=m-1$ and choose $A=p-u$, $B=q-u$, both positive since $p,q\le1$. Then $R>2-m$. Set $s=A+B-R$ and $\alpha=\beta=0$. The right side in condition 2 is $R-s=2R-A-B\ge0$. The left side exceeds it by $R(R-2+m)>0$, proving the converse.
+\end{proof}
+
+Thus a proof of condition 1 for every spectral quadruple would identify the full weighted maximum with the two elementary tests, since cuts and Euclidean rhombi supply the lower bounds. Conversely a violation would give explicit failing weights. The product hypotheses above leave this general case open.
+
+\paragraph{Scope.} This draft is a written argument using the cited spectral inputs. It has not been formally verified or independently peer-reviewed. No priority claim is made.
+\end{document}

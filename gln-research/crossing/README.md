@@ -31,6 +31,18 @@ Combined with the first draft, this gives a **proposed exact growth exponent** $
 
 For unequal widths, the sharp paper gives the same conclusion for $s+\min(a,b)\ge\sqrt{(1-c)^2+(1-d)^2}/\sqrt2$ in the first paper's notation, in particular whenever $s=1$. The rate is $[\sqrt{(1-c)^2+(1-d)^2}-s-a-b]_+$.
 
+## A remaining weighted question
+
+[Projection by adding a polytope one vertex at a time](Adaptive.pdf) · [TeX](Adaptive.tex) · [Exploratory balance lemma](PartialBalance.md)
+
+The sharp four-site paper gives the rates used for the unit flexible supply. More generally, if $m$ is the larger sum of opposite sides, $p,q$ the diagonal lengths and $D$ the shared-label price, a stronger candidate is
+
+$
+   (p+q-m)_+^2\le 2(D-p)(D-q).
+$
+
+The four-page note proves it for a Euclidean space times a star, and for products with a metric tree when the two projected diagonal paths intersect. Proposition 5 shows how one violating quadruple would give explicit failing weights for the general cut and rhombus formula. The inequality for arbitrary spectral spaces is **open in this work**. The exploratory balance lemma does not complete the argument.
+
 ## Earlier comparison draft
 
 1. **One growth rate.** The signed dyadic, bounded integer and Boolean near-span formulations have the same term-count exponent after the high-precision and vanishing-slack limits on page 4. We do not identify their finite costs.
@@ -56,6 +68,9 @@ From this directory, with Python 3, a TeX installation including Latin Modern, m
 shasum -a 256 -c SHA256SUMS
 python3 check_examples.py
 python3 -B check_precision.py
+python3 -B check_weighted.py
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Adaptive.tex
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Adaptive.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Precision.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Precision.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode Comparison.tex
@@ -67,7 +82,7 @@ lake env leanchecker --fresh -v Capacity
 lake env leanchecker --fresh -v SharpScalar
 ```
 
-The precision script checks 600 budget profiles, 256 points on the fixed-point curve, 3,750 equal-allowance tests, 28,672 truncation identities and an exact rounding moment. The earlier Python checks cover 1,515,080 integer tuples, two independent tests of the budget criterion, rational bounds on the threshold, 400 rounding outcomes, 20,800 allocations and two explicit contraction checks. They do not determine an optimum by computation.
+The weighted script tests all 256 four-arm labelings and 16,138 scalar inputs. Its synthetic failures concern the elementary scalar constraints alone. They are not counterexamples in spectral spaces. The precision script checks 600 budget profiles, 256 points on the fixed-point curve, 3,750 equal-allowance tests, 28,672 truncation identities and an exact rounding moment. The earlier Python checks cover 1,515,080 integer tuples, two independent tests of the budget criterion, rational bounds on the threshold, 400 rounding outcomes, 20,800 allocations and two explicit contraction checks. They do not determine an optimum by computation.
 
 The two original Lean modules compiled with Lean 4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` using existing compiled dependencies. Both passed fresh kernel replay. Their twelve named lemmas reported only `propext`, `Classical.choice` and `Quot.sound`. The finite encoding, probabilistic rounding estimate, external spectral inputs and limiting arguments remain written mathematics. We have no complete formalization, external referee report or priority claim.
 
