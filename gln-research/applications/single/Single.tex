@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{navy}{HTML}{153B57}
+\definecolor{teal}{HTML}{01695D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=teal,
+  pdfauthor={Willy Nilsson},pdftitle={Every five-point CAT(0) metric is a spectral wire metric}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\xusec}[3]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex\#L#2}{#3}}
+\newcommand{\openfile}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\cost}{C_\infty}
+\title{\textbf{\color{navy}Every five-point CAT(0) metric is a spectral wire metric}}
+\author{Willy Nilsson}
+\date{Research draft \quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every field, the pair prices of one spectral point, up to a common scale, realize every five-point $\CAT$ metric. The geometric statement is that every such metric is obtained from a Euclidean or three-page book configuration by attaching segments at individual marks, allowing initial coincidences. This uses Toyoda's four-point criterion, a local analysis of its equality cases and a supporting line construction in the plane. The spectral consequence uses the Euclidean and book realizations of OpenAI and the opposite-groupings theorem of Grenfell. For graph targets this gives a semidefinite program for the best single certificate, an exact test for the minimum number of points, and a sharp factor $\sqrt2$ between one point and the full cost. We also obtain a five-site limit formula for coherent direct sums.
+\end{abstract}
+
+\section{A reduction by shortening one mark}
+
+A pendant operation at label $x$ adds $r\ge0$ to its distance from every other label and keeps the remaining distances unchanged. Geometrically it attaches a segment of length $r$ at the old location of $x$ and moves that label to the new end. We use the term $\CAT$ pseudometric to mean a table obtained by taking distances between possibly coincident points in a geodesic space of nonpositive curvature in the triangle-comparison sense. A Euclidean book consists of three half-planes glued along a common boundary line, with the path metric. Each pair of pages unfolds to a plane.
+
+\begin{thm}\label{geometry}
+Every pseudometric on at most five labels realizable in a $\CAT$ space is obtainable by pendant operations from a configuration in a Euclidean space or a Euclidean book. One may duplicate a label between operations.
+\end{thm}
+
+For four labels this follows already from the stronger choice of pendant label in Houlberg \cite{houlberg}. We include a proof for distinct labels on four or five sites. Coincidences can always be removed and reinserted, and three or fewer labels are Euclidean.
+
+We use the associated form of Lebedeva and Petrunin \cite{lp}. For $m$ labels define
+\[
+ H=\{z\in\R^m:\ \textstyle\sum_i z_i=0\},\qquad
+ B[z]=-\sum_{i<j}d_{ij}^{\,2}z_i z_j
+\]
+and write $B(z,v)$ for its bilinear form. Let $K$ consist of vectors in $H$ with at most two positive and at most two negative coordinates. By Toyoda \cite{toyoda}, for $m\le5$ the exact test for $\CAT$ embeddability is $B\ge0$ on $K$. Indeed, scaling the positive and negative masses each to one gives the four-point box inequalities. On each triple the entire zero-sum subspace belongs to $K$, so these tests also ensure the triangle inequalities for nonnegative distances.
+
+Among all choices $r_i\ge0$ for which $d'_{ij}=d_{ij}-r_i-r_j$ for $i\ne j$ are nonnegative and still satisfy these tests, maximize $\sum_i r_i$. This is possible by compactness. If the reduced table has coincidences, apply induction to its metric quotient, duplicate marks and restore the lengths. Otherwise denote the reduced distances by $d$ from now on. No single mark can now be shortened by a small positive amount while preserving the tests.
+
+If $B$ is positive semidefinite the points embed in Euclidean space, since $d_{ij}^2=B[e_i-e_j]$. Assume it is indefinite. Every vector with $B[z]<0$ has at least three negative or at least three positive coordinates, two disjoint alternatives because $m\le5$. Thus the negative cone is disconnected and the negative index is one, by diagonalization. Call the component with at least three negative coordinates the future. In the quotient by the kernel the form is Lorentzian. In particular two distinct future null directions in this quotient have strictly negative mutual pairing by Cauchy--Schwarz in coordinates $|z'|^2-z_0^2$.
+
+\section{Which contacts prevent shortening?}
+
+A contact is a nonzero $z\in K$ with $B[z]=0$. Consider a contact outside the kernel and orient it on the boundary of the future by changing sign if necessary. This is possible since every nonzero null vector in the Lorentz quotient is in the boundary of one of the two negative components. In a neighborhood of $z$ all vectors with negative quadratic value are future vectors.
+
+\begin{lem}\label{contact}
+An oriented nonkernel contact has exactly two negative coordinates and
+\[
+ B(z,\cdot)=\sum_{j\in S_z} c_j f_j,\qquad
+ c_j>0,\quad\varnothing\ne S_z\subseteq\{j:z_j=0\},
+\]
+where $f_j$ denotes coordinate $j$. When $S_z=\{x\}$ the restriction to $H_x=\{v\in H:v_x=0\}$ is positive semidefinite of rank at most two.
+\end{lem}
+\begin{proof}
+With only one negative entry we could perturb within the support or move one zero coordinate at a time with compensation in the support. Either sign of a sufficiently small such variation produces at most two negative coordinates. These directions span $H$, so the derivative would vanish, contrary to the nonkernel hypothesis. Thus there are two negative entries. The derivative vanishes within the support, and is nonnegative when a zero coordinate increases with compensation in the support, proving the formula. For a singleton $S_z$ the hyperplane $H_x$ is the Lorentz tangent hyperplane at $z$ pulled back from the quotient. Its restriction is positive semidefinite with $z$ in its kernel and rank at most $\dim H-2\le2$.
+\end{proof}
+
+Call $x$ a blocked label if it occurs as the positive middle point in a collinear triple of distinct marks, meaning $d(i,j)=d(i,x)+d(x,j)$ for two other labels $i,j$.
+
+\begin{lem}\label{shorten}
+Suppose $x$ is not blocked. Suppose for every oriented nonkernel contact $z$, either $S_z=\{x\}$ or $z$ has support three and $S_z$ consists of all the missing labels. Suppose also that every nonzero kernel vector has four nonzero entries and vanishes at $x$. Then one can shorten $x$ by a small positive amount, contradicting maximality.
+\end{lem}
+\begin{proof}
+Write $B_t$ for the form obtained by reducing the incident distances by $t$. For small positive $t$ all distances stay positive and all triangle inequalities hold. Indeed only those with $x$ in the middle can become harder and all those are strict. Thus $B_t$ stays nonnegative on the subspace for each triple. On $H_x$ it agrees with $B$.
+
+Near a kernel contact the nonzero signs exhaust the two positive and two negative places, so nearby vectors in $K$ have $x$-coordinate zero. For a nonkernel contact $z$, consider a nearby $v\in K$. Every coordinate in $S_z$ is nonnegative because the two negative entries of $z$ persist. Choose $i$ in the support of $z$ and write
+\[
+ v=v_0+\sum_{j\in S_z}v_j(e_j-e_i).
+\]
+Here $B_t[v_0]\ge0$. In the singleton case $S_z=\{x\}$ this follows from Lemma~\ref{contact} on $H_x$, and in the remaining case $v_0$ is supported on the triple. Moreover $B_t(v_0,e_j-e_i)$ stays bounded below by a positive constant for nearby $v$ and sufficiently small $t$, since at $v=z,t=0$ it equals $c_j$. Hence
+\[
+ B_t[v]\ge c\sum_{j\in S_z}v_j-C\left(\sum_{j\in S_z}v_j\right)^2\ge0
+\]
+after shrinking the neighborhood. Apply symmetry to opposite signs. On the compact unit section of $K$, these neighborhoods together with the neighborhoods of strict positivity yield a uniform small $t$ by a finite subcover.
+\end{proof}
+
+\section{Two overlapping planar configurations}
+
+We show that the only remaining indefinite possibility has five labels $x,y,a,b,c$. The restrictions to $H_x$ and $H_y$ are positive semidefinite of rank at most two, and there is a vector $z$ with $B[z]<0$ and $z_x z_y>0$.
+
+\subsection{Invertible case}
+
+For four labels every contact has support three, since each future vector has just one positive entry and this upper bound persists at the boundary. All nonkernel contacts then have $S_z$ equal to the one missing label. There is always an unblocked label, for instance one maximizing distance from a fixed mark. Indeed squared distance to that mark is strictly convex along a nonconstant geodesic in a $\CAT$ space. Lemma~\ref{shorten} gives a contradiction.
+
+For five labels a contact without a singleton $S_z$ necessarily has support three and two missing labels, since distinctness excludes support two. If there are no singleton supports, the same unblocked-label argument applies. If all singleton supports are $\{x\}$ for one label $x$, take one such contact $z$. Every other future contact $w$ on a different ray has $B(z,w)<0$, so $w_x<0$. A blocked label must be positive in an oriented contact, since the middle mark in a triple gives a null affine relation with one positive and two negative entries. Its opposite cannot be future by Lemma~\ref{contact}. Thus $x$ is unblocked and Lemma~\ref{shorten} again applies.
+
+We are left with two contacts $z,w$ with distinct singleton supports $\{x\},\{y\}$. By Lemma~\ref{contact}, both four-label restrictions are planar. We have $w_x<0$, $z_y<0$, and $z+w$ is negative for the form with both coordinates negative. In this case the three common labels $a,b,c$ are noncollinear. Indeed $H_x$ has rank two with kernel generated by $z$, whose $y$-coordinate is nonzero. Moreover $y$ is outside the triangle of the common labels. Its planar affine relation $z$ has another negative entry besides $y$, so one barycentric coefficient for $y$ is negative. The same holds for $x$.
+
+\subsection{Singular case}
+
+For every kernel vector $k$, translation by $sk$ preserves the future for all real $s$. Thus $k$ has at most $m-3$ positive and at most $m-3$ negative entries. Distinctness excludes support two, so $m=5$.
+
+If a nonzero kernel relation has support three, orient it to have two positive entries and write $x,y$ for the two missing labels. For any future $z$, the translate $z+sk$ has those two positive entries for $s$ large. The other three must be strictly negative. In particular $z_x,z_y<0$ throughout the future. This proves nonnegativity on $H_x,H_y$, with rank at most two because each contains the kernel vector. Now the three common labels are collinear by the kernel relation.
+
+Otherwise every nonzero kernel vector has four nonzero entries. Choose one such $k$ missing $x$. The kernel has dimension one. In fact if another kernel vector were nonzero at $x$, a small multiple added to $k$ would have full support, and two independent vectors both zero at $x$ would give a nonzero combination with a second zero. As before, large translates show $z_x<0$ for every future $z$. Thus $B$ is positive semidefinite on $H_x$. Any nonkernel contact with singleton $S_z=\{j\}$ would have $k_j=0$ by $B(z,k)=0$, so $j=x$. Also $x$ is unblocked, since every triple relation is outside the kernel and no future boundary vector has positive $x$-coordinate. Lemma~\ref{shorten} rules out this last case.
+
+\section{The supporting line}
+
+Realize the two planar tables in a common plane, aligning $a,b,c$. Call the resulting locations of $x,y$ respectively $X,Y$. If $B_{\rm pl}$ is the planar form then
+\[
+ B[z]=B_{\rm pl}[z]-\big(d(x,y)^2-|X-Y|^2\big)z_x z_y.
+\]
+The negative vector with $z_x z_y>0$ from Section~3 gives $d(x,y)>|X-Y|$.
+
+Let $T$ be the convex hull of $a,b,c$ in this plane. For every $P$ on a segment joining two common marks, comparison along the corresponding geodesic in the given $\CAT$ realization gives
+\[
+ d(x,y)\le |X-P|+|P-Y|.
+\]
+Consequently this holds at a minimizer $P$ of the right side over $T$. In the collinear case $T$ is itself a segment. Otherwise both $X,Y$ are outside the triangle, and a minimum in the interior would require the segment $[X,Y]$ to meet it. In that case $[X,Y]$ also meets the boundary, contradicting the strict distance inequality. In particular $P$ is distinct from $X,Y$ and does not lie on $[X,Y]$.
+
+Write
+\[
+ n=\frac{X-P}{|X-P|}+\frac{Y-P}{|Y-P|}.
+\]
+This nonzero vector satisfies $n\cdot(Q-P)\le0$ for $Q\in T$ by first-order optimality, and the dot products with $X-P,Y-P$ are positive. Take the line through $P$ perpendicular to $n$ as a spine. Put the three common marks on the page on their side, and $X,Y$ on two different pages on the opposite side. All distances to the common marks are retained. The new distance from $X$ to $Y$ is $|X-P|+|P-Y|$, because reflection across the line makes the two directions from $P$ opposite.
+
+Translate the spine towards $X,Y$ parallel to itself until first hitting one of them. The common marks remain on their side and the distinguished points on the other. The book distance varies continuously, ending at $|X-Y|$ since one point then lies on the spine. It therefore takes the required value $d(x,y)$ along the way. This proves Theorem~\ref{geometry}.
+
+\begin{center}
+\begin{tikzpicture}[x=10mm,y=8mm,every node/.style={font=\small},dotmark/.style={circle,fill=navy,inner sep=1.6pt}]
+\foreach \offset/\height in {0/0,7/.62}{
+\begin{scope}[xshift=\offset cm]
+ \fill[teal!11] (-1.9,0)--(2.1,0)--(-.4,-1.2)--cycle;
+ \draw[teal!70] (-1.9,0)--(2.1,0)--(-.4,-1.2)--cycle;
+ \draw[gray,dotted] (-1.5,1.5)--(1,1);
+ \draw[navy,thick] (-2.45,\height)--(2.5,\height);
+ \draw[teal,thick] (-1.5,1.5)--(1,{2*\height-1});
+ \draw[gray,dashed] (1,1)--(1,{2*\height-1});
+ \node[dotmark,label=above:$X$] at (-1.5,1.5) {};
+ \node[dotmark,label=above:$Y$] at (1,1) {};
+ \node[dotmark,label=right:$Y'$] at (1,{2*\height-1}) {};
+ \node[dotmark,label=below:$a$] at (-1.9,0) {};
+ \node[dotmark,label=below:$b$] at (2.1,0) {};
+ \node[dotmark,label=below:$c$] at (-.4,-1.2) {};
+\end{scope}}
+\node[circle,fill=teal,inner sep=1.8pt,label=above right:$P$] at (0,0) {};
+\node at (0,-2.36) {Supporting spine};
+\node at (7,-2.36) {Translated spine};
+\end{tikzpicture}
+
+\small\itshape Unfolding the two distinguished pages reflects $Y$ to $Y'$. The solid slanting segment measures the new distance. All distances to $a,b,c$ stay fixed.
+\end{center}
+
+\section{A single spectral point}
+
+Fix any field. A spectral point $\phi$ on site tensors is a normalized nonnegative real semiring homomorphism monotone under local linear images. Its pair price $p_\phi(i,j)$ is the base-two logarithm of its value on the binary wire $e_1\otimes e_1+e_2\otimes e_2$ between sites $i,j$, with trivial factors elsewhere.
+
+\begin{thm}\label{spectral}
+On two to five labels a pseudometric $d$ is of the form $s p_\phi$ for a single spectral point and $s\ge0$ if and only if $d$ embeds in a $\CAT$ space after coincidences are identified. Equivalently, the four-point box inequalities suffice. This gives an answer to the five-site case of Xu's \xusec{07-open-problems}{171-L173}{\S7.3(1c)} \cite{xu}.
+\end{thm}
+\begin{proof}
+Spectral pair prices satisfy the required comparison by OpenAI \cite{oai}. Conversely Euclidean and book placements are realized over every field \cite{oai,xu}. Coincident marks can be inserted by grouping all duplicate sites before evaluation, which preserves sums and products up to local isomorphism and zero padding, assigning zero price within a group.
+
+It remains to check pendant operations. We give the needed specialization of Grenfell's gluing argument \cite{grenfell}. Suppose $d=s p_f$, $s>0$, and we wish to lengthen mark $p$ by $r>0$. Use the partition $A=\{p\}$ and its complement. Grouping $A$ leaves $f$ unchanged, and the opposite grouping uses ordinary matrix rank on the two grouped sites. Grenfell's opposite-groupings theorem gives simultaneous interpolation of these two log evaluations on all binary wires, with respective weights $s/(s+r)$ and $r/(s+r)$. The theorem's support hypothesis holds. After grouping and passage to the concise spaces the grouped leg of a binary wire is either one-dimensional or one leg of a binary identity tensor. In the latter case the symmetry action contains the full general linear group, with inverse transpose on the other leg. Thus it spans the endomorphism algebra over the algebraic closure.
+
+Multiplying the interpolated prices by $s+r$ adds exactly $r$ to the distances at $p$ and leaves all others unchanged. This already suffices for Theorem~\ref{geometry}. If all initial distances are zero, the first nontrivial operation itself gives a scaled cut, and a zero table on at least two labels is represented by scale zero with any one cut point.
+\end{proof}
+
+\section{How many measurements does a certificate need?}\label{supportsize}
+
+Consider a connected graph on two to five sites, with edge set $E$ and nonnegative prices $p_e$ for one binary wire. A graph target has nonnegative weights $b_{ij}$, the sums of the base-two logarithms of the wire dimensions required at the respective pairs. For $k\ge1$ put
+\[
+  C_k=\max\left\{
+     \sum_{i<j} b_{ij}\sum_{a=1}^k d^a_{ij}:
+     \sum_{a=1}^k d^a_e\le p_e\ (e\in E),\
+     d^a\ge0,\quad B_{d^a}[z]\ge0\ (z\in K,\ 1\le a\le k)
+     \right\}
+\]
+and put $C_0=0$. Here the form $B_{d^a}$ uses the \emph{squares} of the individual distances. The test is applied to each table separately. Compactness follows by bounding every entry by the length of any connecting path.
+
+\begin{cor}\label{supporttest}
+The minimum number of spectral points in an optimal dual certificate is the first $k$ with $C_k=C_{|E|}$. In particular this number is independent of the field. At fixed graph and $k$ this equality is a semialgebraic condition in $(p,b)$. The one-point value $C_1$ is the optimum of a semidefinite program with positive semidefinite blocks of size at most three.
+\end{cor}
+\begin{proof}
+A weighted spectral point contributes its weight times its wire prices, since logarithmic evaluations add on products of wires. By Theorem~\ref{spectral}, each individual nonzero feasible table in the display is exactly such a contribution, over the given field. Zero terms can be discarded and duplicate points combined. Xu's finite dual theorem \cite[Theorem 2.13]{xu} identifies $C_{|E|}$ with the full asymptotic cost and supplies the support bound. Edge-vector independence can also be imposed at minimum support. A nontrivial dependence allows a small adjustment of the positive weights in either direction at fixed edge totals, so optimality forces zero change of the objective. Moving to the first zero weight then reduces support.
+
+The inequalities defining the two maxima are first-order real conditions, with finitely many sign patterns for $K$. Existence of a feasible $k$-tuple doing at least as well as every feasible $|E|$-tuple expresses equality. Real quantifier elimination gives the assertion. This is a finite decision test for algebraic input. With arbitrary logarithms of integer dimensions the assertion is about the parameter region and carries no effective test for equality of transcendental expressions.
+
+To compute $C_1$ use variables $D_{ij}$ for squared distances. Impose $D_e\le p_e^2$ on the edges, the box tests on $D$, and
+\[
+    \begin{pmatrix}1&y_{ij}\\y_{ij}&D_{ij}\end{pmatrix}\succeq0,\qquad
+       y_{ij}\ge0 .
+\]
+Maximize $\sum b_{ij}y_{ij}$. Since all weights are nonnegative the optimum is unchanged by taking $y_{ij}=\sqrt{D_{ij}}$.
+
+Here are the box tests explicitly, as in \cite{extreme}. One can duplicate labels to make five. For each of the fifteen choices of two disjoint unordered pairs up to exchange, normalize the positive and negative masses of $z$ to one. The resulting square has vertices $e_i-e_j$ with $i$ in the first pair and $j$ in the second. Split it into two triangles. For each triangle take its vertices as columns of $V$ and require $V^\top B V$ to be a sum of a positive semidefinite and an entrywise nonnegative matrix. These thirty conditions are linear in $D$ and the auxiliary matrices.
+
+Indeed nonnegativity on the triangle is copositivity of its three-by-three matrix by homogeneity. In size two a negative off-diagonal forces positive semidefiniteness by replacing the argument by its absolute values. In size three, with at most one negative pair use this fact on that pair and retain the other nonnegative entries. Otherwise permute to put two negative entries off the diagonal in the first row. The first diagonal is positive, and minimizing over the first coordinate at nonnegative remaining coordinates gives a nonnegative optimizer. The Schur complement is thus copositive of size two. Completing the square gives the required decomposition. Its converse is immediate.
+\end{proof}
+
+This addresses Xu's \xusec{07-open-problems}{171-L173}{\S7.3(1a)} for graph targets on at most five sites by an exact test. It gives no claim of efficient quantifier elimination. In particular squaring a sum of prices would introduce cross terms, so the one-point program does not directly extend to $C_k$.
+
+\section{The largest possible loss from one point}
+
+Write $\rho$ for shortest-path distance with lengths $p_e$, $U=\sum b_{ij}\rho_{ij}$ for the cost of separate routing and $C=C_{|E|}$ for the full cost.
+
+\begin{thm}\label{loss}
+For graph targets on a connected supply network of at most five sites, over every field,
+\[
+                 \frac{U}{\sqrt2}\le C_1\le C\le U.
+\]
+Both $U/C_1$ and $C/C_1$ can equal $\sqrt2$, even when every one of five sites carries demand.
+\end{thm}
+
+The geometric input is the familiar passage from a two-dimensional tight span to its piecewise Euclidean metric. See Hirai \cite{hirai,folders} on folder complexes and \cite{chepoi} on the five-point types. We give the short link check for five points to specify precisely what this argument requires. We claim the application to a single spectral certificate only subject to the external realizations used above. We make no novelty claim for the distortion bound itself.
+
+\begin{lem}\label{tight}
+For a pseudometric $\rho$ on at most five points there is a $\CAT$ pseudometric $h$ with $\rho/\sqrt2\le h\le\rho$ entrywise.
+\end{lem}
+\begin{proof}
+Duplicate labels if needed. First take a strict five-point metric whose ten entries are linearly independent over the rationals. Work in the polyhedron
+\[
+  P=\{f\in\R^5:f_i\ge0,\ f_i+f_j\ge\rho_{ij}\ \ (i\ne j)\}.
+\]
+Its tight span $T$ consists of points at which every coordinate occurs in some equality, including $f_i=0$. It is a bounded union of faces and contains the five distance vectors $\rho(i,\cdot)$, with sup distances $\rho_{ij}$. A retraction from $P$ to $T$ replaces each coordinate in turn by
+\[
+          \max\big(0,\max_{j\ne i}(\rho_{ij}-f_j)\big).
+\]
+No coordinate increases, no old equality can be lost, and each step is nonexpanding for the sup norm. In particular $T$ is contractible. The image of each straight segment between two of its points is a piecewise linear path of sup length equal to their sup distance.
+
+At a relative interior point of a face of $T$, draw a graph of the tight pairs with loops for zero coordinates. A velocity along the face changes sign across each tight pair and vanishes on any component containing an odd cycle. Each bipartite component gives one free coordinate, with the sup norm on the resulting list. Every component has at least two vertices unless it has a loop. A zero coordinate in $T$ forces the whole distance vector at that site, by minimality and the triangle inequality. Hence the dimension is at most two. In dimension two the components have sizes two and three.
+
+Give each two-cell the Euclidean metric on its two free coordinates. An edge direction varies either on all five labels with equal absolute speeds, or on just the pair left free after the three-label component becomes nonbipartite. Thus adjacent two-cells agree on the edge length, respectively $\sqrt2$ times the sup length or the sup length. Use the sup length on any remaining edge. For the resulting intrinsic metric $d_2$,
+\[
+       \|f-g\|_\infty\le d_2(f,g)\le\sqrt2\|f-g\|_\infty .
+\]
+The lower bound holds along each path. The upper bound follows by the retracted segment above.
+
+We verify that this is a $\CAT$ complex by the link criterion and contractibility \cite[Chapter II.5]{glue}. At a vertex with a zero coordinate, strict triangles give just the loop and the four incident edges. Only the loop can be released without leaving an isolated label, so the link is a single point. At any other vertex exactly five pair constraints are tight. Their normals span by extremality and are independent by rational independence of the distances. The graph is connected, since every component must contain an odd cycle and there are only five sites. It has a unique cycle, of length three or five.
+
+Locally the five constraint slacks are independent nonnegative coordinates. A set of slacks may become positive exactly when deleting those edges leaves no isolated vertex. Thus link vertices are single permissible deletions, and link edges are permissible pairs. There are three cases.
+\begin{enumerate}
+\item For a five-cycle the permissible pairs are the disjoint edges. The link is a five-cycle with angles $\pi/2$. Indeed each ray varies all five coordinates at equal absolute speeds because one deletion leaves a spanning tree. In the two-cell coordinates the two rays are distinct nonopposite diagonals of a square.
+\item For a triangle with two additional leaf edges the leaf edges are mandatory. Two triangle edges can be removed together only when their common endpoint carries a leaf edge. The link has no cycle.
+\item For a triangle with a two-edge tail at $a$, the outer tail edge is mandatory. The link contains a triangle formed by the inner tail edge and the two cycle edges at $a$, and one pendant edge. The two cycle deletions are again at angle $\pi/2$. Each makes the velocity at $a$ positive, since the endpoints of the deleted edge have equal velocity and its slack increases. Thus the adjacent tail velocity is negative. Releasing the inner tail edge alone leaves the triangle fixed and increases that tail coordinate. Its ray is therefore at angle $3\pi/4$ to each of the two diagonal rays in their respective two-cells. The link cycle has length $2\pi$.
+\end{enumerate}
+There is no link cycle of length less than $2\pi$. Scaling the five marked distances in $d_2$ by $1/\sqrt2$ proves the assertion for generic metrics. Every pseudometric is a limit of such metrics, by first adding a small equilateral metric and then perturbing in the open set of strict metrics. Pass to a convergent subsequence of the bounded output tables. The box conditions are closed and Toyoda's theorem applies to their limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loss}]
+Apply Lemma~\ref{tight} to $\rho$. The resulting $h$ fits every edge budget, and Theorem~\ref{spectral} makes it a one-point certificate. Its value is at least $U/\sqrt2$ simultaneously for every graph demand. The middle inequality is immediate and the upper bound follows by summing the edge bounds along paths.
+
+For sharpness use Xu's unit four-cycle with demand one on each diagonal \cite[\S3]{xu}. Two cuts into adjacent pairs suffice for value four, the routing bound. The midpoint box inequality bounds the sum of squared diagonals of any one table by the sum of the four squared sides, at most four. The sum of the diagonals is thus at most $2\sqrt2$, attained by the unit square. 
+
+For a five-site example take two hubs $a,b$ and three tips $x,y,z$, all six spokes of unit price. Demand two on $ab$ and one on each of $xy,xz$. Routing costs eight. Assign bit strings $00,11,01,10,10$ to $a,b,x,y,z$ respectively. Each bit gives one cut certificate and together they achieve eight with one unit on each spoke. In a single table apply the square bound to the diagonals $ab,xy$ and separately to $ab,xz$, giving at most $4\sqrt2$. Equality follows by the lower bound above. One can also put the hubs on the spine at $\pm1/\sqrt2$ and the three tips at height $1/\sqrt2$ over zero on distinct pages.
+\end{proof}
+
+\section{Coherent direct sums}
+
+A separate consequence extends the four-party calculation of Houlberg \cite{houlberg}. A row $a$ is a list of nonnegative integer multiplicities on the pairs of sites. Let $G(a)$ be the product of those binary wires, and $G(0)$ the unit tensor. Given two finite lists $S,T$ of rows, each of size at least two, form
+\[
+  S_q=\bigoplus_{a\in S}G(qa),\qquad T_q=\bigoplus_{b\in T}G(qb)
+\]
+for integers $q\ge1$. Suppose the union of the target graphs is connected. Let $R_q$ be the supremum of $k/n$ such that $S_q^{\otimes n}$ restricts to $T_q^{\otimes k}$ by one linear map per site.
+
+\begin{cor}
+On two to five sites, write $A(d)=\max_{a\in S}a\cdot d$ and $F(d)=\max_{b\in T}b\cdot d$. Then over every field
+\[
+ \lim_{q\to\infty}R_q=
+ R_*:=\min_{d\ne0}\frac{A(d)}{F(d)},
+\]
+where $d$ ranges over the nonnegative tables satisfying the box tests. In fact
+\[
+ \frac{R_*}{1+|T|(\log_2 |T|)/q}\le R_q\le R_*+\frac{|T|\log_2 |S|}{q}.
+\]
+\end{cor}
+\begin{proof}
+Both direct sums can supply a binary diagonal by restricting two nonzero summands to scalars on separate blocks. By Strassen's spectral theorem \cite{strassen}, $R_q$ is the infimum of $\log_2\phi(S_q)/\log_2\phi(T_q)$. Indeed multiplicativity gives one inequality. For the other, any smaller positive rational rate passes the spectral comparison on the corresponding powers. In the asymptotic restriction this allows a diagonal factor of subexponential size on the source side, supplied by a sublinear number of additional source copies.
+
+For $d=p_\phi$, the sum of prices on a spanning tree is at least one, since enforcing equal bits locally yields the shared binary diagonal. Hence $F(d)\ge1/|T|$. Additivity and multiplicativity give
+\[
+ qA(d)\le\log_2\phi(S_q)=\log_2\sum_{a\in S}2^{q a\cdot d}\le qA(d)+\log_2|S|
+\]
+and the same bounds for $T$. The homogeneous quotient $A/F$ has exactly the stated domain of directions by Theorem~\ref{spectral}. Its minimum exists by normalizing the distance sum to one, since the box tests are closed and connectivity excludes a zero denominator. Taking the two quotient bounds proves the result.
+\end{proof}
+
+\section*{Scope}
+The metric characterization uses only the cited results on four-point comparison, Euclidean and book realizations, and spectral interpolation. It requires no closure assumption about products of spectral spaces. No assertion is made for six or more labels. This is a written proof developed with substantial AI assistance. It has not been formally verified or independently peer-reviewed. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+\bibitem{houlberg}
+Anders Houlberg, \href{https://aixiv.online/pdf/2612.06599\#page=3}{\emph{The Projective Geometry of Four-Party Wire Prices and Exact Tensor Restriction Rates}}, Theorem 1, 2026.
+\bibitem{toyoda}
+Tetsu Toyoda, \href{https://arxiv.org/pdf/1907.09074\#page=2}{\emph{An intrinsic characterization of five points in a $\CAT$ space}}, Theorem 1.3, 2020.
+\bibitem{lp}
+Nina Lebedeva and Anton Petrunin, \href{https://arxiv.org/pdf/2009.09522\#page=1}{\emph{5-point $\CAT$ spaces after Tetsu Toyoda}}, 2021.
+\bibitem{oai}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 2026.
+\openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/main.tex\#L9-L16}{Hilbert space realization},
+\openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L170-L179}{spectral metric comparison} and \openfile{lean/OAI/LinearAlgebra/SpectralBooks/SpectralBookTheorem.lean\#L29-L49}{spectral book theorem}.
+\bibitem{xu}
+Yaqi Xu, \href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026. See \xusec{02-framework}{442-L469}{spectral comparison} and \xusec{04-five-point}{521-L546}{the book realization theorem}.
+\bibitem{grenfell}
+Mack Grenfell, \href{https://hexagonmath.org/2612.03435v2}{\emph{Shared-label prices in the asymptotic spectrum of tensors}}, 2026. See \href{https://github.com/macklpgr/shared-label-prices/blob/17e99620a7ebd7129174dffd065ee2f1da740adf/paper/gluing.tex\#L33-L52}{the opposite-groupings theorem}, including the earlier singleton interpolation case discussed there.
+\bibitem{extreme}
+Willy Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/9970cb63547c92b61189792cfca6a18efc4d717f/gln-research/applications/extreme}{\emph{Extreme rays of squared $\CAT$ distances on five points}}, companion research draft, 2026.
+\bibitem{hirai}
+Hiroshi Hirai, \href{https://doi.org/10.1137/090767054}{\emph{Folder Complexes and Multiflow Combinatorial Dualities}}, 2011.
+\bibitem{folders}
+Hiroshi Hirai, \href{https://www.math.nagoya-u.ac.jp/~hirai.hiroshi/papers/MGT2021slide.pdf\#page=10}{\emph{Metric Graph Theory in Combinatorial Optimization}}, MGT 2021, slides on the decomposition of two-dimensional tight spans.
+\bibitem{chepoi}
+Nicolas Catusse, Victor Chepoi and Yann Vaxès, \href{https://arxiv.org/pdf/0910.1059\#page=2}{\emph{Embedding into the rectilinear plane in optimal $O(n^2)$ time}}, discussion of five points and Figure~2.
+\bibitem{glue}
+Martin R. Bridson and Andr\'e Haefliger, \href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{\emph{Metric Spaces of Non-Positive Curvature}}, Chapter II.5, 1999.
+\bibitem{strassen}
+Volker Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. 384 (1988), 102--152. See also \href{https://staff.fnwi.uva.nl/j.zuiddam/diss/diss_v2.pdf\#page=59}{Jeroen Zuiddam, doctoral thesis, \S4.2}.
+\end{thebibliography}
+\endgroup
+\end{document}
