@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{navy}{HTML}{153B57}
+\definecolor{teal}{HTML}{01695D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=teal,
+  pdfauthor={Willy Nilsson},pdftitle={When do cuts determine tensor conversion rates?}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\xusec}[3]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex\#L#2}{#3}}
+\newcommand{\openfile}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\cost}{C_\infty}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\book}[1]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/97bbed6264ffc92b9abba155ceca24d7ea67040a/gln-research/applications/book-cone/BookCone.pdf}{#1}}
+\newcommand{\odd}[1]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/a8f3c7be262139fdd4cdbed18b51a88d216e2778/gln-research/applications/odd-cycles/OddCycles.pdf}{#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Rpos}{\mathbb R_{\ge0}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\title{\textbf{\color{navy}When do cuts determine tensor conversion rates?}}
+\author{Willy Nilsson}
+\date{Research draft \quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose two classifications for asymptotic conversion between graph tensors. On five labeled sites there is a direct arithmetic test on the supply graph and the fixed demand weights. Either cuts suffice or the rate region is nonpolyhedral. In the basic case of supply $K_{2,3}$, demand $\lambda>0$ between the hubs and triangle weights $0<p\le q\le r$, cuts suffice precisely when $\lambda(q-p)\ge 4pq$. The largest triangle weight drops out. On any number of sites, cuts suffice for every graph target precisely when the supply graph excludes $K_{2,3}$ as a minor. Otherwise one binary target already gives a nonpolyhedral region. The proof uses a sharp limiting inequality on a Euclidean book, the five-point comparison principle and classical facts about cuts.
+\end{abstract}
+
+\section{Statements}
+
+Fix a field and a finite undirected simple graph $G=(V,E)$ of available supply wires. Put $b_{uv}\ge0$ on every unordered pair as target demand. Parallel wires may be combined by adding their logarithmic weights. A wire of dimension $k$ is $\sum_{j=1}^k e_j\otimes e_j$ at the two sites, with trivial factors elsewhere, of weight $\log_2 k$. Products group the incident factors at each vertex. Write $y\ge0$ for supply rates, extending by zero off $E$.
+
+A rate is feasible if for each $\varepsilon>0$ there is some $N\ge1$ for which linear maps, one per site, send the product of supply wires of dimensions at most $2^{N(y_e+\varepsilon)}$ to the $N$th power of the target exactly. The closed region of such rates is denoted by $\mathcal R$. For arbitrary real weights use the spectral test below as the definition. Its cut relaxation $\mathcal K$ requires, for every subset of sites, total supply crossing the cut at least the demand crossing it. All questions concern the entire rate region, or equivalently minimization against \emph{every} nonnegative edge price. At one particular price the costs can agree even if the regions differ.
+
+\begin{thm}[Five sites]\label{five}
+For $|V|=5$ the following test decides whether $\mathcal R=\mathcal K$.
+\begin{enumerate}
+\item Examine each partition into a hub pair and three tips. Skip it unless the six hub-to-tip pairs are supply edges and the four internal pairs all have positive demand.
+\item Let $t$ be the smallest of the four internal demands. On any internal pair which is also a supply edge replace its demand by $t$ for this test alone. Denote the resulting hub demand by $\lambda$ and the resulting triangle demands in increasing order by $p\le q\le r$.
+\item Mark the partition if
+\begin{equation}\label{test}
+ \boxed{\qquad \lambda(q-p)<4pq .\qquad}
+\end{equation}
+\end{enumerate}
+If none is marked, $\mathcal R=\mathcal K$. Otherwise $\mathcal R$ is strictly smaller and nonpolyhedral. All comparisons are field independent.
+\end{thm}
+
+For instance, on supply $K_{2,3}$ take triangle demands $1,2,7$. A hub demand of seven bits gives a nonpolyhedral region. At eight bits cuts suffice for \emph{all} prices. By contrast, when the two smallest triangle weights are equal and positive, no finite positive hub demand restores polyhedrality. For the unit triangle the cut value at \emph{unit prices} is already exact from hub demand $5/4$ onward \cite{odd,winters}.
+
+\begin{thm}[All graph targets]\label{all}
+For every finite supply graph $G$, the following are equivalent.
+\begin{enumerate}
+\item $G$ has no $K_{2,3}$ minor.
+\item $\mathcal R=\mathcal K$ for every graph target.
+\item $\mathcal R$ is polyhedral for every graph target.
+\end{enumerate}
+When the minor is present, one target of four binary wires suffices for nonpolyhedrality.
+\end{thm}
+
+Xu's \xusec{07-open-problems}{171-L180}{questions in \S7.3} include the existence of a single finite family of spectral tests for all prices \cite{xu}. Our positive cases have such a family, namely the cuts. In the negative cases even arbitrary finitely many linear inequalities cannot suffice. To see the connection with prices, a point outside a nonempty closed convex upward-closed region can be strictly separated from it by a linear objective bounded below there. Its coefficients must be nonnegative. Empty regions occur when some demand crosses supply components, as already detected by cuts. We restrict attention to graph targets throughout. The test in Theorem~\ref{five} is a real arithmetic criterion. Exact comparison of expressions in logarithms of arbitrary integers is a separate issue.
+
+\subsection{External inputs and notation}
+
+By the \xusec{02-framework}{306-L368}{network rate theorem} and \xusec{02-framework}{442-L469}{metric comparison} as in Xu \cite{xu}, feasibility is equivalent to
+\begin{equation}\label{spec}
+ L(d)=\sum_{uv}(y_{uv}-b_{uv})d(u,v)\ge0
+\end{equation}
+on the pair prices of all spectral points. These are base-two logarithms of values on the binary wires under normalized nonnegative real semiring homomorphisms monotone for local linear images. They are pseudometrics satisfying $\CAT$ comparison in a completion. Every placement in the three-page Euclidean book, the Euclidean product of a tripod and a line, gives such distances up to scale, by the \xusec{04-five-point}{521-L546}{book theorem} and compactness. See \book{the five-point paper}, Section 4, for coincident marks, disconnected supply graphs and the precise inputs from OpenAI \cite{oai}. Cut metrics are obtained from flattening ranks. Alternatively \eqref{spec} for individual cuts follows by matrix rank monotonicity.
+
+The analysis below uses the \book{comparison principle in Section 3 of that paper} \cite{book}. We state the needed maximization property explicitly in Section~\ref{max}. The criterion on five sites is based on ordinary distances. It does not characterize realizability of a whole distance matrix by one spectral point.
+
+\section{An exact decomposition of the cut test}\label{decomp}
+
+For fixed hubs $a,b$ and tips $i,j,k$, put
+\[
+ D=d(a,b),\quad a_i=d(a,i),\quad b_i=d(b,i),\quad d_{ij}=d(i,j).
+\]
+Here $a_i,b_i$ are distances, distinct from demand weights $b_{uv}$ with two subscripts. Write the pentagonal slack and triangle slacks as
+\begin{align*}
+ P&=\sum_i(a_i+b_i)-D-\sum_{i<j}d_{ij},\\
+ E_i&=a_i+b_i-D,\qquad A_{ij}=a_i+a_j-d_{ij},\qquad B_{ij}=b_i+b_j-d_{ij}.
+\end{align*}
+Every cut gives $P\ge0$. The classical five-point cut cone consists of the pseudometrics satisfying $P\ge0$ for all ten choices of hubs \cite{dl}. Let $m$ denote the shortest-path table of $K_{2,3}$ with unit edges for the chosen hubs, and $\chi_U$ the cut at $U$.
+
+Suppose $L$ passes cuts and fails on a pseudometric. Then for some hub pair $L(m)<0$, by the decomposition below applied at a violated pentagonal inequality. For that pair, for all tables $d$,
+\begin{equation}\label{dual}
+ L(d)=\tau P+\sum_i f_i E_i+\sum_{j<k}(g_{jk}A_{jk}+h_{jk}B_{jk}),
+\end{equation}
+where $\tau=-L(m)/2>0$, $f_i=L(\chi_{\{i\}})/2$, $g_{jk}=L(\chi_{\{a,i\}})/2$, $h_{jk}=L(\chi_{\{b,i\}})/2$ for the remaining tip $i$. Indeed, compare coefficients or apply $L$ to the coordinate identity
+\[
+ 2d=-P m+\sum_i E_i\chi_{\{i\}}
+ +\sum_{j<k}(A_{jk}\chi_{\{a,i\}}+B_{jk}\chi_{\{b,i\}}).
+\]
+In particular $f,g,h$ are nonnegative. Every cross coefficient of $L$ is at least $\tau$, so all six cross edges must be available. The four internal demand deficits, demand minus supply, are
+\[
+ b_{ab}-y_{ab}=\tau+\sum_i f_i,\qquad
+ b_{jk}-y_{jk}=\tau+g_{jk}+h_{jk}.
+\]
+Thus $\tau\le t$ and this partition survives Step 1 of Theorem~\ref{five}.
+
+For each eligible partition, take the following finite list of allocations. Send all cross demands directly. Put $t$ on each cross edge in addition. On each available internal pair meet all but $t$ of the demand directly. Send every remaining excess \emph{over} $t$ on each unavailable internal pair along a chosen two-edge path through the other part. This gives
+\begin{equation}\label{route}
+ tP+(\lambda-t)E_i+\sum_{j<k}(\beta_{jk}-t)C_{jk},
+ \qquad C_{jk}\in\{A_{jk},B_{jk}\},
+\end{equation}
+where $\beta_{jk}$ denotes the adjusted weight on the tip pair. These allocations pass every cut. If some \eqref{dual} is negative on a pseudometric, one of \eqref{route} is negative on the same table. Indeed divide \eqref{dual} by $\tau$ and \eqref{route} by $t$. For each unavailable internal pair, the total normalized coefficient of the possible route slacks decreases weakly since $\tau\le t$. Choose the smallest slack for that pair. For available internal pairs the new coefficient is zero.
+
+This is why the adjusted weights work even when some supply and demand edges coincide. It remains to decide when \eqref{route} can be negative on the relevant geometries.
+
+\section{A sharp inequality with two extra routes}\label{max}
+
+\begin{prop}\label{ineq}
+Let $c\ge1$ and $l\ge1$. On every $\CAT$ table the inequality
+\begin{equation}\label{main}
+ P+(l-1)E_i+(c-1)A_{ij}\ge0
+\end{equation}
+holds if and only if $l(c-1)\ge4c$. If $l(c-1)<4c$, it fails on a three-page book, even after adding any fixed nonnegative multiple of $A_{jk}$.
+\end{prop}
+
+\begin{proof}
+Normalize $D=1$. If $D=0$, $P\ge0$ follows directly from the triangle inequalities, so this loses no case. Use coordinates $a=(0,0)$ and $b=(1,0)$. Write $I=(x,h)$ for tip $i$, and $J,K$ for the other two tips in separate upper half-planes, with their coordinates measured from $a$. Set $r=|I|$ and $s=|I-b|$ locally in this proof. A useful identity for the left side is
+\begin{equation}\label{F}
+ F=lE_i+c A_{ij}+A_{ik}+B_{jk}-2r,\qquad E_i=r+s-1.
+\end{equation}
+
+\subsection*{Necessity}
+
+Fix $0<z<1$, put $w=\sqrt{1-z^2}$ and set
+\[
+ T=\sqrt{(c-1)^2+4c(1-z^2)},\qquad
+ (u,v)=\frac{1}{T}(-(c-1)z,(c+1)w).
+\]
+Use the three distinct pages, with $I=r(z,w)$, $J=M(u,v)$ and $K=M(-u,v)$ in their respective coordinates. Then $A_{jk}=0$ exactly. First let $M\to\infty$ at fixed $r$. We have $B_{jk}\to0$ and
+\[
+ \frac{A_{ij}}r\to 1+zu-wv,\qquad
+ \frac{A_{ik}}r\to 1-zu-wv.
+\]
+These limits follow by taking the difference of the lengths of two vectors with common leading term, using the reflection of one page to compute tip distances. Next let $r\downarrow0$. The limit of $F/r$ is
+\[
+ l(1-z)+(c-1)-T.
+\]
+For $c>1$ the quotient $(T-(c-1))/(1-z)$ tends to $4c/(c-1)$ as $z\uparrow1$, by rationalization. For $c=1$ the quotient tends to infinity. Strict failure therefore occurs at finite parameters when $l(c-1)<4c$.
+
+\subsection*{Setting up the converse}
+
+Assume $c>1$ and $l\ge4c/(c-1)$. Suppose for contradiction that $F$ is strictly negative. Perturb it by adding $\varepsilon\sum_m(a_m+b_m)$ over the three tips and let $\varepsilon\downarrow0$. The perturbed function still takes values bounded above by a fixed $-\delta<0$ for all sufficiently small $\varepsilon$. In the following argument each tip is represented by its Euclidean comparison triangle over $[a,b]$. For any two tips $U,V$ the upper bound used for their distance is
+\begin{equation}\label{routeell}
+ \ell(U,V)=\min_{p\in[a,b]}(|U-p|+|V-p|).
+\end{equation}
+This replacement can only decrease $F$.
+
+We record the part of \cite{book}, Theorem 3 and its proof, that we need. For each $\varepsilon>0$ as above the perturbed function with distances \eqref{routeell} attains its negative minimum. All three heights there are positive and all three unfolded chords meet $[a,b]$, allowing endpoint contact. Indeed the excess of the two anchor coefficients over the incident tip weights is $2(l-1)+2\varepsilon$ at $i$ and $2\varepsilon$ at $j,k$. This gives coercivity. A zero-height tip would give $P\ge0$. If it is on the segment at coordinate $t$, bound its distances to the two others by convex combinations of their distances to $a$ and $b$, and use the triangle inequalities for the remaining pair. Outside the segment, sliding it to the nearest endpoint leaves $P$ unchanged. Finally, if an unfolded chord misses $[a,b]$, the graph of the remaining chords is bipartite, excluded by the second variation in \cite{book}, Section 3.2. We use only this geometric input, independently of its tensor interpretation.
+
+At these minima the full book formula may replace \eqref{routeell} in taking derivatives. It gives a smooth upper bound for the objective with equality there. Write $t_{mn}\in[0,1]$ for the coordinate where the unfolded chord between tips $m,n$ crosses the spine. At a positive-height point $U$ write $e_U(t)=(U-(t,0))/|U-(t,0)|$. The derivative of the distance to the other tip at $U$ is $e_U(t_{mn})$.
+
+The unperturbed $F$ is still at most $-\delta$ on this sequence, so $P\le-\delta$. All heights are bounded below by $\delta/4$. Moving a tip vertically to the spine changes $P$ using \eqref{routeell} by at most four times its height, and there $P\ge0$. Also $r$ is bounded, since $l(2r-2)\le lE_i<2r$. Pass to a subsequence so $I$ converges, each of $J,K$ either converges or escapes to infinity with a limiting direction, and the three crossing coordinates converge. We use the same letters for finite limits.
+
+\subsection*{The bounded tips}
+
+At $I$ stationarity in the limit says
+\[
+ (l+c-1)e_I(0)+l e_I(1)=c e_I(t_{ij})+e_I(t_{ik}).
+\]
+Since $e_I(0),e_I(1)$ are independent and $l>1$, both crossings cannot be endpoints. At a bounded $J$ stationarity gives
+\[
+ c e_J(0)+e_J(1)=c e_J(t_{ij})+e_J(t_{jk}).
+\]
+Take dot products with $e_J(0)+e_J(1)$. The function on the unit arc between $e_J(0)$ and $e_J(1)$ has equal values at its ends and strictly larger values inside. Thus the two crossings are endpoints, and $c>1$ forces $t_{ij}=0,\ t_{jk}=1$. At a bounded $K$ the analogous equation with weights $1,1$ forces $t_{ik},t_{jk}$ to be distinct endpoints, in either order. Consequently $J,K$ cannot both stay bounded. We now check the remaining cases. All estimates below refer to limits or lower limits.
+
+\subsection*{Both $J$ and $K$ escape}
+
+By \eqref{F}, $0\le B_{jk}<2r$. The limiting directions of $J,K$ must be $(u,v),(-u,v)$ respectively, with $u^2+v^2=1$ and $v\ge0$. Indeed $|J|+|K|-d_{jk}$ is bounded as well. After reflecting $K$ in the spine, the identity for the difference of the squares of $|J|+|K|$ and $d_{jk}$ gives $1+\inner{J/|J|}{K'/|K|}=O(1/|J|+1/|K|)$, where $K'$ is the reflection of $K$.
+
+Now $A_{ij}\to r+xu-hv$ and $A_{ik}\to r-xu-hv$. Cauchy--Schwarz and rationalization give
+\begin{align*}
+ \lim(2r-cA_{ij}-A_{ik})
+ &\le \sqrt{(c-1)^2r^2+4c h^2}-(c-1)r\\
+ &\le \frac{2c h^2}{(c-1)r}
+ \le \frac{4c}{c-1}(r-x)
+ \le l E_i .
+\end{align*}
+Here $h^2=(r-x)(r+x)$ and $s\ge1-x$. This contradicts \eqref{F} and $F\le-\delta$.
+
+\subsection*{One bounded tip with its route to $i$ through $a$}
+
+Call that bounded tip $U$ and the escaping tip $V$. Their mutual crossing is at $b$ in the limit. The limit direction $(u,v)$ of $V$ is
+$(1-U_x,U_y)/|U-b|$. This follows from
+$t_{UV}=(U_x V_y+V_x U_y)/(U_y+V_y)$ by division by $|V|$. Also $U_x/U_y=-x/h$ from the crossing at $a$.
+If $x<0$, then $lE_i\ge2r$ already. Otherwise $u/v=1/U_y+x/h>x/h$, so $u\ge x/r$ and $v\le h/r$. Hence the route slack through $a$ for $I,V$ tends to
+\[
+ r+xu-hv\ge 2x^2/r .
+\]
+It occurs with coefficient at least one, and $2r-2x^2/r\le4(r-x)\le lE_i$. This again contradicts $F\le-\delta$.
+
+\subsection*{The bounded tip $K$ with its route to $i$ through $b$}
+
+Here $t_{ik}=1,\ t_{jk}=0$ and $J$ escapes. Put $u=K/|K|$ and $e=(1,0)$. The limiting direction of $J$ is $(-u_x,u_y)$, so $A_{ij}\to r-I\cdot u$. At the other two crossings we have, in the limit,
+\[
+ A_{ik}+B_{jk}\longrightarrow r-s+u_x .
+\]
+Indeed $d_{ik}\to s+|K-b|$, $a_j-d_{jk}\to-|K|$ and $b_j-a_j\to u_x$. Hence
+\[
+ F\longrightarrow (l-1)E_i+c(r-I\cdot u)-(1-u_x).
+\]
+Since $t_{ik}=1$, we have $K=e+\rho(1-x,h)$ for some $\rho>0$. Thus $u_x\ge(1-x)/s$. By the weighted square inequality for $e-u=(I/r-u)+(e-I/r)$ we have
+\[
+ r(1-u_x)\le c(r-I\cdot u)+\frac{c}{c-1}(r-x),\qquad
+ s(1-u_x)\le s-(1-x).
+\]
+As $r+s\ge1$ this gives $1-u_x\le c(r-I\cdot u)+\frac{c}{c-1} E_i$.
+The limiting $F$ is nonnegative since $l-1\ge c/(c-1)$. This last contradiction proves the proposition.
+\end{proof}
+
+\section{Proof of the five-site classification}
+
+\subsection{Which allocations violate a book inequality?}
+
+If an eligible partition has $\lambda=t$, use the adjusted triangle weights and choose total cross rates after direct cross demands of $y_{a,i}=y_{b,i}=(\beta_{ij}+\beta_{ik})/2$. As before, on available internal pairs first meet all demand above $t$ directly. These rates pass the cuts. Indeed, cuts with the hubs together are handled by the singleton bounds at tips. When the hubs are separated, the triangle loses at least one edge of weight at least $t$, compensating for the hub demand. On the other hand, with anchors a unit apart and the three tips at a common height $M$ above the midpoint on distinct pages, the supply contribution minus the triangle cost is
+\[
+ 2(p+q+r)\left(\sqrt{M^2+1/4}-M\right)\to0 .
+\]
+This cannot cover the remaining hub demand $t>0$. Such a partition is always marked.
+
+Now suppose $\lambda>t$. Then $p=t$. In \eqref{route} let $i$ be the tip carrying the excess hub demand. At least one of its incident triangle demands is $\ge q$. Write $j$ for the other end of that edge and exchange the names of the hubs if necessary so the excess there uses $a$. When $q=p$ either hub may be used for a zero excess. After division by $p$, the functional is bounded below by
+\[
+ P+(\lambda/p-1)E_i+(q/p-1)A_{ij}.
+\]
+Thus every allocation passes whenever $\lambda(q-p)\ge4pq$, by Proposition~\ref{ineq}. Here and below passing means satisfying every spectral inequality in \eqref{spec}, using the same segment comparison for spectral spaces.
+
+Conversely, choose $i$ incident to edges of weights $p,q$, with $j$ the other end of the edge of weight $q$. Send both excess triangle demands through $a$ and the hub excess through $i$. The displayed lower bound differs from the actual normalized functional only by $(r/p-1)A_{jk}$. This term vanishes in the counterexamples to Proposition~\ref{ineq}. The book is available over every field, so every marked partition yields a cut-feasible allocation outside $\mathcal R$.
+
+\subsection{Why any gap forces nonpolyhedrality}
+
+Fix a marked partition. Work in the six-dimensional slice with all internal supplies fixed at the levels just used, and subtract direct cross demands from the supply coordinates. On this slice the functional is
+\[
+ L_v=\sum_m(v_{a,m}a_m+v_{b,m}b_m)-\lambda D-\sum_{m<n}\beta_{mn}d_{mn}.
+\]
+There is a strictly positive $v$ passing every nontrivial cut strictly and still violating a book test. Indeed add a sufficiently small positive amount to each cross rate in the counterexample. Every nontrivial cut crosses some cross edge. Call the resulting vector $v_0$.
+
+For each $v$ in a small open neighborhood of $v_0$, increase all six coordinates by the same amount up to the first feasible vector $v^*$. This amount exists by closedness and eventual feasibility by ordinary routing. All cuts stay strict. We claim each such $v^*$ is exposed in the feasible slice. The vectors $v^*$ are infinite in number, since projection modulo the common increase retains the five independent transverse parameters.
+
+Take book tables with the designated spine pair detecting infeasibility along the ray just before $v^*$. They exist by the comparison principle \cite{book}, Theorem 3, since cuts pass. Normalize to coordinate sum one and use compactness to obtain a nonzero book table $d$ with $L_{v^*}(d)=0$. Every nonzero sum of cuts gives strict positivity. In particular $D>0$, since coincident labels give a sum of cuts on five sites \cite{book}. If a tip has height zero, $P\ge0$ for this partition by the segment argument in Proposition~\ref{ineq}. Indeed all book distances are at most the corresponding distances in \eqref{routeell}, so the slack $P$ can only increase. In fact we need $P<0$ here, as we now verify.
+
+At every preceding failing vector the decomposition \eqref{dual} has $\tau>0$ for this very partition. No other partition is possible since the six strictly positive cross coefficients and four negative internal coefficients determine it. Hence $\tau\ge0$ at the limit. The nine coefficients $f,g,h$ are strictly positive. If $P\ge0$, tightness would force all nine triangle slacks to vanish. The coordinate identity would give $2d=-P m$, impossible for a nonzero nonnegative table. Thus every tip has positive height.
+
+For any other feasible vector tight at $d$, the same placement is a minimum of the corresponding book functional. Differentiating with respect to the two coordinates of each tip separately gives two linear equations for its two supply coefficients. The coefficient vectors are the unit vectors from the two anchors to the tip, linearly independent since $D>0$ and the height is positive. The right side depends only on the placement and the fixed demands. Hence the only feasible vector tight at $d$ is $v^*$ itself.
+
+A polyhedron in finite dimension has just finitely many exposed points, and an affine slice of a polyhedron is a polyhedron. This proves nonpolyhedrality and completes the proof of Theorem~\ref{five}.
+
+\section{Arbitrary numbers of sites}
+
+We include the elementary argument for Theorem~\ref{all}. The sufficiency of cuts on the classical routing side is standard. Compare Okamura--Seymour \cite{os}, and Chakrabarti--Fleischer--Weibel \cite{cfw} for the more detailed demand-sensitive routing theorem in series-parallel networks. The tensor obstruction here is the nonpolyhedral five-site region.
+
+\subsection{Excluding the minor}
+
+First, on a connected supply graph with no $K_{2,3}$ minor, every shortest-path distance from nonnegative edge lengths is a nonnegative sum of cuts. It suffices to treat the blocks separately. At a cut vertex each side's cuts extend by placing the other side with the cut vertex, and the lengths between different sides add through that vertex. A single edge is immediate.
+
+A two-connected block on at least three vertices has a Hamilton cycle. Otherwise, a component outside a longest cycle attaches at two distinct vertices of that cycle. A path between them with internal vertices outside the cycle either extends the cycle, for consecutive attachments, or gives three internally disjoint paths each of length at least two, a subdivision of $K_{2,3}$. Now draw the Hamilton cycle on a circle. Two crossing chords give a subdivision of $K_4$. If the cycle has more than four vertices, at least one of the four arcs between consecutive chord endpoints has length at least two. This arc and the two paths via the other branch vertices again give a $K_{2,3}$ subdivision. Thus except possibly on four vertices the edges can be drawn without crossings in this order.
+
+For such a circular order, the sum of the two distances between interlaced pairs dominates either other pairing sum on the same four vertices. Indeed their shortest paths meet in the disk and can exchange tails. For four vertices simply choose an order with the largest pairing sum on the diagonals. These are the Kalmanson inequalities. For completeness, on $m$ cyclically ordered vertices take, for every two distinct gaps $(i,i+1)$ and $(j,j+1)$, the cut between the two resulting arcs with coefficient
+\[
+ \frac12\big(d(i,j)+d(i+1,j+1)-d(i,j+1)-d(i+1,j)\big).
+\]
+These coefficients are nonnegative by interlacing or the triangle inequality for adjacent gaps. The indicated linear functionals extract the coefficient of their own cut and vanish on all other such cuts, by inspection of the two gaps. There are $\binom m2$ cuts, so the formulas give a basis expansion for all pair distances.
+
+For a spectral pseudometric $d$ use its lengths on the supply edges and form the shortest-path table. This table agrees with $d$ on supply edges and dominates $d$ on demands, by the triangle inequality. Hence cuts suffice in \eqref{spec}. When the supply is disconnected, either a demand crosses components or the argument applies separately to each component. This proves the first implication in Theorem~\ref{all}.
+
+\subsection{The four-wire obstruction}
+
+For the converse, a minor model of $K_{2,3}$ contains a subdivision since its maximum degree is three. To see this, choose one connecting edge for each adjacency of branch sets and a tree in each branch set joining the incident ends. For at most three ends there is a central vertex with internally disjoint arms to them, allowing zero-length arms when ends coincide. These centers and paths give the required subdivision.
+
+Place the binary hub demand and three binary triangle demands at the five branch vertices. Give every edge along each subdivided cross path the same rate as that original cross edge, and every edge outside the subdivision rate zero. This linear slice of the rate region is exactly the original five-site region. Indeed if the five-site rates work, the comparison principle on the branch vertices bounds the demand sum in every spectral geometry. Along each path the sum of distances dominates the distance of its ends. Conversely any failing book or cut placement of the five sites extends to all sites in the same book by placing the internal vertices of each path at one end. Every path has the exact length of its original pair. Coincidences are allowed by the closure argument in \cite{book}. This also covers zero-rate edges, even though the definition permits vanishing overhead on such edges.
+
+For an independent check of nonpolyhedrality on the original five sites, take equal rates $y_i$ within each column. By \odd{the odd-spindle criterion} \cite{odd}, the slice for the four binary wires is
+\[
+ y_i\ge1,\qquad \sum_i\sqrt{y_i^2-1}\ge1 .
+\]
+The remaining cut bound $\sum_i y_i\ge3$ is automatic. At $y_3=1$ the boundary has a strictly curved arc in $y_1,y_2>1$ by strict concavity of $t\mapsto\sqrt{t^2-1}$ there. Thus the original region and the larger region having this slice are nonpolyhedral. Together with the finiteness of the cut test this finishes Theorem~\ref{all}.
+
+\section*{Proof status}
+
+This is a research draft by Willy Nilsson with substantial AI assistance from ChatGPT and Codex. The companion computations check the decomposition, finite instances on both sides of the threshold and the shortest-path argument. The Lean file \texttt{CutThreshold.lean} proves the scalar threshold for the limiting envelope and related inequalities. The limiting arguments, the second variation and the spectral inputs remain outside the formalization. No priority claim or external certification is made.
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{xu}
+Y. Xu,
+\href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026. See \xusec{02-framework}{306-L390}{\S2.4} and \xusec{07-open-problems}{171-L180}{\S7.3}.
+\bibitem{oai}
+OpenAI, \openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L170-L179}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, \openfile{lean/OAI/LinearAlgebra/SpectralBooks/SpectralBookTheorem.lean\#L29-L49}{spectral book theorem} and \openfile{preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L619-L634}{\emph{Arithmetic tensor geometry}}, 2026.
+\bibitem{book}
+W. Nilsson, \book{\emph{The cone of five-point CAT(0) distances and tensor conversion over arbitrary fields}}, draft, 2026. See Section 3 on comparison over a segment.
+\bibitem{odd}
+W. Nilsson, \odd{\emph{Weighted odd spindles and exact tensor conversion rates}}, draft, 2026. See Theorem 2.
+\bibitem{winters}
+J. Winters, \href{https://hexagonmath.org/pdf/2612.04670v1\#page=4}{\emph{A strict pentagon inequality in CAT(0) spaces}}, Appendix A, 2026.
+\bibitem{dl}
+M. Deza and M. Laurent, \href{https://link.springer.com/book/10.1007/978-3-642-04295-9}{\emph{Geometry of Cuts and Metrics}}, Chapter 4. See also the finite enumeration in \cite{book}.
+\bibitem{os}
+H. Okamura and P. D. Seymour, \href{https://collaborate.princeton.edu/en/publications/multicommodity-flows-in-planar-graphs/}{\emph{Multicommodity flows in planar graphs}}, J. Combin. Theory Ser. B 31 (1981), 75--81.
+\bibitem{cfw}
+A. Chakrabarti, L. Fleischer and C. Weibel,
+\href{https://arxiv.org/abs/1203.4041}{\emph{When the cut condition is enough}}, arXiv:1203.4041, 2012.
+\end{thebibliography}
+\endgroup
+\end{document}
