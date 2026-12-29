@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Full symplectic monodromy at every coefficient prime},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Symplectic monodromy at every prime}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OOQ}{\overline{\Q}}
+\newcommand{\GL}{\operatorname{GL}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Full symplectic monodromy at every\\[2pt]
+coefficient prime\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+For certain odd-dimensional double covers of projective space we give simultaneous control of the algebraic monodromy group at every rational prime. A single integral congruence class of branch forms suffices, and its modulus can avoid any prescribed finite set of primes. Two tame degenerations constrain the possible dimensions of invariant subspaces in complementary ways. A chain of monomials gives a sum of distinct cyclotomic orbit sizes. A cyclic arrangement forces divisibility by a large power of two. We combine the resulting irreducibility with a comparison of characteristic polynomials on each connected component. No conjectural arithmetic input is used.
+\end{abstract}
+
+\section{The congruence theorem}
+
+Let $h\ge2$ and let $r$ be an odd prime. Assume
+\[
+             m=2^h-1,\qquad r^2\equiv1\pmod{2^{h-1}} .
+\]
+In particular every odd prime $r$ is allowed in dimensions $3,7,15$. In every indicated dimension there are arbitrarily large choices, for instance $r\equiv1\bmod 2^h$ by Dirichlet. Write $\mathcal B$ for the affine space of degree-$(r+1)$ forms in $x_0,\ldots,x_m$. For $s\in\mathcal B(\Q)$ with smooth branch hypersurface let
+\[
+    X_s:\quad z^2=s(x)
+\]
+denote the double cover of $\PP^m$, with $z$ of weight $(r+1)/2$. For a coefficient prime $\ell$ put $V_\ell=H^m_{\et}(X_{s,\OOQ},\Q_\ell)$ and use its alternating Poincar\'e pairing, valued in $\Q_\ell(-m)$. Write $G_\ell$ for the Zariski closure of the actual Galois image.
+
+\begin{theorem}\label{thm:main}
+For every finite set $S$ of rational primes there are a positive integer $M$ prime to $S$ and an integral form $s_*$ such that every rational form $s$ satisfying
+\[
+ s-s_*\in M\mathcal B(\ZZ_q)\quad\text{for all primes }q\mid M
+\]
+has smooth branch and satisfies $G_\ell=\GSp(V_\ell)$ for \emph{every} $\ell$.
+\end{theorem}
+
+\noindent
+Here $\mathcal B(\ZZ_q)$ denotes the coefficient lattice. No bound on $M$ is asserted. For $b=\dim\mathcal B$ the integral forms in this one class have density $M^{-b}$ in expanding coefficient boxes. We claim equality of algebraic groups, without any requirement of surjectivity on integral or residual points.
+
+\begin{corollary}\label{cor:wa}
+Forms with this simultaneous conclusion meet any nonempty open conditions on coefficients at finitely many places of $\Q$, including the real place. If the conditions are integral open subsets at finitely many finite places, the choices include an entire integral congruence class.
+\end{corollary}
+\begin{proof}
+Include all the specified finite places in $S$. Use weak approximation, or the Chinese remainder theorem in the integral case. Smoothness is automatic from the additional conditions of Theorem~\ref{thm:main}.
+\end{proof}
+
+The proof uses finite specialization at just two coefficient primes. For every other prime, absolute irreducibility comes from two local inertia calculations for the same cover. We first give the calculations. All residue primes in them can be chosen outside any prescribed finite set.
+
+\section{Two tame actions}
+
+\subsection*{Dimension and concentration}
+A smooth double cover of $\PP^j$ with branch degree $r+1$ has anti-invariant cohomology only in degree $j$, of dimension
+\begin{equation}\label{eq:B}
+                B_j=\frac{r^{j+1}+(-1)^j}{r+1}.
+\end{equation}
+For $j=0$ take the cover of a point with two distinct sheets. For $j>0$, over $\mathbb C$ the anti-invariant direct image is extension by zero of the sign local system on the affine complement of the branch. This follows on stalks from proper base change for the finite map. Compactly supported cohomology of this local system vanishes below the middle by affine vanishing and duality \cite{Milne}. Poincar\'e duality on the cover gives vanishing above the middle as well. The Euler characteristic of the sign summand is the Euler characteristic of the complement. By adjunction and the Euler sequence it is
+\[
+             [t^j]\frac{(1+t)^{j+1}}{1+(r+1)t}=(-1)^j B_j .
+\]
+These computations transfer by Betti comparison, and by smooth proper base change at good auxiliary residue primes different from $\ell$. The invariant cohomology is that of the base by averaging on the finite fibers. In particular $V_\ell$ is entirely anti-invariant and has dimension
+\[
+        B=B_m=\frac{r^{m+1}-1}{r+1}
+          =(r-1)\prod_{i=1}^{h-1}(r^{2^i}+1),\qquad
+        e=v_2(B)=v_2(r-1)+h-1.
+\]
+We use rational coefficients even when $\ell=2$.
+
+\subsection*{The chain}
+Consider
+\[
+  A=x_0^{r+1}+\sum_{i=1}^{m}x_i^r x_{i-1}.
+\]
+At a critical point with some $x_j\ne0$ for $j>0$, choose the largest such $j$. Vanishing of the derivative in $x_j$ forces $x_{j-1}=0$, contradicting vanishing of the derivative in $x_{j-1}$. On the remaining axis only the origin is critical. The same proof applies to shorter chains.
+
+Put $D=r^m$, $a_0=0$ and $a_i=(-r)^{m-i}$ for $1\le i\le m$. For a primitive $D$th root $\zeta$, the automorphism $\sigma$ given by
+\[
+            x_i\longmapsto\zeta^{a_i}x_i,\qquad z\longmapsto z
+\]
+preserves $z^2=A(x)$. Its eigenvalues on middle cohomology are exactly
+\begin{equation}\label{eq:chain}
+ \text{all primitive $r^i$th roots, once each, for $i=1,3,\ldots,m$.}
+\end{equation}
+In fact the fixed locus of $\sigma^{r^k}$ in the base, $0\le k\le m$, is the coordinate $\PP^k$ on indices $0,\ldots,k$ together with the other coordinate points. This follows from the distinct $r$-adic valuations of the remaining exponents. The entire chain cover over $\PP^k$ is fixed and each other fixed point is on the branch. Apply the finite-order topological Lefschetz formula (equivalently, equivariantly triangulate and subdivide). Subtracting the base Euler characteristic from the fixed-locus Euler characteristic leaves $(-1)^k B_k$. Hence the trace on the middle degree is $(-1)^{m+k}B_k$.
+
+The same applies to any power with exponent having gcd $r^k$ with $D$. In \eqref{eq:chain} every orbit with $i\le k$ contributes $(r-1)r^{i-1}$, the orbit $i=k+1$ contributes $-r^k$ if present, and the later orbits contribute zero. Summing the geometric series gives $(-1)^{m+k}B_k$ as above. Equality on all powers proves \eqref{eq:chain}.
+
+\subsection*{The cycle}
+Now take indices modulo $m+1$ and put
+\[
+ C=\sum_{i=0}^m x_i^r x_{i-1},\qquad D=r^{m+1}-1,\qquad
+                  a_i=(-r)^{m-i}\quad(0\le i\le m).
+\]
+At a critical point, one zero coordinate forces all to vanish. If all are nonzero, multiplying the derivative equations forces $(-r)^{m+1}=1$, impossible. The same diagonal prescription gives an automorphism $\sigma$ of $z^2=C(x)$. Since $a_i\equiv1\bmod(r+1)$, the power $\sigma^B$ scales all $x_i$ by the same primitive $(r+1)$st root and leaves $z$ unchanged. Its action on the cover is the deck involution, by the weight of $z$. Every eigenvalue $\lambda$ on middle cohomology thus satisfies
+\begin{equation}\label{eq:cycle}
+      \lambda^B=-1,\qquad v_2(\operatorname{ord}\lambda)=e+1.
+\end{equation}
+
+\subsection*{Realization by open local conditions}
+For either form $P=A,C$ choose a large residue prime $q$ of good reduction prime to $2D$. Write $P=\sum P_J x^J$ with multi-indices $J$. On its support, $D$ divides $a\cdot J$. Prescribe the coefficients
+\[
+           s_J=P_J q^{-a\cdot J/D}
+\]
+there and zero elsewhere. Over the tame extension with $t^D=q$ the substitution $x_i=t^{a_i}X_i$ gives $P(X)$. A sufficiently small open ball about these coefficients still gives integral coefficients congruent to $P$ after substitution. Consequently the double cover has a smooth proper model there. Over the maximal unramified field a tame generator sends $t$ to $\zeta t$. Comparing the two changes of coordinates shows that the transported action on the special fiber is the indicated diagonal action or its inverse, with $z$ unchanged. Smooth proper base change, applied also to the constant model of $P$ with roots of unity adjoined, gives the calculated inertia spectrum for every $\ell\ne q$. Multiplying all forms in the ball by a fixed large even power of $q$ gives an integral ball without changing the local isomorphism class of any cover.
+
+Choose distinct auxiliary primes $u,w$ outside $S$, of good reduction and prime to the indicated orders, with
+\[
+         u\ \text{primitive modulo } r^m,\qquad
+         w\equiv 5\pmod{2^{e+1}}.
+\]
+This is possible by cyclicity of units modulo odd prime powers and Dirichlet's theorem. At $u$ impose the chain condition and at $w$ the cycle condition.
+
+\begin{lemma}\label{lem:irr}
+Every rational form in the two balls has smooth branch and absolutely irreducible $V_\ell$ at all $\ell\notin\{u,w\}$.
+\end{lemma}
+\begin{proof}
+Smoothness follows already at $u$. Let $T$ be a Galois-stable subspace over $\overline{\Q}_\ell$. At $u$ the inertia eigenlines are distinct, and Frobenius permutes their eigenvalues by raising to $u$ or its inverse. Thus $T$ is a sum of complete primitive orbits, with
+\[
+      \dim T=(r-1)\sum_{i\in I}r^{i-1},\qquad I\subseteq\{1,3,\ldots,m\}.
+\]
+Each orbit contains the inverses of all its eigenvalues. Inertia preserves the alternating form since $\ell\ne u$. Thus inverse eigenlines pair perfectly, and all other pairs of eigenlines are orthogonal. It follows that $T$ is nondegenerate.
+
+At $w$ this nondegeneracy implies inversion symmetry of the inertia spectrum on $T$, including multiplicities. Frobenius gives symmetry under the $w$-power map. Project the multiset onto its $2$-primary parts. By \eqref{eq:cycle} all are primitive $2^{e+1}$st roots. The elements $5$ and $-1$ generate all units modulo $2^{e+1}$, since $e\ge2$ and $5$ generates the units congruent to $1$ modulo $4$. Hence $2^e\mid\dim T$. Dividing by the $2$-part of $r-1$ gives
+\[
+   0\equiv\sum_{i\in I}r^{i-1}\equiv |I|\pmod{2^{h-1}},
+\]
+using our hypothesis on $r^2$. There are exactly $2^{h-1}$ available indices. Thus $T$ is zero or the whole space.
+\end{proof}
+
+\section{Controlling finitely many coefficient primes}
+
+\begin{lemma}\label{lem:finite}
+For any nonempty finite set $T$ of coefficient primes, one can impose finitely many integral congruences at new primes, avoiding any prescribed finite set, so that every rational form satisfying them has smooth branch and full $G_\ell$ at each $\ell\in T$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal U\subset\mathcal B$ be the complement of the discriminant. First consider the universal family of double covers over $\mathcal U(\mathbb C)$. Its geometric monodromy is Zariski dense in $\Sp$. Here are details to make clear that the whole middle degree is being used.
+
+Forms singular at a marked point constitute a vector bundle over $\PP^m$, with fiber codimension $m+1$ by generation of first jets. The discriminant is irreducible. At a fixed point all quadratic terms can be prescribed, and the linear system singular there has no other base point. Bertini therefore gives members with just a single ordinary node. At such a point of the discriminant the position of the critical point varies analytically by the invertible Hessian, and vanishing of the critical value imposes one smooth equation. Thus the discriminant is a hypersurface, with a dense smooth open of this type.
+
+A loop in the complement bounds a disk in the affine space. Perturbing relative to the boundary, we can avoid the exceptional set of complex codimension at least two and meet the smooth open transversely. Consequently conjugates of one meridian generate the fundamental group. A transverse slice gives an ordinary node of the double cover. Picard--Lefschetz \cite{SGA7} gives $\operatorname{rank}(M-1)\le1$ for the meridian $M$. The scaling loop $s\mapsto e^{2\pi it}s$ acts by $-1$ on $V$ since the square root changes sign. Therefore $M$ is nontrivial. It is a symplectic transvection.
+
+Any nonzero invariant subspace contains the direction of some transvection because the scaling loop acts by $-1$. It then contains all the conjugate directions, and the action on the quotient is trivial, forcing the quotient to vanish by the same scaling loop. These directions thus span $V$. Their graph, joining lines with nonzero pairing, is connected. Indeed every transvection fixes directions orthogonal to its own and preserves the component of its own direction. All directions are in a single orbit.
+
+For direction vectors write $A_v(x)=\langle x,v\rangle v$ and $B_{v,w}=A_{v+w}-A_v-A_w$. The Lie algebra contains each $A_v$ by the powers of the corresponding transvection. Using
+\[
+ [A_v,A_w]=-\langle v,w\rangle B_{v,w},\qquad
+ [B_{v,w},A_x]=-\langle v,x\rangle B_{w,x}-\langle w,x\rangle B_{v,x}
+\]
+gives $B_{v,w}$ for adjacent directions, then for all pairs by induction along paths. They span $\mathfrak{sp}(V)$. This proves the geometric assertion and, by comparison, its $\ell$-adic analogue. The multiplier is the $(-m)$th cyclotomic power and has infinite image. Thus the arithmetic closure is $\GSp$.
+
+For each $\ell\in T$, let $\Gamma_\ell$ be the compact arithmetic image of $\pi_1(\mathcal U)$. It has a topologically finitely generated open normal pro-$\ell$ subgroup $P_\ell$ by compact $\ell$-adic Lie theory \cite{DDMS}. Its Frattini subgroup $\Phi(P_\ell)$ is open and normal in $\Gamma_\ell$. A closed subgroup mapping onto $\Gamma_\ell/\Phi(P_\ell)$ contains $P_\ell$, by applying the Frattini property to the intersection. Such a subgroup is $\Gamma_\ell$.
+
+Take the image $J$ in the product of these finite quotients. The connected finite \'etale $J$-torsor on $\mathcal U$ has a connected fiber at some rational parameter $s_0$ by Hilbert irreducibility \cite{Serre}. The resulting Galois map onto $J$ supplies, by Chebotarev, a distinct new prime for each conjugacy class of $J$ at which that class is the Frobenius class. Omit the prescribed primes and the finitely many places of bad spreading for the open, torsor or parameter. Specifically one can spread the discriminant complement by inverting its equation in affine space and spread the torsor and its $J$-action by inverting finitely many primes. Require reduction to $s_0$ at each chosen prime.
+
+These congruences ensure smooth branch and the same Frobenius classes, by the finite \'etale model. Thus any specialized image meets every conjugacy class of $J$ and must equal $J$. Indeed, otherwise every element in the action on its cosets has a fixed point and the identity fixes more than one, whereas the average is one by transitivity. Applying the compact group argument at each $\ell$ proves the lemma.
+\end{proof}
+
+\section{Passing from irreducibility to the full group}
+
+We give the last step separately. It is a special case of the use of Frobenius data to compare algebraic monodromy groups, as in \cite{LP}. The elementary argument below also handles possible disconnected groups.
+
+\begin{proposition}\label{prop:cross}
+Let $\rho_\ell$ be a system of $2g$-dimensional symplectic similitude representations of the absolute Galois group of a number field, continuous over $\Q_\ell$. Assume their characteristic polynomials are rational and agree at good Frobenius elements, with all but finitely many places good for each pair of primes. Suppose one algebraic monodromy group is $\GSp_{2g}$. Then at every prime at which the representation is absolutely irreducible the algebraic monodromy group is $\GSp_{2g}$.
+\end{proposition}
+
+\begin{proof}
+Fix a full prime $\ell_0$ and a prime $\ell$ of absolute irreducibility. Work over algebraic closures. Write $G=G_\ell$ and $H=G^\circ$. The group $H$ is reductive since its unipotent radical is normal in $G$ and its fixed space is nonzero. Absolute irreducibility makes this fixed space the whole representation.
+
+For each component $D$ of $G$, the image of $D$ under the characteristic polynomial map is dense in the closure of the corresponding image of $\GSp_{2g}$. To see this, the inverse image of $D$ in the absolute Galois group is a nonempty open coset. At $\ell_0$ this coset has Zariski dense image in the connected group $\GSp_{2g}$, since the subgroup has finite index in the Galois group. Frobenius representatives away from any fixed finite bad set are dense in the coset by finite Chebotarev, applied inside each open subset. Their characteristic polynomials are rational and agree at both primes. Density of rational tuples in this image closure transfers across coefficient fields since the closure is defined over $\Q$. In each bounded degree the vanishing conditions are linear equations with rational entries, and even an infinite set of them has a finite spanning subsystem.
+
+For a connected reductive group with a faithful representation the characteristic polynomial image has dimension the rank. Every element has the same characteristic polynomial as its semisimple part, and on a maximal torus the coefficients determine the multiset of weights evaluated at the point, hence determine the point up to finitely many choices by faithfulness. Taking $D=H$ now shows that $H$ contains a maximal torus of $\GSp_{2g}$.
+
+The weights of this torus on the standard representation have multiplicity one. Thus restriction to $H$ is a sum of distinct irreducibles, permuted transitively by $G$. If there were more than one, a derangement of the summands would exist by the same fixed-point count as in Lemma~\ref{lem:finite}. Its entire component would have trace zero, contrary to the density just proved. Hence $H$ acts irreducibly.
+
+Use the standard maximal torus, writing its weights up to a common central shift as $\pm e_i$. The Lie algebra of $H$ contains the toral Lie algebra and a set of ambient root spaces closed under negatives and under sums when the sum is a root. Indeed the ambient root spaces are one-dimensional, $H$ is reductive, and the corresponding root brackets are nonzero for root sums. Every difference of two distinct weights is an ambient root. Join the weights when this difference is a root of $H$. The bracket property makes each connected component a clique. Each component spans an $H$-stable space by connectedness of $H$. Irreducibility forces a single clique. All ambient roots occur as differences, proving $H=\GSp_{2g}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine the two balls of Lemma~\ref{lem:irr} with Lemma~\ref{lem:finite} for $T=\{u,w\}$, using primes outside $S\cup T$ for the latter. Shrink the two integral balls to integral congruences. Combine all congruences by the Chinese remainder theorem. At every such rational parameter the system is absolutely irreducible at every prime and full at $u$ and $w$. Good-place rational compatibility for the actual cohomology follows from smooth proper base change and the Weil conjectures \cite{Weil}, by separating the degrees by weight in the zeta function. Proposition~\ref{prop:cross} applies.
+\end{proof}
+
+\paragraph{Scope.}
+The proposed contribution is the simultaneous finite congruence condition, using the two explicit tame actions. The geometric monodromy and finite specialization methods are classical. Parts of their exposition overlap our companion draft on double covers of products. This result does not use a conjectural description of Galois representations. A finite check of the integer identities is included with the source. It does not test the geometry or the specialization theorem. The literature search is incomplete and the draft has had AI-assisted checks only.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Milne} J. S. Milne, \emph{Lectures on \'Etale Cohomology}, \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{course notes}, affine vanishing and duality.
+\bibitem{LP} M. Larsen and R. Pink, \emph{On $\ell$-independence of algebraic monodromy groups in compatible systems of representations}, Invent. Math. 107 (1992), 603--636.
+\bibitem{DDMS} J. Dixon, M. du Sautoy, A. Mann and D. Segal, \emph{Analytic Pro-$p$ Groups}, 2nd ed., Cambridge University Press, 1999.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory}, 2nd ed., A K Peters, 2008, Chapter 3.
+\bibitem{SGA7} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II}, SGA 7 II, Lecture Notes in Math. 340, Springer, 1973, especially Expos\'es XV and XVII.
+\end{thebibliography}
+\end{document}
