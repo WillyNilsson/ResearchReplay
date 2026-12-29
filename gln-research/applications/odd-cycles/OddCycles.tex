@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,tikz,hyperref}
+\definecolor{navy}{HTML}{153B57}
+\definecolor{teal}{HTML}{01695D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=teal,
+  pdfauthor={Willy Nilsson},pdftitle={Weighted odd spindles and exact tensor conversion rates}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\xusec}[3]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex\#L#2}{#3}}
+\newcommand{\openfile}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\cost}{C_\infty}
+\definecolor{ochre}{HTML}{B35620}
+\newcommand{\mc}{\operatorname{MaxCut}}
+\title{\textbf{\color{navy}Weighted odd spindles and\\exact tensor conversion rates}}
+\author{Willy Nilsson}
+\date{Research draft \quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two hubs supply independent wires to each vertex of an odd cycle. We characterize asymptotically feasible capacities when the two wires in each column have equal rates. Both cycle weights and capacities can vary between columns. At unit prices the optimum depends only on the hub demand, total cycle weight and smallest edge weight. We determine a sharp stability constant and construct a single odd cycle on $n$ tips for which every optimal certificate uses at least $n+1$ spectral points. Two triangles joined by a light bridge supply a counterexample to a natural extension of the criterion. The tensor applications use external spectral theorems over arbitrary fields.
+\end{abstract}
+
+\section{An odd cycle of demands}
+
+Let $n\ge3$ be odd. Two hubs $a,b$ have supply edges to each of $n$ tips $u_i$, indexed cyclically. The demand on $ab$ is $\alpha\ge0$. The demand on $\{u_i,u_{i+1}\}$ is $\beta_i>0$. Write
+\[
+ d_i=\beta_{i-1}+\beta_i,\qquad B=\sum_i\beta_i,\qquad b_*=\min_i\beta_i.
+\]
+We use the term \emph{odd spindle} from multicommodity flow theory \cite{cfw}. It refers to the two graphs in the figure, with the supply graph $K_{2,n}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}]
+\foreach \z in {0,7}{
+\node[navy,above] at (\z,1.38) {$a$};
+\node[navy,below] at (\z,-1.38) {$b$};
+\foreach \x in {-2,-1,0,1,2}{
+\pgfmathtruncatemacro{\i}{\x+3}
+\node[navy,below] at (\z+\x,-.06) {$u_{\i}$};
+}}
+\foreach \x in {-2,-1,0,1,2}{
+\draw[teal,line width=.9pt] (0,1.32)--(\x,0)--(0,-1.32);
+}
+\draw[ochre,line width=1.15pt] (5,0)--(9,0);
+\draw[ochre,line width=1.15pt] (5,0) ..controls (5,1.28) and (9,1.28).. (9,0);
+\draw[ochre,line width=1.15pt] (7,1.32) ..controls (11.4,1.6) and (11.4,-1.6).. (7,-1.32);
+\node[ochre,right] at (10.3,0) {$\alpha$};
+\foreach \z in {0,7}{
+\foreach \x in {-2,-1,0,1,2}{\fill[navy] (\z+\x,0) circle (2pt);}
+\foreach \y in {-1.32,1.32}{\fill[navy] (\z,\y) circle (2pt);}}
+\node[teal] at (0,-2.16) {\sffamily Supply};
+\node[ochre] at (7,-2.16) {\sffamily Demand};
+\end{tikzpicture}
+\end{center}
+
+Suppose both supply edges in column $i$ have rate $y_i$. For $2y_i\ge d_i$ define
+\[
+ Y=\sum_i y_i,\qquad
+ P=\sum_i\sqrt{y_i^2-d_i^2/4},\qquad Q=Y-B+b_* .
+\]
+Our criterion is
+\begin{equation}\label{crit}
+ \boxed{\quad 2y_i\ge d_i\ \text{for all }i,\qquad \alpha\le P,\qquad\alpha\le Q.\quad}
+\end{equation}
+The first and last conditions describe the cut tests. The middle condition is detected by placing the tips at different heights in a three-page book. We first prove sufficiency as a geometric inequality, then give the precise tensor statement.
+
+Winters \cite{winters} gives the underlying odd-cycle inequality for equal weights. For the triangle, see also Xu \cite{xu} and Whetstone Math \cite{whet}. We use the comparison argument in our five-point draft \cite{fp}. The extra step here is to remove a single cycle edge and estimate the alternating sum along the resulting even path. This makes the smallest edge weight appear in the sharp bound.
+
+\section{A sharp inequality from segment comparison}
+
+For points $a,b,u_i$ let $D=\operatorname{dist}(a,b)$, $a_i=\operatorname{dist}(a,u_i)$, $b_i=\operatorname{dist}(b,u_i)$, and $d_{ij}=\operatorname{dist}(u_i,u_j)$.
+Set $W_i=a_i+b_i$, $S=\sum_i\beta_i d_{i,i+1}$ and $\Delta=\max_i|a_i-b_i|$.
+Assume the triangle inequalities and the following condition, valid in every $\CAT$ space. For each $t\in[-1,1]$ there is a point $p_t$ satisfying for all tips
+\begin{equation}\label{comp}
+ \operatorname{dist}(u_i,p_t)^2
+ \le \tfrac{1-t}{2}a_i^2+\tfrac{1+t}{2}b_i^2-\tfrac{1-t^2}{4}D^2 .
+\end{equation}
+
+\begin{thm}\label{t}
+For $2y_i\ge d_i$ one has
+\begin{align}
+ \sum_i y_i W_i-S&\ge\min(P,Q)D,\label{bound}\\
+ D\left(\sum_i y_i W_i-S-PD\right)&\ge (Q-P)\Delta^2\qquad\text{if }P\le Q.\label{stable}
+\end{align}
+Both constants on the right are best possible, even for points in a book with three pages.
+\end{thm}
+
+If $D=0$, then $d_{ij}\le(W_i+W_j)/2$, which proves the assertions in that case. Rescale to $D=2$. First assume $c_i=2y_i/d_i>1$ and put
+\[
+ s_i=\sqrt{c_i^2-1},\qquad r_i=W_i/2\ge1,\qquad x_i=(a_i-b_i)/2\in[-1,1],
+ \qquad h_i=\sqrt{1-x_i^2}.
+\]
+For an edge $ij$ of weight $\beta_{ij}$ write
+\[
+ L_{ij}=c_i r_i+c_j r_j-d_{ij},\qquad
+ F_{ij}=\sqrt{(c_i x_i+c_j x_j)^2+(s_i h_i+s_jh_j)^2}.
+\]
+We have $\sum_{ij}\beta_{ij}L_{ij}=\sum_i y_iW_i-S$, where $ij$ runs over cycle edges once.
+
+\subsection{Two estimates on a single edge}
+
+We include the details from \cite{fp} to make the proof self-contained. In \eqref{comp} the right side equals $(r_i-tx_i)^2-(1-t^2)h_i^2$. For $v\ge w\ge0$, one has
+$\sqrt{v^2-w^2}\le c_i v-s_iw$ by squaring. Applying this bound for $i$ and $j$, using the triangle through $p_t$ and maximizing over $t$ gives
+\[
+ L_{ij}\ge \max_{-1\le t\le1}\{t(c_i x_i+c_jx_j)+\sqrt{1-t^2}(s_i h_i+s_j h_j)\}=F_{ij}.
+\]
+Orient the edge so $x_i\ge x_j$. Write
+\[
+ A=(1+x_i)(1-x_j),\quad C=(1-x_i)(1+x_j),\quad
+ k_i=(c_i+1)/(c_i-1),\quad K=\sqrt{k_i k_j}.
+\]
+Call an edge \emph{at the boundary} when $A\ge K^2C$. In that case
+\begin{equation}\label{touch}
+ L_{ij}\ge c_i+c_j-x_i+x_j .
+\end{equation}
+Indeed, choose $t\in[x_j,x_i]$ such that $c_\ell|x_\ell-t|\ge1-tx_\ell$ for $\ell=i,j$.
+For interior coordinates this requires $k_j R(x_j)\le R(t)\le R(x_i)/k_i$ with $R(x)=(1+x)/(1-x)$. At an endpoint take $t=1$ if $x_i=1$ and $t=-1$ otherwise. Now
+\[
+ \operatorname{dist}(u_\ell,p_t)^2\le
+ (x_\ell-t)^2+2(r_\ell-1)(1-tx_\ell)+(r_\ell-1)^2
+ \le (|x_\ell-t|+c_\ell(r_\ell-1))^2.
+\]
+Use the triangle through $p_t$. On every edge, the triangles through $a,b$ also give
+\begin{equation}\label{base}
+ L_{ij}\ge(c_i-1)r_i+(c_j-1)r_j+|x_i+x_j|
+ \ge c_i+c_j-2+|x_i+x_j| .
+\end{equation}
+
+\subsection{Parity and the first boundary}
+
+If $ij$ is at the boundary, remove that edge. The alternating sum of the adjacent sums $x_v+x_w$ on the remaining even path is $x_i-x_j$. Hence
+\[
+ \sum_{vw\ne ij}\beta_{vw}|x_v+x_w|\ge b_*(x_i-x_j).
+\]
+Using \eqref{touch} on $ij$ and \eqref{base} elsewhere gives
+\begin{equation}\label{gain}
+ \sum_{vw}\beta_{vw}L_{vw}\ge
+ 2Y-2B+\beta_{ij}(2-x_i+x_j)+b_*(x_i-x_j)\ \ge\ 2Q .
+\end{equation}
+
+Suppose no edge is at the boundary. All coordinates $x_i$ are interior. We will apply the same parity argument to the $F_{ij}$ at a limiting configuration. At $A=K^2 C$ we have $F_{ij}=c_i+c_j-x_i+x_j$ by the identity
+\[
+ (c_i+c_j-x_i+x_j)^2-F_{ij}^2
+ =\left(\sqrt{(c_i+1)(c_j+1)C}-\sqrt{(c_i-1)(c_j-1)A}\right)^2 .
+\]
+For interior coordinates and $A\le K^2 C$, we have $F_{ij}>c_i+c_j-2+|x_i+x_j|$.
+Indeed $1-x_ix_j\le A\le K h_i h_j$ and
+\begin{align*}
+ \tfrac12\big[F_{ij}^2-(c_i+c_j-2+x_i+x_j)^2\big]
+  &=(c_i+c_j-2)(1-x_i)(1-x_j)\\
+  &\quad+s_i s_j h_i h_j-(c_i-1)(c_j-1)(1-x_i x_j)>0.
+\end{align*}
+Negate both coordinates and reorient to obtain the other sign.
+
+Set $M=\max_i|x_i|$. If $M=0$, then $\sum_{ij}\beta_{ij}F_{ij}=2P$. Otherwise replace all $x_i$ by $\sqrt{u}\,x_i$ and put $f(u)=\sum_{ij}\beta_{ij}F_{ij}(u)$ on $0\le u\le M^{-2}$. The function is concave. Each squared norm is affine in $u$ plus
+$2s_i s_j\sqrt{(1-u x_i^2)(1-u x_j^2)}$, a concave geometric mean, and the outer square root is increasing and concave.
+
+Let $u_*$ be the first parameter at which an edge reaches its boundary. We have $1<u_*\le M^{-2}$. The ratio $A/C$ is nondecreasing up to the first coordinate endpoint by differentiating $\log(R(\sqrt u\,x_i)/R(\sqrt u\,x_j))$. If the coordinates are not all identical, at $M^{-2}$ a coordinate of magnitude one has a neighbor with a different value, by connectedness. For that edge $C=0<A$, so contact occurs earlier. At this interior first contact we apply \eqref{gain} to the values of $F$, using the identity on the selected edge and strict inequalities along the remaining path. Thus $f(u_*)>2Q$. When the coordinates are all identical they reach the same endpoint, where $f(u_*)=2Y>2Q$. Consequently
+\[
+ \sum_{ij}\beta_{ij}L_{ij}\ge f(1)
+ \ge (1-1/u_*) f(0)+ f(u_*)/u_*
+ > 2P+2(Q-P)/u_* .
+\]
+This proves \eqref{bound}. For $P\le Q$, use $1/u_*\ge M^2$ and $\Delta=2M$ for \eqref{stable}. In \eqref{gain} use $M\le1$. The limit $c_i\downarrow1$ is allowed by continuity, using \eqref{bound} alone if $P=Q$.
+
+\subsection{Sharp cases}
+
+On the line put $a,b$ at $-1,1$. Assign the tips to those endpoints so that just one lightest edge fails to cross. This realizes $2Q$ with $\Delta=2$. In the product of a tripod and a line, use the same anchors on the spine. Properly three-color the cycle. Put tip $i$ above the origin at height $1/s_i$ on the page of its color. Thus $r_i=c_i/s_i$ and neighboring heights add to give $d_{ij}$. This realizes $2P$. For $s_i=0$ let the height tend to infinity, since $\sqrt{1+H^2}-H\to0$. This proves sharpness.
+
+For $c_i>1$ and $D>0$, equality in \eqref{bound} at $D=2$ requires one of the following two forms, as far as supply edges and demands are concerned.
+\begin{itemize}
+\item If $P\le Q$, the book form is possible. Here $x_i=0$ and $r_i=c_i/s_i$. When $M=0$, equality forces these radii by equality in the midpoint square estimate.
+\item If $Q\le P$, the line form is possible. Here $r_i=1$ for every $i$, and $\sum_i\beta_i|x_i-x_{i+1}|=2(B-b_*)$. Indeed, equality in \eqref{gain} forces equality in \eqref{base} on the full path. The distances then equal $|x_i-x_j|$ by using \eqref{comp} at $t=x_i$ and the reverse triangle inequality.
+\end{itemize}
+Strict interpolation excludes all other cases. If $D=0$, equality with all $c_i>1$ forces every distance to vanish.
+
+\section{Network interpretation and prices}
+
+Fix a field. Each wire of dimension $k$ supplies $\sum_{j=1}^k e_j\otimes e_j$ at its ends, with trivial factors elsewhere. Products group the incident factors at each vertex. Demand weights are base-two logarithms of integer wire dimensions. An allocation is feasible if for each $\varepsilon>0$ some positive tensor power $N$ of the target can be obtained exactly by one linear map per site from supply wires of dimensions at most $2^{N(y_e+\varepsilon)}$ on edge $e$.
+
+We use the following inputs as in Xu \cite{xu} and OpenAI \cite{oai}. A spectral point is a normalized nonnegative real semiring homomorphism monotone under local linear images. Its pair distances are logarithms to base two of its values on individual binary wires. By the \xusec{02-framework}{306-L368}{rate theorem}, feasibility amounts to the demand sum of pair distances being bounded by their supply sum, at every spectral point. With arbitrary nonnegative real demand weights we use this condition as the definition of spectral feasibility. Spectral distances satisfy \eqref{comp} in the \xusec{02-framework}{442-L469}{metric completion}. Every injective placement in the three-page book is realized up to one scale by a spectral point, by the \xusec{04-five-point}{521-L546}{book theorem}. Coincidences follow by approximating with injective placements, using compactness of the normalized spectrum \cite{oai}. Indeed the sum of spectral distances on a spanning tree is at least one, since imposing equality at every site produces one common binary label. Thus the multipliers are bounded by the sums of book distances on the tree. For a nonzero limiting table the limiting multiplier is positive.
+
+\begin{thm}\label{region}
+For equal rates within each column, \eqref{crit} is necessary and sufficient. With unit prices, even allowing different rates at the two hubs, the optimum total supply is
+\begin{equation}\label{cost}
+ \cost=2\max\left\{\sqrt{\alpha^2+B^2},\ \alpha+B-b_*\right\}.
+\end{equation}
+The cut relaxation has optimum $2\max\{B,\alpha+B-b_*\}$ and fractional path routing costs $2(\alpha+B)$.
+\end{thm}
+\begin{proof}
+A singleton cut at $i$ forces $2y_i\ge d_i$. When the hubs coincide in the cut, these singleton constraints suffice by summation. When they are separated, supply pays $Y$, and the highest possible demand is $\alpha+B-b_*$ by parity. The book construction of Section~2 forces $\alpha\le P$, including by limits as needed. Theorem~\ref{t} gives sufficiency.
+
+Averaging a feasible allocation with its hub swap preserves feasibility and total cost. The triangle inequality for the vectors $(d_i/2,\sqrt{y_i^2-d_i^2/4})$ gives $Y\ge\sqrt{B^2+P^2}$. Equality is possible by setting $y_i=Yd_i/(2B)$. Taking $Y$ equal to the larger term in \eqref{cost} attains both required bounds. Dropping $\alpha\le P$ gives the cut relaxation. Routing takes two supply edges per unit of demand, since every demand has graph distance two.
+\end{proof}
+
+A certificate at prices $p_e$ is a finite sum of positively scaled spectral pair metrics with total distance on each supply edge at most $p_e$. Its value is its total demand sum. By the rate theorem this value lower bounds the cost. The support counts distinct spectral points after merging repetitions.
+
+For unit prices and $\alpha>0$ the minimum support of a certificate attaining \eqref{cost} is one through
+\[
+ \alpha_*=\frac{b_*(2B-b_*)}{2(B-b_*)}
+\]
+and two above it. For one metric the midpoint in \eqref{comp} gives $d_{ij}\le 2\sqrt{1-D^2/4}$. Consequently the best single value is at most
+$2\sqrt{\alpha^2+B^2}$, attained by book anchors at $\pm\alpha$ and properly three-colored tips above zero at height $B$, all coordinates divided by $\sqrt{\alpha^2+B^2}$. For the other branch choose a maximum cut on the tips and separate the hubs. Use this cut and the one with hub membership exchanged, each with weight one. Each supply edge is covered once. Equating the two values gives $\alpha_*$.
+
+For example, with equal binary demands, \eqref{cost} is $2\sqrt{n^2+1}$, between $2n$ and $2(n+1)$. For cycle weights $(1,1,1,1,3)$ and $\alpha=2$, the two terms in \eqref{cost} are $\sqrt{53}$ and $8$. The second wins. Replacing the five weights by $(2,1,2,1,1)$ changes the individual capacities but leaves the optimal total unchanged.
+
+\section{Many spectral points for a single cycle}
+
+\begin{thm}\label{support}
+For every odd $n\ge3$, there are integer bit demands on $ab$ and on a single $n$-cycle, with positive rational supply prices, for which the least support of an optimal certificate is exactly $n+1$ over every field.
+\end{thm}
+
+\begin{proof}
+First give each cycle edge weight one. Take $z_1=1/(2n)$, $z_2=3/(2n)$, and $z_i=1/n$ for $3\le i\le n$. They sum to one. With $t_i=1-z_i$ put
+\[
+ c_i=(t_i^{-1}+t_i)/2,\qquad
+ s_i=(t_i^{-1}-t_i)/2,\qquad R_i=c_i/s_i .
+\]
+Then $c_i>1$, $s_i=\sqrt{c_i^2-1}$, and $R_1\ne R_2$. Set $y_i=c_i$. We have
+$P=\sum_i s_i=\sum_i c_i-n+1=Q$. Give $ab$ weight $\alpha=P$. Multiplying all demands and rates by a common denominator makes the bit counts integral without changing the equality configurations or prices below.
+
+Normalize tight nonzero spectral metrics to $D=2$. Section 2 gives the book form $(r_i,x_i)=(R_i,0)$ or the line form with $r_i=1$ and
+\begin{equation}\label{variation}
+ \sum_i|x_i-x_{i+1}|=2(n-1).
+\end{equation}
+For $v\in[-1,1]$ set $\sigma_i(v)=1$ when $x_i\ge v$ and $-1$ otherwise. Integrating the number of sign changes in this cyclic sequence gives the left side of \eqref{variation}. The maximum number of changes is $n-1$, so almost every sequence attains it and has sum $1$ or $-1$. Averaging over uniform $v$ gives $\sum_i x_i\le1$. Equality forces sum $1$ almost everywhere. Each coordinate of $\sigma$ is nonincreasing, so the sequence is then constant almost everywhere. Thus $x$ is one of the $n$ sign patterns with a unique $++$ edge and alternating signs elsewhere. Write $x^{(j)}$ for the pattern whose unique $++$ edge is $j$.
+
+Take the book form with weight $1/2$ and the $n$ line patterns with weights $1/(2n)$ each. Declare their total supply distances to be the prices. Cyclic symmetry gives
+\[
+ p_{a,i}=\frac{R_i+1}{2}+\frac1{2n},\qquad
+ p_{b,i}=\frac{R_i+1}{2}-\frac1{2n}.
+\]
+These prices are positive and rational. Every metric used is tight, and the feasible allocation has cost equal to the certificate value.
+
+In any optimal certificate, all supply budgets are saturated since all our rates are positive. Each metric used is tight, as the slacks sum to zero. Discard zero metrics, normalize all remaining ones to $D=2$, and write $H,L$ for the total normalized book and line weights. Taking half-sums within columns gives
+$R_i H+L=(R_i+1)/2$. As the $R_i$ differ we have $H=L=1/2$. Half-differences of the budgets sum to $1/2$, forcing every line to have $\sum_i x_i=1$. Thus only the $n$ patterns above occur. Adding the half-differences at $j$ and $j+1$ gives $1/n$, which equals twice the mass on $x^{(j)}$. All $n$ patterns and a book are required. The normalized supply profiles distinguish these points.
+\end{proof}
+
+The separate-triangle construction in \cite{fp} also needs a number of spectral points linear in the size of the network. Theorem~\ref{support} puts all tips on the same demand cycle. Its lower bound is $|E|/2+1$ for the $2n$ supply edges. Xu's \xusec{02-framework}{375-L390}{general upper bound} is $|E|$.
+
+\section{Failure for two triangles sharing a bridge}
+
+For a general weighted graph on the tips, a natural guess is to keep the singleton and $P$ tests and replace $Q$ by $Y-\mc$, where $\mc$ is the maximum weight of a cut in the tip graph. The following connected three-colorable example passes all three tests and fails a single book inequality.
+
+Take two unit-weight triangles and one edge of weight $1/10$ joining them. Set $c_i=5/4$ on the first triangle and $c_i=1$ on the second, with $y_i=c_i d_i/2$ using the new weighted degrees. Let $\alpha=2$. Then
+\[
+  Y=\frac{549}{80},\quad
+  \mc=\frac{41}{10},\quad Y-\mc=\frac{221}{80},\qquad P=\frac{183}{80}.
+\]
+Each of the last two bounds on $\alpha$ exceeds two. Place $a,b$ at $-1,1$ on the spine. Put the first three tips at the two endpoints, using both. Put the other three above zero on separate pages at height $399/40$, with common distance $401/40$ to either anchor. The bridge has length $401/40$. With $S$ now the weighted sum on the entire tip graph,
+\[
+ \frac{\sum_i y_i W_i-S}{2}
+ =\frac{61}{16}-2+\frac{61}{20}\frac{401}{40}
+       -3\frac{399}{40}-\frac1{20}\frac{401}{40}
+ =\frac{157}{80}<2 .
+\]
+Thus this allocation is infeasible. Multiplying demands and rates by ten makes every demand an integer bit count. The obstruction uses the line configuration in one triangle and a large-height configuration in the other. The parity step in \eqref{gain} accounts for just one odd cycle.
+
+\section*{Status}
+
+This is a proposed written proof, prepared with substantial AI assistance from ChatGPT and Codex. The companion Python program checks finite cut instances, the certificate construction, algebraic identities and the counterexample. It does not prove the continuous estimates or audit the external tensor theorems. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{cfw}
+A. Chakrabarti, L. Fleischer and C. Weibel,
+\href{https://arxiv.org/abs/1203.4041}{\emph{When the cut condition is enough}}, arXiv:1203.4041, 2012.
+\bibitem{winters}
+J. Winters, \href{https://hexagonmath.org/pdf/2612.04670v1\#page=4}{\emph{A strict pentagon inequality in CAT(0) spaces}}, Appendix A, 2026.
+\bibitem{xu}
+Y. Xu,
+\href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026. See \xusec{02-framework}{306-L390}{\S2.4} and \xusec{07-open-problems}{171-L180}{\S7.3}.
+\bibitem{whet}
+Whetstone Math, \href{https://hexagonmath.org/2612.02354v2}{\emph{Stabilizer restrictions, operational postselection, and geometric obstructions in the asymptotic spectrum of tensors}}, Theorem B1, 2026.
+\bibitem{fp}
+W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/a94ce46ba7615accf1f341185123bbdc76f1db38/gln-research/applications/five-point/FivePoint.pdf}{\emph{Sharp five-point inequalities and the size of spectral certificates}}, working draft, 2026.
+\bibitem{oai}
+OpenAI, \openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L170-L179}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, \openfile{lean/OAI/LinearAlgebra/SpectralBooks/SpectralBookTheorem.lean\#L29-L49}{spectral book theorem} and \openfile{preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L619-L634}{\emph{Arithmetic tensor geometry}}, 2026.
+\end{thebibliography}
+\end{document}
