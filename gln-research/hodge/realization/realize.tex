@@ -1,0 +1,424 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Finite-field cohomology on one double cover over Q},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Finite-field cohomology on one double cover}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\glnfile}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean}
+\newcommand{\stmt}[2]{\href{\glnfile\#L#1-L#2}{lines #1--#2}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OOQ}{\overline{\Q}}
+\newcommand{\GL}{\operatorname{GL}}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Finite-field cohomology on one\\[2pt]
+double cover over $\Q$\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\HK}{\mathrm{HK}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\field}{\overline{\Q}_\ell}
+\newcommand{\var}{\operatorname{pr}}
+\newcommand{\ssfl}{\mathrm{SS}_{p,\ell}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\Galp}{G_{\Q_p}}
+
+\begin{abstract}
+Given a finite list of smooth projective varieties over finite fields of possibly different characteristics, we realize their Frobenius spaces in all degrees on one smooth double cover of projective space over $\Q$. At each input prime we obtain direct summands of the unfiltered local Weil--Deligne representation, with cyclic induction and explicit weight normalization. This retains Jordan blocks and works simultaneously for every coefficient prime, including the residue characteristic. One integral congruence class of branch forms suffices, with full global symplectic similitude group as algebraic monodromy group at every prime.
+
+We deduce a single-eigenvalue test for Frobenius semisimplicity. A failure over a finite field would force linearly growing Jordan blocks at eigenvalue $p^m$ of squared Frobenius in dimension $m$, throughout congruence classes of such covers. The construction and the equivalence use classical results. The semisimplicity assertion itself remains a separate arithmetic input.
+\end{abstract}
+
+\section{Realization and a test at a single eigenvalue}
+
+Fix a rational prime $\ell$ and allow extension of scalars to $\field$. For a smooth projective $X$ over $\F_{p^a}$ write $(H^i(X),F_i)$ for geometric $\ell$-adic cohomology with geometric Frobenius if $\ell\ne p$, or rational crystalline cohomology with the linear operator $\varphi^a$ if $\ell=p$. In the latter case choose an embedding of $W(\F_{p^a})[1/p]$ into $\overline{\Q}_p$. For an invertible linear operator $T$ on $L$, write
+\[
+  C_a(T):\quad (x_0,\ldots,x_{a-1})\longmapsto
+      (Tx_{a-1},x_0,\ldots,x_{a-2})\quad\text{on }L^{\oplus a}.
+\]
+This is induction from $a\ZZ$ to $\ZZ$, with the generator acting as geometric Frobenius. As a Weil--Deligne representation it has trivial inertia and $N=0$.
+
+Let $m=2^h-1$, $h\ge2$. Call a branch degree $r+1$ admissible if $r$ is an odd prime with $r^2\equiv1\bmod 2^{h-1}$. There are arbitrarily large such degrees for each $m$. Let $V_s$ be the double cover of $\PP^m_\Q$ with smooth branch given by a degree-$(r+1)$ form $s$. Put $V_\ell=H^m_{\et}(V_{s,\OOQ},\Q_\ell)$. Say the cover has \emph{full monodromy} if the Zariski closure of the global Galois image on $V_\ell$ is $\GSp(V_\ell)$ for every $\ell$. Write $D_{p,\ell}(s)$ for the local Weil--Deligne representation of $V_\ell$ at $p$ without Frobenius semisimplification, using Fontaine's functor when $\ell=p$.
+
+\begin{theorem}\label{thm:univ}
+Let $X_b/\F_{p_b^{a_b}}$ be a finite list of smooth projective varieties of dimensions at most $D$, allowing repetitions and different primes. For every $m=2^h-1>2D$, $h\ge2$, and every sufficiently large admissible branch degree, there is an integral congruence class of forms $s$ with smooth branch and full monodromy such that, for every input prime $p$ and every $\ell$,
+\begin{equation}\label{eq:univ}
+ \bigoplus_{b:\,p_b=p}\ \bigoplus_{i=0}^{2\dim X_b}
+   C_{a_b}\big(p^{a_b(m-i)/2}F_{b,i}\big)
+       \quad\text{is a direct summand of }D_{p,\ell}(s).
+\end{equation}
+Choose a square root of $p$ in the coefficient field. The assertion holds with either choice. The splitting respects Weil action and monodromy. It uses no Hodge filtration. The forms can also satisfy arbitrary integral congruences at other finitely many primes.
+\end{theorem}
+
+A congruence class has positive density in growing integral coefficient boxes. The same forms work at all the indicated primes. We make no assertion that the splitting maps are canonical, compatible across coefficient primes, or induced by algebraic cycles on the final cover. For $D\ge1$ the least permitted $m$ is $4\cdot 2^{\lfloor\log_2 D\rfloor}-1\le 4D-1$. For $D=0$ take $m=3$.
+
+\paragraph{Example.}
+All the degrees of finitely many curves over any finite fields can occur on one threefold. For a curve over $\F_p$, its $H^1$ occurs with operator $p F_1$. For a curve over $\F_{p^2}$ two copies are exchanged with return map $p^2 F_1$. The degree-zero and degree-two terms occur as well. The required branch degree can depend on the entire list.
+
+For one fixed pair $(p,\ell)$ let $\ssfl$ denote semisimplicity of every $F_i$ as above for all smooth projective varieties over finite fields of characteristic $p$. On the rational vector space
+\[
+  A_{p,\ell}(s)=
+  \begin{cases}
+     V_\ell^{I_p},&\ell\ne p,\\
+     D_{\cris,\Q_p}(V_p),&\ell=p,
+  \end{cases}
+\]
+let $F$ be geometric Frobenius or the linear crystalline $\varphi$, respectively. Let $J_{p,\ell}(s)$ be the largest Jordan block size at eigenvalue $p^m$ of $F^2$, taking zero if absent. Equivalently it is the least $j\ge0$ at which
+\[
+ \ker(F^2-p^m)^j=\ker(F^2-p^m)^{j+1}.
+\]
+After scalar extension $A_{p,\ell}$ identifies with $(\ker N)^{I_p}$ in the unmodified parameter. This follows from the inertia exponential away from $p$ and from taking $G_{\Q_p}$-invariants with $B_{\st}^{N=0}=B_{\cris}$ at $p$. In particular \eqref{eq:univ} splits there.
+
+\begin{theorem}\label{thm:growth}
+The following are equivalent for fixed $p,\ell$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\ssfl$ holds.
+\item $J_{p,\ell}(s)\le1$ for every full-monodromy cover as above.
+\item Along an unbounded sequence of the indicated dimensions $m$, there are numbers $b_m=o(m)$ such that for arbitrarily large admissible degrees in each dimension the smooth full-monodromy forms with $J_{p,\ell}(s)>b_m$ have upper density zero in the integral coefficient boxes of that degree.
+\end{enumerate}
+More precisely, suppose one $D$-dimensional input in characteristic $p$ has a block of size $k\ge2$ in some degree. Then for each $m\ge4D+1$ of the indicated form and all sufficiently large admissible degrees, an entire congruence class of smooth full-monodromy forms satisfies
+\begin{equation}\label{eq:bound}
+      J_{p,\ell}(s)\ \ge\ 1+2(k-1)\left\lfloor\frac{m-1}{4D}\right\rfloor .
+\end{equation}
+\end{theorem}
+
+The upper density here uses all integral coefficient vectors as denominator, with each coefficient of absolute value at most $H$ and $H\to\infty$ at fixed dimension and degree. There is no uniform lower bound on the density of the class as these vary. Section~\ref{sec:growth} proves the theorem.
+
+\paragraph{Strategy.}
+At each prescribed $p$ we construct a smooth affine $\ZZ_p$-scheme whose generic fiber is an open subset of the desired cover. The special fiber has a smooth projective compactification carrying the required spaces away from its boundary. Comparing the two diagonal tensors gives a retraction even for nonsemisimple Frobenius. The chart makes no demand on the rest of the integral model. Its construction combines a Cayley hypersurface with a cancellation in the Grothendieck group of vector bundles. A translation over a finite field permits descent to the prime field. We then impose the local conditions by the Chinese remainder theorem, using the separate congruence theorem of \cite{Sym} for global monodromy.
+
+\section{The diagonal on a single affine chart}\label{sec:chart}
+
+Let $V/\Q_p$ be a smooth projective $m$-fold, here a smooth double cover of $\PP^m$. Suppose a smooth affine finite-type scheme $\mathcal A/\ZZ_p$ has generic fiber open in $V$, and special fiber $O$ open in a smooth projective $m$-fold $E/\F_p$. We allow $E$ to be geometrically disconnected. In this section, $H_E$ and $H_O$ denote cohomology in degree $m$, using geometric \'etale cohomology if $\ell\ne p$ and rational rigid cohomology if $\ell=p$. For proper smooth $E$ the latter agrees with rational crystalline cohomology. Use the actual Frobenius and regard these as unramified Weil--Deligne spaces with $N=0$. Write $H_V$ for the unfiltered local parameter in degree $m$. Let
+\[
+ j:H_E\longrightarrow H_O
+\]
+be restriction. For a paired space $H$, let $B_H:H\to H^\vee(-m)$ send $x$ to $\langle x,-\rangle$. On the proper spaces we use cup product and trace, summing over geometric components. Given $f:H\to M$, write $f^\dagger=B_H^{-1}f^\vee(-m)$ and, for paired target, $f^*=f^\dagger B_M$.
+
+\begin{lemma}\label{lem:diag}
+There is a morphism $f:H_V\to H_O$ in the unfiltered category with
+\begin{equation}\label{eq:diag}
+               ff^\dagger=jj^\dagger:\ H_O^\vee(-m)\longrightarrow H_O.
+\end{equation}
+In particular suppose $T:P\hookrightarrow H_E$ is a Frobenius-stable inclusion with nondegenerate induced pairing. If $T^*$ kills $\ker j$ and $\im j$ is a direct summand as a Frobenius space, then $P$ splits off $H_V$.
+\end{lemma}
+
+\begin{proof}
+We first describe restriction to the chart, including the comparison facts used at the residue characteristic.
+
+\paragraph{Away from $p$.}
+Restrict geometric generic cohomology to the generic chart and then map to the cohomology of its geometric special fiber with nearby cycles. The latter map is the canonical restriction to nearby cohomology. It can be obtained by compactifying, using proper comparison for nearby cycles and restricting to the open. Equivalently, on the strict local base one restricts the derived direct image from the geometric generic fiber to the special fiber. Smooth base change identifies nearby cycles on the chart with the constant sheaf \cite{SGA7}. This construction respects Galois action, products and Chern classes of bundles extending over the chart. The target has trivial inertia. Passing to Weil--Deligne spaces preserves the map without changing the underlying linear map.
+
+\paragraph{At $p$.}
+Use geometric overconvergent Hyodo--Kato cohomology. The generic dagger space of the weak completion of the chart maps to the proper analytification of $V$ with its canonical dagger structure. Take restriction along this map. The two identifications needed, over $K^{\rm nr}=\Q_p^{\rm nr}$, are
+\begin{align*}
+ H^m_{\HK}(V_{\mathbb C_p})&\simeq D_{\pst}(H^m_{\et}(V_{\overline{\Q}_p},\Q_p)),\\
+ H^m_{\HK}(\mathcal A^{\dagger}_{\mathbb C_p})
+       &\simeq H^m_{\rig}(O/\Q_p)\otimes_{\Q_p}K^{\rm nr}.
+\end{align*}
+In the second comparison the dagger superscript refers to the weak formal generic fiber. On the right $\varphi$ acts diagonally, the Galois action is on the scalars and $N=0$.
+
+Use \cite[\S\S5.2--5.3]{CN1} for restriction and the cohomology algebra. In the smooth case the special log structure is pulled back from the log point, so relative log differentials are the ordinary ones. The base direction splits in this frame, giving zero monodromy. The smooth lift constant in the auxiliary log parameter identifies the comparison with the ordinary smooth-lift comparison for rigid cohomology. See \cite[Proposition 4.10, (4.6)--(4.7)]{EY} for this calculation, and \cite[(5.4), Proposition 5.5, (5.11), Proposition 5.12, (5.17), Proposition 5.20(1)]{CN1} for passage to the geometric space. This gives the second identification, functoriality and the comparison after extension to $\mathbb C_p$ used below.
+
+For the first identification pass on the proper space to its rigid completion, using \cite[Proposition 3.1(3), Lemma 4.14]{CN2} and \cite[Proposition 6.1]{CN3}. Proper period comparison \cite[Theorem 6.4 and (6.5)]{CN3} identifies the underlying $(\varphi,N,G_{\Q_p})$-module, using duality in (6.5) and proper algebraic--analytic comparison. We only need this identification of modules. For products and trace one may work throughout in the overconvergent construction of \cite{CN1}, whose comparison with de Rham cohomology is multiplicative by the maps of log de Rham complexes, compare \cite[proof of Corollary 4.58]{BGV}. Normalize the top class of $V$ by pulling back the unit point class of $\PP^m$ and dividing by two. This gives the usual trace after de Rham comparison and the required Tate line by functoriality. Nondegeneracy follows by de Rham comparison. Passing to the associated Weil--Deligne spaces gives $f$. No comparison between ordinary \'etale and rigid cohomology on a nonproper special fiber in characteristic $p$ is required.
+
+\paragraph{Equality on the product.}
+In bidegree $(m,m)$ the class of the diagonal in a proper smooth product represents the inverse of $B_H$ under contraction, up to a common sign depending on the order conventions. This follows by testing on exterior products. Thus it suffices to show that the two diagonal classes have the same image on $O\times O$. Restriction commutes with exterior products. At $p$ we may check the equality after scalar extension by the dagger de Rham comparison, using the algebraic de Rham diagonal on the proper generic product. The required K\"unneth decompositions on the special side are the ordinary ones for \'etale and rigid cohomology.
+
+Here are details ensuring compatibility on this nonproper chart. On either proper product the diagonal class is $\operatorname{ch}_m(\OO_\Delta)$ by Grothendieck--Riemann--Roch and the cycle class map \cite{GM,Pet}. On the regular affine scheme $\mathcal A\times_{\ZZ_p}\mathcal A$ take a finite locally free resolution of the structure sheaf of the relative diagonal. It restricts to resolutions on both fibers, by flatness of the diagonal over $\ZZ_p$. Both diagonals under consideration restrict to these fiber diagonals. It remains to compare Chern characters of actual bundles on the total chart.
+
+Each such bundle is a quotient of a finite free bundle, hence is pulled back from the universal quotient on a Grassmannian over $\ZZ_p$. Functoriality reduces compatibility to this smooth proper model. In particular at $p$ it is enough to compare the generic de Rham and special rigid classes in the smooth-lift comparison. Pull back to the flag bundle, using injectivity by the projective bundle formula, and apply the splitting principle. For a line bundle the lifted transition functions already satisfy the cocycle identity, and give the same $d\log$ representative on the smooth lift \cite{Pet}. Away from $p$ the corresponding line bundle compatibility follows from the Kummer sequence. This proves \eqref{eq:diag}.
+
+\paragraph{Splitting.}
+Choose an equivariant $R:H_O\to P$ with $Rj=T^*$, possible by the two assumptions. With $L=Rf$, equation \eqref{eq:diag} gives
+\[
+ LL^*=Rf B_{H_V}^{-1}f^\vee(-m)R^\vee(-m)B_P
+      =Rj B_{H_E}^{-1}j^\vee(-m)R^\vee(-m)B_P
+      =T^*T=1.
+\]
+Double adjunction has no sign because the paired spaces have the same symmetry. This gives both maps of the splitting, including compatibility with $N$.
+\end{proof}
+
+Compare Mieda's injection criterion \cite[Theorem 2.8]{Mieda} using the image of compactly supported cohomology on a smooth reduction away from $p$. Here we use the identity of inverse pairing tensors to keep track of a retraction and to treat both coefficient cases.
+
+\section{An affine variety with free normal bundle}
+
+Work first over an algebraic closure of $\F_p$, descending the finitely many choices to a common finite extension. Let $d$ be the least positive odd integer at least $D$. Since $m\equiv3\bmod4$ and $m>2D$, we have
+\[
+        m\ge2d+1,\qquad 2c=m-d>d .
+\]
+We use rational hard Lefschetz \cite{Weil,KM} and weak Lefschetz. For the crystalline weak statement one can apply rigid localization and duality to the smooth affine complement \cite{Bert,NY}. See \cite[Remark 6.11 and Corollary 9.3]{NY} for the replacement of an earlier argument.
+
+\subsection*{First put all degrees in one odd middle degree}
+Take those inputs with $p_b=p$. Separate components of different dimensions and pad to dimension $D$ by products with projective spaces. Pullback is split by K\"unneth. Let $X_0$ be the disjoint union of two copies of each padded variety. Use an elliptic curve $C$ over $\F_{p^2}$ with Frobenius $[p]$. Such a curve exists by \cite[Theorem 4.1]{Wat} with trace $2p$, since the difference between Frobenius and $[p]$ then has square zero in the rational endomorphism division algebra. Work over an eventual finite field $k=\F_q$, $q=p^f$, with $2a_b\mid f$ for each of these inputs. On $H^1(C)$ the linear Frobenius is $q^{1/2}$ at every coefficient prime.
+
+On $X_0\times C\times\PP^{(d-1)/2}$ the degree-$d$ cohomology contains the following direct summands for $0\le i\le D$,
+\[
+ \begin{cases}
+ H^i(X_0)(-(d-i)/2), & i\text{ odd},\\
+ H^i(X_0)\otimes H^1(C)(-(d-i-1)/2), & i\text{ even}.
+ \end{cases}
+\]
+Use the second copies for $i>D$ via hard Lefschetz from $2D-i$ on the padded component. The factor $q^{i-D}$ from hard Lefschetz gives the same normalization as for the lower degrees. In particular for the linear return operator over $k$ we have each original space with operator
+\[
+                    q^{(d-i)/2} F_{b,i}^{f/a_b}.
+\]
+In the even case retain a line in the scalar elliptic factor only for this linear operator. This choice need not split the semilinear isocrystal.
+
+Cut by successive smooth hyperplanes for a fixed very ample bundle down to a smooth projective $d$-fold $X$, allowing disjoint components. The starting dimension is $D+1+(d-1)/2\ge d$. Restriction in degree $d$ is split since Gysin after restriction is the appropriate hard Lefschetz isomorphism, with twist. This is the degree reduction of \cite{Trans}.
+
+\subsection*{A Cayley hypersurface and the primitive part}
+
+Choose a very ample bundle $H$ on $X$ and an exact sequence
+\begin{equation}\label{eq:Bdef}
+ 0\longrightarrow B\longrightarrow
+ (H^{-1})^{\oplus(2d+1)}\longrightarrow\OO_X^{\oplus(d+1)}
+ \longrightarrow0 .
+\end{equation}
+At each point a general matrix of $H$-sections has unrestricted values. Rank failure has codimension $d+1$, so an incidence count gives a surjection everywhere. Put
+\[
+ n=2d,\qquad Y=X\times\PP^n,\qquad L=H\boxtimes\OO(1),\qquad
+ A=\var_X^*(T_X\oplus B)\otimes L^a
+\]
+for a sufficiently large integer $a$. The rank of $A$ is $n$. Cut by a general section of $A$ to obtain $j_Z:Z\hookrightarrow Y$ smooth of dimension $d$. First jets are generated for large $a$, so transversality follows by the same incidence argument. Take a general $L$-divisor cutting a smooth divisor $D_Z$ on $Z$. Write $U=Z\setminus D_Z$, $g=\var_X j_Z$, and $\lambda=c_1(L)$. Then $U$ is affine and $L|_U$ is trivial.
+
+\begin{lemma}\label{lem:primitive}
+There is a nondegenerate Frobenius subspace $P_Z\subset H^d(Z)$ isomorphic to $H^d(X)$, contained in the primitive subspace for $D_Z$ and restricting to zero on $D_Z$. The immersion data can be chosen independently of $\ell$.
+\end{lemma}
+\begin{proof}
+We give the argument of \cite{Trans} for this new choice of vector bundle. Use the projective bundle $u:Q_A=\PP(A^\vee)\to Y$ of lines, with quotient $u^*A\twoheadrightarrow\OO_{Q_A}(1)$, kernel $\mathcal K$ and hyperplane class $\xi$. The defining section induces a smooth ample hypersurface $M\subset Q_A$. Indeed the relative hyperplane is twisted by a sufficiently high power of $L$, and smoothness follows from linearity off $Z$ and transversality over $Z$.
+
+Write $u_Z:Q_Z=u^{-1}Z\to Z$ and $i:Q_Z\hookrightarrow M$. On $M$ the pulled-back section lands in $\mathcal K$ and cuts out $Q_Z$ regularly. Suppress the natural twists. For $I=i_*u_Z^*$ and $J=(-1)^{n-1}(u_Z)_*i^*$ we have
+\[
+ JI=1,\quad J(\eta|_M)=(-1)^{n-1}j_Z^*u_*\eta,\quad
+ I(j_Z^*b)=(c_{n-1}(\mathcal K)\,u^*b)|_M .
+\]
+These follow by self-intersection, projective bundle base change and the zero locus formula. The leading coefficient of $c_{n-1}(\mathcal K)$ in $\xi$ is $(-1)^{n-1}$.
+
+In degree $\dim M=d+2n-2$ restriction from $Q_A$ is injective with nondegenerate image by hard Lefschetz and adjunction. The leading coefficient in the last formula thus gives injectivity of $j_Z^*$ in degree $d$. In particular the zero locus is nonempty on each component of $Y$. The two restriction formulas show that $IJ$ preserves the image from $Q_A$, with image there equal to $I(j_Z^*H^d(Y))$. The idempotent $IJ$ is self-adjoint as $J$ is the signed adjoint of $I$. Hence this last image is nondegenerate, and so is $j_Z^*H^d(Y)$. Two degrees lower, weak Lefschetz puts the entire image of $I$ in the restriction from $Q_A$. Applying $J$ proves surjectivity of $j_Z^*:H^{d-2}(Y)\to H^{d-2}(Z)$.
+
+Division by the monic linear polynomial $\lambda=c_1(H)+t$ in the projective hyperplane variable $t$ gives
+\[
+ H^d(Y)=\var_X^*H^d(X)\oplus\lambda H^{d-2}(Y)(-1).
+\]
+There is no truncation issue as $n=2d$. Restrict to $Z$ and project orthogonally off $j_Z^*\lambda H^{d-2}(Z)(-1)$, nondegenerate by hard Lefschetz on $Z$. The image $P_Z$ of $g^*H^d(X)$ is isomorphic to that space, nondegenerate for its induced pairing, and primitive. It restricts to zero on $D_Z$ by adjunction and weak Lefschetz in degree $d-2$ on the divisor. Negative degrees are zero. The projection commutes with Frobenius. It need not preserve the original pairing on $X$.
+\end{proof}
+
+\subsection*{Trivializing the normal bundle}
+
+On $U$ write all bundles after pullback. The Euler sequence, $L|_U\simeq\OO_U$, and \eqref{eq:Bdef} give the following equalities in $K_0(U)$:
+\[
+ [T_{\PP^n}]=(2d+1)[H^{-1}]-1,\qquad
+ [B]=(2d+1)[H^{-1}]-(d+1).
+\]
+The tangent sequence of the zero locus now gives
+\[
+           [T_U]=[T_X]+[T_{\PP^n}]-[T_X]-[B]=d.
+\]
+
+Choose a closed immersion $U\hookrightarrow\A^m$. To see its existence, project linearly from a larger affine embedding. In the hyperplane of directions avoid the closures of all secant directions (dimension at most $2d$), the projectivized tangent directions (at most $2d-1$), and the part at infinity of the projective closure (at most $d-1$). The center of a general projection to $\A^m$ misses them since $m>2d$. The projective closure proves properness of the affine projection. The other conditions give universal injectivity and injectivity on tangent spaces. A proper universally injective unramified morphism is a closed immersion. This also handles disconnected $U$.
+
+The normal bundle has class $m-d$ in $K_0(U)$. It is stably free because on an affine scheme any auxiliary projective summand witnessing equality in $K_0$ has a complement in a free bundle. Its rank $m-d>d$ gives freeness after finite extension by the following direct argument. If $P\oplus R^b\simeq R^{s+b}$ with $R=\Gamma(U,\OO)$, $s>d$ and $b>0$, write $(w,t)$ for the unimodular vector corresponding to the last free basis element. Choose a constant vector $v$ avoiding the closure of the image of $-w/t$ on $t\ne0$ in $\A^{s+b-1}$. This is possible since $s+b-1>d$. Then $w+tv$ is unimodular, also where $t=0$. After this elementary shear, add a linear combination of the first entries to the last to make it $1$, then clear the others. Quotient by the last summand and iterate. Every choice made so far descends to some finite extension $k_0=\F_{p^{a_0}}$.
+
+\section{One chart over the prime field}
+
+\begin{lemma}\label{lem:prime}
+After a further finite extension $k=\F_{p^f}$ of $k_0$, the affine variety $U_k$, regarded as an $\F_p$-scheme by composition of structure maps, admits a closed immersion into $\A^m_{\F_p}$ with free conormal bundle.
+\end{lemma}
+\begin{proof}
+Write $W$ for the image over $\overline{\F}_p$ of the preceding embedding and $\sigma$ for the $p$-power map on geometric points. We claim that for $f$ any sufficiently large multiple of $2a_0$ there is $b\in k^m$ such that the $f$ conjugates of $W+b$ are pairwise disjoint. For $1\le t\le f/2$ avoid
+\[
+                 b-\sigma^t b\in\overline{\sigma^t W-W}.
+\]
+Each difference variety has dimension at most $2d<m$, so lies on a nonzero polynomial of degree at most a constant $C$ independent of $f,t$. Indeed there are at most $a_0$ conjugates of $W$. Substituting $x-x^{p^t}$ coordinatewise gives a nonzero polynomial by dominance, of degree at most $Cp^t$. The elementary polynomial zero bound on $k^m$, also valid for coefficients in an extension, excludes in total at most
+\[
+        C f p^{f/2}|k|^{m-1}<|k|^m
+\]
+points for large $f$. The remaining differences follow by exchanging the two translates and applying Frobenius, since $\sigma^f$ fixes the data.
+
+Use the translated immersion into $\A^m_k$, followed by $\A^m_k\to\A^m_{\F_p}$. After geometric base change it is a disjoint union of closed immersions with pairwise disjoint images, hence is a closed immersion. Its conormal bundle is unchanged because the second map is \'etale, as seen from the two conormal sequences.
+\end{proof}
+
+Here and below take $a_0$ divisible by all relevant $a_b$. Regard $Z,D_Z,U$ over $k$ as schemes over $\F_p$ by composition, with their disjoint conjugates visible over $\overline{\F}_p$. All the geometric assertions persist. In particular use the sum of the subspaces of Lemma~\ref{lem:primitive} on the conjugates, again denoted by $P_Z$.
+
+\subsection*{Lifting the conormal basis}
+
+Let $I$ be the ideal of the prime-field embedding and lift a basis of $I/I^2$ to polynomials $u_1,v_1,\ldots,u_c,v_c\in I$. Choose arbitrary polynomial lifts $\widetilde u_\nu,\widetilde v_\nu$ to $\ZZ_p$. In the affine variables $y=(y_1,\ldots,y_m)$ impose the integral congruence
+\begin{equation}\label{eq:local}
+   s(y)\equiv p^2/4+\sum_{\nu=1}^c\widetilde u_\nu(y)\widetilde v_\nu(y)
+                       \pmod{p^3}.
+\end{equation}
+Even at $p=2$ the constant is integral. Write the affine cover initially as $z_0^2=s(y)$. The change $z_0=z-p/2$ gives the model
+\[
+           z(z-p)=\sum_\nu\widetilde u_\nu\widetilde v_\nu+p^3 G(y).
+\]
+Blow up the ambient affine scheme along the special center $U$ with $z=0$, using its \emph{whole} ideal $(p,z,I)$ with lifts understood. Take the strict transform in the $p$-chart only, denoting it by $\mathcal A$. Its generic fiber is unchanged.
+
+Along the center, $p,z,\widetilde u_\nu,\widetilde v_\nu$ give a basis of the ambient conormal by regular immersion and the conormal sequence. They generate the ideal locally there, without any requirement away from the center. In particular the ambient exceptional divisor in this chart is the trivial affine bundle on $U$ with coordinates $z_1=z/p$, $U_\nu=\widetilde u_\nu/p$ and $V_\nu=\widetilde v_\nu/p$. This also follows by completing the lifted equations of $U$ to relative \'etale coordinates near each point. Division by $p^2$ gives on the exceptional divisor
+\begin{equation}\label{eq:split}
+                   z_1(z_1-1)=\sum_\nu U_\nu V_\nu.
+\end{equation}
+The divided equation is a nonzerodivisor modulo $p$ there, hence its ideal is $p$-saturated. This proves it gives the strict transform. The equation is smooth in all residue characteristics. The chart is flat and smooth when the generic cover is smooth, by the fiber criterion. Using products of actual lifts in \eqref{eq:local} is important for this calculation over the unramified base.
+
+\subsection*{The compactification and the boundary}
+
+Let $Q$ be the split projective quadric of dimension $2c$ given by $zw=\sum U_\nu V_\nu$. Let $Q^\circ$ be its open part $z\ne w$, identified with \eqref{eq:split} by normalizing $z-w=1$. The section at infinity $Q_\infty$ is a smooth quadric of dimension $2c-1$, even in characteristic two, since some $U_\nu$ or $V_\nu$ must be nonzero there. We have
+\[
+       O=U\times Q^\circ,\qquad E=Z\times Q,\qquad
+       E\setminus O=(D_Z\times Q)\cup(Z\times Q_\infty),
+\]
+with products over $\F_p$.
+
+Let $\Delta$ be the difference of the two maximal planes given by all $U_\nu=0$ and either $z=0$ or $w=0$. They cut the same plane on $Q_\infty$ with multiplicity one, and their sum has class the $c$th power of the hyperplane. Each self-intersection has degree
+\[
+           [x^c]\frac{(1+x)^{c+1}}{1+2x}=\frac{1+(-1)^c}{2}
+\]
+by the normal sequence. Since the square of their sum has degree two, $\deg(\Delta^2)=2(-1)^c$. Thus
+\begin{equation}\label{eq:T}
+ T:P_Z(-c)\longrightarrow H^m(E),\qquad a\longmapsto a\boxtimes\cl(\Delta)
+\end{equation}
+has nondegenerate image. Equip the source with the induced pairing.
+
+We check the two conditions of Lemma~\ref{lem:diag} explicitly. For $D_Z\subset Z$ the Gysin sequence gives
+\[
+ H^{d-2}(D_Z)(-1)\longrightarrow H^d(Z)\longrightarrow H^d(U)
+          \longrightarrow H^{d-1}(D_Z)(-1).
+\]
+The first image is exactly $j_Z^*\lambda H^{d-2}(Z)(-1)$ by weak Lefschetz and the projection formula. It is the orthogonal complement of the full primitive space. The cokernel of restriction has weight $d+1$, while its image has weight $d$, so that image splits by primary decomposition. These weight statements use smooth projective purity, including Katz--Messing in the crystalline case \cite{Weil,KM}.
+
+For $Q_\infty\subset Q$, the same sequence and the usual affine pavings of split quadrics give $H^0(Q^\circ)=\mathbf 1$ and $H^{2c}(Q^\circ)$ generated by the restriction of $\cl(\Delta)$, with all other degrees zero. Indeed the Gysin maps take each hyperplane power to the next, leaving just the extra primitive line in middle degree and the constants. Since $m>2d$, K\"unneth gives
+\[
+             H^m(O)=H^d(U)\otimes H^{2c}(Q^\circ).
+\]
+Only the corresponding bidegree on $E$ contributes to restriction and it pairs orthogonally to the other bidegrees. In that bidegree the kernel is the sum of the two factor kernels tensored with the respective other space, perpendicular to \eqref{eq:T}. The image is the weight-$m$ primary part and has an equivariant complement. All statements use rational cohomology and the smooth-divisor Gysin sequence, including in rigid cohomology \cite{Bert,Pet}. Lemma~\ref{lem:diag} now splits $P_Z(-c)$ off the local parameter on the generic cover.
+
+\section{Keeping the original Frobenius}
+
+\begin{proof}[Proof of Theorem~\ref{thm:univ}]
+Make the preceding construction separately at each input prime. Over $k=\F_{p^f}$, one component indexed by an embedding of $k$ has the required summands for the linear return operator, now with the extra twist by $-c$. When the structure map is composed with $\spec k\to\spec\F_p$, Frobenius cycles the $f$ geometric pieces. In the crystalline case extend the \emph{linear} operator over $\Q_p$ to the coefficient closure. The splitting of $W(k)[1/p]\otimes_{\Q_p}\overline{\Q}_p$ into the factors indexed by embeddings gives the same cycle. The $f$th power is the linear $\varphi^f$ on a selected piece. Frobenius-stable summands for this return operator yield cyclically induced summands for the single operator by transporting the summands and complements around the cycle.
+
+Fix $b,i$, set $a=a_b$, $e=f/a$ and $S=p^{a(m-i)/2}F_{b,i}$. The return operator is $q^{(m-i)/2}F_{b,i}^{e}=S^e$ since $e$ is even. We have obtained $C_f(S^e)$. In characteristic zero over the coefficient closure,
+\begin{equation}\label{eq:ind}
+                      C_f(S^e)\simeq\bigoplus_{\zeta^e=1}C_a(\zeta S).
+\end{equation}
+Indeed, by transitivity of induction the inner operation is restriction from $a\ZZ$ to $f\ZZ$ followed by induction back. This tensors the original space with the regular representation of $\ZZ/e\ZZ$. Equivalently, the trivial-character summand at the inner stage has inclusion $v\mapsto(S^{-j}v)_{0\le j<e}$ and retraction $(v_j)\mapsto e^{-1}\sum_j S^jv_j$. This uses no semisimplicity of $S$. It gives the assertion over the original fields, including when $\ell$ divides $e$.
+
+Choose any admissible branch degree large enough for every right hand side of \eqref{eq:local}. Dehomogenization identifies forms with affine polynomials of at most this degree. Impose \eqref{eq:local} on every coefficient, including initially zero higher terms. By \cite[Theorem 1]{Sym} there is a congruence class ensuring smooth branch and full monodromy with modulus prime to the input primes and to any other prescribed primes. Combine by the Chinese remainder theorem. The chart and diagonal arguments apply at every input prime for every resulting form. This proves \eqref{eq:univ}.
+\end{proof}
+
+\begin{corollary}\label{cor:quartic}
+For each prime $p$ in any finite set, prescribe one elliptic curve $C_p/\F_p$. There is an integral congruence class of smooth quartic double solids over $\Q$ with full algebraic monodromy $\GSp_{20}$ at every coefficient prime such that $H^1(C_p)(-1)$ splits off the unfiltered local parameter in degree three at each prescribed $p$, for all coefficients as above.
+\end{corollary}
+\begin{proof}
+Use a generalized Weierstrass equation $W_p(x,y)=0$ for the curve with its origin removed. This affine open embeds in $\A^3$ with conormal basis supplied by $W_p,t$. Thus \eqref{eq:local} is available already in degree four with
+\[
+           s(x,y,t)\equiv p^2/4+\widetilde W_p(x,y)t\pmod{p^3}.
+\]
+Take $Z=C_p$, $D_Z$ the origin and $P_Z=H^1(C_p)$. The chart and diagonal proof applies directly with $d=c=1$. The monodromy congruence applies to $m=r=3$, when $(3^4-1)/4=20$.
+\end{proof}
+
+For instance take $W=y^2+y-x^3-x$ at $p=2,3,5,11$. The curves have $5,4,9,18$ points respectively, including infinity. A simultaneous residue representative is
+\[
+       s(x,y,t)\equiv 22896225+(y^2+y-x^3-x)t
+                                     \pmod{35937000}.
+\]
+Additional congruences at other primes ensure smoothness and full monodromy. The representative itself is only a way of specifying the four local conditions.
+
+\section{Amplifying a Jordan block}\label{sec:growth}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+First suppose $\ssfl$. The standard alteration argument then gives semisimple Frobenius on the whole unfiltered local parameter of every smooth proper variety over $\Q_p$. We recall it to distinguish this direction from the construction.
+
+After finite extension, separating geometric components if necessary, take proper generically finite alterations with proper strictly semistable models \cite{dJ}. In the weight spectral sequence \cite{RZ,Nakk,CK} the first page consists of sums of twisted cohomologies of smooth proper strata. Semisimplicity for such strata follows from the smooth projective case by alterations and the pullback--trace splitting. If a further finite residue extension is needed, semisimplicity descends along powers of an invertible operator in characteristic zero. Each row has weight its second index. Thus each graded piece in a fixed total degree is semisimple for Frobenius and different rows have disjoint spectra. Primary decomposition proves semisimplicity on the abutment. At the coefficient prime use rational log-crystalline cohomology and semistable comparison. No identification of this filtration with the monodromy filtration is needed.
+
+Pullback followed by degree-normalized trace splits the original cohomology over the extension. The unfiltered local functor respects restriction and this splitting. A positive power of any chosen Frobenius lift lies in the Weil group of the extension, where Weil inertia acts trivially on semistable cohomology. Descending again along a positive power proves the assertion. Restriction to $A_{p,\ell}(s)$ gives (ii), which implies (iii) with $b_m=1$.
+
+Now suppose a smooth projective $X/\F_q$, $q=p^a$, of dimension $D$ has a block of size $k\ge2$ at $\lambda$ in degree $i$. We may take $X$ pure-dimensional, separating components of different dimensions. Necessarily $D>0$. By Poincar\'e duality there is a block of size $k$ at $q^D/\lambda$ in degree $2D-i$. In $H^{2Dt}(X^{2t})$ use $t$ copies of this pair via K\"unneth. Their tensor has a block of size
+\[
+                        1+2t(k-1)\quad\text{at }q^{Dt}.
+\]
+Indeed divide each block by its eigenvalue and take the finite logarithm. The tensor logarithm is the sum of the $2t$ commuting logarithms acting on separate factors. Its power $2t(k-1)$ is a nonzero multinomial coefficient times the tensor of the last nonzero powers. The next power vanishes. Taking the exponential back preserves the nilpotence index of the difference from the identity.
+
+Set $t=\lfloor(m-1)/(4D)\rfloor$. Theorem~\ref{thm:univ} applies since $m>2\dim X^{2t}$. The normalized return eigenvalue is $q^{(m-2Dt)/2}q^{Dt}=q^{m/2}$. Its cyclic induction has a block of the same size at $p^{m/2}$. For example, a cyclic block with polynomial $(x-\beta)^s$ induces a cyclic block module with polynomial $(x^a-\beta)^s$ by extending scalars from the Laurent polynomial ring in $x^a$ to that in $x$. Every root has multiplicity $s$ because $\beta\ne0$. Squaring preserves the block size and gives eigenvalue $p^m$. This proves \eqref{eq:bound}. Its right hand side divided by $m$ tends to $(k-1)/(2D)>0$. The entire class has positive density in each fixed degree, contradicting (iii).
+\end{proof}
+
+\paragraph{Consequences and limits.}
+The normalized condition can be read using just the growth of the kernel of powers of one rational polynomial in Frobenius. The proof uses no independence of Jordan forms across coefficient primes. For a finite list of hypothetical failures at different residue or coefficient primes one can take all the corresponding products in a single application of Theorem~\ref{thm:univ}. This forces all the lower bounds simultaneously.
+
+A sufficient external input is semisimplicity of Frobenius on the actual inertia invariants, or crystalline invariants at $p$, for the indicated globally irreducible middle cohomologies. Our companion note \cite{Int} isolates specific formal statements which, with the classical identifications there, imply that input. The present construction does not use those statements. In particular it furnishes no independent proof of their arithmetic content. The congruence theorem \cite{Sym} and the arguments here are research drafts with AI-assisted checks, without external peer review or formal verification. The prior-work search is incomplete.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Sym} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/fd12bf3cc707ef280e0ed947704125d761db1fed/gln-research/hodge/symplectic}{\emph{Full symplectic monodromy at every coefficient prime}}, research draft.
+\bibitem{Trans} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/e08f20f4e1ae3da6c9895f16899918c818d374e7/gln-research/hodge/semisimplicity}{\emph{Testing Frobenius semisimplicity by degenerating double covers}}, companion research draft.
+\bibitem{Int} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/2d4949f2db92b71967c4ef56a3b4d40eb92688a3/gln-research/hodge/interface}{\emph{A test for semisimplicity with explicit period rings}}, companion research note.
+
+\bibitem{Mieda} Y. Mieda, \emph{Geometric approach to the explicit local Langlands correspondence}, \href{https://arxiv.org/abs/1605.00511v1}{arXiv 1605.00511v1}.
+\bibitem{CN1} P. Colmez and W. Nizio\l, \emph{On $p$-adic comparison theorems for rigid analytic varieties, I}, \href{https://arxiv.org/abs/1905.04721v2}{arXiv 1905.04721v2}.
+\bibitem{CN2} P. Colmez and W. Nizio\l, \emph{On the cohomology of $p$-adic analytic spaces, I: The basic comparison theorem}, \href{https://arxiv.org/abs/2104.13448v3}{arXiv 2104.13448v3}.
+\bibitem{CN3} P. Colmez and W. Nizio\l, \emph{On the cohomology of $p$-adic analytic spaces, II: The $C_{\st}$-conjecture}, \href{https://arxiv.org/abs/2108.12785v4}{arXiv 2108.12785v4}.
+\bibitem{EY} V. Ertl and K. Yamada, \emph{Rigid analytic reconstruction of Hyodo--Kato theory}, \href{https://arxiv.org/abs/1907.10964v6}{arXiv 1907.10964v6}.
+\bibitem{BGV} F. Binda, M. Gallauer and A. Vezzani, \emph{Motivic monodromy and $p$-adic cohomology theories}, \href{https://arxiv.org/abs/2306.05099v2}{arXiv 2306.05099v2}.
+\bibitem{Pet} D. Petrequin, \emph{Classes de Chern en cohomologie rigide}, \href{https://arxiv.org/abs/math/0103117}{arXiv math/0103117} and \emph{Classes de cycles en cohomologie rigide}, \href{https://arxiv.org/abs/math/0103127}{arXiv math/0103127}.
+
+\bibitem{Bert} P. Berthelot, \emph{Finitude et puret\'e cohomologique en cohomologie rigide}, Invent. Math. 128 (1997), 329--377.
+\bibitem{CK} K. \v Cesnavi\v cius and T. Koshikawa, \emph{The $A_{\mathrm{inf}}$-cohomology in the semistable case}, \href{https://arxiv.org/abs/1710.06145}{arXiv 1710.06145}, Theorem 9.5.
+\bibitem{dJ} A. J. de Jong, \emph{Smoothness, semi-stability and alterations}, Publ. Math. IH\'ES 83 (1996), 51--93.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{GM} H. Gillet and W. Messing, \emph{Cycle classes and Riemann--Roch for crystalline cohomology}, Duke Math. J. 55 (1987), 501--538.
+\bibitem{KM} N. Katz and W. Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Nakk} Y. Nakkajima, \emph{$p$-adic weight spectral sequences of log varieties}, J. Math. Sci. Univ. Tokyo 12 (2005), 513--661, (9.11.1), Theorem 10.1 and Proposition 10.5, and \emph{Signs in weight spectral sequences, monodromy-weight conjectures, log Hodge symmetry and degenerations of surfaces}, Rend. Sem. Mat. Univ. Padova 116 (2006), 71--185, especially pp.~81--83.
+\bibitem{NY} Y. Nakkajima and F. Yobuko, \emph{Degenerations of log Hodge de Rham spectral sequences, log Kodaira vanishing theorem in characteristic $p>0$ and log weak Lefschetz conjecture for log crystalline cohomologies}, \href{https://arxiv.org/abs/1902.09110v3}{arXiv 1902.09110v3}, Appendix by Y. Nakkajima.
+\bibitem{RZ} M. Rapoport and T. Zink, \emph{\"Uber die lokale Zetafunktion von Shimuravariet\"aten, Monodromiefiltration und verschwindende Zyklen in ungleicher Charakteristik}, Invent. Math. 68 (1982), 21--101.
+\bibitem{SGA7} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II}, SGA 7 II, Lecture Notes in Math. 340, Springer, 1973, especially Expos\'es XV and XVII.
+\bibitem{Wat} W. C. Waterhouse, \emph{Abelian varieties over finite fields}, \href{https://www.numdam.org/item/ASENS_1969_4_2_4_521_0.pdf}{Ann. Sci. \'Ecole Norm. Sup. (4) 2 (1969), 521--560}.
+\end{thebibliography}
+\end{document}

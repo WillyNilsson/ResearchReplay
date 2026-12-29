@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Finite-field cohomology on one double cover over ℚ](realization/) | Realize any finite list across several characteristics with full global monodromy at every coefficient prime. Test semisimplicity by Jordan growth at one eigenvalue | Classical construction and equivalence. Establishing semisimplicity itself still requires an arithmetic input |
 | [Full symplectic monodromy at every coefficient prime](symplectic/) | One congruence class of double covers of projective space with full algebraic monodromy simultaneously for all primes | Classical argument for the specified dimensions and degrees. Arbitrary open conditions can be imposed at any prescribed finite set of places |
 | [Explicit arithmetic test and Lean checks](interface/) | Two deductions from good-place polynomials to the actual Frobenius operator, using crystalline invariants at the coefficient prime | Mathlib verifies the linear algebra. The arithmetic deductions use external statements with placeholders |
 | [Local comparison in mixed characteristic](compatibility/) | A simultaneous number-field test for smooth proper cohomology, including the coefficient prime $p$ | The strong application to Fontaine §§2.4.3–5 uses the hypotheses W and S. Correspondence traces use P |
