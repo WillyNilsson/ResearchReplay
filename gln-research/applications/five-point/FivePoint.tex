@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{navy}{HTML}{153B57}
+\definecolor{teal}{HTML}{01695D}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,citecolor=teal,
+  pdfauthor={Willy Nilsson},pdftitle={Sharp five-point inequalities and the size of spectral certificates}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\xusec}[3]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex\#L#2}{#3}}
+\newcommand{\openfile}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\cost}{C_\infty}
+\title{\textbf{\color{navy}Sharp five-point inequalities and the size of spectral certificates}}
+\author{Willy Nilsson}
+\date{Research draft \quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sharp stability refinement of a five-point inequality determines tensor conversion costs on $K_{2,3}$. For demands of $\alpha$ bits on the two-point side and $\beta$ bits on each pair of the three-point side, the cost is
+$\max\{2\sqrt{\alpha^2+9\beta^2},\,2\alpha+4\beta\}$
+over every field. The underlying envelope follows from Winters' odd-cycle argument. We give an independent proof and determine the optimal imbalance constant and the equality cases. Allowing three different column capacities yields a nonpolyhedral region even with fixed binary demands. On $K_{2,3m}$ we exhibit pair demands and positive rational prices for which every optimal dual certificate needs at least $3m+1$ spectral points, and this many suffice. The proof of the metric inequality uses only segment comparison and concavity.
+\end{abstract}
+
+\section{The geometric statement}
+
+Let $a,b,u_1,u_2,u_3$ be points of a pseudometric space. Write
+\[
+ D=d(a,b),\quad W_i=d(a,u_i)+d(b,u_i),\quad
+ W=\sum_i W_i,\quad S=\sum_{i<j} d(u_i,u_j).
+\]
+Put $\Delta=\max_i|d(a,u_i)-d(b,u_i)|$. We assume that for every $t\in[-1,1]$ there is a point $p_t$ satisfying, simultaneously for $i=1,2,3$,
+\begin{equation}\label{seg}
+ d(u_i,p_t)^2\le
+ \tfrac{1-t}{2}d(a,u_i)^2+\tfrac{1+t}{2}d(b,u_i)^2
+     -\tfrac{1-t^2}{4}D^2 .
+\end{equation}
+This holds in every $\CAT$ space. No other comparison property is required.
+
+\begin{thm}[Three different column capacities]\label{main}
+For $c_i\ge1$ put $s_i=\sqrt{c_i^2-1}$, $P=\sum_i s_i$ and $Q=\sum_i c_i-2$. Then
+\begin{equation}\label{mainineq}
+ S+\min(P,Q)D\ \le\ \sum_i c_i W_i .
+\end{equation}
+The coefficient of $D$ is best possible. If $P\le Q$, the following sharper inequality holds.
+\begin{equation}\label{stable}
+ D\left(\sum_i c_i W_i-S-PD\right)\ \ge\ (Q-P)\Delta^2 .
+\end{equation}
+The coefficient $Q-P$ is also best possible.
+\end{thm}
+
+For equal $c_i=c=\sqrt{1+\lambda^2/9}$, $P=\lambda$ and $Q=3c-2$. Thus $P\le Q$ precisely for $0\le\lambda\le5/4$. For $\lambda\ge 5/4$, taking $c=(\lambda+2)/3$ gives $Q=\lambda\le P$. In particular
+\begin{equation}\label{crit}
+ 3(S+\tfrac54 D)\le\tfrac{13}{4}W .
+\end{equation}
+
+\noindent
+Xu \cite{xu} and Whetstone Math \cite{whet} obtained the first branch through $\lambda=3/\sqrt8$. See \xusec{07-open-problems}{179}{Xu, \S7.3(2)} for the remaining question and Section~\ref{prior} below for Winters' earlier argument. At $\lambda=1$, \eqref{stable} yields
+\[
+ D\big(\sqrt{10}\,W-3(S+D)\big)\ \ge\ 3(\sqrt{10}-3)\Delta^2 .
+\]
+This attains the upper end of the interval in \xusec{04-five-point}{268-L273}{Xu's discussion after the stability theorem}. The line examples below already give sharpness.
+
+\section{Proof by varying the imbalance}
+
+If $D=0$, the triangle inequality gives $S\le W$ and $\Delta=0$. Otherwise rescale to $D=2$. Assume first that every $c_i>1$. Set
+\[
+ r_i=\tfrac12 W_i\ge1,\qquad
+ x_i=\tfrac12\big(d(a,u_i)-d(b,u_i)\big)\in[-1,1],
+ \qquad h_i=\sqrt{1-x_i^2}.
+\]
+Thus $a$ corresponds to $-1$ and $b$ to $1$. Write
+\[
+ L_{ij}=c_i r_i+c_j r_j-d(u_i,u_j),\qquad
+ F_{ij}=\sqrt{(c_i x_i+c_j x_j)^2+(s_i h_i+s_j h_j)^2}.
+\]
+The sum of the three $L_{ij}$ is $\sum_i c_i W_i-S$. We will control this sum in two ways. The first uses a separate comparison point for each pair. The second uses the lower bound $r_i\ge1$ when two imbalances are far apart.
+
+\subsection{A bound for one pair}
+
+From \eqref{seg},
+\[
+ d(u_i,p_t)^2\le (r_i-tx_i)^2-(1-t^2)h_i^2 .
+\]
+For $v\ge w\ge0$, $\sqrt{v^2-w^2}\le c_i v-s_i w$ since the difference of the squares is $(s_i v-c_i w)^2$. Apply this with $v=r_i-tx_i$ and $w=h_i\sqrt{1-t^2}$. Routing $u_i,u_j$ through $p_t$ gives
+\[
+ L_{ij}\ge t(c_i x_i+c_j x_j)+\sqrt{1-t^2}(s_i h_i+s_j h_j).
+\]
+Maximization over $t$ gives $L_{ij}\ge F_{ij}$, since the second coefficient is nonnegative.
+
+Now orient a pair by $x_i\ge x_j$. Put
+\[
+ A=(1+x_i)(1-x_j),\qquad B=(1-x_i)(1+x_j),\qquad
+ k_i=\frac{c_i+1}{c_i-1},\qquad K=\sqrt{k_i k_j}.
+\]
+We say the pair reaches the boundary when $A\ge K^2 B$. These quantities are defined separately for each pair. The condition makes sense even when $B=0$.
+
+\begin{lem}\label{line}
+If some pair reaches the boundary then $\sum_{i<j} L_{ij}\ge 2Q$.
+\end{lem}
+\begin{proof}
+For that pair choose $t\in[x_j,x_i]$ satisfying
+\[
+ c_i(x_i-t)\ge1-tx_i,\qquad c_j(t-x_j)\ge1-tx_j .
+\]
+Indeed, for interior coordinates, writing $R(x)=(1+x)/(1-x)$, these conditions are
+$k_j R(x_j)\le R(t)\le R(x_i)/k_i$. The boundary hypothesis is exactly the feasibility condition. If $x_i=1$ take $t=1$, and if $x_j=-1$ take $t=-1$ when $x_i<1$.
+
+For $\ell=i,j$, expanding the square in \eqref{seg} gives
+\[
+ \begin{split}
+ d(u_\ell,p_t)^2
+ &\le (x_\ell-t)^2+2(r_\ell-1)(1-tx_\ell)+(r_\ell-1)^2\\
+ &\le (|x_\ell-t|+c_\ell(r_\ell-1))^2.
+ \end{split}
+\]
+Hence $L_{ij}\ge c_i+c_j-x_i+x_j$. For the remaining index $k$, use $b$ for the pair $i,k$ and $a$ for $j,k$. The triangle inequality gives
+\[
+ \begin{split}
+ L_{ik}&\ge(c_i-1)r_i+(c_k-1)r_k+x_i+x_k,\\
+ L_{jk}&\ge(c_j-1)r_j+(c_k-1)r_k-x_j-x_k .
+ \end{split}
+\]
+Inserting $r_\ell\ge1$ and adding cancels all three imbalances and gives $2Q$.
+\end{proof}
+
+\subsection{Concavity up to the first boundary}
+
+The following identities concern $F_{ij}$ itself. They let us use a boundary argument even though the $F_{ij}$ can be strictly smaller than the $L_{ij}$.
+
+\begin{lem}\label{end}
+If $A=K^2 B$ then $F_{ij}=c_i+c_j-x_i+x_j$. For an interior pair with $A\le K^2 B$ one has
+\[
+ F_{ij}>c_i+c_j-2\ \pm\ (x_i+x_j)
+\]
+for both signs.
+\end{lem}
+\begin{proof}
+For the first identity expand
+\[
+ (c_i+c_j-x_i+x_j)^2-F_{ij}^2
+ =
+ \left(\sqrt{(c_i+1)(c_j+1)B}
+       -\sqrt{(c_i-1)(c_j-1)A}\right)^2.
+\]
+The term $c_i+c_j-x_i+x_j$ is positive. For the second assertion note that $A\ge B>0$ and
+\[
+ 1-x_ix_j=\tfrac12(A+B)\le A\le K\sqrt{AB}=K h_i h_j.
+\]
+As $s_i s_j=(c_i-1)(c_j-1)K$, the identity
+\begin{align*}
+ \tfrac12\big[F_{ij}^2-(c_i+c_j-2+x_i+x_j)^2\big]
+  &=(c_i+c_j-2)(1-x_i)(1-x_j)\\
+  &\quad +s_i s_j h_i h_j -(c_i-1)(c_j-1)(1-x_i x_j)
+\end{align*}
+has a strictly positive right side. Negating both coordinates and reversing the orientation gives the other sign.
+\end{proof}
+
+Suppose now that no pair reaches the boundary. All $x_i$ are interior. Put $M=\max_i |x_i|$. If $M=0$, then $\sum F_{ij}=2P$. Otherwise replace the three $x_i$ by $\sqrt{u}\,x_i$ with $0\le u\le M^{-2}$. Denote the resulting sum by $f(u)=\sum_{i<j}F_{ij}(u)$. Each square
+\begin{equation}\label{concave}
+ F_{ij}(u)^2
+ =u(c_i x_i+c_j x_j)^2+s_i^2(1-u x_i^2)+s_j^2(1-u x_j^2)
+  +2s_i s_j\sqrt{(1-u x_i^2)(1-u x_j^2)}
+\end{equation}
+is concave in $u$ since the geometric mean is concave on the nonnegative quadrant. The nonnegative square root is increasing and concave, so $f$ is concave as well.
+
+At $u=0$ we have $f(0)=2P$. Let $u_*$ be the first parameter at which some pair reaches the boundary. Then $1<u_*\le M^{-2}$. Indeed the ratio $A/B=R(\sqrt{u}\,x_i)/R(\sqrt{u}\,x_j)$ is nondecreasing until an endpoint is reached, since $x\mapsto x/(1-u x^2)$ is increasing. At $M^{-2}$ a coordinate has magnitude one. If the three coordinates are not all identical, a pair with unequal coordinates involving that endpoint has $B=0<A$, so the first contact is earlier and all coordinates are interior there.
+
+At an interior first contact choose a contacting pair $i,j$ and the remaining index $k$. Apply the first conclusion of Lemma~\ref{end} on $i,j$ and the second on $i,k$ and $j,k$ with opposite signs, as in Lemma~\ref{line}. Thus $f(u_*)>2Q$. If the three coordinates are identical, they all reach the same endpoint at $u_*=M^{-2}$, where $f(u_*)=2\sum_i c_i>2Q$. Consequently
+\begin{equation}\label{interp}
+ \sum_{i<j} L_{ij}\ \ge\ f(1)
+ \ \ge\ (1-u_*^{-1})f(0)+u_*^{-1}f(u_*)
+ \ >\ 2P+2(Q-P)u_*^{-1}.
+\end{equation}
+This proves \eqref{mainineq} when no pair reaches the boundary. If $P\le Q$, then $u_*^{-1}\ge M^2$, which proves \eqref{stable} since $D=2$ and $\Delta=2M$. For a pair already at the boundary, Lemma~\ref{line} gives both inequalities using $M\le1$. By continuity \eqref{mainineq} holds when some $c_i=1$. If $P<Q$, small positive increases of all the capacities preserve that inequality, so \eqref{stable} also passes to the limit. At $P=Q$ only \eqref{mainineq} is needed.
+
+\subsection{Sharpness and equality}
+
+Assume $D=2$. Place $a,b$ at $-1,1$ on a line and put two of the $u_i$ at the endpoints, with the third anywhere between them. Then $W_i=2$, $S=4$, $\Delta=2$, so the bound $Q$ and the stability coefficient in \eqref{stable} cannot be improved.
+
+For the other bound, take three Euclidean half-planes glued along their common boundary line. In this $\CAT$ space, the product of a tripod and a line with the Euclidean product metric, put $a,b$ at $-1,1$ on the spine and $u_i$ on the $i$th page at height $1/s_i$ above zero. Then $r_i=c_i/s_i$ and $d(u_i,u_j)=1/s_i+1/s_j$. This gives $\sum c_iW_i-S=2P$. If $c_i=1$, use height $H$ instead, with contribution $2(\sqrt{1+H^2}-H)\to0$.
+
+For later use suppose $c_i>1$ for each $i$. When $D=0$, equality in \eqref{mainineq} forces all distances to vanish. When $D>0$, rescale again to $D=2$. The only equality distance matrices are the book just described if $P<Q$, the line examples if $P>Q$, and both families if $P=Q$. Indeed, \eqref{interp} is strict. When $M=0$, equality requires equality in all three midpoint comparisons and in $s_i r_i=c_i$ for each $i$, forcing the book distances. In Lemma~\ref{line}, equality requires every $r_i=1$. The points then lie on the segment in distance coordinates, with
+$d(u_i,u_j)=|x_i-x_j|$. For $t=x_i$ the bound \eqref{seg} gives $d(u_i,p_t)=0$ and $d(u_j,p_t)\le|x_i-x_j|$, while the reverse inequality follows from distances to $a$. Thus $S=4$ forces the two endpoints to occur. This proves Theorem~\ref{main} and the equality characterization.
+
+\section{Network conversion}
+
+An edge of dimension $d$ supplies the tensor $\sum_{j=1}^d e_j\otimes e_j$ at its two ends, with trivial factors elsewhere. Products group all factors at each vertex. A target consists of the same kind of wires on demand pairs. For $n$ copies, a single product of supply wires of dimensions $d_e$ is mapped to the target power by one linear map per vertex. A vector $y\ge0$ is feasible if, for every $\varepsilon>0$, this is possible for some $n\ge1$ with $\log_2 d_e\le n(y_e+\varepsilon)$ for every edge. The asymptotic cost at prices $p_e\ge0$ is the infimum of $p\cdot y$. The maps are unrestricted over the field, and conversion is exact.
+
+\subsection{External inputs and conventions}
+
+We use the following results in the form given by Xu \cite{xu} over arbitrary fields, based on the spectral theory and geometric results in \cite{oai}.
+\begin{enumerate}
+\item A spectral point $\phi$ on site tensors is a normalized nonnegative real semiring homomorphism monotone under local linear images. Its binary pair prices $d_\phi(i,j)$ are the base-two logarithms of its values on individual binary wires. By the \xusec{02-framework}{306-L368}{network rate theorem}, $y$ is feasible precisely when every spectral point satisfies
+\begin{equation}\label{lp}
+ \sum_{\text{demands }ij} b_{ij}d_\phi(i,j)
+ \ \le\ \sum_{e=ij} y_e d_\phi(i,j),
+\end{equation}
+where $b_{ij}$ is the logarithm of the demand dimension. This includes all cut tests, obtained from flattening ranks. For arbitrary nonnegative real $b_{ij}$ we use \eqref{lp} as the definition of spectral feasibility.
+\item Pair prices are realized in spaces satisfying \eqref{seg}, by \xusec{02-framework}{442-L469}{spectral metric completion}. Conversely, every finite injective placement in the three-page book used above has all pair distances given by one positive multiple of $d_\phi$ for some $\phi$, by \xusec{04-five-point}{521-L546}{the book construction}. No converse for arbitrary $\CAT$ spaces is used.
+\end{enumerate}
+
+We may also use placements with coincidences. Approximate them by injective placements in the same book. The normalized spectrum is compact \cite{compact}, and $\sum_{e\in T}d_\phi(e)\ge1$ for any spanning tree $T$ on the sites, since a binary common label can be obtained by equating all incident tree labels at each site. Thus the scaling constants are bounded by the sums of the corresponding tree distances. Compactness gives a simultaneous realization in the limit. The multiplier is positive unless all distances vanish.
+
+\subsection{Exact region for rates equal within each column}
+
+On $K_{2,3}$ the supply edges join $a,b$ to each of $u_1,u_2,u_3$. The target has weight $\alpha$ on $ab$ and weight $\beta$ on each of the three tip pairs. In the tensor problem $\alpha=\log_2 k$ and $\beta=\log_2 m$ for positive integers $k,m$.
+
+\begin{thm}\label{region}
+For $\beta>0$ put $\lambda=\alpha/\beta$. The vector with both edges incident to $u_i$ of rate $\beta c_i$ is feasible precisely when
+\begin{equation}\label{rates}
+ c_i\ge1,\qquad
+ \sum_i \sqrt{c_i^2-1}\ge\lambda,\qquad
+ \sum_i c_i\ge 2+\lambda.
+\end{equation}
+At unit prices, for all $\alpha,\beta\ge0$,
+\begin{equation}\label{cost}
+ \cost=\max\{2\sqrt{\alpha^2+9\beta^2},\, 2\alpha+4\beta\}.
+\end{equation}
+\end{thm}
+\begin{proof}
+For $\beta>0$ sufficiency follows from \eqref{lp} and Theorem~\ref{main}. The singleton cut at $u_i$ forces $c_i\ge1$. The cut $\{a,u_i\}$ forces $\sum c_i\ge2+\lambda$. The book test from the sharpness argument forces $\sum s_i\ge\lambda$, allowing a limit if any $c_i=1$.
+
+At unit prices, averaging any feasible rate vector over the symmetries of the two parts preserves feasibility by \eqref{lp} and relabeling, and preserves cost. Thus it suffices to minimize $6\beta c$ for $c_i=c$. This gives \eqref{cost}. If $\beta=0$, the cut at each of $a,b$ requires incident capacity $\alpha$, and routing the sole demand on one two-edge path suffices.
+\end{proof}
+
+For the original fixed binary target $\alpha=\beta=1$ the feasible rate region is nonpolyhedral. For example, on the plane $c_3=\sqrt{10}/3$, its boundary in the slice \eqref{rates} contains
+\[
+ c_2=\sqrt{1+\left(2/3-\sqrt{c_1^2-1}\right)^2},
+ \qquad 1<c_1<\sqrt{1+(2/3)^2}.
+\]
+The sum constraint there is strict. The curve has no straight subinterval by strict concavity of $c\mapsto\sqrt{c^2-1}$ for $c>1$. Thus no fixed finite collection of spectral inequalities suffices for all edge prices. Indeed these feasible sets are closed and upward closed, so separation of a point outside the true region is possible by a nonnegative price vector.
+
+\subsection{What a single point can certify}
+
+A dual certificate is a finite collection of scaled pair prices $d_j=t_j d_{\phi_j}$, $t_j>0$, with $\sum_j d_j(e)\le p_e$ at every supply edge. Its value is the sum of the corresponding left sides of \eqref{lp}. Optimality means that this equals the cost. The support counts distinct spectral points after merging repetitions.
+
+For $\alpha,\beta>0$ and unit prices the best single-point value is $2\sqrt{\alpha^2+9\beta^2}$ for every ratio. Indeed $d(a,u_i),d(b,u_i)\le1$ implies $d(u_i,p_0)\le\sqrt{1-D^2/4}$, and therefore
+\[
+ \alpha D+\beta S\le \alpha D+6\beta\sqrt{1-D^2/4}
+ \le 2\sqrt{\alpha^2+9\beta^2}.
+\]
+Xu's book placement attains equality with spine coordinates $\pm\alpha$ and page heights $3\beta$, scaled to unit cross distances. Hence the minimum support is one through $\lambda=5/4$. Above this ratio two mixed cuts suffice and one point cannot. Take $\{a,u_1\}$ and $\{b,u_1\}$, each with weight one. They cover each supply edge exactly once and give value $2\alpha+4\beta$.
+
+\section{Linearly many spectral points can be necessary}
+
+Xu's \xusec{02-framework}{375-L390}{finite certificate theorem} gives a universal upper bound of $|E|$ points. We give a lower bound of the same order within pair demands and complete bipartite supplies.
+
+\begin{thm}\label{support}
+For every $m\ge1$ there is a pair-demand tensor on $K_{2,3m}$ with positive rational supply prices for which the least support of an optimal spectral certificate, over any field, is
+\[
+ 3m+1=\tfrac12|E|+1 .
+\]
+\end{thm}
+\begin{proof}
+The two-site side is $\{a,b\}$. Divide the other side into $m$ triples, numbered $j=1,\ldots,m$. Within a triple index its tips by $i=1,2,3$. Give each of its three pairs a three-bit demand. Give $ab$ a single $4m$-bit demand. All dimensions are thus integers. Use the parameters
+\[
+ c=(25/24,25/24,5/4),\quad s=(7/24,7/24,3/4),\quad P=Q=4/3.
+\]
+Take the positive rate $y_{a,ji}=y_{b,ji}=3c_i$. Applying \eqref{mainineq} separately to the triples gives
+\[
+ 4mD+3\sum_{j=1}^m S_j\ \le\ 3\sum_{j=1}^m\sum_{i=1}^3 c_i W^{(j)}_i
+\]
+for every spectral pair metric, with $S_j$ the triangle perimeter and $W^{(j)}_i$ the sum of the two cross distances in its $i$th column. Thus the rate is feasible.
+
+For a nonzero pair metric giving equality, every triple is tight. Necessarily $D>0$, since for $D=0$ tightness forces all pair distances to vanish. Normalize to $D=2$. In each triple Theorem~\ref{main} allows exactly two forms of distances. Write the cross distances in a given column as $r_i+x_i$ and $r_i-x_i$.
+\begin{itemize}
+\item In the book form all $x_i=0$ and $r_i=R_i$, where $R=(25/7,25/7,5/3)$. The three heights are $24/7,24/7,4/3$.
+\item In the line form all $r_i=1$ and the three $x_i$ lie in $[-1,1]$ with both endpoints present. In particular $\sum_i x_i\le1$. Equality holds precisely for the three patterns having one $-1$ and two $+1$ entries.
+\end{itemize}
+
+Choose $\varepsilon_{ji}=2^{-(3j-3+i)}$ and $\theta_j=\sum_i\varepsilon_{ji}$. Construct $3m+1$ normalized configurations in one three-page book. The first uses the book form on every triple. For each $(j,i)$ take one more configuration with the line form in triple $j$, the negative entry at $i$, and the book form in every other triple. Coinciding sites are permitted by the compactness argument above. Use weight $\varepsilon_{ji}$ on the latter configurations and the remaining weight $2^{-3m}$ on the first. Define prices by the average cross distances in this distribution. Explicitly, with $\rho_{ji}=R_i(1-\theta_j)+\theta_j$,
+\begin{equation}\label{prices}
+ p_{a,ji}=\rho_{ji}+\theta_j-2\varepsilon_{ji},
+ \qquad p_{b,ji}=\rho_{ji}-\theta_j+2\varepsilon_{ji}.
+\end{equation}
+These prices are strictly positive and rational. Every configuration is tight and all budgets are saturated. The certificate therefore has value $p\cdot y$, proving optimality on both sides.
+
+Consider any optimal certificate. Since $y_e>0$ for every edge, its pair metrics saturate all budgets. Each metric of positive weight is tight on every triple, since otherwise the sum of the primal slacks would be positive. Ignore any zero metrics. Normalize each metric to $D=2$ and absorb the removed scale into its weight. The use of unequal capacities now fixes the sum of all the new weights.
+
+Let $T$ be that total weight and let $L_j$ be the weight of metrics using the line form on triple $j$. Taking half-sums of the two budgets in each column gives
+\[
+ R_i(T-L_j)+L_j=R_i(1-\theta_j)+\theta_j,\qquad i=1,2,3.
+\]
+Since $R_1\ne R_3$, subtraction gives $T-L_j=1-\theta_j$, whence $L_j=\theta_j$ and $T=1$.
+
+Now take half-differences and sum over $i$ in triple $j$. The required total imbalance is $\sum_i(\theta_j-2\varepsilon_{ji})=\theta_j$. The book contributes zero, and each line configuration contributes at most one per unit weight. Since the total line weight is $\theta_j$, every line occurrence must have exactly one negative endpoint and two positive endpoints. Returning to the individual half-differences now forces total weight $\varepsilon_{ji}$ for the event that triple $j$ uses a line with negative entry at $i$.
+
+Thus a probability distribution on the support must realize $3m$ events with masses $2^{-1},2^{-2},\ldots,2^{-3m}$. Each event has strictly greater mass than the union of all later events, so each contains a support point lying in no later event. These points are distinct. As the sum of the masses is strictly less than one, at least one further point is outside the union. This proves the matching lower bound.
+\end{proof}
+
+Multiplying all prices by a common denominator gives positive integer prices with the same minimum support. The construction concerns dual certificates under exact asymptotic restriction. It gives no bound for conversion allowing norm errors or requiring nonnegative maps.
+
+\section{Relation to the common-segment inequality}\label{prior}
+
+The envelope \eqref{mainineq} without the stability term follows from Winters \cite{winters}, Appendix A, already for odd cycles. We spell out the implication on three tips because the two sources use different variables. Take $D=1$ and put $z_i=1-c_i+s_i$. Then $0\le z_i<1$ and $2+z_i^2/(1-z_i)=2c_i$. For $\sum z_i\ge1$, equivalently $P\ge Q$, equation (A1) there gives
+\[
+ S\le 2+\sum_i c_i(W_i-1),
+\]
+which is precisely the line branch.
+
+The other branch is implicit in Winters' proof. In his notation, write $H=\sum D_i$ for the path deficit in (A6), including inserted steps with zero parameter. If $H<2$, the bound immediately before the end of Appendix A.2 gives
+\[
+ \sum z_i\le\frac{B}{(2-H)/4+B},\qquad B=\sum\sqrt{b_i c_i}\le\frac H4 ,
+\]
+where $b_i,c_i$ here are the entries from (A2), with $b_i+c_i=D_i/2$. Thus $H\ge 2\min(1,\sum z_i)$ in all cases. Substituting this in Appendix A.3 replaces $2$ in the bound for $S$ by $3-\min(1,\sum z_i)$ and gives \eqref{mainineq}. The cost formula is consequently also obtainable by combining that argument with Xu's spectral inputs. Our proof proceeds by a different concavity argument that also gives \eqref{stable} and the equality classification used in Theorem~\ref{support}.
+
+\newpage
+\section*{Status and reproducibility}
+
+This draft was developed with substantial AI assistance for mathematical arguments, literature review, code and typesetting. The proof is written, with no numerical step needed. The companion \texttt{check\_five\_point.py} uses integer and rational arithmetic to check the critical scalar inequality by a separate interval subdivision and to verify the certificate examples. It does not check the external spectral results or constitute a formal verification. The tensor applications use the stated results of \cite{xu,oai,compact}. The geometric theorem is independent of those results. No priority claim is made.
+
+\paragraph{Independent finite checks.}
+For \eqref{crit}, relabel and reflect so that $x_1\ge x_2\ge x_3$ and $x_1\ge -x_3$. The script uses $s=5/12$, $c=13/12$. For $M\le2/3$, the identity
+\[
+ F_{ij}=s(h_i+h_j)+\frac{c^2(x_i+x_j)^2}{F_{ij}+s(h_i+h_j)}
+\]
+together with $h_i\ge0.74$, $F_{ij}\le 2\sqrt{s^2+4/9}<1.58$ and $\sum_{i<j}(x_i+x_j)^2\ge\sum x_i^2$ yields $\sum F_{ij}\ge6s$. Indeed $c^2/(1.58+2s)>2s/(1+0.74)$ bounds the loss from $1-h_i=x_i^2/(1+h_i)$.
+
+On $x_1\ge2/3$ the script subdivides boxes with integer endpoints at a common scale. Each terminal box is either outside the prescribed ordering, covered by Lemma~\ref{line}, or certified by lower bounds on the three $F_{ij}$ with square roots rounded down. We obtained 2,162 terminal boxes, of which 40 were outside, 419 used Lemma~\ref{line}, and 1,703 passed the direct bound. The maximum subdivision depth was 19. Additional rational checks tested 4,800 instances of Lemma~\ref{end}'s identities, including 647 boundary contacts, and verified the example prices and primal-dual equalities for $1\le m\le12$.
+
+\begin{thebibliography}{9}
+\bibitem{xu}
+Yaqi Xu,
+\href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026.
+See especially \xusec{02-framework}{306-L368}{\S2.4}, \xusec{04-five-point}{726-L860}{\S4.8} and \xusec{07-open-problems}{171-L180}{\S7.3}.
+\bibitem{oai}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 2026.
+\openfile{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex\#L170-L179}{Spectral metric comparison} and
+\openfile{lean/OAI/LinearAlgebra/SpectralBooks/SpectralBookTheorem.lean\#L29-L49}{spectral book theorem}.
+See \xusec{04-five-point}{531-L546}{Xu's placement construction} for the all-field formulation.
+\bibitem{compact}
+OpenAI, \emph{Arithmetic tensor geometry}, 2026,
+\openfile{preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L619-L634}{spectral compactness and comparison}.
+\bibitem{whet}
+Whetstone Math, \href{https://hexagonmath.org/2612.02354v2}{\emph{Stabilizer restrictions, operational postselection, and geometric obstructions in the asymptotic spectrum of tensors}}, Theorem B1, 2026.
+\bibitem{winters}
+Josh Winters, \href{https://hexagonmath.org/pdf/2612.04670v1\#page=4}{\emph{A strict pentagon inequality in CAT(0) spaces}}, Appendix A, 2026.
+\end{thebibliography}
+\end{document}

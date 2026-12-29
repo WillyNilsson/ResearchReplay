@@ -1,6 +1,6 @@
 # Mathematical manuscripts and reproducible checks
 
-**[GLn-inspired mathematics](gln-research/)** · [Three versions of the crossing problem](gln-research/crossing/Comparison.pdf)
+**[GLn-inspired mathematics](gln-research/)** · [Four-site inequality](gln-research/crossing/SharpCrossing.pdf) · [Five-site networks](gln-research/applications/five-point/) · [Hodge estimates and arithmetic](gln-research/hodge/)
 
 **[Quantum information · seven research drafts and checks](quantum-information/)** · [Binary tests and quantum evolution](quantum-information/binary.pdf) · [Entanglement and channel order](quantum-information/order.pdf)
 

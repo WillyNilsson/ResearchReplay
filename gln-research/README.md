@@ -4,12 +4,14 @@ Willy Nilsson with substantial AI assistance from ChatGPT and Codex · Started 2
 
 This directory records research prompted by the [anonymous GLn release](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474). The notes distinguish results already in the sources, proposed consequences and open problems. Independent review is welcome. These are working manuscripts, with no claim of priority. Dated commits preserve earlier versions and corrections.
 
-## Research notes
+## Reading guide
 
-**[Three versions of the crossing problem](crossing/)** · [Read the paper](crossing/Comparison.pdf)
+| Draft | Proposed result | Scope |
+|---|---|---|
+| [A sharp four-site inequality](crossing/SharpCrossing.pdf) · [Proof status](crossing/) | A bound in terms of the cost of copying one label determines the crossing exponent $\sqrt2-1$. | Eleven scalar deductions in Lean. The projection and variance arguments are written proofs. |
+| [Three versions of the crossing problem](crossing/Comparison.pdf) | The three definitions give one limiting growth rate. The equal extra width required to eliminate exponential growth is about 12.132% per edge. | The first paper poses the problem addressed by the sharp four-site inequality. Twelve Lean lemmas. |
+| [Sharp five-point inequalities](applications/five-point/) | A sharp stability estimate, a nonpolyhedral region of feasible rates, and examples requiring linearly many spectral points in an optimal certificate. | The basic bound follows from earlier work by Winters. The network statements use external spectral geometry. |
+| [Nef descent and enlargement](hodge/) | Higher-degree estimates and a proposed sharp constant for a quartic estimate. | Written proofs addressing two questions in Zeng's paper. |
+| [Frobenius semisimplicity by double covers](hodge/semisimplicity/) | Transfer to a restricted test over number fields. | The semisimplicity conclusion is conditional. See Hypothesis 8 in that draft. |
 
-Two long messages must get to opposite corners of a square. How many small networks along the edges can do the job? The draft compares three rules for approximation and proposes a sharp criterion for avoiding exponentially many networks when the wire budgets can vary. The precise cost with no extra capacity is open in this version.
-
-## Evidence
-
-Each project describes its mathematical inputs and the scope of any formal proof or computation. In particular, the twelve Lean lemmas in the first note cover arithmetic and scalar inequalities. The spectral and asymptotic arguments are written proofs. These projects do not claim independent verification of the full GLn library or of its classical interpretations.
+The four-site and five-site projects grew out of the geometry of the crossing obstruction. The Hodge and arithmetic notes explore a separate part of the GLn release. Each project lists its mathematical inputs. No work here claims independent verification of the full library or all its classical interpretations.

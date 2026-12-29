@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{blueink}{HTML}{075D65}
+\hypersetup{colorlinks=true,urlcolor=blueink,citecolor=blueink,linkcolor=blueink,
+pdfauthor={Willy Nilsson with substantial AI assistance},pdftitle={A sharp four-site inequality for spectral spaces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CAT}{\operatorname{CAT}(0)}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\atg}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries A sharp four-site inequality for spectral spaces}
+\author{Willy Nilsson\\[-1pt]\small Research draft with substantial AI assistance from ChatGPT and Codex}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a sharp bound on the excess of twice the quadratic mean of two diagonal lengths over both competing side sums in the wire metric of a tensor spectral point. The bound uses the cost of a shared binary label. We first prove a projection inequality for points lying in separate Euclidean slabs over a common flat. We apply it in a metric blow-up of a varying barycenter. The resulting bound on the Hessian of the variance, combined with a polynomial barrier on a square, gives the constant $\sqrt2-1$. A related estimate controls the sum of the squared diagonals using only spectral geometry. The argument uses existing spectral geometry and the asymptotic rank bound for $K_4$. This is a written proof for independent checking.
+\end{abstract}
+
+\section{Statement and inputs}
+
+In a spectral space write $\delta(S)$ for the price of a shared binary label at the finite nonempty set $S$, and $\dd(y,z)=\delta(\{y,z\})$ for the wire metric. Points at distance zero are identified. For a quadruple $z_0,z_1,z_2,z_3$ let
+\begin{align*}
+(a,b,c,d)&=(\dd_{01},\dd_{12},\dd_{23},\dd_{30}),&
+(p,q)&=(\dd_{02},\dd_{13}),\\
+h&=a+c,&v&=b+d,\\
+x&=p+q,&D&=\delta(\{z_0,z_1,z_2,z_3\}).
+\end{align*}
+In particular $D$ is the cost of copying one label to all four sites, whereas $p+q$ is the cost of two independent labels.
+
+\begin{theorem}\label{th:main}
+Put $m=\max(h,v)$ and $P=p^2+q^2$. For every such quadruple,
+\begin{align}
+  P&\le m^2-\tfrac8{11}D(m-D)_+, \label{eq:quadratic}\\
+  p+q&\le\sqrt{2P}\le m+(\sqrt2-1)D. \label{eq:sharp}
+\end{align}
+A Euclidean square gives equality throughout. Here $r_+=\max(r,0)$. The coefficient $8/11$ in \eqref{eq:quadratic} is sufficient here. We make no claim of optimality for that coefficient.
+\end{theorem}
+
+For an ordinary spectral point on four parties, the price is the base-two logarithm of its value on the tensor in question. Then $D=1$. The same bound applies to modular spectral points, which are ordinary spectral points satisfying an additional monotonicity condition. We will rescale all distances and prices by a common positive factor. Such rescaling changes $D$ too.
+
+We use the following inputs. The links specify theorem statements in the pinned source of \cite{ATG}.
+\begin{itemize}
+\item The \atg{633-L682}{spectral space and transport laws} give $\delta(\{z\})=0$, monotonicity under inclusion, the diameter lower bound, and
+\[
+  \big|\delta(\{y_i\})-\delta(\{y_i'\})\big|
+       \le\sum_i\dd(y_i,y_i').
+\]
+Duplicates do not change the price. All formulas for finite lists use this convention.
+\item The \atg{693-L725}{joint convexity and spectral geometry results} permit passage to a complete geodesic $\CAT$ extension. Positive rescaling and pointed metric ultralimits preserve spectral structure, with prices obtained by taking the same limits. If each point of a list moves along a geodesic at constant speed, $\delta$ is convex in the common time. For $0\le r\le1$ let $[y,z]_r$ be the point at fraction $r$ on the geodesic from $y$ to $z$. We use the squared-distance inequality
+\begin{equation}\label{eq:cn}
+  \dd(w,[y,z]_r)^2 \le (1-r)\dd(w,y)^2+r\dd(w,z)^2-r(1-r)\dd(y,z)^2
+\end{equation}
+and the convexity of distance between two geodesics. Both follow from Euclidean triangle comparison, the latter by inserting an intermediate geodesic sharing one endpoint with each.
+\item The \atg{750-L769}{readable-label copying bound} applied to a diagonal gives, for $\varnothing\ne A\subseteq B$,
+\begin{equation}\label{eq:copy}
+ \delta(B\cup\{z\})-\delta(B)\le
+ \delta(A\cup\{z\})-\delta(A).
+\end{equation}
+Adding points of the geodesic convex hull costs zero, by convexity in the new point and monotonicity.
+\item The \atg{819-L842}{flat diagonal law} gives, on any convex Euclidean region embedded isometrically in the spectral space,
+\begin{equation}\label{eq:width}
+  \delta(S)=W(S):=\sqrt{2\pi}\,\E\max_{u\in S}\ip{G}{u},
+\end{equation}
+where $G$ is a standard Gaussian vector in the ambient Euclidean space.
+\item Khoruzhii's \href{https://lemmata.iol.berlin/tensor-rank}{complete-graph theorem} \cite{K} gives asymptotic rank $16$ for the product of all six binary wires on four parties. Consequently
+\begin{equation}\label{eq:k4}
+   x+h+v\le 4D.
+\end{equation}
+Indeed, for a spectral point $\varphi$, $\varphi(T)^n\le\operatorname{rank}(T^{\otimes n})$ for each $n$. Take $n$th roots, pass to the limit, take logarithms, and multiply by the price scale $D$. Grouping coincident sites preserves the upper bound. When $D=0$ all distances vanish.
+\end{itemize}
+
+\section{Projection from different Euclidean slabs}
+
+The next lemma is useful when the ambient space branches. It suffices to have separate slabs. Their union need not be Euclidean.
+
+\begin{lemma}\label{lem:projection}
+Let $V$ be a finite-dimensional Euclidean flat in a spectral space, and let $Y_i$ be finitely many points. Suppose for each $i$ there is an isometric embedding of the Euclidean slab $V\times[0,r_i]$ agreeing with $V$ at height zero and taking $(u_i,r_i)$ to $Y_i$. Then
+\[
+  \delta(\{Y_i\})\ \ge\ W(\{u_i\}).
+\]
+\end{lemma}
+
+\begin{proof}
+Reduce to distinct $u_i$ by keeping one representative of each and using monotonicity. Restrict the slabs to the affine span of the $u_i$. A singleton is immediate. Choose the origin in the relative interior of their convex hull. In slab $i$ let $Y_i(t)$ be the point $(tu_i,r_i)$ and set
+\[
+  f(t)=\delta(\{Y_i(t)\}),\quad W_0=W(\{u_i\}).
+\]
+By joint convexity $f$ is convex for $t\ge0$. Transport gives $|f(t)-tW_0|\le\sum_i r_i$. Thus $f(t)-tW_0$ is nonincreasing, since it is convex and bounded above on the half-line. It suffices to show
+\begin{equation}\label{eq:liminf}
+  \liminf_{t\to\infty}(f(t)-tW_0)\ge0.
+\end{equation}
+
+Fix $L>0$, $R>0$ and take $t>L$. Adjoin to $\{Y_i(t)\}$ the points $[Y_i(t),Y_j(t)]_{L/t}$ at no cost. In slab $i$ the points
+\[
+  A_i(t,L)=\{(tu_i+L(u_j-u_i),r_i):j\}
+\]
+are within $(L/t)(r_i+r_j)$ of the corresponding geodesic points. In fact the two paths start at $Y_i(t)$ and end over $tu_j$ in two slabs, so the endpoint distance is at most $r_i+r_j$. Transport, with copies of the old list retained, permits us to adjoin all $A_i(t,L)$ at total cost $O(L/t)$ for these fixed data.
+
+Next add the flat points $Z_i=((t+R)u_i,0)$ one by one. By \eqref{eq:copy} and \eqref{eq:width}, the cost of appending $Z_i$ is at most
+\[
+ I_i(L,R)=\sqrt{2\pi}\,\E\left(
+ R\ip{G}{u_i}-r_i g
+ - L\max_j \ip{G}{u_j-u_i}\right)_+ ,
+\]
+where $g$ is an independent standard scalar Gaussian. This uses the width increment inside slab $i$ alone, after translation. Since the flat points themselves cost $(t+R)W_0$,
+\[
+  (t+R)W_0\le f(t)+O(L/t)+\sum_i I_i(L,R).
+\]
+First send $t$ to infinity. Next send $L$ to infinity at fixed $R$. The maximum multiplying $L$ is nonnegative because $j=i$ is allowed. Dominated convergence applies with bound $R|\ip{G}{u_i}|+r_i|g|$. Only the event $E_i$ where $i$ maximizes $\ip{G}{u_j}$ contributes. Ties have probability zero. On $E_i$, $\ip{G}{u_i}>0$ almost surely by the choice of origin. Hence
+\[
+ \lim_{L\to\infty} I_i(L,R)
+ =\sqrt{2\pi}\,R\,\E\big[\mathbf 1_{E_i}\ip{G}{u_i}\big]+o(1)
+ \quad\text{as }R\to\infty .
+\]
+Indeed, after subtracting the linear term in the expectation, the integrand on $E_i$ tends to $-r_i g$, is bounded in absolute value by $r_i|g|$, and has limiting expectation zero by independence. Summation gives $R W_0+o(1)$ and proves \eqref{eq:liminf}.
+\end{proof}
+
+\begin{lemma}\label{lem:slab}
+Let a complete $\CAT$ space contain a Euclidean flat $V$ and a point $Y$ with
+\[
+  \dd(Y,w)^2=r^2+\norm{u-w}^2\qquad (w\in V)
+\]
+for $u\in V$, $r\ge0$. There is an isometric embedding of the slab in Lemma~\ref{lem:projection} taking $(u,r)$ to $Y$.
+\end{lemma}
+
+\begin{proof}
+The case $r=0$ is immediate. In the Euclidean model with $Y$ at $(u,r)$, each point of height strictly between $0$ and $r$ lies on a unique segment from $Y$ to some $w\in V$. Map it to the same fraction of the actual segment. For such a point $Z$, comparison gives the Euclidean upper bound on its distance to any $v\in V$. Apply this bound also to $2w-v$. Their two squared upper bounds sum to $2\dd(Z,w)^2+2\norm{v-w}^2$, which is a lower bound for the sum by \eqref{eq:cn}. Thus every distance to the base is exact.
+
+For two such points, comparison in the triangle with apex $Y$ gives the Euclidean upper bound. The reverse bound follows by taking differences of distances to points in $V$. If the heights differ, the extended line through the two model points meets $V$ beyond one of them. At that base point the absolute difference is the model distance. For equal heights, take base points tending to infinity along the direction of their horizontal difference. Equality of the two model points poses no problem. Complete the slab by continuity.
+\end{proof}
+
+\section{A differential estimate for the variance}
+
+On the open diamond $\Omega=\{(s,t):|s|+|t|<1\}$ set
+\[
+ \pi(s,t)=\tfrac14(1-s-t,1+s-t,1+s+t,1-s+t).
+\]
+Thus $\pi$ is a probability vector, also on the closed diamond. For $r=(s,t)$ define
+\[
+  E_r(y)=\sum_{i=0}^3 \pi_i(r)\dd(y,z_i)^2,\qquad
+  F(r)=\min_y E_r(y),\qquad b_r=\arg\min_y E_r(y).
+\]
+Here $b_r$ denotes a point and $b$ without a subscript remains the side length. By \eqref{eq:cn} the midpoints of a minimizing sequence force the sequence to be Cauchy. Completeness gives existence and the same inequality gives uniqueness. Applying \eqref{eq:cn} on a segment from $b_r$ to $y$, using minimality and then taking its parameter to zero, gives
+\begin{equation}\label{eq:var}
+ E_r(y)\ \ge\ F(r)+\dd(y,b_r)^2 .
+\end{equation}
+
+Write $f_i(r)=\dd(b_r,z_i)^2$. All these distances are bounded, by applying \eqref{eq:var} with one fixed $z_i$. Applying the same inequality in both orders to two barycenters gives
+\begin{equation}\label{eq:lip}
+ 2\dd(b_r,b_{r'})^2
+ \le \sum_i(\pi_i(r')-\pi_i(r))(f_i(r)-f_i(r')) .
+\end{equation}
+The right side is at most a constant times $\norm{r-r'}\dd(b_r,b_{r'})$, so the barycenter map and $f_i$ are Lipschitz. By testing each minimum at the other minimizer, $F(r')-F(r)$ is bounded above and below by the expressions $\sum_i(\pi_i(r')-\pi_i(r))f_i(w)$ for $w=r,r'$, respectively. Thus $F$ has Lipschitz gradient in $\Omega$, with
+\[
+ F_j(r)=\sum_i \partial_j\pi_i\, f_i(r),\qquad j=s,t .
+\]
+
+\begin{proposition}\label{prop:trace}
+At almost every point of $\Omega$,
+\begin{align}
+ 0\le \sqrt{-2F_{ss}}&\le h/2, &
+ 0\le \sqrt{-2F_{tt}}&\le v/2, \nonumber\\
+ \sqrt{-2F_{ss}}+\sqrt{-2F_{tt}}&\le D . \label{eq:trace}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Fix a point $r$ of differentiability of all $f_i$ and of metric differentiability of $b$. Such points have full measure by Rademacher's theorem and Kirchheim's metric differentiation theorem \cite[Theorem~2]{Kir}. The latter gives a seminorm $N$ with
+\begin{equation}\label{eq:md}
+ \lim_{\epsilon\downarrow0}\epsilon^{-1}
+ \dd(b_{r+\epsilon w},b_{r+\epsilon w'})=N(w-w')
+ \qquad(w,w'\in\R^2).
+\end{equation}
+A direct justification of this form is given below.
+
+\smallskip\noindent\emph{The blow-up.}
+Take a pointed metric ultralimit at $b_r$ with distances and prices multiplied by $\epsilon^{-1}$ along $\epsilon=1/n\to0$. We use any nonprincipal ultrafilter. Each family whose scaled distance from the base is bounded defines a point. Pair distances and prices on finite lists are the corresponding ultralimits. Passing to the complete geodesic spectral extension if needed leaves these values unchanged. For fixed $w$, a representative $b_{r+\epsilon w}$ only needs to be defined for all sufficiently large $n$. We can use the basepoint for earlier terms. By \eqref{eq:md} the points $b_{r+\epsilon w}$ define an isometric copy of $V=\R^2/\ker N$. This normed space is Euclidean. Indeed, the midpoint inequality on a normed vector space implies the parallelogram law by applying it first to $u,v$ and then to $u+v,u-v$, and polarization gives an inner product. Denote the image of $w$ in $V$ by $\bar w$.
+
+In the same blow-up let $Y_i$ be represented by $[b_r,z_i]_\epsilon$. Joint convexity from the collapsed list gives $\delta(\{Y_i\})\le D$, and geodesic comparison gives $\dd(Y_i,Y_j)\le\dd(z_i,z_j)$. Write $L_i$ for the derivative of $f_i$ at $r$. Apply \eqref{eq:cn} to $[b_r,z_i]_\epsilon$ with test point $b_{r+\epsilon w}$. After dividing by $\epsilon^2$ the upper bound is
+\[
+ (1-\epsilon)\frac{\dd(b_r,b_{r+\epsilon w})^2}{\epsilon^2}
+ +\frac{f_i(r+\epsilon w)-f_i(r)}{\epsilon}+ f_i(r).
+\]
+Consequently $\dd(Y_i,\bar w)^2\le\norm{\bar w}^2+L_i(w)+f_i(r)$. Taking $w$ and $-w$ in the kernel shows $L_i$ vanishes there. For arbitrary $w$ the two upper bounds at opposite points sum to the lower bound given by the midpoint inequality at the origin. Both are therefore equalities. There is a vector $u_i\in V$ with
+\[
+ L_i(w)=-2\ip{u_i}{\bar w},\qquad
+ \dd(Y_i,\bar w)^2=\norm{\bar w-u_i}^2+ f_i(r)-\norm{u_i}^2 .
+\]
+The final difference is nonnegative by setting $\bar w=u_i$. Lemmas~\ref{lem:slab} and~\ref{lem:projection} now give $W(\{u_i\})\le D$. Moreover $\norm{u_i-u_j}\le\dd(Y_i,Y_j)$ by taking differences of distances to base points tending to infinity in the direction $u_i-u_j$.
+
+\smallskip\noindent\emph{Two directional bounds.}
+Put $U_j=\sum_i\partial_j\pi_i\,u_i$ for $j=s,t$, and let $e_j$ be the corresponding coordinate unit vector. By differentiating $F_j$ and using \eqref{eq:lip} with $r'=r+\epsilon e_j$,
+\[
+   2\norm{\bar e_j}^2\le -F_{jj}
+      =2\ip{U_j}{\bar e_j}\le 2\norm{U_j}\norm{\bar e_j}.
+\]
+Thus $\sqrt{-2F_{jj}}\le 2\norm{U_j}$. The formulas
+\[
+ 4U_s=-u_0+u_1+u_2-u_3,\qquad
+ 4U_t=-u_0-u_1+u_2+u_3
+\]
+give $2\norm{U_s}\le h/2$ and $2\norm{U_t}\le v/2$. To bound their sum, average the list $(u_i)$ with $(-u_{i+2})$ with indices read modulo four. Its width cannot increase since \eqref{eq:width} is convex in the list and invariant under reflection and permutation. The averaged list is $\{-U_s-U_t,U_s-U_t,U_s+U_t,-U_s+U_t\}$. Its width is
+\[
+ \sqrt{2\pi}\,\E\big(|\ip{G}{U_s}|+|\ip{G}{U_t}|\big)
+    =2\norm{U_s}+2\norm{U_t}.
+\]
+This proves \eqref{eq:trace}, including degenerate quotient dimensions.
+\end{proof}
+
+\paragraph{Justification of \eqref{eq:md}.}
+For completeness, choose a countable dense subset of the image of $b$ and let $g_\ell$ be the distances from $b$ to these points. Their Lipschitz constants are uniformly bounded. At common differentiability points put $N_r(w)=\sup_\ell|Dg_\ell(r)w|$. Choose $r$ also a Lebesgue point of $N_\cdot(w)$ for each rational vector $w$, extending the functions by zero on the null exceptional set. Differences of the scalar functions give the lower bound in \eqref{eq:md}.
+
+For rational $w,w'$ and fixed $\alpha>0$, translate the straight segment from $r+\epsilon w$ to $r+\epsilon w'$ by a vector uniformly distributed in the disk of radius $\alpha\epsilon$. For almost every translation, differentiation of all $g_\ell$ holds at almost every segment parameter by Fubini. The distance between the translated endpoint images is therefore bounded by the integral of $\epsilon N_{\cdot}(w'-w)$ over the unit parameter interval, by taking the supremum of the scalar differences. Its expectation is at most $\epsilon(N_r(w'-w)+o(1))$. Indeed each translated point is uniform on a disk contained in a disk about $r$ of radius $(\max(\norm w,\norm{w'})+\alpha)\epsilon$, with a fixed area ratio. The two endpoint corrections cost at most $2\operatorname{Lip}(b)\alpha\epsilon$. First send $\epsilon$ and then $\alpha$ to zero. Lipschitz continuity extends the conclusion from rational pairs to all pairs.
+
+
+\section{The four-site inequality}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If $m=0$ the points coincide. Otherwise multiply all distances and prices by $2/m$, and keep the same notation. Thus
+\begin{equation}\label{eq:assume}
+ \max(h,v)=2,\qquad S=a^2+b^2+c^2+d^2,\qquad \kappa=\sqrt2-1 .
+\end{equation}
+We need two elementary consequences of \eqref{eq:cn},
+\begin{equation}\label{eq:res}
+ P\le a^2+c^2+2bd,\qquad P\le b^2+d^2+2ac .
+\end{equation}
+Indeed, applying the midpoint inequality on one diagonal with the other two vertices as test points gives $P\le S$ by the triangle inequality and $(u+v)^2\le2u^2+2v^2$. Subdivide $z_1z_2$ and $z_0z_3$ into $j,k$ equal pieces respectively. For each pair of pieces take the two cross distances joining opposite ends as diagonals of a quadrilateral, subtract the squared cross distances joining corresponding ends, and use the preceding bound. Summing telescopes to
+\[
+   P-a^2-c^2\le kb^2/j+jd^2/k .
+\]
+Minimizing over positive rational $j/k$ gives the first inequality, with limits when a length is zero. Relabel to obtain the second. In particular
+\begin{equation}\label{eq:sum}
+  x^2\le 2P\le h^2+v^2\le8,\qquad
+  |b^2+d^2-a^2-c^2|\le4-P .
+\end{equation}
+
+Since some side is at least one, $D\ge1$. If $D\ge 2$ both claims already follow from \eqref{eq:sum}. We may therefore take $1\le D<2$.
+
+\smallskip\noindent\emph{The trace bound.}
+By \eqref{eq:trace}, the numbers $\sqrt{-2F_{ss}}$ and $\sqrt{-2F_{tt}}$ are in $[0,1]$ with sum at most $D$. Their sum of squares is at most $1+(D-1)^2$. Thus
+\[
+  -\Delta F\le C:=\frac{1+(D-1)^2}{2}\quad\text{a.e. in }\Omega,
+  \qquad \Delta=\partial_s^2+\partial_t^2 .
+\]
+Set $Q=P/4-C$. If $Q\le0$, then $4-P\ge4(1-C)=2D(2-D)$, stronger than \eqref{eq:quadratic}. To prove \eqref{eq:quadratic} it remains to consider $Q>0$.
+
+\smallskip\noindent\emph{The variance gap.}
+Define
+\[
+   U(s,t)=\sum_{0\le i<j\le3}\pi_i\pi_j\dd_{ij}^2,\qquad H=U-F.
+\]
+Averaging \eqref{eq:var} over $y=z_j$ with probabilities $\pi_j$ gives $2U\ge2F$. Thus $H\ge0$ on the closed diamond. Since $\nabla\pi_i\cdot\nabla\pi_j$ is zero for adjacent vertices and $-1/8$ for opposite vertices, $-\Delta U=P/4$. We obtain $-\Delta H\ge Q$. This holds in the weak sense too, since $F$ has Lipschitz gradient.
+
+Put $\xi=s+t$, $\eta=s-t$, so the closed diamond becomes $[-1,1]^2$ and $\Delta=2(\partial_\xi^2+\partial_\eta^2)$. Use the polynomial
+\[
+ R=(1-\xi^2)(1-\eta^2)
+       \left(\frac47+\frac{\xi^2+\eta^2}{14}\right).
+\]
+It vanishes on the boundary and
+\[
+ \Delta R=-4+\frac{2}{7}(\xi^2+\eta^2)^2+
+                 \frac{20}{7}\xi^2\eta^2\ \ge-4 .
+\]
+The weak minimum principle yields
+\begin{equation}\label{eq:barrier}
+ H\ge QR/4\ge (Q/7)(1-\xi^2-\eta^2).
+\end{equation}
+Indeed $H-QR/4$ is nonnegative on the boundary and has nonpositive Laplacian. Testing its negative Laplacian against the negative part gives vanishing gradient for that negative part, which is zero on the boundary.
+
+\smallskip\noindent\emph{Removal of side asymmetries.}
+The opposite pairs each have total probability $1/2$. Minimizing their two contributions separately, using the elementary weighted two-point variance on a segment, yields
+\[
+ F\ge\big[p^2(1-\xi^2)+q^2(1-\eta^2)\big]/8 .
+\]
+Write $L_1=b^2+c^2-a^2-d^2$, $L_2=a^2+b^2-c^2-d^2$, and $M=b^2+d^2-a^2-c^2$. With the chosen coordinates the four probabilities are $(1-\xi,1+\eta,1+\xi,1-\eta)/4$. Expanding $U$, subtracting the preceding bound, and applying \eqref{eq:barrier} gives
+\begin{align}
+  \frac{16Q}{7}(1-\xi^2-\eta^2)
+  &\le 16H \nonumber\\
+  &\le S-P+L_1\xi+L_2\eta+M\xi\eta+p^2\xi^2+q^2\eta^2 .
+  \label{eq:poly}
+\end{align}
+Since $p,q\le D$ and $|M|\le4-P$, the quadratic part after moving the negative terms on the left to the right is bounded above by
+\[
+ \left(D^2+\frac{4-P}{2}+\frac{16Q}{7}\right)(\xi^2+\eta^2)
+ \le 4(\xi^2+\eta^2).
+\]
+The last inequality follows from the identity
+\[
+ 4-D^2-\frac{4-P}{2}-\frac{16Q}{7}
+    =(2-D)(2-D/7)+\frac{4-P}{14}.
+\]
+
+Each of $|L_1|,|L_2|$ is at most $8$ since each side is at most $2$. Evaluate \eqref{eq:poly} at $\xi=-L_1/8,\eta=-L_2/8$. The result is
+\[
+   16Q/7\le S-P-\frac{L_1^2+L_2^2}{16}\le4-P .
+\]
+For the last inequality use $L_1^2+L_2^2=2h^2(a-c)^2+2v^2(b-d)^2$ and
+\[
+  a^2+c^2-\frac{h^2(a-c)^2}{8}
+    =\frac{h^2}{2}+\frac{(4-h^2)(a-c)^2}{8}\le 2
+\]
+since $|a-c|\le h\le2$. The vertical pair has the same bound. Substitution of $Q=P/4-C$ now gives
+\[
+   \frac{D(2-D)}{2}=1-C\le \frac{11}{16}(4-P).
+\]
+This proves \eqref{eq:quadratic} at scale $m=2$, and homogeneity gives its general form. The complete-graph input \eqref{eq:k4} has not been used for this bound.
+
+\smallskip\noindent\emph{The sharp linear estimate.}
+Still with $m=2$, assume for contradiction that $\sqrt{2P}>2+\kappa D$. Since $2D\ge\sqrt{2P}$ and $\kappa>2/5$, this requires $D>5/4$. We first show
+\begin{equation}\label{eq:range}
+    D>25/16>22/(16-11\kappa^2).
+\end{equation}
+For $5/4<D\le25/16$, put $r=2+(2/5)D$. On this interval
+\begin{align*}
+ r^2-4-\left(7/10+(16/25)D\right)^2
+    &=(D-5/4)(49/125-(156/625)D)\ge0,\\
+ r^2/2-D^2-1&=1+(4/5)D-(23/25)D^2\ge1/256.
+\end{align*}
+The second quadratic decreases to its value at $25/16$. By \eqref{eq:sum}, $2P>r^2$ gives $\min(h,v)>7/10+(16/25)D$. Also $x\ge\sqrt P>D$, and $(D-p)(D-q)\ge0$ gives $P\le D^2+(x-D)^2$. Hence $x>D+1$. The complete-graph bound \eqref{eq:k4} forces
+\[
+  4D\ge x+h+v >D+1+2+7/10+(16/25)D,
+\]
+giving $D>185/118>25/16$, a contradiction. This proves the first inequality in \eqref{eq:range}, and the second follows from $\sqrt2>707/500$.
+
+Now $2P>(2+\kappa D)^2$ gives
+\[
+  4-P < 2(2-D)\bigg(\kappa+\frac{\kappa^2(D+2)}4\bigg)
+       <\frac8{11}D(2-D).
+\]
+Indeed the last comparison reduces to $D(16-11\kappa^2)>22$ using $2\kappa+\kappa^2=1$. This contradicts \eqref{eq:quadratic}. Cauchy--Schwarz gives the remaining assertion $p+q\le\sqrt{2P}$.
+
+Finally, on a Euclidean square of side $l$ the width is $2l$ by \eqref{eq:width}, while $p=q=\sqrt2\,l$ and $h=v=2l$. This proves sharpness.
+\end{proof}
+
+\section{Weighted crossing rates}
+
+Here normalize $D=1$. We allow different supplies on the two pairs of sides and on the two diagonals. The following formula concerns a range of the weights including unit flexible supply with arbitrary additional allowances.
+
+\begin{corollary}\label{cor:weighted}
+Let $A,B,s,\alpha,\beta\ge0$, $R=\sqrt{A^2+B^2}$ and $s+\min(\alpha,\beta)\ge R/\sqrt2$. Then over ordinary rational four-party spectral points, and also over their modular subset, the maximum of
+\[
+  [Ap+Bq-s\max(h,v)-\alpha h-\beta v]_+
+\]
+is $[R-s-\alpha-\beta]_+$.
+\end{corollary}
+
+\begin{proof}
+Write $n=\min(h,v)$. If $n\ge1$, \eqref{eq:sharp} gives
+\[
+ Ap+Bq\le R\sqrt P\le R+(R/\sqrt2)(m-1).
+\]
+The supply cost is at least $s+\alpha+\beta+(s+\min(\alpha,\beta))(m-1)$, proving the upper bound in this case.
+
+For $n\le1$, we use
+\[
+  Ap+Bq\le\tfrac12(A+B)(m-n)+Rn .
+\]
+Indeed $|p-q|\le n$ by the triangle inequality. If $t=(p+q-m+n)_+$ then $t^2+(p-q)^2\le2n^2$. This is immediate when $t\le n$, and otherwise follows by subtracting $(m-n)^2+2t(m-n)$ from $(p+q)^2+(p-q)^2\le m^2+n^2$, which is \eqref{eq:sum} before the last upper bound and at arbitrary scale. Cauchy--Schwarz applied to $(A+B,A-B)$ and $(t,p-q)$ gives the displayed estimate. After subtracting the supply cost the result is at most
+\[
+ (R-s-\alpha-\beta)n+\big((A+B)/2-s-\min(\alpha,\beta)\big)(m-n).
+\]
+The second term is nonpositive by hypothesis, giving the desired bound.
+
+For $R>0$ a Euclidean rhombus of side $1/2$ with diagonals $A/R,B/R$ gives the matching lower bound. Degenerate cases follow by a limit, with attainment by compactness, or by coinciding sites. Its width is one by \eqref{eq:width}, and such configurations are available by the \atg{1279-L1283}{modular flat existence theorem}. The case $R=0$ is immediate.
+\end{proof}
+
+\begin{corollary}
+For ordinary rational four-party spectral points with $D=1$, and also for their modular subset, the maximum of
+\[
+  [x-\max(h,v)-\lambda(x+h+v)]_+
+\]
+at $\lambda\ge0$ is
+\[
+  \big[\sqrt2-1-(2+\sqrt2)\lambda\big]_+ .
+\]
+\end{corollary}
+
+\begin{proof}
+Put $m=\max(h,v)$, $n=\min(h,v)$, $\tau=(3\sqrt2-4)/2$. By \eqref{eq:sum},
+$x\le\sqrt{m^2+n^2}\le m+(\sqrt2-1)n$, the second inequality following by squaring and using $n\le m$. Hence $x-m\le\tau(x+h+v)$, using $(1-\tau)(\sqrt2-1)=2\tau$. Each positive-part expression is convex in $\lambda$, bounded at zero by Theorem~\ref{th:main} and zero at and beyond $\tau$. The chord between these two endpoints gives the desired upper bound. A square of side $1/2$ gives the matching lower bound simultaneously for every $\lambda$, by \eqref{eq:width} and the \atg{1279-L1283}{modular flat existence theorem}.
+\end{proof}
+
+In particular the intersection with the line of slope one through zero is at $(\sqrt2-1)/(3+\sqrt2)$. See \href{https://github.com/WillyNilsson/ResearchReplay/blob/de23dbec8294e5378d383097345c862030e49967/gln-research/crossing/Comparison.pdf}{\emph{Three versions of the crossing problem}}, pp.~5--13, for the spectral-to-network comparisons and the definition of the moving count budget. This equality of rates alone makes no assertion about attainment at a critical finite-width budget or about functionals lacking the spectral sum law.
+
+\paragraph{Proof status.} The companion \texttt{SharpScalar.lean} checks the scalar trace bound, quadratic estimate from the barrier inequality, and final comparison after normalization. The projection, differentiability, spectral inputs and minimum principle are written arguments. The ordinary matching inequality $x^2\le h^2+v^2$ is already in \href{https://aixiv.online/pdf/2612.06590\#page=17}{Houlberg, Corollary 6.3}. Our question concerns the additional normalization by $D$. This is a draft for review without a priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026.
+\atg{583-L725}{Spectral points and distances}, \atg{729-L887}{copying and mean width}, and \atg{1279-L1283}{modular flats}. Pinned source revision \texttt{0364b3e0}.
+\bibitem{K} K.~Khoruzhii, \href{https://lemmata.iol.berlin/tensor-rank}{\emph{A square-root bound for asymptotic tensor rank}}, Theorem~3, complete-graph tensors.
+\bibitem{Kir} B.~Kirchheim, \href{https://ora.ox.ac.uk/objects/uuid%3A4544dca1-ddb0-489b-a84c-b573c8802096}{\emph{Rectifiable metric spaces. Local structure and regularity of the Hausdorff measure}}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{121} (1994), 113--123, Theorem~2.
+\end{thebibliography}
+\end{document}
