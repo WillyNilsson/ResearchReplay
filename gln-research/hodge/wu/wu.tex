@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={De Rham Wu classes and Frobenius square classes},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} De Rham Wu classes and Frobenius}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 29 DECEMBER 2026}
+\linesep
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cris}{\mathrm{cris}}
+\newcommand{\syn}{\mathrm{syn}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\Sq}{\mathrm{Sq}}
+\newcommand{\cP}{\mathcal P}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} De Rham Wu classes\\[2pt] and Frobenius square classes\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+For a smooth proper variety over a field of characteristic two we give a Chern polynomial computing the square of every middle de Rham class under the trace. We deduce the characteristic-two extension suggested by Elsenhans and Jahnel of their square restriction at $-1$. We also compute the valuation parities of the spinor norm and of the discriminant of the entire generalized negative eigenspace. A second argument shows that the parity of the abstract Hodge exponent is determined by Betti numbers and coherent Euler characteristics, even in the presence of crystalline torsion. We work with the two arrows of the syntomic equalizer, using the arithmetic duality and Steenrod results of Carmeli and Feng. A final section extends the calculation of the adjoint of cup power to odd primes.
+\end{abstract}
+
+\section{Main results}
+
+For a vector bundle $E$ with formal Chern roots $z_i$ of Chern degree one, put
+\[
+  \V_2(E)=\prod_i(1+z_i+z_i^2+z_i^4+z_i^8+\cdots).
+\]
+Write $[\,\cdot\,]_j$ for the part of Chern degree $j$, hence cohomological degree $2j$. Each homogeneous piece is a symmetric integral polynomial, expressed in the Chern classes before evaluation. Write $\int_X$ for the relevant trace.
+
+\begin{theorem}[De Rham Wu class]\label{wu}
+Let $X$ be smooth proper of pure dimension $n$ over any field $k$ of characteristic two. For every $x\in H^n_{\dR}(X/k)$,
+\[
+  \int_X x^2=
+  \begin{cases}
+     \displaystyle\left(\int_X x\,[\V_2(T_X)]_{m}\right)^2 & n=2m,\\
+     0 & n\text{ odd}.
+  \end{cases}
+\]
+For perfect $k$ and $n=2m$, the integral crystalline class $w=[\V_2(T_X)]_m$ satisfies $Fw=2^m w$ for absolute Frobenius $F$. Its image in the free quotient of middle crystalline cohomology satisfies
+\begin{equation}\label{char}
+                B(w,y)^2\equiv B(y,y)\pmod {2W(k)}
+\end{equation}
+for the crystalline intersection form $B$ and every $y$ in that lattice.
+\end{theorem}
+
+For surfaces the class is $c_1$, for fourfolds it is $c_1^2+c_2$ modulo two. The square outside the integral is essential over a general field. The first statement also treats classes whose Bockstein in integral crystalline cohomology is nonzero. We will give a version for pairings against Chern polynomials in all degrees.
+
+Now take $n=2m$, $k=\F_q$ and $q=p^f$, for any prime $p$. Set $W=W(k)$, $K=W[1/p]$ and let $\varphi$ be Witt Frobenius. Put
+\[
+ H=H^n_{\cris}(X/W)_{\free},\qquad \sigma=p^{-m}F,\qquad
+ g_p=\sigma^f,\qquad
+ a(X)=\length_W((H+\sigma H)/H).
+\]
+A subscript $\free$ denotes quotient by torsion. This is the exponent of \cite[Definition 1.7 and Lemma 2.15]{EJ}, the sum of $(m-j)$ times the multiplicity of the elementary divisor $p^j$ of $F$ for $j<m$. For $\ell\ne p$ let $g_\ell$ be geometric Frobenius on $H^n_{\et}(X_{\bar k},\Q_\ell(m))$. The common polynomial and its degree are
+\[
+             \Phi(T)=\det(T-g_\ell),\qquad b=b_n=\deg\Phi .
+\]
+We include $\ell=p$ using the $K$-linear iterate. All these spaces have symmetric intersection forms $B_\ell$. The spinor norm $\theta_\ell$ sends reflection in $v$ to the square class of $B_\ell(v,v)$. Normalize $v_\ell(\ell)=1$.
+
+\begin{theorem}[Frobenius]\label{square}
+For $X$ smooth proper of pure dimension $2m$ over $\F_q$,
+\begin{equation}\label{ej}
+                  (-2)^b q^{a(X)}\Phi(-1)\in\Q^2 .
+\end{equation}
+More precisely, put $\delta=(1-\det g_\ell)/2$. At every coefficient prime,
+\begin{equation}\label{spin}
+   v_\ell\theta_\ell(g_\ell)\equiv
+      {\bf1}_{\ell=2}\delta+{\bf1}_{\ell=p} f a(X)\pmod2 .
+\end{equation}
+Write $\Phi=(T+1)^u h$ with $h(-1)\ne0$ and let $B_{-,\ell}$ be the form on the full generalized $-1$ space. Then
+\begin{equation}\label{minus}
+ v_\ell\det B_{-,\ell}\equiv
+      {\bf1}_{\ell=2}b+{\bf1}_{\ell=p} f a(X)+v_\ell h(-1)\pmod2 .
+\end{equation}
+\end{theorem}
+
+Here $\Q^2$ includes zero. Elsenhans and Jahnel proved \eqref{ej} for odd $p$ and raised the characteristic-two extension in \cite[Theorem 1.9, Remarks 1.10(i) and 2.14]{EJ}. Formula \eqref{minus} retains information at a root. It gives valuation parities, leaving the local unit square classes unspecified. An ordinary eigenspace can have degenerate form. We use no semisimplicity assumption.
+
+\begin{theorem}[Parity of the exponent]\label{hodge}
+Let $X$ be smooth proper of pure dimension $n=2m$ over a perfect field of characteristic $p$. With $a(X)$ defined by the same lattice formula and $b_i$ the geometric Betti numbers, put
+\begin{align}
+  \chi_m&=\sum_{j<m}(-1)^j(m-j)\chi(X,\Omega^j_{X/k}),\nonumber\\
+  a_\chi&=\chi_m-\sum_{i<n}(-1)^i(m-i/2)b_i .\label{ach}
+\end{align}
+Then $a(X)\equiv a_\chi\bmod 2$. In particular this parity is constant on geometric fibers of a smooth proper family of fixed even relative dimension over a connected finite type $\F_p$-base.
+\end{theorem}
+
+This comparison holds over $W$, including for $f$ even. It does not require the Hodge to de Rham spectral sequence to degenerate. In Theorem~\ref{square} one can replace $a(X)$ by $a_\chi$ throughout. Even for a fourth power of an ordinary elliptic curve the integers differ. There $\chi_2=0$, the first four Betti numbers are $1,8,28,56$, and $a_\chi=10$, whereas $a(X)=2+16=18$ by exterior powers.
+
+\paragraph{Dependencies.}
+This is a proposed proof. We use the recent preprint \cite{CF} as a mathematical input, including its identification of operations, arithmetic Wu formula and finite-level alternation. We have not independently verified its foundations. Section~\ref{fallback} gives another route to the characteristic lift needed for Theorem~\ref{square}, using just duality and finite-level alternation from that theory. Theorem~\ref{hodge} uses a separate duality for a cone over $W$. None of the three results requires the odd-prime extension of the Wu calculation in the last section, or an arithmetic semisimplicity conjecture.
+
+\section{The boundary of the syntomic equalizer}\label{boundary}
+We give the details needed about products and operations. Until we spread out, take $X$ smooth proper geometrically connected of dimension $d$ over $k=\F_q$. In nonnegative weights let
+\[
+  C=R\Gamma_{\cris}(X/W),\qquad C_i=C,\qquad
+  N_i=\mathcal N^{\ge i} C,\qquad
+  S_i=R\Gamma_{\syn}(X,\Z_p(i)).
+\]
+Here $N_i$ denotes hypercohomology of the Nygaard filtration. Write
+\begin{equation}\label{equal}
+  S_\bullet=\operatorname{Eq}
+  \left(N_\bullet\ \substack{\xrightarrow{\ u\ }\\[-.6ex]\xrightarrow[\ v\ ]{}}
+  \ C_\bullet\right),
+  \qquad p^i v_i=F u_i .
+\end{equation}
+This is a homotopy equalizer of graded commutative algebras in the derived $\infty$-category of $p$-complete $\Z_p$-modules, with ordinary weight addition and no degree shifts. The arrows on $N_i$ are inclusion and divided Frobenius. The first is $W$-linear and the second is $\varphi$-semilinear.
+
+Here are precise models for \eqref{equal}. Use the absolute comparison over $\F_p$, then identify crystalline cohomology over $\Z_p$ with that over $W(k)$, using the formally étale lift of the finite field extension. This order avoids a scalar-linearity issue in the absolute comparison \cite[Theorem 4.6.1 and Warning 4.6.2]{BL}. On quasiregular semiperfect $\F_p$-algebras the endpoints are discrete, with the compatible trivialization of the twists of \cite[Example 7.4.4]{BL}. They are $A_{\cris}$ in each target weight, and
+\[
+       N_i=\{a\in A_{\cris}:F(a)\in p^i A_{\cris}\},
+       \quad u_i(a)=a,\quad v_i(a)=F(a)/p^i .
+\]
+These are two graded ring maps. Quasisyntomic descent gives the multiplicative diagram, by \cite[Propositions 5.3.6, 5.3.8, Construction 7.4.1 and Variant 7.4.12]{BL}. See also \cite[Definition 8.1, Lemmas 8.2--8.3, Proposition 8.4 and Corollary 8.21]{BMS} for the de Rham--Witt model, and \cite[\S\S2.1--2.2, 3.5.1]{CF} for the syntomic algebra used there. The generic-fiber terms disappear in characteristic $p$. Restriction to nonnegative weights leaves the operations between these weights unchanged.
+
+Since limits of algebras are created on the underlying objects, we have the exact triangles
+\begin{equation}\label{triangle}
+ S_i\xrightarrow{\rho} N_i\xrightarrow{u_i-v_i}C
+       \xrightarrow{\partial_i} S_i[1].
+\end{equation}
+Write $\iota_i=u_i\rho\simeq v_i\rho$. The specified homotopy on the equalizer makes \eqref{triangle} a triangle of graded $S_\bullet$-modules when taken in all weights. In particular multiplication by an even-degree $s$ in weight $j$ satisfies
+\begin{equation}\label{proj}
+          s\,\partial_i x=\partial_{i+j}((\iota_j s)x).
+\end{equation}
+For an odd degree use the sign of a shifted module. Throughout, reduction modulo $p^a$ is derived. It preserves the equalizer, since on underlying complexes it preserves finite limits. We use a bar for reduction modulo $p$.
+
+\begin{lemma}[Top trace]\label{top}
+Crystalline trace gives $H^{2d}C=W$ and $H^{>2d}C=0$. The top boundary induces
+\[
+    W/(1-\varphi)W \xrightarrow{\ \sim\ } H^{2d+1}S_d,
+    \qquad W/(1-\varphi)W\xrightarrow[\ \Tr\ ]{\ \sim\ }\Z_p .
+\]
+The same description holds after reduction modulo $p^a$. In particular the kernel of $\partial_d$ on $H^{2d}\bar C=k$ is the kernel of the field trace.
+\end{lemma}
+\begin{proof}
+Use integral crystalline Poincaré duality. There is no $p$-torsion in $H^1 C$ since constants surject onto $H^0_{\dR}(X/k)$. This also settles the possible torsion in top degree. The quotient $C/N_d$ has a filtration with pieces given by the conjugate truncations through $j<d$ of the de Rham complex, with scalar twists \cite[Lemma 8.2]{BMS}. Its cohomology vanishes above $2d-1$. Thus $H^{2d}u_d$ is onto and $H^{2d+1}N_d=0$. In degree $2d$ we have $\int_X v_d=\varphi\int_X u_d$, by the formula for $F$ and torsion-freeness of $W$. Apply \eqref{triangle}. The trace quotient is as asserted by the finite-field formula modulo $p$ and successive lifting, or the integral normal basis of an unramified extension. The vanishing just used and the absence of higher cohomology give the finite-level assertion too.
+\end{proof}
+
+We normalize the arithmetic trace by this lemma. Multiplication by a unit relative to a different generator has no effect on a perfect pairing, an adjoint identity with both sides scaled, or a vanishing in top degree.
+
+\begin{lemma}[Power and boundary]\label{edge}
+Let $\cP^i$ denote the syntomic reduced power, meaning $\Sq^{2i}_{\syn}$ when $p=2$. For every $x\in H^{2r}\bar C=H^{2r}_{\dR}(X/k)$,
+\begin{equation}\label{edgeeq}
+           \partial_{pr}(x^p)=\cP^r(\partial_r x)
+           \quad\text{in }H^{2pr+1}\bar S_{pr}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The $\mathrm E_\infty$ power $P_E^r$ of \cite[Definition 7.2.1, Remarks 7.2.3--4]{CF} is a natural transformation
+\[
+              U_i(A)\longrightarrow U_{pi}(A)[2r(p-1)]
+\]
+of functors to spectra, for $U_i$ the underlying spectrum in weight $i$ of a graded commutative $\F_p$-algebra $A$. This is the Tate-valued Frobenius construction. Both functors preserve finite limits. Apply the transformation to the diagram \eqref{equal} modulo $p$ and its limiting cone. The two cones of spectra are limiting. The induced map at their vertices is therefore the map of homotopy fibers of the two differences. Naturality of the boundary in spectra gives
+\[
+          P_E^r\,\partial_i=\partial_{pi}\,P_E^r .
+\]
+It is important here to use naturality on spectra. Naturality on cohomology groups alone would not give this assertion, and we do not need $\F_p$-module linearity of the spectral operation.
+
+On $x$ in weight $r$ the operation is cup power by \cite[Example 7.5.4 and Proposition 7.5.5]{CF}, since the homology index in their (7.5.2) is zero. On $\bar S_\bullet$ it is the global operation by \cite[Proposition 7.4.2]{CF}. In weight $r$ its index equals the weight, exactly the case of agreement with $\cP^r$ in \cite[Corollary 8.1.2]{CF}. The output shift is even. This proves \eqref{edgeeq}.
+\end{proof}
+
+\section{The de Rham characteristic class}\label{deRham}
+For now let $p=2$. Use the bigrading $H^{a,b}_{\syn}=H^a\bar S_b$, and let $\cP=\sum_i\Sq_{\syn}^{2i}$. This is multiplicative by \cite[Proposition 6.4.1]{CF}, in the formula over the residue field. In particular there is no odd-odd term. In computations on bounded cohomology the operator is unitriangular. Write $v$ for the sum of the even syntomic Wu classes of \cite[\S13.1]{CF}. Their defining property gives
+\begin{equation}\label{WuSyn}
+              \int_S \cP\gamma=\int_S v\gamma ,
+\end{equation}
+where $\int_S$ projects to bidegree $(2d+1,d)$ and takes arithmetic trace. By \cite[Proposition 12.5.1, Theorem 13.1.2, equation (13.1.1)]{CF},
+\[
+                      \cP(v)=c_{\syn}(T_X)\bmod 2 .
+\]
+On a first Chern class $z$, $\cP$ acts by $z\mapsto z+z^2$ by \cite[Corollary 8.1.2, Example 7.5.4]{CF}. Only the vanishing for index strictly greater than the weight is used. Thus by splitting, substitution of
+\[
+           L_2(z)=z+z^2+z^4+\cdots,\qquad L_2+L_2^2=z
+\]
+gives $v=\V_2(T_X)$ in syntomic cohomology. Here inversion is degree by degree. The comparison $\iota$ carries syntomic Chern classes to crystalline Chern classes by \cite[Remark 9.2.6]{BL}, and derived reduction carries them to de Rham Chern classes.
+
+\begin{proposition}[Test classes]\label{test}
+Let $2r\le d$ and $s\in H^{2(d-2r),d-2r}_{\syn}(X)$ over the finite field. For $x\in H^{2r}_{\dR}(X/k)$,
+\begin{equation}\label{testeq}
+ \int_X x^2\iota(s)=
+   \left(\int_X x\,\iota\big([v\,\cP^{-1}s]_{d-r}\big)\right)^2 .
+\end{equation}
+For $s$ a homogeneous polynomial over $\F_2$ in Chern classes of vector bundles this holds over any field of characteristic two, with $\iota(s)$ interpreted by de Rham Chern classes and $\cP^{-1}s$ by replacing every formal root $z$ by $L_2(z)$. For $x$ of odd degree $a$ and $s$ of Chern degree $d-a$ the test integral $\int_X x^2\iota(s)$ is zero.
+\end{proposition}
+\begin{proof}
+Put $\eta=\partial_r x$. By Lemma~\ref{edge}, \eqref{proj}, multiplicativity and \eqref{WuSyn},
+\begin{align*}
+ \int_S\partial_d(x^2\iota(s))
+  &=\int_S(\cP^r\eta)s
+   =\int_S\cP(\eta\,\cP^{-1}s)\\
+  &=\int_S v\,\eta\,\cP^{-1}s
+   =\int_S\partial_d\!\left(x\,\iota([v\,\cP^{-1}s]_{d-r})\right).
+\end{align*}
+Only index $r$ can contribute to the first line by the weight. Write $A$ for the left side of \eqref{testeq} and $B$ for the integral inside the square on the right. Replacing $x$ by $cx$ for all $c\in k$, Lemma~\ref{top} gives
+\[
+     \Tr_{k/\F_2}(c^2 A)=\Tr_{k/\F_2}(cB)=\Tr_{k/\F_2}(c^2 B^2).
+\]
+Nondegeneracy of trace gives $A=B^2$, even when the degree of $k$ is even.
+
+For odd $a$, apply the proven formula on $X\times X$ to $x\boxtimes x$ and $s\boxtimes s$. The inverse operation is multiplicative and commutes with pullbacks. All terms paired with $x\boxtimes x$ have even degree on each factor, so the right side is zero. The left side is the square of the desired test integral.
+
+For Chern expressions one can split geometric components after scalar extension, since trace adds and squaring is additive. Descend the variety and bundles to a smooth proper family over an integral finite type $\F_2$-base. Shrink so that the required de Rham cohomologies are locally free with base change. Cup product, trace and the Chern classes of the relative bundles commute with base change. Test the equality on a local frame. Both sides are Frobenius-semilinear in $x$ and agree at every closed point by the finite-field assertion, allowing finite extensions to split components. Hence they agree on the family and after extension to the given field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{wu}]
+Take $s=1$. The integral polynomial lift in the statement has Frobenius $2^m$ by homogeneity and the splitting principle, since absolute Frobenius pulls a line bundle back to its square. Reduce an integral lift of $y$ modulo two to obtain \eqref{char}. Torsion pairs trivially under the integral trace.
+\end{proof}
+
+In particular the middle de Rham form in even dimension is alternating precisely when this de Rham Chern polynomial vanishes, by duality. There is also a consequence for relations. If the de Rham image of a Chern expression $s$ as in Proposition~\ref{test} vanishes, the de Rham image of the indicated part of $v\,\cP^{-1}s$ vanishes as well. This follows by testing every $x$ and using duality. The assertion singles out a homogeneous part and makes no claim that the individual syntomic operations all descend through $\iota$.
+
+\section{An alternate construction of a fixed lift}\label{fallback}
+Here is another deduction of just the lattice input \eqref{char}, without identifying its polynomial. It also explains why finite-level alternation is useful. Take $p=2$, $n=2m=d$, and let $B_0=\Tr_{K/\Q_2}B$ on $H$. This is unimodular over $\Z_2$ and $\sigma$ is an isometry on the rational space $V$. We claim
+\begin{equation}\label{even}
+             B_0(x,x)\in2\Z_2\qquad (x\in H\cap(1-\sigma)V).
+\end{equation}
+Lift $x$ to $x_0\in H^n C$. The map $u_m$ is a rational isomorphism by the Nygaard filtration. Clearing denominators and then killing any residual torsion gives $a\ge1$ and $y\in H^n N_m$ with $(u_m-v_m)y=2^a x_0$.
+
+Use $/2^a$ for derived reduction and $\beta_a$ for the Bockstein of $\Z/2^a\to\Z/2^{2a}\to\Z/2^a$. There exists $\alpha\in H^n(S_m/2^a)$ mapping to the reduction of $y$ with $\beta_a\alpha=\pm\partial_m(x_0\bmod 2^a)$. Indeed, for integral cocycles $Y,X_0$ representing the two classes, choose $h$ with $(u_m-v_m)Y-dh=2^aX_0$ in a free complex model. The pair $(Y,h)$ in the mapping fiber has differential $(0,2^aX_0)$.
+
+By \cite[Definition 14.4.1 and Theorem 14.4.7]{CF}, $\alpha\,\beta_a\alpha$ has zero trace and is therefore zero in top degree. Equation \eqref{proj} gives
+\[
+                \partial_n((u_my)x_0\bmod 2^a)=0 .
+\]
+For $z$ the free image of $u_m y$ this says $B_0(z,x)\in2^a\Z_2$ by Lemma~\ref{top}. But $\sigma z=z-2^a x$ and orthogonality gives $B_0(z,x)=2^{a-1}B_0(x,x)$. This proves \eqref{even}.
+
+The saturated $\Z_2$-lattice $L=H\cap\ker(1-\sigma)$ has perpendicular $H\cap(1-\sigma)V$. By saturation and unimodularity this orthogonality commutes with reduction modulo two. Hence the characteristic vector of $B_0\bmod 2$ belongs to $L\bmod 2$ by \eqref{even}. Lift it to $w\in L$. Then $B_0(w,x)\equiv B_0(x,x)\bmod 2$ for all $x$. Applying this to $cx$ for all $c\in W$ and using the trace calculation of Proposition~\ref{test} gives \eqref{char} with $\sigma w=w$. This proof only needs the alternating theorem before passage to any nondivisible quotient.
+
+\section{Spinor norms and three lattices}\label{lattice}
+Let $R$ be the valuation ring in a finite unramified extension $E/\Q_\ell$. Write $\lambda$ for length over $R$. Let $B$ be a nondegenerate symmetric form on $V$ over $E$. For self-dual lattices define
+\[
+        D(L,M)=\lambda((L+M)/L)=\lambda(L/(L\cap M)).
+\]
+The two quotients have equal lengths since the volumes of the two lattices coincide. In residue characteristic two a common characteristic lift of a set of lattices is an element in all of them satisfying \eqref{char} on each.
+
+\begin{lemma}[Residual form]\label{wall}
+Let $L$ be self-dual and $A$ a linear isometry, with no stability of $L$ imposed. If $\ell=2$ suppose $L$ has a characteristic lift fixed by $A$. Then
+\[
+       v_\ell\theta(A)\equiv D(L,AL)+
+                   {\bf1}_{\ell=2}(1-\det A)/2\pmod2 .
+\]
+\end{lemma}
+\begin{proof}
+Set $U=(1-A)V$, $D=L\cap U$, $I=(1-A)L$. The Wall form
+\[
+           \beta(x,y)=B(x,(1-A)^{-1}y)\quad (x,y\in U)
+\]
+uses any lift of $y$, since $U^\perp=\ker(1-A)$. It is nondegenerate and $\beta+\beta^t=B|_U$. In our convention
+\begin{equation}\label{wallformula}
+         \theta(A)=[2^{\dim U}\det\beta],\qquad
+                   \det A=(-1)^{\dim U}.
+\end{equation}
+For completeness, if $a\in U$ has nonzero norm, multiply $A$ on the left by reflection $s_a$ in $a$. The new $1-s_a A$ is $1-A$ followed by $y\mapsto y-a\beta(y,a)/\beta(a,a)$, since $B(a,Az)=-\beta((1-A)z,a)$. On $\ker\beta(-,a)$ the new residual form is the restriction, by taking a lift for $1-A$ of any element of this kernel. The determinant quotient modulo squares is $\beta(a,a)$, the spinor quotient $2\beta(a,a)$. This reduces both assertions by induction. If $B$ vanishes on $U$, then $(1-A)^2=0$ and $(1+A)/2$ is an isometric square root. Here $\beta$ is alternating of even dimension with square determinant.
+
+The right $\beta$-dual of $D$ is $I$. Indeed a lift pairing integrally with $D$ belongs to $L+U^\perp$, since every integral functional on the saturated $D$ extends to $L$. In a basis of $D$, comparison with this dual gives
+\[
+  v_\ell\det\beta
+    =\lambda(I/(I\cap D))-\lambda(D/(I\cap D))
+    =D(L,AL)-\lambda(D/(I\cap D)).
+\]
+The residual pairing on $D/(I\cap D)$ with values in $E/R$ is perfect skew-symmetric, since $\beta+\beta^t$ is integral there. It is alternating. Indeed $\beta(x,x)=B(x,x)/2$ is integral on $D$, automatically for odd $\ell$ and by \eqref{char} at two since $D$ is perpendicular to the fixed lift. Thus the last length is even. A finite module with perfect alternating pairing splits into pairs of equal cyclic modules by taking an element of maximal order and a dual partner. Now apply \eqref{wallformula}.
+\end{proof}
+
+\begin{lemma}[Three lattices]\label{three}
+Let $L_1,L_2,L_3$ be self-dual and, at $\ell=2$, suppose they have a common characteristic lift $w$. Then
+\[
+           D(L_1,L_2)+D(L_2,L_3)+D(L_3,L_1)\equiv0\pmod2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $J=\bigcap_i L_i$ and $M=J^\vee/J$ with its perfect $E/R$-valued pairing. The submodules $M_i=L_i/J$ are self-annihilating of length $h=\lambda(M)/2$ with zero common intersection. In particular $M_1+M_2+M_3=M$. The function
+\[
+ Q(x)=
+ \begin{cases}
+    B(x,x)/2 &\ell\ne2,\\
+    (B(x,x)-B(x,w)^2)/2 &\ell=2
+ \end{cases}
+ \quad\bmod R
+\]
+on $M$ has polar form $B\bmod R$ and vanishes on each $M_i$. Indeed $w\in J$, so $B(x,w)$ is integral for $x\in J^\vee$. The extra cross term is therefore integral. This also proves independence of representatives by translating by elements of $J$.
+
+For $x\in U=M_1\cap(M_2+M_3)$ write $x=x_2+x_3$ with $x_i\in M_i$. On $U$ use
+\[
+                        \gamma(x,y)=B(x_2,y_3)\bmod R.
+\]
+It is well-defined since $M_2\cap M_3$ annihilates both spaces. It is alternating as $\gamma(x,x)=Q(x)-Q(x_2)-Q(x_3)=0$. Its radical is $(M_1\cap M_2)+(M_1\cap M_3)$. Indeed these submodules lie in the radical, and conversely $B(x_2,y_3)=B(x_2,y)$ in $E/R$, so a radical vector has $x_2\in U^\perp=M_1+(M_2\cap M_3)$. Adjust the decomposition by the intersection. Since $\lambda(U)=h-\lambda(M_2\cap M_3)$, the perfect alternating quotient has even length
+\[
+             h-\sum_{i<j}\lambda(M_i\cap M_j)
+              \equiv\sum_{i<j}D(L_i,L_j)\pmod2 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{square}]
+We use the usual comparison of Frobenius polynomials, Weil bounds and integral duality on free quotients as in \cite[\S\S2.9, 2.13]{EJ}. At $\ell\ne p$ the free étale lattice is stable and unimodular. For $\ell=2\ne p$ it has an invariant characteristic lift by the étale Wu formula of \cite[Lemma 2.10]{EJ} in the projective case. To pass to a smooth proper $X$, take a projective modification by Chow's lemma followed by a smooth projective alteration of odd degree by Gabber’s prime-to-$\ell$ alteration theorem \cite{ILO}, over the finite field. For the resulting map $\pi:Y\to X$ the pushforward of the invariant lift on $Y$ works since
+\[
+     \int_X x\,\pi_*w_Y=\int_Y \pi^*x\,w_Y
+       \equiv\int_Y (\pi^*x)^2=(\deg\pi)\int_X x^2\pmod2.
+\]
+One can work componentwise, summing over geometric components as necessary. Dimension zero uses the unit on every component. Thus Lemma~\ref{wall} gives \eqref{spin} away from $p$.
+
+In crystalline cohomology $B(\sigma x,\sigma y)=\varphi B(x,y)$ on the rational space. In particular all $\sigma^jH$ are self-dual. At $p=2$ Theorem~\ref{wu} gives the same characteristic lift on all of them since $\sigma w=w$. Apply Lemma~\ref{three} to $H,\sigma^j H,\sigma^{j+1}H$ and use invariance of lengths under semilinear transport to get
+\[
+        D(H,\sigma^f H)\equiv fD(H,\sigma H)=f a(X)\pmod2 .
+\]
+Lemma~\ref{wall} applied to the linear isometry $\sigma^f$ proves \eqref{spin}. The argument includes disconnected schemes of pure dimension, using total trace on each cohomology.
+
+For an isometry $A$ in dimension $t$ without root $-1$, \eqref{wallformula} applied to $-A$ and $\theta(-1)=[\det B]$ give
+\begin{equation}\label{zass}
+                 \theta(A)=[\det((1+A)/2)].
+\end{equation}
+The generalized negative block of $g_\ell$ is orthogonal to the sum of the other generalized blocks by reciprocity of eigenvalues. On the former, $-g_\ell$ is unipotent, hence has an isometric square root by the finite binomial series and its compatibility with adjoints and inversion. Its spinor norm is trivial. Thus the spinor norm of $g_\ell$ on this block is $[\det B_{-,\ell}]$. Apply \eqref{zass} on the complement, of dimension $b-u$. Since $u\equiv\delta\bmod2$, this proves \eqref{minus}.
+
+When $u=0$ the empty determinant is $1$. So all prime valuations in \eqref{ej} are even. The rational number there is positive since $\det(1+g_\ell)$ is a product of positive factors from $+1$ and conjugate pairs on the complex unit circle. For $u>0$ the expression is zero.
+\end{proof}
+
+\paragraph{Why a characteristic lift matters.}
+For the identity Gram matrix in dimension two, a quarter turn $A$ preserves the lattice and has determinant one, yet $v_2\det(1+A)=1$. Its fixed space is zero. Invariance of a characteristic vector only after reduction would be insufficient.
+
+\section{Keeping the two Nygaard arrows}\label{both}
+We prove Theorem~\ref{hodge}. First take $X$ geometrically connected over the finite field and $d=n=2m$. In this section $\lambda$ always means length over $W$. Passing to $\Z_p$ too soon would multiply every length by $f$, losing parity information for even $f$.
+
+Let $C'$ be $C$ with scalar action $a\cdot y=\varphi(a)y$. Define
+\[
+ E_i=C\oplus C',\qquad G_i=(u_i,v_i):N_i\longrightarrow E_i,\qquad
+ A_i=\cofib(G_i).
+\]
+Here $G_i$ is $W$-linear. Use componentwise multiplication on $E_\bullet$ and take the cofiber in graded $N_\bullet$-modules. These complexes are perfect over $W$ by crystalline finiteness and the finite filtration of $C/N_i$. Omit subscript $m$ on $A,N,E,G,S,u,v$.
+
+After restriction to $\Z_p$ use the homotopy pullback of $N\to E\leftarrow C$ with the diagonal as second arrow. The vertex is $S$ and we have two triangles
+\begin{equation}\label{two}
+\begin{split}
+   S&\xrightarrow{\rho}N\xrightarrow{u-v} C\xrightarrow{\partial} S[1],\\
+   S&\xrightarrow{\iota} C\xrightarrow{\Delta} A\xrightarrow{\pi} S[1].
+\end{split}
+\end{equation}
+The map $\Delta$ is induced by the diagonal. The map $\pi$ is the map on cones induced by $(x,y)\mapsto x-y$ from $E$ to $C$. Thus the boundary $d_A:A\to N[1]$ is $\pm\rho[1]\pi$. In all weights these are graded $S_\bullet$-module triangles, by taking underlying modules for the limiting algebra in the pullback. This accounts for linearity of the shifted maps over $S_\bullet$.
+
+The trace
+\[
+       H^{2n}A_n\xrightarrow{\ \sim\ } W,\qquad
+          (x,y)\longmapsto\int_C x-\varphi^{-1}\int_C y
+\]
+is well-defined since the image of $G_n$ in top degree is the graph of $\varphi$ and $H^{2n+1}N_n=0$, by Lemma~\ref{top}. There is no higher cohomology. Denote the trace by $\int_A$. For complementary degrees and weights, integrally or modulo any $p^a$, we have
+\begin{equation}\label{pairings}
+\begin{split}
+   \int_S(\pi b)s&=\pm\Tr\int_A b\,\rho(s),\\
+   \Tr\int_A(\Delta h)z&=\Tr\int_C h\,(u-v)z .
+\end{split}
+\end{equation}
+Indeed, for the first identity use the projection formula and check the traces on $H^{2n}A_n$ using representatives from $E_n$. The second follows by multiplication on $E_\bullet$ and invariance of field trace under $\varphi$.
+
+\begin{lemma}\label{cone}
+Multiplication and trace give a duality
+\[
+                   A\simeq R\Hom_W(N,W)[-2n].
+\]
+\end{lemma}
+\begin{proof}
+It suffices by perfection and Nakayama to check modulo $p$. In this paragraph reduce all groups modulo $p$ in the derived sense and test the pairings after field trace. Crystalline duality and arithmetic syntomic duality \cite[\S\S11.1, 13.1]{CF} give perfect pairings on $C$ and $S$ in total degrees $2n$ and $2n+1$, respectively. Under these pairings $\partial$ and $\iota$ are adjoint up to sign by \eqref{proj} and Lemma~\ref{top}.
+
+If $b\in H^r A$ annihilates $H^{2n-r}N$, then $\pi b=0$ by \eqref{pairings}. Hence $b=\Delta h$. Now $h$ annihilates $\im(u-v)=\ker\partial$, so $h\in\im\iota$ by adjointness and $\Delta h=0$. Conversely if $z\in H^{2n-r}N$ annihilates $H^r A$, then $(u-v)z=0$ by the second identity of \eqref{pairings}, so $z=\rho s$. By the first identity $s$ annihilates $\im\pi=\ker\iota$, so $s\in\im\partial$ and $z=0$. This proves perfectness after trace and hence over $k$.
+\end{proof}
+
+In particular the free parts pair perfectly in complementary degrees. By the universal coefficient sequence over a discrete valuation ring we also have perfect torsion linking pairings
+\[
+ H^i(A)_{\tors}\times H^{2n+1-i}(N)_{\tors}\longrightarrow K/W .
+\]
+For the first entry $b$ take $b'\in H^{i-1}(A/p^a)$ having integral Bockstein $b$, for $a$ large. Multiply it by the reduction of the second entry, take the trace and divide by $p^a$ modulo $W$.
+
+\begin{lemma}\label{center}
+For $T=H^n(A)_{\tors}$ the module $d_A T$ has a perfect alternating linking form. In particular its length is even.
+\end{lemma}
+\begin{proof}
+On $T$ let $l(b,c)$ be the linking of $b$ with $d_A c$. This is $W$-bilinear. With the lift $b'$ just described,
+\[
+   \Tr_{K/\Q_p} l(b,b)=
+     \pm p^{-a}\int_S(\pi b')\,\beta_a(\pi b')
+                    \pmod{\Z_p}=0.
+\]
+The first equality uses \eqref{pairings}, $d_A=\pm\rho[1]\pi$ and naturality up to sign of the Bockstein with respect to the shifted map $\pi$. The reduction of the integral Bockstein is the finite-level Bockstein $\beta_a$. Here $\pi b'\in H^n(S_m/p^a)$, so at two the last equality is exactly \cite[Theorem 14.4.7]{CF}. At odd $p$ it also follows from the derivation rule applied to the square, whose Bockstein vanishes since $H^{2n+1}S_n$ has no torsion.
+
+Apply the trace equality to $cb$ for every $c\in W$. Squares span $W$ over $\Z_p$ by reduction and Nakayama, using perfectness in characteristic two and differences of squares otherwise. Unramified trace duality now forces $l(b,b)=0$ in $K/W$. The right radical of $l$ is $\ker(d_A|_T)$ by perfectness of linking. Passing to the quotient proves the lemma.
+\end{proof}
+
+\subsection{The length calculation}
+Put
+\[
+ t_i=\lambda H^i(N)_{\tors},\quad h_i=\lambda H^i(C)_{\tors},
+ \quad r_i=\lambda\ker H^i(G),\quad D_i=H^i(C)_{\free}.
+\]
+The kernels here are torsion since $u$ is a rational isomorphism. In $D_i\oplus D_i'$ let $J_i$ be the image on free quotients of $H^i G$, $P_i$ its saturation and $\lambda_i=\lambda(P_i/J_i)$. A prime again denotes the scalar twist. The exact sequence of $N\to E\to A$ gives
+\begin{equation}\label{lengths}
+     t_{2n+1-i}=2h_i-t_i+r_i+\lambda_i+r_{i+1}-\lambda_{2n-i}.
+\end{equation}
+In detail, the torsion in $\operatorname{coker}H^i G$ has length $2h_i-t_i+r_i+\lambda_i$, by separating the free and torsion maps. This cokernel injects into $H^i A$ with quotient of length $r_{i+1}$. On free parts the injection has index of length $\lambda_{2n-i}$. Indeed $H^i E\to H^i A$ is adjoint to $H^{2n-i}G$ under Lemma~\ref{cone} and the perfect pairing on the free parts of $E$ given by the difference of the crystalline traces, twisted in the second coordinate. Transposition preserves nonzero elementary divisors. The torsion length on the left of \eqref{lengths} is given by the linking. The same sequence for $i=n$ gives
+\[
+                       \lambda(d_A T)=r_{n+1}-\lambda_n .
+\]
+
+Let $\sigma_i=p^{-m}F$ in degree $i$, viewed as a map to the twisted rational space. Set
+\[
+             a_i=\lambda((D_i'+\sigma_i D_i)/D_i').
+\]
+Projection to the first coordinate sends $P_i$ isomorphically to $D_i\cap\sigma_i^{-1}D_i'$, since the rational image of $G$ is the graph. Thus the index of $H^i u$ on free parts has length $a_i+\lambda_i$. The Euler length of $C/N$ is $\chi_m$ by \cite[Lemma 8.3]{BMS}, as the successive Euler contributions are the truncated de Rham complexes through $j<m$. Consequently
+\begin{equation}\label{euler}
+       \chi_m=\sum_i(-1)^i(h_i-t_i+a_i+\lambda_i).
+\end{equation}
+Crystalline duality gives $h_i=h_{2n+1-i}$ and the inverse-transpose relation between the normalized maps in dual degrees. The valuation of the determinant of $\sigma_i$ in integral bases is $(i/2-m)b_i$, by applying the Weil bounds to the determinant of its $f$-th iterate. Hence
+\[
+                 a_i-a_{2n-i}=(m-i/2)b_i,\qquad a_n=a(X).
+\]
+In particular the correction in \eqref{ach} is integral. Pair $i$ with $2n+1-i$ in the torsion sum and $i$ with $2n-i$ in the index sum. Substitution of \eqref{lengths} in \eqref{euler} gives the exact difference
+\begin{equation}\label{exact}
+ \begin{split}
+ a_\chi-a(X)
+  &=2\sum_{i<n}(-1)^i a_{2n-i}
+    +2\sum_{i\le n}(-1)^i(h_i-t_i+\lambda_i)
+    +\lambda(d_A T).
+ \end{split}
+\end{equation}
+Indeed the $r_i+r_{i+1}$ terms telescope to $r_{n+1}$ and the central index counted twice costs $\lambda_n$. Lemma~\ref{center} proves the assertion over the finite field. A finite extension splitting the components does not change $a(X)$ by crystalline base change, and the formula adds over the components.
+
+\subsection{Perfect fields}
+Descend $X$ to a smooth proper family over an integral finite type $\F_p$-algebra $R$ contained in the given field. Put $B=R^{\mathrm{perf}}$ and $U=W(B)$. This is a perfect prism with ideal $(p)$. By \cite[Theorem 1.8, especially (1), (5) and properness]{BS} we have a perfect complex over $U$ computing relative crystalline cohomology with semilinear Frobenius, compatible with the indicated base changes to Witt vectors of perfect fields. Here we include the Frobenius twist in the crystalline comparison.
+
+After shrinking the base, represent it by finite free terms. Indeed one can trivialize the reductions of finite projective terms on a common open, then lift bases by $p$-adic completeness. We detail how to specialize the free quotients despite torsion. For a nonzero differential choose an entry of least generic $p$-valuation $a$. All entries are divisible by $p^a$ already in $U$, by perfectness and the injection into $W(\operatorname{Frac} B)$. Invert the nonzero residue of the selected entry divided by $p^a$ in $B$, which amounts to inverting a $p$-power of this residue in $R$. At each shrinking replace $U$ by the Witt ring of the new perfected base. The chosen entry now generates the ideal $(p^a)$. Row and column operations split off $[U\xrightarrow{p^a}U]$, with the adjacent differentials zero on those coordinates since $p$ is regular.
+
+Iterate finitely many times. Over the remaining open this gives free one-term complexes and such two-term complexes, a description valid on all perfect-field fibers. Represent linearized Frobenius by a chain map in these bases. Its free-to-free block in the middle degree computes the map on free cohomology quotients after every such base change. Apply the same finite Smith eliminations to this block. It follows that $a(X)$ over the given field equals its value at any finite-field point of the resulting open. The same holds for $a_\chi$ by smooth proper base change and constancy of coherent Euler characteristics. This proves Theorem~\ref{hodge}, including its family assertion by applying the formula to geometric fibers.
+
+\section{Consequences over finite fields}\label{apps}
+
+\begin{corollary}[Cubic fourfolds]\label{cub}
+Let $X$ be a smooth cubic fourfold over any finite field $\F_q$. Write $P_X(T)=\det(1-Tg\mid H^4_{\prim}(2))=(1-T)^r P_1(T)$ with $P_1(1)\ne0$. Then
+\[
+                        qP_X(-1),\qquad qP_1(-1)\in\Z^2 .
+\]
+\end{corollary}
+\begin{proof}
+Complete intersections have the ordinary Hodge numbers as abstract Hodge numbers by \cite[Remark 1.8(b)]{EJ}, including at small primes. The primitive rank is $22$ with numbers $1,20,1$ in types $(3,1),(2,2),(1,3)$, so $a(X)=1$. The hyperplane-square class contributes one factor $2$ in $\det(1+g)$, making $2^{23+1}$ a square in \eqref{ej}. If $P_X(-1)\ne0$, inverse pairing of the remaining roots makes $r$ even, so removal of $(1-T)^r$ preserves the square class. The minimum of the normalized Hodge polygon is $-1$. Newton above Hodge and integrality away from $p$ therefore give integral coefficients after multiplication by $q$, also after division by the unit-leading linear factors. A rational square in $\Z$ is an integer square.
+\end{proof}
+
+Auel, Kulkarni, Petok and Weinbaum verified the case $q=2$ by a census \cite[Theorem 4.5]{AKPW}. Compare the Artin--Tate condition over prime fields in \cite[Proposition 3.3(6)]{AP}. This argument also treats every extension of $\F_2$.
+
+\begin{corollary}[Supersingular middle degree]
+In characteristic two suppose all middle slopes are $m$ and $-1$ is absent. Write $c_j$ for the multiplicity of the cyclotomic polynomial of order $2^j$ in $\Phi$. Then
+\[
+                     \sum_{j\ge2} c_j\equiv f a_\chi\pmod2 .
+\]
+\end{corollary}
+\begin{proof}
+Normalized roots are algebraic integers by the slope hypothesis and integrality outside two. They are roots of unity by the Weil bounds. Only the factors of order $1$ and $2^j$ for $j\ge2$ contribute to the two-adic valuation at $-1$, each with valuation one. The order-one multiplicity has the parity of $b$. Apply Theorems~\ref{square} and \ref{hodge}.
+\end{proof}
+
+\begin{corollary}[An algebraic spanning test]
+Let $\Phi=(T+1)^u h$ as in Theorem~\ref{square}. Suppose $u$ rational geometric algebraic classes, projected onto the generalized $-1$ block by a common rational polynomial in normalized Frobenius, have nonsingular intersection matrix at one coefficient prime. For its rational determinant $D_-$,
+\[
+              |D_-|\equiv 2^b q^{a_\chi}|h(-1)|
+                     \pmod{\Q^{\times 2}} .
+\]
+\end{corollary}
+\begin{proof}
+The projector is obtained by the Chinese remainder theorem for $(T+1)^u$ and $h(T)$ and is a rational correspondence in the indicated degree, by the graph of the $q$-power Frobenius and its transpose with the appropriate convention. Work over a finite extension defining the cycles, keeping the base-field linear Frobenius correspondence. The projected intersection matrix is common by the degree pairing on cycles. Its nonsingularity forces spanning at every prime. At $p$ the scalar extension is unramified and preserves valuation. Hence \eqref{minus} gives the assertion including at $p$.
+\end{proof}
+
+This does not fix a real sign for the intersection determinant. Also, Lemmas~\ref{wall} and \ref{three} work on the image of any integral self-adjoint idempotent commuting with the indicated Frobenius, using the projection of the characteristic lift. To infer a rational square for a summand one needs the common rational polynomial and the hypotheses at all primes.
+
+\section{Odd primes and a pushforward formula}\label{odd}
+We give the additional argument required at odd $p$. The arithmetic Wu theorem as stated in \cite[Theorem 13.1.2]{CF} concerns $p=2$. Here we use their all-prime equivariance and deformation results to compute the even reduced powers. Put
+\[
+  L_p(z)=\sum_{j\ge0}(-1)^j z^{p^j},\qquad
+  w_p(E)=\prod_i(1+z_i^{p-1}),\qquad
+  \V_p(E)=\prod_i(1+L_p(z_i)^{p-1})
+\]
+over $\F_p$, so $L_p+L_p^p=z$. At $p=2$ this recovers the reduction of our integral polynomial. Let $\cP=\sum_i\cP^i$.
+
+\begin{theorem}\label{allp}
+For $X$ smooth proper geometrically connected of dimension $d$ over a finite field of characteristic $p$, the trace on mod-$p$ syntomic cohomology satisfies
+\[
+       \int_S\cP\gamma=\int_S \V_p(T_X)\gamma .
+\]
+For a morphism $a:X\to Y$ between such varieties, the mod-$p$ syntomic pushforward satisfies
+\begin{equation}\label{RR}
+       \cP(a_*x)=a_*\left(\cP(x)\frac{a^* w_p(T_Y)}{w_p(T_X)}\right).
+\end{equation}
+Over any field of characteristic $p$, for $X$ smooth proper of pure dimension $d$, $x\in H^{2r}_{\dR}(X/k)$, and $s$ a homogeneous Chern polynomial of degree $d-pr\ge0$ over $\F_p$,
+\begin{equation}\label{powerp}
+   \int_X x^p s=\left(\int_X x\,[\V_p(T_X)\,s(L_p)]_{d-r}\right)^p .
+\end{equation}
+Here $s(L_p)$ denotes the same Chern expression after substituting $L_p(z)$ for each root, and the last identity uses de Rham Chern classes.
+\end{theorem}
+
+\begin{proof}
+It remains to establish the first statement for odd primes. The total reduced power is a multiplicative operation by \cite[Proposition 6.4.1]{CF}. On first Chern classes it acts by $z\mapsto z+z^p$ by \cite[Corollary 8.1.2, Example 7.5.4]{CF}. Let $\Delta$ be the mod-$p$ syntomic class of the diagonal in $X\times_k X$. We first compute
+\begin{equation}\label{diag}
+                  (\pr_1)_*\cP(\Delta)=w_p(T_X).
+\end{equation}
+
+We spell out the passage to the normal bundle. The weighted deformation in \cite[\S13.2, in particular (13.2.7), (13.2.9) and Lemma 13.2.1]{CF} is for arbitrary $p$. It identifies the supported diagonal class with the specialization of the weighted Thom class on the normal bundle. Apply each $\cP^i$ to the three supported classes in (13.2.7). The operations commute with the horizontal pullbacks and forgetting supports, since they are natural maps of spectra, so they act on the fibers for supports and on the limits for quotient stacks. Now apply the commuting pushforward diagram (13.2.9). Its bottom specialization, from $X\times B\mathbf G_m$ to $X$, is pullback along the trivial torsor. Indeed the restriction to zero in $X\times[\mathbb A^1/\mathbf G_m]$ is invertible there, with inverse the pullback by projection. This is the pullback calculation in the proof of \cite[Lemma 13.3.1]{CF}. The normal bundle pushforward in (13.2.9) is computed on its projective compactification and commutes with this pullback by the projective bundle formula. Thus the left side of \eqref{diag} is the integral along $\tau:\PP_X(T_X\oplus1)\to X$ of the total power of the zero-section class.
+
+With the convention of lines put $h=c_1(\OO(1))$. After forgetting supports the section is the zero locus of the transverse map from the tautological line to $\tau^*T_X$, so its class is
+\[
+            s_0=c_d(\tau^*T_X\otimes\OO(1))=\prod_i(z_i+h).
+\]
+Here and below roots on a bundle space denote pullbacks. We have $s_0 h=0$ by restriction to the section and $\tau_*s_0=1$. Hence splitting and Cartan give
+\[
+           \cP(s_0)=s_0\prod_i(1+(z_i+h)^{p-1})=s_0\tau^*w_p(T_X),
+\]
+proving \eqref{diag}. This calculation avoids any need to postulate odd-prime Stiefel--Whitney classes.
+
+Let $v=\sum_i v_i$ be defined by $\int_S\cP\gamma=\int_S v\gamma$ via arithmetic duality, with $v_i$ in bidegree $(2i(p-1),i(p-1))$. Dualizing external product under arithmetic duality gives a map $\phi_*$ from the cohomology of $X\times_k X$ to the tensor square over $\F_p$ of the cohomology of $X$. It raises bidegree by $(1,0)$. By \cite[Theorem 11.1.1 and Lemma 13.3.3]{CF}, valid at every prime, it intertwines reduced powers with their coproduct and
+\[
+                \phi_*\Delta=\sum_j(-1)^{|e_j|}e_j\otimes f_j
+\]
+for homogeneous dual bases. Pushforward by $\pr_1$ factors through this map followed by trace on the second factor as in \cite[(13.3.9)--(13.3.11)]{CF}. Only even $e_j$ can contribute, since the total degree of the trace is odd and reduced powers preserve parity. Thus the displayed signs and interchange signs on the first factor are all positive on contributing terms. Formula \eqref{diag} now gives
+\[
+  w_p(T_X)=\sum_j\cP(e_j)\int_S\cP(f_j)
+           =\cP\left(\sum_j e_j\int_S v f_j\right)=\cP(v).
+\]
+The inverse root substitution gives $v=\V_p(T_X)$, as required.
+
+
+For \eqref{RR}, use the compatible arithmetic traces defining proper pushforwards \cite[\S13.2.1]{CF}. The first identity is invariant under scaling either trace. Write $v_X=\V_p(T_X)$ and similarly for $Y$. Against any $y$ on $Y$ we get
+\begin{align*}
+ \int_{S,Y}\cP(a_*x)y
+    &=\int_{S,Y}v_Y(a_*x)\cP^{-1}y\\
+    &=\int_{S,X}x\,a^*v_Y\,\cP^{-1}(a^*y)\\
+    &=\int_{S,X}\cP(x\,a^*v_Y/v_X)\,a^*y .
+\end{align*}
+Use $\cP(v_X)=w_p(T_X)$ and duality. Finally the proof of Proposition~\ref{test} applies with Lemma~\ref{edge}, substituting $p$ for two and using invariance of the field trace under $t\mapsto t^p$. It gives the finite-field formula also for arbitrary syntomic test classes with $\cP^{-1}$ in place of root substitution. The same spreading argument for Chern polynomials gives \eqref{powerp}.
+\end{proof}
+
+For example, on a threefold in characteristic three this gives
+\[
+           \int_X x^3=\left(\int_X x\,(c_1^2+c_2)\right)^3
+            \qquad(x\in H^2_{\dR}(X/k)).
+\]
+More generally, on Chern expressions of degree $d-pr$ put $\T_{p,X}(s)=[\V_p(T_X)s(L_p)]_{d-r}$. This operation passes to de Rham relations over $\F_p$ by duality in \eqref{powerp}. Iterating gives for $s$ of degree $d-p^e r$
+\[
+          \int_X x^{p^e}s=\left(\int_X x\,\T_{p,X}^{\,e}(s)\right)^{p^e}.
+\]
+Each step uses the current degree. This describes the adjoint of the iterated cup power on the indicated tests.
+
+\paragraph{Context and checks.}
+For related relative Wu formulas in étale cohomology with invertible coefficients see \cite[Theorem 2.5]{Ben}. Here the comparison at the coefficient characteristic is used on the boundary of an arbitrary de Rham class. The accompanying scripts check the lattice identities on explicit rational isometries, including generalized negative blocks, and the Chern formulas in the Chow rings of $\mathrm{Gr}(2,N)$ modulo six primes. These finite checks give no verification of the comparison theorems or of the assertions for nonalgebraic classes.
+
+\begin{thebibliography}{99}
+\bibitem{AKPW} A. Auel, A. Kulkarni, J. Petok and J. Weinbaum,
+\emph{A census of cubic fourfolds over $\F_2$},
+\href{https://arxiv.org/abs/2306.09908v1}{arXiv:2306.09908v1}.
+\bibitem{AP} A. Auel and J. Petok, \emph{Zeta functions of K3 categories over finite fields},
+\href{https://arxiv.org/abs/2505.18104v1}{arXiv:2505.18104v1}.
+\bibitem{Ben} O. Benoist, \emph{Steenrod operations and algebraic classes},
+\href{https://arxiv.org/abs/2209.03685}{arXiv:2209.03685}.
+\bibitem{BL} B. Bhatt and J. Lurie, \emph{Absolute prismatic cohomology},
+\href{https://arxiv.org/abs/2201.06120v1}{arXiv:2201.06120v1}.
+\bibitem{BMS} B. Bhatt, M. Morrow and P. Scholze,
+\emph{Topological Hochschild homology and integral $p$-adic Hodge theory},
+\href{https://arxiv.org/abs/1802.03261v2}{arXiv:1802.03261v2}.
+\bibitem{BS} B. Bhatt and P. Scholze, \emph{Prisms and prismatic cohomology},
+\href{https://arxiv.org/abs/1905.08229v4}{arXiv:1905.08229v4}.
+\bibitem{CF} S. Carmeli and T. Feng, \emph{Prismatic Steenrod operations and arithmetic duality on Brauer groups},
+\href{https://arxiv.org/abs/2507.13471v2}{arXiv:2507.13471v2}, 30 March 2026.
+\bibitem{EJ} A.-S. Elsenhans and J. Jahnel, \emph{On the characteristic polynomial of the Frobenius on étale cohomology},
+\href{https://arxiv.org/abs/1106.3953v3}{arXiv:1106.3953v3}.
+\bibitem{ILO} L. Illusie, Y. Laszlo and F. Orgogozo (eds.),
+\emph{Travaux de Gabber sur l'uniformisation locale et la cohomologie étale des schémas quasi-excellents},
+Astérisque 363--364 (2014), Exposé X.
+\end{thebibliography}
+\end{document}
