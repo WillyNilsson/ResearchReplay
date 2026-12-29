@@ -82,6 +82,43 @@ def test_chart():
     print(f"One constant term is {constant} modulo {modulus}.")
 
 
+def test_local_coordinates():
+    from math import prod
+
+    def valuation(n, p):
+        assert n != 0
+        v = 0
+        while n % p == 0:
+            n //= p
+            v += 1
+        return v
+
+    count = 0
+    for p in (2, 3, 5, 7):
+        for size in (1, 2, 3, 4, 7, 11, 20):
+            # Include centers that coincide even modulo p^2.
+            centers = [p*p*i for i in range(size)]
+            weights = [valuation(prod(x-y for y in centers if x != y), p)
+                       for x in centers]
+            a = 2*max(weights)+1
+            for x, w in zip(centers, weights):
+                depth = a-w
+                coeff = [1]
+                for y in centers:
+                    if y != x:
+                        assert depth > valuation(x-y, p)
+                    old = coeff
+                    coeff = [0]*(len(old)+1)
+                    for j, v in enumerate(old):
+                        coeff[j] += (x-y)*v
+                        coeff[j+1] += p**depth*v
+                assert all(c % p**a == 0 for c in coeff)
+                reduced = [(c // p**a) % p for c in coeff]
+                assert reduced[0] == 0 and reduced[1] and not any(reduced[2:])
+                count += 1
+    print(f"{count} integral coordinate substitutions with invertible linear reduction.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so that the checks are enabled.")
@@ -89,3 +126,4 @@ if __name__ == "__main__":
     test_primary()
     test_tensor()
     test_chart()
+    test_local_coordinates()
