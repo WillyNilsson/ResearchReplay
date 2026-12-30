@@ -23,15 +23,17 @@ Build with `latexmk -pdf powers.tex converse.tex`. Run `python3 check_converse.p
 
 ## Markov cotype and superreflexivity · 30 December 2026
 
-[Read the 14-page manuscript](linear-cotype.pdf) · [LaTeX source](linear-cotype.tex) · [Finite checks](check_cotype.py)
+[Read the revised 16-page manuscript](linear-cotype.pdf) · [LaTeX source](linear-cotype.tex) · [Finite checks](check_cotype.py)
 
 **Theorem 1 proposes that a real Banach space is superreflexive exactly when it has linear Markov cotype at some finite exponent.** An equivalent test uses just one mean time. Take an average of the data after a geometrically distributed number of steps of a reversible walk. At any fixed moment greater than one, ask for a uniform strict contraction of its one-step variation relative to the original displacement conditioned on positive time.
 
-The distinction between two definitions is essential. In the linear definition the averaging operator is prescribed. In the metric definition the auxiliary data may be chosen freely. [OpenAI's theorem for $\ell_1$](https://doi.org/10.83295/sqwg-s4mh) shows why the latter alone cannot characterize superreflexivity. Theorem 5 proposes that metric Markov cotype two **together with nontrivial Rademacher type** implies superreflexivity. Its larger-exponent conclusion requires the extra inequality (18).
+The distinction between two definitions is essential. In the linear definition the averaging operator is prescribed. In the metric definition the auxiliary data may be chosen freely. [OpenAI's theorem for $\ell_1$](https://doi.org/10.83295/sqwg-s4mh) shows why the latter alone cannot characterize superreflexivity. The revised Theorem 5 treats metric Markov cotype at **every finite exponent** when the space has nontrivial Rademacher type. It replaces the restricted range in the [previous proof](https://github.com/WillyNilsson/ResearchReplay/blob/7ad92bdc80dc426057074f9f0e34bf9d6f12b7d7/research-notes/02-markov/linear-cotype.pdf) by comparing repetition of one chosen transition against a much longer random product.
+
+**Theorem 6 and Corollary 7 propose a nonlinear characterization.** Among real Banach spaces with nontrivial Rademacher type, superreflexivity is equivalent to admitting a coarse embedding, or a uniform embedding of the whole space, into some metric space of finite Markov cotype. There is also a test by quasisymmetric embeddings of finite subsets of the unit ball with a common distortion function. [Kalton's Theorem 5.1](https://doi.org/10.1093/qmath/ham018) already handles uniformly convex Banach targets, requiring only the unit ball for uniform embeddings. The unit-ball uniform case for general metric targets remains outside our argument.
 
 Theorem 2 gives a quantitative result in the linear case. A linear Markov cotype two bound $A$ implies martingale cotype at an exponent at most $C(1+A^2)$, with a universal constant in the given norm. Its proof adapts the network argument in the pair classification. The ordered constructions in Sections 3 and 5 use the [OpenAI reversible charts](https://doi.org/10.83295/8u3k-23gp).
 
-Build with `latexmk -pdf linear-cotype.tex`. Run `python3 check_cotype.py` for 3,888 grid and letter choices, 5,460 words, and 100 dual cancellation identities. These are checks on local calculations only. The draft by Willy Nilsson has had substantial AI assistance and AI-assisted review. It has no external peer review or formal verification. We make no priority claim.
+Build with `latexmk -pdf linear-cotype.tex`. Run `python3 check_cotype.py` for 3,888 grid and letter choices, 5,460 words, 100 dual cancellation identities from the earlier version, 6,300 checks of the piecewise affine maps, and 325 final marker positions. These are checks on local calculations only. The draft by Willy Nilsson has had substantial AI assistance and AI-assisted review. It has no external peer review or formal verification. We make no priority claim.
 
 ## Three type exponents and the failure of Lipschitz extension · 30 December 2026
 

@@ -1,6 +1,7 @@
 """Exact local checks for the ordered charts in linear-cotype.tex.
 
-These check finite circle and word identities only. No Ramsey bound,
+These check finite lift and word identities only. The dual tests
+refer to the earlier version linked in the paper. No Ramsey bound,
 Banach space estimate or theorem is verified by this program.
 """
 from collections import Counter
@@ -100,9 +101,49 @@ def check_divergence():
     return count
 
 
+def bump(x, m, d, backwards=False):
+    """The modified lift F in section 5 or its inverse."""
+    j = (x + Q(1, 2)) // 1
+    u = x - j
+    if j % m:
+        if backwards and -d/2 <= u <= 2*d:
+            return j - d + Q(4, 5) * (u + d/2)
+        if not backwards and -d <= u <= d:
+            return j - d/2 + Q(5, 4) * (u + d)
+    j, u = divmod(x, 1)
+    if backwards:
+        return j + max(u/2, 2*u-1)
+    return j + min(2*u, (1+u)/2)
+
+
+def check_bumps():
+    """Check both inverse rules at seams and iterated block compression."""
+    checks = markers = 0
+    for m, k in product(range(2, 12), (4, 6, 8, 12, 24)):
+        d = Q(1, 2**k)
+        steps = 4*m*(k+2)
+        for j in range(-m, m+1):
+            for e in (-2*d, -d, -d/2, Q(0), d/2, d, 2*d, Q(1, 3), Q(2, 3)):
+                x = j + e
+                y = bump(x, m, d)
+                assert x <= y <= x+1
+                assert bump(y, m, d, True) == x
+                assert bump(bump(x, m, d, True), m, d) == x
+                assert bump(x+m, m, d) == y+m
+                checks += 1
+        for j in range(m):
+            x = j + Q(1, 2)
+            for _ in range(steps):
+                x = bump(x, m, d)
+            assert m - Q(1, 4) < x < m
+            markers += 1
+    return checks, markers
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run Python without -O so assertions are enabled.")
     print("grid points with letter choices:", check_mass())
     print("words of lengths one to six:", check_words())
     print("dual cancellation identities:", check_divergence())
+    print("seam checks and terminal markers", check_bumps())
