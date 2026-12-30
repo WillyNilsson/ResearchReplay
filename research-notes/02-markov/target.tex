@@ -1,0 +1,631 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Hilbert-domain extension and superreflexivity of the target}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+\drafttitle{BANACH SPACE GEOMETRY \quad / \quad LIPSCHITZ EXTENSION}
+{Hilbert-domain extension and\\ superreflexivity of the target}
+{Suppose that Lipschitz maps from subsets of finite Euclidean sets
+into a Banach space $Y$ admit extensions to the finite sets with a
+uniform loss. We show that if $Y$ has nontrivial Rademacher type,
+then it is superreflexive. Consequently a nonsuperreflexive target
+of nontrivial type fails Lipschitz extension from every
+infinite-dimensional Banach space, including itself. The proof uses
+a bound of order $\sqrt n$ for sums of $n$ ordered differences in
+the dual. We derive the bound by projecting a norming family onto
+first-order terms, using finite Ramsey theory and extending from
+separated subsets of sign cubes. A test on many length scales in a
+single ordered walk then contradicts nonsuperreflexivity.}
+
+\section{The target question}
+
+Write $e(X,Y)$ for the least loss in Lipschitz extension from
+subsets of $X$ to $X$ with values in $Y$, interpreted as an infimum.
+Chang, Naor and Ren \cite[Question~26]{CNR} ask to characterize
+$\mathcal T(\ell_2)$, the metric targets $Y$ for which
+$e(\ell_2,Y)<\infty$. See also \cite{Naor}. We give a necessary
+condition for Banach targets of nontrivial type.
+
+\begin{thm}\label{main}
+Let $Y$ be a real Banach space of nontrivial Rademacher type.
+If there is a constant $K<\infty$ such that, whenever
+$A\subseteq S\subset\ell_2$ with $S$ finite, every Lipschitz map
+$f:A\to Y$ extends to $F:S\to Y$ with
+$\Lip(F)\le K\Lip(f)$, then $Y$ is superreflexive.
+\end{thm}
+
+\begin{cor}\label{all}
+Suppose $Y$ has nontrivial type and is not superreflexive.
+For every infinite-dimensional Banach space $X$, one has
+$e(X,Y)=\infty$, already on finite configurations in $X$.
+In particular $e(Y,Y)=\infty$.
+\end{cor}
+\begin{proof}
+Every finite Euclidean set embeds in $X$ with distortion at most
+two by Dvoretzky's theorem. Pulling back extensions would give the
+hypothesis of Theorem~\ref{main}.
+\end{proof}
+
+For example, James's nonreflexive spaces of Rademacher type two
+\cite{James} fail extension from every infinite-dimensional Banach
+source. The type hypothesis cannot be omitted, since $\ell_\infty$
+is injective and even $\ell_1$ belongs to $\mathcal T(\ell_2)$
+\cite{OpenCotype}. Theorem~\ref{main} leaves open a characterization
+within the superreflexive class. In particular we do not deduce
+metric Markov cotype two, a sufficient condition for reflexive Banach
+targets by the extension theory of Ball and Mendel--Naor
+\cite{Ball,MN}.
+
+Here is the strategy. A finite cover replaces finite Euclidean
+extension by the ability to extend maps on arbitrary finite metrics
+at H\"older exponent $1/2$. We then consider ordered arrays in a
+Banach space and its dual. A difficulty is that nontrivial type of
+the dual only gives an exponent strictly below one in a bound for
+alternating sums. We first use the extension hypothesis to improve
+that exponent to $1/2$. This uses the order of the arrays and does
+not assume type two of the dual. Finally, using the ordered walk
+method of \cite{OpenAI}, we force a pairing of order the number of
+scales. The improved alternating estimate and nontrivial dual type
+make the cost of the pairing sublinear in that number.
+
+\subsection{Extension on arbitrary half-snowflakes}
+
+For a finite metric space $(V,d)$ write $[f]_{1/2}$ for the Lipschitz
+constant with respect to $\sqrt d$ on the domain of $f$.
+
+\begin{lem}\label{half}
+Under the extension hypothesis of Theorem~\ref{main}, maps from
+subsets of every finite $(V,d)$ into $Y$ extend to $V$ with loss at
+most $K$ in $[\,\cdot\,]_{1/2}$. No type assumption is needed.
+\end{lem}
+\begin{proof}
+Use a mod-two graph cover, as in \cite{AGS,Ost}, with edge lengths.
+Let $E$ be the set of unordered pairs of distinct points of $V$,
+fix $o\in V$, and let $S_v$ consist of the subsets of $E$ with
+odd-degree vertex set $\{o\}\mathbin{\triangle}\{v\}$. Represent a
+subset $b$ by the Euclidean vector
+$(\sqrt{d_e}\,\one_{\{e\in b\}})_{e\in E}$, where $d_e$ is the
+distance between the endpoints. All fibres are nonempty. If $v\ne w$,
+the symmetric difference of any $b\in S_v,b'\in S_w$ contains a
+path from $v$ to $w$, by parity. Thus their Euclidean distance is
+at least $\sqrt{d(v,w)}$. Toggling just $\{v,w\}$ gives a bijection
+between the fibres at exactly this distance.
+
+Prescribe $f(v)$ throughout the fibre of each point where $f$ is
+given. The resulting data have Euclidean Lipschitz constant at most
+$[f]_{1/2}$. Extend to the union of the fibres, then average the
+extension uniformly on each fibre. The bijections give the required
+bound by the triangle inequality.
+\end{proof}
+
+\subsection{Type and first-order projections}
+
+Write $r,s_*>1$ for type exponents of $Y,Y^*$, respectively. Recall
+that type $u$ asks for
+\[
+  \Big(\EE\n{\sum_i\eps_i y_i}^u\Big)^{1/u}
+       \le T_u\Big(\sum_i\n{y_i}^u\Big)^{1/u}
+\]
+for independent uniform signs. We take $r<2$ and $s_*\le2$, decreasing $r$ if necessary. We use Pisier's
+theorem \cite{Pis} that nontrivial type is equivalent to
+$K$-convexity and passes to the dual. In particular the first
+Walsh projection on all sign cubes is bounded on $L_2(Y)$ by a
+common $P\ge1$. Also
+\begin{equation}\label{cotype}
+     \Big(\sum_i\n{y_i}^{s_*'}\Big)^{1/s_*'}
+       \le T_{s_*}(Y^*)\max_{\eps_i=\pm1}\n{\sum_i\eps_i y_i},
+             \qquad s_*'=s_*/(s_*-1).
+\end{equation}
+Indeed, choose norming functionals for the $y_i$, multiply them by
+nonnegative coefficients of $\ell_{s_*}$ norm one, and pair the two
+signed sums in expectation. Throughout the proof constants may
+depend on $Y$, its chosen type estimates and the extension bound
+$K\ge1$.
+
+\begin{lem}\label{hoeff}
+For independent finite random variables $a_1,\ldots,a_n$ and any
+$Y$-valued function $z$ of them,
+\[
+   \n{\sum_{i=1}^n(\EE[z\mid a_i]-\EE z)}_{L_2(Y)}
+                       \le C_P\n z_{L_2(Y)} .
+\]
+\end{lem}
+\begin{proof}
+Use the complexification with norm
+$\n{x+iy}^2=2\int_0^{2\pi}\n{x\cos u+y\sin u}^2\,du/(2\pi)$.
+The Walsh bound $P$ persists by integration. On any sign cube the
+projection $W_j$ onto Walsh monomials of degree $j\ge1$ has norm
+at most $(eP)^j$. Color the coordinates independently and uniformly
+with $j$ colors, and apply the first projection in each color class.
+The product has norm at most $P^j$ by Fubini, and its expectation is
+$(j!/j^j)W_j$ by testing on monomials. Consequently the Walsh
+multiplier $\sum_{j\ge0}z_0^j W_j$, with $W_0$ averaging, has norm
+at most two for $|z_0|\le(2eP)^{-1}$.
+
+On the product of the given laws let $E_i$ denote averaging out
+coordinate $i$ and use the polynomial family
+\[
+              U_\lambda=\prod_i(E_i+\lambda(\Id-E_i)).
+\]
+Its norm is at most two for $|2\lambda-1|\le(2eP)^{-1}$. Indeed,
+sample two independent copies of each coordinate, choose one of the
+two by a sign and apply the preceding Walsh multiplier with
+$z_0=2\lambda-1$ in the signs. Condition the output on the tuple
+selected by the original signs. Both the lift and conditioning are
+contractions on $L_2$. In each coordinate the multiplier keeps the
+selected value with coefficient $(1+z_0)/2$ and uses the independent
+other value with coefficient $(1-z_0)/2$. This gives exactly
+$U_\lambda$, also for complex coefficients by linearity.
+
+Choose a fixed integer $b$ so large that
+$|e^{i\theta/b}-1|\le(2eP)^{-1}$ for $|\theta|\le\pi$.
+Since $U_\lambda^b=U_{\lambda^b}$, the norm on the entire circle
+of radius $2^{-b}$ is at most $2^b$. Cauchy's estimate bounds the
+linear coefficient by $4^b$. This coefficient is the sum of the
+projections in the statement.
+\end{proof}
+\section{Ordered differences in the dual}
+
+Assume $Y$ satisfies the hypotheses of Theorem~\ref{main}. For
+a family $\varphi_i\in B_{Y^*}$ indexed by an ordered finite set,
+write
+\[
+           \psi_p=\varphi_i-\varphi_j
+             \quad\text{for an ordered pair }p=(i,j),\ i<j.
+\]
+Use $p<p'$ if both entries of $p$ precede both of $p'$.
+
+\begin{prop}\label{alternating}
+Given $B,L\ge1$, every sufficiently long family as above has a
+subfamily of length $B$ such that
+\begin{equation}\label{dualbound}
+            \n{\sum_{i=1}^n\psi_{p_i}}\le C\sqrt n
+ \qquad(p_1<\cdots<p_n,\quad 1\le n\le L).
+\end{equation}
+The constant is independent of $B,L$ and the family.
+\end{prop}
+
+We first prepare a cube argument. Suppose that for a given $n$ we
+have functionals $\psi_1,\ldots,\psi_n$ of norm at most two,
+vectors $h_1,\ldots,h_n\in Y$ and a number $D\ge1$ with
+\begin{align}
+  \n{\sum_{i\in I}\eps_i\psi_i}
+          &\le 2D\sqrt{|I|/n}+2
+               &&(I\subseteq\{1,\ldots,n\},\ \eps_i=\pm1),\label{signpsi}\\
+  \max_{\eps_i=\pm1}\n{\sum_i\eps_i h_i}
+          &\le C_0,\qquad
+            \sum_i\psi_i(h_i)\ge D-3 .\label{signh}
+\end{align}
+
+\begin{lem}\label{cube}
+Under \eqref{signpsi}--\eqref{signh} we have $D\le C\sqrt n$,
+where $C$ may also depend on $C_0$.
+\end{lem}
+\begin{proof}
+Increase $C_0$ to at least one. Its bound applies to all subsums
+with signs by averaging. Choose $\delta,\tau\in(0,1)$ small enough
+that $2C_0\sqrt\delta\le1/8$ and
+$4(K+1)\tau\le1/8$. By \eqref{cotype}, there can be at most
+$R=\lceil (T_{s_*}(Y^*)C_0/\tau)^{s_*'}\rceil$ disjoint subsets each
+supporting a signed sum of the $h_i$ of norm greater than $\tau$.
+Indeed take one such sum per subset and sign the sums themselves.
+Put $\rho=\delta/R$ and discard a maximal disjoint family of these
+subsets of size at most $\rho n$ each. The retained set $J$ omits
+at most $\delta n$ indices, and
+\begin{equation}\label{small}
+       \n{\sum_{i\in I}\eps_i h_i}\le\tau
+                 \quad(I\subseteq J,\ |I|\le\rho n).
+\end{equation}
+The discarded diagonal pairing has modulus at most
+$C_0(2D\sqrt\delta+2)$ by taking the expected pairing of the two
+signed sums on the discarded set. Thus
+\[
+                   \sum_{i\in J}\psi_i(h_i)\ge 7D/8-O_{C_0}(1).
+\]
+
+On the sign cube over $J$ write
+$f(\eps)=\sum_{i\in J}\eps_i h_i$ and
+$\Psi(\eps)=\sum_{i\in J}\eps_i\psi_i$.
+Take $0<\kappa<\rho$ with $C_0\sqrt\kappa\le\tau\sqrt\rho$,
+and put $m=\lfloor\kappa n\rfloor$. We may take $n\ge2/\kappa$,
+since otherwise $D\le 2C_0 n+3$ suffices. Prescribe $f$ on a
+maximal $m$-separated subset for Hamming distance. For a prescribed
+pair at distance $k$, the oscillation is bounded by $2\tau$ if
+$k\le\rho n$, by \eqref{small}, and by $2C_0$ otherwise. Thus the
+half-H\"older seminorm is at most $2\tau/\sqrt m$. By
+Lemma~\ref{half} there is an extension $F$ to the cube with seminorm
+at most $2K\tau/\sqrt m$. Every vertex is within $m$ of a
+prescribed one, so another use of \eqref{small} yields
+$\n{F-f}_\infty\le 2(K+1)\tau$. By \eqref{signpsi},
+\[
+  \EE\ip{\Psi}{F}
+       \ge\sum_{i\in J}\psi_i(h_i)-4(K+1)\tau(D+1)
+       \ge 3D/4-O_{C_0}(1).
+\]
+On the other hand, writing $\eps^{(i)}$ for the sign vector with
+coordinate $i$ flipped, we have
+\[
+ \EE\ip{\Psi}{F}
+   =\tfrac12\sum_{i\in J}\EE\eps_i
+        \psi_i(F(\eps)-F(\eps^{(i)}))
+   \le 2Kn\tau/\sqrt m .
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{Creating the bounded signed sums}
+
+\begin{proof}[Proof of Proposition~\ref{alternating}]
+Fix $L$. For each tuple $\mathbf p=(p_1,\ldots,p_n)$ of ordered
+pairs $p_1<\cdots<p_n$, with $n\le L$, choose
+$z_{\mathbf p}\in B_Y$ such that
+\begin{equation}\label{norming}
+    \sum_i\psi_{p_i}(z_{\mathbf p})
+          \ge \n{\sum_i\psi_{p_i}}-\eta ,
+                  \qquad \eta=1/(100L).
+\end{equation}
+For $1\le n\le L$ let $M_n=100n^2$. By repeated finite Ramsey
+theory pass to an ordered subfamily, of any prescribed finite length,
+on which the following quantities each have oscillation at most
+$\eta$ for a fixed order pattern of their indices:
+\begin{enumerate}
+\item the norm of $\sum_i\psi_{p_i}$,
+\item the scalar $\psi_p(z_{\mathbf p})$, allowing coincidences of
+indices,
+\item the norms of the finite averages and sums used below in
+\eqref{projection}, including their differences as displayed there.
+\end{enumerate}
+For precision, in (iii) for a given $n$ we can take all norms of
+linear combinations of at most $2nM_n^n$ terms $z_{\mathbf p}$ with
+coefficients $\pm M_n^{-n}$, allowing repetitions. Each test involves
+a bounded number of ranks for the fixed $L$. Record the ordered
+positions of all indices among the distinct ranks, round the real
+quantity to intervals of length $\eta$, and use Ramsey on subsets
+of the corresponding size. There are finitely many tests and colors.
+The lengths required below depend only on $L$ and the desired $B$.
+
+Let $D_k$ be the minimum norm in (i) for $k$ pairs. Choose $n$
+maximizing $D_k/\sqrt k$ over $1\le k\le L$ and write $D=D_n$.
+If $D<1$ the result holds already. For any ordered $n$ pairs,
+their corresponding functionals obey \eqref{signpsi}, by splitting
+a signed sum into the two sign classes and using the maximality
+of $D/\sqrt n$ and the oscillation bound. We construct pairs and
+vectors obeying \eqref{signh}.
+
+Put $M=M_n$ and $P_0=100n$. Divide part of the ordered family into
+$n$ successive blocks. In block $i$ fix $M$ ordered pairs called
+anchors, leaving at least $2P_0+8$ unused ranks immediately after
+each anchor, before the next anchor or the end of the block. Sample
+one anchor $a_i$ independently and uniformly in each block. For a
+pair $p$ in block $i$ write
+\[
+ X_i(p)=\EE_{\mathbf a_{\ne i}}
+        z_{(a_1,\ldots,a_{i-1},p,a_{i+1},\ldots,a_n)},
+        \qquad \bar z=\EE z_{\mathbf a}.
+\]
+By Lemma~\ref{hoeff} there is a deterministic tuple of selected
+anchors $a_i^0$ such that
+\begin{equation}\label{projection}
+              \n{\sum_i X_i(a_i^0)-n\bar z}\le C_P .
+\end{equation}
+Call the unused interval just after $a_i^0$ its gap.
+
+For any choice of pairs $p_i$ in their respective gaps,
+\begin{equation}\label{moving}
+              \n{\sum_i X_i(p_i)-n\bar z}\le C_P+1.
+\end{equation}
+Indeed, first replace each selected anchor by $p_i$ everywhere
+in \eqref{projection}, including in the averaging sets. All order
+patterns are preserved, so (iii) adds at most $\eta$ to the bound.
+Restore the original averaging sets while leaving the displayed
+arguments $p_i$ fixed. In any one average the probability of using
+a changed anchor is at most $n/M$, so the total norm error is at
+most $4n^2/M$. This proves \eqref{moving}.
+
+Choose two pairs $p_i<q_i$ in each gap and set
+\[
+                         h_i=X_i(p_i)-X_i(q_i).
+\]
+By \eqref{moving}, $\n{\sum_i h_i}\le 2(C_P+1)$ for every such
+choice. The same bound up to one applies to every subsum. Indeed
+hold the retained pairs fixed. For a discarded index choose
+$P_0+1$ successive disjoint pairs in its gap and average the
+difference over $P_0$ consecutive placements of $(p_i,q_i)$ in
+this list. Its average has norm at most $2/P_0$ by telescoping.
+These changes do not affect any other $X_j$ since its averaging
+sets are still the original anchors. Thus all signed sums are
+bounded by $C_0=4(C_P+1)+2$ by splitting signs.
+
+Finally $\sum_i\psi_{p_i}(X_i(p_i))\ge D-(n+1)\eta$. Indeed compare
+each term to $\psi_{p_i}(z_{\mathbf p})$ by (ii), then use
+\eqref{norming}. Choose each $q_i$ with at least $P_0+1$ spare
+ranks before it in the gap. In $\psi_{p_i}(X_i(q_i))$ replace $p_i$
+by each of the $P_0$ adjacent pairs of those ranks. The value
+changes by at most $\eta$ by (ii), whereas the average functional
+has norm at most $2/P_0$ by telescoping the original $\varphi$'s.
+Hence
+\[
+             \sum_i\psi_{p_i}(h_i)
+               \ge D-(2n+1)\eta-2n/P_0 \ge D-3 .
+\]
+Now Lemma~\ref{cube} gives $D\le C\sqrt n$. The choice of $n$ and
+(i) give \eqref{dualbound} for all the lengths in question.
+\end{proof}
+\section{An ordered test on many scales}
+
+Suppose for a contradiction that $Y$ is not superreflexive.
+We adapt the chart construction of \cite{OpenAI}. A signed sum
+of data at many scales will have bounded half-H\"older seminorm
+on a separated net. Extension will make its edge differences
+bounded while retaining a large pairing with odd dual labels.
+
+\subsection{Paired triangular arrays}
+
+There exists $a>0$ such that, given $B,L$ and $\eta>0$, there
+are $x_i\in B_Y,\varphi_i\in B_{Y^*}$, $1\le i\le B$, with
+\begin{equation}\label{triangle}
+                |\varphi_i(x_j)-a\ind{i\le j}|\le\eta .
+\end{equation}
+Moreover, for every $n\le L$ and $i_1<\cdots<i_{2n}$ we can arrange
+\begin{equation}\label{both}
+ \n{\sum_{j=1}^n(x_{i_{2j-1}}-x_{i_{2j}})}\le C n^{1/r},
+ \qquad
+ \n{\sum_{j=1}^n(\varphi_{i_{2j-1}}-\varphi_{i_{2j}})}
+                                      \le C\sqrt n .
+\end{equation}
+Indeed, by the James--Enflo criterion a nonreflexive Banach space is
+finitely representable in $Y$. Apply the triangular construction
+\cite[(2) and (A.1)]{OpenAI} in this space at arbitrary finite
+length. Embed the span of the vectors with norm at most one and
+inverse norm at most two, and divide the transferred functionals by
+two before extending them by Hahn--Banach. This gives
+\eqref{triangle} at any required length and accuracy.
+
+The second part of \eqref{both} follows by Proposition~\ref{alternating}.
+To obtain the first, pass to a further arbitrarily long finite
+subfamily on which the norm of every fixed signed sum of up to
+$4L$ terms has oscillation at most one over increasing tuples,
+again by finite Ramsey. For $2n$ pairs the type $r$ inequality
+gives signs with signed sum of the differences of norm at most
+$2T_r(Y)(2n)^{1/r}$. Reverse all signs if necessary and retain
+exactly $n$ positive pairs. To discard the others, place each pair
+in a separate ordered block of $2n+1$ ranks. Hold the retained
+pairs fixed and average each discarded pair over all adjacent
+placements in its block. Its average has norm at most $1/n$ by
+telescoping, while every full sum has the preceding bound plus one.
+One more use of homogeneity proves the first estimate in
+\eqref{both}.
+
+\subsection{The four moves and their charts}
+
+Partition the circle $\R/\Z$ by
+$A_s=[\alpha_s,\beta_s)=[s/4,(s+1)/4)$, for $0\le s<4$.
+Use $\bar s=s+2$ modulo four for the inverse letter. For $s=0,1$
+let $h_s$ be the increasing piecewise affine lift given by
+\[
+  \alpha_{\bar s}\mapsto\beta_s-1,\qquad
+  \beta_{\bar s}\mapsto\alpha_s,\qquad
+  \alpha_{\bar s}+1\mapsto\beta_s
+\]
+with affine interpolation and $h_s(x+1)=h_s(x)+1$.
+Set $h_{\bar s}=h_s^{-1}$. These lifts move points by at most two.
+The complement of the inverse arc maps to the arc of the letter.
+In particular $\theta=1/8$ satisfies
+$h_s(\theta)\bmod1\in A_s$ for both $s=0,1$.
+
+Write $h_w=h_{s_1}\circ\cdots\circ h_{s_k}$ for a word
+$w=s_1\cdots s_k$, including the identity for the empty word.
+Given a large integer $L$, take the finite ordered set (with $j$ integral)
+\[
+ \Lambda=\{\alpha_s+j,\beta_s+j: 0\le s<4,\ 0\le j\le L\}
+     \ \cup\
+     \{h_w(\theta+j): |w|\le L,\ 0\le j<L\}.
+\]
+Apply \cite[Proposition~3.2]{OpenAI} to the restrictions of $h_s$
+with domains $\Lambda\cap h_s^{-1}(\Lambda)$. This gives a finite
+reversible marked chain on strictly increasing charts
+$C:\Lambda\to\{1,\ldots,B\}$ for some $B$. Each stationary edge
+$(C,s,C')$ has the same law as its reversal $(C',\bar s,C)$.
+Given the initial chart, the letter is uniform. Except with
+probability at most $\delta=L^{-4}$ one has simultaneously
+\begin{equation}\label{transport}
+                  C'(x)=C(h_s(x))\qquad(x,h_s(x)\in\Lambda).
+\end{equation}
+Call these edges matching. Matching is invariant under reversal.
+Take the arrays \eqref{triangle}--\eqref{both} for this $B,L$ with
+$\eta=L^{-3}$.
+
+\subsection{One scale}
+
+For $1\le N\le L$ let
+\[
+ f_N(C)=\sum_{j=0}^{N-1}x_{C(\theta+j)},\qquad
+ G_{N,s}(C)=\sum_{j=0}^{N-1}
+            (\varphi_{C(\alpha_s+j)}-\varphi_{C(\beta_s+j)}).
+\]
+On matching edges with $s=0,1$ put $g_N(C,s,C')=G_{N,s}(C)$.
+On inverse edges take the negative of the value on their reversals.
+Set $g_N=0$ on nonmatching edges. For a state function $f$ write
+$\Delta f=f(C')-f(C)$. With edge expectations taken in the stationary
+law and $b_N(C)=\EE[g_N\mid C]$, we have
+\begin{equation}\label{three}
+    \n{g_N}_\infty\le C_1\sqrt N,\qquad
+    \EE\n{b_N}\le C_1,\qquad
+    \EE\ip{g_N}{\Delta f_N}\ge c_1N-C_1.
+\end{equation}
+The first bound follows from \eqref{both}. For the second, on
+a matching edge with inverse letter $\bar s$ for $s=0,1$,
+use $h_{\bar s}(\alpha_s)=\beta_{\bar s}$ and
+$h_{\bar s}(\beta_s)=\alpha_{\bar s}+1$ to get
+\[
+     g_N=-G_{N,s}(C')=G_{N,\bar s}(C)+
+         \varphi_{C(\alpha_{\bar s}+N)}-\varphi_{C(\alpha_{\bar s})}.
+\]
+The sum of $G_{N,s}(C)$ over the four letters telescopes to two
+endpoint terms. Comparing with the uniform average over the letters
+thus gives $\EE\n{b_N}\le 3+C_1\delta\sqrt N$, up to adjustment of
+the constant.
+
+For the pairing, consider a matching edge with $s=0,1$.
+By \eqref{triangle} and \eqref{transport} the pairing is $a$
+times the change in the number of points in the union of
+$A_s+j$, $0\le j<N$, when the points $\theta+j$ are replaced by
+$h_s(\theta)+j$, up to an error $4N^2\eta$. In each case at least
+$N-2$ final points count. For $s=1$ the initial count is zero.
+Thus the $s=1$ term gains at least $aN-O(1)$ and the $s=0$ term
+loses at most a constant. The same contributions occur on reversals.
+Using the failure probability $\delta$ gives the last bound in
+\eqref{three} with $c_1>0$ independent of $L,N$.
+
+Form the undirected graph of positive-mass matching edges, keeping
+all charts of positive stationary probability as vertices. For
+two vertices $C,C'$ joined by a path of $1\le k\le L$ such edges,
+\begin{equation}\label{pathupper}
+   \n{f_N(C')-f_N(C)}
+       \le C_2\big(N^{1/r}+\min(k,N)\big).
+\end{equation}
+Choose a matching letter for every step. Transport along all suffixes
+of the word $w$ gives
+$f_N(C')=\sum_{j=0}^{N-1}x_{C(h_w(\theta)+j)}$.
+Set $u=\lfloor h_w(\theta)-\theta\rfloor$ so that $|u|\le2k$.
+Pair the final point with index $j$ to the initial point of index
+$j+u$ whenever present. The paired differences either vanish or
+form an alternating array by interlacing. At most $2\min(|u|,N)$
+terms are left unpaired. This proves \eqref{pathupper} by the
+first inequality of \eqref{both}.
+
+\subsection{Summing the scales}
+
+Put $\gamma=2/r-1<1$ and fix $\gamma<\beta<1$. Use $L=2^l$ tending
+to infinity and the dyadic scales
+\[
+  \mathcal N=\{2^i:\lceil\beta l\rceil\le i\le l\},
+  \qquad J=|\mathcal N|,\quad N_-=\min\mathcal N,\quad
+  m=\lceil L^\gamma\rceil .
+\]
+Thus $J\to\infty$ and $m\le N_-$ for large $L$. For independent
+uniform signs $\sigma_N$ set
+\[
+    f=\sum_{N\in\mathcal N}\sigma_N f_N/\sqrt N,\qquad
+    g=\sum_{N\in\mathcal N}\sigma_N g_N/\sqrt N,\qquad
+    b(C)=\EE_{\rm edge}[g\mid C].
+\]
+The conditional expectation here fixes the signs. From
+\eqref{three}, orthogonality of signs, and type $s_*>1$ of $Y^*$, we get
+\begin{equation}\label{summed}
+   \EE_{\sigma,{\rm edge}}\ip{g}{\Delta f}\ge c_1J-O(1),\qquad
+   \EE_{\sigma,{\rm edge}}\n g\lesssim J^{1/s_*},\qquad
+   \EE_{\rm edge}\n b\lesssim 1/\sqrt{N_-}.
+\end{equation}
+The last bound holds for every sign choice. For every choice we
+also have, at graph distance $k\ge1$ in a component,
+\begin{equation}\label{coarse}
+                       \n{f(C')-f(C)}\lesssim\sqrt m+\sqrt k .
+\end{equation}
+If $k\le L$, sum \eqref{pathupper} after division by $\sqrt N$.
+The sum of $N^{1/r-1/2}$ is $O(\sqrt m)$ since $r<2$.
+The sum of $\min(k/\sqrt N,\sqrt N)$ is $O(\sqrt k)$ by splitting
+at $k$. For $k>L$ the crude bound $\n f_\infty\lesssim\sqrt L$
+suffices.
+
+In each component prescribe $f$ on a maximal $m$-separated subset
+for graph distance. By \eqref{coarse}, its half-H\"older seminorm
+is bounded uniformly. Extend componentwise by Lemma~\ref{half} to
+get $F$. Every vertex is within distance $m$ of a prescribed one,
+so \eqref{coarse} and the extension estimate give
+\[
+       \n{F-f}_\infty\lesssim\sqrt m,\qquad
+       \n{\Delta F}\lesssim1\quad\text{on matching edges}.
+\]
+For each sign choice, reversal and oddness give
+$\EE_{\rm edge}\ip g{\Delta(f-F)}
+ =-2\EE_{\rm edge}\ip b{f-F}$.
+Since $g$ vanishes on all nonmatching edges, \eqref{summed} yields
+\[
+        c_1J-O(1)\lesssim J^{1/s_*}+\sqrt{m/N_-}.
+\]
+This is impossible as $J\to\infty$ and proves Theorem~\ref{main}.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AGS} G. Arzhantseva, E. Guentner and J. \v Spakula, \emph{Coarse non-amenability and coarse embeddings}, Geom. Funct. Anal. \textbf{22} (2012), 22--36. \href{https://doi.org/10.1007/s00039-012-0145-z}{doi:10.1007/s00039-012-0145-z}.
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172.
+\bibitem{CNR} A. Chang, A. Naor and K. Ren, \emph{Random zero sets with local growth guarantees}, \href{https://arxiv.org/abs/2410.21931}{arXiv:2410.21931}.
+\bibitem{James} R. C. James, \emph{Nonreflexive spaces of type 2}, Israel J. Math. \textbf{30} (1978), 1--13. \href{https://doi.org/10.1007/BF02760825}{doi:10.1007/BF02760825}.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{Naor} A. Naor, \emph{De-H\"oldering factorization}, \href{https://arxiv.org/abs/2609.07564v2}{arXiv:2609.07564v2}.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 2026. \href{https://doi.org/10.83295/8u3k-23gp}{doi:10.83295/8u3k-23gp}.
+\bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026. \href{https://doi.org/10.83295/sqwg-s4mh}{doi:10.83295/sqwg-s4mh}.
+\bibitem{Ost} M. I. Ostrovskii, \emph{Low-distortion embeddings of graphs with large girth}, J. Funct. Anal. \textbf{262} (2012), 3548--3555. \href{https://doi.org/10.1016/j.jfa.2012.01.020}{doi:10.1016/j.jfa.2012.01.020}.
+\bibitem{Pis} G. Pisier, \emph{Holomorphic semigroups and the geometry of Banach spaces}, Ann. of Math. (2) \textbf{115} (1982), 375--392.
+\end{thebibliography}
+\end{document}

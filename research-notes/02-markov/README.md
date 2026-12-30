@@ -1,5 +1,14 @@
 # Can reversible walks and martingales have different best exponents?
 
+## The spaces with finite Lipschitz self-extension · 30 December 2026
+
+**Which Banach spaces let you extend any Lipschitz map from a finite set into the space to any larger finite set in that space, with uniformly bounded loss?** The proposed answer is precisely the Hilbert spaces up to isomorphism and the $\mathcal L_\infty$-spaces.
+
+* [Type two, cotype two and Lipschitz self-extension](gaussian.pdf) ([source](gaussian.tex), 8 pages). For infinite-dimensional $X,Y$ with $Y$ of nontrivial type, uniform finite extension from $X$ to $Y$ forces superreflexivity of both, type two of $X$ and cotype two of $Y$. The inequalities hold at two. The two tests use opposite sides of the same positive semidefinite matrix. For a source of trivial type, the precise condition is linear injectivity of $Y^{**}$ up to isomorphism.
+* [Hilbert-domain extension and superreflexivity of the target](target.pdf) ([source](target.tex), 8 pages). For a Banach target of nontrivial type, finite extension from Hilbert space forces superreflexivity. The proof passes to arbitrary finite metrics with distances raised to $1/2$, and tests a multiscale walk against an ordered family in the dual. This treats one necessary condition in [Question 26 of Chang, Naor and Ren](https://arxiv.org/abs/2410.21931). Their general target characterization remains open here.
+
+For arbitrary subsets the self-extension theorem gives necessary conditions. Sufficiency follows for spaces complemented in their bidual. The older question on extension of **linear** operators from finite-dimensional subspaces remains separate. These papers use the [source-side results](triples.pdf) below. Build with `latexmk -pdf gaussian.tex target.tex`. Research drafts by Willy Nilsson with substantial AI assistance and AI-assisted review. No external referee review, formal verification or priority claim.
+
 ## Free group actions and the two type exponents · 30 December 2026
 
 [Read the 8-page paper](actions.pdf) · [LaTeX source](actions.tex)
