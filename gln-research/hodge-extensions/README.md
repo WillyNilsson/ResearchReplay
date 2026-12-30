@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [When does a formal bundle come from an ordinary bundle?](algebraize.pdf)
+
+[Source](algebraize.tex) · [Finite coefficient tests](algebraize_check.py) · [Output](algebraize_checks.txt)
+
+For a prescribed compatible system on a punctured proper flat family, the proposed criterion measures only the images of sections in the special fiber at the codimension-two boundary points. Under the hypotheses of section 1, bounded colength is equivalent to algebraization on a neighborhood and to stabilization with a uniform delay. The proof uses the dual system and works over a complete noetherian local base of arbitrary dimension. Section 6 gives exact dual colengths over a trait with Gorenstein local rings at these points.
+
+Section 8 gives an algebraic example in which every successive cokernel still has codimension-two support in the special fiber. This concerns the condition in [Baranovsky, arXiv:0802.4338v2](https://arxiv.org/abs/0802.4338v2), Proposition 7(i) and Corollary 8, as read in the proof there. The replacement criterion uses different images. Existence of a bounded system in the Hodge applications remains open.
+
 ## [A local length test for lifting cycles](local.pdf)
 
 [Source](local.tex) · [Growth and obstruction examples](poles.pdf) ([source](poles.tex), [checks](poles_check.py), [output](poles_checks.txt)) · [Padé approximation and a digit formula](contact.pdf) ([source](contact.tex), [checks](contact_check.py), [output](contact_checks.txt))
