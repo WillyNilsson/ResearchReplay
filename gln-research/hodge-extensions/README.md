@@ -26,6 +26,8 @@ The verification script checks the finite representation data. The analytic and 
 
 On the cube of a genus-seven curve, the pencil given by the product of the three ninth-root coordinates isolates a rank-16 part of the middle cohomology. Invariant degree-two classes on its smooth surface fibers are divisor classes. Passing to a finite cover and applying the Leray filtration gives support on a divisor for that rank-16 part. Its weight-one twist supplies two copies of the Mumford representation. Sections 5–8 identify the periods and obtain algebraic partial permutations.
 
+**Prior work.** A [December 21 announcement and follow-up](https://rstation.ai/r/hodge_conjecture/posts/193) claim the individual all-powers result in greater generality and mixed non-CM cases via Eisenstein sixfolds. The proposed pencil is a separate approach. The mixed statement here includes CM members. No claim of priority. A [second calculation](mumford_independent.py) averages traces over all 162 elements and checks the adjoint by another method ([output](mumford_independent.txt)).
+
 The script computes all 729 character triples and the quaternion identities. The pencil, geometric support, period argument and passage to powers are written proofs. This draft uses a different auxiliary curve from the degree-36 model. It makes no claim to the general conjecture or to priority.
 
 ## [Rank and central characters on tensor powers](profile.pdf)
