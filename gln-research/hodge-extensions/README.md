@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Adding independent rank obstructions](amplify.pdf)
+
+[Source](amplify.tex) · [Sharp threshold](rank.pdf) ([source](rank.tex)) · [An integral gap at excess one](gap.pdf) ([source](gap.tex)) · [Chern calculations](amplify_check.py) · [Output](amplify_checks.txt)
+
+For a bundle on a special fiber, ask how low the generic rank of a matrix lifting its presentation can be. An algebraic primitive witness to failure of specialization gives a lower bound equal to the codimension when the lower characters spread. For independent parameters the costs add even if the lift mixes the factors. A shared parameter can invalidate the contraction argument.
+
+In middle degree the lower bound is attained when we may choose the deleted hypersurfaces. For the indicated first Lefschetz failure and abelian variation tests this gives an equivalent question about one determinant, with an existential choice of special bundle and presentation. A compatible singular lift always exists at every infinitesimal order. Existence over the actual affine open remains unresolved in the conjectural cases. The separate integral note proves that excess one cannot occur stably when the determinant extends.
+
 ## [Optimizing punctured lifts](unipotent.pdf)
 
 [Source](unipotent.tex) · [A sharp one-variable estimate](sharphalf.pdf) ([source](sharphalf.tex), [checks](sharphalf_check.py), [output](sharphalf_checks.txt)) · [Matrices and the dual problem](dilworth.pdf) ([source](dilworth.tex), [checks](dilworth_check.py), [output](dilworth_checks.txt))
