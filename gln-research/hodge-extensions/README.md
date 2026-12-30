@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [A local length test for lifting cycles](local.pdf)
+
+[Source](local.tex) · [Growth and obstruction examples](poles.pdf) ([source](poles.tex), [checks](poles_check.py), [output](poles_checks.txt)) · [Padé approximation and a digit formula](contact.pdf) ([source](contact.tex), [checks](contact_check.py), [output](contact_checks.txt))
+
+Remove a smooth intersection of two hyperplanes. Every vector bundle then lifts through all infinitesimal orders on the remaining open set. The test measures how many sections fail to lift near the generic point of the intersection. In fiber dimension D, the proposed bound forces spreading up to a change on the omitted locus if this length is small enough compared with the logarithm of the order. The exponent in the appendix is 2^(D−1). The geometric applications require the precise primitive or separating classes in sections 9–10.
+
+A fixed algebraic transition can have quadratic growth even with constant Grothendieck class and trivial determinant. In characteristic two one example has an exact binary digit formula. A prescribed quotient can force growth of at least N−1 at order N. **These bounds are for specified choices. Finding sufficiently small lengths after optimizing remains open.**
+
 ## [How small must an infinitesimal lift be?](jets.pdf)
 
 [Matrix argument](jets.tex) · [A single curve](curve.pdf) ([source](curve.tex)) · [Quadratic cohomology bound](windows.pdf) ([source](windows.tex)) · [Exact checks](jets_check.py) · [Output](jets_checks.txt)
