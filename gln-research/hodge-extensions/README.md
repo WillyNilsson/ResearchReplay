@@ -4,6 +4,16 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Mixed products over all three quartic fields](acrossquartic.pdf)
+
+Conditional on the [quartic constructions](quartic.pdf), an integer shift by a shared elliptic character achieves the exact joint level even when the naive sum of separate levels is too large. This extends the mixed statement to products over all three fields, with the independence condition of Section 1. In particular it permits arbitrary mixtures of the non-CM cases specified there. [Source](acrossquartic.tex) · [Exact tests](acrossquartic_check.py) · [Output](acrossquartic_checks.txt).
+
+## [Quartic fields and the specified Kuga–Satake tensor](quartic.pdf)
+
+For a projective complex K3 surface suppose its transcendental part has rank at most three over one of the cyclotomic fields of conductors 5, 8 and 12, by Hodge endomorphisms with conjugation adjoint. This draft proposes algebraicity of the actual Clifford correspondence and ordinary and generalized rational Hodge on the mixed powers with its Kuga–Satake varieties. It uses two orientations of a product pencil, then a larger reference surface and a rational Hodge isometry. The auxiliary abelian assertion treats one indefinite place. See Section 8 for the precise joint restriction at CM periods and Section 24 for prior results. Ordinary Hodge on powers of a single such surface was known.
+
+[Source](quartic.tex) · [Pencil tests](quartic_check.py) · [Marking tests](quartic_markings.py) · [Independent arithmetic](quartic_independent.py) · [Further independent checks](quartic_review.py). The tests cover finite calculations. Support, the Hodge group, descent and period arguments are written proofs for review.
+
 ## [Counting top forms on product pencils](intervals.pdf)
 
 [Source](intervals.tex) · [Two independent counts](intervals_check.py) · [Output](intervals_checks.txt)
