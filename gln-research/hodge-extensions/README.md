@@ -48,9 +48,11 @@ In a single sum without unary variables, two forms can be arbitrary in degrees f
 
 ## [Arbitrary binary quintics](quintics.pdf)
 
-[Source](quintics.tex) · [Checks](quintics_check.py) · [Output](quintics_checks.txt)
+[Source](quintics.tex) · [Matrix check](quintics_check.py) · [CM triple](cmtriple_check.py) · [Fourfold test](fourfold_check.py) · [Rank enumeration](ranks_check.py)
 
-In degree five the proposed argument covers all products, including special points with extra endomorphisms. The unrestricted statement uses the recent [CM theorem](https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026) as an external input. The direct proof avoids it for all powers of any one such curve, and for products without the exceptional combination of three CM types on page 6. The external proof and priority have not been independently verified here.
+In degree five the proposed argument covers all products, including special points with extra endomorphisms. The unrestricted statement uses the recent [CM theorem](https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026) as an external input. The direct proof avoids it for every power of any one such curve, and for products without the exceptional combination of three CM types. The external proof and priority have not been independently verified here.
+
+Sections 6–8 reduce the exceptional case to twelve rational dimensions in codimension two for each triple. They occur in a sixfold of predicted primitive rank 472. Sections 9–10 give a proposed list of exactly fourteen attainable primitive Hodge dimensions for fourfolds defined by three binary quintics. All these fourfolds are covered without that external input. See [matrix](quintics_checks.txt), [triple](cmtriple_checks.txt), [fourfold](fourfold_checks.txt) and [list](ranks_checks.txt) outputs.
 
 ## Reproduce
 
@@ -67,6 +69,9 @@ python3 growth_check.py | diff - growth_checks.txt
 python3 prime_check.py | diff - prime_checks.txt
 python3 twoforms_check.py | diff - twoforms_checks.txt
 python3 quintics_check.py | diff - quintics_checks.txt
+python3 cmtriple_check.py | diff - cmtriple_checks.txt
+python3 fourfold_check.py | diff - fourfold_checks.txt
+python3 ranks_check.py | diff - ranks_checks.txt
 tectonic prime.tex
 tectonic twoforms.tex
 tectonic quintics.tex
