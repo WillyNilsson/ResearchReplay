@@ -34,6 +34,24 @@ For an individual rational Hodge class, the proposed test controls the ranks of 
 
 [Lin and Zhang](https://arxiv.org/abs/2609.03784) already cover independently very general binary forms in degrees at least seven. No firstness claim is made. The low-degree cases and comparison with recent preprints require care. The degree-eleven calculation independently counts the fixed surface characters. Sections 8–11 extend the pencil argument to transcendental parameters and all but finitely many of any bounded algebraic degree. There is also a pointwise test by reduction modulo 23. For the degree-eleven pencil with fixed Fermat surface, the argument predicts 2,700 primitive rational Hodge dimensions for every integer parameter congruent to 1 modulo 23. The [exact check](frobenius_check.py) verifies the finite-field part only. See its [output](frobenius_checks.txt).
 
+## [Cyclic covers and split hypersurfaces of prime degree](prime.pdf)
+
+[Source](prime.tex) · [Checks](prime_check.py) · [Output](prime_checks.txt)
+
+For a binary form of prime degree p at least five, consider its cyclic p-fold cover of the projective line. Assume that the only rational endomorphisms of its Jacobian are those from the deck action. The proposed result includes arbitrary powers and mixtures of such covers, their Jacobians, Fermat hypersurfaces and split sums. The argument builds on work by Shioda, Schoen, Zarhin and [OpenAI](https://github.com/openai/math/tree/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026). A tenfold example has predicted primitive rational Hodge dimension 12,548, including four extra determinant dimensions.
+
+## [Two unrestricted binary forms](twoforms.pdf)
+
+[Source](twoforms.tex) · [Checks](twoforms_check.py) · [Output](twoforms_checks.txt)
+
+In a single sum without unary variables, two forms can be arbitrary in degrees five and seven. In higher prime degrees a sufficient condition concerns the ranks of the simple summands for the two exceptional covers. An integer array at eleven explains a limitation of the calculation. It is not a geometric counterexample.
+
+## [Arbitrary binary quintics](quintics.pdf)
+
+[Source](quintics.tex) · [Checks](quintics_check.py) · [Output](quintics_checks.txt)
+
+In degree five the proposed argument covers all products, including special points with extra endomorphisms. The unrestricted statement uses the recent [CM theorem](https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026) as an external input. The direct proof avoids it for all powers of any one such curve, and for products without the exceptional combination of three CM types on page 6. The external proof and priority have not been independently verified here.
+
 ## Reproduce
 
 From this directory, check distributed file digests before rebuilding. The Python scripts use the standard library only. PDFs rebuilt with different toolchains may have different bytes.
@@ -46,6 +64,12 @@ python3 local_check.py | diff - local_checks.txt
 python3 determinant_check.py | diff - determinant_checks.txt
 python3 frobenius_check.py | diff - frobenius_checks.txt
 python3 growth_check.py | diff - growth_checks.txt
+python3 prime_check.py | diff - prime_checks.txt
+python3 twoforms_check.py | diff - twoforms_checks.txt
+python3 quintics_check.py | diff - quintics_checks.txt
+tectonic prime.tex
+tectonic twoforms.tex
+tectonic quintics.tex
 tectonic growth.tex
 tectonic determinant.tex
 tectonic bridge.tex
