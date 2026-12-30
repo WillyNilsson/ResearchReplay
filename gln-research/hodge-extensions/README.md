@@ -4,6 +4,16 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Mixed products of K3 and Mumford families over five fields](forest.pdf)
+
+An exact minimization over a finite forest combines the three quartic constructions and the two cubic-base Mumford constructions. The conclusion depends on the specified geometric inputs and the lists of admissible periods. Sharing two elliptic characters between the same two sources can defeat the shift argument. This is a limitation of the proof method. [Source](forest.tex) · [Finite tests](forest_check.py) · [Output](forest_checks.txt).
+
+## [Mumford tensor sources for two sextic K3 loci](sextic.pdf)
+
+Given the two independent-period constructions, the proposed result algebraizes the specified Clifford map and gives ordinary and generalized rational Hodge on the mixed powers of a K3 surface with its Kuga–Satake variety. The field on transcendental cohomology is cyclotomic of conductor 7 or 9. Rank one and all CM periods in rank two are allowed. Non-CM binary planes in the main theorem must be isotropic at finite places. Section 11 exhibits why that hypothesis does real work. Section 12 gives a separate, conditional implication from an external Eisenstein construction at conductor 9.
+
+The reference surfaces and the ordinary Hodge result for powers of one surface have predecessors, credited in Section 10. [Source](sextic.tex) · [Monomial and character checks](sextic_check.py) · [Independent arithmetic and examples](sextic_review.py) · [Output](sextic_review.txt).
+
 ## [Mixed products over all three quartic fields](acrossquartic.pdf)
 
 Conditional on the [quartic constructions](quartic.pdf), an integer shift by a shared elliptic character achieves the exact joint level even when the naive sum of separate levels is too large. This extends the mixed statement to products over all three fields, with the independence condition of Section 1. In particular it permits arbitrary mixtures of the non-CM cases specified there. [Source](acrossquartic.tex) · [Exact tests](acrossquartic_check.py) · [Output](acrossquartic_checks.txt).
