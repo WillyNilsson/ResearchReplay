@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Lifting a numerical primitive part on the original square](square.pdf)
+
+[Source](square.tex) · [One scalar](scalar.pdf) ([source](scalar.tex), [checks](scalar_check.py), [output](scalar_checks.txt)) · [Auxiliary tests](lift.pdf) ([source](lift.tex), [checks](lift_check.py), [output](lift_checks.txt)) · [A filtered Kummer example](wall.pdf) ([source](wall.tex))
+
+Assuming algebraic parity, the diagonal has a numerical decomposition for any fixed unequal positive rational weights on the square. Lifting its primitive equation to cohomology is equivalent to the Lefschetz standard conjecture. The complementary equation can stay numerical. A weighted trace has a forced sign, and its vanishing is the unresolved step. The scalar note gives an integer defect using ordinary traces, without a parity hypothesis. The auxiliary note includes a symmetric test and a signed-square obstruction under algebraic degree projectors.
+
+The example uses a threefold over the field of 13 elements. It deliberately restricts the allowed cycles. Even actual cohomological signs, the regular graphs in the specified collection and numerical hard Lefschetz on products can coexist with six missing links and a numerical primitive class of signed square −12. The full set of algebraic cycles on this threefold satisfies the conjecture. This limits a line of proof and gives no geometric counterexample.
+
 ## [A balance test for Lefschetz inverses](balance.pdf)
 
 [Source](balance.tex) · [Finite checks](balance_check.py) · [Output](balance_checks.txt)
