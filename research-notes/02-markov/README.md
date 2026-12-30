@@ -1,5 +1,19 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Three type exponents and the failure of Lipschitz extension · 30 December 2026
+
+[Read the 18-page manuscript](triples.pdf) · [LaTeX source](triples.tex) · [Finite checks](check_extension.py)
+
+Can Hilbert-valued Lipschitz maps fail to extend on a superreflexive Banach space of Rademacher type two? **The draft proposes yes**, even if the space has martingale and Markov type at every exponent below two. Corollary 15 gives one map on a compact countable set with no Lipschitz extension. Maurey's theorem guarantees a uniform extension bound for linear operators from subspaces of the same domain into Hilbert space.
+
+The draft makes three further claims.
+
+* **Classification.** Let $r,p,t$ denote the critical exponents of martingale, Markov and Rademacher type, respectively. Theorem 1 proposes precisely $(1,1,t)$ with $1\le t\le2$, and $1<r\le p\le t\le2$. All logically compatible endpoint patterns occur. This part uses the pair classification below. The boundary case of Rademacher type two without nontrivial Markov type already follows from James and [OpenAI](https://doi.org/10.83295/8u3k-23gp).
+* **Extension.** For each fixed $1\le q<\infty$, a real Banach space is superreflexive if and only if it admits uniformly bounded extension of $\alpha$-Hölder maps into $\ell_q$ at some $\alpha>1/\max(q,2)$. On the examples in the classification the threshold is $p/\max(q,2)$, with the same endpoint behavior as Markov type. See Theorems 11, 12 and 16. The proof of the characterization is independent of the pair classification. It uses ordered charts from OpenAI's Markov type argument and, at $q=1$, [OpenAI's metric Markov cotype theorem](https://doi.org/10.83295/sqwg-s4mh).
+* **Duality.** Theorem 17 gives reflexive spaces of Rademacher cotype two with every possible infimal metric Markov cotype, including failure at every finite exponent.
+
+For review, pay particular attention to the forest estimate in Section 2, the transfer from charts to all short paths in Lemma 13, the clipping and sign estimate in Theorem 16, and the currents in Theorem 17. Build with `latexmk -pdf triples.tex`. Run `python3 check_extension.py` for 8,640 tree, data and scale combinations, 199,287 paths with continuations and 16,384 sign tests. These computations check finite steps only. This is a research draft by Willy Nilsson with substantial AI assistance. It has had AI-assisted mathematical review, with no external peer review or formal verification. We make no priority claim.
+
 ## Full range of exponents and a quantitative converse · 30 December 2026
 
 [Read the 28-page manuscript](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Finite checks](check_spectrum.py)

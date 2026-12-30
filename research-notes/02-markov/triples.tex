@@ -1,0 +1,845 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=9pt]{caption}
+\hypersetup{pdftitle={Type exponents and the failure of Hilbert-valued Lipschitz extension}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+
+\drafttitle{BANACH SPACE GEOMETRY \quad / \quad INDEPENDENT SIGNS AND WALKS}
+{Type exponents and the failure of\\ Hilbert-valued Lipschitz extension}
+{We construct a superreflexive Banach space of Rademacher type two on which Hilbert-valued Lipschitz maps from compact subsets need not have any Lipschitz extension. Such a space can even have Markov and martingale type at every exponent below two. We propose a classification of the critical exponents of martingale, Markov and Rademacher type, including endpoint attainment. The construction uses oriented sums on short simple paths in graphs of large girth. Interpolation gives the martingale inequality. For the independent-sign estimate we show that only a sparse set of edges requires a geometric argument. The relevant neighborhoods are forests, where we partition the vertices by cutting edges at successive thresholds of variation. A parity construction on integer flows gives exact thresholds for H\"older extension into $\ell_q$ for all $1\le q<\infty$. We show that admitting such extension at some exponent above $1/\max(q,2)$ characterizes superreflexivity. The dual examples have Rademacher cotype two and can have any prescribed infimal metric Markov cotype from two to infinity.}
+
+\section{The three tests}
+
+Suppose that a Banach space behaves quadratically under independent signs. In a superreflexive space, how much worse can a reversible walk behave? Can the inequalities for martingales be substantially worse still?
+
+Throughout we use real Banach spaces. For $1\le a\le2$, write $\mathfrak t_{a,m}(X)$ for the least $C$ such that
+\begin{equation}\label{mart}
+     \EE\Big\|\sum_{i=1}^m d_i\Big\|^a\le C^a\sum_{i=1}^m\EE\n{d_i}^a
+\end{equation}
+for all martingale differences adapted to any filtration, and set $\mathfrak t_a=\sup_m\mathfrak t_{a,m}$. For Rademacher type, write $T_a(X)$ for the least $C$ when we use just $d_i=\eps_i x_i$ for deterministic vectors and independent uniform signs, over all $m$. For Markov type in the fixed-time formulation of \cite{Ball,NPSS}, take the least $M=M_a(X)$ such that
+\begin{equation}\label{MT}
+   \EE\n{f(Z_m)-f(Z_0)}^a\le M^a m\EE\n{f(Z_1)-f(Z_0)}^a
+\end{equation}
+for every finite stationary reversible Markov chain $(Z_i)$, every $m\ge1$ and every map $f$ from the state space to $X$. A space has the indicated type at $a$ if the corresponding constant is finite.
+
+Let $r(X),p(X),t(X)$ be the respective suprema for martingale, Markov and Rademacher type. Say an endpoint is \emph{attained} if the inequality holds at that supremum.
+
+\begin{thm}\label{main}
+The possible triples $(r(X),p(X),t(X))$ are precisely
+\[
+  \{(1,1,t):1\le t\le2\}
+       \ \cup\
+  \{(r,p,t):1<r\le p\le t\le2\}.
+\]
+All endpoint patterns occur subject to the following two rules. An endpoint equal to one is attained. When successive entries agree, attainment of the earlier one forces attainment of the later one. All examples can be taken separable and reflexive.
+\end{thm}
+
+In particular one can impose Rademacher type two, put the best exponent for a reversible walk at any point in $(1,2)$, and independently put the martingale exponent anywhere in the interval from one, excluded, up to that point. The constants are allowed to depend on the exponents.
+
+\paragraph{Necessary restrictions.}
+Martingale type implies Markov type at the same exponent by Pisier's renorming theorem \cite{Pisier} and the result of Naor, Peres, Schramm and Sheffield \cite[Theorem 2.3]{NPSS}. Markov type implies Rademacher type at the same exponent. Indeed, use the stationary walk flipping a uniform coordinate on $\{-1,1\}^m$, with $f(\eps)=\sum_{i=1}^m\eps_i x_i$. After $m$ steps the probability that a given coordinate has changed is
+\[
+      b_m=\frac{1-(1-2/m)^m}{2}\ge\frac{1-e^{-2}}2 .
+\]
+Conditionally on the starting signs, the mean displacement vector is $-2 b_m f(\eps)$. Jensen's inequality and \eqref{MT} give \eqref{mart} for these signs with $C=M_a(X)/b_m$, so $T_a(X)\lesssim M_a(X)$. Type one always holds. Finally $p(X)>1$ implies superreflexivity by OpenAI \cite[Theorem 1.1]{OpenAI}, and hence $r(X)>1$ by \cite{Pisier}.
+
+\paragraph{The two ingredients for sufficiency.}
+Our companion manuscript \cite[Theorem 1]{Spectrum} gives all possible pairs $(r,p)$ and their allowed endpoints. When its Markov endpoint is attained the examples also have $t=p$ attained, since they contain $\ell_p$. We construct spaces where independent signs have the best possible behavior even with prescribed losses for random walks.
+
+Naor, Peres, Schramm and Sheffield \cite[\S8, item 1]{NPSS} discussed whether Rademacher and Markov type could coincide or almost coincide. At the nonsuperreflexive boundary, James's nonreflexive example of Rademacher type two \cite{James} combined with \cite{OpenAI} already separates the two exponents as far as possible. We are particularly interested in the full range \emph{within} the superreflexive class.
+
+\begin{thm}\label{blockthm}
+For every $1\le p<2$ there is a separable reflexive Banach space of martingale type $p$ and Rademacher type two with no Markov type greater than $p$. For every $1<p\le2$ there is also a separable Banach space of Rademacher type two having martingale type at every $a<p$ in $[1,p)$ but failing Markov type $p$.
+\end{thm}
+
+We prove Theorem~\ref{blockthm} independently of the companion's classification. In particular it gives the triples $(p,p,2)$ with both lower endpoints attained or both missed, using Hilbert space for the attained case $p=2$. Section~\ref{sec:assembly} combines the two ingredients.
+
+\paragraph{Extension to Hilbert space.}
+The linear and nonlinear versions of the extension question have different answers under the assumption of Rademacher type two. For background see \cite{JL,Ball,NPSS,NR}. In Section~\ref{sec:extension} we show that even in superreflexive domains of Rademacher type two, a uniform factor for extending Hilbert-valued Lipschitz maps from subsets need not exist. Given $1/2\le\beta\le1$, we can arrange that the supremum of the exponents $\alpha\in(0,1]$ for which $\alpha$-H\"older extension to Hilbert space has bounded loss is exactly $\beta$, with either choice of endpoint attainment for $\beta>1/2$. For $\beta=1/2$ attainment is automatic. For $\beta=1$ the attained case is Hilbert space itself. Theorem~\ref{hilbert} gives the other cases. We then prove the following characterization in Theorem~\ref{thm:sr}.
+\begin{center}
+\emph{A real Banach space is superreflexive if and only if Hilbert-valued\\
+$\alpha$-H\"older extension has bounded loss for some $\alpha>1/2$.}
+\end{center}
+The same characterization holds for $\ell_q$, $2\le q<\infty$, with $1/q$ in place of one half. For $1\le q<2$ the threshold remains one half. The obstruction uses integer flows on graphs carrying ordered labels from \cite{OpenAI}. These extension results are independent of the companion manuscript.
+
+\paragraph{Dual spaces.}
+We conclude in Section~\ref{sec:dualmarkov} with a separation in the reverse direction of the inequalities. Even among reflexive spaces with Rademacher cotype two the infimal metric Markov cotype can have any value in $[2,\infty]$. We count failure at every finite exponent as infinity. At each finite infimum both choices of attainment occur.
+
+\paragraph{Idea of the construction.}
+In a graph of large girth, a random walk locally looks like a walk on a tree. It travels linearly far before a cycle can be detected. We want its successive signed edge vectors to add coherently along the surviving path, while independent random signs give only square-root growth. We build a norm out of the largest simultaneous collection of such path tests subject to a capacity on each edge. Weighting the packings according to their size lets us concentrate the independent-sign estimate on edges that carry appreciable variance. The girth is chosen so large that these edges and their neighborhoods together see only a forest. This reduction is specific to the independent-sign test. The martingale bound will come from interpolation with a Hilbert norm.
+
+\section{An edge norm with Rademacher type two and linear path growth}\label{sec:graph}
+We write $C,c$ for positive absolute constants whose values may change. Use a finite simple graph $G$ with edge set $E$ and one choice of orientation for each edge. Regard $x\in\R^E$ as an odd labeling, using the negative scalar in the opposite direction. Write $x(P)$ for its oriented sum on a simple path $P$. Fix a positive integer $n$. Define
+\begin{equation}\label{eq:packZ}
+ W_k(x)^2=\max_{\mathcal P}\sum_{P\in\mathcal P}|x(P)|^2,
+ \qquad
+ Z(x)^2=(1-2^{-1/2})\sum_{k\ge1} k^{-1/2}W_k(x)^2 ,
+\end{equation}
+where $\mathcal P$ ranges over families of at most $k$ edge-disjoint paths of lengths between one and $n$. All sums indexed by $k$ or $m$ in this section use the powers of two starting at one. Both expressions define norms by Minkowski, the series converges since $W_k$ stabilizes, and $Z(e)=1$ on every coordinate vector. In particular
+\begin{equation}\label{eq:oneP}
+                  Z(x)\ge W_1(x)=\max_P |x(P)|.
+\end{equation}
+Put $H(x)=\n{x}_2$ and $J(x)^2=Z(x)^2+H(x)^2$.
+We will prove an absolute bound on $T_2(J)$ for graphs of sufficiently large girth, independent of $n$.
+
+\subsection{Forests}
+
+\begin{lem}\label{lem:forest-type}
+On every finite forest, $T_2(Z)\le C$ with an absolute constant.
+\end{lem}
+\begin{proof}
+First suppose the paths in \eqref{eq:packZ} can have arbitrary length within each component. Let $S=\sum_i\eps_i x_i$. Root each component and define at its vertices
+\[
+ F(v)=(x_i([o,v]))_i,\qquad d(v,w)=\n{F(v)-F(w)}_2
+\]
+using its root $o$. These pseudodistances are used only within one component. Write
+\[
+ D_m^2=\max_{|\mathcal P|\le m}\sum_{[v,w]\in\mathcal P}d(v,w)^2
+                  \le\sum_i W_m(x_i)^2,\qquad
+ \delta_m=D_m/\sqrt m ,
+\]
+again using edge-disjoint paths.
+We construct nested partitions of the forest into connected pieces, such that at level $m$ there are at most $2m$ cut edges in all and each piece has $d$-diameter at most $2\delta_m$.
+
+For a fixed $m$, process vertices from leaves towards roots. At a vertex $v$, consider each child $w$ and the piece still attached to $w$. If some vertex $z$ of that piece has $d(v,z)>\delta_m$, cut the edge $[v,w]$ and record $[v,z]$. Otherwise attach that piece to $v$. At the end of this step all vertices still attached below $v$ are within $\delta_m$ of $v$. Thus the resulting pieces have the required diameter. Recorded paths are edge-disjoint because each is removed with its cut from all subsequent consideration. There are fewer than $m$ cuts, since $m$ recorded paths would contradict the choice of $D_m$. At level $m$ now use all cuts obtained for dyadic levels up to and including $m$. This gives the claimed nested partitions. The level one partition has no cuts.
+
+Choose a representative in each piece and write $F_m(v)$ for its $F$ value. For $m\ge2$ write $G_m=F_m-F_{m/2}$. Then
+\[
+            \n{G_m(v)}_2\le2\delta_{m/2}.
+\]
+The values $F_m(v)$ converge to $F(v)$ since $D_m$ is eventually constant. As $F_1$ is constant on each component, on every path $[v,w]$ we have
+\[
+     S([v,w])=\sum_{m\ge2}\ip{\eps}{G_m(w)-G_m(v)} .
+\]
+
+Fix a level $m\ge2$. For each of its cut edges list both scalar variables $\ip{\eps}{G_m(t)}$ at its two endpoints $t$. There are at most $4m$ variables, each of $L^6$ norm at most $C\delta_{m/2}$ by the scalar Khintchine inequality. On any path meeting no cut the level contribution is zero. Otherwise the two endpoint values on the path equal the listed values on its first and last cut, on the sides facing the respective endpoints, since $G_m$ is constant on the pieces. For a family of at most $k$ edge-disjoint paths this uses at most $2k$ different entries of the list, counting entries by edge and side.
+
+Consequently, if $U_{k,m}$ is the largest $\ell_2$ norm of the level contributions over such path families, $U_{k,m}^2$ is at most twice the sum of the largest $2k$ squares in the list, or of all squares if the list is shorter. Taking the whole sum or applying H\"older and Jensen gives
+\[
+ (\EE U_{k,m}^2)^{1/2}
+ \le C\min\{\sqrt m, k^{1/3}m^{1/6}\}\,\delta_{m/2}.
+\]
+Indeed the sum over at most $2k$ entries is bounded by $(2k)^{2/3}$ times the cube root of the sum of all sixth powers. The estimate holds even when the path family depends on the signs.
+
+By Minkowski first over the paths and then over the signs,
+\[
+ k^{-1/4}(\EE W_k(S)^2)^{1/2}
+ \le C\sum_{m\ge2}
+       \min\{(m/k)^{1/4},(k/m)^{1/12}\}\,(m/2)^{-1/4}D_{m/2}.
+\]
+This convolution has a summable kernel on the dyadic indices. Squaring and summing in $k$ proves
+\[
+       \EE Z(S)^2\le C\sum_m m^{-1/2}D_m^2\le C'\sum_i Z(x_i)^2.
+\]
+
+For the length restriction, root the forest and give each edge the depth of its endpoint nearer the root. Cut the depths into intervals $[jn,(j+1)n)$. Each edge at depth $jn$ together with its descendants within the interval forms one cell. Regard these cells as a disjoint union of trees, duplicating common vertices. Keep all paths in this new forest, with no length limit. A simple path of length at most $n$ splits at its highest vertex and the depth boundaries into at most four cell paths. Conversely every simple path in a cell splits into at most two paths of length at most $n$. Both splittings preserve edge-disjointness. Thus, writing $W_k'$ for the unrestricted cell test, $W_k\le 2W_{4k}'$ and $W_k'\le\sqrt2 W_{2k}$. The resulting $Z$ norms are comparable by an absolute factor, as is seen by shifting the dyadic index. This proves the lemma.
+\end{proof}
+
+\subsection{Passing to graphs of large girth}
+
+\begin{prop}\label{radupper}
+When $n\ge4$ and $G$ has girth greater than $20 n^5$, $T_2(J)\le C$.
+\end{prop}
+\begin{proof}
+First observe on every graph that
+\[
+ W_k(x)^2\le k^{1/3}\Big(\max_{\mathcal P}\sum_{P\in\mathcal P}
+                   |x(P)|^3\Big)^{2/3}
+             \le k^{1/3} n^{4/3}\n{x}_3^2,\qquad
+ Z(x)^2\le C n^{4/3}\n{x}_3^2.
+\]
+Use H\"older within each path and edge-disjointness, then sum the geometric series on the dyadic indices.
+
+Normalize $\sum_i J(x_i)^2\le1$ and put $S=\sum_i\eps_i x_i$,
+$\sigma_e^2=\sum_i |x_i(e)|^2$. Thus $\sum_e\sigma_e^2\le1$.
+Let $A=\{e:\sigma_e^2>n^{-4}\}$, so $|A|\le n^4$. On the complement, writing $S_0=S\one_{E\setminus A}$, the scalar moment bound gives
+\[
+ \EE Z(S_0)^2\le C n^{4/3}\Big(\sum_{e\notin A}\sigma_e^3\Big)^{2/3}
+                   \le C .
+\]
+
+Let $F$ be the union, with its incident vertices, of all edges at edge distance at most $n$ from $A$, where adjacent edges have distance one. This is a forest. Indeed it is the union of at most $|A|$ connected subgraphs of intrinsic diameter at most $2n+2$, one around each active edge. Each component therefore has intrinsic diameter at most $(2n+2)|A|$, by following a simple chain of intersecting subgraphs. A cycle would give a nontree edge in a breadth-first tree and hence a cycle of length at most $2(2n+2)|A|+1$, contradicting the girth bound.
+
+Every tested path meeting $A$ lies entirely in $F$. All the others have the same sum for $S$ and $S_0$. Consequently
+\[
+                 Z(S)^2\le Z_F(S|_F)^2+Z(S_0)^2 .
+\]
+Restriction is contractive since every path family in the subgraph is still admissible. Applying Lemma~\ref{lem:forest-type} to the deterministic forest $F$ and adding $\EE H(S)^2=\sum_i H(x_i)^2$ proves the proposition.
+\end{proof}
+
+\section{Interpolation and the martingale inequality}\label{sec:interp}
+
+Use $n\ge4$ and a connected finite $4$-regular simple graph $G$ of girth greater than $20 n^5$. Such graphs of arbitrary girth can be obtained as follows. Take the reduced words of length at most $g$ on two generators and their inverses. Left multiplication by each generator, when it stays in this set after reduction, is a partial bijection. Complete the two partial bijections to permutations. No nonempty reduced word of length at most $g$ acts trivially since it moves the empty word, following its successive suffixes. The Cayley graph of the finite group generated by these permutations and their inverses is therefore connected, $4$-regular and simple for $g\ge3$, with girth greater than $g$.
+
+Let $1\le p<2$. For $p=1$ take $B=J$. For $1<p<2$ set $\theta=2-2/p$ and use the real interpolation norm
+\begin{align}
+ K(a,x)^2 &=\inf_{x=y+z}\left(J(y)^2+a^2 H(z)^2\right),\label{K}\\
+ B(x)^2 &=2\theta(1-\theta)
+       \int_0^\infty a^{-2\theta}K(a,x)^2\frac{\dd a}{a}.\label{B}
+\end{align}
+Write $X_{G,p}$ for the space of edge arrays with norm $B$. Here $K(a,\cdot)$ is a quotient norm. The minimizing split is unique since
+$H^2$ is strictly convex, and depends continuously on $(a,x)$ for $a>0$ by finite-dimensional compactness and uniqueness. It is odd in $x$. The integral defines a norm by Minkowski and the bound $K(a,x)\le\min(J(x),aH(x))$. Its normalization uses
+\begin{equation}\label{scalarK}
+     2\theta(1-\theta)\int_0^\infty a^{-2\theta}
+          \min(1,a^2 b^2)\frac{\dd a}{a}=b^{2\theta}\quad(b>0).
+\end{equation}
+In particular $B\le J$.
+
+\begin{prop}\label{struct}
+Uniformly for $1\le p<2$, $n$ and $G$ as above, the spaces $X_{G,p}$ satisfy
+\begin{gather}
+  T_2(X_{G,p})\le C,\qquad
+  B(\mathbf e_e)\le\sqrt2,\qquad B(x)\ge 2^{-1/2} H(x),\label{coords}\\
+  B(x)\ge 2^{-1/2} k^{1/p-1}|x(P)|\qquad (P\text{ simple of length }1\le k\le n).
+       \label{pathlower}
+\end{gather}
+\end{prop}
+\begin{proof}
+For $p=1$ use Proposition~\ref{radupper} and \eqref{eq:oneP}. Otherwise split $x_i=y_i+z_i$ optimally for $K(a,x_i)$ at the same $a>0$ for all $i$. Testing the sum with the indicated split gives
+\[
+  \EE K\Big(a,\sum_i\eps_i x_i\Big)^2
+    \le\EE J\Big(\sum_i\eps_i y_i\Big)^2+
+         a^2\EE H\Big(\sum_i\eps_i z_i\Big)^2
+    \le C\sum_i K(a,x_i)^2
+\]
+by Proposition~\ref{radupper} and Hilbert orthogonality. Integrate to get the type bound. The coordinate upper estimate follows from $B\le J$. The lower estimate follows by integrating
+$K(a,x)\ge 2^{-1/2}H(x)\min(1,a)$ since $J\ge H$. For any path as indicated,
+$|x(P)|\le J(y)+\sqrt{k}H(z)$ for each split $x=y+z$. Thus
+$K(a,x)\ge 2^{-1/2}|x(P)|\min(1,a/\sqrt k)$. Now \eqref{scalarK} gives \eqref{pathlower}.
+\end{proof}
+
+\subsection{The martingale inequality}
+
+\begin{prop}\label{martupper}
+Let $W$ be a finite or countable $\ell_2$ sum of spaces $X_{G,p}$, allowing parameters $p_j,n_j$ to vary with the summand. If $1<s\le p_j$ for every $j$, then $\mathfrak t_s(W)\le C$ for an absolute $C$.
+\end{prop}
+
+\begin{proof}
+We first bound the second moment in a single block with $p\ge s>1$.
+Let $(x_i)$ be differences on a finite filtration whose conditional laws given the respective pasts are symmetric. Allow adapted nonnegative $b_i$ with $\sum_i b_i\le1$ pathwise and $x_i=0$ when $b_i=0$, such that the conditional law of $(x_i,b_i)$ is unchanged by negating $x_i$. For fixed $a>0$, split each $x_i=y_i+z_i$ optimally for $K(a\sqrt{b_i},x_i)$, using zeros when $b_i=0$. Each part is conditionally symmetric. By the triangle inequality and Cauchy--Schwarz,
+\[
+ J\Big(\sum_i y_i\Big)^2\le\Big(\sum_i J(y_i)\Big)^2
+        \le\sum_i b_i^{-1}J(y_i)^2 ,
+\]
+where terms with $b_i=0$ are omitted throughout. Using Hilbert orthogonality on the other part gives
+\[
+ \EE K\Big(a,\sum_i x_i\Big)^2
+     \le 2\sum_i\EE b_i^{-1} K(a\sqrt{b_i},x_i)^2 .
+\]
+Integrate as in \eqref{B} and use the change of variables $a'=a\sqrt{b_i}$ separately on each outcome. The result is
+\begin{equation}\label{martK}
+    \EE B\Big(\sum_i x_i\Big)^2
+        \le 2\sum_i\EE b_i^{\theta-1}B(x_i)^2 .
+\end{equation}
+
+
+For a conditionally symmetric sequence in $W$ with $\sum_i\n{x_i}^s\le1$ pathwise, use $b_i=\n{x_i}^s$ simultaneously in every block. For $\theta_j=2-2/p_j$ we have $\theta_j-1\ge1-2/s$. Thus summing \eqref{martK} gives
+\begin{equation}\label{budget}
+   \EE\Big\|\sum_i x_i\Big\|^2
+       \le 2\sum_i\EE b_i^{1-2/s}\n{x_i}^2\le2 .
+\end{equation}
+
+Here and below we use the stopping argument from \cite[\S7]{Spectrum}.
+Write $V^s=\sum_i\n{x_i}^s$ and $S^*=\max_j\|\sum_{i\le j}x_i\|$. In the absence of the pathwise budget, stop when the partial sum norm first exceeds $t>0$. Retain subsequent differences up to, but excluding, the first that would make their new total $s$-cost exceed $(\beta t)^s$, where $0<\beta\le1/2$. This gives conditionally symmetric differences by evenness of the decision in the current difference. On $V\le\beta t$ the overshoot at the crossing is at most $\beta t$, and all subsequent terms are retained. If also $S^*>2t$, the partial sums of the retained sequence must exceed $t/2$ in norm. Apply \eqref{budget} conditionally at the crossing, dividing the retained sequence by $\beta t$, and use Doob's weak maximal inequality for the squared norm. This yields
+\[
+  \PP\{S^*>2t\}\le\PP\{V>\beta t\}+8\beta^2\PP\{S^*>t\}.
+\]
+Take $\beta=1/16$, integrate against $s t^{s-1}\dd t$ and use $2^{-s}\ge1/4$ to absorb the last term.
+
+For general differences on finite filtrations, take copies sampled from their conditional laws given the respective preceding atoms with fresh independent auxiliary randomness. In the filtration enlarged by the samples up to each step, the original and copied differences are conditionally independent and identically distributed given the enlarged past. Their differences are conditionally symmetric. Jensen's inequality conditionally on the original outcome and the triangle inequality on inputs lose at most a factor two in the norm estimate. For arbitrary finite sequences in $L_s$ approximate the successive partial sums by simple functions measurable at the respective times. Project the terminal sum by conditional expectation onto the increasing finite filtrations generated by these approximants. The partial sums converge in $L_s$ to the originals by contractivity, proving the proposition.
+\end{proof}
+
+\section{The cost of a walk and the three exponents}
+
+\begin{prop}\label{lower}
+For $1\le a\le2$ the same finite-dimensional spaces satisfy
+\[
+                   M_a(X_{G,p})\ge c\,n^{1/p-1/a}
+\]
+with an absolute constant $c>0$.
+\end{prop}
+\begin{proof}
+By \eqref{pathlower} a signed indicator of a simple path of length $k\le n$ has norm at least $2^{-1/2} k^{1/p}$.
+
+Take the stationary simple random walk on $G$, labeling each step by the signed coordinate vector of its edge. Successive backtracks cancel. Since the girth is greater than $2n+1$, up to time $n$ the reduced path from the starting vertex is simple. Its length increases by one at zero, and otherwise increases with probability $3/4$ and decreases with probability $1/4$. Thus at time $n$ the expected length is at least $n/2$, and the length is at least $n/4$ with probability at least $1/3$. The sum of the signed labels is exactly the signed indicator of $P$ for the reduced path $P$.
+
+For clarity, \eqref{MT} applies with the same constant to these odd step labels by \cite[Lemma 2.3]{OpenAI}. Lift the chain to the product with an integer box $[-R,R]^E\cap\Z^E$, starting with independent uniform box position. Shift the corresponding coordinate by the orientation sign on each move and reject any proposal leaving the box by holding the full state. The product distribution is reversible by detailed balance. Take the box position itself as the vector-valued test. For fixed graph and fixed $n$, the probability of starting within $n$ of a face tends to zero as $R\to\infty$. Passing to the limit gives the claim, since the increments have bounded norm. The one-step norm is at most $\sqrt2$, while \eqref{pathlower} gives an $L_a$ displacement at least $c n^{1/p}$. This proves the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{blockthm}]
+For $1\le p<2$ take the $\ell_2$ sum of the spaces above at fixed $p$ over all dyadic $n\ge4$. This is a separable reflexive space, as is any countable Hilbertian sum of finite-dimensional spaces. Proposition~\ref{martupper} gives martingale type $p$ when $p>1$ (for $p=1$ it is automatic), Proposition~\ref{struct} gives Rademacher type two by summing the squared estimates, and Proposition~\ref{lower} excludes every Markov type $a>p$.
+
+For $1<p\le2$ choose $1<p_0\le p_j<p$ with $p_j\uparrow p$ and dyadic $n_j\ge4$ with $n_j^{1/p_j-1/p}\to\infty$. Use the $\ell_2$ sum with these parameters. The uniform estimate in Proposition~\ref{struct} gives Rademacher type two including when $p=2$. For any $1<s<p$, a tail has $p_j\ge s$, giving martingale type $s$ by Proposition~\ref{martupper}. The finite head has martingale type two by equivalence with a Euclidean norm and hence has type $s$ in the martingale sense. The lower bound of Proposition~\ref{lower} excludes Markov type $p$, as well as every larger exponent up to two.
+\end{proof}
+
+\section{Assembling the three exponents}\label{sec:assembly}
+
+We finish the proof of Theorem~\ref{main}. For any of the three tests, a finite direct sum has the property at a given exponent exactly when every summand has it. Indeed for exponent $a$ use the equivalent $\ell_a$ norm on that finite sum, and add the estimates. We use downward permanence of all three properties. For Rademacher type this follows by the monotonicity of moments and sequence norms, and for martingale type by the smooth renorming theorem \cite{Pisier}. For Markov type on Banach spaces use the odd-label lift above and the truncation argument of \cite[\S2]{Spectrum}. Call the spaces of Theorem~\ref{blockthm} $G_p^+$ for the attained case, $G_p^-$ for the missed case, taking $G_2^+=\ell_2$.
+
+We record two auxiliary choices.
+
+\begin{enumerate}
+\item For $1<t\le2$ let $U_t^+=\ell_t$, with all three exponents $t$ attained. Its martingale type at $t$ follows by summing the scalar estimate
+\[
+ |a+b|^t\le |a|^t+t |a|^{t-2}ab+C_t|b|^t
+\]
+over coordinates and taking expectations, with derivative zero at $a=0$. Independent signs on unit vectors exclude any larger Rademacher exponent.
+\item Take $(1+t)/2\le u_j<t$ with $u_j\uparrow t$ and $D_j^{1/u_j-1/t}\to\infty$. Then
+\[
+      U_t^-=\left(\bigoplus_j\ell_{u_j}^{D_j}\right)_2
+\]
+has martingale type at every $1<s<t$ and fails Rademacher type $t$ and every larger exponent by testing unit vectors. For the positive assertion, a tail has $u_j\ge s$. On this tail the norm is uniformly smooth of power type $s$. We give the direct verification below.
+\end{enumerate}
+
+Indeed for $s\le u\le2$ and $N=\n{\cdot}_u$ we have
+\[
+  N(x+y)^2-N(x)^2-D(N^2)(x)y
+     \le C_s\left(N(x)^{2-s}N(y)^s+N(y)^2\right).
+\]
+For $N(y)\le N(x)/2$ with $x\ne0$, scale to $N(x)=1$, first apply the scalar estimate at exponent $u$ coordinatewise and then Taylor expand the power $2/u$ in a compact subinterval of $(0,\infty)$. The scalar constant can be taken uniform by the bound
+$\big|\operatorname{sgn}(b)|b|^{u-1}-\operatorname{sgn}(a)|a|^{u-1}\big|\le 2 |b-a|^{u-1}$. For larger $y$ use the triangle inequality and the derivative bound $2N(x)$. The derivative at $x=0$ is zero. Sum the displayed estimate and apply H\"older on the tail. For the resulting norm $N$ on the tail, concavity of the power $s/2$ at $N(x)^2$ gives
+\[
+     N(x+y)^s-N(x)^s-D(N^s)(x)y\le C'_s N(y)^s
+\]
+when $0<N(y)\le N(x)/2$. The remaining cases follow directly. One can first work with finitely many blocks. Taking expectations along a martingale and passing to the limit proves the assertion. The finite head makes no difference.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $1<r\le p\le t\le2$. Take the following three summands.
+\begin{enumerate}
+\item From \cite[Theorem 1 and \S7]{Spectrum} take a space with critical martingale exponent $r$ with the desired endpoint choice, and Markov type $t$ attained. Its critical Markov exponent is $t$ and it contains $\ell_t$ isometrically, so its Rademacher exponent is also $t$ attained.
+\item Use $G_p^+$ or $G_p^-$ according as the Markov endpoint is to be attained or missed.
+\item Use $U_t^+$ or $U_t^-$ according as the Rademacher endpoint is to be attained or missed.
+\end{enumerate}
+The minima are $r,p,t$. An attained martingale endpoint is compatible with a missing endpoint in another summand precisely when that summand has strictly larger martingale exponent. The same check applies to Markov type. The two rules in the theorem therefore give exactly the stated possibilities.
+
+For $r=p=1$ and $t>1$ take $G_1^+$ together with $U_t^+$ or $U_t^-$ as required. For $(1,1,1)$ take $(\bigoplus_{j\ge1}\ell_1^j)_2$ and test independent signs inside the blocks. All spaces used here are reflexive, by the form of the sums or by the presence of nontrivial martingale type.
+\end{proof}
+
+\section{Extension into sequence spaces}\label{sec:extension}
+
+The same graph construction separates two extension problems. Every bounded linear operator from a linear subspace of any of our spaces $G_p^\pm$ to Hilbert space extends with bounded loss by Maurey's theorem \cite{Maurey,NR}, since the domain has Rademacher type two. For Lipschitz data on arbitrary subsets the extension factors are unbounded when $p<2$, already on finite sets. This also happens for $G_2^-$, where both martingale and Markov type hold arbitrarily close to two.
+
+For $0<\alpha\le1$ let $e_\alpha(X,Y)$ be the least uniform factor in extending $\alpha$-H\"older maps from arbitrary subsets of $X$ to all of $X$, with values in $Y$. We use the seminorm
+\[
+       [f]_\alpha=\sup_{u\ne v}\frac{\n{f(u)-f(v)}}{\n{u-v}^\alpha}.
+\]
+The classical extension thresholds between sequence spaces provide a useful comparison \cite{Phase,NPSS,NR}. For example the threshold $2/q$ when the domain is Hilbert space and $q>2$ is known. Our interest is in varying the threshold while retaining Rademacher type two and even superreflexivity. We first treat $2\le q<\infty$, then return to the smaller exponents in Theorem~\ref{thm:small}.
+
+\subsection{The cost of a return}
+
+We give details of the trace argument from the Markov method of Ball \cite{Ball}. Let $P$ be an irreducible reversible chain with stationary probabilities $\pi$ on a finite set $V$, and $\varnothing\ne A\subset V$. Let $\tau=\min\{j\ge1:Z_j\in A\}$ and write $\EE_A$ for expectation from the stationary law conditioned on starting in $A$. For any map $F:V\to Y$ into a Banach space and any $1\le a\le2$,
+\begin{equation}\label{trace}
+ \pi(A)\EE_A\n{F(Z_\tau)-F(Z_0)}^a
+ \le M_a(Y)^a\sum_{i,j}\pi_iP_{ij}\n{F(j)-F(i)}^a .
+\end{equation}
+For $0<a<1$ the same conclusion holds with constant one.
+
+To prove this, choose positive killing rates $k_i$. Consider transitions at rate one according to $P$, including any holds, and killing at rate $k_i$ at $i$. Use initial masses $\pi_i k_i$, writing the endpoint pair as $(I,J)$. We claim
+\[
+      \EE\n{F(J)-F(I)}^a\le
+      M_a(Y)^a\sum_{i,j}\pi_iP_{ij}\n{F(j)-F(i)}^a ,
+\]
+where the left side is an integral with these unnormalized masses. Divide all rates at $i$ by $k_i$, preserving the visited list. Killing is now at independent rate one. Using an independent Poisson clock of rate $\rho\ge\max_i 1/k_i$, take transitions according to $P$ at a clock tick with probability $1/(\rho k_i)$ and hold otherwise. This chain is reversible for the initial masses. The number of ticks up to killing is independent of the discrete chain, of mean $\rho$. Apply \eqref{MT} conditionally on that number and average. For $a<1$ use subadditivity instead.
+
+Take $k_i=b$ on $A$ and $k_i=1/b$ elsewhere. Count only paths from $A$ making a transition before death, surviving until that first return, then dying before the next transition. The multiplier on the mass of a particular such return path of length $l$ relative to the original stationary chain is
+\[
+        b\cdot\frac1{1+b}\cdot
+                 \left(\frac b{1+b}\right)^{l-1}\cdot\frac b{1+b}.
+\]
+It tends to one as $b\to\infty$. Fatou's lemma proves \eqref{trace}.
+
+\begin{lem}\label{positive}
+If $X$ has Markov type $2\alpha$, then $e_\alpha(X,\ell_2)\le M_{2\alpha}(X)^\alpha$. When $2\alpha<1$ the bound is one for any $X$.
+\end{lem}
+\begin{proof}
+We include the familiar harmonic extension argument to specify the version used. Write $K=M_{2\alpha}(X)^\alpha$ or $K=1$ below exponent one. Take a finite set of points $x_i\in X$, Hilbert data $f_i$ of seminorm at most one on a nonempty index set $A$, and arbitrary strictly positive symmetric edge weights on distinct pairs. Normalize the directed weights to sum to one and write them as $\pi_iP_{ij}$ by taking row sums $\pi_i$. Extend $f$ harmonically to $h$, using the mean data at first hit on $A$. Then
+\[
+  \sum_{ij}\pi_iP_{ij}\n{h_j-h_i}^2
+   = \pi(A)\EE_A\n{f_{Z_\tau}-f_{Z_0}}^2
+   \le K^2 \sum_{ij}\pi_iP_{ij}\n{x_i-x_j}^{2\alpha}.
+\]
+Indeed, expanding the left side gives $2\sum_i\pi_i\ip{h_i}{h_i-(Ph)_i}$, with only $i\in A$ contributing. On $A$, $(Ph)_i$ is the return average and the return kernel preserves $\pi|_A$ by path reversal. This gives the identity, and the inequality follows from \eqref{trace} on $X$.
+
+The candidate extensions lie in the compact convex hull of the data pointwise, so nonnegative weights follow by a limit. The attainable vectors of squared edge lengths enlarged coordinatewise form a closed convex upper set by convexity of the squared norm and compactness. If the vector of desired bounds lay outside this set, strict separation would give nonnegative weights contradicting the preceding estimate. Thus there is a simultaneous extension on the finite set. Finally one uses weak compactness of closed Hilbert balls and the finite intersection property, bounding each candidate value by its constraint to one fixed datum. The empty and one-point cases are immediate.
+\end{proof}
+
+
+\begin{lem}\label{positiveq}
+Let $2\le q<\infty$ and $0<\alpha\le1$. If $1\le q\alpha\le2$ and $X$ has Markov type $q\alpha$, then $e_\alpha(X,\ell_q)\le C_q M_{q\alpha}(X)^\alpha$. When $q\alpha<1$ the bound is $C_q$ for every $X$.
+\end{lem}
+\begin{proof}
+Take the same harmonic extension $h$ and write $u(z)=\n z_q^q$.
+There is $c_q>0$ with
+\[
+ u(z+w)\ge u(z)+Du(z)w+c_q u(w).
+\]
+This follows coordinatewise by homogeneity and the positive infimum
+of $|a+1|^q-|a|^q-q|a|^{q-2}a$ on $\R$, interpreting the derivative
+at zero as zero.
+Start the chain in $A$ as for \eqref{trace}, and apply this inequality
+along $h(Z_j)-h(Z_0)$ until the first return. The derivative vanishes
+at the first step, and at all later steps the conditional mean of
+the increment is zero by harmonicity. Telescoping and using the
+occupation formula before return gives
+\[
+ c_q\sum_{ij}\pi_iP_{ij}\n{h_j-h_i}_q^q
+        \le \pi(A)\EE_A\n{f_{Z_\tau}-f_{Z_0}}_q^q .
+\]
+One may first stop at $\tau\wedge m$ and let $m\to\infty$ since the
+values stay in the compact convex hull of finite data. Apply
+\eqref{trace} on the domain and repeat separation and weak compactness
+with powers $q$ in place of squares.
+
+\end{proof}
+
+\subsection{Integer flows above a separated set}\label{sec:lift}
+
+\begin{prop}\label{extensionblock}
+Let $G=(V,E)$ be a finite connected $4$-regular simple graph of girth greater than $n^2$, where $n$ is sufficiently large, and let $U\subset V$ with $|V\setminus U|\le n^{-5}|V|$. Suppose that $1\le p\le2$ and a linear map $\Psi:\R^E\to X$ into a Banach space satisfies
+\[
+  \n{\Psi\mathbf e_e}\le 4,\qquad
+  \n{\Psi x}\ge \tfrac13\n x_2,\qquad
+  \n{\Psi\mathbf 1_P}\ge \tfrac1{12}\min(k,n)^{1/p},
+\]
+for every edge $e$, vector $x$ and simple path $P$ of length $k<n^2$ starting in $U$, using the signed indicator in the last inequality. For $2\le q<\infty$ and $p/q<\alpha\le1$ there are finite subsets $A'\subset V'\subset X$ and a map $f:A'\to\ell_q^n$ with $[f]_\alpha\le C$ such that every extension $F:V'\to\ell_q$ satisfies
+\[
+              [F]_\alpha\ge c_q(\log n)^{\alpha/p-1/q}.
+\]
+\end{prop}
+\begin{proof}
+Put $r=\lfloor\frac1{12}\log_4 n\rfloor$ and let $A$ be a maximal subset of $U$ separated by graph distance at least $r$. We take $n$ large enough that $r\ge2$. Every vertex in $U$ is within distance $r$ of $A$.
+
+Fix a root $o$ and a spanning tree. For a vertex $v$ let $a_v$ be the signed indicator of the tree path from $o$ to $v$. Write $\partial$ for the incidence map with $\partial \mathbf e_{vw}=\mathbf e_w-\mathbf e_v$, using $\mathbf e_{vw}$ for the signed edge unit vector from $v$ to $w$. For each edge $e$ off the tree in its reference orientation $v\to w$ put
+\[
+           c_e=a_v+\mathbf e_{vw}-a_w .
+\]
+This is an integer circulation with $e$ as its only off-tree edge. Index the off-tree edges by $\mathcal D$. For $z\in[-R,R]^{\mathcal D}\cap\Z^{\mathcal D}$ form
+\[
+         b(v,z)=a_v+\sum_{e\in\mathcal D} z_e c_e\in\Z^E .
+\]
+The divergence $\partial b(v,z)=\mathbf e_v-\mathbf e_o$ determines $v$, and the off-tree coordinates determine $z$. The set of their distinct images $\Psi b(v,z)$ is $V'$ and those with $v\in A$ form $A'$.
+
+Lift the simple walk by keeping $z$ fixed on a tree move and changing the corresponding coordinate by the orientation sign on an off-tree move. Reject moves leaving the box by holding the full state. The chain is symmetric and irreducible. Indeed one can move along the tree freely and adjust one coordinate by a circuit using just one off-tree edge. Its stationary law is uniform. Every accepted step adds exactly the signed edge unit vector to $b(v,z)$, including moves along the tree by cancellation of common prefixes. Thus step lengths in $X$ are at most four.
+
+\paragraph{Prescribed data.}
+Use the integer array $x=b(v,z)$ to define the value at $\Psi x$ whenever $v\in A$. Color the original edges with $n$ colors so that edges
+within edge distance $6r+4$ have distinct colors. Indeed a ball of
+this radius has at most $C4^{6r+4}<n$ edges by counting walks, so
+greedy coloring suffices. For $p/q<\alpha\le1$ let
+$D=r^{\alpha/p-1/q}$ and define
+\[
+       f_c(\Psi x)=D(-1)^{\sum_{e:\, \mathrm{color}(e)=c}x_e}
+                       \qquad(1\le c\le n).
+\]
+For two such arrays whose difference has $h$ nonzero coordinates
+the output distance is at most $2D\min(h,n)^{1/q}$. When
+$h\ge n^2$, integrality and the Euclidean lower bound give input distance at least
+$c n\ge c n^{1/p}$. Otherwise the support is a forest. The difference has divergence $\mathbf e_v-\mathbf e_{v'}$. The only flow with this divergence on a forest is the simple signed path from $v'$ to $v$, or zero when $v'=v$. This follows by stripping leaves. Thus a nonzero difference is a signed path of length
+$h\ge r$ with both endpoints in $U$, and has input norm at least
+$c\min(h,n)^{1/p}$. Thus $[f]_\alpha\le C$ in both cases, using $r^{\alpha/p-1/q}l^{1/q}\le l^{\alpha/p}$ for $l\ge r$.
+
+\paragraph{A lower bound on local energy.}
+Consider an original edge $e$ of color $c$ with every vertex within
+distance $3r+1$ of either endpoint in $U$. At least half the edges have
+this property for large $n$, since an exceptional vertex eliminates
+at most $C4^{3r+2}$ edges. Around $e$ take the two disjoint rooted
+ternary trees of depth $3r$ on its two sides, possible by the girth
+bound. Lift this neighborhood from a chosen point above the initial
+endpoint whose box coordinates are at least $3r+2$ from each face.
+All paths lift uniquely without rejection.
+
+On either tree choose uniformly a vertex at depth $2r$, then continue
+by a fixed shortest path of length at most $r$ from that vertex to $A$.
+The continuation stays on that side in the tree, between depths $r$
+and $3r$. By erasing any backtracking we obtain a random simple path
+from the root to a prescribed point. In the lift erasing backtracks
+preserves the endpoint. For a tree edge $a$ going to depth $j$, let
+$\theta_a$ be the probability that this path uses it. At each depth
+$\sum_a\theta_a\le1$, and
+\[
+           \theta_a\le 3^{-\min(j,r)}.
+\]
+Indeed the final path retains at least the first $r$ edges of the
+uniform path. Hence for $q'=q/(q-1)$,
+\[
+            \sum_a\theta_a^{q'}\le\sum_{j=1}^{3r}
+                    3^{-(q'-1)\min(j,r)}\le C_q.
+\]
+No tree edge has color $c$. The $c$th coordinate of the data at the
+chosen endpoint is therefore constant on each side, with opposite
+values $\pm D$ across the central edge. For any extension $F$, bound
+the difference $2D$ by summing absolute increments on the two paths
+and the central edge. Averaging the paths and applying H\"older yields
+\[
+             \sum_{a\ \text{in the lifted neighborhood}}
+                         |\Delta_a F_c|^q\ge c_q D^q ,
+\]
+where the central edge has weight one before applying H\"older.
+
+Neighborhoods for different original centers of the same color are
+edge-disjoint by construction. For one original center and different
+initial box positions the lifted neighborhoods are disjoint as well,
+since each lifted vertex has a fixed translation from the initial
+position along the unique tree path. Choose the box so large that at
+least half of its positions are as far from the faces as required.
+Writing $B_0$ for the number of box positions, summing the last estimate
+over all these positions, centers and colors yields
+\[
+          \sum_{a\ \text{lifted edge}}\n{\Delta_a F}_q^q
+                          \ge c_q |E|B_0 D^q.
+\]
+There are at most $|E|B_0$ lifted edges, each of input length at most
+four. We conclude that every extension satisfies
+$[F]_\alpha\ge c_q(\log n)^{\alpha/p-1/q}$.
+
+\end{proof}
+
+\subsection{The sharp exponents on the examples}
+
+\begin{thm}\label{hilbert}
+The choices of $G_p^\pm$ above can be made so that simultaneously for every $2\le q<\infty$ and $0<\alpha\le1$,
+\[
+\begin{aligned}
+ e_\alpha(G_p^+,\ell_q)<\infty&\quad\Longleftrightarrow\quad
+                      \alpha\le p/q  &&(1\le p\le2),\\
+ e_\alpha(G_p^-,\ell_q)<\infty&\quad\Longleftrightarrow\quad
+                      \alpha< p/q  &&(1<p\le2).
+\end{aligned}
+\]
+In particular there is a superreflexive Banach space of Rademacher type two with Markov and martingale type at \emph{every} exponent below two for which the Hilbert-valued Lipschitz extension factor is infinite.
+\end{thm}
+\begin{proof}
+The positive statements follow from Lemma~\ref{positiveq}, the martingale inequalities and the implication to Markov type. On $X_{G,p}$ take $\Psi$ to be the identity on the edge arrays, with $U=V$. The first two bounds of Proposition~\ref{extensionblock} follow from \eqref{coords}. For a path of length $k$, use \eqref{pathlower} on a subpath of length $l=\min(k,n)$. Its functional still evaluates to $l$ on the whole path vector, so the third bound holds as well.
+
+For $G_p^+$ use the proposition on the individual summands to exclude every $\alpha>p/q$. For $G_2^+=\ell_2$ use the same graphs with Euclidean edge norm, in which a signed simple path of length $k$ has norm $\sqrt k$. For $G_p^-$ choose the dyadic $n_j$ in Theorem~\ref{blockthm} so large that
+\[
+        (\log n_j)^{p/p_j-1}\to\infty .
+\]
+This choice is possible since $p_j<p$ and it also ensures the required lower bound for Markov type. For any fixed $q$ the lower bound in the proposition at parameter $p_j$ and exponent $\alpha\ge p/q$ is at least $c_q((\log n_j)^{p/p_j-1})^{1/q}$. This excludes the endpoint itself. The spaces with $p>1$ are superreflexive by \cite{Pisier}.
+\end{proof}
+
+\section{Extension detects superreflexivity}\label{sec:sr}
+
+\begin{thm}\label{thm:sr}
+Fix $2\le q<\infty$. For a real Banach space $X$, the following are equivalent.
+\begin{enumerate}
+\item $X$ is superreflexive.
+\item $e_\alpha(X,\ell_2)<\infty$ for some $1/2<\alpha\le1$.
+\item $e_\alpha(X,Y)<\infty$ for some $1/2<\alpha\le1$ and some infinite-dimensional Banach space $Y$ of Rademacher type greater than one.
+\item $e_\alpha(X,\ell_q)<\infty$ for some $1/q<\alpha\le1$.
+\end{enumerate}
+For a nonsuperreflexive $X$ the obstructions in (ii)--(iv) already occur on finite sets.
+\end{thm}
+
+The implications from (i) to (ii) and (iv) follow from \cite{Pisier,NPSS} and Lemma~\ref{positiveq}. Clearly (ii) implies (iii). For (iii) to (ii) we use the argument of \cite[after (21)]{NR}. Figiel and Tomczak-Jaegermann \cite{FTJ} give, for every $m$, a subspace of $Y$ with distortion at most two to $\ell_2^m$ and a projection onto it of norm at most $K(Y)$. For any finite Hilbert data, transport the data into this copy, extend, project and transport back. The factor increases by at most $2K(Y)$. The compactness argument in Lemma~\ref{positive} gives (ii).
+
+We prove (iv) to (i) on finite sets for each $q$, including $q=2$. The same projection argument transfers finite obstructions from Hilbert space to every target in (iii). For the proof we adapt the ordered labels of \cite{OpenAI}. A lower displacement bound for typical walks alone would leave the H\"older estimate on arbitrary pairs of prescribed points unproved. We arrange simultaneous lower bounds on all short simple paths starting at most vertices.
+
+\begin{lem}\label{lem:chartgraph}
+Let $X$ be nonsuperreflexive. For every integer $N\ge4$ and every $\eta>0$ there is a connected finite simple $4$-regular graph of girth greater than $N$, with odd edge labels $g(e)\in X$ of norm at most two and a set $U$ of at least a $1-\eta$ fraction of its vertices such that
+\begin{equation}\label{eq:allpaths}
+           \Big\|\sum_{e\in P}g(e)\Big\|\ge |P|/6
+\end{equation}
+for every oriented simple path $P$ of length at most $N$ starting in $U$.
+\end{lem}
+\begin{proof}
+Use the spreading norm of \cite[Lemma 2.1]{OpenAI}, with contractive merging of adjacent coefficients. Every initial finite coordinate span embeds linearly in $X$ with distortion at most two. We recall the deterministic part of the proof of \cite[Proposition 2.2, \S5, steps 1--4]{OpenAI}.
+
+The alphabet consists of $u,v$ and their inverses. At horizon $N$, formulas (19)--(21) of that paper give a finite ordered set $\Lambda$, increasing partial bijections $T_s:D_s\to R_s$ with $T_{s^{-1}}=T_s^{-1}$, and labels on transitions $(C,s,C')$ of increasing charts $\Lambda\to\{1,\ldots,B\}$. A transition matches if $C'(a)=C(T_s(a))$ for every $a\in D_s$. This condition is invariant under reversal. The labels are odd and have the same positive norm $D_L$, where $L=8(N+1)$, by (22) there. On a matching trajectory whose letters form a reduced word of length $k$, $1\le k\le N$, the sum of labels has norm at least $k D_L/6$ by (29) there.
+
+For clarity, that calculation works simultaneously for the shorter lengths. The landmarks in (19) include every word up to length $N$ and the shifts from $-2N$ to $L+2N$. Each letter moves points by less than two. The transported points for the middle integer shifts $L/4\le j\le 3L/4$ thus remain in $(0,L)$ throughout any $k\le N$ steps. The two interlacing levels of prefix sums in (27) differ by $k$, by Lemma 4.2 there. Merging at the alternating cuts produces $L/2$ inner pairs of size $(k,-k)$ with two endpoint terms bounded in absolute value by $k$. Writing $D_j$ for the norm of $j$ pairs $(1,-1)$, the resulting norm is at least $k(D_{L/2}-D_1)$, and merging at a single cut gives at least $kD_1/2$. Taking the maximum and using $D_L\le2D_{L/2}$ proves the claimed bound. Normalize by $D_L$ and use a linear embedding into $X$ scaled to distort lengths by factors in $[1,2]$.
+
+We now choose the charts so that letters act by permutations. For an arbitrarily small $\xi>0$, \cite[Lemma 3.1]{OpenAI} gives $B$ and a probability law on charts such that, for each positive letter $s$, the tuple $(C(T_s(a)))_{a\in D_s}$ and the tuple $(C(a))_{a\in D_s}$ have laws at total variation distance less than $\xi$. The law may be taken rational by continuity and finiteness. Realize it as the uniform law on a multiset of chart copies. For each positive letter separately, match sources to destinations with identical tuples, using the first tuple at the source and the second at the destination. Matching the smaller multiplicity for each tuple leaves at most a fraction $\xi$ unmatched. Complete arbitrarily to a permutation $\sigma_s$ of the copies and use its inverse for the inverse letter. Each letter now gives a matching transition on a fraction at least $1-\xi$ of the copies.
+
+Take the product of the copies with a finite group generated by $u,v$ having no nonempty reduced relation of length at most $N$, as constructed earlier. Let a letter $s$ act by $\sigma_s$ on copies and by right multiplication by $s$ on the group. The resulting undirected graph is simple, $4$-regular and has girth greater than $N$. Label these edges by their chart transitions as above. Every simple path has a reduced letter word. From a uniform initial vertex, any prescribed prefix acts by a permutation, hence preserves uniformity. A union bound over all letter words of lengths $1$ to $N$, testing the last step of each, shows that the fraction of vertices from which some word of length at most $N$ has a mismatch is at most $\xi\sum_{j=1}^N4^j$. Choose $\xi$ so that this is at most $\eta$ and keep a component with at most this fraction of exceptional vertices. All other starting vertices satisfy \eqref{eq:allpaths}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sr}, (iv) to (i)]
+Suppose $X$ is nonsuperreflexive. Take $n$ sufficiently large and apply Lemma~\ref{lem:chartgraph} with $N=n^2$ and $\eta=n^{-5}$. On the resulting graph let $L:\R^E\to X$ be linear with $L\mathbf e_e=g(e)$ on the reference orientations. We can retain a separate Euclidean record of an edge flow in $X$ itself. Indeed choose finitely many unit functionals whose maximum absolute value on $L(\R^E)$ is at least half the norm, by compactness. Their common kernel is infinite dimensional, so by Dvoretzky's theorem it contains a linear image $Q:\ell_2(E)\to X$ with
+$\n{z}_2\le\n{Qz}\le2\n{z}_2$. For $\Phi=L+Q$ we obtain
+\begin{equation}\label{eq:flowQ}
+      \n{Lz}\le2\n{\Phi z},\qquad \n{z}_2\le3\n{\Phi z},
+      \qquad \n{\Phi\mathbf e_e}\le4.
+\end{equation}
+The second estimate follows by subtracting $Lz$. In particular $\Phi$ is injective.
+
+By \eqref{eq:allpaths} and \eqref{eq:flowQ} this $\Phi$ meets the hypotheses on $\Psi$ in Proposition~\ref{extensionblock} at $p=1$. The proposition gives an extension factor at least $c_q(\log n)^{\alpha-1/q}$ on finite sets. This tends to infinity for every $\alpha>1/q$, contradicting (iv).
+\end{proof}
+
+\begin{cor}\label{alltriple}
+For each triple and endpoint pattern in Theorem~\ref{main} we can realize them by a space $X$ on which
+\[
+  e_\alpha(X,\ell_q)<\infty\quad\Longleftrightarrow\quad
+  q\alpha\le1\ \text{or $X$ has Markov type $q\alpha$}
+           \qquad(2\le q<\infty,\ 0<\alpha\le1),
+\]
+where exponents above two are counted as failures. All these extension failures occur already on finite sets.
+\end{cor}
+\begin{proof}
+Use the choices of Section~\ref{sec:assembly}, taking $G_p^-$ as in Theorem~\ref{hilbert}. Lemma~\ref{positiveq} gives the extensions. For the obstructions use the summand $G_p^\pm$ and Theorem~\ref{hilbert}. For $(1,1,1)$ use Theorem~\ref{thm:sr}.
+\end{proof}
+
+
+\begin{cor}\label{compact}
+Every failure witnessed on finite sets above gives a single $\alpha$-H\"older map on a compact countable subset with no $\alpha$-H\"older extension, even to the unit ball. In particular this holds for Lipschitz maps from $G_2^-$ into Hilbert space, and even with $G_2^-$ itself as target.
+\end{cor}
+\begin{proof}
+Fix a pair $X,Y$ and exponent as in the claim. Choose finite obstructions $A_j\subset V_j\subset X$ with seminorm at most one requiring extension seminorm at least $j$. Translate domain and range to take one prescribed point and its image to zero. Dilate each domain into the ball of radius $\delta_j=2^{-j-4}$, multiplying its values by the dilation factor to the power $\alpha$. This preserves both seminorm bounds and makes all values of norm at most $\delta_j^\alpha$. For a fixed unit vector $u$, translate each configuration by $2^{-j}u$ and prescribe zero at the common accumulation point zero. Distinct balls are separated by at least the larger radius, and each is at least its radius from zero. The combined map therefore has seminorm at most two. An extension would have seminorm at least $j$ for every $j$ by restriction. For the last assertion use the projection argument for (iii) of Theorem~\ref{thm:sr}, or the contractively complemented $\ell_2$ in $G_2^-$ obtained from one unit vector and one norming functional per block.
+\end{proof}
+
+\subsection{The range below two}
+
+\begin{thm}\label{thm:small}
+Theorem~\ref{hilbert}, part (iv) of Theorem~\ref{thm:sr}, and Corollaries~\ref{alltriple} and \ref{compact} hold also for targets $\ell_q$, $1\le q<2$, using the thresholds $p/2$ and $1/2$ and testing Markov type $2\alpha$ in Corollary~\ref{alltriple}. The examples can be chosen simultaneously for all $1\le q<\infty$.
+\end{thm}
+\begin{proof}
+For the positive statements apply the Mendel--Naor
+extension theorem \cite[Corollary 1.13]{MN} to the source with metric
+raised to power $\alpha$. It has Markov type two by the condition
+of Lemma~\ref{positive}, using subadditivity when $2\alpha<1$. The target is a dual Banach space of metric
+Markov cotype two by uniform convexity of power type two for $1<q<2$ \cite[Theorem 1.5]{MN} and the recent
+theorem of OpenAI \cite[Theorem 1.2]{OpenCotype} for $q=1$.
+
+It is enough to prove the obstruction for $q=1$. Indeed the prescribed
+data below are random sign sums, whose $L_q$ norm for $1\le q\le2$
+is bounded by the Euclidean norm of their coefficients. Any extension
+with values in the same finite probability $L_q$ space gives an extension
+to $L_1$ with no increase of the seminorm. Finite probability $L_q$
+spaces are isometric to coordinate subspaces of $\ell_q$, with norm-one
+projections.
+
+Keep the notation, coloring and trees of Proposition~\ref{extensionblock} with the Hilbert exponent two.
+Set $D=r^{\alpha/p-1/2}$ and use independent signs $\eps_1,\ldots,\eps_n$.
+For any lifted vertex $x$, represented by its integer edge array, put
+\[
+  f_0(x)=D\sum_{c=1}^n\eps_c(-1)^{\sum_{e:\, \mathrm{color}(e)=c}x_e}.
+\]
+Prescribe these values on $A'$. By orthogonality the data have the
+same $L_2$ distances as the colored vectors for $q=2$ above. In
+particular their $\alpha$-H\"older seminorm is absolutely bounded
+in any $L_q$ with $1\le q\le2$. Here and below we label the vertices by the arrays $x$ and continue to use distances in $X$ after applying $\Psi$.
+
+Suppose $F$ is an $L_1$ extension with seminorm $K$. At each vertex
+clip $F-f_0$ pointwise to $[-rD,rD]$ and add $f_0$ back, writing $H$
+for the result. It still agrees with the prescribed data. On every
+edge $a$ appearing in one of the tested paths we have
+\begin{equation}\label{eq:clip}
+ |\Delta_a H|\le (2r+2)D,\qquad
+ \EE_\eps|\Delta_a H|\le C(K+D/\sqrt r).
+\end{equation}
+Indeed every incident point is within $6r+1$ steps of some prescribed
+point of that tree. Hence $\EE_\eps|F-f_0|\le C(Kr^\alpha+D\sqrt r)$
+there, using the given seminorm and the number of colors changed.
+By Markov's inequality clipping occurs at either endpoint with
+probability at most $C(K/D+1/\sqrt r)$. For any edge the clipped
+difference is a convex combination of the original difference and
+$\Delta_a f_0$, the latter of modulus $2D$. This follows by the
+secant slope of scalar clipping. The original difference is unchanged
+if neither end was clipped. These facts give \eqref{eq:clip}.
+
+Orient each lifted edge arbitrarily. For each tested lifted center $b$
+of color $c_b$, use the two random paths above to make an oriented
+path over $b$ joining their two endpoints. Write $u_{ba}$ for the
+mean signed indicator of this path on edge $a$, choosing its direction
+so the $\eps_{c_b}$ coefficient increases by $2D$. This is possible
+because the central color does not appear anywhere else in the two
+trees. Consequently
+\[
+  2D\,\#\{b\}
+     =\sum_a\EE_\eps[\Delta_a H\, W_a],\qquad
+  W_a=\sum_b u_{ba}\eps_{c_b}.
+\]
+For each $a$, the colors occurring in $W_a$ are distinct by disjointness of the neighborhoods of centers of the same color. Put $s_a^2=\sum_b u_{ba}^2$. The tree bound at exponent two gives
+\[
+  \sum_a s_a^2=\sum_b\sum_a u_{ba}^2\le C\,\#\{b\},
+  \qquad
+  \sum_a s_a\le C\,\#\{b\},
+\]
+since there are at most a constant times as many lifted edges as tested centers. The sign tail estimate, by $\cosh v\le\exp(v^2/2)$ and integration, gives
+$\EE_\eps[|W_a|\one_{\{|W_a|>u s_a\}}]\le C s_a\exp(-c u^2)$
+for $u\ge1$. Use the second bound of \eqref{eq:clip} up to level
+$C_0 s_a\sqrt{\log r}$ and the first above it, choosing $C_0$ large.
+Summing gives
+\[
+  D\le C\sqrt{\log r}(K+D/\sqrt r)+C D/r.
+\]
+Thus $K\ge c r^{\alpha/p-1/2}/\sqrt{\log r}$. This diverges
+whenever $\alpha>p/2$. For the missed endpoint choose the $n_j$
+of Theorem~\ref{hilbert} so large that
+$(\log n_j)^{p/(2p_j)-1/2}/\sqrt{\log\log n_j}\to\infty$.
+This also preserves the conclusions for all $q\ge2$.
+\end{proof}
+
+\section{Dual spaces with cotype two and arbitrary Markov cotype}\label{sec:dualmarkov}
+
+For $c\ge1$, Rademacher cotype $c$ means that $(\sum_i\n{x_i}^c)^{1/c}$ is bounded by a fixed multiple of $(\EE\n{\sum_i\eps_i x_i}^c)^{1/c}$ for independent signs. We use metric Markov cotype in the sense of \cite[Definition 2]{MN}. At exponent $c$ it asks that for every finite stationary reversible chain, time $n\ge1$ and map $f$ there be a map $h$ into the same space with
+\[
+  \EE\n{h(Z_0)-f(Z_0)}^c+n\EE\n{h(Z_1)-h(Z_0)}^c
+  \le \frac{A^c}{n}\sum_{j=1}^n\EE\n{f(Z_j)-f(Z_0)}^c
+\]
+for a constant $A$ independent of these choices. We use the linear resolvent convention of \cite[\S7]{MN}. The obstruction below permits any such auxiliary map.
+
+\begin{thm}\label{thm:dualg}
+The duals $(G_p^\pm)^*$ have Rademacher cotype two. For $1<p\le2$
+the infimal linear and metric Markov cotype exponents both equal
+$p'=p/(p-1)$, attained for $G_p^+$ and missed for $G_p^-$.
+The dual of $G_1^+$ has no finite metric Markov cotype.
+\end{thm}
+
+\begin{proof}
+Rademacher cotype two follows by duality from type two. For the upper
+bounds recall that Markov type $a>1$ of a space implies linear and
+metric Markov cotype $a/(a-1)$ of its dual by Ball's argument, as
+in \cite[\S8]{Spectrum}. For a lower bound it suffices to test each
+dual block $Y=X_{G,p}^*$, since these are contractively complemented.
+It suffices to treat cotype exponents $c\ge2$ by \cite[Lemma~6.2]{MN}.
+
+Use the lifted walk from Proposition~\ref{lower} on vertices and an
+integer box indexed by all edges, writing $f(v,z)=z\in Y$. For every
+$j\le n$, successive cancellations of accepted steps reduce the
+displacement to a signed simple path or zero. Hence
+\[
+           \n{f(Z_j)-f(Z_0)}_Y\le\sqrt2\, n^{1-1/p}
+\]
+by dualizing \eqref{pathlower}. If the metric Markov cotype constant at
+$c$ is $A$, then at time $n$ there are data $h$ with
+\[
+  \n{h(Z_0)-f(Z_0)}_{L_c}
+     +n^{1/c}\n{h(Z_1)-h(Z_0)}_{L_c}
+                  \le C A n^{1-1/p}.
+\]
+
+For each oriented reference edge $e$ put a scalar current $I^e$ on
+the base graph carrying one unit in its direction. On the forward side
+continue outwards through the ternary tree to depth $n$, splitting
+equally at every branch. On the other side take the opposite flow
+inwards from depth $n$. Use zero elsewhere. These trees are disjoint
+by the girth condition. The current has zero divergence except at
+frontier vertices, where its divergence has absolute value $3^{-n}$.
+Give a directed edge $b$ the odd label
+\[
+           g(b)=(I^e(b))_{e\in E}\in X_{G,p}.
+\]
+It has norm bounded by an absolute constant. Indeed at edge distance
+$j\ge1$ from $b$ its coefficients have modulus at most $3^{-j}$ and
+there are at most $2\cdot3^j$ such edges. Every simple path of length
+at most $n$ meets this shell in at most two edges, since any path
+meeting it lies in the tree neighborhood of radius $2n+2$ around $b$.
+For a vector $x$ on this shell, Cauchy--Schwarz and edge disjointness
+give $W_k(x)^2\le2 H(x)^2$ for every $k$, hence
+$B(x)\le J(x)\le\sqrt3 H(x)$. The shell norms are summable. The central
+entry has modulus one. Similarly the mean of outgoing labels at each
+vertex has norm at most $C\sqrt n\,3^{-n/2}$. Indeed it has at most
+$4\cdot3^n$ nonzero entries of modulus at most $3^{-n}$, and
+$B\le J\le\sqrt{n+1}\,H$ by Cauchy--Schwarz on the packed paths.
+
+Use the same labels on accepted moves of the lift and zero on holds.
+The mean outgoing label $b_0$ agrees with the preceding estimate
+away from the boundary faces and is uniformly bounded everywhere.
+Making the box sufficiently large gives
+$\n{b_0}_{L_{c/(c-1)}}\le C\sqrt n\,3^{-n/2}$ and rejection
+probability at most $1/2$.
+Write $\Delta$ for the stationary increment. Then
+\[
+ \tfrac12\le \EE\ip{g}{\Delta f}
+ \le \abs{\EE\ip{g}{\Delta h}}+
+                    2\abs{\EE\ip{b_0}{f-h}}
+ \le C A n^{1-1/p}\big(n^{-1/c}+\sqrt n\,3^{-n/2}\big).
+\]
+Here the first pairing equals the acceptance probability, and reversal
+gives the second term. Thus $A\ge c_0 n^{1/c+1/p-1}$ uniformly.
+For $G_p^+$ this excludes every $c<p'$, including all finite $c$
+when $p=1$. For $G_p^-$ the choice $n_j^{1/p_j-1/p}\to\infty$ also
+excludes the endpoint $c=p'$. Finally $G_2^+=\ell_2$ needs only the
+general lower bound two. This proves the theorem.
+\end{proof}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172. \href{https://doi.org/10.1007/BF01896971}{doi:10.1007/BF01896971}.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026. \href{https://doi.org/10.83295/sqwg-s4mh}{doi:10.83295/sqwg-s4mh}.
+\bibitem{Phase} A. Naor, \emph{A phase transition phenomenon between the isometric and isomorphic extension problems for H\"older functions between $L_p$ spaces}, Mathematika \textbf{48} (2001), 253--271. \href{https://doi.org/10.1112/S0025579300014480}{doi:10.1112/S0025579300014480}.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield, \emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces}, Duke Math. J. \textbf{134} (2006), 165--197. \href{https://doi.org/10.1215/S0012-7094-06-13415-4}{doi:10.1215/S0012-7094-06-13415-4}.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 23, 2026. \href{https://doi.org/10.83295/8u3k-23gp}{doi:10.83295/8u3k-23gp}.
+\bibitem{Pisier} G. Pisier, \emph{Martingales with values in uniformly convex spaces}, Israel J. Math. \textbf{20} (1975), 326--350. \href{https://doi.org/10.1007/BF02760337}{doi:10.1007/BF02760337}.
+\bibitem{James} R. C. James, \emph{Nonreflexive spaces of type 2}, Israel J. Math. \textbf{30} (1978), 1--13.
+\bibitem{Spectrum} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/4904ee3eed8f7ae625c4e5028d399d663830b4e5/research-notes/02-markov/spectrum.pdf}{\emph{Which pairs of Markov and martingale type exponents can occur?}}, AI-assisted research draft, December 30, 2026.
+\bibitem{Dvoretzky} A. Dvoretzky, \emph{Some results on convex bodies and Banach spaces}, Proc. Internat. Sympos. Linear Spaces (Jerusalem, 1960), Jerusalem Academic Press (1961), 123--160.
+\bibitem{FTJ} T. Figiel and N. Tomczak-Jaegermann, \emph{Projections onto Hilbertian subspaces of Banach spaces}, Israel J. Math. \textbf{33} (1979), 155--171.
+\bibitem{JL} W. B. Johnson and J. Lindenstrauss, \emph{Extensions of Lipschitz mappings into a Hilbert space}, Contemp. Math. \textbf{26} (1984), 189--206. \href{https://doi.org/10.1090/conm/026/737400}{doi:10.1090/conm/026/737400}.
+\bibitem{Maurey} B. Maurey, \emph{Th\'eor\`emes de factorisation pour les op\'erateurs lin\'eaires \`a valeurs dans les espaces $L^p$}, Ast\'erisque \textbf{11} (1974).
+\bibitem{NR} A. Naor and Y. Rabani, \emph{On Lipschitz extension from finite subsets}, \href{https://arxiv.org/abs/1506.04398}{arXiv:1506.04398}.
+\end{thebibliography}
+\end{document}
