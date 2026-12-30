@@ -1,0 +1,812 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Markov type and the critical exponent for Hilbert extension}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+
+\drafttitle{METRIC GEOMETRY \quad / \quad LIPSCHITZ EXTENSION}
+{Markov type and the critical exponent\\for Hilbert extension}
+{For every real Banach space the supremal H\"older exponent for
+extension into Hilbert space is half the supremal Markov type.
+For extension from infinite-dimensional spaces into $\ell_q$, $1\le q<\infty$, the divisor is
+$\max(2,q)$. For every infinite-dimensional target of nontrivial Rademacher type we obtain a necessary bound using its infimal cotype. The necessity argument takes sums of independent
+reversible walks inside the given space. Finite cotype controls
+the size of an individual summand. Scalar diffusion and a variance
+estimate then make the lengths of the sums almost deterministic.
+Choosing the observation scale after the number of copies preserves
+fast growth at every prescribed finite list of times. The general endpoint question for extension remains open. We recover the same Markov exponent from local distances on one explicit sequence of finite Cayley graphs and from compression of the free group by affine isometries with almost periodic linear part.}
+
+\section{The critical exponents}
+For a real Banach space $X$, write $p_{\rm M}(X)$ for the supremum
+of $p\in[1,2]$ for which a constant $M<\infty$ makes
+\begin{equation}\label{MT}
+   \EE\n{f(Z_t)-f(Z_0)}^p
+   \le M^p t\EE\n{f(Z_1)-f(Z_0)}^p
+\end{equation}
+hold for all finite stationary reversible Markov chains, maps $f$
+into $X$ and integers $t\ge1$. This is Markov type in the fixed-time
+form of \cite{Ball,NPSS}. Write $e_\alpha(X,Y)$ for the least uniform
+factor for extending $\alpha$-H\"older maps from arbitrary subsets of $X$ to all of $X$, with values in $Y$. The seminorm of $f$ is
+$\sup_{x\ne y}\n{f(x)-f(y)}/\n{x-y}^\alpha$.
+
+\begin{thm}\label{main}
+For every infinite-dimensional real Banach space $X$ and
+$1\le q<\infty$,
+\[
+  \sup\{\alpha\in(0,1]:e_\alpha(X,\ell_q)<\infty\}
+                =\frac{p_{\rm M}(X)}{\max(2,q)}.
+\]
+Every failure above this threshold is witnessed on finite sets.
+The equality for $1\le q\le2$ holds in finite dimensions as well.
+\end{thm}
+
+The restriction is necessary when $q>2$. A real line, for instance,
+admits Lipschitz extension into every Banach space by interpolation.
+In the Hilbert case the theorem gives the converse to Ball's sufficient
+condition up to the endpoint, on the given domain itself.
+A companion paper \cite{Powers} proves a quantitative equivalence
+including the endpoint when extension is required uniformly on finite
+powers. Another companion \cite{Triples} proves the assertion here
+for several families. Our upper estimates on the extension factors use
+\cite[Proposition 5]{Powers}. They also follow from Ball's method and
+the extension theorem of Mendel--Naor \cite{MN}, using
+\cite{OpenCotype} when $q=1$.
+
+The direction left open at the endpoint is necessity. Indeed the known sufficient condition includes the endpoint whenever the Markov type inequality holds there. For examples displaying both endpoint patterns see \cite{Triples}.
+
+\begin{thm}\label{broad}
+Let $X,Y$ be infinite-dimensional real Banach spaces with $Y$ of nontrivial Rademacher type. Write $c(Y)$ for the infimal Rademacher cotype of $Y$. Then
+\[
+  \sup\{\alpha\in(0,1]:e_\alpha(X,Y)<\infty\}
+                \le\frac{p_{\rm M}(X)}{c(Y)}
+\]
+with $\sup\varnothing=0$. All failures above the bound have finite witnesses. Equality holds if $Y$ is a dual space whose infimal metric Markov cotype is $c(Y)$.
+\end{thm}
+
+Here nontrivial type means some Rademacher type $a>1$. Type $a$ means
+$\EE\n{\sum\eps_i y_i}^a\le C^a\sum\n{y_i}^a$ for all finite lists and independent uniform signs. Cotype $c$ means the reverse inequality at $c$ up to a constant. For metric Markov cotype we use \cite[Definition 2]{MN}. The distinction is relevant. The examples of \cite[Theorem 17]{Triples} show how far apart the two cotype exponents can be.
+
+\paragraph{A common exponent in three other problems.}
+Write $p_*=p_{\rm M}(X)$. For infinite-dimensional $X$ we exhibit a sequence of finite $4$-regular Cayley graphs independent of $X$. On sufficiently late graphs one can find a single $1$-Lipschitz map into $X$ stretching every pair at distance $k\le H$ to distance at least $(1-\varepsilon)k^{1/p_*}$. Here $H$ and $\varepsilon>0$ are arbitrary. No larger power works uniformly in $H$. This gives a local test for superreflexivity, with every starting vertex tested, in Section~\ref{sec:quotients}.
+
+In Section~\ref{sec:group} we consider affine isometric actions of the free group on two generators, requiring each orbit of the \emph{linear} part to have compact closure. For every nonzero $X$, the supremal compression exponent of these actions on $\ell_2(X)$ is $1/p_*$. We give the formula for $\ell_b(X)$ as well. This also yields the critical Markov type of $\ell_b(X)$. For context on equivariant compression and the role of random-walk speed see \cite{NP}.
+
+The proof below addresses the need for uniform lower bounds along
+many paths at once. We will first show how failure of Markov type forces growth for
+bounded odd labels by a killed-walk argument. A key simplification is
+that one can erase all zero labels and retain an exact reversible
+law by factoring the matrix of silent transitions. We then take many
+independent copies and add them inside $X$. Cancellation can make
+the sum much smaller than the corresponding norm on a product space.
+We choose a long walk only after fixing the number of copies. A
+minimum over earlier observation scales finds a whole interval where
+the sums keep the required growth. A variance estimate makes this
+statement hold on almost every trajectory, to any fixed precision.
+The last step passes to all short simple paths on one graph.
+We first control paths from most vertices, then lift the labels
+to differences of vertex values, prune and regularize.
+
+\section{Reversible lists and bounded labels}
+Throughout the proof constants $C,c>0$ may change, and subscripts
+indicate allowed dependence. We allow a finite set of marked
+transitions between any two states, including loops. A transition
+$e:i\to j$ has a reverse $\bar e:j\to i$ with
+$\bar{\bar e}=e$, and an odd label $g_{\bar e}=-g_e$ in $X$.
+Its probability $P_e$ satisfies $m_i P_e=m_j P_{\bar e}$ for positive
+masses $m_i$. We write $P_{ij}$ for the sum over marks. Marks at
+successive steps are selected by the transition rule, without memory.
+
+For a killed list let $k=\one-P\one\ge0$, with killing almost sure
+from every state. The starting masses are $m_i k_i$, and at state $i$
+the list ends with probability $k_i$. The total mass is
+$B=\sum_i m_i k_i$. Write $\Pi$ for the path measure and $\EE$
+for expectation after normalization. The mass of a particular list is
+\[
+ m_{i_0}k_{i_0}\prod_{a=1}^l P_{e_a}\,k_{i_l}.
+\]
+It is invariant under reversal. The expected number of visits to $i$
+in unnormalized mass is $m_i$, since
+$(m_i k_i)_i^t=m^t(I-P)$. In particular the unnormalized total
+cost of a symmetric edge cost $w_e\ge0$ is
+$\sum_i m_i\sum_{e:i\to j}P_e w_e$, with all outgoing marks summed.
+Let $U$ be the sum of the labels, $J$ the number of transitions and
+$\Delta$ the diameter of all partial sums, including zero.
+
+\begin{lem}[Erasing silent transitions]\label{erase}
+Choose a reversal-invariant set of active marks. The ordered list
+of active marks alone, including the empty list, is exactly the
+label list of a killed reversible walk on a finite state set, with
+unchanged total mass. Each of its transitions records one active mark.
+\end{lem}
+\begin{proof}
+Write $P=S+F$ for the silent and active matrices. Since $0\le S\le P$
+entrywise and the spectral radius of $P$ is less than one,
+\[
+        A=(I-S)^{-1/2}
+          =\sum_{j\ge0}4^{-j}\binom{2j}{j} S^j
+\]
+is nonnegative entrywise and self-adjoint on $L_2(m)$.
+Set $d=A(\one-S\one)=A^{-1}\one$. All entries of $d$ are positive
+since the series for $(I-S)^{-1}(\one-S\one)=\one$ contains the same nonnegative vectors with different positive coefficients. Put
+$D=\operatorname{diag}(d)$ and use the new transition matrix and exits
+\[
+             Q=D^{-1}AFA D,\qquad k'=D^{-1}A k .
+\]
+They satisfy $Q\one+k'=\one$ by $A d=\one$.
+Split $F$ into single-mark matrices $F_e$, using
+$D^{-1}A F_e A D$ for the corresponding marked probabilities.
+The new masses $m'_i=m_i d_i^2$ give detailed balance including
+reversal of marks. Since $I-AFA=A(I-P)A$ is positive definite
+on $L_2(m)$, the substochastic matrix $Q$ gives almost sure killing.
+
+For a specified active word $e_1,\ldots,e_l$, summing over silent
+portions gives mass
+\[
+ \ip{k}{A^2 F_{e_1} A^2\cdots F_{e_l}A^2 k}_{L_2(m)} .
+\]
+The same expression results from
+$\ip{k'}{Q_{e_1}\cdots Q_{e_l} k'}_{L_2(m')}$ by cancellation of
+the diagonal factors. This includes the empty word.
+\end{proof}
+
+For real $t>0$ define
+\[
+  A(t)=\sup\{\EE\n U:\ \EE J\le t,\quad \n{g_e}\le1\}
+\]
+over killed reversible lists. Plainly $A(t)\le t$.
+On a stationary reversible walk without killing let $S_j$ be the
+sum of the first $j$ marks, with $S_0=0$. Let $B(j)$ be the supremum
+of $\EE\n{S_j}$ over all such walks with unit-bounded labels.
+
+\begin{lem}\label{ordinary}
+For integers $m\ge1$ and real $t>0$,
+\[
+  A(t)\le (2+t/m)\,2\max_{j\le m} B(j),
+  \qquad B(m)\le(1+e) A(m).
+\]
+\end{lem}
+\begin{proof}
+Normalize a killed list to total mass one. At each visit to $i$
+insert an independent geometric number of cuts of mean $1/m$ before
+the original transition or killing. A cut ends a piece at $i$ and
+starts another at $i$. The expected counting measure of all pieces
+is the killed law with
+\[
+ P'=\frac{m}{m+1}P,\qquad
+ k'_i=\frac{m k_i+1}{m+1},\qquad m'_i=(1+1/m)m_i .
+\]
+Indeed the total starting mass at $i$ is $m_i(k_i+1/m)$
+by the visit formula, and the geometric memoryless property gives
+the stated continuation law. The total mass of the pieces is
+$1+(1+\EE J)/m\le2+t/m$. Their displacements sum to the original one.
+
+With $\beta=1/(m+1)$, this new walk can be run by killing before each
+tick with independent probability $\beta$ and otherwise taking the
+transition $e:i\to j$ with probability
+$\beta P'_e/((1-\beta)k'_i)$, filling unused probability by zero holds.
+This is possible since $k'_i\ge\beta$. The chain of ticks is reversible
+for the initial masses $m'_i k'_i$, and ignoring inserted holds recovers
+the piece law. The number of ticks $K$ is independent and geometric
+on $\{0,1,\ldots\}$ of mean $m$. Splitting into blocks of length $m$
+and a remainder bounds the expected displacement by
+$(1+\EE K/m)\max_{j\le m}B(j)$, proving the first assertion.
+
+Conversely, on the ordinary stationary walk the last $K$ steps of
+a path of length $m+K$ have the same displacement law as $S_K$.
+Since $\PP(K+m=j)\le(1+1/m)^m\PP(K=j)$, the triangle inequality gives
+$\EE\n{S_m}\le(1+e)\EE\n{S_K}$. This proves the second assertion.
+\end{proof}
+
+\section{Moment estimates}
+We give the needed version of the crossing argument from
+\cite[\S3]{Spectrum}. This also records the change from an expected
+cost constraint to a higher moment estimate. All lists below allow
+parallel marks and marked loops.
+
+\begin{lem}\label{mom}
+For every $a\ge1$ and integer $m\ge1$, unit-bounded labels on an
+ordinary stationary reversible walk satisfy
+\begin{equation}\label{mom1}
+         (\EE\n{S_m}^a)^{1/a}\le C_a A(m).
+\end{equation}
+Suppose for some $b\ge1$ and $H\ge1$ that all killed walks satisfy
+\begin{equation}\label{first}
+           \EE\n U\le H\Big(\EE\sum_e\n{g_e}^b\Big)^{1/b},
+\end{equation}
+where the sum runs over the transitions actually taken with
+multiplicity. Then $X$ has Markov type $b$ if $b\le2$.
+\end{lem}
+\begin{proof}
+In the first case put $w_e=1$ and $\Theta(t)=A(t)$, restricting
+to unit-bounded labels. In the second put $w_e=\n{g_e}^b$ and
+$\Theta(t)=Ht^{1/b}$. In both cases $W=\sum w_e$ along the list
+satisfies
+\[
+ \EE W\le t\quad\Longrightarrow\quad \EE\n U\le\Theta(t).
+\]
+We first claim that for every $0<\delta<1$ there is $C_\delta$ with
+\begin{equation}\label{weak}
+  \EE W\le t,\quad u\ge C_\delta\Theta(t),\ u>0
+   \quad\Longrightarrow\quad\PP(\Delta\ge4u)\le\delta .
+\end{equation}
+
+Normalize to mass one. Stop on first reaching distance at least $2u$
+from zero, when possible. Write $\mu_i$ for the mass stopping at
+state $i$, and $h_i=\mu_i/m_i$. For $G=(I-P)^{-1}$,
+\[
+                          Gh\le\one .
+\]
+Indeed for every nonnegative $f$, the post-crossing visits, counting
+the crossing state itself, give $\sum_i\mu_i Gf(i)\le\sum_i m_i f_i$.
+Use self-adjointness of $G$. On $\Delta\ge4u$ there is a crossing
+and either the total displacement or the displacement from that
+crossing to the end has norm at least $u$.
+
+To bound the latter probability add killing by replacing
+$m_i,P_e,k_i$ at each source $i$ with
+\[
+ m_i(1+\eps h_i),\qquad
+ P_e/(1+\eps h_i),\qquad (k_i+\eps h_i)/(1+\eps h_i).
+\]
+The unnormalized cost is unchanged and the mass is between one and
+$1+\eps$. Count just the extra starts of masses $\eps\mu_i$ ending
+by original killing. Compared to the original law starting at $i$,
+the path density factor is $\prod_j(1+\eps h_j)^{-1}$, over visits
+including the last one. The expected loss is at most
+$\eps Gh(i)\le\eps$. The strong Markov property therefore gives
+\[
+   \PP(\Delta\ge4u)
+    \le \Theta(t)/u+(1+\eps)\Theta(t)/(\eps u)+\eps.
+\]
+This proves \eqref{weak}.
+
+For $v>0$ cut now at the first distance at least $v/8$ from each end,
+reading backwards with reversed labels for the second cut. Retain the
+middle list when the cuts exist in order, allowing equality. Use
+$\mu,h$ for the first cut at this new threshold. The unnormalized
+mass for a specified middle portion from $i$ to $j$ is
+\begin{equation}\label{mid}
+                   m_i h_i\Big(\prod_e P_e\Big) h_j .
+\end{equation}
+The prefix gives $\mu_i$. Reversibility of the suffix gives
+$\mu_j/m_j$ for its continuation probability. The two cuts specify
+the decomposition uniquely.
+
+Tilt each middle edge by $z_e=\exp(-w_e/t)$ and let $P_z$ be the
+resulting substochastic matrix. Put $y=(I-P_z)^{-1}h$. On components
+with $y>0$ the tilted lists \eqref{mid} have the killed law with
+masses $m_i y_i^2$, edge probabilities $P_e z_e y_j/y_i$ and exits
+$h_i/y_i$, by telescoping. Its total mass is
+\[
+ \begin{aligned}
+ B'&=\sum_i m_i y_i h_i\\
+   &=\sum_i m_i k_i y_i^2+
+       \frac12\sum_{e:i\to j} m_i P_e (y_i-y_j)^2+
+              \sum_{e:i\to j}m_i P_e(1-z_e)y_i y_j .
+ \end{aligned}
+\]
+The unnormalized cost is at most $t B'$ since
+$w_e z_e\le t(1-z_e)$. Also $B'\le\PP(\Delta\ge v/8)$ by the
+existence of the first cut.
+
+On $\{\Delta\ge v,\ W\le t\}$ assume each step has norm at most
+$v/8$. The two outer portions then have diameters at most $3v/8$
+each. If they overlap they cover the list, which is impossible.
+The retained middle has diameter at least $v/4$ and tilt at least
+$e^{-1}$. Thus \eqref{weak} on this new killed law gives
+\begin{equation}\label{goodlambda}
+ \PP(\Delta\ge v)\le\PP(W>t)+e\delta\,\PP(\Delta\ge v/8)
+\end{equation}
+whenever $v\ge16 C_\delta\Theta(t)$ and the step condition holds.
+If $B'=0$ the same conclusion is immediate.
+
+In the second case take $t=(v/(16 C_\delta H))^b$ with $C_\delta\ge1$.
+Then the step condition holds. Integrate \eqref{goodlambda} against
+$b v^{b-1}\dd v$ with $e\delta 8^b<1/2$. This gives
+$\EE\Delta^b\le C_b H^b\EE W$. All moments exist since the killed
+chain is finite and transient. Applying the estimate at independent
+geometric time of mean $m$ and using the comparison in the last
+paragraph of Lemma~\ref{ordinary}, now with $b$th powers, proves
+\eqref{MT} for gradient labels.
+
+In the first case with nonzero $X$, we have
+$A(m)\ge c>0$ by taking the two-state walk with opposite unit labels which switches sides at each
+tick and is killed after a geometric number of ticks of mean one.
+Its displacement has expectation $1/3$. By Lemma~\ref{ordinary},
+\[
+           A(t)\le C(1+t/m) A(m).
+\]
+Take $W=K$ for a stationary walk stopped at independent geometric
+time of mean $m$. For $v\ge L_\delta A(m)$ take
+$t=m v/(L_\delta A(m))$, with $L_\delta$ sufficiently large. Then
+\eqref{goodlambda} holds and
+$\PP(W>t)\le\exp(-v/(2L_\delta A(m)))$.
+Integrating above this threshold and using the trivial bound below it
+gives $\EE\Delta^a\le C_a A(m)^a$ for $e\delta 8^a<1/2$.
+The same geometric comparison proves \eqref{mom1}.
+The zero space is immediate.
+\end{proof}
+
+\begin{cor}\label{records}
+If $p_{\rm M}(X)<r\le2$, then
+\[
+             \sup_{m\in\N,\ m\ge1} B(m)/m^{1/r}=\infty .
+\]
+\end{cor}
+\begin{proof}
+Otherwise Lemma~\ref{ordinary} gives $A(t)\le C t^{1/r}$ for $t\ge1$.
+Fix $p_{\rm M}(X)<b<r$. Normalize a killed walk by scaling labels so
+that $\EE\sum_e\n{g_e}^b=1$, the zero case being immediate.
+Labels of norm greater than one contribute at most one to the expected
+norm by the triangle inequality. For $j\ge0$ keep exactly the marks
+with norm in $(2^{-j-1},2^{-j}]$. Their expected count is at most
+$2^{(j+1)b}$. By Lemma~\ref{erase} and scaling, their total contribution
+to the expected norm is bounded by
+$2^{-j}A(2^{(j+1)b})$. Summing these bounds proves \eqref{first},
+contradicting Lemma~\ref{mom}.
+\end{proof}
+
+\section{Sums inside the space}
+We give two elementary variance estimates.
+
+\begin{lem}\label{var}
+For every stationary reversible walk with odd real labels $u_e$,
+\begin{equation}\label{var1}
+     \EE\Big|\sum_{j=1}^t u_{e_j}\Big|^2
+                          \le t\,\EE|u_{e_1}|^2 .
+\end{equation}
+For independent symmetric finitely supported random vectors $V_i$ in
+a real Banach space, put $S=\sum_i V_i$ and
+$\sigma^2=\sup_{\n{\phi}_{X^*}\le1}\sum_i\EE|\phi(V_i)|^2$. Then
+\begin{equation}\label{var2}
+ \operatorname{Var}\n S
+  \le C\bigg(\sigma^2+
+       \Big(\EE\max_i\n{V_i}^2\Big)^{1/2}\Big(\EE\n S^2\Big)^{1/2}\bigg).
+\end{equation}
+\end{lem}
+\begin{proof}
+For \eqref{var1} let $b(i)$ be the mean outgoing label at state $i$.
+The covariance at lag $h\ge1$ is
+$-\ip{b}{P^{h-1}b}_{L_2(\pi)}$ since the mean incoming label is
+$-b(i)$. For every $\lambda\in[-1,1]$,
+$\sum_{h=1}^{t-1}(t-h)\lambda^{h-1}\ge0$, by grouping consecutive
+pairs when $\lambda<0$. The finite-dimensional spectral theorem gives
+the claim.
+
+For \eqref{var2} replace $V_i$ by an independent copy $V_i'$ in $S$,
+calling the result $S^{(i)}$. By the variance bound by the sum of
+conditional variances,
+\[
+ \operatorname{Var}\n S
+   \le\sum_i\EE\big(\n S-\n{S^{(i)}}\big)_+^2 .
+\]
+Indeed reveal the independent variables in order and apply conditional
+Jensen to each martingale difference, then use exchangeability for
+the positive part. With $\phi$ a norming functional for $S$ chosen
+from the original sample, each positive difference is bounded by
+$|\phi(V_i)|+|\phi(V'_i)|$. The second terms cost at most $2\sigma^2$
+after summing. The first cost at most
+$2\EE\sup_{\n\phi\le1}\sum_i|\phi(V_i)|^2$.
+Subtract means, symmetrize with independent copies, and introduce
+independent signs $\eps_i$. The last expectation without its factor
+two is at most
+\[
+ \sigma^2+2\EE\sup_{\n\phi\le1}
+                   \sum_i\eps_i|\phi(V_i)|^2 .
+\]
+Conditionally on the vectors, contraction for the squaring function
+on $[-R,R]$, $R=\max_i\n{V_i}$, bounds the expected supremum by
+$2R\,\EE_\eps\n{\sum_i\eps_i V_i}$.
+To see the contraction, freeze other signs. Averaging a supremum
+$\sup_x(a_x+\eps f(x))$ over one sign gives
+$\frac12\sup_{x,y}(a_x+a_y+f(x)-f(y))$, which can only increase
+on replacing $f(x)$ by $Lx$ for an $L$-Lipschitz function on the
+scalar coordinate set, by interchanging $x,y$. Iterate over signs.
+Cauchy--Schwarz and symmetry now give \eqref{var2}.
+\end{proof}
+
+\begin{prop}\label{sumlaw}
+Suppose $X$ has Rademacher cotype $c<\infty$ and
+$p_{\rm M}(X)<s<2$. Given an integer $H\ge1$ and $\eta>0$, there
+exists a finite stationary reversible walk with odd $X$-valued
+labels of norm at most $1+\eta$ such that
+\begin{equation}\label{onepath}
+   \PP\Big\{\n{S_k}\ge(1-\eta)k^{1/s}\ \text{for every }1\le k\le H\Big\}
+                             \ge1-\eta .
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose $p_{\rm M}(X)<r<s$. For a given integer $N$, take $N$
+independent copies of a walk with unit-bounded odd labels and put
+\[
+   D(j)=\EE\n{\sum_{i=1}^N S_j^{(i)}},\qquad
+   B_N(j)=\sup D(j)
+\]
+where the supremum is over the original walk and its labels.
+The cotype inequality in its first-moment form gives
+\begin{equation}\label{ctype}
+       B_N(j)\ge c_X N^{1/c} B(j).
+\end{equation}
+Indeed the $S_j^{(i)}$ are independent and symmetric by path reversal.
+Condition on them and use independent signs, followed by Jensen's
+inequality for the $\ell_c$ norm. Here we use the standard equivalent
+first-moment form of Rademacher cotype by the Kahane--Khintchine
+inequalities \cite{Kahane}.
+
+By Corollary~\ref{records}, arbitrarily large integers $T$ are record
+times for $B_N(T)/T^{1/r}$ and we may require this ratio to be at
+least one. Put $D_*=B_N(T)$ and choose an original walk with
+$D(T)\ge0.95D_*$. For $1\le j\le T$ we have
+\begin{equation}\label{record}
+    0.2(j/T)D_*\le D(j)\le(j/T)^{1/r}D_* .
+\end{equation}
+The upper bound follows from the record condition. Split the $T$
+steps into blocks of length $j$ and a remainder of length less than
+$T/2$. By stationarity and the triangle inequality
+$0.95D_*\le (T/j)D(j)+2^{-1/r}D_*$. This proves the lower bound.
+
+Choose an integer $L>H$ so large, in terms of $H,r,s$ alone, that
+\[
+         (2/L)^{1/r-1/s}<0.2H^{-(1-1/s)} .
+\]
+For $T\ge L$ minimize $D(j)/j^{1/s}$ over the integers
+$\lceil T/L\rceil\le j\le T$, obtaining $t$. Comparing
+$j=\lceil T/L\rceil$ with all $j>T/H$ in \eqref{record} shows
+$t\le T/H$. Thus
+\begin{equation}\label{allk}
+    D(t)\ge 0.2D_*/L,\qquad
+    D(kt)\ge k^{1/s}D(t) \quad (1\le k\le H).
+\end{equation}
+
+The next estimates are uniform for every $j\le T$.
+Put $V_i=S_j^{(i)}$. By Lemmas~\ref{ordinary} and~\ref{mom},
+\eqref{ctype} and the record condition,
+\[
+ \begin{aligned}
+ \Big(\EE\max_{i\le N}\n{V_i}^2\Big)^{1/2}
+    &\le N^{1/(2c)}\big(\EE\n{V_1}^{2c}\big)^{1/(2c)}\\
+    &\le C_c N^{1/(2c)}A(T)
+     \le C_X N^{-1/(2c)} D_* .
+ \end{aligned}
+\]
+The weak variance $\sigma^2$ of Lemma~\ref{var} is at most $NT$
+by \eqref{var1}. Therefore, writing
+$v^2=\operatorname{Var}(\n{\sum_i V_i})/D_*^2$, \eqref{var2} gives
+\[
+      v^2\le C_X\Big(N T^{1-2/r}
+                    +N^{-1/(2c)}(1+v)\Big),
+\]
+since $D_*\ge T^{1/r}$ and $D(j)\le D_*$.
+We may make $v$ as small as desired by first choosing $N$ large,
+then taking $T$ at a sufficiently large record time. In particular
+$L$ was fixed before these choices.
+
+Form the product chain observed in blocks of exactly $t$ steps.
+Each transition records the entire block of the $N$ paths as its
+mark. Its label is their total sum divided by $D(t)$. The reverse
+mark reverses all paths, so the labels are odd and the marked law
+is reversible. Replace labels of norm greater than $1+\eta$ by zero.
+For an untruncated single step the expected norm is one. At each
+length $k\le H$ the untruncated displacement has expected norm at
+least $k^{1/s}$ by \eqref{allk}. All these norms have standard
+deviation at most $5L$ times the preceding uniform bound on $v$.
+Chebyshev's inequality, stationarity and a union bound show that with
+probability at least $1-\eta$ no truncation occurs in the first $H$
+steps and every displacement has norm at least $(1-\eta)k^{1/s}$.
+This proves \eqref{onepath}.
+\end{proof}
+
+\section{From one walk to all short paths}
+The following finite permutation argument is related to
+\cite{Powers}. In this application each edge of a graph receives an
+independent assignment. We select one realization of the graph and
+labels, without enlarging the normed space.
+
+\begin{lem}\label{graph}
+Under the assumptions of Proposition~\ref{sumlaw}, for every integer $H\ge4$, every even integer $d\ge4$, and $0<\rho<1$ there is a connected finite simple $2d$-regular
+graph of girth greater than $H$, odd edge labels in $X$ of norm at most $1+\rho$, and a set $U$ of at least a $1-\rho$ fraction of the
+vertices, such that every oriented simple path of length $k\le H$
+starting in $U$ has label sum of norm at least $(1-\rho)k^{1/s}$.
+\end{lem}
+\begin{proof}
+Take the walk of Proposition~\ref{sumlaw}, with
+$2\eta\sum_{k=1}^H (2d)^k<\rho$. Perturb the positive stationary
+marked edge masses to positive rational values preserving reversal
+and renormalize them to total mass one. The new vertex masses $\pi_i$
+are their row sums, and the transition probabilities are given by
+division by these row sums. For fixed labels the probability of the
+event in \eqref{onepath} is continuous in the edge masses, since
+there are finitely many marked paths. Thus the failure probability
+can be kept below $2\eta$.
+
+Take any finite simple $2d$-regular graph of girth greater than $H$.
+For existence use reduced words of length at most $H$ on $d$ generators
+and their inverses. Extend left multiplication by each positive
+generator wherever the result after reduction stays in the set to
+a permutation of the set. In the finite group generated by these
+permutations no nonempty reduced word of length at most $H$ acts
+trivially, as seen on the empty word. The Cayley graph works.
+
+Above each base vertex place a fibre of $D$ points, $D\pi_i$ of
+each state $i$, clearing all stationary edge mass denominators.
+For each oriented reference edge of the base, choose a uniform
+matching of its two fibres with marked transitions in the specified
+multiplicities $D\pi_i P_e$ for $e:i\to j$. These matchings exist
+because the row and column sums are the state counts. Use independent
+choices for distinct base edges, with the reversed matching and
+reversed marks in the opposite direction. Label matched edges by the
+transition labels. This produces a $2d$-regular covering graph with
+girth greater than $H$.
+
+Along any fixed simple path of length at most $H$ in the base, starting
+from a uniform point over its first vertex, the lifted labels have
+the stated stationary law. Indeed each new matching is independent
+of the past, and the probability of mark $e$ from any given point of
+state $i$ is $P_e$, in either orientation by reversal. A simple path
+of length at most $H$ in the cover projects to a nonbacktracking
+path, hence to a simple path by girth. The expected fraction of
+vertices admitting any bad path is at most $2\eta\sum_{k=1}^H (2d)^k$.
+Choose a realization and then a component with fraction at most
+$\rho$.
+\end{proof}
+
+\subsection{Converting labels into vertex values}\label{sec:values}
+
+\begin{thm}\label{allstarts}
+Let $X$ be infinite dimensional and $p_*=p_{\rm M}(X)$. For every integer $H\ge4$, even integer $d\ge4$ and $\eps>0$, there exist a finite connected $d$-regular simple graph $G$ of girth greater than $2H$ and a $1$-Lipschitz map $f:V(G)\to X$ such that
+\begin{equation}\label{eq:local}
+           \n{f(v)-f(w)}\ge (1-\eps)d_G(v,w)^{1/p_*}
+                       \qquad(d_G(v,w)\le H).
+\end{equation}
+Here $d_G$ is shortest-path distance.
+\end{thm}
+\begin{proof}
+We may take $0<\eps<1$. First suppose $p_*<2$ and $X$ has finite Rademacher cotype. Choose $p_*<s<2$ close enough to $p_*$ and $0<\rho<1/(8d)$ small enough that
+\[
+  \frac{1-\rho}{1+\rho}k^{1/s}\ge(1-\eps) k^{1/p_*}
+                                 \qquad(1\le k\le H).
+\]
+Use Lemma~\ref{graph} with horizon $2H$, dividing the labels by $1+\rho$. We have a $2d$-regular graph with a set of good vertices of proportion at least $1-\rho$. The desired lower bound holds for label sums on every simple path of length at most $H$ with good starting point.
+
+For $p_*=2$ we can start at the same place. Take any $2d$-regular graph of girth greater than $2H$ and use a copy of the Euclidean edge space in $X$ with distortion at most $1/(1-\eps)$ for $0<\eps<1$, by Dvoretzky's theorem \cite{Dvoretzky}. Label the edges by the images of their signed coordinate vectors, normalizing the operator norm to one. Every vertex is good.
+
+Write $a_e$ for these labels on the reference orientations of the edge set $E$. Use vertices $(v,z)$, $z\in[-R,R]^E\cap\Z^E$, joining two vertices when a base step across $e$ changes the corresponding coordinate by its orientation sign. Omit moves out of the box and keep just the vertices above good vertices. Put
+\[
+                        f(v,z)=\sum_{e\in E} z_e a_e .
+\]
+This turns every step into the desired increment. The projection is locally injective on incident edges, so a nonbacktracking path of length at most $2H$ projects to a simple path. Indeed any repetition would give a short cycle. In particular all these length bounds pass to the new graph.
+
+Before deleting the vertices above exceptional starts, the average degree is $2d(1-1/(2R+1))$. Deletion loses at most $2d\rho$ times the original number of vertices in undirected edges. Thus for large $R$ the remaining graph has more than $d-1$ times as many edges as vertices. Successively delete vertices of degree at most $d-1$. This preserves the strict inequality, so we obtain a nonempty subgraph of minimum degree at least $d$.
+
+We can make it regular while keeping local injectivity. At each vertex $v$ of degree $d_v$ create copies indexed by all $d$-element subsets of its incident edges. Use $L/\binom{d_v-1}{d-1}$ copies of each subset, for $L$ a common multiple of the denominators. Each original edge is chosen by exactly $L$ copies at each end. Join these copies by a bijection. The resulting graph is simple and $d$-regular and projects locally injectively. Pull back $f$ and take any component. The girth bound follows from the same projection argument, and on every simple path of length at most $H$ we have \eqref{eq:local} for its endpoints.
+
+Finally, if $X$ has no finite Rademacher cotype, it contains arbitrarily accurate linear copies of every finite-dimensional $\ell_\infty$ by the Maurey--Pisier theorem \cite{MP}. Take any finite connected $d$-regular graph of the required girth, and use its isometric embedding into $\ell_\infty$ by distances to its vertices. Rescale the linear copy to have norm one and distortion arbitrarily close to one. This proves \eqref{eq:local} also in that case.
+\end{proof}
+
+\subsection{The obstruction to extension}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{broad}]
+For positive results in Theorem~\ref{main}, let $r=\max(2,q)$. For every Markov type $a$ of $X$, the exponent $a/r$ works by \cite[Proposition 5]{Powers}. For Theorem~\ref{broad}, suppose $Y$ is a dual space with metric Markov cotype $c\ge2$. The space $X$ with distances raised to $a/c$ has Markov type $c$, so \cite[Corollary 1.13]{MN} gives extension at $a/c$. Taking suprema on $a$ and infima on $c$ proves the respective lower bounds. For finite-dimensional $X$ and $q\le2$, equivalence to a Hilbert norm finishes the proof.
+
+For necessity take $Y$ as in Theorem~\ref{broad} with $r=c(Y)$, or take $Y=\ell_q$ for $1\le q\le2$ and $r=2$. This includes the remaining sequence spaces since $c(\ell_q)=q$ for $q\ge2$ by the scalar second moment inequality applied coordinatewise and the unit vector test. They have nontrivial type by the scalar Khintchine inequality. Put $s=p_{\rm M}(X)$ and fix $s/r<\alpha\le1$. Let $m\ge2$ be any integer. Use arbitrarily large odd $B$ and set $n=B^{12m+10}$.
+
+Use Theorem~\ref{allstarts} with $d=B+1$, $H=n^2$ and $\eps=1/2$, obtaining a graph $G=(V,E)$ and map $f$. As in \cite[\S5]{Powers}, take a maximal $m$-separated set $A$ in $G$ and use the binary cover
+\[
+  \widehat V=\{(v,b): b\in\{0,1\}^E,\
+                \partial b=\delta_o+\delta_v\pmod2\},
+\]
+where $o$ is fixed, $\partial$ counts degrees modulo two, and traversing an edge toggles its bit. Write $\widehat A$ for the points over $A$. Choose finitely many unit functionals whose maximum absolute value is at least half the norm on the span of $f(V)$, by compactness of the unit sphere there. Their common kernel is infinite dimensional. Dvoretzky's theorem provides a linear map $Q:\ell_2(E)\to X$ in this kernel with
+$\n x_2\le\n{Qx}\le2\n x_2$. Map the cover into $X$ by
+\[
+                           (v,b)\longmapsto f(v)+Qb .
+\]
+For the distance $\delta$ between the images of $(v,b),(w,b')$ and the Hamming distance $h$ of $b,b'$, we have
+$\delta\ge\tfrac12\n{f(v)-f(w)}$ and $\sqrt h\le3\delta$ by the norming functionals and the triangle inequality. Thus the map is injective, since $b$ determines $v$. Edge distances are at most three.
+
+Take two distinct points above $A$. If $h<n^2$, the differing edges form a forest with boundary $\delta_v+\delta_w$. This forest must be exactly the simple path joining the two distinct vertices, since removing that path would leave a forest of even degrees. By girth the path is shortest. Thus $h\ge m$ and $\delta\ge h^{1/s}/4$. If $h\ge n^2$, we have $\delta\ge n/3$. In either case
+\[
+ \delta^\alpha\ge 4^{-\alpha}m^{\alpha/s-1/r}\min(h,n)^{1/r}.
+\]
+In the second case use $m\le n$ and $\alpha/s\le\alpha$.
+
+Apply \cite[Proposition 9]{Powers}, which uses two branching trees about every lifted edge and randomized signs in the target. Its two hypotheses are the edge and separated-set bounds just established. Letting $B$ tend to infinity gives an extension factor at least $12^{-\alpha}m^{\alpha/s-1/r}$ in the supremum over finite subsets of $X$. Since $m$ was arbitrary, this proves both necessary bounds.
+\end{proof}
+
+\section{One sequence of Cayley graphs}\label{sec:quotients}
+
+Write $\mathbb F$ for the free group on generators $a_0,a_1$. Let $K_m$ be the intersection of the kernels of all homomorphisms from $\mathbb F$ to the symmetric group on $m$ letters. Denote by $\Gamma_m$ the Cayley graph of $\mathbb F/K_m$ with respect to the images of $a_0^{\pm1},a_1^{\pm1}$, with edges given by right multiplication. These finite graphs have girth tending to infinity by the finite-permutation construction in Lemma~\ref{graph}. We use only sufficiently large indices so they are simple and $4$-regular.
+
+Every finite connected simple $4$-regular graph $G$ is covered by all sufficiently late $\Gamma_m$. To see this, orient an Euler tour of $G$. On the two copies of the vertex set place a bipartite edge from the left tail to the right head of each oriented edge. Both degrees are two. Alternating around each cycle partitions the edges into two perfect matchings. Thus the oriented edges of $G$ are the arrows of two permutations, giving a transitive right action of $\mathbb F$ on the vertices. If $m\ge |V(G)|$ this action factors through $\mathbb F/K_m$. The orbit map of any vertex is a graph covering.
+
+
+Taking $d=4$ in Theorem~\ref{allstarts} will suffice from now on. For each integer $h\ge1$ put
+\[
+  \Lambda_X(h)=
+  \lim_{m\to\infty}
+  \sup_{\Lip(f)\le1,\ f:V(\Gamma_m)\to X}
+                      \min_{d(a,b)=h}\n{f(a)-f(b)}.
+\]
+This limit exists. For large $m$ the natural covering $\Gamma_{m+1}\to\Gamma_m$ preserves distances up to $h$, since the latter graph has girth greater than $2h$. Pullback shows monotonicity and the quantities are at most $h$.
+
+\begin{thm}\label{critgraph}
+For every infinite-dimensional real Banach space $X$, $p_*=p_{\rm M}(X)$,
+\[
+     \Lambda_X(h)\ge h^{1/p_*},\qquad
+     \lim_{h\to\infty}\frac{\log\Lambda_X(h)}{\log h}=\frac1{p_*}.
+\]
+In fact for each fixed $H$ and $\eps>0$, \eqref{eq:local} holds with $G=\Gamma_m$ for all sufficiently large $m$.
+\end{thm}
+\begin{proof}
+Pull back the maps of Theorem~\ref{allstarts}. Distances up to $H$ are preserved by the coverings just described. This gives the last assertion and the lower bound.
+
+Suppose $X$ has Markov type $a$ with constant $M$. Use the stationary simple random walk on $\Gamma_m$ for $2h$ steps with $m$ sufficiently large. Its reduced length $L$ is the distance from the initial vertex. Conditional on $L$, its endpoint is uniform on the sphere of radius $L$ about the initial vertex, since the girth can be taken greater than $4h+1$. Thus we can realize it at position $L$ along a uniform independent nonbacktracking ray of length $2h$ from that vertex.
+
+We have $\EE|L-h|\le C\sqrt h$. Indeed the length changes by independent increments of mean $1/2$ and modulus one except that a proposed negative step at zero is reversed. The expected number of visits to zero is bounded. From one the probability of hitting zero is at most $1/3$ by stopping the nonnegative martingale $3^{-\text{length}}$ at the first return, or at the time limit. The asserted deviation follows by comparison with the sum of the unmodified increments. For every $1$-Lipschitz map as above, the displacement at position $h$ on the ray is bounded by the displacement at position $L$ plus $|L-h|$. Taking expectations and applying \eqref{MT} yields
+\[
+          \Lambda_X(h)\le M(2h)^{1/a}+C\sqrt h .
+\]
+Taking $a$ up to the supremum proves the limit.
+\end{proof}
+
+\begin{cor}
+A real Banach space $X$ is nonsuperreflexive exactly when for each $H\ge1$ and $\eps>0$, all sufficiently late $\Gamma_m$ admit a single $1$-Lipschitz map into $X$ preserving all distances up to $H$ within a factor $1-\eps$ from below.
+\end{cor}
+\begin{proof}
+By \cite{OpenAI,Pisier,NPSS}, nonsuperreflexivity is equivalent to $p_{\rm M}=1$. Apply Theorem~\ref{critgraph}. The upper bound in its proof also excludes the displayed property in finite dimensions.
+\end{proof}
+
+This tests a single map on overlapping balls about \emph{all} vertices. The same graphs will be used to construct isometric actions.
+
+\section{Compression with almost periodic linear part}\label{sec:group}
+
+An isometric linear representation $\pi$ on a Banach space $Y$ is almost periodic if every orbit has compact closure in norm. We use representations by surjective linear isometries. Write $\alpha_{\rm ap}(Y)$ for the supremum of exponents $\beta\in[0,1]$ for which there exist such an almost periodic representation of $\mathbb F$, a cocycle $b:\mathbb F\to Y$, and a constant $c>0$ with
+\[
+   b(gh)=b(g)+\pi(g)b(h),\qquad
+   \n{b(g)}\ge c |g|^\beta\quad(g\ne 1),
+\]
+where $|g|$ is reduced word length. Take the supremum to be zero if the class is empty. The affine action is $y\mapsto\pi(g)y+b(g)$. Its orbit map at zero is Lipschitz, with constant the largest norm on the four generators and their inverses. The difference between its values at $g,h$ has norm $\n{b(g^{-1}h)}$.
+
+\begin{thm}\label{ap}
+For every nonzero real Banach space $X$ and every $1\le u<\infty$,
+\[
+     \alpha_{\rm ap}(\ell_u(X))=\frac1{p_{\rm M}(\ell_u(X))}
+                 =\frac1{\min(u,p_{\rm M}(X))}.
+\]
+The supremum is unchanged if one only allows linear parts acting by permutations of the coordinates, every coordinate orbit finite.
+\end{thm}
+
+\begin{proof}
+Put $Y=\ell_u(X)$. We first give a construction that only uses $p_0=p_{\rm M}(Y)$. Take $H_j=2^j$ for $j\ge1$. By Theorem~\ref{critgraph} choose maps $f_j:\Gamma_{m_j}\to Y$ witnessing \eqref{eq:local} for $H_j$, $\eps=1/2$, and the exponent $p_0$. Choose $m_j$ so late that every reduced word of length at most $H_j$ still has its original word length in the quotient. Use the right translations $\pi_j(g)F(z)=F(zg)$ on $L_u(\Gamma_{m_j};Y)$ with uniform probability. Set
+\[
+        b(g)=\big(j^{-2}(\pi_j(g)f_j-f_j)\big)_{j\ge1}.
+\]
+The $\ell_u$ sum of these spaces is linearly isometric to $Y$ by flattening the coordinates and rescaling. The sum defining the cocycle converges since each difference has norm at most $|g|$. The linear part acts by coordinate permutations with finite orbits, hence is almost periodic by truncation. For $1\le |g|\le 2^j$, the $j$th component has norm at least $\frac12 j^{-2}|g|^{1/p_0}$. Take the least such $j$. This proves
+\[
+       \alpha_{\rm ap}(Y)\ge 1/p_0 .
+\]
+By restriction to $X$ and to $\ell_u$, one has $p_0\le \min(p_{\rm M}(X),u)$. For the restriction to $\ell_u$ when $u<2$, flip a uniform coordinate on a sign cube of arbitrarily large dimension. For $k$ steps the flips are distinct with probability tending to one as dimension increases, giving displacement $2k^{1/u}$ against step length two.
+
+It remains to give the upper bound. Let $1\le a\le u$, with $X$ of Markov type $a$. We use the following estimate on a finite stationary reversible chain with odd marked labels $g_e$ in $X$:
+\begin{equation}\label{highmom}
+       \big(\EE\n{S_n}^u\big)^{1/u}
+             \le C_{u,a} M_a(X)n^{1/a}
+                        \big(\EE\n{g_{e_1}}^u\big)^{1/u}.
+\end{equation}
+Here $M_a(X)$ denotes the least constant in \eqref{MT}. For clarity we give details. The Markov inequality \eqref{MT} applies at moment $a$ to sums of odd labels. As in \cite[Lemma 2.3]{OpenAI}, adjoin an integer box, with one coordinate per reversal pair. Change the corresponding coordinate by one in the indicated direction on each marked transition and hold the whole state on proposals leaving the box. Self-reversed marks have zero label. Reversibility holds for the product with the uniform box law. Test the potential summing each coordinate times its reference label. For fixed time the proportion of initial positions close enough to a face for rejection tends to zero, which gives the estimate also for marked loops.
+
+On a killed walk with strictly positive exit probabilities, uniformize as in Lemma~\ref{ordinary}, choosing the independent exit probability no larger than the smallest exit probability. The ticks preserve the initial distribution and the independent geometric count has mean equal to the ratio of continuation to exit probabilities at each tick. Thus averaging the odd-label bound gives
+\[
+    \EE\n U^a\le M_a(X)^a\EE W,\qquad
+                   W=\sum_e\n{g_e}^a ,
+\]
+where the sum is along the killed path. For zero exits insert extra killing with probability tending to zero at each visit. The unnormalized costs converge by the visit formula and Fatou's lemma applies to the terminal moment.
+Thus \eqref{first} holds at $b=a$ with $H=M_a(X)$. Integrate \eqref{goodlambda} with $t=(v/(16C_\delta H))^a$ against $u v^{u-1}\dd v$, choosing $e\delta 8^u<1/2$. This gives
+$\EE\Delta^u\le C_{u,a}H^u\EE W^{u/a}$.
+At geometric time $K$ of mean $n$ on the stationary chain, conditioning on $K$ and using the power-mean inequality bounds the last cost moment by
+$\EE K^{u/a}\,\EE\n{g_{e_1}}^u\le C_{u,a}n^{u/a}\EE\n{g_{e_1}}^u$.
+The fixed-time comparison in Lemma~\ref{ordinary} proves \eqref{highmom}. Adding the coordinate estimates gives the very same inequality for labels in $Y$.
+
+Take now any almost periodic $\pi$ on $Y$ and any cocycle $b$. The strong closure $K$ of $\pi(\mathbb F)$ is a compact group of surjective linear isometries. Indeed the product of the compact orbit closures is compact, a pointwise limit is a linear isometry, and passing to a subnet of the inverses gives an inverse by continuity of multiplication on norm-bounded sets. Take normalized Haar measure on $K$. With $U$ Haar and $s$ a uniform letter, the transition $U\to U\pi(s)$ is reversible and its label $U b(s)$ is odd because $b(s^{-1})=-\pi(s^{-1})b(s)$. For the simple walk $W_n=s_1\cdots s_n$, the sum of labels is $U b(W_n)$ and has norm $\n{b(W_n)}$.
+
+To apply \eqref{highmom} without any finiteness assumption on $K$, fix $n$ and $\delta>0$. Partition $K$ into finitely many Borel cells such that within each cell the values of $U b(w)$ have diameter at most $\delta$ simultaneously for $|w|\le n$. Compactness gives such a partition. Use the stationary masses of transitions between cells, marked with their letter. Omit cells of measure zero. The reverse transition with inverse letter has the same mass, and labels given by the conditional means over each marked transition are odd. Each step uses an independent uniform letter since the total probability for each letter at each cell is $1/4$. For a realized path of positive mass choose, for each step $j$, an actual pair $U_j,U_j\pi(s_j)$ in its two cells. The conditional mean differs from $U_j b(s_j)$ by at most $\delta$. Also
+\[
+  U_j b(s_j\cdots s_n)=U_j b(s_j)+U_j\pi(s_j)b(s_{j+1}\cdots s_n).
+\]
+The last term can be replaced by $U_{j+1}b(s_{j+1}\cdots s_n)$ at cost at most $\delta$ when $j<n$. Thus the sum differs from $U_1 b(W_n)$ by at most $2n\delta$. Apply \eqref{highmom} and send $\delta$ to zero to obtain
+\[
+         \big(\EE\n{b(W_n)}^u\big)^{1/u}
+                 \le C_{u,a} M_a(X)n^{1/a}\max_{|s|=1}\n{b(s)}.
+\]
+The length $|W_n|$ is at least $n/4$ with probability at least $1/3$ by the drift of at least $1/2$ and the deterministic bound $n$. Any compression exponent therefore satisfies $\beta\le1/a$. Let $a$ tend to $\min(p_{\rm M}(X),u)$, using downward permanence of Markov type in Banach spaces \cite[\S2]{Spectrum} and the trivial bound if the minimum is one. This proves all assertions.
+\end{proof}
+
+The same formulas hold on $L_u([0,1];X)$. For the Markov exponent, this space contains an isometric copy of $\ell_u(X)$ by using disjoint intervals. Conversely any finite collection of simple functions embeds isometrically into $\ell_u(X)$ by a common finite partition and rescaling. Approximation gives the same Markov inequalities. For the upper bound on compression integrate \eqref{highmom} pointwise and use the same compact group argument. For the lower bound realize the coordinate permutation action above on disjoint intervals whose lengths sum to one and are constant within each finite coordinate orbit. The operators translate corresponding intervals, and each cocycle coordinate becomes the constant function on its interval with the value multiplied by the inverse $u$th root of the length. This preserves the cocycle norms. The action is almost periodic on the entire space by approximation using finitely many orbits of intervals.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172.
+\bibitem{NP} A. Naor and Y. Peres, \emph{Embeddings of discrete groups and the speed of random walks}, Int. Math. Res. Not. (2008), rnn076. \href{https://arxiv.org/abs/0708.0853}{arXiv:0708.0853}.
+\bibitem{MP} B. Maurey and G. Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), 45--90. \href{https://doi.org/10.4064/sm-58-1-45-90}{doi:10.4064/sm-58-1-45-90}.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 23, 2026. \href{https://doi.org/10.83295/8u3k-23gp}{doi:10.83295/8u3k-23gp}.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield,
+\emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces}, Duke Math. J. \textbf{134} (2006), 165--197.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026.
+\bibitem{Pisier} G. Pisier, \emph{Martingales with values in uniformly convex spaces}, Israel J. Math. \textbf{20} (1975), 326--350.
+\bibitem{Kahane} J.-P. Kahane, \emph{Some Random Series of Functions}, 2nd ed., Cambridge University Press, 1985.
+\bibitem{Dvoretzky} A. Dvoretzky, \emph{Some results on convex bodies and Banach spaces}, Proc. Internat. Sympos. Linear Spaces (Jerusalem, 1960), Jerusalem Academic Press (1961), 123--160.
+\bibitem{Spectrum} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/4904ee3eed8f7ae625c4e5028d399d663830b4e5/research-notes/02-markov/spectrum.pdf}{\emph{Which pairs of Markov and martingale type exponents can occur?}}, AI-assisted research draft, December 30, 2026.
+\bibitem{Triples} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/cef60d9cf87aee53b2f3f8ef25fdcdb1e948d386/research-notes/02-markov/triples.pdf}{\emph{Type exponents and the failure of Hilbert-valued Lipschitz extension}}, AI-assisted research draft, December 30, 2026.
+\bibitem{Powers} W. Nilsson, \emph{Markov type and Hilbert-valued extension on finite powers}, AI-assisted research draft, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,663 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=9pt]{caption}
+\hypersetup{pdftitle={Markov type and Hilbert-valued extension on finite powers}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+\newcommand{\prodX}[2]{#1^{#2}}
+\newcommand{\epow}{\mathcal E}
+\newcommand{\M}{\mathsf M}
+\newcommand{\ddist}{d}
+\newcommand{\signset}{\{-1,1\}}
+\newcommand{\kk}{\mathbb F_2}
+\drafttitle{METRIC GEOMETRY \quad / \quad LIPSCHITZ EXTENSION}
+{Markov type and Hilbert-valued\\ extension on finite powers}
+{We identify Ball's geometric-time Markov type two constant of any metric space with the optimal common constant for Hilbert-valued Lipschitz extension on its finite Euclidean powers. For $1\le p\le q$ and $2\le q<\infty$ the corresponding $p/q$-H\"older extension factor from finite $\ell_p$ powers into $\ell_q$ equals the geometric-time Markov type $p$ constant raised to $p/q$. For $1\le q<2$ the exponent is $p/2$, with a universal comparison in place of equality. We prove necessity by realizing an arbitrary reversible walk along every short simple path of a regular graph. A binary cover separates distant points, and branching forces the extension cost. Random signs give the lower bound for every infinite-dimensional target of nontrivial Rademacher type, using its infimal Rademacher cotype in place of $q$. We give a finite example distinguishing the constant-one geometric-time and fixed-time conditions.}
+
+\section{An exact converse on finite powers}
+
+For metric spaces $S,Y$ and $0<\alpha\le1$, write $e_\alpha(S,Y)$ for the infimum of $K\ge1$ such that every $\alpha$-H\"older map $f:A\to Y$, $A\subset S$, has an extension $F:S\to Y$ with $[F]_\alpha\le K[f]_\alpha$. Here $[f]_\alpha=\sup_{u\ne v}d_Y(f(u),f(v))/d_S(u,v)^\alpha$. Write $e=e_1$. All constants may take the value infinity. For $1\le p<\infty$ let $X_p^d$ be the $d$-fold product of a metric space $X$ with distance $(\sum_i d_X(x_i,y_i)^p)^{1/p}$.
+
+Consider a stationary reversible Markov chain $(U_j)$ on a finite state set, with stationary law $\pi$ and transition matrix $P$, so $\pi_iP_{ij}=\pi_jP_{ji}$. Write $T_t$ for an independent geometric time of mean $t>0$, with
+\[
+           \PP(T_t=j)=\frac{1}{1+t}\left(\frac{t}{1+t}\right)^j,
+           \qquad j=0,1,\ldots .
+\]
+For $1\le p<\infty$ write $G_p(X)$ for the least $G\ge1$ satisfying
+\begin{equation}\label{geom}
+ \EE d_X(f(U_{T_t}),f(U_0))^p
+       \le G^p t\EE d_X(f(U_1),f(U_0))^p
+\end{equation}
+for every such chain, every map $f$ into $X$ and every $t>0$. This is the geometric-time convention of Ball \cite{Ball} at $p=2$, with arbitrary stationary probabilities as in \cite[Definition 2.2]{Ohta}. Use $M_p(X)$ for the fixed-time Markov type constant of \cite{NPSS}, replacing $T_t$ and $t$ in \eqref{geom} by the same positive integer $m$.
+
+\begin{thm}\label{main}
+For every metric space $X$,
+\begin{equation}\label{eq:hilbert}
+                    \sup_{d\ge1}e(X_2^d,\ell_2)=G_2(X).
+\end{equation}
+More generally, if $2\le q<\infty$ and $1\le p\le q$, then
+\begin{equation}\label{eq:q}
+             \sup_{d\ge1}e_{p/q}(X_p^d,\ell_q)=G_p(X)^{p/q}.
+\end{equation}
+If $1\le q<2$ and $1\le p\le2$, then
+\begin{equation}\label{eq:qsmall}
+ G_p(X)^{p/2}
+   \le \sup_{d\ge1}e_{p/2}(X_p^d,\ell_q)
+   \le 2\sqrt2\,G_p(X)^{p/2}.
+\end{equation}
+Every lower bound already holds for the supremum of extension factors between finite subsets of the indicated powers. All targets are real.
+\end{thm}
+
+Ball introduced Markov type to prove Lipschitz extension results \cite{Ball}. For generalizations see \cite{MN}. For recent work on the sharp Hilbert upper constant see \cite{Ma,Li}. For $q=1$, Naor \cite{DeHolder} proved Hilbert-to-$L_1$ extension, and the general positive finiteness statement follows from \cite{OpenCotype,MN}. The constant $2\sqrt2$ in Hilbert-to-$\ell_1$ extension is in \cite{Litang}. We give self-contained proofs of the upper bounds, using $G_p(X_p^d)=G_p(X)$ from adding the coordinate inequalities. The principal issue is necessity. The lower bound uses the freedom to repeat $X$ as a factor, with no hypothesis of linear structure, completeness, or geodesics. In particular \eqref{eq:hilbert} concerns the uniform extension constant on the family of powers. It does not assert a reverse inequality on $X$ alone.
+
+The distinction between conventions matters for exact constants. The elementary inequalities
+\begin{equation}\label{eq:comparison}
+                         G_p(X)\le M_p(X)\le2e^{1/p}G_p(X)
+\end{equation}
+follow by averaging the fixed-time inequality and conversely using $d_m\le d_j+d_{m-j}$, where $d_i$ is the $L_p$ norm of the displacement at time $i$. Indeed $(m+1)^{-1}\sum_{j=0}^m d_j^p\ge2^{-p} d_m^p$, and $\PP(T_m=j)\ge1/(e(m+1))$ for $0\le j\le m$. We give a finite example where $G_2(X)=1<M_2(X)$ in Section~\ref{sec:one}.
+
+\paragraph{Strategy.}
+Take a large ratio in \eqref{geom}. A reversible walk that updates one of many coordinates at a time reproduces this ratio, up to arbitrarily small losses, at every sufficiently large time up to a prescribed horizon. We realize the resulting stationary probabilities as averages over coordinates of a finite product. A finite permutation construction makes this realization exact along every short simple path of a regular graph. A mod-two homology cover, as used in \cite{AGS,Ost}, lets us retain a record of traversed edges by adding copies of $X$ with only two possible values in each. We prescribe data above a separated net. In the spirit of the graph extension constructions in \cite{Triples}, a parity coordinate is constant on prescribed points on one side of an edge and has a different value on the other. Branching controls the cost of spreading that coordinate difference across the graph. For $q\ge2$ we sum $q$th powers over target coordinates, one for each color of the edges. At $q=1$ the colors become independent signs and the branching degree controls the contributions of all other colors.
+
+\section{Trace energies and the sufficient condition}\label{sec:upper}
+
+Let $V$ be a finite connected network with symmetric conductances $c_{ij}\ge0$, loops allowed, and positive row sums $c_i$. Its transition matrix $P_{ij}=c_{ij}/c_i$ is reversible for masses $c_i$. For $\varnothing\ne A\subset V$ let $\tau=\min\{j\ge1:U_j\in A\}$ and write $c^A_{ij}=c_i\PP_i(U_\tau=j)$ for $i,j\in A$. These conductances are symmetric by path reversal. For a map $x$ on $V$ into $X$ set
+\[
+        \calE_p(c,x)=\sum_{i,j}c_{ij}d_X(x_i,x_j)^p .
+\]
+We use the same notation on $A$ for the restricted map.
+
+\begin{lem}[Trace inequality]\label{lem:trace}
+The least $G\ge1$ such that
+\begin{equation}\label{trace}
+                   \calE_p(c^A,x)\le G^p\calE_p(c,x)
+\end{equation}
+for every such network, subset and map is $G_p(X)$.
+\end{lem}
+\begin{proof}
+Choose weights $k_i>0$ and $\rho\ge\max_i 1/k_i$. At each discrete tick, from $i$ use $P$ with probability $1/(\rho k_i)$ and otherwise hold. This chain is reversible for masses $c_i k_i$. Run it for an independent geometric number of ticks of mean $\rho$, equivalently stopping before each tick with probability $1/(1+\rho)$. Applying \eqref{geom} gives
+\[
+  \sum_i c_i k_i\,\EE_i d_X(x(U_{\rm end}),x_i)^p
+       \le G_p(X)^p\calE_p(c,x),
+\]
+where the factor $\rho$ cancels the thinning in the one-step cost.
+
+After ignoring dummy holds, the next event at $i$ is a $P$-step with probability $1/(1+k_i)$ and termination otherwise. Set $k_i=b$ on $A$ and $1/b$ off $A$. Count only paths that begin in $A$, take a $P$-step, reach their first positive return to $A$ and terminate immediately there. The mass of a particular such path of length $l$ relative to its original mass under the initial weights $c_i$ is
+\[
+             b\,\frac1{1+b}\Big(\frac b{1+b}\Big)^{l-1}
+                     \frac b{1+b}.
+\]
+It tends to one as $b\to\infty$. Fatou's lemma gives \eqref{trace}.
+
+Conversely, take $c_{ij}=\pi_iP_{ij}$ for a witness in \eqref{geom}, treating each positive-mass component separately. For every $i$ attach a separate terminal $i'$ by an edge of conductance $\pi_i/t$, assigning $i'$ the same value as $i$. Use all terminals as $A$. From $i'$ the chain moves to $i$, then takes a geometric number of original steps of mean $t$ before hitting a terminal. The new edges cost zero, and \eqref{trace} multiplied by $t$ is exactly \eqref{geom}.
+\end{proof}
+
+\subsection{Elimination of one vertex}
+
+For $o\notin A$ eliminate $o$ by passing to the network on $V\setminus\{o\}$ with conductances
+\begin{equation}\label{eq:eliminate}
+    c'_{ij}=c_{ij}+\frac{c_{io}c_{oj}}{\sum_{k\ne o} c_{ok}} .
+\end{equation}
+Indeed, if a step visits $o$, the next vertex different from $o$ has distribution proportional to $c_{oj}$ for $j\ne o$. This proves \eqref{eq:eliminate}, including its diagonal, and shows that successive eliminations give $c^A$ by recording only visits to the remaining set.
+
+\begin{lem}\label{lem:star}
+Let $2\le q<\infty$ and let $w$ be a probability vector. For $z_i\in\ell_q$, with $\bar z=\sum_i w_i z_i$,
+\begin{equation}\label{star}
+       2\sum_i w_i\n{z_i-\bar z}_q^q
+                  \le\sum_{i,j}w_i w_j\n{z_i-z_j}_q^q.
+\end{equation}
+Consequently all $\ell_q$-valued data $f$ on $A$ admit an extension $F$ to $V$ with
+$\calE_q(c,F)\le \calE_q(c^A,f)$.
+\end{lem}
+\begin{proof}
+On scalar arrays consider
+\[
+     Tg(i)=\tfrac12\sum_j w_j\big(g(i,j)-g(j,i)\big)
+\]
+as an operator from $L_q(w\otimes w)$ to $L_q(w)$. Its norm is at most one for $q=\infty$. At $q=2$ its norm is at most $1/\sqrt2$ since $T^*h(i,j)=(h_i-h_j)/2$ and $\n{T^*h}_2^2=(\n h_2^2-|\sum_i w_i h_i|^2)/2$. The same bounds hold for complex scalars, so Riesz--Thorin gives norm at most $2^{-1/q}$. Take $g(i,j)=z_i-z_j$ one scalar coordinate at a time and sum to get \eqref{star}.
+
+Eliminate vertices outside $A$ and reconstruct them in reverse order. At $o$ use the weighted average of the already reconstructed values with weights $w_i=c_{oi}/\sum_{k\ne o}c_{ok}$ from its elimination step. Inequality \eqref{star} states exactly that the two directed contributions at $o$ cost no more than the added term of \eqref{eq:eliminate}. The reconstructed values belong to the convex hull of the data.
+\end{proof}
+
+\subsection{A uniform bound down to exponent one}
+
+\begin{lem}[Smoothing the coordinate cuts]\label{lem:low}
+Let $1\le q\le2$. Given finitely many vectors $f_i$ in a finite-dimensional $\ell_q$ space, there are binary vectors $z_i$ in a finite-dimensional cube $Q=[0,1]^N$, a map $T:Q\to\ell_q$ with $T(z_i)=f_i$, and for each $i$ a nonnegative differentiable convex function $V_i$ with $V_i(z_i)=0$, $DV_i(z_i)=0$, such that
+\begin{align}
+ V_i(z_j)&=\n{f_j-f_i}_q^2,\label{vterm}\\
+ \n{T(z')-T(z)}_q^2
+ &\le 8\big(V_i(z')-V_i(z)-DV_i(z)(z'-z)\big)
+                        \qquad(z,z'\in Q).\label{vjump}
+\end{align}
+\end{lem}
+\begin{proof}
+We use the cut and flat-map method of \cite{OpenCotype}. We use the piecewise quadratic function and quartic estimate at $q=1$ from \cite{Litang}. The following argument gives the same constant throughout $1\le q\le2$. Related Banach lattice estimates using cubic smoothing appear in \cite{Chen}. For each target coordinate $c$, sort its distinct prescribed values
+$a_0<a_1<\cdots<a_s$ and write $w_j=a_j-a_{j-1}$, suppressing the dependence on $c$. Take bits $(z_i)_{cj}=\one_{\{f_i(c)\ge a_j\}}$ for $1\le j\le s$. Their weighted Hilbert norm is $\n v_{H_c}^2=\sum_j w_j |v_j|^2$. Thus $\n{(z_i-z_h)_c}_{H_c}^2=|f_i(c)-f_h(c)|$. Constant coordinates need no bits.
+Set
+\[
+  \varphi(t)=
+    \begin{cases}
+           2t^2,&0\le t\le1/2,\\
+           1-2(1-t)^2,&1/2\le t\le1,
+    \end{cases}
+ \quad T(z)_c=a_0+\sum_j w_j\varphi(z_{cj}),\quad
+ V_i(z)=\Big(\sum_c\n{(z-z_i)_c}_{H_c}^{2q}\Big)^{2/q}.
+\]
+The potential is a fourth power of a norm, is differentiable and has the claimed values and derivative at $z_i$.
+
+Write
+\[
+ A_c=(z-z_i)_c,\qquad B_c=(z'-z_i)_c,\qquad
+ a_c=\n{A_c}_{H_c}^2,\quad b_c=\n{B_c}_{H_c}^2,\quad
+ h_c=\ip{A_c}{B_c}_{H_c}.
+\]
+Each $h_c$ is nonnegative since a bit of $z_i$ is zero or one and both arguments lie in the cube. For either bit $e$, $|\varphi'(s)|\le4|s-e|$. Integrating along the segment joining the corresponding arguments and applying Cauchy--Schwarz coordinatewise therefore gives
+\begin{align*}
+ |T(z')_c-T(z)_c|
+ &\le 2\sum_j w_j |(B_c-A_c)_j|\,|(B_c+A_c)_j|\\
+ &\le 2\n{B_c-A_c}_{H_c}\n{B_c+A_c}_{H_c}
+      =2\sqrt{(a_c+b_c)^2-4h_c^2}.
+\end{align*}
+For $0<r\le1$ and nonnegative vectors $u,v$, the reverse triangle inequality
+$\n{u+v}_r\ge\n u_r+\n v_r$ follows by normalizing each nonzero vector and using concavity of $t^r$ on their convex combination. Apply it at $r=q/2$ to $u=(a+b)^2-4h^2$, $v=4h^2$, with powers taken coordinatewise. Setting $s=\n a_q$, $t=\n b_q$, $l=\n h_q$ yields
+\[
+ \tfrac14\n{T(z')-T(z)}_q^2
+       \le\n{a+b}_q^2-4l^2\le(s+t)^2-4l^2.
+\]
+On the other hand, with $\delta=z'-z$ and $s>0$,
+\[
+  DV_i(z)\delta
+     =4s^{2-q}\Big(\sum_c a_c^{q-1}h_c-s^q\Big)
+     \le 4s(l-s)
+\]
+by H\"older, interpreting $a_c^0=1$ for $q=1$. The upper bound also holds when $s=0$, since the derivative vanishes there. Finally
+\[
+  2(t^2+3s^2-4sl)-\big((s+t)^2-4l^2\big)
+       =(s-t)^2+4(s-l)^2\ge0 .
+\]
+Since $V_i(z)=s^2$ and $V_i(z')=t^2$, this proves \eqref{vjump}.
+\end{proof}
+
+\subsection{Simultaneous extension}
+
+\begin{prop}\label{prop:upper}
+Let $1\le q<\infty$ and $r=\max(2,q)$. For every $\alpha>0$ with $p=r\alpha\ge1$ the extension estimate for the seminorm $[f]_\alpha$ from subsets of $X$ into $\ell_q$ holds with constant $C_q G_p(X)^{p/r}$, where $C_q=2\sqrt2$ for $q<2$ and $C_q=1$ for $q\ge2$. Here for $\alpha>1$ the same formula for the seminorm is understood.
+\end{prop}
+\begin{proof}
+Consider a finite set of points $x_i\in X$ indexed by $V$, with data $f_i$ of seminorm at most one on a nonempty subset $A$ of the indices. The case $|V|=1$ is immediate. First assume the data take values in a finite-dimensional coordinate space.
+
+Give all distinct pairs strictly positive symmetric conductances. We claim there is an extension $F$ in the coordinatewise box determined by the data satisfying
+\begin{equation}\label{eq:desired}
+         \calE_r(c,F)\le C_q^r\calE_r(c^A,f)
+                \le C_q^r G_p(X)^p\calE_p(c,x).
+\end{equation}
+The second inequality follows from \eqref{trace}. For $q\ge2$ the first is Lemma~\ref{lem:star}. For $q<2$ use Lemma~\ref{lem:low}. Extend the bits $z_i$ harmonically to $h$, setting $h_i$ equal to the expected prescribed vector at the first hit of $A$, including time zero. Set $F_i=T(h_i)$, which is in the box since $\varphi$ takes values in $[0,1]$.
+
+Write $\pi$ for the normalized stationary masses. Start with $\pi(\cdot\mid A)$ and apply \eqref{vjump} along $h(U_j)$ until the first positive return to $A$, always using $V_{U_0}$. At the first step the derivative is zero. At each subsequent step before return the new increment has conditional mean zero by harmonicity. Stopping first at $\tau\wedge l$ and passing to the limit by boundedness of the values and monotone convergence of the nonnegative sum gives
+\[
+ \EE\sum_{j=0}^{\tau-1}\n{F(U_{j+1})-F(U_j)}_q^2
+               \le 8\EE\n{f(U_\tau)-f(U_0)}_q^2 .
+\]
+The expected occupations before return, including time zero, are $\pi_i/\pi(A)$. Indeed the return law is $\pi(\cdot\mid A)$ by path reversal, so the occupation vector is stationary and has mass one on $A$. Multiplication by $\sum_{i\in A}c_i$ gives the first inequality of \eqref{eq:desired}.
+
+This argument gives a candidate extension satisfying the comparison of the two outer expressions in \eqref{eq:desired} for every choice of weights, including nonnegative ones by compactness and approximation. The vectors of $r$th powers of pairwise distances of extensions with values in the coordinatewise box determined by the original data, enlarged coordinatewise, form a closed convex upper set. Convexity follows by interpolating the extensions pointwise and using convexity of the $r$th power of the norm. If the vector of desired bounds $C_q^r G_p(X)^p d_X(x_i,x_j)^p$ lay outside, strict separation would give nonnegative weights contradicting the preceding estimate. Hence one extension satisfies all pairwise bounds.
+
+For infinite coordinate sequences on a finite set truncate the data, apply the estimate, pad with zeros, and pass to a coordinatewise convergent subsequence. Fatou's lemma preserves the bounds. For arbitrary sets bound each unknown value by its constraint to one fixed datum. The resulting balls are compact in the topology of coordinatewise convergence by Fatou's lemma and compactness of products. Pairwise distance conditions are closed in this topology. The finite intersection property now gives the result, also for $q=1$. Empty data are immediate.
+\end{proof}
+\section{Reproducing a geometric-time witness}\label{sec:walk}
+
+Fix $p\ge1$ and a witness for \eqref{geom} with mean $t>0$. Discard zero-mass states. We may suppose $t$ and all stationary transition masses are rational. Indeed, approximate the symmetric array $(\pi_iP_{ij})$ by symmetric nonnegative rational arrays of total one. Their row sums and resulting transition probabilities converge to the originals, and so do the moments at each fixed time. The geometric tails are uniformly small for means near $t$ since the image of the chain is finite. We need only consider a strictly positive one-step moment, since a zero one-step moment gives zero at every time. Rescale $X$ by a common factor so that
+\[
+           d_j=\big(\EE d_X(f(U_j),f(U_0))^p\big)^{1/p},
+           \qquad d_1=1.
+\]
+This rescaling does not change any extension factor. Put
+\[
+          \lambda=\frac{t}{1+t},\qquad
+          R=\frac1t\EE d_{T_t}^p>0 .
+\]
+Thus $G_p(X)^p$ is the supremum of these ratios and one.
+
+\begin{lem}\label{lem:runs}
+Fix $0<\xi<1/2$. There is an integer $m\ge2$ such that for every integer $N\ge m$ there exist $D_0\in\N$, a stationary finite reversible chain $(W_j)$ with rational stationary transition masses and a map $g$ to $X_p^{D_0}$ for which
+\begin{align}
+ \EE d_{X_p^{D_0}}(g(W_1),g(W_0))^p &=\lambda, \label{eq:onestep}\\
+ \EE d_{X_p^{D_0}}(g(W_k),g(W_0))^p
+       &\ge (1-\xi)^3 k\lambda R\qquad(m\le k\le N).
+                                                     \label{eq:runs}
+\end{align}
+\end{lem}
+\begin{proof}
+Choose $J$ with
+$\sum_{s=0}^{J}(1-\lambda)\lambda^s d_s^p\ge(1-\xi)tR$ and $m\ge(J+1)/\xi$. Given $N\ge m$, choose $D_0>\binom{N+1}{2}/\xi$. The new state consists of $D_0$ copies of the original state and an active index in $\{1,\ldots,D_0\}$. Start the copies independently with law $\pi$ and the index uniformly and independently. At each step do exactly one of the following.
+\begin{itemize}
+\item With probability $\lambda$, update just the active coordinate by $P$.
+\item With probability $1-\lambda$, refresh the index by an independent uniform choice, leaving all copies unchanged.
+\end{itemize}
+Each kernel is reversible for the stated product law, so their mixture is as well. Take $g$ to apply $f$ to each copy, forgetting the index. This gives \eqref{eq:onestep}.
+
+Fix $m\le k\le N$. Given which steps are refreshes, the initial index and all fresh indices are distinct with probability at least $1-\xi$, by a union bound over at most $N+1$ draws. On this event different runs of updates use different coordinates. A run of $s$ updates contributes $d_s^p$ to the conditional expectation of the $p$th power of the product distance, since the decisions and indices are independent of the copy trajectories.
+
+Count only runs beginning just after a refresh at a time $j$ with $1\le j\le k-J-1$ and consisting of $s$ updates followed by a refresh, $0\le s\le J$. The last required refresh fits within time $k$. The probability of a refresh at $j$ is $1-\lambda$ and the subsequent decisions are independent. The resulting lower bound is
+\[
+       (1-\xi)(k-J-1)(1-\lambda)
+        \sum_{s=0}^{J}(1-\lambda)\lambda^s d_s^p
+       \ge (1-\xi)^3 k\lambda R .
+\]
+This calculation uses the probability of distinct indices \emph{after} fixing the refresh decisions. The endpoint of one counted run may be the starting refresh of another, since only linearity of expectation is needed.
+\end{proof}
+
+\section{Realizing walk laws along every short path}\label{sec:read}
+
+\begin{lem}\label{lem:readwalk}
+Let $P$ be a reversible kernel on a finite state set $S$, with positive stationary probabilities and rational stationary transition masses. Given integers $N\ge4$ and $l\ge2$, there is a connected finite simple $2l$-regular graph $G$ of girth greater than $N$, a finite uniform probability space $\Omega$ and maps $Z_v:\Omega\to S$ indexed by the vertices of $G$ such that
+\[
+           (Z_{v_0},Z_{v_1},\ldots,Z_{v_k})
+\]
+has the stationary $P$-walk law along every oriented simple path $(v_0,\ldots,v_k)$ of length $k\le N$ in $G$.
+\end{lem}
+\begin{proof}
+Replace each state $u$ with $b_u$ copies, where $b_u$ are positive integers proportional to $\pi_u$. For copies $i$ of $u$ and $j$ of $v$ set $K_{ij}=P_{uv}/b_v$. This rational matrix is stochastic and symmetric by reversibility. There is a uniform finite list of permutations $\sigma$ of the copies with $\PP\{\sigma(i)=j\}=K_{ij}$. Indeed clear denominators and interpret the integer matrix as the incidence multiplicities of a regular bipartite multigraph. Each vertex subset on the left has at least as many neighbors by counting its incident edges, so a perfect matching exists by Hall's theorem. Repeating after its removal gives the list. Inverse permutations have the same transition probabilities because $K$ is symmetric.
+
+Take a finite group $H$ with $l$ generators and no nonempty reduced relation of length at most $N$. Here a word is reduced if no two consecutive letters are inverses. For existence, on the finite set of reduced words of length at most $N$ use left multiplication by each generator wherever, after reduction, the result stays in the set. Complete these partial bijections to permutations and take the group they generate. Every nonempty reduced word of length at most $N$ moves the empty word, since its successive suffixes all stay in the set.
+
+Give each undirected edge in the Cayley graph of $H$ an independent uniform member of the permutation list in one orientation, using its inverse in the other. Write $\sigma_{h,h'}$ for this permutation in the direction $h\to h'$. Our space $\Omega$ carries this entire random environment, an independent uniform vertex $h$ of $H$, and an independent uniform copy $i$. Use list indices for the environment so that $\Omega$ is uniform even with repeated permutations. For a generator $s$ or its inverse, the map
+\[
+       T_s(h,i,\sigma)=(s h,\sigma_{h,sh}(i),\sigma)
+\]
+is an invertible permutation of $\Omega$, with inverse $T_{s^{-1}}$. Let $G$ be the Cayley graph of the finite permutation group generated by these $T_s$, again using left multiplication. It is simple, $2l$-regular and has girth greater than $N$ by projection to the first coordinate.
+
+Write $Z$ for the original state of the copy in $\Omega$, and set $Z_v(\omega)=Z(v\omega)$. Along a prescribed simple path in $G$, $v_0\omega$ has the original product law. Its successive left multipliers form a reduced word. Conditional on the initial first coordinate, the first coordinate traverses a fixed sequence of distinct undirected edges of the graph of $H$ up to the prescribed length. Thus the permutations read along these edges are independent with transition matrix $K$ in either direction. Starting at a uniform copy and forgetting the copy indices gives exactly the desired stationary law.
+\end{proof}
+
+\begin{cor}\label{cor:realize}
+Fix the witness of Section~\ref{sec:walk} and the parameters $\xi,m$ from Lemma~\ref{lem:runs}. Given $N\ge\max(4,m)$ and $l\ge2$ there is a connected finite simple $2l$-regular graph $G=(V,E)$ of girth greater than $N$ with points $y_v$ in some finite $\ell_p$ power of $X$, equipped with a common rescaling of its distance denoted by $\rho$, having the following properties.
+\begin{enumerate}
+\item $\rho(y_v,y_w)^p=\lambda$ on every edge.
+\item For every simple path from $v$ to $w$ of length $k$ with $m\le k\le N$,
+\begin{equation}\label{eq:realize}
+               \rho(y_v,y_w)^p\ge (1-\xi)^3 k\lambda R .
+\end{equation}
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:readwalk} to the chain of Lemma~\ref{lem:runs}. Take $y_v=(g(Z_v(\omega)))_{\omega\in\Omega}$ and scale the product distance by $|\Omega|^{-1/p}$. The $p$th power of this distance is the corresponding expected $p$th power displacement. Apply \eqref{eq:onestep} and \eqref{eq:runs}.
+\end{proof}
+
+\section{A cover with separated data}\label{sec:cover}
+
+Fix $1\le q<\infty$ and put $r=\max(2,q)$. We work at seminorm exponent $\alpha=p/r$. Fix a positive rational $\delta$ and take an arbitrarily large odd integer $B\ge3$. Set
+\[
+         n=B^{12m+10},\qquad N=n^2 .
+\]
+We take $B$ large enough that $\delta n\ge\lambda R$.
+Apply Corollary~\ref{cor:realize} with degree $2l=B+1$. Choose a maximal set $A$ of vertices of $G$ at pairwise graph distance at least $m$. Every vertex lies within distance $m$ of $A$.
+
+\paragraph{The binary cover.}
+Fix a vertex $o$ and form the graph $\widehat G$ with vertices
+\[
+         (v,b),\qquad b\in\kk^E,\qquad
+                  \partial b=\delta_o+\delta_v .
+\]
+Here $\partial$ records the degrees modulo two of the edge subset given by $b$ and $\delta_v$ denotes the coordinate indicator of $v$. An edge $e=\{v,w\}$ lifts at $(v,b)$ to a move to $(w,b+\delta_e)$. Each fibre is nonempty by taking a path from $o$, and each has the same size, since it is a translate of $\ker\partial$. The full inverse image of $A$ is denoted by $\widehat A$.
+
+We realize the lifted vertices as points in a rescaled finite $\ell_p$ power of $X$ with distances
+\begin{equation}\label{domain}
+    \widehat\rho((v,b),(w,b'))^p
+        =\rho(y_v,y_w)^p+\delta h(b,b'),\qquad
+        h(b,b')=\#\{e:b_e\ne b'_e\}.
+\end{equation}
+To see this using only unweighted powers, take a finite uniform list $(u_i,u'_i)$ of pairs in $X$ having the law of $(f(U_0),f(U_1))$. This exists by rationality. The average of $d_X(u_i,u'_i)^p$ equals one. Repeat the $\Omega$ array in Corollary~\ref{cor:realize} and the pair list separately to lengths $L$ and $\delta L$ respectively, possible since $\delta$ is positive rational. For each edge append one such list of coordinates, using $u_i$ for bit zero and $u'_i$ for bit one. Scale the full product distance by $L^{-1/p}$. This gives \eqref{domain}. In particular the points are distinct, since $b$ determines $v$, and every lifted edge has $\widehat\rho^p=\lambda+\delta$.
+
+Put
+\[
+                        D=\big((1-\xi)^3\lambda R\big)^{1/r}.
+\]
+For distinct lifted points above $A$ we claim
+\begin{equation}\label{sep}
+               \widehat\rho^p\ge D^r\min(h,n).
+\end{equation}
+If $h\ge N$, this follows just from the binary record since $\delta n^2\ge\lambda R n$. Otherwise the support of $b+b'$ is a forest by the girth. Its boundary is $\delta_v+\delta_w$. A forest has no nonempty subgraph with all degrees even, so $v\ne w$, and the support must be exactly the simple path joining $v$ and $w$. Indeed the vertices of odd degree must be in the same component, and subtracting the path gives zero boundary. This path has length $h\ge m$. Now \eqref{eq:realize} proves \eqref{sep}.
+
+\paragraph{A coloring.}
+Use edge distance in $G$, with adjacent edges at distance one. Color its edges with $n$ colors so that different edges at distance at most $6m+4$ have different colors. Greedy coloring suffices, as an edge ball of this radius has at most $1+2\sum_{j=1}^{6m+4} B^j<n$ edges. Lift the colors to $\widehat G$. At $x=(v,b)$ write
+\[
+     \eta_c(x)=\sum_{e:\,{\rm color}(e)=c} b_e \pmod 2 \ \in\{0,1\}
+         \qquad(1\le c\le n).
+\]
+Every lifted edge toggles exactly its own color. At most $\min(h,n)$ of the bits $\eta_c$ differ between two lifted vertices.
+
+\paragraph{Two trees per lifted edge.}
+Every edge in $G$ has two disjoint rooted $B$-ary trees of depth $3m$ at its ends, with the edge itself joining their roots, by the girth bound. Lift this neighborhood from each copy of the central edge. Each tree path has a unique lift, and different copies above the same central edge have disjoint neighborhoods because each path transports the fibre bijectively. Different base edges of the same color have disjoint neighborhoods by the separation of colors. In particular any fixed lifted edge belongs to at most one such neighborhood per central color.
+
+On either tree choose uniformly a vertex at depth $2m$ and continue to $A$ by a fixed shortest path of length at most $m$. This continuation stays in the same tree, at depths between $m$ and $3m$. Erasing backtracks gives a simple path from the root to a prescribed point. It retains at least the first $m$ edges of the uniform path. Lift these two random paths and join them across the central lifted edge to form a random path between points in $\widehat A$. The central color occurs just once on that path.
+
+Fix an orientation of every lifted edge. For each lifted center $b_0$ direct its joining path so that the bit of its central color increases from zero to one. Write $u_{b_0 a}$ for its expected signed indicator on lifted edge $a$. Thus $|u_{b_0 b_0}|=1$. At depth $j$ on either side the sum of absolute weights is at most one, and each weight has absolute value at most $B^{-\min(j,m)}$ by the retained prefix. For $r'=r/(r-1)$ these facts give
+\begin{align}
+ \sum_a |u_{b_0 a}|^{r'}
+   &\le 1+2\sum_{j=1}^{3m} B^{-(r'-1)\min(j,m)}
+             =: L_B^{r'}, \label{eq:loads}\\
+ \sum_{a\ne b_0}|u_{b_0a}|^2
+   &\le 2\sum_{j=1}^{3m} B^{-\min(j,m)}\le 8/B . \label{eq:tail}
+\end{align}
+Thus $L_B\to1$ as $B\to\infty$ at fixed $m,r$. The last bound uses $B\ge3$ and $m\ge2$.
+
+\section{Forcing the cost of an extension}\label{sec:lower}
+
+All maps below are prescribed on $\widehat A$ and extended to the full finite vertex set of $\widehat G$ in \eqref{domain}. We write $\Delta_a$ for the oriented increment on a lifted edge $a$, and $\widehat E$ for the set of lifted edges.
+
+\subsection{Sequence exponents at least two}
+
+Prescribe $f_*(x)=D(\eta_c(x))_{c=1}^n$ in $\ell_q^n$. By \eqref{sep} its $p/q$-seminorm is at most one. For any extension $F$ of seminorm $K$ we may project to those $n$ coordinates without increasing $K$. For every lifted center $b_0$ of color $c$ the difference of the data in coordinate $c$ across its joining path is $D$. Averaging the telescoping sum gives
+\[
+          D=\sum_a u_{b_0a}\Delta_a F_c
+             \le L_B \Big(\sum_{a\ \text{in the neighborhood of }b_0}
+                                    |\Delta_a F_c|^q\Big)^{1/q}
+\]
+by \eqref{eq:loads}. The neighborhoods of same-colored centers are edge-disjoint. Raise to the $q$th power and sum over all centers and colors to get
+\[
+       |\widehat E|(D/L_B)^q
+       \le\sum_{a\in\widehat E}\n{\Delta_a F}_q^q
+       \le (\lambda+\delta)|\widehat E|K^q .
+\]
+As $B\to\infty$ at fixed $m,\xi,\lambda,\delta,p,q$, we have $L_B\to1$, giving $\liminf K\ge D/(\lambda+\delta)^{1/q}$.
+
+\subsection{Sequence exponents below two}
+
+Let $(\eps_c)_{c=1}^n$ be independent uniform signs on a finite uniform probability space. Prescribe
+\[
+                    f_*(x)=D\sum_{c=1}^n\eps_c\,\eta_c(x).
+\]
+Its $L_q$ distances are at most the $L_2$ distances, which are bounded by $D\sqrt{\min(h,n)}$. Thus \eqref{sep} gives $[f_*]_{p/2}\le1$. This finite probability $L_q$ is isometric after the usual weighting of the coordinates to a coordinate subspace of $\ell_q$. Any extension with seminorm $K$ gives, by coordinate projection and then the contraction from probability $L_q$ to $L_1$, an $L_1$ extension of seminorm at most $K$.
+
+Clip this extension pointwise to $[-nD,nD]$, which preserves the data and does not increase its seminorm. Call the result $F$. For every lifted edge $a$,
+\begin{equation}\label{clip}
+             |\Delta_a F|\le 2nD,\qquad
+             \EE_\eps|\Delta_a F|\le\sqrt{\lambda+\delta}\,K .
+\end{equation}
+For a center $b_0$ of color $c(b_0)$ the coefficient of $\eps_{c(b_0)}$ increases by $D$ along its joining path. Multiply by that sign and average over the signs and the path. Summing the resulting identities gives
+\[
+      D|\widehat E|=\sum_{a\in\widehat E}\EE_\eps\left[
+             \Delta_a F\big(u_{aa}\eps_{c(a)}+W_a\big)\right],
+      \qquad
+      W_a=\sum_{b_0\ne a}u_{b_0a}\eps_{c(b_0)} .
+\]
+For each $a$, the nonzero terms defining $W_a$ involve distinct signs. Put $s_a^2=\sum_{b_0\ne a}u_{b_0a}^2$. By \eqref{eq:tail} and Cauchy--Schwarz,
+\[
+           \frac1{|\widehat E|}\sum_a s_a\le\sqrt{8/B}.
+\]
+This averaged estimate suffices because the degree is free to grow at fixed $m$.
+
+For $s_a>0$, the sign bound
+$\PP\{|W_a|>t s_a\}\le2e^{-t^2/2}$ follows by multiplying the moment generating functions and using $\cosh x\le e^{x^2/2}$. With $t=\sqrt{12\log(2n)}$, split at $t s_a$ and use \eqref{clip} and Cauchy--Schwarz to obtain
+\[
+ \EE_\eps|\Delta_a F\,W_a|
+    \le s_a\big(\sqrt{\lambda+\delta}\,Kt+2nD\sqrt2(2n)^{-3}\big).
+\]
+The same bound holds when $s_a=0$. Consequently
+\[
+ D\le\sqrt{\lambda+\delta}\,K\Big(1+\sqrt{96\log(2n)/B}\Big)
+                    +\frac{D}{n^2\sqrt B}.
+\]
+Taking $B\to\infty$ at fixed $m,\xi,\lambda,\delta,p,q$, we get the same limiting lower bound on $K$ as for $q\ge2$,
+\[
+                 \liminf_{B\to\infty}K\ge D/(\lambda+\delta)^{1/r}.
+\]
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+All the preceding lower estimates concern finite subsets of finite products, with common rescalings of the domain metric that leave extension factors unchanged. Since the data have seminorm at most one, the supremum of the factors is at least
+\[
+           \frac{D}{(\lambda+\delta)^{1/r}}
+             =\Big(\frac{(1-\xi)^3\lambda R}{\lambda+\delta}\Big)^{1/r}.
+\]
+Let the positive rational $\delta$ tend to zero and then let $\xi$ tend to zero. Taking the supremum over witnesses proves the lower bound $G_p(X)^{p/r}$. Proposition~\ref{prop:upper} gives the stated upper bounds on all powers. Both arguments apply also to $p>r$ using the seminorm with exponent $p/r$.
+\end{proof}
+
+\subsection{The same obstruction in targets of nontrivial type}\label{sec:banachtarget}
+
+A bounded projection onto the finite-dimensional part of the target used by the data is unnecessary. The following version isolates the geometric conditions on the source as well.
+
+\begin{prop}\label{prop:portable}
+Let $Y$ be either $\ell_q$, $1\le q<2$, in which case put $r=2$, or an infinite-dimensional real Banach space of nontrivial Rademacher type, in which case let $r$ be its infimal Rademacher cotype. Fix an integer $m\ge2$. For arbitrarily large odd $B$ put $n=B^{12m+10}$ and take any connected simple $(B+1)$-regular graph of girth greater than $n^2$. Form $\widehat G$ and $\widehat A$ as in Section~\ref{sec:cover} using a maximal $m$-separated set. Suppose a metric $d$ on the lifted vertices satisfies
+\[
+  d(x,y)^\alpha\le L \quad\text{on edges},\qquad
+  d(x,y)^\alpha\ge D\min(h,n)^{1/r}
+                      \quad(x,y\in\widehat A)
+\]
+for some $\alpha,D,L>0$, with $h$ the Hamming distance of the two records. Then the optimal extension factor for $\alpha$-seminorms from $\widehat A$ to the lifted vertices with target $Y$ is at least $(1-o(1))D/L$. The error tends to zero as $B\to\infty$ at fixed $m,Y$, uniformly in the other parameters.
+\end{prop}
+\begin{proof}
+For $\ell_q$ below two the preceding sign proof uses exactly these two inequalities, replacing $\sqrt{\lambda+\delta}$ by $L$.
+
+In the second case, nontrivial Rademacher type passes to $Y^*$ by Pisier's theorem \cite{Pis}, so there are $1<a\le2$ and $T<\infty$ with
+\[
+      \EE_\eps\n{\sum_j\eps_j v_j}_{Y^*}^a\le T^a\sum_j\n{v_j}_{Y^*}^a
+\]
+for every finite list, with independent uniform signs. By duality $Y$ has finite cotype. Here cotype $c$ means
+$(\sum_j\n{y_j}^c)^{1/c}\le C(\EE_\eps\n{\sum_j\eps_j y_j}^c)^{1/c}$.
+By the Maurey--Pisier theorem \cite{MP}, for every $\zeta>0$ the space $Y$ contains a copy $J:\ell_r^n\to Y$ with $\n J\le1$ and $\n{J^{-1}}\le1+\zeta$ on its image. Let $\phi_i\in Y^*$ be extensions of the coordinate functionals on this copy, of norm at most $1+\zeta$.
+
+For each choice of independent signs prescribe
+\[
+              f_\eps(x)=D J\big((\eps_i\eta_i(x))_{i=1}^n\big).
+\]
+These data have seminorm at most one. Choose extensions $F_\eps$ of seminorm at most $K$, for any common factor strictly above the optimum. Apply $\eps_{c(b_0)}\phi_{c(b_0)}$ to the joining path of the center $b_0$, take the expected telescoping sum, and sum over centers. For every choice of signs,
+\[
+  D|\widehat E|\le KL\sum_{b\in\widehat E}
+       \left(1+\zeta+
+        \n{\sum_{b_0\ne b}u_{b_0 b}\eps_{c(b_0)}\phi_{c(b_0)}}_{Y^*}\right).
+\]
+For fixed $b$ the nonzero terms involve distinct signs. Averaging over signs, then over $b$ and using Jensen's inequality, bounds the mean norm of the last sum by
+\[
+ T(1+\zeta)\left(\frac1{|\widehat E|}
+         \sum_{b_0}\sum_{b\ne b_0}|u_{b_0 b}|^a\right)^{1/a}
+ \le T(1+\zeta)\left(2\sum_{j=1}^{3m} B^{-(a-1)\min(j,m)}\right)^{1/a}.
+\]
+The right side tends to zero at fixed $\zeta$. Letting $\zeta$ decrease to zero proves the claim. In particular no random independence of the extensions from the data was used.
+\end{proof}
+
+\begin{cor}\label{cor:target}
+Suppose $Y$ is infinite dimensional with nontrivial Rademacher type and infimal Rademacher cotype $r$. For every metric space $X$ and $1\le p\le r$,
+\[
+                 \sup_d e_{p/r}(X_p^d,Y)\ge G_p(X)^{p/r}.
+\]
+The lower bound already uses only finite subsets.
+\end{cor}
+\begin{proof}
+Apply Proposition~\ref{prop:portable} with the metric \eqref{domain}, inequality \eqref{sep} and $L=(\lambda+\delta)^{1/r}$. Pass to the limits in the proof of Theorem~\ref{main}.
+\end{proof}
+
+Consequently, if $Y$ is also a dual space and has metric Markov cotype $r$, uniform extension at this exponent on the powers is equivalent to Markov type $p$ of $X$. Indeed for the converse apply \cite[Corollary 1.13]{MN} to the powers with distance raised to $p/r$. Their fixed-time Markov type $r$ constants are bounded by $M_p(X)^{p/r}$. One can equivalently use the finite-subset version of the extension theorem and weak-star compactness. This last assertion concerns finiteness of the constants.
+
+\section{The constant-one case}\label{sec:one}
+
+The geometric-time convention has a local characterization at constant one. This characterization also identifies exactly when no loss is required on all finite powers.
+
+\begin{cor}\label{cor:one}
+Let $1\le p<\infty$. The following properties are equivalent.
+\begin{enumerate}
+\item $G_p(X)=1$.
+\item For every $o\in X$ and every finitely supported $X$-valued random variable $Z$, with $Z'$ an independent copy,
+\begin{equation}\label{eq:LSS}
+             \EE d_X(Z,Z')^p\le 2\EE d_X(Z,o)^p.
+\end{equation}
+\item For some, equivalently every, $q\ge\max(p,2)$ with $q<\infty$, every $p/q$-H\"older map from a subset of a finite $\ell_p$ power of $X$ into $\ell_q$ extends to the whole power without increasing its seminorm.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:trace} to a star centered at $o$ with leaf conductances given by the law of $Z$, tracing onto the leaves. This proves (i) implies (ii). Conversely \eqref{eq:LSS} says precisely that the added cost in \eqref{eq:eliminate} is bounded by the cost removed, when the vertices already carry values in $X$. Repeated elimination and Lemma~\ref{lem:trace} imply (i). Theorem~\ref{main} gives the equivalence with (iii), with actual attainment at one by Proposition~\ref{prop:upper}.
+\end{proof}
+
+For $p=2$, \eqref{eq:LSS} is the Lang--Schroeder--Sturm inequality. On geodesic spaces it characterizes Alexandrov curvature bounded below by zero \cite{LS,Sturm,Ohta}. Ohta and Pichot \cite{OP} obtained a curvature implication from constant-one Markov type. The Hilbert extension property in this setting is classical. For complete intrinsic spaces, the characterization by short extensions from three to four points into the Euclidean plane and the full Kirszbraun theorem are discussed in \cite[Theorems 3.1 and 5.4]{AKP}. Corollary~\ref{cor:one} does not assume the existence of geodesics.
+
+\paragraph{A finite distinction between the two times.}
+Take a finite $64$-regular graph of girth greater than six, for instance by the permutation construction of Lemma~\ref{lem:readwalk}. On its vertex set define $d(x,x)=0$ and take $d(x,y)^2$ to be $1$, $15/8$ or $25/8$ according as the graph distance between distinct vertices is one, two or at least three. This is a metric since all positive distances lie in $[1,2]$.
+
+With $o$ fixed, write
+\[
+           H(x,y)=d(o,x)^2+d(o,y)^2-d(x,y)^2 .
+\]
+This vanishes when either argument is $o$. It is at least $1/8$ for two neighbors of $o$, at least $5/8$ for two points at distance at least two from $o$ in the graph, and at least $-1/4$ in the mixed case. Thus for masses $a,b$ on those two classes,
+\[
+           \EE H(Z,Z')\ge (a^2-4ab+5b^2)/8\ge0 .
+\]
+It follows that $G_2(X)=1$. On the other hand, the stationary simple walk has probability $(63/64)^2$ of following a nonbacktracking path for three steps. Such a path has endpoints at graph distance three by the girth. Otherwise the endpoints are adjacent. Hence
+\[
+       \EE d(U_0,U_3)^2=1+\tfrac{17}{8}(63/64)^2>3
+               =3\EE d(U_0,U_1)^2 .
+\]
+Therefore $M_2(X)>1$. The example is finite and does not address the fixed-time question for geodesic Alexandrov spaces in \cite[Question 1.1]{Zolotov}.
+
+\paragraph{Why equality fails for $q<2$.}
+Take a finite subset of Hilbert space consisting of the origin and $m$ orthonormal vectors. It has $G_2=1$ by \eqref{eq:LSS}. Send the vectors to $2^{1/q-1/2}\eps_i$ in the probability $L_q$ space of $m$ independent uniform signs. Their pairwise distances are $\sqrt2$, and the target embeds as a contractively complemented coordinate space in $\ell_q$. For an arbitrary candidate value $h$ at the origin,
+\[
+ \max_i\n{2^{1/q-1/2}\eps_i-h}_q
+ \ge \frac1m\sum_{i=1}^m\EE_\eps|2^{1/q-1/2}\eps_i-h|
+ \ge 2^{1/q-1/2}\Big(1-\EE_\eps\Big|\frac1m\sum_i\eps_i\Big|\Big).
+\]
+The last inequality follows pointwise by pairing opposite signs. The right side exceeds one for all sufficiently large $m$ when $q<2$.
+
+\section{Consequences and the role of the products}\label{sec:consequences}
+
+\paragraph{All finite exponents.}
+For a metric space $Z$ and $0<s\le1$ let $Z^{(s)}$ mean the same set with its distances raised to $s$. For $1\le p,q<\infty$ put $r=\max(2,q)$ and
+\[
+        \beta=\min(1,p/r),\qquad \gamma=\min(1,r/p).
+\]
+The following formulation includes exponents $p>r$ without using a power greater than one on any metric.
+
+\begin{cor}\label{cor:all}
+For every metric space $X$ and all $1\le p,q<\infty$,
+\begin{equation}\label{eq:all}
+ G_p(X)^\beta
+     \le \sup_d e\big((X_p^d)^{(\beta)},(\ell_q)^{(\gamma)}\big)
+     \le C_q^\gamma G_p(X)^\beta,
+\end{equation}
+where $C_q=1$ for $q\ge2$ and $C_q=2\sqrt2$ otherwise. The same bounds hold for the supremum of the factors on finite subsets.
+\end{cor}
+\begin{proof}
+The Lipschitz norm between these spaces is the $\gamma$th power of the seminorm with exponent $\beta/\gamma=p/r$ on the unmodified distances. The bounds for this seminorm were proved for all $p\ge1$. Raise them to the power $\gamma$.
+\end{proof}
+
+
+\paragraph{A single space of random variables.}
+If a metric space $Z$ satisfies $G_p(Z)=G_p(X)$ and contains scaled isometric copies of every finite subset of every $X_p^d$, then $e(Z^{(\beta)},(\ell_q)^{(\gamma)})$ satisfies the same bounds as in \eqref{eq:all}. The upper bound follows from Proposition~\ref{prop:upper}, and the lower bound uses the finite witnesses. More generally the lower bound loses a factor $C^\beta$ if these finite embeddings have distortion at most $C$.
+
+One such $Z$ is $L_p([0,1];X)$, interpreted as the completion of the simple random variables in the $p$th mean distance modulo almost sure equality. Equal subintervals give scaled copies of the powers. Integrating \eqref{geom} pointwise and then passing to limits proves the upper bound on Markov type, while constant functions give the reverse. For normed $X$, another choice is $\ell_p(X)$ by the same coordinate argument. In particular
+\[
+ e(\ell_2(X),\ell_2)=G_2(X).
+\]
+If $X$ itself contains all its finite $\ell_2$ powers with distortion at most $C$, this yields $G_2(X)\le C e(X,\ell_2)$.
+
+\paragraph{Wasserstein spaces.}
+Write $\mathcal P_p(X)$ for the completion of finitely supported probability measures with $p$-Wasserstein distance, the $p$th root of the least expected $p$th power distance over couplings.
+
+\begin{cor}\label{cor:wasserstein}
+If $X$ is unbounded and its isometry group acts transitively, for example if $X$ is a nonzero normed space, the bounds in \eqref{eq:all} hold with the middle expression replaced by
+\[
+                  e\big(\mathcal P_p(X)^{(\beta)},(\ell_q)^{(\gamma)}\big).
+\]
+In particular $e(\mathcal P_2(X),\ell_2)=G_2(X)$, so $\mathcal P_2(X)$ admits Hilbert-valued Lipschitz extension with bounded loss if and only if $X$ has Markov type two.
+\end{cor}
+\begin{proof}
+We verify $G_p(\mathcal P_p(X))=G_p(X)$ by the coupling argument behind the fixed-time comparison of Zolotov \cite[Theorem 1]{Zolotov}. For each pair of finitely supported measures $\mu_i,\mu_j$ labeling the states of a finite reversible chain choose an optimal coupling $\sigma_{ij}$, using its transpose for the reverse pair and the diagonal coupling for $i=j$. Lift the chain to pairs $(i,x)$ for $x$ in the support of $\mu_i$, giving a transition to $(j,y)$ probability $P_{ij}\sigma_{ij}(x,y)/\mu_i(x)$. The masses $\pi_i\mu_i(x)$ are reversible. The mean one-step cost of the $X$ coordinates equals the one-step Wasserstein cost. Given any projected trajectory, the conditional endpoint law is a coupling of the two respective measures since each transition transports its designated marginal. Hence the mean $X$ cost at each fixed time is at least the Wasserstein cost, and likewise at an independent geometric time. Apply \eqref{geom} on $X$ and pass to limits. Dirac masses give the other inequality.
+
+For any finite family of $d$-tuples in $X$, take a finite set $S$ containing all their entries. Choose $d$ isometric images $S_j$ of $S$ at mutual distances greater than $\diam(S)$, by moving one point to $d$ sufficiently separated locations. Map a tuple to the uniform probability measure on the images of its $j$th entries in $S_j$. The matching by index is optimal since each point is strictly closer to the point in its own copy than to any point of a different copy. Thus the distances are exactly $d^{-1/p}$ times the original product distances, as required.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AKP} S. Alexander, V. Kapovitch and A. Petrunin, \emph{Alexandrov meets Kirszbraun}, \href{https://arxiv.org/abs/1012.5636v3}{arXiv:1012.5636v3}.
+\bibitem{LS} U. Lang and V. Schroeder, \emph{Kirszbraun's theorem and metric spaces of bounded curvature}, Geom. Funct. Anal. \textbf{7} (1997), 535--560. \href{https://doi.org/10.1007/s000390050018}{doi:10.1007/s000390050018}.
+\bibitem{Ohta} S.-I. Ohta, \emph{Markov type of Alexandrov spaces of non-negative curvature}, Mathematika \textbf{55} (2009), 177--189. \href{https://arxiv.org/abs/0707.0102v3}{arXiv:0707.0102v3}.
+\bibitem{OP} S.-I. Ohta and M. Pichot, \emph{A note on Markov type constants}, Arch. Math. (Basel) \textbf{92} (2009), 80--88. \href{https://doi.org/10.1007/s00013-008-2672-2}{doi:10.1007/s00013-008-2672-2}.
+\bibitem{Sturm} K.-T. Sturm, \emph{Metric spaces of lower bounded curvature}, Exposition. Math. \textbf{17} (1999), 35--47.
+
+\bibitem{AGS} G. Arzhantseva, E. Guentner and J. \v Spakula, \emph{Coarse non-amenability and coarse embeddings}, Geom. Funct. Anal. \textbf{22} (2012), 22--36. \href{https://doi.org/10.1007/s00039-012-0145-z}{doi:10.1007/s00039-012-0145-z}.
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172. \href{https://doi.org/10.1007/BF01896971}{doi:10.1007/BF01896971}.
+\bibitem{Chen} J. Chen, \emph{Powers in nonlinear spectral calculus and metric Markov cotype in Banach lattices}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25705909}{doi:10.5281/zenodo.25705909}.
+\bibitem{DeHolder} A. Naor, \emph{De-H\"oldering factorization}, \href{https://arxiv.org/abs/2609.07564v2}{arXiv:2609.07564v2}, 2026.
+\bibitem{Litang} litangking et al., \emph{Exact variational optimality ($K=8$, unique $\varphi_2$) and improved explicit constants for Ball's Hilbert-to-$\ell_1$ Lipschitz extension problem and continuous $L_1(\Omega,\mu)$ metric Markov cotype two}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.24833486}{doi:10.5281/zenodo.24833486}.
+\bibitem{Li} S. Li, \emph{The sharp universal constant in nonlinear Maurey extension}, preprint, 2026. \href{https://hexagonmath.org/abs/2612.04589v2}{Hexagon 2612.04589v2}.
+\bibitem{Ma} Ma Yicen, \emph{A sharp Markov type--cotype dual estimate and Lipschitz extension}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.24750963}{doi:10.5281/zenodo.24750963}.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, Anal. Geom. Metr. Spaces \textbf{1} (2013), 163--199. \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{MP} B. Maurey and G. Pisier, \emph{S\'eries de variables al\'eatoires vectorielles ind\'ependantes et propri\'et\'es g\'eom\'etriques des espaces de Banach}, Studia Math. \textbf{58} (1976), 45--90. \href{https://doi.org/10.4064/sm-58-1-45-90}{doi:10.4064/sm-58-1-45-90}.
+\bibitem{Pis} G. Pisier, \emph{Holomorphic semigroups and the geometry of Banach spaces}, Ann. of Math. (2) \textbf{115} (1982), 375--392.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield, \emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces}, Duke Math. J. \textbf{134} (2006), 165--197. \href{https://doi.org/10.1215/S0012-7094-06-13415-4}{doi:10.1215/S0012-7094-06-13415-4}.
+\bibitem{Triples} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/cef60d9cf87aee53b2f3f8ef25fdcdb1e948d386/research-notes/02-markov/triples.pdf}{\emph{Type exponents and the failure of Hilbert-valued Lipschitz extension}}, AI-assisted research draft, 2026.
+\bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026. \href{https://doi.org/10.83295/sqwg-s4mh}{doi:10.83295/sqwg-s4mh}.
+\bibitem{Ost} M. I. Ostrovskii, \emph{Low-distortion embeddings of graphs with large girth}, J. Funct. Anal. \textbf{262} (2012), 3548--3555. \href{https://doi.org/10.1016/j.jfa.2012.01.020}{doi:10.1016/j.jfa.2012.01.020}.
+\bibitem{Zolotov} V. Zolotov, \emph{Markov type constants, flat tori and Wasserstein spaces}, Geom. Dedicata \textbf{195} (2018), 249--263. \href{https://arxiv.org/abs/1610.04886v4}{arXiv:1610.04886v4}.
+\end{thebibliography}
+\end{document}

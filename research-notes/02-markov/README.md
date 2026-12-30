@@ -1,5 +1,16 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Markov type from extension, graphs and actions · 30 December 2026
+
+**How much of a space's random walk geometry is visible from its extension properties?** Two research drafts by Willy Nilsson propose converses to Ball's sufficient condition.
+
+* [Markov type and Hilbert-valued extension on finite powers](powers.pdf) ([source](powers.tex), 15 pages). For any metric space $X$, the optimal common constant for extending Hilbert-valued Lipschitz maps on its finite Euclidean powers **equals** Ball's geometric-time Markov type two constant. For $\ell_q$ targets with $q\ge2$ the formula holds at the corresponding Hölder exponent. For $1\le q<2$ we obtain bounds with ratio at most $2\sqrt2$. Proposition 9 and Corollary 10 give a lower bound in every infinite-dimensional target of nontrivial Rademacher type. Section 7 explains the constant-one criterion and distinguishes geometric time from fixed time on a finite metric space. Corollary 13 gives the corresponding identity on Wasserstein spaces over unbounded homogeneous spaces.
+* [Markov type and the critical exponent for Hilbert extension](converse.pdf) ([source](converse.tex), 14 pages). On a real Banach space $X$ itself, the supremal Hölder exponent for extension to Hilbert space is $p_{\rm M}(X)/2$, where $p_{\rm M}$ is the supremal Markov type. For infinite-dimensional $X$ and target $\ell_q$ the threshold is $p_{\rm M}(X)/\max(2,q)$. Theorem 2 gives the analogous upper bound using the infimal Rademacher cotype of a general infinite-dimensional target of nontrivial type. Theorems 10, 11 and 13 recover the Markov exponent from local distances on one explicit sequence of finite Cayley graphs and from compression of the free group with almost periodic linear part on $\ell_u(X)$.
+
+**Where the distinction matters.** The finite-powers result includes the endpoint. On an individual Banach space, the general converse at the endpoint remains open in this work. For instance, the second paper alone does not deduce Markov type two from bounded Hilbert-valued Lipschitz extension. The constant-one distinction for finite metrics also leaves the geodesic question open.
+
+Build with `latexmk -pdf powers.tex converse.tex`. Run `python3 check_converse.py` for 5,000 potential inequalities, 126 run expectations, the three-step excess, 1,093 comparisons of path masses and 2,496 degree counts. [These finite checks](check_converse.py) test calculations only. Both drafts received substantial AI assistance and AI-assisted review. Neither has external peer review or formal verification. We make no priority claim.
+
 ## Markov cotype and superreflexivity · 30 December 2026
 
 [Read the 14-page manuscript](linear-cotype.pdf) · [LaTeX source](linear-cotype.tex) · [Finite checks](check_cotype.py)
