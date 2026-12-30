@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Reconstructing a canonical ring from products in a nilpotent ideal},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Canonical rings and the Hochschild--Serre algebra}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 30 DECEMBER 2026}
+\linesep
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\RH}{\operatorname{RHom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Serr}{\mathsf S}
+\newcommand{\per}{\operatorname{Perf}}
+\newcommand{\HHoch}{\operatorname{HH}}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\hHH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\mcH}{\mathcal H om}
+\newcommand{\vct}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bR}{\mathbf R}
+\newcommand{\bL}{\mathbf L}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Reconstructing a canonical ring from products\\[3pt]
+in a nilpotent ideal\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+Let $\cA$ be the right orthogonal to a nonempty exceptional collection of vector bundles on a variety of general type. Under two Hom vanishings, its entire bigraded Hochschild--Serre algebra is local with uniformly nilpotent radical. In particular it cannot contain a canonical ring of positive dimension. Under a further condition on cyclic chains we recover the full canonical ring, with multiplication, from products one degree above the canonical ray. This works for the settings of Lin and Zhang, including the ordinary Barlow phantoms. For canonically polarized orbifolds it recovers the stack, including the ramification, without a condition on pairs of stabilizers. For a smooth canonically polarized variety, a single multiplication tensor in sufficiently high weight determines the variety. We also obtain infinitesimal Torelli for the specified Barlow phantoms.
+\end{abstract}
+
+\section{The results}
+
+A surface of general type may have a nonzero admissible category with no Hochschild homology and even with zero Grothendieck group. How much of the surface can one recover from this category? In \cite{LZ}, Lin and Zhang recover the canonical ring from morphisms along the Serre orbit of a carefully chosen object. Their Section 22, Question 5 asks whether the Hochschild--Serre algebra itself contains the canonical ring. We give an obstruction to containment and a reconstruction using two adjacent cohomological degrees. The reconstruction uses no distinguished object of the category.
+
+\subsection{Setup}
+
+Work over $\C$. We use either of the following settings, in dimension $n\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\cX$ is a smooth connected proper Deligne--Mumford stack with trivial generic stabilizer and projective coarse space $p:\cX\to Z$. For some $h>0$, $K^h=p^*L$ with $K=\omega_\cX$ and $L$ an ample line bundle on $Z$. This includes smooth canonically polarized varieties and their quotients by faithful finite group actions, taken as stacks.
+\item $\cX=X$ is a smooth connected projective variety with a birational morphism $p:X\to Z$ to a normal projective variety, $\bR p_*\OO_X=\OO_Z$, and $K=p^*\omega_Z$ for $\omega_Z$ ample and invertible. Here take $h=1$, $L=\omega_Z$. Minimal surfaces of general type with their canonical models are examples.
+\end{enumerate}
+Write $(a)$ for tensoring with $K^a$. Take a nonempty exceptional sequence of vector bundles $E_1,\ldots,E_d$ in $\cD=\per(\cX)$. Set
+\[
+             \cA=\langle E_1,\ldots,E_d\rangle^\perp,\qquad
+             T=\Serr_{\cA}^{-1}[n].
+\]
+The right orthogonal consists of the objects $M$ with $\RH(E_i,M)=0$ for all $i$. We write $\Serr$ for the Serre functor. In the case $[X/G]$ an ordinary exceptional collection of linearized bundles on $X$ supplies the list of all $E_i\otimes V$ with $V\in\Irr G$, ordered first by $i$. Twists at each index are mutually orthogonal by Schur's lemma. One can also start directly with exceptional bundles on the stack.
+
+We impose two Hom vanishings on $\cX$ as follows.
+\begin{equation}\label{H}\tag{H}
+ \Hom(E_i,E_j)=0\quad(i<j),\qquad
+ \Hom(E_i,E_j(-a))=0\quad(a\ge1,\ \text{all }i,j).
+\end{equation}
+All Hom spaces between functors below are morphisms of their derived bimodules, using the usual dg enhancements. In particular write
+\[
+ H_{m,q}=\Hom_{\cA^e}(T^m,\one_\cA[q]),\qquad
+ H=\bigoplus_{m,q\in\Z}H_{m,q}.
+\]
+This is the full Hochschild--Serre algebra with coordinates
+$H_{m,q}=\HS^{q-mn,m}(\cA)$, by translating the source to the unit. Fix the horizontal product in these coordinates, in functor order. We specify the suspension convention in Section~\ref{kernels}. We call $m$ the weight and $q$ the degree. The canonical ray has $m\ge0,\ q=0$.
+
+\begin{theorem}[Nilpotence]\label{radical}
+Assume \eqref{H}. Then $H_{0,0}=\C$ and
+\[
+           I=\bigoplus_{(m,q)\ne(0,0)} H_{m,q}
+\]
+is the Jacobson radical of $H$, even as an ungraded algebra. With $u=2n+(n-1)(d-1)$ one has
+\[
+                    I^{4n+u+1}=0 .
+\]
+Already any product of $2n+1$ elements of strictly positive weights is zero, with unrestricted degrees. The same holds for strictly negative weights. In particular no reduced complex algebra of dimension greater than one can embed in $H$.
+\end{theorem}
+
+For the reconstruction we need a bound on cyclic compositions. Call $E_i\to E_j(-a)$ an allowed link if $a>0$, or if $a=0$ and $i<j$. Its cost is $s-1$ when we use a nonzero $\Ext^s$. In a cyclic list of links we return to the starting index and add the twists of all the links. The following sufficient condition is particularly simple.
+\begin{equation}\label{C}\tag{C}
+\begin{gathered}
+ \text{For every sufficiently large total twist $N$, each nonempty cyclic list}\\
+ \text{of allowed links of total twist $N$ has total cost at least $n-1$.}
+\end{gathered}
+\end{equation}
+For instance, on a surface under \eqref{H} it suffices to exclude cycles of degree-one arrows. More generally, suppose $K$ is ample in the sense of (i), and $\Ext^1(E_i,E_j(-a))=0$ for all $a\ge1$. Every positive twist then costs at least one, and every sufficiently long twist costs at least $n-1$ by duality and Serre vanishing. Thus \eqref{C} holds. The proof only needs a vanishing in the trace of the evaluation filtration, given in \eqref{tracecond} below. This allows some exceptions to the combinatorial condition.
+
+\begin{theorem}[Canonical ring from products]\label{recover}
+Assume \eqref{H} and either \eqref{C} or the trace vanishing \eqref{tracecond}. The bigraded algebra $H$ determines $n$ and the entire graded ring
+\[
+                       R=\bigoplus_{c\ge0}H^0(\cX,K^c).
+\]
+Once $n$ is known it suffices to use the products
+\begin{equation}\label{products}
+                   H_{m,1}\otimes H_{l,1}\longrightarrow H_{m+l,2}
+\end{equation}
+in arbitrarily high tails. In setting \textup{(i)} this determines $\cX$ as a stack. In setting \textup{(ii)} it determines the canonical model $Z$, hence also the smooth minimal surface if $n=2$. In particular these conclusions hold for dg Morita equivalences of the indicated orthogonals.
+\end{theorem}
+
+Here is the reconstruction. Fix one sufficiently large $b$ divisible by $2h$ and put, for $m\ge b$,
+\begin{equation}\label{Q}
+  Q_m= H_{m,1}/\{w:\ w H_{b,1}=0\}.
+\end{equation}
+The products \eqref{products} descend to these quotients. For each $c\ge0$ form the space
+\begin{equation}\label{balanced}
+ \cL_c=\{D:Q_b\to Q_{b+c}\text{ linear}:\ (Dx)y=x(Dy)
+                              \ \text{for all }x,y\in Q_b\}.
+\end{equation}
+It identifies with $R_c$. Given $D\in\cL_c$ and $D'\in\cL_{c'}$, the product in $\cL_{c+c'}$ is the unique $D''$ satisfying
+\begin{equation}\label{multiply}
+              (D''x)y=(Dx)(D'y)\qquad(x,y\in Q_b).
+\end{equation}
+Thus a finite calculation with linear maps suffices for each finite range of degrees. For an isomorphism comparison take any common sufficiently divisible $b$.
+
+\begin{theorem}[One alternating tensor]\label{single}
+If $\cX=X$ is a smooth variety with $K$ ample and the hypotheses of Theorem~\ref{recover} hold, then for any sufficiently large even $b$ the single tensor
+\[
+                 H_{b,1}\otimes H_{b,1}\longrightarrow H_{2b,2}
+\]
+determines $X$ up to isomorphism, with the two inputs regarded as the same vector space. In dimension two the projective locus of rank-two alternating forms in the image of the dual tensor is $X$ in its $(2b-1)$-canonical embedding, with reduced structure.
+\end{theorem}
+
+\subsection{Relation to the questions of Lin and Zhang}
+
+The Hochschild--Serre algebra was studied by Belmans, Fu and Krug and by Lin and Zhang. See \cite{BFK,LZH,LZF} and \cite[Sections 1.6 and 2.4]{LZ}. In the Fano case there are recovery maps on the anticanonical side \cite[Appendix A]{LZF}. For general type, Lin and Zhang use the orbit algebra of an object to give Torelli theorems under ordinary $\C$-linear exact equivalences \cite[Theorems 5.2--5.5]{LZ}. In particular their results do not require a lift to an equivalence of enhancements. Theorem~\ref{recover} concerns the information in the abstract bigraded algebra. We make no general assertion that every triangulated equivalence preserves it.
+
+Theorem~\ref{radical} gives a negative answer to the containment and high-degree algebra isomorphism questions of \cite[Section 22, Question 5]{LZ}, even without imposing invariance under $T$. To state the implication for evaluation precisely, let
+$R(F)=\bigoplus_{m\ge0}\Hom(T^m F,F)$. In the setting of \cite[Corollary 9.3 and Remark 9.4]{LZ} the reconstruction uses the centre of a high tail \emph{after} quotienting by the largest nilpotent graded ideal. For a $T$-invariant class on the positive canonical ray, its evaluation is central by \cite[Proposition 6.7]{LZ} and nilpotent by Theorem~\ref{radical}. In the tail range its generated ideal is nilpotent by centrality, so its image in this recovered ring is zero. This also applies on the indicated Veronese tails. The order of taking the centre and the quotient matters. The separate question of surjectivity to the unreduced centre is not a formal consequence of this argument.
+
+Section~\ref{examples} treats the primary Burniat, fake projective plane and Barlow settings of \cite{LZ}, as well as collections on surfaces isogenous to a product. In particular we answer Question 6 of their Section 22 for the ordinary Barlow collections, including the specified exceptional transports. In the equivariant form of Theorem~\ref{recover} the hypothesis on stabilizers in \cite[(5.3)]{LZ} is unnecessary. The stack determines the coarse space and its orbifold structure. It need not remember a particular presentation by a cover.
+
+\section{Kernels, adjunctions and products}\label{kernels}
+
+\subsection{Conventions and geometric kernels}
+
+Use cohomological indexing. Perfect bimodules are composed by derived tensor product, denoted by juxtaposition in functor order. A degree $q$ arrow $U\to V$ means a map $U\to V[q]$. We multiply by the horizontal tensor of the two graded arrows using the Koszul rule. Thus
+\[
+  (f g)(x\otimes y)=(-1)^{|g||x|}f(x)\otimes g(y)
+\]
+in tensor notation on complexes. We use coherent powers with a fixed adjoint inverse. Equivalently one can work with degree-zero arrows from $T^m[-q]$ to $\one$ and use the suspension isomorphisms of complexes. In passing from $\Hom(\one,\Serr^m[j])$ to our coordinates one translates the source by $\Serr^{-m}$, then shifts the source by $mn$, so $q=j+mn$. We use this change of coordinates with its tensor signs, and the same convention in every category. In particular with $q=0$ the product corresponds to the order in \cite[Definition 6.6]{LZ}.
+
+Here is the conversion explicitly for left shifts. For $a:\one\to\Serr^m[j]$ and $a':\one\to\Serr^l[j']$ written as degree-zero maps, let $a\star a'=(\Serr^l[j']\,a)\circ a'$. Under the translation just described, with $p=j'+ln$, one has
+\[
+  \operatorname{trn}(a)\operatorname{trn}(a')
+                    =(-1)^{mnp}\operatorname{trn}(a\star a').
+\]
+Indeed on removing the target shifts the composed arrow is $(\Serr^l a)\circ a'$ in graded notation. Translating by $\Serr^{-m-l}$ gives the horizontal product of the translated arrows of degrees $j,j'$ before shifting their sources. On homogeneous inputs $x,y$ of the two unshifted sources this contributes the sign exponent $j'|x|$. After shifting, the exponent is $ln|x|+p(|x|-mn)$, moving the second shift line to the left and applying the graded rule. This gives the formula. Thus conversion requires just the bidegrees and $n$, and is trivial in even dimension or on the canonical ray. If the opposite order is used, first take the opposite product. All the tests \eqref{Q}--\eqref{multiply} use the displayed horizontal convention.
+
+Let $\Delta$ denote both the diagonal and the unit kernel $\Delta_*\OO_\cX$ on $\cX^2$. The transform of $A^\vee\boxtimes B$ sends $M$ to $\RH(A,M)\otimes B$. We use the usual perfect-kernel realization of bimodules, in which the geometric convolution is their composition. We recall why this works in the stack setting as well. A smooth separated Deligne--Mumford stack here has finite diagonal, exact pushforward to its coarse space and étale-local finite quotient charts there \cite{AOV}. Serre duality has the form $\Serr_\cD=(-)\otimes K[n]$ \cite{Nir}. The following generation argument also verifies the smoothness required for the bimodule computations.
+
+On the stack the tangent representation is faithful at each geometric point. In a finite quotient chart a finite order action trivial on the tangent space is trivial on the formal neighbourhood by linearization, hence on an open set. This would contradict trivial generic stabilizer. Since stabilizer orders are bounded, a fixed finite sum $\mathcal G$ of tensor powers of the tangent bundle contains every irreducible stabilizer representation on each fibre. Indeed matrix coefficients of the powers span all functions on a finite group because the original entries separate the elements. Thus polynomials of degree at most the order minus one interpolate on them. Include the zeroth tensor power.
+
+It follows that any coherent sheaf is a quotient of sums of $\mathcal G$ tensored with pullbacks of negative ample powers. For the relative evaluation use exact coarse pushforward on the sheaf of maps from $\mathcal G$, then test on each residual gerbe, where all irreducibles occur. Twist for global generation on the coarse space. On the product the same argument works with $\mathcal G\boxtimes\mathcal G$ and an exterior ample line bundle on the coarse product. For varieties one uses an ordinary ample line bundle on the smooth variety, also in setting (ii). Iterating the surjections on the product for more than $2n$ steps shows that each coherent sheaf is a summand of a finite complex of exterior bundles. Indeed the remaining extension class is zero by Serre duality in degree above $2n$. Thus exterior products generate the perfect category of the product. They correspond to the representable bimodules, and their derived Hom spaces agree by Künneth and Yoneda. This proves the claimed kernel identification by taking cones and summands. In particular the diagonal is perfect. The smooth proper properties pass to admissible summands by the adjoint projections.
+
+\subsection{Two extensions}
+
+Let $l\dashv i\dashv r$ be the two adjunctions for $i:\cA\to\cD$. Write $P=il$, $\eta:\Delta\to P$ for the unit, and $W=(-1)$ on $\cD$. By Serre duality and adjunction,
+\[
+ T=lWi,\qquad r=\Serr_{\cA}\,l\,\Serr_\cD^{-1}=T^{-1}lW .
+\]
+These are bimodule identities, obtained by applying the natural Serre pairings to the adjunction isomorphisms of derived Hom complexes. For $a\ge1$ put
+\[
+           F_a=(PW)^a=iT^a r,\qquad
+           J_a=(PW)^aP=iT^a l.
+\]
+Choose the identification $PW=iTr$ once and use its induced identifications on powers. We have $F_aF_b=F_{a+b}$ and $J_aJ_b=J_{a+b}$ via $ri=li=\one_\cA$.
+
+For positive weight there is a natural adjunction isomorphism
+\begin{equation}\label{extension}
+ H_{a,q}\simeq\Hom_{\cD^e}(F_a,\Delta[q]).
+\end{equation}
+Indeed, maps out of $iT^a r$ are successively identified with maps $T^a r\to r[q]$ and $T^a\to ri[q]$. A class $u$ extends by $iur$ followed by the counit $ir\to\Delta$. Horizontal products of these extensions are the extensions of horizontal products since the inner counit contracts by $r\epsilon i$ and the triangle identities. Put
+\[
+  B_{a,q}=\Hom_{\cD^e}(W^a,\Delta[q]),\qquad
+  \rho_{a,q}:H_{a,q}\longrightarrow B_{a,q}
+\]
+by restricting \eqref{extension} along $\sigma_a:W^a\to F_a$ which inserts $\eta$ in every slot. As $\sigma_{a+b}=\sigma_a\sigma_b$ horizontally, these maps preserve the products. In particular at one step the graded signs are identical on the two sides. There is no need to identify the whole orbit algebra of an object.
+
+For weight $-a<0$, equivalently take $v:\one_\cA\to T^a[q]$. It extends by
+\[
+           \Delta\xrightarrow{\eta}il\xrightarrow{ivl}J_a[q].
+\]
+The extensions recover the original maps by composing with $i$ and $l$ and using the adjunction identifications. The same holds for products. Passing from maps out of inverse powers to maps into powers can reverse the order or conjugate factors by powers of $T$. This does not affect a bound for all lists of the given bidegrees. For weight zero the two adjunctions with $l$ give
+\begin{equation}\label{HH}
+ \HHoch^q(\cA)=\Hom_{\cA^e}(\one,\one[q])
+                \simeq\Hom_{\cD^e}(\Delta,P[q]).
+\end{equation}
+Indeed the latter identifies with $\Hom(l,l[q])=\Hom(li,\one_\cA[q])$. The identity corresponds to $\eta$. All these arguments take place before passing to pointwise natural transformations.
+
+\subsection{External kernels and directed links}
+
+The projection $P$ applies left mutations through $E_d,\ldots,E_1$, in that order. Each mutation is the cone of
+$E_j^\vee\boxtimes E_j\to\Delta$. In a product of projections we use the evaluation filtration of \cite[Section 7]{LZ}. Expand the convolution of the two-term cones, recording the positions at which evaluation is chosen. Maps of the cube delete evaluations. Every set of patterns closed under deletion therefore gives a filtered subobject. Equivalently one can take successive cones in any total ordering refining inclusion. We keep the internal differentials of each derived tensor product.
+
+For $F_a$ the projections are at times $1,\ldots,a$, where time counts the number of twists already applied. For $J_a$ include time zero, and for $P$ alone take $a=0$. Order the positions by increasing time and within each time by decreasing bundle index. Write $Y_j=E_{i_j}(t_j)$ at position $j$, of time $t_j$. In this notation $\Hom(Y_k,Y_j)=0$ whenever $j<k$, by \eqref{H}. The empty subobject is $W^a$. A nonempty pattern $j_1<\cdots<j_s$ gives
+\begin{equation}\label{pieces}
+ K_{j_1,j_s}\otimes
+              \bigotimes_{\nu=2}^s\RH(Y_{j_\nu},Y_{j_{\nu-1}})[s],
+          \qquad K_{j,k}=Y_j^\vee\boxtimes Y_k(-a),
+\end{equation}
+where the shift $[s]$ is applied once to the whole term. This follows by composing rank-one kernels and placing each intervening twist on its input. Splitting the coefficient complexes over $\C$ gives a filtration with factors $K_{j,k}[-c]$,
+\begin{equation}\label{degree}
+                 -1\le c\le(n-1)(s-1)-1 .
+\end{equation}
+Here each of the $s-1$ links starts in degree at least one.
+
+Each $K_{j,k}$ is an exterior vector bundle. The diagonal estimates are
+\begin{equation}\label{diag}
+     \Ext^v(K_{j,k},\Delta)=0\quad(v>n),\qquad
+     \Ext^v(\Delta,K_{j,k})=0\quad(v<n+1).
+\end{equation}
+The first is ordinary pullback to the diagonal. The second follows by duality, since the group equals
+\[
+             \Ext^{v-n}_{\cD}(E_{i_j},E_{i_k}(-t_j-a+t_k-1)).
+\]
+The gap $t_j+a-t_k+1$ is positive. One can use the two Serre dualities on the product and on $\cX$ to get this formula also for the stack. For arbitrary twisted diagonals Ext vanishes above $2n$. In degree zero
+\begin{equation}\label{scalar}
+ \Hom(W^a,\Delta)=H^0(\cX,K^a),\qquad
+ \Hom(\Delta,W^a)=H^0(\cX,K^{-a}).
+\end{equation}
+Indeed, on a local quotient atlas the diagonal sheaf pulls back to a direct sum of graph sheaves. Distinct graphs have distinct generic points since the action is generically free. There are no degree-zero cross maps by purity of the targets. The equal-graph maps give the stated sections by descent.
+
+Taking $a=0$ in the filtration of $P$, \eqref{HH}--\eqref{diag} give
+\begin{equation}\label{zero}
+ H_{0,0}=\C,\qquad
+ H_{0,q}=0\quad(q<0\text{ or }q>u),\qquad u=2n+(n-1)(d-1).
+\end{equation}
+In fact the nonempty terms start in degree at least $n$ after applying $\RH(\Delta,-)$.
+
+\section{Nilpotence in all bidegrees}\label{sort}
+
+The difficulty with arbitrary $q$ is that the cohomological degrees of the nonempty terms in \eqref{pieces} vary with the number of projections. We first order those factors so that we can discard whole ranges without losing their external form.
+
+\begin{lemma}[Ordering the filtration]\label{sorting}
+For either $F_a$ or $J_a$, the cone of the empty subobject has a filtration by a submultiset of the factors $K_{j,k}[-c]$ in weakly increasing $c$.
+\end{lemma}
+\begin{proof}
+Index positions consecutively. Order the nonempty patterns first by increasing width $k-j$, where $j$ and $k$ are the extreme positions, and within each width by increasing length. Deleting a position weakly decreases width and strictly decreases length. Split coefficients as in \eqref{degree}, ordering summands within each pattern arbitrarily.
+
+For two unshifted external factors $A,C$ with $A$ earlier than $C$ in this initial filtration, Künneth gives
+\[
+  \Hom(C,A)=\Hom(Y_{j_A},Y_{j_C})\otimes\Hom(Y_{k_C},Y_{k_A}).
+\]
+Nonvanishing forces $j_A\le j_C$ and $k_C\le k_A$. Thus the earlier interval contains the later one. By the width order the two endpoints coincide, and in this case every nonzero morphism is an isomorphism by exceptionality.
+
+Now remove adjacent inversions. For two factors $A[-c_A],C[-c_C]$ in that order with $c_A>c_C$, the connecting map of their two-step subquotient belongs to
+\[
+                       \Ext^{1+c_C-c_A}(C,A).
+\]
+If zero the subquotient splits and we can interchange them. Otherwise the exponent must be zero and the map is an isomorphism, so both factors disappear. These operations lift to the full filtration by pulling back the new two-step filtration, or by the octahedral axiom. Every pair treated was in the same relative order in the initial filtration, since a pair can only cross once, on removing its inversion. Thus the Hom computation remains applicable. The number of inversions decreases, proving the lemma.
+\end{proof}
+
+\subsection{Positive weights}
+
+Consider the arrow $F_a\to\Delta[q]$ in \eqref{extension}. For $q\le0$ it restricts to zero on $W^a$. For $q<0$ both diagonals are sheaves. For $q=0$ the restriction is multiplication by a section by \eqref{scalar}. Evaluate it at $E_d(1)$. The first twist gives $E_d$ and the first projection kills it. Hence the section must vanish, since a nonzero section cannot annihilate a vector bundle of positive rank. This last test is used only after we know the kernel morphism is multiplication by a section.
+
+Thus for $q\le0$ the arrow factors through the cone of $W^a\to F_a$. In the filtration of Lemma~\ref{sorting} the prefix $c<-q$ has no maps to $\Delta[q]$ by negativity of $q+c$. The arrow factors through the quotient built from the remaining terms, all of degree $c\ge-q$. For $q>0$ keep all of $F_a$. Its nonempty terms have $c\ge-1\ge-q$ and the empty term has degree $0\ge1-q$.
+
+Convolve $k$ such factorizations, of total degree $Q=\sum q_i$. In a graded term with $e$ empty and $v=k-e\ge1$ nonempty choices, the $v-1$ connecting complexes between external factors have strictly positive twist gaps. Indeed in $F_a$ each selected first position follows at least one twist. Intervening empty choices only increase the gaps. Each connecting complex starts in degree at least one. After splitting coefficients the result is built from exterior bundles in degrees
+\[
+                        c\ge -Q+e+v-1=-Q+k-1.
+\]
+There are no maps to $\Delta[Q]$ for $k-1>n$ by ordinary diagonal pullback, as in \eqref{diag}. An all-empty term is possible only for $q_i>0$ for every $i$, and then $Q\ge k$. For $k>2n$ this term also has no maps. Exactness for the filtration proves vanishing of the product when $k=2n+1$.
+
+\subsection{Negative weights}
+
+Use $\Delta\to J_a[q]$. A nonzero class requires $q\ge1$. The empty term has no contribution for $q\le0$ by \eqref{scalar} and $H^0(\cX,K^{-a})=0$. The latter vanishing follows by taking the $h$-th power and using the ample bundle on $Z$. All nonempty terms start in degree at least $n$ after applying $\RH(\Delta,-)$.
+
+Sort the cone of $W^a\to J_a$ as in Lemma~\ref{sorting}. Factors with $c\ge q-n$ have no maps from $\Delta$ after shifting by $q$, since $q-c\le n$ in \eqref{diag}. Thus our arrow factors through the shifted inverse image of the prefix with $c\le q-n-1$. Explicitly take the fibre of $J_a$ mapping to the high quotient of the sorted cone. It is filtered by the empty term and the indicated low terms. Here $J_a$ includes time zero.
+
+For $k$ factors use the same letters $e,v,Q$ as above. With $v\ge1$, each connecting link has top at most $n$, even at gap zero. The external terms therefore have degrees
+\[
+ c\le\sum_{\text{nonempty }i}(q_i-n-1)+n(v-1)
+                     \le Q-n-v-e=Q-n-k.
+\]
+There are no maps from $\Delta$ after shifting by $Q$ once $k>n$, since $Q-c>2n$. For the all-empty term $Q\ge k$ and the same vanishing holds for $k>2n$. This proves the claimed bound for negative weights.
+
+\subsection{Mixed products}
+
+Regard homogeneous elements as degree-zero arrows $f:A\to\one$ and $g:B\to\one$ with $A,B$ invertible kernels including their shifts. Interchange gives
+\[
+     f\otimes g=g\circ(f B)=g\otimes (B^{-1}f B)
+\]
+under $AB=B(B^{-1}AB)$. Here $\otimes$ denotes horizontal composition. Since $A$ and $B$ are powers of the same invertible kernel with shifts, conjugation preserves the bidegree. Choices of isomorphisms of invertibles differ by scalars by \eqref{zero}. Thus for a vanishing assertion we can move factors into any desired weight order, changing the arrows within their bidegrees.
+
+Every product of $4n+u+1$ homogeneous factors outside bidegree $(0,0)$ now vanishes. It has at least $2n+1$ of one strict weight sign or at least $u+1$ of weight zero and positive degree, so \eqref{zero} and the preceding bounds apply. No nonempty word of these factors can equal a nonzero scalar, by taking arbitrarily high powers of the word. Thus $I$ is an ideal also across opposite weights. It is nilpotent with quotient $\C$, proving the radical assertion. Any reduced subalgebra injects linearly into the quotient, proving Theorem~\ref{radical}.
+
+\section{Restriction above the canonical ray}\label{positive}
+
+Write $\Tr_\cD(U)=\bR\Gamma(\cX,\bL\Delta^*U)$ for a perfect kernel $U$. The trace condition promised above is
+\begin{equation}\label{tracecond}\tag{T}
+  H^j\Tr_\cD(\Cone(W^N\to F_N))=0
+                   \quad\text{for }j\le n-2\text{ and all }N\gg0.
+\end{equation}
+The arrow in \eqref{tracecond} is $\sigma_N$. This is a geometric test on the given exceptional collection. It is used in the proof of reconstruction and does not form part of the intrinsic data in Theorem~\ref{recover}.
+
+\begin{proposition}\label{rho}
+Condition \eqref{C} implies \eqref{tracecond}. Under \eqref{tracecond}, in every sufficiently large weight $m$ the map $\rho_{m,1}$ is surjective, and $\rho_{m,q}$ is an isomorphism for all $q\ge2$.
+\end{proposition}
+\begin{proof}
+Apply the trace to \eqref{pieces}. On an external factor the trace of $A^\vee\boxtimes B$ is $\RH(A,B)$. Thus a nonempty pattern of $s$ evaluations gives a cyclic tensor of $s$ link complexes with shift $[s]$. The closing gap is $N-t_{j_s}+t_{j_1}>0$. All gaps together sum to $N$. The possible degrees are precisely sums of the costs of these links on the associated terms. This proves the first assertion.
+
+By pullback to the diagonal and Serre duality, naturally in $U$,
+\begin{equation}\label{trdual}
+  \RH_{\cD^e}(U,\Delta)^\vee\simeq
+  \bR\Gamma(\cX,\bL\Delta^*U\otimes K)[n]
+                    =\Tr_\cD(UW^{-1})[n].
+\end{equation}
+The trace is cyclic. Indeed $\Tr_\cD(UV)$ is the derived global sections on $\cX^2$ of the derived tensor product of one kernel with the transposition of the other, by flat base change for the projection from the triple product. Interchanging the two factors gives the cyclic identification, naturally in both kernels.
+
+Set $N=m-1\ge1$. By \eqref{extension} and \eqref{trdual} the dual of $\rho_{m,q}$ is the map
+\[
+  H^{n-q}\Tr_\cD(W^N)\longrightarrow
+        H^{n-q}\Tr_\cD(F_NP).
+\]
+It factors by first inserting the $N$ units to obtain $\Tr_\cD(F_N)$ and then inserting the last unit on the right. The latter map is an isomorphism because cyclicity identifies it with insertion on the left, and $\eta F_N:F_N\to PF_N$ is invertible since $F_N$ factors through $i$. Therefore the only remaining map is induced by $\sigma_N$. The long exact sequence of \eqref{tracecond} gives injectivity for $n-q=n-1$ and bijectivity for $n-q\le n-2$. Dualizing proves the proposition.
+\end{proof}
+
+This comparison changes abruptly at degree zero. For positive weights we have seen in Section~\ref{sort} that $\rho_{m,0}=0$, while the next row already maps onto all ambient classes in high weights.
+
+\section{The multiplication pairing}\label{pairings}
+
+We describe the two ambient degrees used in \eqref{products}, including possible contributions from fixed divisors. We write $\vct_\cX$ for the tangent bundle.
+
+\subsection{Ambient symbols}
+
+For $0\le r<h$ consider on $Z$ the complex
+\[
+  \mathcal B_r^\bullet=\bR(p\circ p_1)_*
+             \bR\mcH_{\cX^2}(W^r,\Delta)
+\]
+where $p_1$ is the first projection. For $m=ah+r$ the corresponding complex is $\mathcal B_r^\bullet\otimes L^a$ by the projection formula. In particular for all large $m$ and all $q$ we have
+\begin{equation}\label{sheaves}
+             B_{m,q}=H^0(Z,\hHH^q(\mathcal B_r^\bullet)\otimes L^a)
+\end{equation}
+by Serre vanishing and the finiteness of the set of residues. These coherent sheaves are computed by localizing the ambient Ext calculation over $Z$. The kernels are supported on the diagonal, so products restrict to inverse images of opens and to étale-local quotient charts. More explicitly, on restricting to an open, the middle coordinates in the convolution of the twisted diagonals remain over that open. For a separated étale base change one takes the common lift of the diagonal, which is an open and closed component over the diagonal, and uses flat pullback. Equivalently one can compute on completed neighbourhoods of the relevant fibres. In large weights \eqref{sheaves} permits equalities to be tested locally on $Z$.
+
+For an ordinary smooth variety the self-Ext sheaves of the diagonal give the exterior powers of $\vct_X$. In high weights
+\[
+          B_{m,1}=H^0(X,\vct_X\otimes K^m).
+\]
+Indeed $H^1(X,K^m)=H^2(X,K^m)=0$ for large $m$ by the assumptions on $p$. The edge map of the local-to-global Ext sequence gives the displayed isomorphism. If $K$ is ample then also
+\[
+          B_{m,2}=H^0(X,\textstyle\bigwedge^2\vct_X\otimes K^m).
+\]
+After trivializing $K$ locally, the product of two degree-one symbols is exterior multiplication, as follows from the Koszul resolution of the diagonal. We use this calculation at the generic point in both settings. In setting (ii) there can be other degree-two classes over the contracted locus, which we do not discard.
+
+\subsection{Local computation at stabilizers}
+
+In setting (i) use an étale-local presentation $[U/G]$ over the coarse space. On the atlas of the product the two diagonals pull back to sums of graphs. Taking $G\times G$ invariants on the pairs of graphs amounts to fixing the target graph to be the identity and taking simultaneous $G$-invariants on all source graphs. This follows by transitivity on target graphs. We can therefore compute
+\[
+             \Ext^q(\Gamma_{g*}K_U^{-m},\Delta_*\OO_U)
+\]
+locally and take invariants, allowing the group to permute $g$ by conjugation. Here $K_U$ is the canonical line on $U$. The identity contribution in degree one is the usual tangent sheaf with twist, giving $H^0(\cX,\vct_\cX\otimes K^m)$ globally in high weights. The identity summand is intrinsic under changes of chart since it corresponds to identical graph labels.
+
+A nonidentity $g$ contributes in degree one only along divisorial components $D$ of its fixed locus. The contribution there is the normal line $N_{D/U}\otimes K_U^m|_D$ before taking invariants. Indeed linearize the finite-order action in completed smooth coordinates at a fixed point. In the Koszul calculation, each moving coordinate gives a nonzero constant times the coordinate as differential. The regular sequence of these coordinates forces the first possible degree to be the codimension of the fixed locus. In codimension one, with coordinates $t,y_2,\ldots,y_n$ and $g(t)=\zeta t$, the differential on the exterior algebra is wedge by $(1-\zeta)t\partial_t$ up to a nonzero scalar convention. Degree one is generated modulo $t$ by the normal vector, and degree two by its products with the tangent vectors $\partial_{y_j}$. The twist is carried along as a line. Each fixed component is smooth, so these degree-one contributions are determined at its generic point.
+
+Two consequences will be used. First, for $b$ divisible by $h$, $g$ acts trivially on $K^b$ and nontrivially on the normal line. Thus the nonidentity contributions to $B_{b,1}$ vanish. Second, the product of a nonidentity normal class with an ordinary invariant tangent field in weight $b$ has the component given by exterior multiplication by the restriction of the field to $D$, up to sign. Indeed locally trivialize $K^b$ over the base and compose the graph-to-diagonal class with the self-extension of the target diagonal. In the Koszul complexes the tangent generators act by exterior multiplication. One can see this by lifting the coordinate derivations to contractions on the diagonal resolution. In these coordinates the resolution is the tensor product of the one moving-coordinate resolution and the ordinary resolutions in the fixed coordinates. The latter give exactly the tangent exterior factors. Since the ordinary field has only identical-graph components, composition keeps each graph label separate.
+
+For $b$ sufficiently large and divisible by $h$, the ordinary invariant sections in $B_{b,1}$ span the tangent space at a general point and all tangential directions at a general point of each fixed divisor. In fact $p_*\vct_\cX\otimes L^{b/h}$ is globally generated. Invariant local sections surject onto the invariant fibre at a point by exact coarse pushforward applied to the residual gerbe. The generic inertia along a divisor fixes the tangential directions and acts faithfully on the normal line, by the local linearization and the trivial generic stabilizer. There is at least one tangential direction since $n\ge2$.
+
+\begin{lemma}\label{detect}
+For every sufficiently large $b$ divisible by $2h$, and all $m\ge b$, right multiplication against $B_{b,1}$ detects $B_{m,1}$. That is, $w B_{b,1}=0$ implies $w=0$.
+\end{lemma}
+\begin{proof}
+A nonzero ordinary part is detected by a generically independent field in weight $b$ since the product is generically wedge. In setting (ii) this suffices, using global generation of $p_*\vct_X\otimes L^b$ at general points. In setting (i) any remaining nonzero normal component is detected by a tangential field along its divisor by the preceding calculation. This proves the assertion.
+\end{proof}
+
+\subsection{Balanced maps}
+
+By Proposition~\ref{rho} and Lemma~\ref{detect}, the quotient $Q_m$ of \eqref{Q} identifies exactly with $B_{m,1}$. In particular all mixed products in the reconstruction are well-defined since $\rho_{m+l,2}$ is injective. For a section $f\in R_c$ multiplication by its ambient morphism $W^c\to\Delta$ gives a map $D_f:Q_b\to Q_{b+c}$. This morphism is central for the ambient products. Indeed in the interchange identity of Section~\ref{sort}, conjugating multiplication by $f$ by a line twist or shift gives the same multiplication, with no sign in degree zero. Hence the maps $D_f$ satisfy \eqref{balanced} and
+\[
+                        (D_f x)(D_g y)=(D_{fg}x)y .
+\]
+
+Conversely take any $D$ in \eqref{balanced}. At the generic point the equation reads
+\[
+                      (Dx)\wedge y=x\wedge (Dy).
+\]
+Here and below we use the ordinary symbols in the generic tangent space and a rational trivialization of the canonical line. With $x=y$ the equation forces $Dx$ to be a scalar multiple of $x$ for every generically nonzero $x$. Two generically independent vectors give the same scalar by the same equation, and such vectors span the generic tangent space. Comparing with a third vector covers proportional pairs. Consequently $D$ acts generically as multiplication by a single rational section $f$ of $K^c$. In this argument $Q_b$ has only ordinary contributions.
+
+In setting (i) this section has no pole on any prime divisor. Away from the ramification this follows from generation at that divisor, and at a ramification divisor use a section with a nonzero tangential value. Its ordinary image under $D$ is regular, so $f$ is regular in a smooth chart at the generic point. Normality gives a global section. In setting (ii) work first on the isomorphism locus over $Z$. Its complement downstairs has codimension at least two by normality and proper birationality. Generation there proves regularity in codimension one on $Z$. Extend the section of $\omega_Z^c$ by normality and pull back to $X$.
+
+It remains to show that $D-D_f$ is zero, since an output in an arbitrary residue may have components supported in codimension one. Set $D'=D-D_f$. Its outputs are entirely nonidentity components. Locally trivialize $K^b$ by a trivialization from $Z$. With this identification $x\in Q_b$ becomes a degree-one endomorphism of the monoidal unit. It anticommutes with a map $w:W^c\to\one[1]$ by graded interchange, as both orders are composition of $w$ with $x$ on the target, with opposite signs. The two identifications of the source after trivializing $K^b$ agree since it is a line twist. Taking $w=D'x$ in the balancing equation with $y=x$ gives $(D'x)x=0$ locally. For each fixed divisor and graph label, the normal component of $D'x$ must then vanish whenever $x$ restricts nontrivially in a tangential direction. For arbitrary $x$ choose such a $y$ and apply $(D'x)y=x(D'y)$ in that same component. The right side vanishes there and the tangent product detects the component of $D'x$. Thus $D'=0$. This computation is local on the coarse space as in \eqref{sheaves}.
+
+We have proved $\cL_c=R_c$ with the proposed multiplication. Uniqueness in \eqref{multiply} also follows immediately from \eqref{Q}. For instance, for any fixed $a>0$, weights $b,b+a,b+2a$ in the two input spaces of \eqref{products} suffice to compute $R_a,R_{2a}$ and the multiplication from the square of $R_a$. For sufficiently divisible $a$ the kernel on $\operatorname{Sym}^2 R_a$ gives the quadratic equations of the corresponding Veronese model.
+
+\subsection{Dimension, canonical model and ramification}
+
+To read $n$ intrinsically let $j_m$ be the largest $j$ with $\HS^{j,m}(\cA)\ne0$ in large positive weight. By Proposition~\ref{rho} the largest degree $q$ is then at most $2n$ since $B_{m,q}$ is an Ext of sheaves on the product. It is at least two by \eqref{sheaves} since in degree two each residue has positive generic rank $\binom n2$ by the ordinary exterior calculation. Hence
+\[
+                        n=\lim_{m\to\infty}-j_m/m.
+\]
+There is no need to specify $h$ as extra data in the assertion that $H$ determines the ring. In comparing two presentations take a common sufficiently divisible $b$ as above. The $h$-th Veronese ring is the section ring of $L$, so $Z=\Proj R$. In setting (ii) in dimension two, the minimal resolution of the canonical model is unique. This recovers the surface.
+
+In setting (i) we explain the extra information supplied by the degrees outside the Veronese. For a prime divisor $D$ of $Z$ let $e_D$ be the order of the generic inertia over it. In codimension one inertia acts faithfully on the normal line and is cyclic. A rational $m$-canonical form of order $j$ on the coarse space at $D$ has order $e_D j +m(e_D-1)$ upstairs by the local equation $z=t^{e_D}$. Regularity at these valuations suffices by normality. Thus, writing $K_Z$ now for a canonical Weil divisor and using reflexive sheaves,
+\[
+    p_*K^m=\OO_Z\left(mK_Z+\left\lfloor m B\right\rfloor\right),
+      \qquad B=\sum_D(1-1/e_D)D .
+\]
+This notation includes the identification on the shared function field.
+
+Each $p_*K^r$ is recovered by sheafifying the graded module $\bigoplus_{a\ge0}R_{ah+r}$ over the Veronese ring, by the projection formula. This recovers the multiplication maps too. Choose $h$ further divisible if necessary. In codimension one the zero divisor of
+\[
+                        (p_*K)^{\otimes h}\longrightarrow p_*K^h
+\]
+is $hB$, since $\lfloor B\rfloor=0$ and all $e_D$ divide $h$. This recovers every ramification index. Geraschenko and Satriano \cite[Theorem 1]{GSstack} determine a smooth separated tame Deligne--Mumford stack of finite type with trivial generic stabilizer from its coarse space and these divisorial indices. All hypotheses hold here. This proves Theorem~\ref{recover}.
+
+\section{Reconstruction from a single alternating tensor}\label{onepair}
+
+We give details of Theorem~\ref{single}. For $K$ ample on a variety, Proposition~\ref{rho} and \eqref{Q} identify the tensor after quotienting its common input kernel with the exterior pairing
+\[
+ \bigwedge^2 H^0(X,E)\longrightarrow H^0(X,\textstyle\bigwedge^2 E),
+                 \qquad E=\vct_X\otimes K^b .
+\]
+This pairing only involves smooth points and ordinary symbols. In particular it is alternating. The dual image is intrinsic, regardless of surjectivity on global sections.
+
+\begin{lemma}\label{grass}
+Let $X$ be smooth connected projective, $L$ an ample line bundle and $V$ a vector bundle of rank at least two. Set $E=V\otimes L^b$ for $b$ sufficiently large. In the projective image of the dual of exterior multiplication the reduced locus of rank-two forms is the relative Grassmannian of two-dimensional quotients of $E$. The embedding is by taking quotients of $H^0(E)$ and their Plücker lines.
+\end{lemma}
+
+\begin{proof}
+Fix $A=L^a$ very ample with image cut out set-theoretically by quadrics. Such a power exists by taking a sufficiently high Veronese of any very ample embedding. Its own equations are quadratic, and equations of the original image, multiplied to the chosen degree, give linear equations, also testable by quadrics. Put $B=V\otimes L^{b-a}$. For $b$ large it is generated and the two multiplication maps
+\[
+  H^0(A)\otimes H^0(B)\to H^0(E),\qquad
+  H^0(A\otimes\mathcal I_x)\otimes H^0(B)\to H^0(E\otimes\mathcal I_x)
+\]
+are onto, the second uniformly for closed points $x$. Indeed $A\otimes\mathcal I_x$ is generated by hyperplanes through $x$, since $A$ is very ample. Use Serre vanishing on the kernels of evaluation, uniformly by the family over $X$ given by the diagonal ideal on $X^2$. The ideal is flat over the parameter factor, as is the kernel of the relative evaluation onto it, so relative Serre vanishing applies on the fibres.
+
+A nonzero alternating form of rank two determines a two-dimensional quotient $H^0(E)\to U$ up to isomorphism. It belongs projectively to the dual image exactly when its determinant kills the kernel of the exterior multiplication. Every fibre quotient has this property by evaluation. Conversely suppose the property holds. For each fixed $v\in H^0(B)$ the map $f\mapsto fv\mapsto U$ has rank at most one since any two such sections wedge to zero. The resulting linear space of maps $H^0(A)\to U$ of rank at most one has a common functional on $H^0(A)$, since their images together span $U$. Indeed two rank-one maps with independent image lines must have proportional functionals by considering their sum, and comparison with this pair handles every other map. Thus the quotient takes the form
+\[
+              fv\longmapsto\alpha(f)\,\psi(v)
+\]
+with $\alpha\ne0$ and $\psi$ onto.
+
+For $\sum f_i g_i=0$ in $H^0(A^2)$, take $v,w$ with independent images under $\psi$. Then $\sum(f_i v)\wedge(g_i w)=0$ as a section, so $\sum\alpha(f_i)\alpha(g_i)=0$. Consequently $[\alpha]$ is evaluation at a point $x\in X$ by the choice of $A$. The second surjection above forces the original quotient to factor through $E_x$.
+
+This construction gives a morphism on the reduced locus. Indeed the rank-two form gives the tautological quotient on the Grassmannian, and the induced map
+$H^0(A)\to\Hom(H^0(B),U)$ has constant rank one. Its line of functionals gives $x$ regularly. Vanishing on the kernel of evaluation at $x$ holds fibrewise, hence on the reduced locus, so the quotient of $E_x$ also varies regularly. The two constructions are inverse on closed points and both spaces are reduced. This proves the lemma.
+\end{proof}
+
+For $n=2$ the Grassmannian is $X$ and its Plücker map is given by the evaluations of $\det E=K^{2b-1}$ in the dual exterior image. The complete determinant space is obtained since exterior multiplication is surjective in high degree by Serre vanishing for the diagonal ideal on $X^2$ tensored with $\vct_X\boxtimes\vct_X$ and $(K\boxtimes K)^b$, followed by antisymmetrization. For $n>2$ the fibres of the Grassmannian are rationally connected. The base has ample canonical bundle and is not uniruled. Thus its birational class is the base of the maximal rationally connected fibration, which is intrinsic \cite[Chapter IV]{Kol}. Equivalently, a general Grassmannian fibre must map to a point under any other such projection, since a positive-dimensional image of general fibres would give rational curves through general points of the other base. Applying this in both directions gives birationality. Smooth canonically polarized varieties are their own canonical models, and the canonical ring is birationally invariant. This proves Theorem~\ref{single}.
+
+\section{Surfaces and exceptional collections}\label{examples}
+
+\subsection{The settings of Lin and Zhang}
+
+For Section 5.1 of \cite{LZ}, the hypotheses (5.1) and (5.2) there imply \eqref{H} and \eqref{C} here, also after taking all irreducible twists and equivariant Ext. Thus their primary Burniat, fake projective plane and Keum-plane examples fall under our theorems using their verifications in Part II. In the quotient case the bound $h=|G|$ suffices for descent of $K^h$, since it kills the characters on all stabilizer fibres. On ordinary varieties under \eqref{H} the same proof of \eqref{C} works if runs of degree-one arrows have uniformly bounded total twist and all sufficiently long links are concentrated in top degree. Indeed a counterexample of cost at most $n-2$ would have at most $n-2$ links of degree above one, all with bounded twist. The remaining runs would also have bounded twist.
+
+On the ordinary determinantal Barlow locus take either of the collections of \cite[Theorem 17.1]{LZ} or any exceptional transport specified in their Theorem 5.5(3). We use their Proposition 18.1 as input. For every allowed link the Hom group is zero, and every degree-one link strictly increases the same auxiliary order on the indices, including for positive twists. It follows at once that \eqref{H} and \eqref{C} hold on the smooth surface. Setting (ii) applies to the contraction to its nodal canonical model.
+
+\begin{corollary}[Barlow deformation spaces]\label{barlow}
+For all these Barlow collections the pseudoheight and height are both four. Restriction $\HHoch^i(X)\to\HHoch^i(\cA)$ is an isomorphism through degree two and an injection in degree three. The classical formal deformation spaces of the two dg categories agree. In particular
+\[
+                        \HHoch^2(\cA)\simeq H^1(X,\vct_X).
+\]
+\end{corollary}
+
+\begin{proof}
+A term in Kuznetsov's pseudoheight formula \cite[Definition 4.4]{Kuz} has $s-1$ forward links and a closing link of twist one, with the dimension contribution two from the inverse Serre functor. The degree-one order excludes an all-degree-one cycle. The term is therefore at least
+\[
+                            2+(s+1)-(s-1)=4.
+\]
+Equality holds on a single vertex since $H^2(K^{-1})=H^0(K^2)^\vee\ne0$ by Riemann--Roch and Kawamata--Viehweg vanishing. Apply \cite[Lemma 4.5, Theorem 4.2 and Propositions 4.7--4.8]{Kuz}. In deformation terms, restriction on shifted Hochschild cochains gives an isomorphism through degree one and an injection in degree two on cohomology. These are the classical small-extension comparison conditions. Finally the Hochschild--Kostant--Rosenberg formula has no contributions from $H^2(\OO_X)$ or $H^0(K^{-1})$ in degree two.
+\end{proof}
+
+This gives the assertion asked for in \cite[Section 22, Question 6]{LZ}. The calculation for the original special collection has a predecessor in \cite[Proposition 7.2]{BBKS}, with anticanonical pseudoheight two in their convention. The uniform statement above uses the degree-one calculation in \cite{LZ}.
+
+\subsection{Fake quadrics}
+
+Here a fake quadric means a smooth projective minimal complex surface of general type with $p_g=q=0$ and $K^2=8$. We give a criterion independent of the particular construction of a collection.
+
+\begin{theorem}\label{fake}
+Let $X$ be a fake quadric with no irreducible curve of negative self-intersection. For every nonempty exceptional sequence of line bundles, its right orthogonal satisfies the conclusions of Theorems~\ref{radical}, \ref{recover} and \ref{single}. This includes every smooth compact bidisk quotient with $p_g=q=0$, in particular all surfaces isogenous to a product with those invariants.
+\end{theorem}
+
+\begin{proof}
+The canonical class is ample, since a curve orthogonal to the big nef class $K$ would have negative square. By Noether's formula $b_2=2$. In the free Picard lattice the intersection form is unimodular of signature $(1,1)$. Write $U,V$ for the two rational isotropic directions in the closed positive cone, normalized by
+\[
+                        K=2U+2V,\qquad UV=1 .
+\]
+They are nef since every curve belongs to this closed cone. A divisor of numerical coordinates $(x,y)$ has $\chi=(x-1)(y-1)$. A negative coordinate rules out sections, and two negative coordinates rule out $H^1$ by ampleness of the inverse and Kodaira vanishing.
+
+In any numerical exceptional list a later entry minus an earlier one has a coordinate $-1$. There are at most four entries by numerical rank. After a common twist, rotation of the spire and possibly exchanging the coordinate names we need only the lists below with rational parameters.
+\[
+\begin{array}{c|l|l}
+ \text{length}&\text{entries}&\text{range}\\\hline
+ 1&(0,0)&\\
+ 2&(0,0),(-1,c)&c\ge-1\\
+ 3&(0,0),(-1,0),(c,-1)&c\in\Q\\
+ 4&(0,0),(-1,0),(c-1,-1),(c-2,-1)&c\ge0 .
+\end{array}
+\]
+Rotation replaces the first entry $E_1$ by $E_1(-1)$ at the end. It preserves the residual category up to dg equivalence. Indeed first mutate the right orthogonal to the right of $E_1$ and rotate the resulting first component by the inverse ambient Serre functor. The shift does not affect the component.
+
+Here are details of the numerical reduction, as in the length-four calculation of \cite{Beau}. After normalization the later entries lie on the two lines $x=-1$ and $y=-1$, at most two on either. If there are two on the same line their varying coordinate decreases by one. In length two rotation sends $c$ to $-2-c$. In length three, with the second point $(-1,a)$, a third point $(-1,a-1)$ gives the required form after one rotation and exchange. For a third point $(b,-1)$ one needs $a=0$ or $b=-2$ and the latter case reduces by rotation. In length four take $(-1,a),(-1,a-1)$ in this order and a third nonzero point $(b,-1)$. If this last point occurs after the other two, $b=-2$. If before, $b=0$. If between, $(a,b)=(0,0)$ or $(-1,-2)$. These are the displayed four-term type, its transpose and their rotations. Two rotations of the four-term type replace $c$ by $-c$.
+
+In these lists every allowed link has a strictly negative coordinate. For length two there is no degree-one return to the first vertex because $(1-2a,-c-2a)$ has both coordinates negative for $a\ge1$. For length three a degree-one return from the last vertex to the first pair requires $c\le-2$, whereas an incoming degree-one link requires $c\ge-1$. No loop or degree-one cycle inside the first pair is possible. For length four, a degree-one return from the last pair to the first requires $c=0$ and must be $4\to1$ with twist one. The only other possible degree-one links when $c=0$ are the three consecutive forward ones. Thus \eqref{H} holds, and \eqref{C} holds except possibly for the four-term list at zero.
+
+In this remaining case the unique possible degree-zero term of the nonempty trace quotient takes every evaluation in the $N$ slots and degree one at each link. The component of its first differential deleting index 2 in the first slot is, up to sign and tensoring with the other factors, the Yoneda product
+\begin{equation}\label{injection}
+         H^1(-A)\otimes H^1(-B)\longrightarrow H^2(-A-B),
+                  \qquad A=E_1-E_2,\quad B=E_2-E_3 ,
+\end{equation}
+in additive line-bundle notation. This follows directly by contracting the middle evaluation. The numerical classes of $A$ and $B$ are $U$ and $V$ and in particular are integral. We prove that \eqref{injection} is injective.
+
+Suppose $a=h^1(-A)>0$. Form the universal extension
+\[
+  0\longrightarrow\OO(-A)\longrightarrow\mathcal U
+    \longrightarrow H^1(-A)\otimes\OO\longrightarrow0
+\]
+with boundary the identity. It is slope stable for $K$. Indeed all canonical degrees are even since $K=2U+2V$. If a subsheaf of rank $s$ with $0<s<a+1$ meets the kernel in generic rank one, the determinant of its image in the trivial quotient has nonpositive degree. Thus its own degree is at most $-2$, giving slope below $-2/(a+1)$. Otherwise the subsheaf maps injectively to the trivial quotient and its determinant is the negative of an effective class. Only degree zero could violate stability. Then the determinant is trivial by ampleness, and the Plücker coordinates are constant. Off a finite set the map is an isomorphism onto a nonzero constant subbundle, by a nonzero constant maximal minor. A lift of a nonzero constant vector extends across that set by normality and local freeness, contrary to the identity boundary.
+
+Now $c_1(\mathcal U)^2=c_2(\mathcal U)=0$. By the Hermitian--Einstein theorem and the equality case of the discriminant inequality \cite{Kob}, $\mathcal U$ admits a projectively flat Hermitian metric. The dual twisted by $B$ has normalized first Chern class $U/(a+1)+V$, which is ample. Its curvature is scalar, and by a scalar change of metric and the $\partial\bar\partial$ lemma the scalar form can be taken positive. Nakano vanishing gives $H^1(K\otimes\mathcal U^\vee(B))=0$, so $H^1(\mathcal U(-B))=0$ by duality. The boundary of the extension twisted by $-B$ is \eqref{injection}, proving injectivity. Thus no degree-zero term survives in the trace quotient, which has no negative terms. This gives \eqref{tracecond} and proves the first assertion.
+
+Finally consider a smooth compact bidisk quotient, with the bidisk as its universal cover. The product hyperbolic metric gives $K$ ample and $K^2=2c_2$ by the two disk curvature forms, hence $K^2=8$ under the stated Hodge numbers. For a curve $C$ with normalization of genus $g$, Schwarz--Pick on the two projections gives $g\ge2$ and $KC\le4g-4$. In detail, a lift from a rational or elliptic normalization to the bounded universal cover after passing to its universal cover is constant. For $g\ge2$ use curvature $-1$ and integrate the sum of the two disk forms divided by $2\pi$, each bounded by the form of the normalization. The sum descends also when factors are interchanged.
+
+Every integral class has half-integral coordinates in $U,V$. Indeed for the even unimodular lattice, the hyperbolic plane, $K$ is characteristic of square eight, so the two normalized rays are integral. In the odd case the form is $\langle1\rangle\oplus\langle-1\rangle$ and $K=(3,1)$ up to signs, giving rays $(1,1)$ and $(1/2,-1/2)$. A negative curve would have class $dU-eV$ after possible exchange, with $d>e\ge1/2$. Adjunction gives
+\[
+  2(d-e)=KC\le4g-4\le4p_a(C)-4=-4de+4(d-e),
+\]
+forcing $2de\le d-e$, impossible. This proves the bidisk assertion. A surface isogenous to a product of curves of genera at least two has exactly such a universal cover.
+\end{proof}
+
+This addresses the surfaces isogenous to a product in \cite[Section 22, Question 1]{LZ} by a criterion on Hochschild--Serre products. Their own condition (5.2) holds for each collection of Lee \cite[Theorem 3.8]{Lee}. On the product of genus-four curves the four lines have degree pairs $(0,0),(-3,0),(0,-3),(-3,-3)$ and both components of the canonical degree are six. Every difference twisted by a negative canonical power has two strictly negative degrees and the forward Hom groups vanish. The same test applies to the $I_1$ list of Galkin and Shinder \cite{GS}, using degrees in units of five and canonical pair $(2,2)$. It fails for their $I_0$ list, where the link $4\to1$ of twist one has nonzero $\Ext^1$ \cite[Proposition 3.7]{GS}. For this list the use of the first differential, as in the height calculation of \cite[Proposition 5.5]{Kuz}, is important.
+
+\section{Products and universal phantoms}\label{productsect}
+
+The orthogonal on a product need not come from a single exceptional collection of the preceding type. We show that one tensor still suffices for exterior products of such orthogonals. This also gives defining equations, with scheme structure, in arbitrary dimension.
+
+\begin{theorem}\label{prod}
+For $1\le i\le r$, let $X_i$ be a smooth connected projective variety of dimension $n_i\ge2$ with ample canonical bundle. Choose an orthogonal $\cA_i$ as in Theorem~\ref{recover}. Put
+\[
+        X=\prod_i X_i,\quad N=\sum_i n_i,\quad k=\prod_i n_i,\quad
+        \cA=\boxtimes_i\cA_i .
+\]
+Then the bigraded Hochschild--Serre algebra of $\cA$ determines $N,r,k$ and the variety $X$. More precisely, use $N$ in place of $n$ in the indexing convention. For all sufficiently large $b$ the dual image of the single multiplication tensor
+\begin{equation}\label{toptensor}
+         H_{b,r}(\cA)\otimes H_{b,N-r}(\cA)
+                                  \longrightarrow H_{2b,N}(\cA)
+\end{equation}
+has minimum nonzero matrix rank $k$. The projective scheme of rank at most $k$ in this image, cut out by minors, is $X$ in its complete $(2b-1)$-canonical embedding.
+\end{theorem}
+
+For example, the universal phantoms formed from the Beauville surface and Lee's $(\Z/3)^2$ surfaces as in \cite{Beau} all have this property. Here $N=4$, $r=2$, $k=4$. Thus the fourfold is recovered by the five-rowed minors of one matrix of linear forms obtained from the phantom. The construction of the universal phantoms uses Gorchinskiy and Orlov \cite[Theorem 1.14]{GO}. We do not assume the ambient product decomposition is given to the reconstruction.
+
+\subsection{The complementary degrees}
+
+By Künneth for perfect bimodules and the exterior description of Serre functors,
+\[
+           H_{m,q}(\cA)=\bigoplus_{\sum q_i=q}
+                         \bigotimes_i H_{m,q_i}(\cA_i).
+\]
+The product uses the ordinary graded tensor signs. In large positive weight $m$ each factor vanishes above $q_i=n_i$ by Proposition~\ref{rho} and Serre vanishing, and its top term identifies with $H^0(X_i,K_i^{m-1})$. Thus $N$ is detected by the slope of the highest nonzero original degree, as before. When both input weights are large, a product into degree $N$ requires degrees summing to $n_i$ in each factor. Both inputs in each factor must have positive degree. Indeed a negative one would require a partner above the top. A degree-zero one has zero ambient restriction by Section~\ref{sort}, and the top comparison is injective and multiplicative.
+
+It follows that the smallest possible first degree for a nonzero product into degree $N$ is at least $r$. At $r$ the only contributing multidegrees are all ones on the left and $n_i-1$ on the right. By Proposition~\ref{rho} the two inputs surject onto the respective spaces of twisted exterior fields. The product is their exterior pairing, up to a common sign. Hence \eqref{toptensor} is the pullback by surjective maps of the section pairing
+\begin{equation}\label{perfect}
+ H^0(X,\mathcal V\otimes K_X^b)\otimes
+ H^0(X,\mathcal V^\vee\otimes K_X^{b-1})
+              \longrightarrow H^0(X,K_X^{2b-1}),
+                 \qquad\mathcal V=\boxtimes_i\vct_{X_i}.
+\end{equation}
+This is nonzero in large weights by global generation, detecting $r$. Dual matrix ranks and their determinantal ideals are unchanged by the input surjections, since one can choose vector space splittings. It remains to analyze \eqref{perfect}.
+
+\subsection{Minimum rank for a perfect pairing}
+
+The following is a minimum-rank statement for the vector bundle equations studied in the theory of cactus varieties. Gałązka \cite[Theorem 4]{Gal} shows that spans of length-$s$ subschemes have rank at most $ks$ for the rank-$k$ construction. Buczyńska, Buczyński and Farnik \cite[Theorem 1.3]{BBF} give set-theoretic determinantal equations for cactus varieties using suitable line bundle factorizations of sufficiently ample embeddings. For scheme structures on the exact-rank strata for Veronese embeddings see Buczyński and Keneshlou \cite[Theorem 1.1]{BK}. Here we need a prescribed vector bundle pairing, and include a proof for it.
+
+\begin{lemma}\label{minrank}
+Let $X$ be a nonempty smooth projective variety, $L$ ample, $k\ge1$, and $\mathcal E\otimes\mathcal F\to\mathcal B$ a perfect pairing of rank-$k$ bundles into a line bundle. With $(t)$ in this lemma denoting twist by $L^t$, the multiplication on sections
+\[
+  H^0(\mathcal E(t))\otimes H^0(\mathcal F(t))\longrightarrow H^0(\mathcal B(2t))
+\]
+is surjective for $t\gg0$. In the projective space of dual functionals the rank-at-most-$k$ scheme of the resulting bilinear forms is precisely the image of $X$ by $\mathcal B(2t)$, and each point has rank $k$.
+\end{lemma}
+\begin{proof}
+After treating finitely many residues we may assume $L$ very ample, absorbing fixed twists into the three bundles. Surjectivity follows by Serre vanishing, first on $X^2$ for the kernel of restriction to the diagonal with the two exterior bundles, then on $X$ for the kernel of the pairing. Equivalently use the kernel of the single surjection on $X^2$ to the diagonal pushforward of $\mathcal B$.
+
+Suppose a nonzero functional $\lambda$ gives rank at most $k$. Fix $d$ such that $\mathcal E(d)$ is generated by sections $e_1,\ldots,e_M$. Let $S$ be the homogeneous polynomial ring of the embedding by $L$ and set $s=t-d$. Consider
+\[
+ U=\{P\in S_s:\ Pe_i\text{ is in the left kernel of the form for every }i\}.
+\]
+It has codimension at most $kM$. It contains the degree-$s$ equations of $X$. Since the pairings with the $e_i$ give a sheaf surjection $\mathcal F^{\oplus M}\to\mathcal B(d)$, its twist by $t$ is onto on sections for large $t$. Therefore $\lambda$ kills $U H^0(\mathcal B(t+d))$.
+
+Here is the bounded-length consequence we need from Macaulay growth and Gotzmann persistence \cite{Got}. The ideal $(U)$ agrees in degrees at least $s+kM+1$ with the saturated ideal of a finite scheme $Y\subset X$ of length at most $kM$, possibly empty. Indeed, for $s>kM$ the Hilbert function of $S/(U)$ is nonincreasing from degree $s$ on, because the Macaulay successor of an integer at most the degree is that integer. Within $kM+1$ steps the function reaches zero or has an equality. Since the ideal is generated by degree $s$, equality is maximal growth and persists, with the corresponding regularity bound by Gotzmann's theorem. This gives the claimed equality with the saturation and the length bound. Containment in $X$ follows from the equations in degree $s$, which cut out $X$ for large $s$.
+
+Consequently $\lambda$ kills $H^0(\mathcal I_{Y/X}\otimes\mathcal B(2t))$. To see this, fix generators of $\mathcal B(a)$ for a fixed sufficiently large $a$. Express a section vanishing on $Y$ in those generators with coefficients in $H^0(\mathcal I_{Y/X}(2t-a))$. The evaluation kernel is locally free and the required vanishing after tensoring by the ideal is uniform over the Hilbert schemes of bounded length. Lift the coefficients to homogeneous polynomials vanishing on $Y$ by Serre vanishing for the fixed ideal of $X$. Since $2t-a\ge s+kM+1$, they belong to $(U)$, giving the assertion.
+
+The functional thus factors through the restriction to $Y$. Both inputs restrict surjectively there for large $t$, uniformly by the same bounded-length argument. Trivialize the line and choose dual bases of the free bundles over the finite scheme. The resulting rank is $k$ times the rank of the scalar form $(x,y)\mapsto\lambda(xy)$ on $H^0(\OO_Y)$. This scalar form has rank one, so its annihilator ideal has codimension one. Hence $\lambda$ is proportional to a point evaluation. Conversely every point evaluation has rank $k$.
+
+Finally at a point $x$ the tangent equations of the rank bound say that a first-order functional vanishes on the products of both kernels, namely sections of the two bundles vanishing at $x$. This follows by linearizing the minors in bases with an invertible $k$ by $k$ block. These products span
+$H^0(\mathcal I_x^2\otimes\mathcal B(2t))$. Indeed on $X^2$ use the sheaf surjection
+\[
+  (\mathcal I_x\otimes\mathcal E)\boxtimes
+        (\mathcal I_x\otimes\mathcal F)
+                  \longrightarrow\Delta_*(\mathcal I_x^2\otimes\mathcal B).
+\]
+It is onto by local perfection of the pairing and the definition of the product ideal. Its kernel has the needed uniform Serre vanishing since the source and target vary flatly in $x$, using the diagonal ideal and its square on the smooth variety. Thus the projective tangent space has dimension $\dim X$, by separation of first jets. The embedded smooth $X$ lies in the determinantal scheme, which has the same support and tangent dimensions. It is consequently regular and equals $X$ scheme-theoretically.
+\end{proof}
+
+Apply Lemma~\ref{minrank} to \eqref{perfect}, taking $L=K_X$ and $\mathcal B=K_X^{-1}$. This proves Theorem~\ref{prod}. In particular the surface assertion of Theorem~\ref{single} also holds with the determinantal scheme structure.
+
+\paragraph{Scope.}
+The reconstruction uses the indicated products of derived transformations. It does not assert a lifting theorem for arbitrary equivalences of triangulated categories, nor does it settle reconstruction for arbitrary phantoms on arbitrary surfaces of general type. The applications relying on \cite{LZ} take its geometric verifications as hypotheses. The kernel calculations and the minimum-rank argument are written proofs. Finite tests accompanying this draft concern specific linear algebra steps only. This is a research draft with no priority claim.
+
+\begin{thebibliography}{99}
+\bibitem{AOV} D. Abramovich, M. Olsson and A. Vistoli, \emph{Tame stacks in positive characteristic}, Ann. Inst. Fourier \textbf{58} (2008), 1057--1091, Theorem 3.2.
+\bibitem{BFK} P. Belmans, L. Fu and A. Krug, \emph{Hochschild cohomology of Hilbert schemes of points on surfaces}, \href{https://arxiv.org/abs/2309.06244v2}{arXiv:2309.06244v2}.
+\bibitem{BBKS} C. Böhning, H.-C. Graf von Bothmer, L. Katzarkov and P. Sosna, \emph{Determinantal Barlow surfaces and phantom categories}, \href{https://arxiv.org/abs/1210.0343v1}{arXiv:1210.0343v1}.
+\bibitem{BBF} W. Buczyńska, J. Buczyński and Ł. Farnik, \emph{Cactus varieties of sufficiently ample embeddings of projective schemes have determinantal equations}, \href{https://arxiv.org/abs/2412.00709v1}{arXiv:2412.00709v1}.
+\bibitem{BK} J. Buczyński and H. Keneshlou, \emph{Cactus scheme, catalecticant minors, and scheme theoretic equations}, \href{https://arxiv.org/abs/2410.21908v1}{arXiv:2410.21908v1}.
+\bibitem{Gal} M. Gałązka, \emph{Vector bundles give equations of cactus varieties}, \href{https://arxiv.org/abs/1605.08005v1}{arXiv:1605.08005v1}.
+\bibitem{GS} S. Galkin and E. Shinder, \emph{Exceptional collections of line bundles on the Beauville surface}, \href{https://arxiv.org/abs/1210.3339v2}{arXiv:1210.3339v2}.
+\bibitem{GSstack} A. Geraschenko and M. Satriano, \emph{A \textquotedblleft bottom up\textquotedblright\ characterization of smooth Deligne--Mumford stacks}, \href{https://arxiv.org/abs/1503.05478v1}{arXiv:1503.05478v1}.
+\bibitem{GO} S. Gorchinskiy and D. Orlov, \emph{Geometric phantom categories}, \href{https://arxiv.org/abs/1209.6183v3}{arXiv:1209.6183v3}.
+\bibitem{Got} G. Gotzmann, \emph{Eine Bedingung für die Flachheit und das Hilbertpolynom eines graduierten Ringes}, \href{https://doi.org/10.1007/BF01214566}{Math. Z. \textbf{158} (1978), 61--70}.
+
+\bibitem{Kob} S. Kobayashi, \emph{Differential Geometry of Complex Vector Bundles}, Princeton University Press, 1987, Chapters IV--V.
+\bibitem{Kol} J. Kollár, \emph{Rational Curves on Algebraic Varieties}, Springer, 1996.
+\bibitem{Kuz} A. Kuznetsov, \emph{Height of exceptional collections and Hochschild cohomology of quasiphantom categories}, \href{https://arxiv.org/abs/1211.4693v2}{arXiv:1211.4693v2}.
+\bibitem{Lee} K.-S. Lee, \emph{Derived categories of surfaces isogenous to a higher product}, \href{https://arxiv.org/abs/1303.0541v2}{arXiv:1303.0541v2}.
+\bibitem{LZH} X. Lin and S. Zhang, \emph{Serre algebra, matrix factorization and categorical Torelli theorem for hypersurfaces}, \href{https://arxiv.org/abs/2310.09927v2}{arXiv:2310.09927v2}.
+\bibitem{LZF} X. Lin and S. Zhang, \emph{Categorical Torelli theorem for smooth Fano varieties}, \href{https://arxiv.org/abs/2610.25428v1}{arXiv:2610.25428v1}.
+\bibitem{LZ} X. Lin and S. Zhang, \emph{Categorical Torelli theorems for phantom categories on surfaces of general type}, \href{https://arxiv.org/abs/2612.41236v1}{arXiv:2612.41236v1}.
+\bibitem{Beau} W. Nilsson, \emph{Infinitely many inequivalent quasiphantoms on the Beauville surface}, \href{https://github.com/WillyNilsson/ResearchReplay/tree/a81e5f7f73a911b802169945584ccb2beb881948/gln-research/hodge/beauville}{research draft and character checks}, 2026.
+\bibitem{Nir} F. Nironi, \emph{Grothendieck duality for Deligne--Mumford stacks}, \href{https://arxiv.org/abs/0811.1955v2}{arXiv:0811.1955v2}, Theorem 2.22.
+\end{thebibliography}
+\end{document}
