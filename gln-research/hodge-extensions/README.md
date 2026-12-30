@@ -4,6 +4,28 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Three equally spaced characters on cubic covers](spaced.pdf)
+
+[Source](spaced.tex) · [Exact arithmetic](spaced_check.py) · [Output](spaced_checks.txt)
+
+For the curves yᵐ = x(x−1)(x−t), a surface pencil gives a proposed geometric reduction at **arbitrary periods**. It replaces paired two-dimensional factors with lines on yᵐ = x³−1. The proof includes a common orientation calculation that works even for incompatible compact signatures at degrees 7 and 14. Theorem A requires the stated CM input. Theorem B has a direct proof in the three-power tower when each maximal CM factor is just the order-three part. Earlier determinant and Fermat results also cover this application. Theorem C uses a smaller Fermat input for orders 7 and 14.
+
+The [elementary classification](splitset.pdf) identifies all pairs of distinct denominators with the same nonempty split support. Between orders 9 and 18 the scalar signs can be aligned. Between 7 and 14 they cannot. The [source](splitset.tex), [test](splitset_check.py) and [run through 4,096](splitset_checks.txt) accompany the proof.
+
+## [The conductor-seven pencil](seven.pdf)
+
+[Source](seven.tex) · [Flag tables](seven_check.py) · [Output](seven_checks.txt) · [Independent jet calculation](seven_independent.py) · [Output](seven_independent.txt)
+
+The proposed support theorem uses three different cyclic covers of degree fourteen at independently chosen parameters. All 720 possible positions fail the strict inequalities. An independent calculation on the raw jets gives rank 120 of 120 in all six sectors in two test configurations. Omitting the final minus one in the valuation calculation gives ranks 68 or 69 there. These checks do not establish the geometry.
+
+## [Mixed products at independent Mumford periods](mixed.pdf)
+
+[Source](mixed.tex)
+
+Given the two pencil inputs, this draft deduces ordinary rational Hodge on arbitrary mixed products from the two unramified families, including CM members. The generalized assertion on mixed products has additional independence hypotheses. Section 11 gives a consequence for arbitrary products of the cubic-cover Jacobians of orders dividing 14 or 18, with elliptic factors allowed. This route uses neither a general CM theorem nor the degree-42 Fermat result.
+
+**Prior work.** [Santini](https://hexagonmath.org/pdf/2612.11244v1) reports Zheng's earlier self-power result. [The December 21 discussion](https://rstation.ai/r/hodge_conjecture/posts/193) records overlapping claims, also for mixed non-CM products under the stated conditions. The questions for review here are the geometric constructions, their independent-period scope and which additional consequences survive comparison. No priority claim.
+
 ## [Six switches in a ramified deformation](cube.pdf)
 
 [Source](cube.tex) · [Signed matrix check](cube_check.py) · [Output](cube_checks.txt)
