@@ -4,6 +4,18 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [How small must an infinitesimal lift be?](jets.pdf)
+
+[Matrix argument](jets.tex) · [A single curve](curve.pdf) ([source](curve.tex)) · [Quadratic cohomology bound](windows.pdf) ([source](windows.tex)) · [Exact checks](jets_check.py) · [Output](jets_checks.txt)
+
+For a bundle lifting through order N, a proposed estimate forces its reduction to spread if the logarithm of N is sufficiently large relative to its size. The matrix argument uses a rank bound. The cohomology version needs only the sum of dimensions in a fixed list of twists and works also for flat coherent sheaves. The single-curve test records the size in just one restriction. Its sufficient exponent drops from 40 to 12 in fiber dimension four. These yield criteria for the rational Hodge conjecture on abelian varieties and for individual Lefschetz inverses. **The required upper bounds on sizes of representatives remain open.** No exponent is claimed optimal.
+
+## [Lefschetz inverses and formal cycle classes](formal.pdf)
+
+[Source](formal.tex) · [Test program](formal_check.py) · [Exact output](formal_checks.txt) · [Generic sections argument](slices.pdf)
+
+Over a finite field one can try to separate the inherited and moving parts of a section by a polynomial in Frobenius. The proposed special projector lifts compatibly in K-theory after one fixed multiplier. Realizing its numerical class by an actual algebraic family is equivalent to the corresponding Lefschetz inverse. The argument does not identify a compatible sequence of Grothendieck group classes with a compatible sequence of bundles. At a hypothetical first failure it also gives a primitive obstruction and a count on higher powers.
+
 ## [The primitive part of one diagonal](strings.pdf)
 
 [Source](strings.tex) · [Exact tests](strings_check.py) · [Output](strings_checks.txt) · [Earlier inverse-image construction](../hodge/perverse/)
