@@ -30,8 +30,8 @@ When the cohomological degree projectors are algebraic, the Lefschetz standard c
 \key{2. Drop the dimension hypothesis in the degree under test (pp. 4--5).}
 Assuming the draft's high-primitive sign lemma, equality of complementary dimensions of the coefficient-field spans in degrees $j<i$ suffices for strict numerical positivity in codimension $i$. The same condition works for products of different ample line classes. The argument does not assert this weakening for general ample vector bundles.
 
-\key{3. A fixed-dimension target (p. 6).}
-For fixed $i$, it suffices to prove a weak middle sign in dimension $2i$ with the canonical polarization, universally over algebraically closed fields of a given characteristic. There is a geometric reason to take a section through a chosen test cycle.
+\key{3. A fixed-dimension target (pp. 6, 13--14).}
+For fixed $i$, it suffices to prove a weak middle sign in dimension $2i$ with the canonical polarization, universally over algebraically closed fields of a given characteristic. It suffices to test smooth connected subvarieties with ample normal bundle. Pages 11--12 compute the cost of a failed primitive lift.
 
 \key{Limits and the Clay problem (pp. 7--8).}
 An abstract algebra exhibits the exact lifting failure even when ordinary hard Lefschetz and the cohomological signs hold. The rational Hodge conjecture over $\mathbb C$ needs an existence argument. We specify a separate detection test and explain where geometry must enter.
@@ -217,5 +217,143 @@ At least one idempotent has nonzero $\lambda$, a contradiction. This proves the 
 \key{What this changes.} The Weil bounds determine the absolute values in each individual degree. They do not say how a projector commuting only numerically with $L$ distributes its ranks among degrees. For example, a pair of hypothetical dual chains in degrees $(1,3)$ and $(5,7)$ on a fourfold has total mean degree $4$. The first chain alone would give $d_2^2=q^4$ instead of the required $q^8$. This is an abstract grading illustration only. The finite-field question is whether geometry forbids an isolated low block. Testing the whole variety instead would always pass.
 
 \key{Sanity checks.} The accompanying check.py verifies the formal ring, the signs on dual strings and the dimensions of sample correction maps using exact arithmetic. It does not test the existence of these projectors on actual varieties. The finite-field input is the classical purity and integrality theorem of Deligne and the algebraic degree projectors of Katz and Messing. See also \href{https://www.jmilne.org/math/articles/LFF.pdf}{Milne's discussion of the Lefschetz standard conjecture}.
+
+\page{10. Testing pairings of inverse classes}
+Retain the assumptions and notation on p.~4 except for (2). Take $x$ rational algebraic, numerically primitive in codimension $i$, and $b$ rational algebraic in codimension $n-i$. For $1\le t\le i$ put
+\[
+ u_t=(L^{k+2t})^{-1} L^{k+t}x,\qquad
+ d_t(x,b)=\int_X u_t L^t b.
+\]
+These inverses live in cohomology. Neither algebraicity of $u_t$ nor rationality of $d_t$ is automatic. In fact $u_i=0$ by numerical primitivity and the degree map.
+
+\key{Pairing criterion.} The sign is strict for numerically nonzero $x$ if $d_t(x,b)=0$ for every $t$ and every such $b$. It suffices that $(L^{n-2j})^{-1}R^{n-j}$ annihilates $V^{n-j}$ for $0\le j<i$, since $L^{k+t}x\in R^{n-i+t}$. Condition (2) implies this by identifying the two radicals via hard Lefschetz. The annihilator condition allows the inverse to lie outside $V^j$.
+
+\key{Exact formula.} For $l>n$, $e=l+k$, $c=\binom el$, $A=D L^k x$ as on p.~4, write
+\[
+ s_a=(-1)^a\binom{k+a}{a}\frac{\binom{e+a+1}{a}}{\binom la},
+ \qquad
+ \delta_l(x,b)=\sum_{t=1}^i(s_t-s_{t-1})d_t(x,b).
+\]
+Then
+\[
+             c\,q(A,Db)=\int_X xb+\delta_l(x,b).                \tag{5}
+\]
+Thus even $\delta_l(x,b)=0$ for all $b$ at a single $l$ suffices for the sign and strictness. Indeed, taking $b=L^k x$ gives the weak sign by the high-primitive input, and at equality the alternating tensor lemma gives $\int_X xb=0$ for all $b$.
+
+\key{Only the square.} If for one $l$ the number $\delta_l(x,L^k x)$ is rational and
+\[
+                         (-1)^i\delta_l(x,L^k x)\le0 ,
+\]
+then $(-1)^i\int_X x^2L^k\ge0$. This follows directly by subtracting the correction in (5). This argument alone does not give vanishing of the other pairings. But if this scalar condition holds for every numerically primitive rational class on each canonically polarized $2i$-fold in the hypothesis on p.~6, then pp.~6--7 give the full strict numerical conclusion through degree $i$, including the mixed divisor case. The representative and $l$ may depend on the class. These statements use the draft's sign input.
+
+\page{11. Calculation on one Lefschetz string}
+Decompose $x=\sum_{a=0}^i L^a v_a$ in cohomology, with $L^{k+2a+1}v_a=0$ and $v_a$ of codimension $i-a$. Then
+\[
+ L^t u_t=\sum_{a\ge t} L^a v_a .
+\]
+Indeed $L^{k+t}$ kills the terms with $a<t$, and the remaining terms have the indicated preimages. We compute the contribution of $L^a v_a$ to (5).
+
+Set
+\[
+ B_{a,r}=(-1)^{a+r}\binom ar\frac{\binom{k+a+r}{a}}{\binom e{l-r}},
+ \qquad
+ U_a=\sum_{r=0}^a B_{a,r}\,L^{a-r}v_a z^r.
+\]
+We claim $h^e U_a=D L^{k+a}v_a$. Only the coefficients of $z^{l-j}$ for $0\le j\le a$ matter, since higher exponents of $L$ kill $v_a$. The coefficient multiplying $L^{k+a+j}v_a z^{l-j}$ is
+\[
+ \sum_{r=0}^a B_{a,r}\binom e{l-j-r}
+ =
+ \frac{1}{a!}\sum_{r=0}^a(-1)^{a-r}\binom ar
+      \prod_{b=0}^{j-1}(l-r-b)\prod_{b=j+1}^{a}(k+r+b).
+\]
+The right side is the $a$-th forward difference of a polynomial in $r$ with leading term $(-1)^j r^a$, divided by $a!$. Its value is $(-1)^j$, as claimed. All binomial denominators are nonzero since $l>n\ge2i$.
+
+Taking the top power of $z$ in $U_a D b$ gives the multiplier $\sum_r(-1)^r B_{a,r}$ on $\int_X L^a v_a b$. To evaluate it, cancel factorials to obtain
+\[
+ c\sum_{r=0}^a(-1)^r B_{a,r}
+ =
+ \frac{(-1)^a\binom{k+a}{a}}{\binom la}
+ \sum_{r=0}^a\binom{l-r}{a-r}\binom{k+a+r}{r}=s_a .
+\]
+The sum is the coefficient of $T^a$ in
+\[
+ (1+T)^l\left(1-\frac{T}{1+T}\right)^{-(k+a+1)}=(1+T)^{e+a+1}.
+\]
+Summing the contributions and using $s_0=1$ gives (5) by telescoping. This computation takes place over the coefficient field. It supplies no order on that field and gives no geometric reason for the scalar condition on the preceding page.
+
+\key{Betti check.} Over $\mathbb C$, for rational algebraic $x$, all the $v_a$ are rational Hodge classes. The contribution of a nonzero $v_a$ with $a>0$ to $(-1)^i\delta_l(x,L^k x)$ is strictly positive by the classical Hodge--Riemann relations, orthogonality and $(-1)^a(s_a-1)>0$. Thus the scalar condition in this setting forces the chosen representative to be cohomologically primitive.
+
+\page{12. A single inequality for smooth subvarieties}
+Here is a further reduction of pp.~6--7 that uses no sign lemma. On the same canonically polarized $2i$-folds $Y$ write $H=K_Y$. It suffices to prove
+\[
+ (-1)^i\left[\left(\int_Y H^{2i}\right)\left(\int_Z c_i(N_{Z/Y})\right)
+                    -\left(\int_Z H^i\right)^2\right]\ge 0                \tag{6}
+\]
+only for smooth connected $i$-folds $Z\subset Y$ with ample normal bundle and
+$H[Z]\in\Q H^{i+1}$ numerically. One may restrict to the rank loci below. Indeed the proportionality factor is $\int_Z H^i/\int_Y H^{2i}$, and the self-intersection formula identifies (6) with the weak sign for $[Z]$ minus that multiple of $H^i$.
+
+\key{Realizing each direction.} Choose a rational lift $x$ of a numerically primitive middle class. In the rational Chow ring one can arrange an actual bundle $E$ of rank $r>3i$ with
+\[
+                       c(E)=1+C,\qquad C=m x,\quad m\in\mathbb Z_{>0}.
+\]
+To see this also in the borderline degree $2i=\dim Y$, prescribe the positive-degree part of the Chern character to be
+\[
+        \frac{(-1)^{i-1}m x}{(i-1)!}+\frac{m^2 x^2}{2(2i-1)!}.
+\]
+Lift the two coefficients of $m,m^2$ separately by the rational Chern character isomorphism, and take $m$ divisible by both denominators. Adding trivial summands converts this integral virtual class to a bundle as on p.~6. Then $\log c(E)=C-C^2/2$, as required.
+
+Put $h=tH$ for an integer $t\gg0$, $F=E(tH)$ and $p=r-i$. Take $p+1$ general sections of $F$. The locus $Z$ where the map $\mathcal O_Y^{p+1}\to F$ drops rank represents
+\[
+ [Z]=c_i(F)=\binom ri h^i+C .
+\]
+Thus $H[Z]$ has the required proportionality and the corrected class is exactly $m x$. The locus is nonempty by its positive $H^i$-degree. The jet argument on p.~6 applies since the next drop has codimension $2(i+1)>2i$. Along $Z$ the kernel is a line $S$, the cokernel is a rank-$i$ bundle $Q$, and transversality to the rank stratum identifies
+\[
+                          N_{Z/Y}=S^\vee\otimes Q .
+\]
+This bundle is ample since $Q$ is a quotient of $F|_Z$ and $S^\vee$ is globally generated. Connectedness is checked next.
+
+\page{13. What the normal bundle inequalities see}
+On $Y\times\PP^p$ the universal linear combination of the sections vanishes on the graph of the kernel line, isomorphic to $Z$ by the constant rank condition. It is a regular zero scheme of $G=\pr_1^*F\otimes\pr_2^*\mathcal O(1)$. For $1\le a\le r$, Künneth, Serre duality and Serre vanishing for $t\gg0$ give
+\[
+                  H^q(Y\times\PP^p,\wedge^a G^\vee)=0
+                      \qquad(q<2i+p=r+i).
+\]
+Indeed $\mathcal O(-a)$ has cohomology only possibly in degree $p$, and $\wedge^a E^\vee(-atH)$ only in degree $2i$. The Koszul resolution gives $H^0(Z,\mathcal O_Z)$ equal to the ground field since $i\ge1$. Thus $Z$ is connected.
+
+Write $u=c_1(S^\vee)$, the pullback of the projective hyperplane class. Even $u$ is ample here. For fixed $[\lambda]\in\PP^p$ and distinct $y,y'\in Y$, vanishing of the linear combination at both points imposes $2r$ conditions by separation of pairs for $t\gg0$. Since $p+4i<2r$, no such triple occurs for general sections. Thus the proper map to $\PP^p$ is quasi-finite and hence finite.
+
+\key{Loss of information.} Put $V=\int_Y h^{2i}$ and $D_0=\int_Y C^2$. The graph description and $c(E)=1+C$ yield, for $0\le j\le i$,
+\[
+ \int_Z h^{i-j}u^j=\int_Y h^{i-j}c_{i+j}(F)
+           =\binom r{i+j}V ,
+\]
+since every correction integrates to a multiple of $\int_Y h^i C=0$. In particular the entire intersection polynomial in $h,u$ is independent of $D_0$. For $i>1$ this also covers $c_1(N_{Z/Y})=rh+(i-1)u$ and $K_Z$ by adjunction. Log-concavity on these polarizations cannot recover the sign.
+
+In the Chow ring of $Z$ the kernel and cokernel sequence gives
+\[
+ c(N_{Z/Y})=\frac{(1+h+u)^r}{(1+u)^{p+1}}+C|_Z,\qquad
+ \int_Z c_i(N_{Z/Y})=\binom ri^2 V+D_0 .
+\]
+Here the first formula follows by twisting $[Q]=[F|_Z]-(p+1)[\mathcal O_Z]+[S]$ by $S^\vee$, and the second is self-intersection. Thus (6) asks for $(-1)^iD_0\ge0$. Every degree-$i$ Schur number of the normal bundle, divided by $V$, is affine in $D_0/V$. At zero each is strictly positive by \href{https://www.math.stonybrook.edu/robert.lazarsfeld/Reprints/Fulton.Laz.PPAVB.pdf}{Fulton--Lazarsfeld, Theorem I}, applied to the same construction with $E=\mathcal O_Y^r$. There are finitely many at fixed $i,r$. Their positivity therefore tolerates both signs near zero, as do all nonnegative linear combinations. This is a limitation of these inequalities on formal numerical data. It supplies no variety violating (6).
+
+\page{14. A comparison of two node counts}
+The construction in §12 uses a classical smoothing idea of Kleiman, discussed together with nodal sections by \href{https://arxiv.org/pdf/math/0212216}{Thomas, Theorems 4.1--4.2}. We record the comparison made possible by prescribing all the Chern classes of $E$. Use identical $Y,H,i,r,t$ and make the two constructions with $E$ and with the trivial rank-$r$ bundle. Denote the resulting smooth subvarieties by $Z,Z_0$.
+
+For $d$ sufficiently large, let $\nu_d(W)$ count the singular points of a general divisor in $|dH|$ containing $W$, for $W=Z$ or $Z_0$. Then
+\[
+                        \nu_d(Z)-\nu_d(Z_0)=(-1)^i\int_Y C^2 .          \tag{7}
+\]
+In particular the difference is independent of $d$. Proving that the left side is always nonnegative for these data would give the hypothesis of p.~6 in each fixed degree. An absolute lower bound of zero on each count does not prove the comparison.
+
+\key{Local calculation.} For $d\gg0$ the linear system separates first jets off $W$ and maps onto the sections of $N_{W/Y}^\vee(dH)$ by Serre vanishing for the square of the ideal of $W$. This twisted bundle separates first jets on $W$. Thus the general divisor is smooth off $W$ and its singularities on $W$ occur at the transverse zeros of the conormal section. They are ordinary double points even in characteristic two. In local parameters $y_1,\ldots,y_i$ along $W$ and $z_1,\ldots,z_i$ cutting it out, the quadratic term at a zero is
+\[
+                            y^{t} A z+Q(z)
+\]
+with $A$ invertible by transversality. Its projective quadric is smooth since the derivatives in $y$ force $z=0$, then the derivatives in $z$ force $y=0$. Consequently
+\[
+ \nu_d(W)=\int_W c_i(N_{W/Y}^\vee(dH))
+          =\sum_{j=0}^i(-1)^j d^{i-j}\int_W H^{i-j}c_j(N_{W/Y}).
+\]
+For $j<i$ these integrals coincide for $Z,Z_0$ by the formulas in §13. The remaining difference is exactly (7). Nothing here establishes a deformation or an inclusion between the two systems of divisors, so semicontinuity by itself gives no ordering.
 
 \end{document}
