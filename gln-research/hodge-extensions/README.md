@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Rank and central characters on tensor powers](profile.pdf)
+
+[Source](profile.tex) · [Exact multiplicities](profile_check.py) · [Output](profile_checks.txt)
+
+For a graded representation of a compact Lie group with the stated duality, trivial summands and parity, we estimate the largest rank of an equivariant map to the complementary degree of a tensor power. Comparing all irreducibles reduces asymptotically to a weighted lattice sum on the connected center. A Gaussian formula near the middle gives the leading loss down to a single degree step.
+
+With algebraic degree projectors this gives a profile for **numerical** ranks. The transition parameter has rational square and vanishes exactly when the Lefschetz inverses are algebraic. Determining it for an arbitrary variety remains open. The examples test the representation formula, with exact integer multiplicities through 96 powers for the circle and 45 for a finite group.
+
 ## [A half-density criterion for the rational Hodge conjecture on powers](half.pdf)
 
 [Source](half.tex) · [Sign and counting checks](half_check.py) · [Output](half_checks.txt)
