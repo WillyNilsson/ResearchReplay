@@ -1,5 +1,25 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Full range of exponents and a quantitative converse · 30 December 2026
+
+[Read the 28-page manuscript](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Finite checks](check_spectrum.py)
+
+The earlier construction below gave a band of examples near equality. **Theorem 1 now proposes the full range.** Write $r$ for the supremum of the martingale type exponents and $p$ for that of the Markov type exponents. The possible pairs are
+
+$$
+\{(1,1)\}\ \cup\ \{(r,p):1<r\le p\le2\}.
+$$
+
+In particular, there are examples with Markov type two and $r$ as close to one as desired. The draft also gives all allowed choices of whether the two inequalities hold at their suprema. Section 8 identifies the corresponding cotype and Hölder extension thresholds. The exclusion of $r=1<p$ uses [OpenAI's superreflexivity theorem](https://doi.org/10.83295/8u3k-23gp).
+
+**How expensive is a large gap?** Theorem 12 gives a direct quantitative converse at $p=2$. If the Markov type two constant is $M$, then martingale type $1+c/M^2$ holds in the original norm with universal constant. The proof uses a network on a binary tree with conductances between distant levels. The optimal dependence on $M$ is unresolved here.
+
+For review, the main new steps are Lemma 8 on packing chains, Lemma 9 on sampling and Sections 6.1–6.3 on how predictors control a branch chosen after the walk. Theorem 12 in Section 9 can be read independently of that construction. The new manuscript reproduces the relevant earlier proofs with changes and credits the earlier draft. The review reports below refer to that earlier work.
+
+Build with `latexmk -pdf spectrum.tex`. Run `python3 check_spectrum.py` for 40,214 list and horizon pairs and 28 rational network examples. These check combinatorial counts, return identities and the sampled law after dropping both endpoints. They do not prove the uniform estimates. The draft by Willy Nilsson was developed and checked with substantial AI assistance. It has no independent peer review or formal verification. We make no priority claim.
+
+## Earlier manuscript · 29 December 2026
+
 **Proposed answer – yes.** Read [the 28-page manuscript](../../banach-geometry/embeddings/papers/separation.pdf), especially pp. 1–4, 14–16 and 18–22. This written proof has had AI-assisted mathematical checks. There has been no external referee report or end-to-end formal verification. We make no priority claim. [Public version of 29 December 2026](https://github.com/WillyNilsson/ResearchReplay/commit/26930e922814860d5be1d6a94dd6f925f0f4c816).
 
 ## What changes
