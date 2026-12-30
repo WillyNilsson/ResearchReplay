@@ -1,5 +1,15 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Can extension constants recover the space? · 30 December 2026
+
+[Read the 4-page proof](profiles.pdf) · [LaTeX source](profiles.tex)
+
+**Proposed answer – no.** [Chang, Naor and Ren](https://arxiv.org/abs/2410.21931v3) ask immediately after Question 26 whether two Banach spaces with exactly the same class of targets for Lipschitz extension must be bi-Lipschitz equivalent. [Naor](https://arxiv.org/abs/2609.07564v2) records this question on page 1.
+
+The draft constructs a continuum of separable uniformly convex spaces. Every one has **exactly the same extension constants, both incoming and outgoing, against every metric space**. Yet their Lipschitz retractions recover inclusion among arbitrary subsets of a countable set. In particular no two are bi-Lipschitz equivalent. The proof uses stable variables, weak compactness, differentiation and an elementary calculation in the dual. This question is distinct from the classification of targets for Hilbert space in Question 26 itself.
+
+Build with `latexmk -pdf profiles.tex`. Research draft by Willy Nilsson with substantial AI assistance and AI-assisted review. No external peer review, formal verification or priority claim.
+
 ## The spaces with finite Lipschitz self-extension · 30 December 2026
 
 **Which Banach spaces let you extend any Lipschitz map from a finite set into the space to any larger finite set in that space, with uniformly bounded loss?** The proposed answer is precisely the Hilbert spaces up to isomorphism and the $\mathcal L_\infty$-spaces.
