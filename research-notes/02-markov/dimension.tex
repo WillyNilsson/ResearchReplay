@@ -1,0 +1,1339 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Dimension bounds for Markov and martingale type}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+\newcommand{\Rad}{\operatorname{Rad}}
+\newcommand{\pathfam}{\mathcal P}
+\newcommand{\uPW}{\beta^{-,\mathrm{PW}}}
+\newcommand{\uCS}{\beta^{-,\mathrm{cs}}}
+\newcommand{\eu}[1]{\lvert #1\rvert_2}
+\drafttitle{BANACH SPACE GEOMETRY \enspace / \enspace PROBABILITY}
+{Dimension bounds for Markov and martingale type}
+{Among $d$-dimensional spaces with bounded Rademacher type two, the optimal
+polynomial growth exponent of both Markov and martingale type $p$ constants
+is $(1-1/p)/2$ for $1<p\le 2$. At $p=2$ the upper bound is
+$C\sqrt{T_2(X)}\,d^{1/4}$. The exponent $1/4$ also holds for the reverse
+martingale randomization constant on Paley--Walsh martingales.
+For general martingales the optimal polynomial exponent of this constant
+increases to $1/3$. Even on Banach lattices we obtain a lower
+bound $c_s d^{1/3}$ and an upper bound $C_s(d\log(2d))^{1/3}$,
+while under conditional symmetry the optimal lattice growth is
+$\sqrt{\log(2d)}$.
+This answers a question on polylogarithmic dependence on dimension. We obtain the upper bounds by Gaussian entropy in the
+covariance metric of the martingale. For the lower bounds we represent
+the edges of a large graph by Gaussian vectors in polynomial dimension
+and control exceptional paths by a projection estimate. The lattice
+bounds use a different argument based on random subsets.}
+
+\section{Results}
+
+All spaces are real. Use independent uniform signs $\delta_i$ and put
+\[
+  \Rad(x_1,\ldots,x_m)=\Big(\EE_\delta\n{\sum_i\delta_i x_i}^2\Big)^{1/2}.
+\]
+The Rademacher type two constant $T_2(X)$ is the least $T$ for which
+$\Rad(x_1,\ldots,x_m)^2\le T^2\sum_i\n{x_i}^2$ for all finite sequences.
+Write $\mt_p(X)$ for the least $A$ satisfying
+\[
+ \EE\n{\sum_i D_i}^p\le A^p\sum_i\EE\n{D_i}^p
+\]
+for all finite $X$-valued martingale difference sequences. Ball's Markov
+type constant $M_p(X)$ \cite{Ball} is the least $B$ such that
+\begin{equation}\label{MT}
+ \EE\n{f(Z_n)-f(Z_0)}^p\le B^p n\EE\n{f(Z_1)-f(Z_0)}^p
+\end{equation}
+for all finite stationary reversible Markov chains, maps $f$ into $X$
+and integers $n\ge1$.
+
+For $1<s<\infty$ let $\beta_s^-(X)$ be the one-sided UMD constant in
+the direction
+\begin{equation}\label{UMD}
+ \Big(\EE\n{\sum_i D_i}^s\Big)^{1/s}
+ \le \beta_s^-(X)\Big(\EE\EE_\delta\n{\sum_i\delta_i D_i}^s\Big)^{1/s},
+\end{equation}
+with the signs independent of the martingale. Its restrictions to
+conditionally symmetric differences and to Paley--Walsh differences
+are denoted by $\uCS_s(X)$ and $\uPW_s(X)$, respectively. Conditional
+symmetry means that each $D_i$ has a symmetric conditional law given
+the preceding $\sigma$-field. In a Paley--Walsh sequence
+$D_i=\eps_i h_i(\eps_1,\ldots,\eps_{i-1})$ for independent uniform signs
+$\eps_i$.
+
+\begin{thm}\label{main}
+Let $1<p\le 2$ and $1<s<\infty$.
+\begin{enumerate}
+\item Every $d$-dimensional $X$, $d\ge1$, satisfies
+\[
+ M_p(X)\le 3\mt_p(X)\le C_p\big(T_2(X)\sqrt d\big)^{1-1/p},
+ \qquad
+ \uPW_s(X)\le \uCS_s(X)\le C_s\sqrt{T_2(X)}\,d^{1/4}.
+\]
+\item For every $0<\eta<1$ and all sufficiently large $n$, there exists
+a space $X_n$ of dimension $d=\lceil n^{2+\eta}\rceil$ with
+\[
+ T_2(X_n)\le C_\eta,\qquad
+ M_p(X_n)\ge c_\eta n^{1-1/p},\qquad
+ \beta_s^-(X_n)\ge \uPW_s(X_n)\ge c_{\eta,s}\sqrt n .
+\]
+The spaces are independent of $p$ and $s$.
+\end{enumerate}
+\end{thm}
+
+Thus for each loss $\rho>0$ the lower exponents in terms of $d$ can
+be taken as $(1-1/p)/2-\rho$ and $1/4-\rho$, with a type bound
+depending on $\rho$. Padding by a Hilbert summand in the Euclidean
+direct sum gives these statements for all sufficiently large $d$.
+We make no assertion of matching constants at the limiting exponent.
+
+The last inequality answers the question of Marco \cite{MO} about
+polylogarithmic growth of $\beta_s^-$ in the negative, even for
+Paley--Walsh martingales. For Banach lattices the answer depends on
+the filtration. Section~\ref{lattice} rules out a polylogarithmic bound
+in general, and proves one for Paley--Walsh martingales and more
+generally for conditionally symmetric differences. In Theorem \ref{general} we show that the optimal polynomial exponent
+for general differences at bounded type two is $1/3$. The unrestricted
+constant can therefore exceed its conditionally symmetric version
+by a polynomial factor in the dimension.
+For background distinguishing the two directions
+of martingale randomization and the two-sided UMD property, see
+\cite{Neerven,Qiu}.
+
+The graph test below is a weighted version of the path packing norm in
+\cite{Triples}. The full edge space of a regular graph of girth greater
+than $2n$ already has exponential dimension in $n$. We instead test
+scalar path sums obtained by pairing vectors in $\R^d$ with independent
+Gaussian edge labels. A direct union bound for all paths would give
+insufficient control of Rademacher sums. We first remove paths meeting
+a small exceptional set of edges that depends on the covariance of
+the input. The removed tests will be controlled on forests.
+
+
+\section{Upper bounds}
+
+\begin{lem}\label{lem:entropy}
+Let $(D_i)$ be conditionally symmetric, $S=\sum_i D_i$.
+If $\Rad(D_1,\ldots,D_m)\le1$ almost surely, then
+\[
+  \big(\EE\n{S}^2\big)^{1/2}\le C\sqrt{T_2(X)}\,d^{1/4}.
+\]
+\end{lem}
+\begin{proof}
+Fix Euclidean coordinates and put $V=\EE SS^\top$. Martingale orthogonality
+gives
+\[
+  V=\sum_i\EE D_iD_i^\top=\EE YY^\top,\qquad
+  Y=\sum_i\delta_iD_i,\qquad \EE\n{Y}^2\le1 .
+\]
+For a standard Gaussian vector $g$,
+\begin{equation}\label{width}
+ \EE \sup_{\phi\in B_{X^*}}\ip{g}{V^{1/2}\phi}
+   =\EE\n{V^{1/2}g}\le T_2(X).
+\end{equation}
+Indeed, for simple $Y$ taking values $y_j$ with probabilities $p_j$,
+$V^{1/2}g$ has the law of $\sum_j\sqrt{p_j}g_j y_j$. Conditioning on
+the absolute values of the independent standard Gaussians $g_j$ proves
+the squared estimate $T_2(X)^2\EE\n{Y}^2$ for the second moment.
+Approximation in $L_2$ and continuity of the positive square root
+give the general case.
+
+By the Gaussian minoration of Sudakov \cite{LT}, a maximal $u$-separated
+set in $V^{1/2}B_{X^*}$ has cardinality $N$ satisfying
+$\log N\le C T_2(X)^2/u^2$. To recall a proof, the Gaussian process on
+these points dominates independent $N(0,u^2/2)$ variables in squared
+increment distances. This implies domination in expected maximum.
+Indeed for independent centered Gaussian vectors $A,B$ with the
+respective laws, differentiate
+$\EE h(\sqrt t A+\sqrt{1-t}B)$ with
+$h(z)=\lambda^{-1}\log\sum_j e^{\lambda z_j}$.
+Gaussian integration by parts gives
+\[
+ \frac\lambda4\sum_{j,k}
+   \EE [w_j w_k]\big(\EE(A_j-A_k)^2-\EE(B_j-B_k)^2\big)\ge0,
+ \qquad w_j=\partial_jh(\sqrt t A+\sqrt{1-t}B).
+\]
+Let $\lambda\to\infty$. The independent expected maximum is at least
+$c u\sqrt{\log N}$ by the scalar Gaussian tail, for instance by
+bounding the range below by the largest of $\lfloor N/2\rfloor$
+independent absolute pair differences and using symmetry. This proves
+the stated estimate by \eqref{width}.
+
+Let $\phi_1,\ldots,\phi_N$ be preimages in $B_{X^*}$ of these net points.
+For each $\phi\in B_{X^*}$,
+\[
+ \sum_i|\phi(D_i)|^2\le \Rad(D_1,\ldots,D_m)^2\le1.
+\]
+By conditional symmetry and $\cosh v\le e^{v^2/2}$, the exponentials
+\[
+ \exp\Big(\lambda\sum_{i\le j}\phi(D_i)
+                 -\tfrac12\lambda^2\sum_{i\le j}\phi(D_i)^2\Big)
+\]
+form a supermartingale. Thus $\PP(|\phi(S)|>v)\le 2e^{-v^2/2}$,
+and the $L_2$ norm of $\max_{j\le N}|\phi_j(S)|$ is at most
+$C\sqrt{\log(2N)}$.
+
+Almost surely $S$ lies in the range of $V$. With inverse on that
+range and zero on the kernel,
+\[
+ \n{S}\le \max_{j\le N}|\phi_j(S)|+u\eu{V^{-1/2}S},
+ \qquad
+ \EE\eu{V^{-1/2}S}^2=\operatorname{rank} V\le d .
+\]
+The bound $C(1+T_2(X)/u)+u\sqrt d$ follows. Take
+$u=\sqrt{T_2(X)}\,d^{-1/4}$.
+\end{proof}
+
+Set $G=\sqrt{T_2(X)}\,d^{1/4}\ge1$.
+If $\sum_i\n{D_i}^2\le1$ almost surely the same conclusion
+$\n{S}_{L_2(X)}\le CG$ follows. Here \eqref{width} follows by applying
+the Gaussian estimate separately to the array of increments in
+$V=\sum_i\EE D_iD_i^\top$, or equivalently to
+$Y=\sqrt{m}\,D_I$ for an independent uniform index $I$.
+The scalar squared budgets still hold. More generally, if
+$\sum_i\n{D_i}^p\le1$ almost surely then
+\begin{equation}\label{budget}
+ \n{S}_{L_2(X)}\le C G^{2(1-1/p)} .
+\end{equation}
+Indeed split each difference according as $\n{D_i}\le a=G^{-2/p}$ or
+$\n{D_i}>a$, preserving conditional symmetry. The small differences have
+total squared cost at most $a^{2-p}$, while the large differences have
+sum of norms at most $a^{1-p}$. Use $CGa^{1-p/2}+a^{1-p}$.
+
+\begin{lem}\label{goodlambda}
+Write $B(D)$ for $\Rad(D_1,\ldots,D_m)$ or
+$(\sum_i\n{D_i}^p)^{1/p}$. Suppose $\n{\sum_i D_i}_{L_2(X)}\le H$
+for conditionally symmetric sequences with $B(D)\le1$ almost surely,
+where $H\ge1$. Then for $1<s<\infty$ and all conditionally symmetric
+sequences,
+\[
+ \Big\|\max_{j\le m}\Big\|\sum_{i\le j}D_i\Big\|\Big\|_{L_s}
+ \le C_s H \n{B(D)}_{L_s}.
+\]
+\end{lem}
+\begin{proof}
+Let $W$ denote the random maximum and $\tau$ the first crossing of $t$.
+For $0<\alpha\le1/2$ retain only differences after $\tau$ for which
+the budget of the whole prefix through the current index is at most
+$\alpha t$. Both budgets are nondecreasing under inclusion of indices,
+even in each entry, and dominate the largest individual norm.
+The retained sequence therefore has budget at most $\alpha t$ and
+is still conditionally symmetric, also under conditioning on
+$\{\tau<m\}$. For the latter assertion, on the event that the $i$th
+difference may be retained, $\tau<i$ already guarantees $\tau<m$.
+
+On $\{W>2t,\ B(D)\le\alpha t\}$ the overshoot at $\tau$ is at most
+$\alpha t$. Hence $\tau<m$ and the retained differences have maximal
+partial sum norm exceeding $t/2$. Apply the assumed estimate and
+Doob's $L_2$ inequality conditionally to obtain
+\[
+ \PP(W>2t)\le\PP(B(D)>\alpha t)+16 H^2\alpha^2\PP(W>t).
+\]
+Integrating against $s t^{s-1}\dd t$ and taking
+$\alpha=c_s/H$ with $16c_s^2<2^{-s-1}$ gives the result. For finite
+sequences finiteness of the right side in the conclusion already
+implies $W\in L_s$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{main}(i)]
+For reverse randomization apply Lemmas \ref{lem:entropy}
+and \ref{goodlambda} and use Kahane's moment comparison \cite{LT}
+pointwise in the independent signs.
+For martingale type apply \eqref{budget} and Lemma \ref{goodlambda}
+with $s=p$. To remove conditional symmetry, draw copies $D_i'$ from
+the conditional laws of $D_i$ given the original past, with auxiliary
+randomness independent over $i$ and of the original sequence.
+The differences $D_i-D_i'$ are conditionally symmetric for the
+filtration revealing the original filtration and the corresponding
+auxiliary randomness at each step. Conditional on the original outcome
+each copy has mean zero. Thus Jensen's inequality controls the original
+sum by the new sum in $L_p$, and the $p$th root of the total cost
+increases by at most two. This construction may be carried out using
+the natural filtration of the differences and sampling kernels on
+finite-dimensional Euclidean spaces.
+
+Finally write $b=Pf-f$ for the transition matrix $P$ in \eqref{MT}.
+Subtract the reversed martingale sum from the forward one, using
+increments $f(Z_i)-f(Z_{i-1})-b(Z_{i-1})$ in the forward direction
+and the analogous increments with the endpoints exchanged in reverse.
+The difference is
+$2(f(Z_n)-f(Z_0))+b(Z_n)-b(Z_0)$. Each martingale increment has
+$L_p$ norm at most twice that of $f(Z_1)-f(Z_0)$ by Jensen's inequality,
+stationarity and reversibility. Each boundary term costs at most one
+such norm. Thus $M_p(X)\le 2\mt_p(X)+1\le 3\mt_p(X)$.
+\end{proof}
+
+\section{Path packings}
+
+Orient the edges of a finite graph arbitrarily. For a real array $z$
+on its edges and an oriented simple path $P$, let $z(P)$ be the sum
+along $P$ with a minus sign on edges traversed against their orientation.
+Fix a positive integer $n$. Define
+\begin{align}
+ W_k(z)^2&=\max_{\mathcal Q}\sum_{P\in\mathcal Q}|z(P)|^2,
+ \label{defW}\\
+ Z_{\theta,K}(z)^2&=\sum_{1\le k\le K} k^{-\theta}W_k(z)^2,
+ \qquad Z_\theta=Z_{\theta,\infty},\qquad 0<\theta<1.
+ \label{defZ}
+\end{align}
+Here $\mathcal Q$ ranges over families of at most $k$ pairwise
+edge-disjoint paths of lengths between one and $n$. In packing norms
+and their estimates sums over $k,m$ are dyadic, starting at one.
+All of these expressions with square roots are norms by Minkowski's
+inequality, and the full series converges since $W_k$ stabilizes.
+
+\begin{lem}\label{forest}
+On finite forests $T_2(Z_\theta)\le C_\theta$ independently of $n$.
+\end{lem}
+\begin{proof}
+We include the argument of \cite{Triples} for general $\theta$.
+First allow paths of arbitrary length. Root the components and put
+$S=\sum_i\delta_i z_i$ for scalar edge arrays $z_i$. Set
+\[
+  F(v)=(z_i([o,v]))_i,\qquad d(v,w)=\eu{F(v)-F(w)}
+\]
+within each component with root $o$. Let
+\[
+ D_m^2=\max_{|\mathcal Q|\le m}\sum_{[v,w]\in\mathcal Q}d(v,w)^2
+ \le\sum_i W_m(z_i)^2,\qquad h_m=D_m/\sqrt m,
+\]
+again using edge-disjoint paths.
+
+For each $m$ form a set of cuts by processing vertices upwards from
+the leaves. At $v$ inspect the connected piece still attached below
+each child $w$. If this piece contains $t$ with $d(v,t)>h_m$, cut
+$[v,w]$ and record $[v,t]$. Otherwise retain the edge. All vertices
+still attached below $v$ are then within $h_m$ of $v$, so each
+resulting piece has diameter at most $2h_m$. Recorded paths are
+edge-disjoint since each is removed with its cut from all subsequent
+processing. There are fewer than $m$ cuts by the definition of $D_m$.
+Use at level $m$ all cuts from levels through $m$, giving nested
+partitions with fewer than $2m$ cut edges in all and no cuts at level
+one.
+
+Write $F_m(v)$ for the value of $F$ at a chosen representative of
+the piece containing $v$. Then $F_m(v)\to F(v)$ as $D_m$ is eventually
+constant. For $m\ge2$ write $G_m=F_m-F_{m/2}$, so
+$\eu{G_m(v)}\le 2 h_{m/2}$. The term $F_1$ is constant on components.
+Hence on any path $[v,w]$,
+\[
+ S([v,w])=\sum_{m\ge2}\ip{\delta}{G_m(w)-G_m(v)} .
+\]
+
+At level $m$ list the two scalar variables $\ip{\delta}{G_m(t)}$
+at the endpoints $t$ of every cut edge. There are fewer than $4m$
+entries and their $L_a$ norms are at most $C_a h_{m/2}$ by the scalar
+Khintchine inequality. On a path without a cut the level contribution
+is zero. Otherwise the two endpoint values are listed at the first
+and last cut of the path, on the sides facing the corresponding
+endpoints, since $G_m$ is constant on each piece. A packing of at most
+$k$ paths uses at most $2k$ distinct list entries, indexed by edge
+and side. Thus the square $U_{k,m}^2$ of the largest $\ell_2$ norm of
+the level contributions over such packings is bounded by twice the sum
+of the largest $2k$ squares or twice the whole sum. For $a>2/(1-\theta)$,
+H\"older's and Jensen's inequalities give
+\[
+ \n{U_{k,m}}_{L_2}\le
+ C_a\min\{\sqrt m,k^{1/2-1/a}m^{1/a}\}\,h_{m/2}.
+\]
+This holds also for packings chosen after observing the signs.
+Minkowski's inequality now yields
+\[
+ k^{-\theta/2}\n{W_k(S)}_{L_2}
+ \le C_a\sum_{m\ge2}\min\{(m/k)^{\theta/2},
+     (k/m)^{(1-\theta)/2-1/a}\}(m/2)^{-\theta/2}D_{m/2}.
+\]
+The kernel is summable in the dyadic indices. Taking the $\ell_2$
+norm in $k$ gives
+$\EE Z_\theta(S)^2\le C_\theta\sum_i Z_\theta(z_i)^2$.
+
+To restore the length restriction give each edge the depth of its
+shallower endpoint. In each interval of depths $[jn,(j+1)n)$ group
+each edge at depth $jn$ with its descendants in that interval.
+Regard the resulting trees as disjoint, duplicating common vertices.
+Any original path of length at most $n$ splits at its highest vertex
+and the interval boundaries into at most four paths in these trees.
+Conversely each path in one of the trees splits into at most two
+paths of length at most $n$. Both splittings preserve edge-disjointness,
+so the unrestricted tests $W_k'$ on this new forest satisfy
+$W_k\le 2 W'_{4k}$ and $W'_k\le\sqrt2 W_{2k}$. Shifting the dyadic
+index proves comparability of the two norms.
+\end{proof}
+
+
+\begin{lem}\label{small}
+Suppose $n\ge2$ and $H$ is a graph with at most $n^{12}$ edges and
+girth greater than $5R+2$, where $R=\lceil 1000 n\log n\rceil$.
+Then $T_2(Z_\theta)\le C_\theta$ on $H$.
+\end{lem}
+\begin{proof}
+Delete isolated vertices. Choose a uniform real radius $r\in[R,2R]$
+and an independent uniformly random order on the vertices.
+Assign each vertex to the first center in that order within distance
+$r$, using graph distance in $H$. Keep only edges inside clusters.
+The resulting subgraph $H'$ is a forest, since a radius $2R$ ball
+has no cycle by the girth bound and a breadth-first spanning tree.
+
+For each $v$, the radius $n$ ball around $v$ is contained in one cluster
+if the first center in $B(v,r+n)$ lies in $B(v,r-n)$.
+The failure probability is bounded by
+\[
+ \frac1R\int_R^{2R}\log\frac{|B(v,r+n)|}{|B(v,r-n)|}\dd r
+ \le \frac{2n}{R}\log(2n^{12})\le\tfrac12.
+\]
+Use $1-x\le-\log x$ and cancellation on the overlapping intervals of
+integration. Thus each eligible path survives with probability at
+least half. Apply this to a maximizing packing in \eqref{defW} to see
+$W_k(z)^2\le2\EE W_k(z|_{H'})^2$, where restriction means using only
+paths in $H'$. The reverse comparison without the factor two holds
+pointwise by inclusion of path families. Sum over $k$ and apply
+Lemma \ref{forest} to the random forest to conclude.
+\end{proof}
+
+\section{Random edge labels}
+
+Fix $0<\eta<1$, $d=\lceil n^{2+\eta}\rceil$ and take $n$ sufficiently
+large depending on $\eta$. We use a finite simple four-regular graph
+$G$ of girth greater than $5R+2$ with at most $\exp(Cn\log n)$ edges.
+For completeness, take the Cayley graph generated by
+\[
+   U=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+   V=\begin{pmatrix}1&0\\2&1\end{pmatrix}
+\]
+and their inverses in the group they generate modulo the integer
+$3^{5R+4}+2$. Over the integers these matrices generate a free group.
+Indeed nonzero powers of $U$ send the cone $|y|>|x|$ strictly into
+a proper subset of $|x|>|y|$, and nonzero powers of $V$ do the reverse
+with these cones. A reduced alternating product of powers sends the
+initial cone appropriate to its last letter into the other cone or
+a proper subset of the initial cone, so is nonidentity. Entries of
+a word of length $j$ have absolute values at most $3^j$ by the maximum
+row-sum norm. Hence no nontrivial reduced word of length at most
+$5R+2$ becomes the identity on reduction, and the size bound follows
+by counting matrices.
+
+Let $\pathfam$ consist of all oriented simple paths in $G$ of lengths
+one to $n$. Choose an orientation of every edge, and put
+\[
+ L=\lceil100+\log(|\pathfam|nd)\rceil\le Cn\log n,\qquad
+ M=\lceil d\log n\rceil .
+\]
+For vectors $a_e\in\R^d$ on the edges, let $a_P$ denote their sum
+with the same orientation convention as for scalar arrays.
+
+\begin{lem}\label{random}
+There is a choice of vectors satisfying the following properties.
+\begin{enumerate}
+\item $\tfrac12|P|\le\eu{a_P}^2\le2|P|$ for every $P\in\pathfam$,
+where $|P|$ denotes length.
+\item If $e\notin P$, then
+$|\ip{a_e}{a_P}|\le C\sqrt{nL/d}$.
+\item For every $1\le r\le d$ and every $r$-dimensional subspace
+$F\subset\R^d$, any family of pairwise edge-disjoint paths satisfying
+\[
+  \eu{\operatorname{proj}_F a_P}^2>C\, n(r+L)/d
+\]
+has cardinality less than $M$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Take independent $N(0,d^{-1}I_d)$ labels. Then $a_P$ has covariance
+$(|P|/d)I_d$. The first failure probability is at most
+$2|\pathfam| e^{-cd}=o(1)$ by the chi-square tail
+(from $\EE e^{t\chi_j^2}=(1-2t)^{-j/2}$).
+Conditioning on $a_e$ with $\eu{a_e}^2\le2$ gives the second property
+simultaneously with probability tending to one by the scalar Gaussian
+tail and $|E(G)|\le |\pathfam|$.
+
+For each $r$ choose an $n^{-3}$-net of orthonormal $r$-frames in
+operator norm as maps $\R^r\to\R^d$, of cardinality at most
+$(1+2n^3)^{dr}$ by volume comparison. For a fixed net frame the
+squared projection of $a_P$ has law $|P|\chi_r^2/d$. Its probability
+of exceeding $C_0 n(r+L)/d$ is at most $e^{-20(r+L)}$ for an absolute
+$C_0$ sufficiently large. These events are independent for
+edge-disjoint paths. The probability of any violating family of
+size $M$ for a net frame is bounded, after summing also in $r$, by
+\[
+ \sum_{r=1}^d (1+2n^3)^{dr}|\pathfam|^M e^{-20 M(r+L)}=o(1).
+\]
+On the first event, changing a frame by $n^{-3}$ in operator norm
+changes the norm of the coordinates of $a_P$ in the frame by at most
+$n^{-3}\sqrt{2n}$. This is absorbed by enlarging the constant in
+the third property. The three properties therefore coexist.
+\end{proof}
+
+Fix such labels. Define a linear map $A$ by $(Ax)(e)=\ip{a_e}{x}$.
+Use parameters
+\[
+  K=2^{\lceil 12\log_2 n\rceil},\qquad \theta=1-\eta/32,\qquad
+  \gamma^2=nL/d .
+\]
+In particular $\gamma=o(1)$ and
+\begin{equation}\label{smallness}
+ K^{1-\theta}\gamma^2
+  \le C n^{12\eta/32-\eta}\log n\le C .
+\end{equation}
+The desired space is $X_n=(\R^d,J)$ with
+\begin{equation}\label{normJ}
+ J(x)^2=\eu{x}^2+Z_{\theta,K}(Ax)^2 .
+\end{equation}
+If $e\in P$, split off $e$ and apply Lemma \ref{random}(ii) to the
+at most two remaining subpaths to obtain $|\ip{a_e}{a_P}|\le C$.
+In a packing at most one path contains $e$, so
+$W_k(Aa_e)^2\le C(1+k\gamma^2)$. Sum the geometric series and use
+\eqref{smallness}. On the other hand $W_1(Aa_P)\ge\eu{a_P}^2$.
+We have proved
+\begin{equation}\label{label}
+  J(a_e)\le C_\eta,\qquad J(a_P)\ge |P|/2 .
+\end{equation}
+
+
+\section{Type two in polynomial dimension}
+
+\begin{prop}\label{mainlower}
+$T_2(X_n)\le C_\eta$.
+\end{prop}
+\begin{proof}
+Normalize $\sum_i J(x_i)^2\le1$ and put $S=\sum_i\delta_i x_i$,
+$\Sigma=\sum_i x_i x_i^\top$. Then $\EE\eu S^2=\operatorname{tr}\Sigma
+\le1$. In a fixed orthonormal eigenbasis write the eigenvalues as
+$\lambda_1\ge\cdots\ge\lambda_d$. Write $F_r$ for the span of the
+first $r$ basis vectors. Use the list of dimensions
+\[
+  r_0=L,\qquad r_{j+1}=\min(2r_j,d),
+\]
+ending at $d$ (for large $n$, $L<d$). For each $r_j$ choose a maximal
+edge-disjoint family of paths violating the projection bound in
+Lemma \ref{random}(iii) for $F_{r_j}$. Let $B$ be the union of the
+edges of all chosen paths. Thus
+\begin{equation}\label{active}
+ |B|\le C n M \log d\le n^5 .
+\end{equation}
+
+Call a path inactive if it avoids $B$ and put
+$H_0=\max_{P\text{ inactive}}|\ip{a_P}{S}|$, with empty maximum zero.
+We claim
+\begin{equation}\label{inactive}
+ \EE H_0^2\le C \gamma^2 .
+\end{equation}
+By maximality each inactive path satisfies all the projection bounds.
+In the top $L$ coordinates $\eu{\operatorname{proj}_{F_L}a_P}^2\le
+C\gamma^2$, so the contribution to $H_0$ has second moment at most
+$C\gamma^2$ by Cauchy--Schwarz and $\EE\eu S^2\le1$. For the remaining
+coordinates $a'_P=\operatorname{proj}_{F_L^\perp}a_P$, each scalar
+Rademacher sum has variance
+\[
+ \EE|\ip{a'_P}{S}|^2
+  \le \sum_{j:\ r_j<d}\lambda_{r_j+1}
+       \eu{\operatorname{proj}_{F_{r_{j+1}}}a_P}^2
+  \le \frac{Cn}{d}\sum_{j:\ r_j<d}r_j\lambda_{r_j+1}
+  \le \frac{C'n}{d}.
+\]
+The last sum is bounded by twice the trace, using the disjoint
+preceding blocks of indices $(r_j/2,r_j]$.
+The subgaussian tail for a scalar Rademacher sum and
+$|\pathfam|\le e^L$ bound the second moment of the maximum of these
+absolute values by $CnL/d$. This proves \eqref{inactive}.
+
+For each path meeting $B$, trim it from its first edge in $B$ to its
+last edge in $B$, keeping both of these edges. Every trimmed path
+is contained in one fixed graph $H$. Indeed any simple path of length
+at most $n$ is the unique shortest path between its endpoints by the
+girth condition. Form $H$ by taking the union of the shortest paths
+of length at most $n$ between endpoints of edges of $B$. By
+\eqref{active} it has at most $4n|B|^2\le n^{12}$ edges.
+The discarded initial and final paths are inactive. The trimmed
+paths of any packing are edge-disjoint, so
+\[
+ W_k(AS)^2\le 3 W_k\big((AS)|_H\big)^2+6kH_0^2 ,
+\]
+where the tests on the right use only paths in $H$. This also accounts
+for entirely inactive paths. Weighting, summing and taking expectations
+gives
+\[
+ \EE Z_{\theta,K}(AS)^2
+ \le 3\EE Z_\theta\big((AS)|_H\big)^2+
+         C_\theta K^{1-\theta}\gamma^2 .
+\]
+By Lemma \ref{small} the first expectation on the right is bounded by
+$C_\theta\sum_i Z_\theta((Ax_i)|_H)^2$. Since $H$ has at most $K$
+edges, the tests on $H$ stabilize at $K$ and the remaining geometric
+tail is bounded by $C_\theta$ times the last weighted term. Restriction
+to $H$ can only decrease each test. Thus
+\[
+  \sum_i Z_\theta((Ax_i)|_H)^2
+    \le C_\theta\sum_i Z_{\theta,K}(Ax_i)^2\le C_\theta.
+\]
+Together with \eqref{smallness} this proves the proposition.
+\end{proof}
+
+\section{Two lower bounds from the same labels}
+
+\begin{proof}[Proof of Theorem \ref{main}(ii)]
+The type estimate is Proposition \ref{mainlower}.
+For Markov type we use the box construction of
+\cite[Lemma 2.3]{OpenAI}. Assign odd vector labels to directed edges
+of a finite stationary reversible chain, opposite on reversal.
+Then \eqref{MT} holds with displacement replaced by the sum of labels
+and one-step distance by the norm of the first label. Indeed, attach
+an integer counter to every unoriented edge, incremented in one
+direction and decremented in the other. Confine the counters to a box
+$[-b,b]^{|E|}\cap\Z^{|E|}$ by holding the full state when a proposed
+move leaves the box. The product of the original stationary law and
+uniform box measure is reversible. Use as $f$ the sum of the counters
+times their labels. At fixed $n$, the fraction starting within $n$
+of a face tends to zero as $b\to\infty$. The displacement is bounded
+by $n$ times the largest label norm. This gives the asserted inequality
+in the limit.
+
+Use stationary simple random walk on $G$ with the labels $a_e$.
+Up to time $n$ the walk from its starting point lies in a tree ball.
+The expected increase per step in distance from the starting point
+is at least $1/2$ by degree four. Backtracking cancels in the sum of
+the labels, so the sum equals the label of the reduced path, with
+zero on the empty path. By \eqref{label} its expected norm is at least
+$n/4$ and the one-step norm is at most $C_\eta$. The odd-label
+inequality and Jensen's inequality give $M_p(X_n)\ge c_\eta n^{1-1/p}$.
+
+For Paley--Walsh martingales take a rooted binary subtree of depth $n$
+in $G$. At each vertex choose downward labels $u_+,u_-$ on its two
+child edges, taking the orientation signs into account. At step $j$
+move to the child indexed by $\eps_j$ and set
+\[
+  D_j=\eps_j(u_+-u_-)
+\]
+using the two labels at the current vertex. Then $\sum_j D_j$ is
+$a_P$ for the chosen path minus the sum of the labels on the unchosen
+sibling edges. None of those edges belongs to $P$. Consequently,
+on every outcome, by the $W_1$ term and Lemma \ref{random},
+\[
+  J\Big(\sum_jD_j\Big)\ge
+    \Big|\Big\langle a_P,\sum_j D_j\Big\rangle\Big|
+   \ge n/2-Cn\gamma\ge n/4 .
+\]
+In contrast, fixing the path and using Proposition \ref{mainlower},
+\eqref{label} and Kahane's moment comparison gives
+\[
+ \Big(\EE_\delta J\Big(\sum_j\delta_j D_j\Big)^s\Big)^{1/s}
+ \le C_s T_2(X_n)\Big(\sum_j J(D_j)^2\Big)^{1/2}
+ \le C_{s,\eta}\sqrt n .
+\]
+Now use \eqref{UMD}.
+\end{proof}
+
+\section{Reverse randomization without conditional symmetry}
+\label{asymmetric}
+
+The exponent changes when general martingale differences are allowed.
+Recall that $\beta_s^-$ denotes the constant in \eqref{UMD}.
+
+\begin{thm}\label{general}
+Let $1<s<\infty$.
+\begin{enumerate}
+\item Every $d$-dimensional real Banach space $X$, $d\ge1$, satisfies
+\[
+  \beta_s^-(X)\le C_s\big(T_2(X)\sqrt d\big)^{2/3}.
+\]
+\item For every $0<\eta<1$ and all sufficiently large $n$ there is a
+space $Y_n$ of dimension $d=\lceil n^{3+\eta}\rceil$ with
+\[
+  T_2(Y_n)\le C_\eta,\qquad
+  \beta_s^-(Y_n)\ge c_{\eta,s} n^{1-\eta/64}.
+\]
+\item Without imposing a type bound there are $d$-dimensional spaces
+with $\beta_s^-\ge c_s d^{1/3}$.
+\end{enumerate}
+\end{thm}
+
+Thus the optimal polynomial exponent at bounded type two is $1/3$ for
+general differences, compared with $1/4$ under conditional symmetry.
+In particular $\beta_s^-/\uCS_s$ can grow as
+$d^{1/12-\rho}$ for every $\rho>0$, even with a uniform type two bound
+depending on $\rho$. This compares finite-dimensional constants. It
+does not by itself separate the corresponding qualitative properties.
+
+\subsection{The upper bound}
+
+Suppose first that $\Rad(D_1,\ldots,D_m)\le1$ almost surely. We still
+have \eqref{width} and the scalar squared budgets from Lemma
+\ref{lem:entropy}. For $|z|\le1/2$, $\exp(z-z^2)\le1+z$ by the scalar
+logarithm inequality. Thus for $|\lambda|\le1/2$ and $\phi\in B_{X^*}$,
+\[
+ \exp\Big(\lambda\sum_{i\le j}\phi(D_i)
+                 -\lambda^2\sum_{i\le j}\phi(D_i)^2\Big)
+\]
+is a supermartingale, with no symmetry assumption. Indeed each
+$|\phi(D_i)|\le1$. Taking $\lambda=\pm1/2$ bounds the tails at $v$
+by $2\exp(1/4-v/2)$. The $L_2$ norm of the net maximum in Lemma
+\ref{lem:entropy} is therefore at most $C\log(2N)$. Using the same
+covariance net and the same residual estimate gives
+\[
+ \Big\|\sum_iD_i\Big\|_{L_2(X)}
+ \le C\big(1+T_2(X)^2/u^2+u\sqrt d\big)
+ \le C'\big(T_2(X)\sqrt d\big)^{2/3}
+\]
+by taking $u=(T_2(X)^2/\sqrt d)^{1/3}$.
+
+We give the stopping argument for removing this budget, as deleting
+an oversized difference can now introduce a drift.
+
+\begin{lem}\label{nonsymmetric}
+Suppose $\|\sum_iD_i\|_{L_2(X)}\le H$ for all finite martingale
+difference sequences with $\Rad(D_1,\ldots,D_m)\le1$ almost surely,
+where $H\ge1$. Then $\beta_s^-(X)\le C_s H$ for $1<s<\infty$.
+\end{lem}
+\begin{proof}
+Put $R_j=\Rad(D_1,\ldots,D_j)$, $R=R_m$,
+$S_j=\sum_{i\le j}D_i$, $W=\max_j\n{S_j}$.
+Fix $t>0$, $0<\alpha\le1/4$ and put $a=\alpha t$.
+Let $\tau$ be the first index with $\n{S_\tau}>t$ and $\sigma$ the
+first with $R_\sigma>a$, with missing times infinite. Write
+$\EE_{i-1}$ for conditional expectation given the past and set
+\[
+  c_i=\one_{\{\tau<i\}}\EE_{i-1}[\one_{\{\sigma=i\}}D_i],
+  \qquad
+  B_j=\sum_{i\le j}\n{c_i}.
+\]
+Then $B_j$ is known just before step $j$ and
+$\EE B_m\le\EE [R\one_{\{R>a\}}]$, since only one crossing can occur.
+The sequence
+\[
+ H_i=\one_{\{B_i\le a\}}
+      \big(\one_{\{\tau<i<\sigma\}}D_i+c_i\big)
+\]
+is a martingale difference sequence. To see the cancellation use
+the predictable event $\{\tau<i,\ \sigma\ge i\}$ and subtract its
+subevent $\{\tau<i,\ \sigma=i\}$. By contraction of the Rademacher
+norm under deletion of entries, and the triangle inequality for the
+compensators, $\Rad(H_1,\ldots,H_m)\le 2a$ pathwise. These differences
+still have conditional mean zero under conditioning on $\{\tau<m\}$
+when this event has positive probability, since they vanish outside
+$\{\tau<i\}$.
+
+On $\{W>2t,\ R\le a,\ B_m\le a\}$, the overshoot at $\tau$ is at
+most $a$. Hence $\tau<m$ and the maximal partial sum norm of the
+$H_i$ exceeds $t-2a\ge t/2$. Apply Doob's inequality and the assumed
+budget estimate under the stated conditioning. We obtain
+\[
+ \PP(W>2t)\le\PP(R>a)+a^{-1}\EE[R\one_{\{R>a\}}]
+             +64 H^2\alpha^2\PP(W>t).
+\]
+Integrating against $s t^{s-1}\dd t$, the middle term contributes
+$s\alpha^{-s}\EE R^s/(s-1)$. Choose $\alpha=c_s/H$ sufficiently small
+to absorb the last term. The moments are finite whenever $R\in L_s$,
+as the sequences are finite and $R$ dominates each individual norm.
+Kahane's moment comparison in the auxiliary signs proves the lemma.
+\end{proof}
+This proves Theorem \ref{general}(i).
+
+\subsection{A binary tree with asymmetric trials}
+
+Let $0\le\eta<1$, $d=\lceil n^{3+\eta}\rceil$ and take a complete
+rooted binary tree of depth $n$. Orient its edges away from the root,
+calling one of the two edges out of each nonterminal vertex $v$ the
+success edge $e_v$. Assign independent $N(0,d^{-1}I_d)$ labels $a_e$
+to all edges, writing $(Ax)(e)=\ip{a_e}{x}$ as before. In the formal
+Euclidean space of edge coefficients write $\mathbf e$ for the
+vector of an edge $e$. For a root-to-leaf path $P$ let $\mathcal I(P)$
+be its nonterminal vertices and put
+\[
+ u(P,c)=\sum_{v\in\mathcal I(P)} c_v\mathbf e_v,
+ \qquad
+ x(P,c)=\sum_{v\in\mathcal I(P)} c_v a_{e_v},
+ \qquad |c_v|\le2,
+\]
+where $\mathbf e_v$ denotes the coordinate of the success edge $e_v$
+regardless of which child $P$ takes. The path tests in \eqref{defW}
+are still all simple oriented paths of lengths one to $n$ in this tree.
+
+With probability tending to one the following bounds hold
+simultaneously for all $P,c$ and all test paths $Q$:
+\begin{equation}\label{allnoise}
+ \eu{x(P,c)}\le C\sqrt n,\qquad
+ \big|\ip{a_Q}{x(P,c)}-u(P,c)(Q)\big|\le C n^{-\eta/2}.
+\end{equation}
+Indeed, by convexity it suffices to take every $c_v=\pm 2$, giving
+at most $\exp(C_0n)$ triples $P,c,Q$. The random linear map from
+edge coordinates to their labels sends each fixed vector $z$ to a
+vector with squared norm distributed as $\eu z^2\chi_d^2/d$.
+Apply the chi-square tail to the sums and differences of the two
+unit vectors obtained by normalizing $u(P,c)$ and the signed indicator
+of $Q$, as well as to the first unit vector itself. A relative error
+$C_1\sqrt{n/d}$ suffices simultaneously with probability tending to
+one, by the union bound with $C_1$ sufficiently large. Polarization and
+the lengths $2\sqrt n$ and $\sqrt{|Q|}$ give the second assertion.
+In particular the bound controls aggregate errors over a whole
+history, without requiring each individual inner product error to
+be $O(1/n)$.
+
+
+For $\eta>0$ use $\theta=1-\eta/32$, $K=2^{\lceil 12\log_2 n\rceil}$
+and give $Y_n=\R^d$ the norm
+\begin{equation}\label{asymnorm}
+ \n{x}_{Y_n}^2=n^{-1}\eu{x}^2+Z_{\theta,K}(Ax)^2 .
+\end{equation}
+For $\eta=0$ replace $Z_{\theta,K}$ by $W_1$ in \eqref{asymnorm}.
+We impose no type bound in this last case.
+
+\begin{lem}\label{asymtype}
+For $0<\eta<1$, the labels in \eqref{allnoise} may be chosen so that
+$T_2(Y_n)\le C_\eta$.
+\end{lem}
+\begin{proof}
+We detail the changes in Proposition \ref{mainlower}, in view of the
+coefficient $n^{-1}$ in \eqref{asymnorm}. Lemma \ref{random} applies
+verbatim to this tree and dimension, with $L\le Cn$ and
+$M=\lceil d\log n\rceil$. Its failure probability tends to zero, so
+choose simultaneous labels. When $\sum_i\n{x_i}_{Y_n}^2\le1$,
+$\operatorname{tr}\Sigma\le n$ using the notation of Proposition
+\ref{mainlower}. The exceptional edge bound \eqref{active} is still
+valid since $CnM\log d\le C n^{4+\eta}(\log n)^2\le n^5$ eventually.
+The same proof of \eqref{inactive}, now with trace at most $n$, yields
+\[
+  \EE H_0^2\le C n^2 L/d\le C n^{-\eta}.
+\]
+Thus $K^{1-\theta}\EE H_0^2\le C$. As before the trimmed paths are
+in a fixed forest of at most $4n^{11}$ edges. Use Lemma \ref{forest}
+there and the same geometric tail estimate to obtain
+$\EE Z_{\theta,K}(AS)^2\le C_\eta$.
+Finally $n^{-1}\EE\eu S^2\le1$. This proves the claimed type bound.
+\end{proof}
+
+We now specify a martingale with $n$ blocks of $n$ trials each.
+At a node $v$ perform independent trials with differences
+\[
+  \begin{cases}
+     a_{e_v}/n &\text{with probability } n/(n+1),\\
+     -a_{e_v} &\text{with probability }1/(n+1).
+  \end{cases}
+\]
+Stop at the first negative choice, setting the remaining differences
+in that block to zero. At its end, take the success edge $e_v$ if
+there was no negative choice, and the other edge otherwise. Move to
+the new vertex and use fresh randomness. These are martingale
+differences with respect to the trial filtration. The realized path
+is denoted by $P$.
+
+On each successful block the sum of coefficients equals one, and on
+every block the sum of absolute coefficients is at most two.
+The total sum is $x(P,c)$ with those block sums as coefficients.
+Since $u(P,c)(P)$ counts the successful blocks, \eqref{allnoise}
+and the path test at $P$ give
+\begin{equation}\label{success}
+ \EE \Big\|\sum_iD_i\Big\|_{Y_n}
+ \ge n\big(n/(n+1)\big)^n-C n^{-\eta/2}\ge c n
+\end{equation}
+for large $n$.
+
+Fix an outcome and randomize each difference by independent signs
+$\delta_i$. Write $\widetilde c_v$ for the randomized coefficient
+sum in the block at $v$, still bounded by two in absolute value.
+Let $W$ be the maximum absolute partial sum, in block order, of
+$\widetilde c_v$ over the successful blocks only. These partial sums
+are formed from at most $n^2$ independent signs scaled by $1/n$.
+Hence $\n{W}_{L_s(\delta)}\le C_s$ by Doob's and Khintchine's
+inequalities. On the spine $P$ each test path reads an interval,
+possibly with reversed orientation. Off the spine it can contain
+at most two success edges leaving $P$ at failed blocks, since these
+lead into disjoint subtrees. Thus the absolute test sum on
+$u(P,\widetilde c)$ is at most $2W+4$. In an edge-disjoint family
+at most $n$ paths read any supported edge at all. By
+\eqref{allnoise} we have
+\[
+ W_k\big(Ax(P,\widetilde c)\big)^2
+ \le C\min(k,n)(1+W)^2+C k n^{-\eta}.
+\]
+For $\eta>0$ the two dyadic sums in \eqref{defZ} satisfy
+\[
+ \sum_{k\le K} k^{-\theta}\min(k,n)\le C_\theta n^{1-\theta},
+ \qquad
+ n^{-\eta}\sum_{k\le K} k^{1-\theta}\le C_\theta .
+\]
+For $\eta=0$ only the estimate at $k=1$ is needed. By the Euclidean
+estimate of \eqref{allnoise} and \eqref{asymnorm},
+\[
+  \Big(\EE_\delta\Big\|\sum_i\delta_i D_i\Big\|_{Y_n}^s\Big)^{1/s}
+       \le C_{s,\eta} n^{\eta/64}.
+\]
+Together with \eqref{success} this proves Theorem \ref{general}(ii)
+and the assertion in (iii) for $d=n^3$. Padding by a Hilbert summand
+gives (iii) for every dimension, with an adjustment of the constant
+in bounded dimensions.
+
+\section{Banach lattices}
+\label{lattice}
+
+In this section a finite-dimensional real Banach lattice is written
+in coordinates with its normalized atoms as basis. Thus
+$\n{x}=\n{|x|}$ and the norm is monotone on the positive cone.
+The two forms of reverse randomization exhibit a larger separation
+on these spaces.
+
+\begin{thm}\label{latticeresult}
+For $1<s<\infty$ the following estimates hold in dimension $d\ge 1$.
+\begin{enumerate}
+\item Every Banach lattice $X$ satisfies
+$\uPW_s(X)\le \uCS_s(X)\le C_s\sqrt{\log(2d)}$.
+The order is attained by $\ell_\infty^d$.
+\item There is a Banach lattice $X$ with
+$\beta_s^-(X)\ge c_s d^{1/3}$.
+\end{enumerate}
+\end{thm}
+
+\subsection{Conditional symmetry}
+
+Assume $\Rad(D_1,\ldots,D_m)\le1$ almost surely and write
+$S=\sum_i D_i$, $L_j=(\sum_i |D_i(j)|^2)^{1/2}$.
+By the scalar Khintchine inequality coordinatewise, monotonicity and
+Jensen's inequality,
+\begin{equation}\label{latticeCSbudget}
+ \n{L}\le C\EE_\delta\n{\sum_i\delta_i D_i}\le C .
+\end{equation}
+For conditionally symmetric differences the exponential supermartingale
+in Lemma \ref{lem:entropy} gives, for any $a,t>0$,
+\[
+ \PP\big(|S(j)|>at,\ L_j\le a\big)\le2e^{-t^2/2}.
+\]
+Take a union bound over $j\le d$ and dyadic $a$ from $1/d$ up to
+twice the constant in \eqref{latticeCSbudget}, adding the endpoints.
+Thus outside an event of probability at most $C d\log(2d)e^{-t^2/2}$,
+$|S(j)|\le 2t(L_j+1/d)$ for every $j$. Since the coordinate vectors
+have norm one, $\n{S}\le C't$ there. Integrating gives
+$\n{S}_{L_2(X)}\le C\sqrt{\log(2d)}$. Apply Lemma \ref{goodlambda}
+and Kahane's moment comparison.
+
+For the lower bound label the coordinates of $\ell_\infty^{2^n}$
+by sign strings $q$ of length $n$. Define Paley--Walsh differences
+\[
+  D_i(q)=\eps_i q_i\,\one_{\{q_j=\eps_j\text{ for all }j<i\}}.
+\]
+At $q=\eps$ the sum equals $n$. In the randomized sum every coordinate
+is a partial sum of the auxiliary signs with at most one final sign
+reversed. By Doob's inequality its maximum absolute value has
+$L_s$ norm at most $C_s\sqrt n$. This gives the claimed order, using
+a coordinate subspace in intermediate dimensions.
+
+
+\subsection{A lattice with large unrestricted constant}
+
+Use a complete binary tree of depth $n$ as in Section \ref{asymmetric},
+with the nonterminal vertices at levels $t=1,\ldots,n$.
+For each such vertex $v$ and each $h\in\{1,\ldots,n\}$ choose an
+independent uniform value $H_h(v)$ in $\{1,\ldots,n\}$.
+For two root-to-leaf paths $P,Q$, let $v_t(P),v_t(Q)$ denote
+their nonterminal vertices at level $t$. We may arrange
+\begin{equation}\label{hash}
+ \sum_{t:\ v_t(P)\ne v_t(Q)}
+   \sum_{h=1}^n\one_{\{H_h(v_t(P))=H_h(v_t(Q))\}}\le Cn
+       \qquad\text{for all }P,Q .
+\end{equation}
+For a fixed pair the sum is binomial with at most $n^2$ trials and
+success probability $1/n$. The exponential moment at one is bounded by
+$\exp((e-1)n)$, so a union bound over at most $4^n$ pairs suffices.
+
+In coordinates $(t,h,b)\in\{1,\ldots,n\}^3$ define
+\[
+ \n{x}_X=\max_Q\frac1n
+       \sum_{\substack{t:\ Q\text{ takes the}\\
+                        \text{success edge at }v_t(Q)}}
+           \sum_{h=1}^n |x(t,h,H_h(v_t(Q)))|.
+\]
+Drop unused coordinates. The remaining norm is a lattice norm in
+dimension at most $n^3$. For each vertex $v$ at level $t$, let $a_v$
+be the indicator of the $n$ coordinates $(t,h,H_h(v))$.
+Use the block martingale from Section \ref{asymmetric} with $n^2$
+trials per block, a common increment $a_v/n^2$ of probability
+$n^2/(n^2+1)$ and a stopping increment $-a_v$ otherwise.
+The test at the realized path $P$ reads one from each successful
+block, so the expected norm of the sum is at least $n/e$.
+
+Fix the outcome. After independent randomization the block coefficients
+$\widetilde c_v$ still satisfy $|\widetilde c_v|\le2$, and their
+$L_s(\delta)$ norms on successful blocks are at most $C_s/n$.
+For an arbitrary test $Q$, shared vertices contribute only successful
+blocks of $P$ except possibly the single vertex of divergence, whose
+contribution is at most two. The remaining contribution is at most $2C$
+by \eqref{hash}. Thus, pointwise,
+\[
+ \Big\|\sum_i\delta_i D_i\Big\|_X
+   \le 2+2C+\sum_{v\text{ successful on }P}|\widetilde c_v|.
+\]
+The right side has $L_s(\delta)$ norm bounded by $C_s'$.
+This proves Theorem \ref{latticeresult}(ii) by padding with unused
+dimensions in a lattice direct sum.
+
+\subsection{An estimate for adapted random subsets}
+
+\begin{lem}\label{activation}
+Let $A_1,\ldots,A_m$ be pairwise disjoint random subsets of
+$[d]=\{1,\ldots,d\}$ adapted to a filtration $(\mathcal F_i)$.
+Write $A=\bigcup_i A_i$ and let $\mathcal B$ be a family of subsets
+of $[d]$ with $|A\cap B|\le r$ almost surely for every $B\in\mathcal B$,
+where $r\ge1$. With $\EE_{i-1}$ denoting conditional expectation,
+\[
+  \EE\max_{B\in\mathcal B}\sum_{i=1}^m\EE_{i-1}|A_i\cap B|
+      \le C\min\{r^2\log(2d),\sqrt{dr}\}.
+\]
+\end{lem}
+\begin{proof}
+We may assume $r$ is integral and $r\le d$ by decreasing it.
+Put $p_{ij}=\PP(j\in A_i\mid\mathcal F_{i-1})$ and $M_j=\sum_i p_{ij}$.
+For fixed $j$, the conditional expectation of $\sum_{k\ge i}p_{kj}$
+given $\mathcal F_{i-1}$ is at most one by disjointness. Expanding
+powers over ordered indices and conditioning at the last index
+successively gives
+$\EE M_j^a\le a!\,\EE M_j=a!\,\PP(j\in A)$ for every integer $a\ge1$.
+Thus $\PP(\max_j M_j>u)\le2d e^{-u/2}$. For a measurable maximizer
+$B_*$ with $q_j=\PP(j\in B_*)$, Cauchy--Schwarz gives
+\[
+  \EE\sum_{j\in B_*} M_j
+    \le\sum_j\sqrt{2\PP(j\in A)q_j}\le\sqrt{2dr},
+\]
+using an independent copy of $B_*$ in the intersection bound.
+
+For the other estimate we monitor the conditional probabilities of
+inclusions $I\subseteq A$, where $I$ is a set of at most $r$ indices.
+At integer time $t$ let
+\[
+ Z_I(t)=\PP(I\subseteq A\mid\mathcal F_t),\quad
+ \delta=1/(2d),\quad
+ F_I(t)=\{j: Z_{I\cup\{j\}}(t)\le\delta Z_I(t)\}.
+\]
+This notation also defines the conditional probabilities for sets
+of size $r+1$ when needed. Set
+\[
+ \Phi_I(t)=Z_I(t)+\sum_{j=1}^d
+              \min\{\delta Z_I(t),Z_{I\cup\{j\}}(t)\},
+ \qquad
+ H_I(t)=\sum_{i\le t}\PP(A_i\cap F_I(i-1)\ne\varnothing
+                             \mid\mathcal F_{i-1}).
+\]
+In particular $Z_I\le\Phi_I\le(3/2)Z_I$.
+
+We claim that for an absolute $c>0$ the process
+$\sqrt{\Phi_I(t)}\exp(cH_I(t))$ is a supermartingale.
+Write $E_i=\{A_i\cap F_I(i-1)\ne\varnothing\}$.
+Each minimum in $\Phi_I$ is a supermartingale by concavity.
+For $j\in F_I(i-1)$ its old value is $Z_{I\cup\{j\}}(i-1)$.
+On $\{j\in A_i\}$ the new value is $\delta Z_I(i)$ whereas
+$Z_{I\cup\{j\}}(i)=Z_I(i)$. Thus the conditional drift loss from
+the minima is at least
+$(1-\delta)\EE_{i-1}[\one_{E_i}Z_I(i)]$.
+Consequently
+\[
+ \EE_{i-1}[(1+\one_{E_i}/3)\Phi_I(i)]\le\Phi_I(i-1).
+\]
+Cauchy--Schwarz with the reciprocal weight gives
+$\EE_{i-1}\sqrt{\Phi_I(i)}
+\le\sqrt{\Phi_I(i-1)}\sqrt{1-\PP(E_i\mid\mathcal F_{i-1})/4}$,
+proving the claim with $c=1/8$.
+
+
+Fix an outcome and $B\in\mathcal B$. Starting with
+$I_0=\varnothing$, $s_0=m$, work backwards. Let $s_{k+1}$ be the
+last time $t<s_k$ when some $j\in B\setminus I_k$ is outside
+$F_{I_k}(t)$, and append such a $j$ to form $I_{k+1}$. If there
+is no such time stop, writing $\ell=k$ and $s_{\ell+1}=0$.
+There are at most $r$ indices appended, since an inclusion of $r+1$
+distinct indices of $B$ has zero conditional probability at every
+time, up to a common null set. On the period $s_{k+1}<i\le s_k$,
+apart from possibly its first step, every member of $B\setminus I_\ell$
+is in $F_{I_k}(i-1)$. Therefore, with
+\[
+  D=\sum_{k=0}^{\ell}\big(H_{I_k}(s_k)-H_{I_k}(s_{k+1})\big),
+\]
+we have
+\begin{equation}\label{activationbound}
+   \sum_{j\in B} M_j\le r\max_j M_j+r(\ell+1)+rD .
+\end{equation}
+At each change, in the forward direction,
+\begin{equation}\label{switch}
+  Z_{I_k}(s_k)>\delta Z_{I_{k-1}}(s_k),\qquad 1\le k\le\ell .
+\end{equation}
+
+The backward times need not be stopping times. To control $D$ encode
+the ordered list of appended indices and the integers
+$a_k=\lfloor H_{I_k}(s_k)\rfloor$, $1\le k\le\ell$. On
+$\{\max_j M_j\le 20d\}$ each $a_k\le20d^2$, since $H_I(m)\le\sum_j M_j$.
+There are at most $(C d)^{C r}$ such codes, independently of $m$.
+
+For a fixed code run the changes forward. Start with $t_{\ell+1}=0$.
+For $k=\ell,\ldots,1$ choose the first time $t_k\ge t_{k+1}$ with
+\[
+ H_{I_k}(t_k)\ge a_k,\qquad
+ Z_{I_k}(t_k)>\delta Z_{I_{k-1}}(t_k).
+\]
+If a change fails to occur by time $m$, discard that outcome.
+These are stopping rules. Whenever the code arose from the backward
+construction, \eqref{switch} ensures inductively $t_k\le s_k$.
+Put $t_0=m$. Thus
+\[
+  D'=\sum_{k=0}^\ell\big(H_{I_k}(t_k)-H_{I_k}(t_{k+1})\big)
+       \ge D-\ell
+\]
+on those outcomes, since the upper endpoint of each period loses
+less than one and the lower endpoint can only move earlier.
+
+On each period apply optional sampling to the supermartingale just
+proved, carrying forward the accumulated exponential factor.
+At each change from $I_k$ to $I_{k-1}$ the square-root factor
+increases by at most $\sqrt{3/(2\delta)}$ by the stopping rule.
+Discarding failed changes only decreases the expectation.
+Since $Z_\varnothing(m)=1$ and the initial factor is at most
+$\sqrt{3/2}$, this gives
+\[
+ \EE[\one_{\{\text{all changes occur}\}} e^{cD'}]
+      \le \sqrt{3/2}\,(3/(2\delta))^{\ell/2}.
+\]
+Taking a union bound over codes and integrating the resulting
+exponential tail bounds the expectation of the largest $D$ over
+all $B$ on $\{\max_j M_j\le20d\}$ by $C r\log(2d)$.
+On the complement bound the original maximum by $d\max_j M_j$,
+whose contribution there is bounded by an absolute constant using
+the exponential tail. Equation \eqref{activationbound} proves the lemma.
+\end{proof}
+
+\subsection{From activations to martingale differences}
+
+\begin{thm}\label{lattice-upper}
+For every $d$-dimensional real Banach lattice $X$ and $1<s<\infty$,
+\[
+                 \beta_s^-(X)\le C_s (d\log(2d))^{1/3}.
+\]
+\end{thm}
+
+\begin{proof}
+Use atomic coordinates, normalizing all coordinate vectors to norm
+one. Thus the norm is invariant under coordinate sign changes and
+monotone in absolute values. We use the same properties in the dual.
+As in Lemma~\ref{nonsymmetric}, write $\EE_{i-1}$ for conditional
+expectation given the past. We first prove
+\begin{equation}\label{latticebudget}
+      \EE\n{\sum_{i=1}^m D_i}\le C (d\log(2d))^{1/3}
+      \quad\text{if}\quad \Rad(D_1,\ldots,D_m)\le1
+                       \quad\text{almost surely}.
+\end{equation}
+For each coordinate $j=1,\ldots,d$ set
+\[
+  q_{ij}=\Big(\sum_{k\le i}|D_{kj}|^2\Big)^{1/2},\qquad
+  L_{ij}=(q_{ij}^2+h^2)^{1/2},\qquad
+  h=2^{-\lceil 4\log_2(2d)\rceil}
+\]
+with $q_{0j}=0$ and $D_{ij}$ the $j$th coordinate of $D_i$.
+Then $q_{mj}\le1$ by the scalar second moment in the auxiliary
+signs. Scalar Khintchine, lattice monotonicity and convexity give
+\[
+   \n{q_m}\le C \n{\EE_\delta\Big|\sum_i\delta_i D_i\Big|}
+       \le C\Rad(D_1,\ldots,D_m)\le C .
+\]
+The inner absolute value is coordinatewise. In particular
+$\n{L_m}\le\n{q_m}+dh\le C$.
+
+Separate the large changes and normalize the others by putting
+\[
+    B_{ij}=D_{ij}\ind{|D_{ij}|>2 L_{i-1,j}},\qquad
+    U_{ij}=(D_{ij}-B_{ij})/L_{i-1,j}.
+\]
+Each nonzero $B_{ij}$ has absolute value more than twice that of
+every earlier nonzero term in that coordinate. Thus
+$\sum_i |B_{ij}|\le2q_{mj}$, and at most one term occurs at each
+dyadic scale. We have $|U_{ij}|\le2$ and
+\[
+  \sum_i U_{ij}^2
+     \le C\sum_i\log(L_{ij}^2/L_{i-1,j}^2)
+     \le C'\log(2d),
+\]
+since $u^2\le C\log(1+u^2)$ for $|u|\le2$.
+
+For $\lambda=\pm1/4$ and fixed $j$, the process
+\[
+  \exp\left(
+     \lambda\sum_{i\le k}(U_{ij}-\EE_{i-1}U_{ij})
+            -\lambda^2\sum_{i\le k} U_{ij}^2
+      \right),\qquad 0\le k\le m,
+\]
+is a nonnegative supermartingale starting at one. Indeed
+$e^{z-z^2}\le1+z$ for $|z|\le1/2$, and the extra conditional
+centering factor uses $1+v\le e^v$. Stopping and summing over the
+coordinates and both signs gives
+\[
+ \PP\left(
+   \max_{j,k}\Big|\sum_{i\le k}(U_{ij}-\EE_{i-1}U_{ij})\Big|>t
+      \right)
+    \le 2d\exp\big(C\log(2d)-t/4\big).
+\]
+The maximum has expectation at most $C\log(2d)$. By summation by
+parts, multiplying the centered increments by the increasing weights
+$L_{i-1,j}$ costs at most $2L_{mj}$ times this maximum in absolute
+value in coordinate $j$. Thus the resulting vector sum has expected
+norm at most $C\log(2d)$.
+
+The martingale difference condition gives
+$L_{i-1,j}\EE_{i-1} U_{ij}=-\EE_{i-1} B_{ij}$. By the bounds just
+proved and the bound on the actual large changes, it remains to
+estimate the expected norm of the positive vector
+\[
+                       C_j=\sum_i\EE_{i-1}|B_{ij}|.
+\]
+For dyadic $a\in[h,1]$ use the enlarged coordinate set of all
+$(j,a)$, of cardinality at most $C d\log(2d)$. Put
+\[
+  A_i=\{(j,a):a\le |B_{ij}|<2a\},\qquad A=\bigcup_i A_i,\qquad
+  M_{ja}=\sum_i\PP((j,a)\in A_i\mid\mathcal F_{i-1}).
+\]
+These random sets are adapted and pairwise disjoint. The large
+changes are all covered. Take a positive dual normer $\phi$ of
+the vector $(C_j)_j$, chosen measurably. Equivalently one can work
+with a measurable choice from a countable dense set with pairing
+at least half the norm. For every dyadic $0<\lambda\le1$ let
+\[
+ B_\lambda(\psi)=\{(j,a):\lambda\le a\psi_j<2\lambda\}
+       \quad (\psi\in B_{X^*},\ \psi\ge0).
+\]
+Since $\sum_{a:(j,a)\in A}a\le2q_{mj}$, for every such $\psi$
+\[
+   \lambda |A\cap B_\lambda(\psi)|\le 2\sum_j q_{mj}\psi_j\le C .
+\]
+By Lemma \ref{activation} and $\log(Cd\log(2d))\le C'\log(2d)$,
+\[
+   \lambda\EE\sum_{(j,a)\in B_\lambda(\phi)}M_{ja}
+      \le C\lambda^{-1}\log(2d).
+\]
+
+For small $\lambda$ we refine the second estimate of that lemma to
+avoid counting each coordinate multiple times. Set
+$p_{ja}=\PP((j,a)\in A)$ and $q_{ja}'=\PP((j,a)\in B_\lambda(\phi))$.
+Using $\EE M_{ja}^2\le2p_{ja}$ as in Lemma \ref{activation},
+\begin{align*}
+ \lambda\EE\sum_{(j,a)\in B_\lambda(\phi)}M_{ja}
+ &\le \lambda\sum_{j,a}\sqrt{2p_{ja}q_{ja}'}
+ \le \sqrt{2\lambda}\sum_j
+    \Big(\sum_a a p_{ja}\Big)^{1/2}
+    \Big(\sum_a(\lambda/a)q_{ja}'\Big)^{1/2}\\
+ &\le C\sqrt{\lambda}\sum_j
+           (\EE q_{mj})^{1/2}(\EE\phi_j)^{1/2}
+ \le C'\sqrt{d\lambda}.
+\end{align*}
+Indeed $B_\lambda(\phi)$ has at most one pair per $j$ and
+$\lambda/a\le\phi_j$ there. For the last step use
+$\sum_j\EE q_{mj}\EE\phi_j\le C$ by duality.
+As $C_j\le2\sum_a a M_{ja}$, we conclude that
+\[
+ \EE\n{(C_j)_j}\le
+ C\sum_{\lambda=1,\,1/2,\,1/4,\ldots}
+    \min\{\lambda^{-1}\log(2d),\sqrt{d\lambda}\}
+ \le C'\big(d\log(2d)\big)^{1/3}.
+\]
+The two geometric series meet at
+$\lambda=(\log^2(2d)/d)^{1/3}$. This proves \eqref{latticebudget}.
+
+
+For completeness the stopping argument of
+Lemma~\ref{nonsymmetric} also works for the first moment in
+\eqref{latticebudget}. Denote its right hand constant by $H\ge1$.
+Use the same $R,W,t,\alpha,a=\alpha t,\tau$ and compensated
+differences $H_i$ as in that lemma. Conditionally on $\{\tau<m\}$
+the differences have Rademacher budget at most $2a$, so their
+final sum has conditional expected norm at most $2aH$ by
+\eqref{latticebudget}. Doob's weak $(1,1)$ inequality at $t/2$
+bounds the conditional probability of a crossing by $4\alpha H$.
+Thus the estimate there becomes
+\[
+ \PP(W>2t)\le\PP(R>a)+a^{-1}\EE[R\ind{R>a}]
+                         +4\alpha H\PP(W>t).
+\]
+Integrating as before and taking $\alpha=c_s/H$ with
+$4c_s<2^{-s-1}$ gives $\n W_{L_s}\le C_s H\n R_{L_s}$.
+Kahane's moment comparison in the auxiliary signs finishes the proof.
+\end{proof}
+\begin{thebibliography}{99}
+\small
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and
+Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172.
+\bibitem{LT} M. Ledoux and M. Talagrand, \emph{Probability in Banach
+Spaces}, Springer, 1991.
+\bibitem{MO} Marco, \href{https://mathoverflow.net/q/401621}
+{\emph{UMD constant of finite dimensional spaces}}, MathOverflow,
+question 401621, August 2021.
+\bibitem{Neerven} J. van Neerven, \emph{UMD spaces, UMD$^+$ spaces,
+and Bourgain's vector-valued Stein inequality}, \href{https://arxiv.org/abs/2612.17125}{arXiv:2612.17125}, 2026.
+\bibitem{Triples} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/cef60d9cf87aee53b2f3f8ef25fdcdb1e948d386/research-notes/02-markov/triples.pdf}
+{\emph{Type exponents and the failure of Hilbert-valued Lipschitz extension}},
+AI-assisted research draft, December 2026.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 2026.
+\bibitem{Qiu} Y. Qiu, \emph{On the UMD constants for a class of
+iterated $L_p(L_q)$ spaces}, J. Funct. Anal. \textbf{263} (2012),
+2409--2429.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,15 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Dimension bounds for Markov and martingale type · 30 December 2026
+
+[Read the 17-page paper](dimension.pdf) · [LaTeX source](dimension.tex)
+
+How badly can the inequalities fail in finite dimension even when ordinary Rademacher type two stays bounded? The proposed optimal polynomial exponent for Markov and martingale type $p$ is $(1-1/p)/2$ for $1<p\le2$. The upper estimates hold at this power. The examples approach it with any positive loss in the exponent, with a type two bound depending on that loss.
+
+The paper also answers [a 2021 question about putting random signs on martingale differences](https://mathoverflow.net/q/401621). For bounded type two the worst loss in recovering the original sum has polynomial exponent $1/4$ under conditional symmetry and $1/3$ for general martingales. For Banach lattices the general loss lies between $c_s d^{1/3}$ and $C_s(d\log(2d))^{1/3}$, while for Paley–Walsh lattice martingales its order is $\sqrt{\log(2d)}$. The examples for the two settings are different. The paper leaves the optimal unrestricted exponent over all Banach spaces open.
+
+Build with `latexmk -pdf dimension.tex`. Research draft by Willy Nilsson with substantial AI assistance and AI-assisted review. No external referee review, formal verification or priority claim.
+
 ## Can extension constants recover the space? · 30 December 2026
 
 [Read the 4-page proof](profiles.pdf) · [LaTeX source](profiles.tex)
