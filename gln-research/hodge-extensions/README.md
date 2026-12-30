@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [A half-density criterion for the rational Hodge conjecture on powers](half.pdf)
+
+[Source](half.tex) · [Sign and counting checks](half_check.py) · [Output](half_checks.txt)
+
+For a fixed smooth complex projective variety, suppose the classes of algebraic cycles span at least 51 percent of the rational Hodge classes in middle degree on infinitely many even powers. The proposed argument gives the rational Hodge conjecture on **all** its powers. Any fixed fraction strictly above half suffices. The general theorem also covers lower degrees in a stated range. For abelian varieties the degree can grow arbitrarily slowly.
+
+The proof intersects the space of cycles with a dual copy, recovers algebraic parity from the resulting Gram matrices when their supports span cohomology, and uses compact group invariants to bound the possible excess. A restricted quadric example explains why a fraction just barely above half requires care. The needed lower bound for actual cycles is still unknown in general. This criterion concerns the rational Hodge conjecture over the complex numbers, distinct from the Hodge standard conjecture on signs.
+
 ## [Almost full rank near the middle of a power](center.pdf)
 
 [Source](center.tex) · [Integer checks](center_check.py) · [Output](center_checks.txt)
