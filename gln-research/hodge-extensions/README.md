@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [A balance test for Lefschetz inverses](balance.pdf)
+
+[Source](balance.tex) · [Finite checks](balance_check.py) · [Output](balance_checks.txt)
+
+For a prescribed degree, the inverse exists exactly when every graded subspace stable under algebraic correspondences has equal dimensions in the two opposite degrees. No lower inverse or degree projector is assumed. The maximum weighted discrepancy is a noncommutative rank defect. Any failure has a canonical totally isotropic witness. With algebraic degree projectors there is a one-class numerical divisibility test.
+
+Over the complex numbers one can instead ask whether every individual rational upper-degree vector other than zero has a nonzero primitive image by some algebraic correspondence, even allowing a different target variety for each vector. This is an equivalence. Existence of those images in general is open. The [primitive-diagonal draft](strings.pdf) now credits the prior [Hexagon square criterion](https://hexagonmath.org/pdf/2612.04457v2) explicitly.
+
 ## [Adding independent rank obstructions](amplify.pdf)
 
 [Source](amplify.tex) · [Sharp threshold](rank.pdf) ([source](rank.tex)) · [An integral gap at excess one](gap.pdf) ([source](gap.tex)) · [Chern calculations](amplify_check.py) · [Output](amplify_checks.txt)
