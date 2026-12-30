@@ -1,11 +1,12 @@
 # Hodge inequalities and arithmetic applications
 
-**Willy Nilsson** · Research drafts with substantial AI assistance · 29 December 2026
+**Willy Nilsson** · Research drafts with substantial AI assistance · 30 December 2026
 
 These notes grew out of reading the higher-rank argument in [constantterm/gln](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474) and [Shunia, §§6–9](https://hexagonmath.org/pdf/2612.11294v1). The estimates below use ordinary finite-dimensional Hodge theory. They do not require a classical interpretation of the Lean archive.
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [The Hodge standard sign from ordinary hard Lefschetz](hodge-signs/) | Primitive intersection sign and exact numerical radical, equivalent universal numerical conjectures, and Grothendieck's signed incidence question | Primitivity in cohomology. Numerical signs under $A$, homological signs under $D$. A test on $X^2$ assumes algebraic degree projectors |
 | [Three ways to detect a product](three-losses/) | All triples of global, stalk and derived losses at fixed dimensions, including arbitrarily large losses invisible on both ordinary tests | Projective examples with abelian general fiber and simply connected base. A separate construction has reduced fibers |
 | [De Rham Wu classes and Frobenius square classes](wu/) | Proposed characteristic-two extension of the Elsenhans–Jahnel square theorem, a formula at a negative root and deformation invariance of the abstract Hodge exponent modulo two | Uses Carmeli–Feng. The de Rham calculation works for classes without crystalline lifts. The odd-prime Wu argument is separate |
 | [Sharp bounds for products in perverse filtrations](product-loss/) | All possible pairs of global and local losses, and arbitrarily large losses on rational Chow groups with zero derived loss | The graph construction has an integral relative Chow splitting. The filtration on Chow groups uses rational coefficients |
