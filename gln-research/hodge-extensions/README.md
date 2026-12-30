@@ -4,6 +4,20 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Six switches in a ramified deformation](cube.pdf)
+
+[Source](cube.tex) · [Signed matrix check](cube_check.py) · [Output](cube_checks.txt)
+
+A different object gives a proposed finite lift in **every one of the sixteen directions** of the split Weil chart through order three, with the ambient motion starting at order two. A scalar assignment cannot meet the specified pairwise signs. The signed matrices meet all of them. The program checks 768 reversal comparisons and classifies 13,824 ordered triples. The geometric triple-product identities are written arguments. A lift to every order, which would be needed for the proposed geometric application, is still missing.
+
+## [An equivariant deformation for split Weil eightfolds](cycle.pdf)
+
+[Source](cycle.tex) · [Character, matrix and Lie bracket checks](cycle_check.py) · [Output](cycle_checks.txt)
+
+For the Gaussian field, this draft proposes a family of dimension at least eight in a sixteen-dimensional moduli space. It constructs cycles by deforming a complex of eight summands, using two symmetries to eliminate a remaining obstruction of dimension two. The argument includes the proposed formal Fourier transform and algebraization. The claim for all powers concerns the very general member of this family. Other families with full Hodge group are known. Whether this construction gives new members is unsettled.
+
+The verification script checks the finite representation data. The analytic and deformation arguments in Sections 6–13 especially need independent scrutiny.
+
 ## [A surface pencil for the Mumford fourfolds of conductor nine](mumford.pdf)
 
 [Source](mumford.tex) · [Character and quaternion checks](mumford_check.py) · [Output](mumford_checks.txt)
