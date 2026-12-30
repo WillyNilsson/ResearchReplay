@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Optimizing punctured lifts](unipotent.pdf)
+
+[Source](unipotent.tex) · [A sharp one-variable estimate](sharphalf.pdf) ([source](sharphalf.tex), [checks](sharphalf_check.py), [output](sharphalf_checks.txt)) · [Matrices and the dual problem](dilworth.pdf) ([source](dilworth.tex), [checks](dilworth_check.py), [output](dilworth_checks.txt))
+
+An elliptic example needs linearly growing length if a particular quotient has to lift. When the bundle alone is prescribed, a different lift keeps the length bounded. Separately, a prescribed system can diverge arbitrarily slowly. For one-variable transitions defined by a nonrational series the upper limit of the length divided by the square of the order is at least one half. The sharp estimate concerns this special class of transitions.
+
+At a codimension-two point the intermediate lengths can be read from one matrix at any fixed order. With Gorenstein special local ring the dual lengths use the transpose. The sharp factor between the two special lengths is the Dilworth number of the truncated base. The examples realize every allowed pair when rank may vary.
+
 ## [When does a formal bundle come from an ordinary bundle?](algebraize.pdf)
 
 [Source](algebraize.tex) · [Finite coefficient tests](algebraize_check.py) · [Output](algebraize_checks.txt)
