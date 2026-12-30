@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Polarized Weil cohomology with values in real isocrystals},
+  pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Real isocrystals}
+\fancyhead[R]{\small\color{ink} W. Nilsson}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\linesep}{\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad 30 DECEMBER 2026}
+\linesep
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{\mathbb H}
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Polarized Weil cohomology with values\\[2pt] in real isocrystals\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small Developed with substantial AI assistance. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+We propose a construction of Weil cohomology on smooth projective varieties over $\overline{\F}_p$ with values in real isocrystals, answering a question of Scholze. The grading is cohomological. A tensor-compatible antilinear operator squares to $+1$ in even degrees and $-1$ in odd degrees. The primitive Poincaré forms give positive Hermitian forms, also for mixed real ample polarizations. We start with ordinary hard Lefschetz and algebraic degree projectors. We construct a ring of primitive eigenvalues bounded elementwise in every ordering and show that the signed squares of tensors built using inverse Lefschetz maps are sums of squares in this ring. Compact invariant theory then realizes all operations at once. The construction preserves ordinary correspondence traces and extends to algebraically closed fields of positive characteristic. It gives a new cohomology theory. Comparison isomorphisms with prescribed local theories and algebraicity of the Lefschetz inverses remain open.
+\end{abstract}
+
+\section{The question}
+
+Scholze \cite{MO} asks for a Weil cohomology theory over $\overline{\F}_p$ with values in the category of \emph{real isocrystals}. An object is a finite-dimensional graded complex vector space $V$ with a grading-preserving antilinear map $J$ satisfying
+\[
+                            J^2|_{V_i}=(-1)^i.
+\]
+Morphisms are graded complex linear maps commuting with $J$. Tensor products use the sum grading and $J\otimes J'$. The coefficient line of weight two, denoted $\one(-1)$, is the complex line with ordinary conjugation in grade two. When writing cohomology as a graded algebra we use the usual Koszul rule. One can equivalently keep the weight and the cohomological grading separate, using ordinary symmetry in the coefficient category.
+
+The odd degrees matter. A supersingular elliptic curve carries the action of a quaternion division algebra ramified at infinity. Its first cohomology can have quaternionic dimension one, whereas a faithful action on a real plane is impossible. The question also involves all products and cycle classes, so choosing the structures on individual spaces would not suffice.
+
+\begin{theorem}\label{main}
+Let $k$ be an algebraically closed field of characteristic $p>0$. There is a Weil cohomology $\bH$ on smooth projective varieties over $k$ with values in real isocrystals. The space $\bH^i$ is pure of weight $i$. Its dimensions agree with geometric $\ell$-adic Betti numbers. It has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The cycle maps, pullbacks, products, traces and Künneth isomorphisms respect $J$, inserting the coefficient lines for degree shifts. The theory satisfies weak and hard Lefschetz.
+\item On a smooth projective $n$-fold $X$, for $0\le r\le n$ and real ample classes $L_1,\ldots,L_{n-r},A$, write $P=L_1\cdots L_{n-r}$. Then $P:\bH^r(X)\to\bH^{2n-r}(X)$ is invertible, and
+\begin{equation}\label{positive}
+            (-1)^{\lfloor r/2\rfloor}\int_X v\,(Jv)\,P>0
+                \qquad(0\ne v\in\ker(AP)\subset\bH^r(X)).
+\end{equation}
+We suppress Tate lines in this formula.
+\item The characteristic polynomial on each degree of every rational algebraic endocorrespondence of degree zero agrees with that in geometric $\ell$-adic cohomology.
+\end{enumerate}
+\end{theorem}
+
+Here and throughout, the dimension of an object is its complex dimension. We use the tensor-category axioms of Barbieri-Viale and Kahn \cite[Definition~4.2.1]{BVK} for the pure theory, with Poincaré duality, Künneth, cycle maps respecting rational equivalence, products, proper pushforward and pullback, and the trace normalization. We obtain the cohomology of smooth projective varieties only. In particular we make no assertion about an extension to a theory of sheaves.
+
+For $k=\overline{\F}_p$ this addresses the standalone conjecture formulated in \cite{MO}. In \cite[Conjecture~9.5]{Sch}, Scholze asks for a global Kottwitz-valued theory with specified crystalline and étale realizations. That conjecture implies the real assertion. See Iakovenko \cite[Corollary~14.1]{Iak} for the implication from the full Tate conjecture to the global statement. Our proof does not assume Tate. It leaves the global comparison problem open.
+
+\paragraph{The sign and the choice of theory.}
+For a primitive real combination $v$ of algebraic classes in degree $2i$ of $\bH$, one has $Jv=v$. Thus \eqref{positive} gives strict Hodge standard positivity modulo homological equivalence for this theory. We have no proof that an algebraic class nonzero in the input theory remains nonzero, or that numerical primitivity implies primitivity in $\bH$. In particular this argument does not establish standard conjectures $B$ or $D$ \cite{Kle}.
+
+\paragraph{Plan.}
+A cyclic construction from our earlier sign argument \cite{Signs} rules out a square root of $-1$ in a geometric test. We include the proof. Products turn this single obstruction into formal reality of an entire ring. Projective bundles bound its generators, giving a real character. The next step is to realize squared lengths of tensors as sums of squares, even for tensors involving inverse hard Lefschetz operators. We do this by a primitive lift and a cofactor identity. The real Nullstellensatz, together with the orthogonal and symplectic first fundamental theorems, now supplies one simultaneous realization. The odd degrees require the compact symplectic groups at this step.
+
+\section{Primitive tests}\label{primitives}
+
+Work first over $k=\overline{\F}_p$. Take $H$ to be geometric $\ell$-adic cohomology with coefficients extended to $K=\overline{\Q}_\ell$, for a fixed $\ell\ne p$. Fix a trivialization of the Tate line. We use hard Lefschetz \cite{Del}, and the algebraicity of the cohomological degree projectors \cite{KM}. We always use rational coefficients on algebraic cycles. The following calculations use connected smooth projective varieties. Disjoint unions are handled by additivity.
+
+A \emph{test} consists of an $N$-fold $B$, an integral ample class $H_B$, an integer $N/2<d<N$, a rational cycle $C$ of codimension $d$, and a vector $0\ne u\in H^{N-d}(B)$ such that
+\begin{equation}\label{test}
+           H_B^{d+1}u=0,\qquad Cu=yH_B^d u .
+\end{equation}
+The value $y\in K$ is unique by hard Lefschetz. Let $\cA\subset K$ be the unital $\Q$-algebra generated by all test values. The vectors may have arbitrary coefficients in $K$.
+
+\begin{lemma}\label{joint}
+Every finite list of elements of $\cA$ can be tested using the same $B,H_B,d,u$, varying only $C$.
+\end{lemma}
+\begin{proof}
+Write the elements as rational polynomials in finitely many test values. Take enough copies of each test to accommodate the largest exponent of its variable and use the product, sum polarization, sum $d$ of the $d_i$ and exterior product vector. The power $d+1$ kills it. In power $d$ the only surviving exponents are $d_i$, with coefficient $d!/\prod d_i!$. On each copy use either $C_i$ or $H_i^{d_i}$ according as the variable occurs on that copy or not. Multiply the exterior product cycle by the same multinomial coefficient. This gives a test for the monomial, and we take linear combinations. For constants alone one can start with $B=(\PP^1)^2\times\PP^3$, the sum polarization, $d=3$ and the difference of the two line classes.
+\end{proof}
+
+We will also use tests with $0\le d<N$ before imposing $2d>N$. Adjoin a projective space of dimension $a$ with hyperplane $z$ and the sum polarization. The vector $u\boxtimes 1$ and cycle $\binom{d+a}{a} C z^a$ give the same value with $d$ replaced by $d+a$. A sufficiently large $a$ gives the strict inequality.
+
+\subsection{The geometric obstruction}
+
+We recall three facts used to implement \eqref{test} in a top Chern class calculation.
+\subsubsection{Top Chern classes}
+For an ample bundle $G$ of rank $s$ on a smooth projective $D$-fold $Y$ the map
+\begin{equation}\label{top}
+              c_s(G):H^{D-s}(Y)\longrightarrow H^{D+s}(Y)
+\end{equation}
+is injective. For $s>D$ the source vanishes. Otherwise consider the projective bundle of line quotients $\pi:\PP_Y(G)\to Y$, with ample class $\xi=c_1(\OO(1))$. If $c_s(G)x=0$, the class
+\[
+    \left(\xi^{s-1}-c_1(G)\xi^{s-2}+\cdots+(-1)^{s-1} c_{s-1}(G)\right)x
+\]
+is killed by $\xi$ by the projective bundle relation. Pullbacks are understood. The degree is $D+s-2=\dim\PP_Y(G)-1$. Hard Lefschetz gives vanishing, and the leading coefficient in the projective bundle formula is $x$. This is the usual projective bundle argument for the top Chern class theorem.
+
+\subsubsection{Two bundles}
+Let $B$ be a smooth projective $N$-fold, $H_B$ an integral ample class, and $C$ a rational cycle of codimension $N/2<d\le N$. There are bundles $G^+,G^-$ of the same rank $s>N+1$ and a positive rational $\alpha$ with
+\begin{equation}\label{pair}
+             c(G^\pm)=1\pm\alpha C .
+\end{equation}
+One can take these identities in the rational Chow ring. For completeness use the rational Chern character isomorphism \cite{Ful} to lift $C$, concentrated in codimension $d$, to $K_0(B)_\Q$. Clear denominators and take both signs.
+
+Here are details on representing virtual bundles after adding only trivial summands. For a very ample line $A$ the Koszul complex of $N+1$ sections without common zeros gives $(1-[A^{-1}])^{N+1}=0$. Thus $[A]^b$ is an integral polynomial in $[A^{-1}]$ for any positive $b$, by a finite binomial expansion. Write the class of any bundle $E$ as $[E(-bA)][A]^b$ for $b$ sufficiently large. It becomes an integral linear combination of bundles with globally generated duals. A virtual class is therefore $[F]-[J]$ with $J^\vee$ globally generated. Use the locally free quotient in an inclusion $J\hookrightarrow\OO^M$ to replace $-[J]$ after adding $M$ trivial lines. Add further trivial lines to reach a common large rank. By
+\[
+      \log c=\sum_{j\ge1}(-1)^{j-1}(j-1)!\ch_j
+\]
+and $2d>N$ this gives \eqref{pair}, interchanging signs if needed. Fix an integer $a>0$ making $G^\pm(aH_B)$ ample.
+
+\subsubsection{Rational twists}
+We will use
+\[
+           c_s(G^\pm\langle T\rangle)=T^s\pm\alpha CT^{s-d}
+\]
+as a polynomial for rational divisor classes $T$. When $T$ is integral this is the top Chern class of the usual twist by a line bundle. We will make all twists integral by two operations.
+
+First, the hyperplane class on each auxiliary projective space may be replaced throughout by a positive integral multiple, clearing any denominators on it. In a calculation extracting the highest power on every projective space this multiplies the coefficient by a common nonzero factor. Second, we can take a smooth finite root cover for the polarizations $H_B$ with denominators prime to the characteristic. Indeed for an order $m$ choose a very ample power $H_B^b$ with $(b,m)=1$, writing line bundles multiplicatively here. Choose coordinates for its embedding so the coordinate hyperplanes induce a simple normal crossings divisor, by Bertini. Pull back the finite flat map of projective space raising all coordinates to the $m$-th power. Locally this extracts roots of independent parameters and of units, so the resulting variety is smooth. Its pulled back $H_B^b$ has an $m$-th root and hence so does $H_B$ by Bézout. One can take a connected component, still finite and surjective. Pullback on $H$ is injective by the degree formula. Thus a nonzero test vector stays nonzero. We use \eqref{top} only on actual ample bundles.
+
+\subsection{Excluding a negative rational square}\label{cycle}
+
+\begin{lemma}\label{forbidden}
+Suppose $N/2<d<N$, and take $B,H_B,C$ as above. Over any extension of the coefficient field, there is no nonzero vector $u\in H^{N-d}(B)$ satisfying
+\begin{equation}\label{input}
+       H_B^{d+1}u=0,\qquad Cu=yH_B^d u,\qquad y^2=-c,\quad c\in\Q_{>0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume \eqref{input}. Let $G^\pm,s,\alpha,a$ be as in the preceding discussion. Write
+\[
+           R=2s,\qquad l=R-d-1,\qquad
+           D=s\binom{R-1}{d}a^d,\qquad E=d\alpha.
+\]
+Both $D$ and $E$ are positive rationals. For $m\ge3$, to be chosen, let
+\[
+               Y=(B\times\PP^l)^m\times(\PP^1)^m.
+\]
+Write $H_j,z_j,w_j$ for $H_B$ on factor $j$ and the hyperplane classes of the corresponding projective spaces. Read indices cyclically modulo $m$. Let $u^{\boxtimes m}$ denote its exterior product with the units on the auxiliary spaces. Its degree is
+\[
+                    m(N-d)=\dim Y-mR .
+\]
+We will construct a rank $mR$ bundle whose top Chern class kills this vector, after the operations above.
+
+\paragraph{The coefficient with two possible assignments.}
+Start with the classes
+\[
+  U_j=aH_j+z_j,\qquad
+  T_{j,\pm}=U_j+A_{j,\pm} w_j+B_{j,\pm} w_{j+1}
+\]
+with positive rational parameters. Take the two summands $G_j^\pm\langle T_{j,\pm}\rangle$ on edge $j$, using pullback from the $j$-th copy of $B$. For the moment this just specifies a product of top Chern polynomials. Write $C_j$ for the class from this copy. The edge contributes
+\[
+    \left(T_{j,+}^s+\alpha C_j T_{j,+}^{s-d}\right)
+    \left(T_{j,-}^s-\alpha C_j T_{j,-}^{s-d}\right).
+\]
+Since $C_j^2=0$, the part with neither incident $w$ is $U_j^R$. The coefficient of $w_j$ alone is
+\begin{equation}\label{coeff}
+ s(A_{j,+}+A_{j,-}) U_j^{R-1}
+       -d\alpha(A_{j,+}-A_{j,-}) C_j U_j^{R-d-1}.
+\end{equation}
+The coefficient of $w_{j+1}$ alone has $B$ in place of $A$.
+
+The term $U_j^R$ kills $u$ on its own factor since $R=d+l+1$. Every edge must therefore use at least one incident projective line. As $w_j^2=0$, each uses precisely one. If an edge uses its left line, its predecessor must do the same, and similarly for the right lines. Thus only the all-left and all-right assignments occur.
+
+By \eqref{input} and $l=R-d-1$, the expression in \eqref{coeff} applied to $u$ gives $H_B^d u\, z_j^l$ times
+\[
+             F(A_{j,+},A_{j,-}),\qquad
+             F(a_+,a_-)=D(a_++a_-)-E(a_+-a_-)y.
+\]
+All operators have even degree. Consequently the desired product on $u^{\boxtimes m}$ equals the nonzero vector
+\begin{equation}\label{vector}
+         (H_B^d u)^{\boxtimes m}\prod_j z_j^l w_j
+\end{equation}
+times
+\begin{equation}\label{permanent}
+         \prod_j F(A_{j,+},A_{j,-})+
+                         \prod_j F(B_{j,+},B_{j,-}).
+\end{equation}
+Nonvanishing of \eqref{vector} follows from hard Lefschetz and Künneth.
+
+\paragraph{Exact cancellation in the quadratic field.}
+The subfield $\Q(y)$ is imaginary quadratic. For this paragraph only identify $y$ with $\sqrt{-1}\sqrt c$. The values of $F$ on strictly positive rational inputs are exactly
+\[
+            h+by,\qquad h,b\in\Q,\quad h>0,\quad |b|<(E/D)h .
+\]
+Indeed the inputs are $(h/D-b/E)/2$ and $(h/D+b/E)/2$. Choose $0<t<E/D$ rational so small that $\theta=\arg(1+t y)$ lies in $(0,\pi/4)$. Choose $m-1$ to be a nearest integer to $\pi/\theta$. Then
+\[
+               \gamma=-(1+t y)^{-(m-1)}\in\Q(y)
+\]
+has argument of absolute value at most $\theta/2$. In particular its real part is positive, and writing $\gamma=h+by$ we have $|b|/h\le\tan(\theta/2)/\sqrt c<t$. Use $F(A_{1,+},A_{1,-})=\gamma$, all other $A$-pairs giving $1+t y$, and all $B$-pairs giving $1$. These choices are rational and strictly positive and make \eqref{permanent} zero. Its two derivative columns in the variables $A_{1,+},A_{1,-}$ are
+\begin{equation}\label{columns}
+             (D-Ey)(1+t y)^{m-1},\qquad
+             (D+Ey)(1+t y)^{m-1}.
+\end{equation}
+They form a basis of $\Q(y)$ over $\Q$. This computation is an identity of the abstract quadratic field.
+
+\paragraph{Ample perturbation preserving exact cancellation.}
+Add to every $T_{j,\pm}$ the class
+\[
+                          \varepsilon\sum_i(H_i+z_i+w_i).
+\]
+Keep only $A_{1,+},A_{1,-}$ free. After applying to the test vector we still obtain a scalar times \eqref{vector}. Indeed replace every $C_i$ by $yH_i^d$ on the vector. The maximum possible exponents on the remaining variables $H_i,z_i,w_i$ are $d,l,1$, summing over the factors to exactly $mR$. Thus a surviving monomial must achieve all the maxima. The scalar is polynomial in $\varepsilon$ and the two free variables with coefficients in $\Q(y)$. It is jointly \emph{affine} in the free variables even after perturbation, since both occur only multiplied by the same $w_1$ and $w_1^2=0$.
+
+Setting the two coordinates in the basis $1,y$ equal to zero gives a rational two-by-two linear system. Its matrix at zero is invertible by \eqref{columns}. The solution entries are rational functions of $\varepsilon$ over $\Q$, regular and strictly positive at zero. Choose sufficiently small positive rational $\varepsilon$ with denominator prime to the characteristic. All parameters are again strictly positive rationals and the product still kills the test vector.
+
+Clear the projective-space denominators and take the smooth root covers of the $B$ factors as in the preceding discussion. The scalar zero persists. Each twisted summand is now ample. On its own base it is the pullback of $G^\pm(aH_B)$ with a further positive twist. On every other factor it has a positive ample line twist. The exterior product with ample lines and the direct sum of ample bundles are ample \cite{Har}. We have reached a contradiction to \eqref{top} in the exact degree $\dim Y-mR$. This proves Lemma~\ref{forbidden}.
+\end{proof}
+
+\section{A real character on all tests}\label{char}
+Write $\sum\cA^2$ for the set of finite sums of squares in $\cA$.
+
+\begin{lemma}\label{proper}
+We have $-1\notin\sum\cA^2$.
+\end{lemma}
+\begin{proof}
+Suppose $\sum_{j=1}^h y_j^2=-1$ and choose simultaneous tests as in Lemma~\ref{joint}. Put $m=h+1$ and take $T=(\PP^1)^{2m}$ with hyperplane classes $z_{j,+},z_{j,-}$, indexed by $0\le j\le h$, and sum polarization $a$. The vectors $v_j=z_{j,+}-z_{j,-}$ are primitive in degree two. Set $e=2m-2$. On their span the cycle
+\[
+        C'_j=-\frac{e!}{2}\,v_0 v_j
+                      \prod_{i\ne 0,j}z_{i,+}z_{i,-}\quad (1\le j\le h)
+\]
+acts as $a^e(E_{0j}+E_{j0})$. Indeed $v_j^2=-2z_{j,+}z_{j,-}$ and the sum of its two line classes kills $v_j$.
+
+On $B\times T$ take $\binom{d+e}d\sum_j C_j\boxtimes C'_j$ and the sum polarization. Relative to the $(d+e)$-th power of this polarization the matrix on the span of $u\boxtimes v_j$ is
+\[
+                   \begin{pmatrix}0&y^t\\ y&0\end{pmatrix}.
+\]
+It has an eigenvector $(\iota,y)$ with $\iota^2=-1$ in $K$. The input vectors are primitive and $e\ge m$, so the eigenvalue $\iota$ is a test value. This contradicts Lemma~\ref{forbidden}.
+\end{proof}
+
+\subsection{Bounds by a second projective bundle}
+
+It is important that the character take values in $\R$. We prove an algebraic bound for each generator. We keep the notation of \eqref{test} and \eqref{pair}.
+
+\begin{lemma}\label{bounds}
+If $a$ is a positive integer such that $G^\pm(aH_B)$ are ample, then for both signs
+\begin{equation}\label{bd}
+                  P_\pm(y)=(s+1)\binom{s}{d}a^d
+                         \ \pm\ \alpha(s-d+1)y
+                         \quad\text{belongs to }\sum\cA^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $r=N-d$, $l=s-d$, $B'=B\times\PP^l$ and $D=aH_B+z$, with $z$ the hyperplane class. Choose one sign and set
+\[
+ E=(G^\pm\oplus\OO)\otimes\OO(D),\qquad
+ T=\PP_{B'}(E),\qquad \xi=c_1(\OO_T(1)).
+\]
+Here and below we use the same letters for pulled back bundles and classes. The class $\xi$ is ample and $t=\dim T=r+2s$. The splitting principle gives
+\[
+ \begin{aligned}
+           c_s(E)&=(s+1)D^s\pm\alpha(s-d+1)CD^{s-d},\\
+           c_{s+1}(E)&=D^{s+1}\pm\alpha CD^{s-d+1}.
+ \end{aligned}
+\]
+Hence $c_s(E)u=P_\pm(y)H_B^d u\,z^l$ and $c_{s+1}(E)u=0$. Define
+\[
+          W(f)=\sum_{j=0}^s(-1)^j\xi^{s-j} c_j(E)f
+                        \in H^t(T),\qquad f\in H^r(B).
+\]
+The projective relation gives $\xi W(u)=0$ and the leading coefficient gives $W(u)\ne0$. Thus only the constant term in $\xi$ of $W(f)$ contributes when we multiply by $W(u)$. Integration along the projective bundle uses the leading term of $W(u)$, so
+\begin{equation}\label{W}
+           \int_T W(f)W(u)=(-1)^sP_\pm(y)\int_B f H_B^d u .
+\end{equation}
+
+Take $S=B\times(\PP^1)^{2s}$, with sum polarization $h$, projection $p:S\to B$, and $b=\dim S=t+d$. Put $w=\prod_{j=1}^s(w_{2j-1}-w_{2j})$ for the line classes $w_i$. Then $v=u\boxtimes w$ is primitive of degree $t$ and $h^dv=H_B^d u\boxtimes w$. The map
+\[
+            F:H^t(S)\longrightarrow H^t(T),\qquad
+            F(f)= W\left(\frac{p_*(fw)}{(-2)^s}\right)
+\]
+is algebraic. Since $\int w^2=(-2)^s$, we have $F(v)=W(u)$. Its transpose in the convention $\int_S f F^t q=\int_T F(f)q$ satisfies
+\[
+                         F^t W(u)=2^{-s}P_\pm(y)h^d v
+\]
+by \eqref{W}.
+
+Use algebraic degree projectors to represent $F$ by a cycle $Z$ on $S\times T$ of codimension $b$ with only bidegree $(2b-t,t)$. Multiplication by $Z$ sends
+\[
+     v\boxtimes1\mapsto [\pt]\boxtimes W(u),
+       \qquad 1\boxtimes W(u)\mapsto F^t W(u)\boxtimes[\pt].
+\]
+In the second formula pair on the left with $f\boxtimes1$. The integral of $(f\boxtimes W(u))Z$ is $\int_T F(f)W(u)$ since the total degree of $Z$ is even. This accounts also for odd $t$.
+
+Both input vectors are primitive for $h+\xi$. Its $b$-th power sends them, respectively, to
+\[
+ d_1 h^dv\boxtimes[\pt],\qquad d_2[\pt]\boxtimes W(u),
+ \qquad
+ d_1=\binom b t\int_T\xi^t,\quad d_2=\int_S h^b.
+\]
+We have $b>(b+t)/2$. The resulting two-by-two matrix has an eigenvalue $\lambda$ with $\lambda^2=2^{-s}P_\pm(y)/(d_1d_2)$. This is a test, and $d_1,d_2$ are positive rationals. A positive rational is a sum of rational squares. This proves \eqref{bd}.
+\end{proof}
+
+\begin{proposition}\label{choice}
+There is a unital homomorphism $\chi:\cA\to\R$.
+\end{proposition}
+\begin{proof}
+Extend $\sum\cA^2$ by Zorn's lemma to a maximal preordering $P$ excluding $-1$, using Lemma~\ref{proper}. Thus $P$ is closed under addition and multiplication. If neither $z$ nor $-z$ lies in $P$, adjoining each in turn gives
+$-1=a+bz=c-ez$ with $a,b,c,e\in P$. Then $(1+a)(1+c)+be z^2=0$, a contradiction. So $P$ is total and $I=P\cap(-P)$ is an ideal. For $z\in P\setminus I$, adjoining $-z$ shows $bz=1+a$ for some $a,b\in P$. If $zv\in I$ for $v\in P$, then $v+av\in I$, hence $-v\in P$. It follows that $I$ is prime.
+
+Take the ordered fraction field of $\cA/I$. By \eqref{bd} the image of each test is bounded in absolute value by a rational number, and therefore so is the image of every element of $\cA$. The standard part on the finite elements of an ordered field is a ring homomorphism to $\R$. Indeed, take the supremum of the rational lower bounds and approximate from both sides by rational numbers, using finite bounds on both factors for multiplication. Composition gives $\chi$.
+\end{proof}
+
+This operation can have a kernel. The point of the construction will be to preserve all the tensor identities needed for the cohomology axioms, including identities involving specified inverses.
+
+\section{Positive squares without algebraic inverse operators}
+
+\subsection{High primitive classes}
+
+Let $T$ be a smooth projective $N$-fold with integral ample class $h$, $0\le e\le N$, and $r=N-e$ even. For a rational algebraic $a\in H^{N+e}(T)$ with $ha=0$ put
+\[
+             x=(h^e)^{-1}a,\qquad
+             Q_h(a)=(-1)^{r/2}\int_T x a .
+\]
+The vector $x$ need not be algebraic.
+
+\begin{lemma}\label{high}
+$Q_h(a)\in\sum\cA^2$.
+\end{lemma}
+\begin{proof}
+The zero vector is immediate. For $r=0$ the expression is $(\int_T a)^2/\int_T h^N$. Otherwise take
+\[
+          T_0=(\PP^1)^r\times \PP^e,\qquad
+          x_0=\prod_{j=1}^{r/2}(z_{2j-1}-z_{2j}),\qquad
+          a_0=h_0^e x_0
+\]
+with the sum polarization $h_0$. Then $h_0a_0=0$ and $\int_{T_0}x_0a_0=(-2)^{r/2}$. Put $d=N+e=2N-r$. On $T\times T_0$ the vectors $x\boxtimes 1$ and $1\boxtimes x_0$ are independent and primitive for the sum polarization. Its $d$-th power sends them to
+\[
+          d_1 a\boxtimes[\pt],\qquad
+          d_2[\pt]\boxtimes a_0,\qquad
+          d_1=\binom d N\int_{T_0}h_0^N,\quad
+          d_2=\binom d N\int_T h^N .
+\]
+Relative to this map multiplication by $a\boxtimes a_0$ is off-diagonal on the displayed inputs. Its eigenvalue $\lambda$ satisfies
+\[
+                    \lambda^2=\frac{2^{r/2}}{d_1d_2}\, Q_h(a).
+\]
+We have $d<2N$ and the stabilization after Lemma~\ref{joint} covers $e=0$. Thus $\lambda\in\cA$, as required.
+\end{proof}
+
+\subsection{A form on a full cohomology space}
+
+We call an expression an \emph{augmented tensor} if it is obtained from rational algebraic classes in specified homogeneous Künneth components by tensor products, rational linear combinations, permutations, Poincaré duality and contraction, with the additional use of inverses of ordinary hard Lefschetz maps for integral ample classes. This includes the corresponding expressions for maps, by moving inputs to dual slots. With no inverse Lefschetz maps the result is algebraic. Indeed we have algebraic degree projectors and diagonal classes. On homogeneous slots the ordinary permutation differs from the geometric permutation only by a rational sign. We use \emph{ordinary}, unsigned tensor algebra below, displaying the sign when we integrate on a product.
+
+For an $n$-fold $X$, $0\le r\le n$, and an integral ample class $L$, write
+\[
+ V=H^r(X),\qquad U=H^{2n-r}(X),\qquad
+ M_0=L^{n-r}:V\to U.
+\]
+We use the identification $U=V^\vee$ given by $u(v)=\int_X vu$. A space $U$ with this data will be called a high slot. We need a bilinear form on it for which all rational algebraic tensors in products of high slots have positive squares after applying $\chi$. To construct it, take $l>2n$, $T=X\times\PP^l$, $h=L+z$ and $e=n+l-r$, with $z$ the hyperplane class. Put
+\[
+             D_L=\sum_{i=0}^l(-L)^i z^{l-i}.
+\]
+Thus $hD_L=0$. We have two identifications
+\begin{align*}
+ \ker(h^{e+1}:H^r(T)\to H^{r+2e+2}(T))
+      &\ \xrightarrow[\sim]{\,z=-L\,}\ V,\\
+ \ker(h:H^{2\dim T-r}(T)\to H^{2\dim T-r+2}(T))
+      &\ \xrightarrow[\sim]{\,[z^l]\,}\ U .
+\end{align*}
+For the first, the quotient by $hH^{r-2}(T)$ is evaluation at $-L$, since the projective relation does not intervene. Use the Lefschetz decomposition. For the second, the inverse is $u\mapsto D_Lu$, as one sees recursively from $hb=0$. The identifications are dual since
+$\int_T f D_Lu=\int_X f(-L)u$.
+
+Write $\widetilde v$ for the primitive lift of $v$. The primitive isomorphism $h^e$ becomes
+\[
+        M:V\longrightarrow U,\qquad Mv=[z^l]h^e\widetilde v .
+\]
+Both $M$ and $M^{-1}$ are augmented. For $M$ project the class $v\boxtimes1$ to its primitive part by subtracting $h(h^{e+2})^{-1}h^{e+1}(v\boxtimes1)$, with the correction zero for $r<2$. For the inverse apply $(h^e)^{-1}$ to $D_Lu$ and evaluate at $-L$. Define
+\begin{equation}\label{g}
+      g(u,w)=(-1)^{\lfloor r/2\rfloor}\int_X (M^{-1}u)w .
+\end{equation}
+This form is nondegenerate, symmetric for even $r$ and alternating for odd $r$, by the dual identifications and the analogous symmetry of the primitive pairing on $T$. The form and its inverse are augmented.
+
+\begin{lemma}\label{strings}
+The operator $M_0^{-1}M$ acts on $L^j\ker L^{n-r+2j+1}\subset H^r(X)$, with the kernel taken in degree $r-2j$, by a nonzero rational scalar $c_j$. In particular $c_0=\binom e l$ on the primitive part.
+\end{lemma}
+\begin{proof}
+Take one primitive generator $v$ in degree $r-2j$ and its $L$-string, tensored with $\Q[z]/z^{l+1}$ in the formal bases of these strings. Multiplication by $h$ has integral matrices. The whole space is a direct sum of such blocks over $K$, using generators in all primitive degrees. The primitive lift of $L^jv$ belongs to this block, and its coordinates in the basis $L^iv\,z^{j-i}$ are rational by uniqueness of the solution of the primitive and evaluation equations. Its image under $h^e$ has $z^l$-coefficient $c_j L^{n-r+j}v$. The scalar is nonzero by the two isomorphisms above, and the matrices depend only on $n,r,l,j$. For $j=0$ the lift is $v\boxtimes1$ itself.
+\end{proof}
+
+\subsection{The tensor sign}
+
+Let $W=\bigotimes_i U_i$ be a finite word of high slots, with repetitions permitted. Put $g_W=\bigotimes_i g_i$, taking ordinary products of pairings. For the empty word use the usual multiplication of scalars.
+
+\begin{lemma}\label{algsquare}
+For every rational algebraic $b\in W$ we have $g_W(b,b)\in\sum\cA^2$.
+\end{lemma}
+\begin{proof}
+The empty word and $b=0$ are immediate. Otherwise $R=\sum_i r_i$ is even by algebraicity. On $\prod_i T_i$ the class $a=(\bigotimes_i D_{L_i})b$ is rational algebraic and killed by $\sum_i h_i$. On products of the low primitive lifts, the power $E=\sum_i e_i$ of the sum polarization acts by $\bigotimes_i h_i^{e_i}$ times $m=E!/\prod_i e_i!$. Thus the preimage of $a$ is obtained by applying the $M_i^{-1}$, lifting each factor, and dividing by $m$. In the pairing against $a$ the sign for passing from product integration to the ordinary tensor pairing is $(-1)^{\sum_{i<j}r_i r_j}$. Since
+\[
+      \frac R2+\sum_{i<j}r_i r_j
+                  \equiv\sum_i\left\lfloor\frac{r_i}{2}\right\rfloor
+                     \pmod 2 ,
+\]
+we have $g_W(b,b)=m Q_{\sum h_i}(a)$. Apply Lemma~\ref{high}.
+\end{proof}
+
+\subsection{Clearing inverses}
+
+\begin{proposition}\label{clearing}
+Every augmented scalar belongs to $\cA$. For every augmented tensor $t$ in a word $W$ of high slots, $g_W(t,t)\in\sum\cA^2$.
+\end{proposition}
+\begin{proof}
+Consider a single inverse $M_0^{-1}:U\to V$. We may ignore zero spaces. Put $b=\dim U$. The tensor of $M_0$ lies in $U\otimes U$ and is algebraic. Take the algebraic determinant tensor
+\[
+             \delta\in\det U\otimes\det U\subset U^{\otimes 2b}.
+\]
+Explicitly, group the first and second factors of $M_0^{\otimes b}$, pass to exterior powers in both lists, divide by $b!$ and embed both exterior powers by the unnormalized signed sums. In a basis of $U$ this gives $\det(M_0)$ times the tensor square of the alternating basis tensor, using the dual basis of $V$. Its squared length is
+\begin{equation}\label{volume}
+         g_{U^{\otimes 2b}}(\delta,\delta)
+              =(b!)^2 \big(\det(g)\det(M_0)\big)^2
+              =(b!)^2\det(M_0^{-1}M)^{-2}\in\Q_{>0}
+\end{equation}
+by \eqref{g} and Lemma~\ref{strings}. This computation works for an alternating form as well.
+
+Regard the inverse as an operation on two $U$ slots with scalar output $w(M_0^{-1}u)$. The output tensored with $\delta$ is obtained by the same two exterior operations, now on $(u\otimes w)\otimes M_0^{\otimes(b-1)}$ with divisor $(b-1)!$. Indeed this is the derivative at zero of the determinant tensor for $M_0+t(u\otimes w)$, in the convention that $u\otimes w$ maps $v$ to $w(v)u$. Thus this new operation is algebraic.
+
+In a tensor expression cut out every inverse, leaving both inputs to each such contraction free. This works also for an inverse used as a tensor, by putting identity tensors on its two legs. The remaining tensor is algebraic in the original high slots and the additional pairs of high slots, by Poincaré duality. Perform the exterior operations just described for all the cuts. Hence
+\[
+              t\otimes\Delta\quad\text{is algebraic}
+\]
+where $\Delta$ is the product of the corresponding determinant tensors. In a sum of expressions take a common list, adding the unused algebraic $\delta$'s on each term. Write $D$ for the word containing $\Delta$. By \eqref{volume}, $c=g_D(\Delta,\Delta)$ is positive rational. Lemma~\ref{algsquare} applied to $t\otimes\Delta$ gives the square assertion after division by $c$.
+
+For a scalar $z$ we have two algebraic tensors $z\Delta,\Delta$ in $D$. This word has even parity, so its form is symmetric. Polarizing Lemma~\ref{algsquare} shows that $cz=g_D(z\Delta,\Delta)\in\cA$. This proves the scalar assertion.
+\end{proof}
+
+All calculations remain valid if high slots for the same cohomology space but different choices of $L$ are kept distinct. The identity map between them is an augmented tensor. From now on fix one character $\chi$ as in Proposition~\ref{choice}. In particular for every augmented $t$ as in Proposition~\ref{clearing} we have
+\begin{equation}\label{norm}
+                     \chi(g_W(t,t))\ge0 .
+\end{equation}
+
+\section{Simultaneous compact realization}\label{realization}
+
+We give the precise passage from scalar values to tensors. This is the step that produces a common antilinear operator for all geometric operations.
+
+\subsection{Models}
+
+For each high slot take a complex model of the same dimension $b$ with the indicated bilinear form and antilinear operator. In the following table the matrix of the form acts as $g(v,w)=v^t G w$.
+\[
+\begin{array}{c|c|c|c}
+ &G&Jv&\text{compact group}\\ \hline
+ r\text{ even}& I&\bar v&O(b,\R)\\
+ r\text{ odd}& \Omega=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)
+              &-\Omega\bar v&\mathrm{USp}(b)
+\end{array}
+\]
+In the second line $b$ is even by \eqref{g}. These groups preserve $g$ and commute with $J$. In both lines $g(Jv,Jw)=\overline{g(v,w)}$ and $g(v,Jw)=v^t\bar w$.
+
+A word $W$ of even total parity has a model with the real form $W_{\R}$ fixed by the tensor product of its $J$'s. The ordinary product form $g_W$ on this real form is positive definite, since $g_W(v,J_Wv)$ on the whole model is the usual squared Hermitian norm. Pairings, inverse pairings and permutations respect these real forms. Every nonzero augmented tensor has even total parity.
+
+\begin{proposition}\label{realize}
+Take any set of augmented tensors in even words of high slots. There are simultaneous choices of model tensors in $W_{\R}$ for which \emph{every} complete contraction with the model pairings has value $\chi$ of its value on the original tensors. The choices are unique up to the product of the displayed compact groups.
+\end{proposition}
+
+\begin{proof}
+First take finitely many tensors, with direct sum of real model spaces $P$ and product of the corresponding compact groups $G_c$, one factor per distinct slot. Call a polynomial obtained by completely pairing slots of copies of the input tensors a contraction. We allow rational constants and disjoint products. Only slots of the same label are paired.
+
+\paragraph{Invariant polynomials.}
+The contractions span $\R[P]^{G_c}$ over $\R$. More generally equivariant linear maps between finite sums of real even words are spanned by the maps made using permutations, pairings and inverse pairings. Indeed complexify the real forms. The compact groups are Zariski dense in the complex orthogonal and symplectic groups. This follows from the complexifications of their Lie algebras and, in the orthogonal case, the presence of a reflection. The first fundamental theorems for these groups \cite{Weyl} apply separately to the tensor powers of each slot. Dualizing gives the assertion for maps, and polarization gives the polynomial assertion. The spanning maps are real on the indicated forms, so taking real parts of coefficients suffices. Using the full orthogonal group is important here.
+
+Every contraction evaluated on the original tuple is an augmented scalar, since \eqref{g} is augmented. Assign to a contraction the image of this scalar under $\chi$. This gives a well-defined real algebra homomorphism
+\[
+                        \phi:\R[P]^{G_c}\to\R .
+\]
+To verify this, a rational linear relation among contractions on $P$ holds on its complexification by polynomial identity. The complex model matrices $G$ have rational entries. Consequently this identity holds also over $K$, since the original forms are equivalent over $K$ to the same standard matrices. Applying $\chi$ preserves the relation. For real relations, expand the finitely many complexified polynomial expressions in the standard complex bases, before restricting to $P$. The coefficient matrix has rational entries, so its real kernel is spanned by its rational kernel. This proves well-definedness. Disjoint products give multiplicativity.
+
+\paragraph{Averaging a square.}
+Let $\operatorname{Av}$ denote averaging over $G_c$ for Haar probability measure. We claim that for every real polynomial $f$ on $P$,
+\begin{equation}\label{averaged}
+                       \phi\big(\operatorname{Av}(f^2)\big)\ge0 .
+\end{equation}
+Write $f(x)=\langle a,m(x)\rangle$ in the Euclidean space $E=\bigoplus_{j=0}^d P^{\otimes j}$, with $m(x)=(1,x,\ldots,x^{\otimes d})$. In orthonormal coordinates put
+\[
+           B=\left(\int_{G_c} k aa^t k^{-1}\,dk\right)^{1/2}.
+\]
+The positive semidefinite square root commutes with $G_c$, and
+$\operatorname{Av}(f^2)(x)=\langle Bm(x),Bm(x)\rangle$.
+The space $E$ is a sum of real even words. By the equivariant statement above, each component of $Bm(x)$ is a real linear combination of tensor expressions using only pairings, inverse pairings, permutations and the given tensors. In a complete contraction, inverse pairings can be cancelled against pairings along paths, using a minus sign on reversing an alternating pairing. An isolated closed loop contributes a signed dimension. Hence the prescription by $\phi$ covers these expressions too. With rational coefficients these are augmented tensors on the original side, so \eqref{norm} proves \eqref{averaged} for rational linear combinations. The evaluation of each squared norm under $\phi$ is a quadratic polynomial in the coefficients. Density gives the assertion for real coefficients.
+
+\paragraph{Existence.}
+Consider the equations $q(x)=\phi(q)$ for all invariant polynomials $q$. If there is no solution in $P$, the real Nullstellensatz \cite{BCR} gives an identity
+\[
+                 -1=\sum_i f_i^2+\sum_j h_j(q_j-\phi(q_j))
+\]
+in real polynomials. Only finitely many equations occur, by Noetherianity. Average and apply $\phi$. Each term with $q_j-\phi(q_j)$ disappears since this factor is invariant. The squares contribute nonnegative numbers by \eqref{averaged}, a contradiction.
+
+For an arbitrary set of tensors, restrict each unknown from the start to the sphere of its prescribed squared length, allowing radius zero. This condition is itself a contraction equation. Every finite subsystem of the closed conditions on this product of compact spaces has a solution by the finite argument. Compactness gives a simultaneous solution.
+
+\paragraph{Uniqueness up to isometry.}
+Two distinct compact orbits in a finite tuple space are separated by an invariant polynomial. Indeed approximate the continuous function taking values zero and one on the two orbits uniformly on their union by a polynomial, by Stone--Weierstrass, and average. Thus all finite lists are matched by isometries. The closed matching conditions in the product of the compact groups have the finite intersection property, proving the general assertion.
+\end{proof}
+
+\begin{corollary}\label{open}
+All rational tensor identities in the input data, formed using the indicated pairings and their inverses, hold in the model. This includes identities with free slots.
+\end{corollary}
+\begin{proof}
+A difference tensor $t$ in such an identity is fixed by the model real structure. Its squared norm is a complete contraction, or a rational linear combination of such contractions. If the original tensor is zero, this norm is $\chi(0)=0$. Positivity on the model real form gives the identity.
+\end{proof}
+
+The proof uses no isomorphism between $K$ and $\C$ and no requirement that the orbit of the original tuple be closed.
+
+\section{Construction of the cohomology}\label{construct}
+
+\subsection{The geometric finite field}
+
+Choose a set of representatives of all smooth projective varieties over $\overline{\F}_p$. Keep high slots for all integral ample polarizations. Take as a family in Proposition~\ref{realize} all augmented tensors with high outputs, including multiple occurrences if desired. We explain how to read the other spaces, inputs and operations in this one family.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Represent a low degree $r<n$ by its high partner through $M_0$. Represent a high or middle degree directly. Keep track of the actual degree for the grading, inserting a Tate line when required. For each degree take one reference polarization. Retain the transition maps and inverses between all the presentations. These are augmented. In particular the middle degree has $M_0=1$.
+\item Once all spaces have high presentations, move the inputs of any map to outputs by the inverse of $g$, with one fixed order of the two arguments. This uses only augmented operations. Decode in the model by contraction with $g$ in the matching order. In these conventions the equality of the prescribed form with the expression \eqref{g} is itself a rational tensor identity, since the maps $M^{-1}$ and the Poincaré pairings are included. Thus the model forms really are the forms computed from the resulting operations.
+\item In a word of even total parity, a fixed tensor decoded as a map intertwines the source and target antilinear operators. For example $g(Jv,Jw)=\overline{g(v,w)}$ proves this for the contraction removing one input. All transitions are therefore isomorphisms commuting with $J$, by Corollary~\ref{open} applied to the inverse identities. In this way we use a single space in each degree and can compute in any of its presentations.
+\end{enumerate}
+
+Take these complex spaces with $J$ and the cohomological grading as $\bH$. On a point identify the complex line with its usual model by sending the unit to $1$, and likewise identify Tate powers using the hyperplane class on $\PP^1$ and its products. All rational algebraic classes in the prescribed degrees are fixed by $J$. A class of codimension $i$ gives a map $\one(-i)\to\bH^{2i}$. An operation shifting cohomological degree by $2i$ becomes weight preserving after tensoring its source with $\one(-i)$.
+
+The pullbacks, cup products, units, traces, pushforwards, exterior products and cycle maps are included. For example a graph, a diagonal and a small diagonal give the relevant maps after contracting with Poincaré duality. Künneth maps and their inverses are algebraic tensors by using the diagonal of the product with degree projectors on the factors. Duality includes the inverse pairing given by the diagonal. Functoriality, the graded ring axioms, the Künneth coherence and inverse identities, the projection formula and all cycle class identities transfer by Corollary~\ref{open}. This includes every individual relation coming from rational equivalence. Identities with zero slots assert nothing additional. The trace on a point class is $1$, and the product trace identity transfers. The isomorphisms at the point, in top degree for a connected variety and in degree two on $\PP^1$ now follow by dimension. The vanishing outside $[0,2\dim X]$ and in degree one of $\PP^1$ follows as well. Thus the Weil axioms hold.
+
+The hard Lefschetz inverses are included, so the resulting theory has hard Lefschetz for integral ample classes. For a smooth ample divisor $i:Y\hookrightarrow X$ of a smooth projective $n$-fold, $i_*i^*$ is multiplication by $[Y]$. Thus $i^*$ is injective below degree $n$, by hard Lefschetz. Below degree $n-1$ it is an isomorphism by the equality of dimensions in the original weak Lefschetz theorem. The same construction on components gives the assertion for disconnected varieties and the normalization in degree zero. In fact the theory is tight in the sense of \cite[Definition~8.3.4]{BVK}. The extra Albanese invariance follows since the actions of the partial Chow projectors in \cite[(7.7)]{BVK} are rational tensor identities in the input theory, so they transfer, including for the general $k$ treated below.
+
+\subsection{Polarization}
+
+Let $v\in\bH^r(X)$ be primitive for integral ample $L$ and set $u=L^{n-r}v$. Compute using the presentation for this $L$. By Lemma~\ref{strings} in the model,
+\[
+                   M^{-1}u=\binom e l^{-1}v .
+\]
+Indeed the proof for $j=0$ uses only that $v\boxtimes1$ is primitive, the projective space relation and the binomial theorem in the resulting theory. Since $L$ is fixed, \eqref{g} gives
+\[
+  0<g(u,Ju)=
+     \binom e l^{-1}(-1)^{\lfloor r/2\rfloor}\int_X v\,(Jv)L^{n-r}
+                 \qquad(v\ne0).
+\]
+Here positivity holds on all model vectors, even when $J^2=-1$ and there are no nonzero fixed vectors. This proves the ordinary primitive signs.
+
+\subsection{Other algebraically closed fields}
+
+Let $k\supset\overline{\F}_p$ be algebraically closed and use geometric $\ell$-adic cohomology over $k$ as input, with the Tate trivialization extended from $\overline{\F}_p$. On this field allow degree projectors as additional formal operations, whether or not they are known to be algebraic. Keep the character $\chi$ on the ring $\cA$ constructed over $\overline{\F}_p$.
+
+For any finite expression in the data, spread the varieties, chosen line bundles, morphisms and cycles over a common smooth connected base of finite type over $\overline{\F}_p$, shrinking so the varieties are smooth projective over the base, the chosen ample bundles relatively ample and the cycles flat with the required codimensions. One may first choose a finitely generated field of definition inside $k$. The cohomology sheaves are lisse by smooth proper base change. The operations used above are morphisms of these sheaves, including the homogeneous projectors, since each degree is a separate sheaf. For the cycle classes this is the usual compatibility of the relative class with restriction to a fiber, obtained by taking the total class on the smooth family and restricting. Inverses of hard Lefschetz are morphisms as well, since these maps are isomorphisms on every geometric fiber.
+
+In particular any closed contraction is a scalar on a constant rank-one sheaf and is the same at the geometric generic point and at a closed point. At the latter the projectors are algebraic. Thus the scalar belongs to the same $\cA$, and \eqref{norm} holds for every expression by specialization of its squared length. These are precisely the two inputs needed for Proposition~\ref{realize}. Each finite verification may use a different model of the data, because the scalar evaluated in $K$ on the original variety is unchanged. This gives a simultaneous theory over $k$. Restriction to the old data is isomorphic to the previous theory by the uniqueness in Proposition~\ref{realize}.
+
+\subsection{Mixed real ample classes}
+
+The Chern class of a divisor depends only on its numerical class with rational coefficients, by the corresponding assertion in $\ell$-adic cohomology and Corollary~\ref{open}. Use real linear extension on $\NS(X)_{\R}$. We give the hyperplane argument, in the spirit of \cite[Proposition~3.5]{AHL}, for the mixed assertion in Theorem~\ref{main}. Use induction on $n$, the case of dimension zero being immediate.
+
+First prove invertibility of $P=L_1\cdots L_{n-r}$ for all real ample lists in dimension $n$. The case $r=n$ is trivial. Otherwise set $P'=L_2\cdots L_{n-r}$ and write $L_1=\sum_j a_j[D_j]$ with $a_j>0$ and $i_j:D_j\hookrightarrow X$ smooth very ample divisors. This is possible by openness of the ample cone, rational approximation in a small simplex, taking very ample multiples and Bertini. Suppose $Pv=0$ with $v\ne0$. All $i_j^*v$ are nonzero by weak Lefschetz. They are primitive for $P'|_{D_j}$ with auxiliary class $L_1|_{D_j}$, because $i_j^*(Pv)=0$. By induction
+\[
+  0=(-1)^{\lfloor r/2\rfloor}\int_X v\,(Jv)P
+   =\sum_j a_j(-1)^{\lfloor r/2\rfloor}
+                 \int_{D_j} i_j^*v\,J(i_j^*v)\,i_j^*P'>0.
+\]
+This is impossible. Duality gives invertibility.
+
+The signed Hermitian form in \eqref{positive} is now nondegenerate on the whole degree $r$. It is Hermitian since $J^2=(-1)^r$ and the Poincaré pairing has the matching symmetry. On $A\bH^{r-2}$ its nondegeneracy follows from invertibility for $A^2P$ in degree $r-2$. Its orthogonal complement is $\ker(AP)$, with the first summand understood as zero for $r<2$. The restriction to that kernel is thus nondegenerate of constant dimension throughout the connected product of ample cones. Its signature is constant by continuity. Taking all classes equal to one integral ample class proves \eqref{positive}.
+
+\subsection{Traces}
+
+For an algebraic endocorrespondence of degree zero with rational coefficients, the trace of each positive power on a single degree is a rational number in the input theory. Over $\overline{\F}_p$ use the algebraic degree projector and the diagonal trace formula, multiplying the graded trace by the sign of that degree. The projectors can be taken simultaneously for all $\ell\ne p$ by interpolation on the full Frobenius characteristic polynomials in the separate weights \cite{KM}. This uses their coprimality and allows multiplicities. For general $k$ spread and specialize to compute the same scalar. Thus these traces are independent of $\ell$. Each is an augmented contraction, and its rational value is fixed by $\chi$. Newton's identities give assertion \textup{(iii)}. This completes the proof of Theorem~\ref{main}.
+
+\section{Consequences for operators}
+
+\begin{corollary}\label{realroots}
+Let $Z$ be a rational endocorrespondence of degree zero on a smooth projective $X/k$. In every odd degree the common characteristic polynomial of $Z$ is nonnegative on the whole real axis. Every real root has even multiplicity.
+\end{corollary}
+\begin{proof}
+On the new realization the generalized eigenspace of a real eigenvalue is $J$-stable. Since $J^2=-1$ there, its complex dimension is even. Complex roots occur in conjugate pairs. Apply Theorem~\ref{main}\textup{(iii)}.
+\end{proof}
+
+This requires no polarizability assumption on $Z$. There is an analogous statement for algebras of operators. Suppose a real matrix algebra $M_d(\R)$ acts on a $J$-stable subspace of odd degree by operators commuting with $J$. Then the multiplicity of the standard complex module is even, by cutting with a diagonal matrix unit. In even degree the corresponding assertion holds for $M_d(\HH)$, where $\HH$ denotes Hamilton's quaternions. A diagonal matrix unit cuts out the complexification of a real $\HH$-module, whose real dimension is divisible by four. Thus the complex two-dimensional simple module occurs there with even multiplicity.
+
+\begin{corollary}\label{unitary}
+Let $X$ be connected and let $f:X\to X$ be an endomorphism with $f^*L=qL$ for an ample class $L$ and a positive real number $q$. On $\bH^i(X)$ the operator $q^{-i/2}f^*$ is unitary for a positive Hermitian form depending only on $L$ and $i$.
+\end{corollary}
+\begin{proof}
+Work on a connected $n$-fold. The polarization implies $f$ is finite of degree $q^n$, by intersection with curves and the top self-intersection. It preserves the primitive spaces. The integral in \eqref{positive} with $P=L^{n-r}$ is multiplied by $q^r$ under pullback of both vectors, by the projection formula. Transport this metric to each Lefschetz summand $L^j\prim^r$ and make the sum orthogonal. Pullback there is $q^j$ times pullback on $\prim^r$, as required.
+\end{proof}
+
+In particular this gives semisimple Frobenius in $\bH$ for varieties over finite fields. It is important that only characteristic polynomials were transferred back in Theorem~\ref{main}. This argument does not prove semisimplicity of a prescribed $\ell$-adic Frobenius.
+
+\subsection{A real fiber functor in even weights}
+
+There is also a consequence for the pure \emph{numerical} category, as suggested in \cite{MO}. We spell out the change of functor that this entails.
+
+\begin{corollary}\label{numfunctor}
+Over $\overline{\F}_p$, rational numerical motives with the usual parity modification of the symmetry admit a faithful exact tensor functor to real isocrystals preserving the weight grading. Their full subcategory of even weights admits a real fiber functor.
+\end{corollary}
+\begin{proof}
+Let $\mathcal M$ denote the category of rational homological motives for the input theory $H$, including Tate twists and summands. By the algebraic degree projectors there is a weight grading. On homogeneous objects of weights $i,j$ multiply the geometric symmetry by $(-1)^{ij}$. Then the ordinary underlying vector space realization is faithful and symmetric. Each object has a vanishing sufficiently high exterior power, as can be tested in that realization. The category is essentially small, rigid and pseudo-abelian with $\operatorname{End}(\one)=\Q$. In particular it is a positive Kimura category.
+
+The tensor ideal of morphisms pairing to zero by trace with every opposite morphism is the numerical ideal. This follows from the diagonal trace formula on products, using the degree projectors to test one weight at a time, so that the symmetry change contributes only a fixed sign. It passes to summands by inserting their projectors. The André--Kahn splitting theorem in the form \cite[Theorem~4.4.6]{OS} gives a tensor section of the quotient by this ideal. Passing to direct summands if necessary gives a section on numerical motives, since $\mathcal M$ is pseudo-abelian. A lift of a pure object of weight $i$ has no component of another weight. Indeed any such component would have zero numerical image and thus zero categorical dimension, which is its ordinary vector space dimension with the modified symmetry.
+
+By Corollary~\ref{open}, input homological equalities of correspondences hold in $\bH$. Thus $\bH$ gives a tensor realization of $\mathcal M$ with this symmetry. Compose it with the section. The resulting functor is faithful because the trace pairing in the quotient detects every nonzero morphism. It is exact by semisimplicity of numerical motives \cite{Jan}. On even weights take the fixed real spaces and forget the grading. This preserves tensor products since $J$ is an involution there.
+\end{proof}
+
+The section is a choice. The functor just obtained on numerical motives need not send the numerical class of a specified algebraic map to its original action on $\bH$. In particular no hard Lefschetz assertion on the numerical category follows from this corollary.
+
+\section{Uniform bounds for effective cycles}\label{effective}
+
+We give a quantitative property of this same realization. Fix arbitrary norms on the finite-dimensional complex cohomology spaces. Write $\ll$ for an upper bound up to a constant depending on the fixed varieties, polarizations, degrees and norms.
+
+\begin{theorem}\label{effectivecycles}
+For a smooth projective $n$-fold $X/k$ with integral ample class $L$, and all effective real $m$-cycles $Z$ on $X$,
+\begin{equation}\label{mass}
+                        \|\cl_{\bH}(Z)\|\ll\int_Z L^m .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First work over $\overline{\F}_p$. Take $Z$ integral. Write $j=2(n-m)$, $r=\min(j,2n-j)$ and form the high-slot class $b(Z)$ by applying $L^{n-j}$ to $[Z]$ if $j<n$, and using $[Z]$ otherwise. We can assume $r>0$, the extreme degrees being immediate. It suffices to bound the squared length $\chi(g(b(Z),b(Z)))$ by a constant times $(\deg_L Z)^2$, since $b(Z)$ is fixed by $J$ in the model and this is its squared Hermitian norm. Use the primitive lift $T=X\times\PP^l$ of dimension $N=n+l$ with $l>2n$, $h=L+z$, and set $a(Z)=D_L b(Z)$. By the dual identifications in \eqref{g},
+\[
+                     g(b(Z),b(Z))=Q_h(a(Z)).
+\]
+
+The key is to perform the eigenvalue test of Lemma~\ref{high} with a \emph{fixed} cycle before making $Z$ vary. There exists a rational algebraic tensor
+\[
+           P\in H^{2N-r}(T)\otimes H^{2m}(X)
+\]
+which contracts with $[Z]$ on the $X$ factor to give $a(Z)$. Indeed all the operations defining $a(Z)$ from $[Z]$ are algebraic, and we have the degree projectors. Use the same model $T_0,h_0,x_0,a_0$ as in Lemma~\ref{high}. On $T\times T_0\times X$ put $C=P_{13}(a_0)_2$ and $H'=h+h_0+L$. The codimension $d=2N-r+m$ of $C$ exceeds $(2N+n)/2$ by the choice of $l$. Choose the bundles of \eqref{pair} and their common ample twist $aH'$ on this one fixed variety. Choose their rank $s$ larger than $2N+n+1$.
+
+Take a smooth projective alteration $f:Y\to Z\hookrightarrow X$ of degree $\rho$ over $Z$ \cite{dJ}. On $Y$ take $A=f^*L+\varepsilon A'$ with $A'$ integral ample and $\varepsilon>0$ small rational with denominator prime to $p$, so
+\[
+             \rho\deg_L Z\le \nu=\int_Y A^m\le 2\rho\deg_L Z .
+\]
+Use the smooth finite root cover from Section~\ref{primitives} if needed to make $A$ integral, incorporating its degree in $\rho$ and $\nu$. The pulled back bundles on $T\times T_0\times Y$ twisted by $a(h+h_0+A)$ are ample. Indeed before the additional positive twist from $Y$ they are pullbacks of ample bundles. To see ampleness on the projectivization, embed the pullback projective bundle into the product of the original projective bundle with $Y$ by the graph of $f$. The extra ample twist on $Y$ makes the tautological class the restriction of an ample rational class on this product. In particular the constants $s,\alpha,a$ in Lemma~\ref{bounds} are independent of $Z$ and of the alteration.
+
+Suppose $a(Z)\ne0$ in the input theory. Use the same two vectors as in Lemma~\ref{high}, now with a unit appended on $Y$. They are primitive of degree $r$ for $h+h_0+A$. Since the last slot of $C$ has degree $2m$, multiplication by the pullback of $C$ on these vectors is multiplication by $\rho a(Z)\boxtimes a_0$ with a point class appended on $Y$. The $d$-th power of the polarization acts as the power $2N-r$ on the old product times $\binom d m\nu$, again with the point class appended. Consequently there is a test value $\lambda$ with
+\[
+             \lambda^2=c\left(\frac{\rho}{\nu}\right)^2 Q_h(a(Z)),
+ \qquad
+             c=\frac{2^{r/2}}{d_1d_2\binom d m^2}\in\Q_{>0},
+\]
+where $d_1,d_2$ are the fixed constants of Lemma~\ref{high} on $T\times T_0$. Lemma~\ref{bounds} bounds $|\chi(\lambda)|$ uniformly. The upper bound on $\nu$ proves \eqref{mass}. If $a(Z)=0$, then $b(Z)=0$ by coefficient extraction and the estimate holds as well. Additivity and the triangle inequality handle effective real sums.
+
+\paragraph{One common special fiber.}
+Over general $k$ choose a smooth integral base over $\overline{\F}_p$ carrying a smooth projective model of the fixed $X,L$ and choose one closed point of this base. Every integral $Z$ can be specialized to an effective cycle on this \emph{same} fiber, preserving the degree and the closed scalar $g(b(Z),b(Z))$. Indeed fix a relatively very ample multiple and take the reduced closure of the Hilbert point of $Z$ in the relative Hilbert scheme for its Hilbert polynomial. This closure dominates the base, and is projective over it, hence surjects. Take a smooth alteration of the closure \cite{dJ}, still surjective, and pull back the universal flat family. Its generic fiber gives $Z$ after extension to $k$, choosing an embedding of the finite extension of function fields into $k$. The smooth base has a closed point over the original fixed point. On this base the same argument as in Section~\ref{construct} applies to the total cycle class. By flatness, the refined restriction gives the fundamental $m$-cycle of the fiber with its multiplicities \cite{Ful}, even for a nonreduced special fiber. Thus a single finite-field bound applies to all these scalars after $\chi$. This proves \eqref{mass} over $k$.
+\end{proof}
+
+\subsection{Effective correspondences}
+
+Let $Z$ be an effective real $n$-cycle on $X\times X$. Use the action $Z^*v=p_{1*}([Z]p_2^*v)$ and set
+\[
+               d_i(Z)=\int_Z L_1^{n-i}L_2^i,
+                \qquad L_j=p_j^*L .
+\]
+
+\begin{corollary}\label{dynamics}
+In the realization of Theorem~\ref{main} we have
+\[
+ \big\|Z^*|_{\bH^{2i}}\big\|\ll d_i(Z),\qquad
+ \big\|Z^*|_{\bH^{2i+1}}\big\|\ll\sqrt{d_i(Z)d_{i+1}(Z)}.
+\]
+The even norms are comparable in both directions to the operator norms on real numerical classes of codimension $i$.
+\end{corollary}
+
+\begin{proof}
+Over $\overline{\F}_p$ choose a common field of definition of $X,L$ of size $q$. Apply Theorem~\ref{effectivecycles} to the pullback of $Z$ by the $s$-th power of Frobenius on the first factor, using $L_1+L_2$. Negative powers mean the corresponding proper pushforward divided by the degree. This preserves effectivity for all $s\in\Z$. The $i$-th multidegree is multiplied by $q^{si}$, and the degree-$j$ operator is multiplied on the left by the $s$-th power of Frobenius pullback. By Corollary~\ref{unitary} and equivalence of norms,
+\[
+              \|Z^*|_{\bH^j}\|\ll
+                     \inf_{t>0}\sum_{a=0}^n d_a(Z)t^{a-j/2}.
+\]
+Indeed the estimate first holds at $t=q^s$, and rounding any positive $t$ to a neighboring power costs only a fixed factor.
+
+For integral $Z$, the multidegrees are log-concave by the mixed intersection inequalities. For clarity, after pullback to an alteration of $Z$ one may first perturb the two nef classes by small ample classes. For ample rational inputs cut down by the requisite powers to a smooth surface and apply the Hodge index theorem. For positive log-concave coefficients, at $t=d_i/d_{i+1}$ the terms at $i$ and $i+1$ are equal and maximal. This gives both estimates, using a one-sided limit for the last even degree. For the nef limit the original coefficients are bounded above by the perturbed ones, so the infimum is bounded by the limiting right side, including when a coefficient vanishes. Pass to effective sums by the triangle and Cauchy--Schwarz inequalities.
+
+For general $k$ use the same common specialization as in Theorem~\ref{effectivecycles}, keeping both factors and $L$ fixed. The norm on the operator space may be taken to be the Hermitian tensor norm on the Künneth component of $[Z]$ in degrees $(j,2n-j)$ after presenting both factors by high slots. Its square is $\chi$ of a closed contraction with the two forms \eqref{g}. Thus for integral $Z$ this particular norm and all the $d_i$ are preserved on passage to the fixed fiber. Again pass to sums. Finally the numerical action is a subquotient of the cohomological action on the span of algebraic classes, and $d_i$ is the pairing of the numerical image of $L^i$ with $L^{n-i}$. This proves both inequalities for the even norms.
+\end{proof}
+
+This is the norm comparison of Hu--Truong \cite[Conjecture~1.6]{HT} in the theory constructed here, with arbitrary effective correspondences allowed. In particular it applies uniformly to effective representatives of dynamical iterates, which need not act by powers of a single operator. Hu--Truong use a specified étale realization. The estimates above do not transfer to its operator norms by characteristic polynomials alone.
+
+\section*{Status}
+This is a research draft developed by Willy Nilsson with substantial AI assistance in the construction, exposition and internal checks. The accompanying computations test finite algebraic identities. They are not a formal verification of the argument. We make no claim of priority or independent peer review.
+
+\begin{thebibliography}{99}\small
+\bibitem{AHL} O. Amini, J. Huh and M. Larson, \emph{A decomposition theorem for Lefschetz modules}, \href{https://arxiv.org/abs/2511.02026v2}{arXiv 2511.02026v2}.
+\bibitem{BVK} L. Barbieri-Viale and B. Kahn, \emph{Universal Weil cohomology}, \href{https://arxiv.org/abs/2401.14127v3}{arXiv 2401.14127v3}.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Ergebnisse der Mathematik 36, Springer, 1998.
+\bibitem{dJ} A. J. de Jong, \emph{Smoothness, semi-stability and alterations}, Publ. Math. IHÉS 83 (1996), 51--93.
+\bibitem{Del} P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IHÉS 52 (1980), 137--252, Théorème 4.1.1.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
+\bibitem{Har} R. Hartshorne, \emph{Ample vector bundles}, Publ. Math. IHÉS 29 (1966), 63--94.
+\bibitem{HT} F. Hu and T. T. Truong, \emph{A dynamical approach to generalized Weil's Riemann hypothesis and semisimplicity}, \href{https://arxiv.org/abs/2102.04405v3}{arXiv 2102.04405v3}.
+\bibitem{Iak} S. Iakovenko, \emph{Representations of the Kottwitz gerbes}, \href{https://arxiv.org/abs/2205.06510v1}{arXiv 2205.06510v1}.
+\bibitem{Jan} U. Jannsen, \emph{Motives, numerical equivalence, and semi-simplicity}, Invent. Math. 107 (1992), 447--452.
+\bibitem{KM} N. Katz and W. Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Kle} S. L. Kleiman, \emph{The standard conjectures}, Motives, Proc. Sympos. Pure Math. 55, part 1 (1994), 3--20.
+\bibitem{Signs} W. Nilsson, \emph{The Hodge standard sign from ordinary hard Lefschetz}, \href{https://github.com/WillyNilsson/ResearchReplay/tree/af31a44df168f5ae01806d38ad8079a290ea07ba/gln-research/hodge/hodge-signs}{AI-assisted research draft}, 2026.
+\bibitem{OS} P. O'Sullivan, \emph{Algebraic cycles on an abelian variety}, \href{https://arxiv.org/abs/0908.0626}{arXiv 0908.0626}, Theorem~4.4.6 (André--Kahn).
+\bibitem{Sch} P. Scholze, \emph{$p$-adic geometry}, \href{https://arxiv.org/abs/1712.03708}{arXiv 1712.03708}, \S9.
+\bibitem{MO} P. Scholze, \href{https://mathoverflow.net/a/388940}{MathOverflow answer 388940}, 2021.
+\bibitem{Weyl} H. Weyl, \emph{The Classical Groups. Their Invariants and Representations}, 2nd ed., Princeton University Press, 1946.
+\end{thebibliography}
+\end{document}
