@@ -4,6 +4,12 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [The primitive part of one diagonal](strings.pdf)
+
+[Source](strings.tex) · [Exact tests](strings_check.py) · [Output](strings_checks.txt) · [Earlier inverse-image construction](../hodge/perverse/)
+
+The proposed test uses the middle primitive component of a single diagonal on a square. With equal polarizations an auxiliary projective line and elliptic curve furnish both parities. The calculation on pages 6–8 identifies the only positive rational ratios where one can lose a lowering link when transposition is disallowed. They are 1/2, 1 and 2. Establishing algebraicity of the primitive component remains open.
+
 ## [Amplifying a missing Lefschetz inverse](slices.pdf)
 
 [Source](slices.tex) · [Checks](slices_check.py) · [Output](slices_checks.txt)
