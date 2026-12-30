@@ -77,9 +77,76 @@ def lattice(bound):
             assert ((n*v-a1-a2).T*mat*w)[0] % 2 == 1
 
 
+def cubic_mod_two():
+    # Test the FULL downstairs cubic for four branch points (genus one)
+    # at n=1. The ten displayed classes upstairs have odd index three.
+    # Basis of N as in lattice(); signs ordered P0..P3, F, B1..B3.
+    mat = diag(Matrix([[0, 1], [1, -1]]), -2*eye(8))
+    for i, j in [(2, 3), (2, 4), (2, 5), (3, 6), (4, 7), (8, 9)]:
+        mat[i, j] = mat[j, i] = 1
+    v, w, f, g1, g2, g3, b1, b2, a1, a2 = eye(10).columnspace()
+    b3 = v - 3*f - 2*(g1+g2+g3) - b1 - b2
+    roots = [a1, a2, v-a1-a2, f, b1, b2, b3]
+    assert all(int(x) % 2 == 0 for x in sum(roots, 0*v))
+    # No proper nonempty sub-sum vanishes mod 2.
+    for mask in range(1, 127):
+        z = sum((r for i, r in enumerate(roots) if mask >> i & 1), 0*v)
+        assert any(int(x) % 2 for x in z)
+    signs = [[4, 5, 6, 7], [3], [4], [], [], [], [5], [6],
+             [2, 3, 4, 5, 6, 7], [1, 3, 4, 5, 6, 7]]
+    # Each vector has coordinates A, N, exceptional.
+    d = 43
+    basis = []
+    for i, pattern in enumerate(signs):
+        basis.append([0]+[int(i == j) for j in range(10)]
+                     + [int(t in pattern) for t in range(8)] * 4)
+    for p in range(4):
+        basis.append([1]+[0]*10+[int(t//8 == p) for t in range(32)])
+    for i in [0]+[11+t for t in range(32) if t % 8]:
+        basis.append([2*int(i == j) for j in range(d)])
+    assert len(basis) == d
+    # Sparse list of ordered entries of the symmetric cubic upstairs.
+    table = []
+    for i in range(10):
+        for j in range(10):
+            if mat[i, j]:
+                term = (0, i+1, j+1)
+                for _ in range(3):
+                    table.append((*term, int(mat[i, j])))
+                    term = term[1:]+term[:1]
+    for t in range(32):
+        e = 11+t
+        table.append((e, e, e, 1 if t % 8 < 4 else 2))
+        if t % 8 >= 4:
+            for i, z in enumerate(-mat * [f, b1, b2, b3][t % 8 - 4]):
+                if z:
+                    table.extend([(i+1, e, e, int(z)), (e, i+1, e, int(z)),
+                                  (e, e, i+1, int(z))])
+    pivots = {}
+    for i, x in enumerate(basis):
+        for y in basis[i:]:
+            linear = [0]*d
+            for a, b, c, val in table:
+                linear[c] += x[a]*y[b]*val
+            row = 0
+            for j, z in enumerate(basis):
+                upper = sum(u*v for u, v in zip(linear, z))
+                assert upper % 2 == 0
+                row |= ((upper//2) % 2) << j
+            while row:
+                lead = row.bit_length()
+                if lead not in pivots:
+                    pivots[lead] = row
+                    break
+                row ^= pivots[lead]
+    assert len(pivots) == d
+    return d
+
+
 if __name__ == "__main__":
     elliptic()
     print("Elliptic invariants, point counts and nodes checked.")
     print("Checked", characters(), "peripheral tuples.")
+    print("Cubic polarization has full rank modulo 2 in genus one:", cubic_mod_two())
     lattice(255)
     print("Both lattice gluings and all 128 odd orders through 255 checked.")
