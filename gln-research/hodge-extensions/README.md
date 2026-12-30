@@ -4,6 +4,12 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification or formal verification.
 
+## [A square-root gap for numerical and homological equivalence](growth.pdf)
+
+[Source](growth.tex) · [Checks](growth_check.py) · [Output](growth_checks.txt)
+
+If a cycle on any power is invisible to all intersections but visible in cohomology, the draft predicts a large price. On the middle degrees of all sufficiently high even powers, the fraction of the algebraic span detected by intersections would be at most a constant divided by the square root of the exponent. The finite-field proof on pages 2–5 gives an explicit constant. Pages 6–8 give a separate proposed extension without algebraic parity projectors. These pages use the representation theory of algebraic supergroups and deserve separate scrutiny. The paper does not establish that the fraction stays large in general.
+
 ## [How much positivity is needed?](bridge.pdf)
 
 [Source](bridge.tex) · [Checks](check.py) · [Output](checks.txt) · [Underlying sign argument](../hodge/hodge-signs/)
@@ -39,6 +45,8 @@ python3 binary_check.py | diff - binary_checks.txt
 python3 local_check.py | diff - local_checks.txt
 python3 determinant_check.py | diff - determinant_checks.txt
 python3 frobenius_check.py | diff - frobenius_checks.txt
+python3 growth_check.py | diff - growth_checks.txt
+tectonic growth.tex
 tectonic determinant.tex
 tectonic bridge.tex
 tectonic binary.tex
