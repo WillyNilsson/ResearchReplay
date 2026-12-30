@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Counting top forms on product pencils](intervals.pdf)
+
+[Source](intervals.tex) · [Two independent counts](intervals_check.py) · [Output](intervals_checks.txt)
+
+A one-variable test replaces the chains of jet inequalities. The exact dimension formula includes isolated contributions at coincident jumps. Omitting one would give three instead of four in the example of Section 5. The same test applies to repeated rows and yields a proposed exterior-square correspondence in a three-dimensional family at conductor twelve.
+
+The [second-moment obstruction](variance.pdf) proves a limit on this method when two of the three ranks are at least three. It includes a degree-fourteen case with no restriction that the third row be mixed. It does not exclude other correspondences. [Source](variance.tex) · [Arithmetic checks](variance_check.py) · [Output](variance_checks.txt)
+
 ## [Cyclic pencils for ranks three, two and one](rank321.pdf)
 
 [Source](rank321.tex) · [Certificate search](rank321_check.py) · [Output](rank321_checks.txt) · [Independent test of the printed chains](rank321_independent.py) · [Output](rank321_independent.txt)
