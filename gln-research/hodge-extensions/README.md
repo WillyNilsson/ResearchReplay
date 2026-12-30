@@ -4,6 +4,14 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Cyclic pencils for ranks three, two and one](rank321.pdf)
+
+[Source](rank321.tex) · [Certificate search](rank321_check.py) · [Output](rank321_checks.txt) · [Independent test of the printed chains](rank321_independent.py) · [Output](rank321_independent.txt)
+
+The proposed argument realizes a weight-one tensor over either cyclotomic field of conductor 7 or 9. It includes a new example with one ramified input. All 24 chains exclude all 1,301 possible coefficient positions, with an independent full-rank jet calculation at one configuration. The geometry is a written proof. Under the independence hypotheses in Section 12, the exact excess of degree-four Hodge classes over products of divisors on the nth power is **3n²(n²+1)/2**. The unrestricted mixed assertion uses the [OpenAI CM preprint](https://github.com/openai/math/tree/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026). The ramified Mumford fourfold problem in Section 13 is open here.
+
+The [special-period supplement](marked.pdf) gives a direct argument without the general CM theorem for each individual all-power assertion and certain mixtures. It uses both independent-parameter pencil inputs. A third distinct marking of a non-Galois cubic introduces a column relation outside the row argument. [Source](marked.tex) · [Rank and matching checks](marked_check.py) · [Output](marked_checks.txt)
+
 ## [Three equally spaced characters on cubic covers](spaced.pdf)
 
 [Source](spaced.tex) · [Exact arithmetic](spaced_check.py) · [Output](spaced_checks.txt)
