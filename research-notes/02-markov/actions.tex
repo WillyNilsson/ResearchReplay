@@ -1,0 +1,629 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Equivariant compression and almost periodic linear parts}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\MG}{\mathsf M}
+\newcommand{\AP}{\mathrm{ap}}
+\newcommand{\myT}{\mathcal T}
+\newcommand{\ssupp}{\mathcal S}
+\newcommand{\compeq}{\alpha^\#}
+\newcommand{\compap}{\alpha^{\#,\AP}}
+\drafttitle{BANACH SPACE GEOMETRY \quad / \quad RANDOM WALKS ON GROUPS}
+{Equivariant compression and\\ almost periodic linear parts}
+{For every $1<r<p\le2$ we construct a separable superreflexive
+Banach space in which the free group on two generators has equivariant
+compression $1/r$, falling to $1/p$ when the linear part has relatively
+compact orbits. The space has Markov type $p$ and martingale type $r$.
+A signed path cocycle grows like the $1/r$ power of word length, so
+Markov type alone cannot replace the smoothness hypothesis in the
+cocycle inequality of Naor and Peres. We prove that the Markov type
+inequality does hold for almost periodic linear parts. In the examples
+every lower bound of order $o(n^{1/p})$ is possible for such actions,
+while no such action attains a uniform lower bound of order $n^{1/p}$.}
+
+\section{Two compression exponents}
+Write $\FF$ for the free group on two generators, and $|g|$ for the
+word length in these generators and their inverses. Let $Y$ be a
+real Banach space. An affine isometric action is given by a linear
+isometric representation $\pi$ and a cocycle $u$ satisfying
+\[
+           u(gh)=u(g)+\pi(g)u(h).
+\]
+Here the operators are surjective and $u$ is the orbit map of zero.
+The distance between images of $g,h$ equals $\n{u(g^{-1}h)}$.
+In particular $u$ is Lipschitz for the word metric. We say that
+$\pi$ is \emph{almost periodic} if for every $y\in Y$ the orbit
+$\{\pi(g)y:g\in\FF\}$ has compact closure in norm. This condition
+is only on the linear part.
+
+Let $\compeq_Y(\FF)$ be the supremum of $\beta\in[0,1]$ for which
+some such action has $\n{u(g)}\ge c |g|^\beta$ for all sufficiently
+long words, with $c>0$. Use $\compap_Y(\FF)$ for the same supremum
+under the almost periodicity restriction. Set a supremum to zero if
+no positive exponent occurs. We use \emph{attainment} for the
+existence of a single uniform power lower bound at the exponent.
+For positive exponents one may equivalently require the lower bound for every $g\ne1$, after reducing $c$. Indeed if $u(g)=0$ for any such $g$, then $u(g^n)=0$ for all $n$, contrary to the bound since $\FF$ is torsion-free.
+
+\begin{thm}\label{main}
+For every $1<r<p\le2$ there is a separable superreflexive real
+Banach space $Y$ with
+\[
+    \compeq_Y(\FF)=1/r,\qquad \compap_Y(\FF)=1/p .
+\]
+Its largest martingale type exponent is $r$ and its largest Markov
+type exponent is $p$, both attained. There is a cocycle with
+$\n{u(g)}\asymp |g|^{1/r}$ for every $g$.
+
+For a function $a:\N\to[0,\infty)$ there is an action on $Y$ with
+almost periodic linear part and $\n{u(g)}\ge a(|g|)$ for all
+$g\ne1$ if and only if $a(n)=o(n^{1/p})$.
+\end{thm}
+
+In particular one can keep Markov type two and obtain equivariant
+compression arbitrarily close to one. Corollary~\ref{generalAP} also gives an exact description of the possible almost periodic lower bounds for a general class of vector-valued sequence spaces. The Markov type constant in Theorem~\ref{main} may
+depend on $r$. The source of the separation is an isometry-invariant
+norm on the oriented edges of the regular tree. In this norm the
+usual path cocycle, as in \cite[Remark 2.2]{NP}, has growth governed
+by martingale type. To estimate Markov type we temporarily choose an
+end of the tree and organize the edges into finite hierarchies. We
+use the uniform block estimates of \cite{Spectrum} and show that the
+resulting norms for different ends are uniformly equivalent.
+
+\subsection{The two inequalities}
+Markov type $p$ means that the least constant $\MG_p(Y)$ in
+\begin{equation}\label{MT}
+   \EE\n{f(Z_n)-f(Z_0)}^p
+        \le \MG_p(Y)^p n\,\EE\n{f(Z_1)-f(Z_0)}^p
+\end{equation}
+is finite, for every stationary reversible chain on finitely many
+states, every $n\ge1$ and every map $f$ into $Y$ \cite{Ball,NPSS}.
+Martingale type $r$ means that for some $T_r(Y)<\infty$,
+\begin{equation}\label{mart}
+     \EE\n{\sum_j d_j}^r\le T_r(Y)^r \sum_j\EE\n{d_j}^r
+\end{equation}
+for every finite sequence of $Y$-valued martingale differences.
+Type exponents are taken in $[1,2]$.
+
+Let $G$ be any countable group and $\nu$ a symmetric probability
+measure of finite support $\ssupp$. Put $W_j=s_1\cdots s_j$ for
+independent increments of law $\nu$, with $W_0=1$.
+Naor and Peres \cite[Theorem 2.1]{NP} proved the cocycle speed
+bound for spaces with modulus of smoothness of power type $r$.
+They explain the difficulty of applying Markov type in the absence
+of stationarity. We record the argument directly in the martingale
+type formulation, so the norm in which the action is isometric stays
+fixed.
+
+\begin{lem}[Naor--Peres argument]\label{NP}
+For a cocycle of any linear isometric representation on a space
+of martingale type $r$,
+\[
+   \big(\EE\n{u(W_n)}^r\big)^{1/r}
+      \le (2T_r(Y)+1)n^{1/r}\big(\EE\n{u(W_1)}^r\big)^{1/r}.
+\]
+\end{lem}
+\begin{proof}
+Put $v=\EE u(s_1)$. The sum
+\[
+   M=\sum_{j=1}^n\pi(W_{j-1})(u(s_j)-v)
+     =u(W_n)-\sum_{j=1}^n\pi(W_{j-1})v
+\]
+is a sum of martingale differences. Let $M'$ be the same sum for
+the reversed inverse sequence $s_n^{-1},\ldots,s_1^{-1}$. It has
+the same law as $M$. By cancellation,
+\[
+       M-\pi(W_n)M'=2u(W_n)+(\pi(W_n)-I)v .
+\]
+Use \eqref{mart} for $M$ and $M'$, and bound the $L_r$ norm of a
+centered increment by twice its original $L_r$ norm.
+\end{proof}
+
+The following bound has the Markov type exponent and constant.
+
+\begin{thm}\label{apbound}
+Suppose $Y$ has Markov type $p$ and $\pi$ is almost periodic.
+For every cocycle of $\pi$ and every $n\ge1$,
+\begin{equation}\label{APbound}
+   \EE\n{u(W_n)}^p
+       \le \MG_p(Y)^p n\,\EE\n{u(W_1)}^p .
+\end{equation}
+\end{thm}
+\begin{proof}
+We first recall the odd-label form of \eqref{MT}, by the box
+construction of \cite[Lemma 2.3]{OpenAI}. A finite reversible chain
+may have several marked transitions from $i$ to $j$, including
+loops, each with a specified reverse satisfying detailed balance.
+Assign labels $y_e\in Y$ with $y_{\bar e}=-y_e$ for reverse marks.
+Then \eqref{MT} holds with displacement replaced by the sum of
+the labels and one-step distance by the norm of the first label.
+Indeed add an integer counter for each pair of opposite marks,
+incremented in one direction and decremented in the other, taking
+zero labels on self-reverse marks. Confine the counters to a box
+$[-R,R]^D\cap\Z^D$ by holding the full state on a rejected move.
+The product of the original stationary law and uniform box measure
+is reversible. Use the sum of the counters times their labels as
+$f$. For fixed $n$, the fraction starting within $n$ of a face
+tends to zero. Since all displacements are bounded by $n$ times the
+largest label norm, the claimed inequality follows on taking the limit.
+
+Let $K$ be the closure of $\pi(G)$ in the strong operator topology.
+It is a compact group acting continuously by isometries. Indeed the
+orbit closures give compactness in pointwise convergence, and a
+subnet of the inverse operators converges as well, giving an inverse
+for every limit by the common norm bound. One may throughout restrict
+to the separable invariant closed span of the cocycle values.
+Use normalized Haar measure $\mu$ on $K$.
+
+Fix $\delta>0$. Partition $K$ into finitely many Borel sets $C_i$
+such that
+\[
+      \n{h u(w)-h' u(w)}\le\delta
+\]
+for $h,h'\in C_i$ and every product $w$ of at most $n$ elements of
+$\ssupp$, using compactness. Drop null cells and choose $h_i\in C_i$.
+Give the marked step $i\to j$ with letter $s$ the transition probability
+\[
+         \nu(s)\frac{\mu(C_i\cap C_j\pi(s)^{-1})}{\mu(C_i)} .
+\]
+This walk is reversible for masses $\mu(C_i)$, with reverse letter
+$s^{-1}$. The letters have law $\nu$ independently at successive
+steps. Use the odd label
+\[
+                   y_{ijs}=\tfrac12(h_i u(s)-h_j u(s^{-1})).
+\]
+
+On any positive-probability transition choose $h\in C_i$ with
+$h\pi(s)\in C_j$. Since $h\pi(s)u(s^{-1})=-h u(s)$ the label
+differs from $h_i u(s)$ by at most $\delta$. Also, for every suffix
+$w$ of length at most $n-1$,
+\[
+   \n{h_j u(w)-h_i\pi(s)u(w)}\le3\delta .
+\]
+Indeed compare $h_j$ first with $h\pi(s)$ and use
+$\pi(s)u(w)=u(sw)-u(s)$. By telescoping from the last letter to the
+first, the sum of the labels on any path differs from
+$h_{i_0}u(W_n)$ by at most $4n\delta$. As each $h_i$ is isometric,
+the odd-label inequality and then $\delta\downarrow0$ give
+\eqref{APbound}.
+\end{proof}
+
+
+\section{The endpoint on free spheres}
+Use the uniform measure on the four standard generators and inverses
+of $\FF$. Write $R_j=|W_j|$. At positive radius the radial walk
+increases with probability $3/4$ and decreases with probability
+$1/4$. At zero it always increases. In particular
+\begin{equation}\label{radial}
+        \EE R_j\ge j/2,\qquad
+        \EE|R_{2n}-n|\le C\sqrt n .
+\end{equation}
+For the second bound subtract conditional means. The martingale part
+has second moment at most $2n$, and the extra drift is half the number
+of visits to zero. The probability of a return from one is at most
+$1/3$, by stopping the martingale $3^{-R_j}$ before hitting zero.
+Thus the expected number of visits is bounded uniformly in time.
+
+For $\n u_{\ssupp}=\max_{s\in\ssupp}\n{u(s)}$, let $V_n$ be a
+uniform word of length $n$. An almost periodic linear part and
+Markov type $p$ give
+\begin{equation}\label{sphere}
+             \EE\n{u(V_n)}\le C(1+\MG_p(Y))\n u_{\ssupp} n^{1/p}.
+\end{equation}
+To see this, condition the ordinary walk after $2n$ steps on its
+radius. It is uniform on that sphere by symmetry of the tree.
+Couple $V_n,W_{2n}$ by following one independent uniform ray for
+lengths $n,R_{2n}$. The discrepancy costs at most
+$\n u_{\ssupp}|R_{2n}-n|$. Now use \eqref{APbound}, \eqref{radial}
+and $p\le2$.
+
+\begin{thm}\label{nonattain}
+If $Y$ has Markov type $p$, then every cocycle of $\FF$ on $Y$ with
+almost periodic linear part satisfies
+\[
+          \lim_{n\to\infty} n^{-1/p}\min_{|g|=n}\n{u(g)}=0 .
+\]
+\end{thm}
+\begin{proof}
+For each $\eps>0$ we can write $u=a+d$ as a sum of two cocycles
+for the same representation, with $a$ taking values in a finite
+dimensional invariant space and $\n d_{\ssupp}\le\eps$.
+Indeed finite dimensional invariant subspaces of the compact group
+$K$ above have dense union. For completeness, choose a real continuous
+symmetric nonnegative function $f$ of integral one supported sufficiently
+near the identity. For any prescribed finite list of vectors $y$,
+\[
+                 \int_K (f*f)(k)\,k y\,\dd\mu(k)
+\]
+approximates them arbitrarily well. Right convolution by $f$ on
+$L_2(K,\mu)$ is compact and self-adjoint by its continuous symmetric
+kernel. Its nonzero eigenspaces are finite dimensional and invariant
+under left translations. The vector $f*f$ is in the closure of their
+span by the spectral theorem. Approximate $f*f$ by a finite sum of
+such eigenvectors. The map $h\mapsto\int_K h(k)\,k y\,\dd\mu(k)$
+is bounded and intertwines left translations with the given action.
+This proves the density assertion. Approximate $u$ on the two free
+generators and use their new values to define $a$, extending by the
+cocycle rule on reduced words. The inverse letters are controlled
+automatically by isometry.
+
+By \eqref{sphere} and Markov's inequality at least half the words of
+length $n$ satisfy both
+\[
+       \n{a(g)}\le C_Y(\n u_{\ssupp}+\eps)n^{1/p},
+       \qquad
+       \n{d(g)}\le C_Y\eps n^{1/p}.
+\]
+Divide the $a$ values by $n^{1/p}$. Their indicated ball has a cover
+by $M$ balls of radius $\eps$ in the finite dimensional space, with
+$M$ independent of $n$. One ball captures good words of proportion
+at least $1/(2M)$. Choose $l$ with $(4\cdot3^{l-1})^{-1}<1/(2M)$.
+For $n\ge l$ there are two such words $g,h$ with different prefixes
+of length $l$, since a fixed prefix has proportion
+$(4\cdot3^{l-1})^{-1}$. Thus
+\[
+      2n-2l\le |g^{-1}h|\le2n,\qquad
+      \n{u(g^{-1}h)}\le(2+2C_Y)\eps n^{1/p}.
+\]
+Extend this reduced word without cancellation to length $2n$ or
+$2n+1$. The extra cost is at most $(2l+1)\n u_{\ssupp}$.
+Let $n\to\infty$ and then $\eps\downarrow0$.
+\end{proof}
+
+\begin{prop}\label{lowerAP}
+For every $1\le p\le2$ and $a(n)=o(n^{1/p})$, $a\ge0$, there
+exists a cocycle on $\ell_p$ with almost periodic linear part such
+that $\n{u(g)}\ge a(|g|)$ for every $g\ne1$.
+\end{prop}
+\begin{proof}
+For $j\ge0$ take a finite quotient $G_j$ of $\FF$ with no nontrivial
+reduced relation of length at most $2^j+4$. For instance on words of
+length at most $2^j+4$ extend left multiplication by each generator,
+where it stays in the set after reduction, to a permutation. A
+nonempty reduced word up to this length moves the empty word,
+so the generated finite permutation group works.
+
+Use the right Cayley graph of $G_j$, with left translation acting
+on its oriented edges. On the real edge space take the $\ell_p$
+norm of coefficients in one orientation per edge, with the opposite
+orientation representing the negative vector. The representation
+is by signed permutations. The signed edge sum of the projected
+path from the identity spelling a word $g\in\FF$ gives a cocycle
+$u_j(g)$, since cancellations of inverse letters contribute zero.
+If $|g|\le2^j$ the path is simple and $\n{u_j(g)}=|g|^{1/p}$.
+
+Set $A_j=\sup_{n>2^{j-1}}a(n)n^{-1/p}$ for $j\ge0$, so $A_j$
+decreases to zero. Take the $\ell_p$ sum of the finite representations
+and the cocycle
+\[
+                   u(g)=\big((A_j^p-A_{j+1}^p)^{1/p} u_j(g)\big)_j .
+\]
+It is well defined since $\n{u_j(g)}\le |g|$.
+Every orbit of the linear part is relatively compact by truncating
+to finitely many blocks, using the small norm of the tail uniformly
+over the group. When $2^{j-1}<|g|\le2^j$, the coordinates at indices
+at least $j$ alone give norm $A_j |g|^{1/p}\ge a(|g|)$.
+\end{proof}
+
+
+\begin{cor}\label{generalAP}
+Let $Z$ be any nonzero real Banach space, $1\le s<\infty$ and $Y=\ell_s(Z)$. Put $p=\min(s,p_{\rm M}(Z))$, with $p_{\rm M}$ the supremal Markov type. Every nonnegative $a(n)=o(n^{1/p})$ is a lower bound for some cocycle on $Y$ with almost periodic linear part. If $Y$ has Markov type $p$, these are exactly the possible lower bounds.
+\end{cor}
+\begin{proof}
+By \cite[Theorem 13]{Converse} we have $p_{\rm M}(Y)=p$. For each $j\ge0$, use \cite[Theorem 11]{Converse} with horizon at least $2^j$. On a finite quotient $G_j$ of $\FF$ of girth greater than $2^{j+1}+4$, with the right Cayley graph metric, there exists a $1$-Lipschitz map $f_j:G_j\to Y$ satisfying
+\[
+               \n{f_j(zg)-f_j(z)}\ge \tfrac12|g|^{1/p}
+                       \qquad(z\in G_j,\ |g|\le2^j).
+\]
+Here $zg$ denotes right multiplication by the projected element. The girth ensures that the word still has length $|g|$ in the quotient. Use the cocycle $u_j(g)(z)=f_j(zg)-f_j(z)$ in $L_s(G_j;Y)$ for the uniform probability and the linear action by right translation of the argument. Its norm is at most $|g|$ and at least $\tfrac12|g|^{1/p}$ in the indicated range. With $A_j$ as in Proposition~\ref{lowerAP}, take
+\[
+                         \big(2(A_j^s-A_{j+1}^s)^{1/s}u_j(g)\big)_j
+\]
+in the $\ell_s$ sum of these spaces. As before all coordinate orbits are finite, and the sum over indices $j$ with $2^j\ge |g|$ gives the asserted lower bound. Flattening the coordinates and rescaling for the finite uniform masses identifies the space isometrically with $Y$. Necessity under the additional hypothesis is Theorem~\ref{nonattain}.
+\end{proof}
+
+\section{An invariant edge norm with fast paths}
+Fix $1<r<p\le2$. Put $q=p/(p-1)$ and
+$\sigma=1/r-1/p\in(0,1/q)$.
+We state precisely the finite block estimates used from the companion
+\cite{Spectrum}. Take an integer $b\ge4$ sufficiently large in terms
+of $p,\sigma$. For $D$ a power of $b$, let $E_D$ be the scalar arrays
+on the binary tree of sign strings of lengths $0,\ldots,D-1$.
+For each height $M$ a power of $b$ with $1\le M\le D$, include the
+subtrees $P$ of height $M$ rooted at every vertex $w$ of depth
+divisible by $M$. A subtree has levels $0,\ldots,M-1$ from its root.
+Set
+\[
+ R_P(y)=M^{-1/q}
+     \max_{s\in\{-1,1\}^M,\ I}
+              \Big|\sum_{i\in I}s_i y_{w s_1\cdots s_{i-1}}\Big|,
+ \qquad
+ B_D(y)^p=\sum_P M_P^{p\sigma} R_P(y)^p ,
+\]
+where $I$ runs through intervals of $\{1,\ldots,M\}$ and $M_P$
+is the height of $P$. The depth convention gives exactly the
+hierarchy of \cite[(3),(5)]{Spectrum}. We use the uniform estimate
+\begin{equation}\label{block}
+     \MG_p\left(\Big(\bigoplus_j(E_{D_j},B_{D_j})\Big)_p\right)
+       +T_r\left(\Big(\bigoplus_j(E_{D_j},B_{D_j})\Big)_p\right)
+           \le C_{p,r}
+\end{equation}
+for arbitrary finite or countable lists of heights including
+repetitions. This is \cite[Proposition 3, (34)--(35)]{Spectrum}
+with every interpolation parameter equal to one, since
+$\sigma-(1/r-1/p)=0$. Unlike the elementary estimates on individual
+paths, the Markov type bound in \eqref{block} uses the full
+reversible-walk estimate of that paper.
+
+\subsection{Downward paths}
+Let $\myT$ be the $4$-regular tree. Use the real vector space of
+finitely supported edge chains, with the reverse of an oriented edge
+equal to its negative. Fix an end $\xi$ and direct edges away from
+it. This gives one parent and three successors at every vertex.
+For an oriented path $P$ let $x(P)$ be the sum of coefficients of
+$x$ in the orientations along $P$. For an integer $m=b^j$, $j\ge0$,
+and a vertex $v$, put
+\[
+ D^\xi_{v,m}(x)=m^{-1/q}\max_P |x(P)|,
+ \qquad
+ B_\xi(x)^p=\sum_{m}m^{p\sigma-1}
+                           \sum_v D^\xi_{v,m}(x)^p ,
+\]
+where $P$ runs over contiguous portions of paths of $m$ downward
+edges starting at $v$. The terms with $m=1$ detect every edge.
+Each single edge appears under exactly $m$ possible roots at height
+$m$, giving a convergent series $\sum_m m^{p\sigma-p/q}$ for its
+$p$th power. Thus $B_\xi$ is a finite norm on the indicated space.
+
+\begin{lem}\label{orienttype}
+The completion for $B_\xi$ has Markov type $p$ and martingale type
+$r$ with constants depending only on $p,r$.
+\end{lem}
+\begin{proof}
+Truncate the sum at $d=b^k$, calling the resulting norm $B_{\xi,d}$.
+Choose an integer height function increasing by one along every
+downward edge, by assigning height zero to one vertex and extending
+along unique simple paths. For a residue $a$ modulo $d$, take the
+rooted ternary subtrees with $d$ levels of edges and roots at heights
+congruent to $a$ modulo $d$. Their edge sets partition the tree,
+as seen by following the unique parent edges.
+
+Encode each of these subtrees in the binary block $E_{bd}$. At each
+ternary vertex identify its three successors with different sign
+strings of length $b-1$. A child step with string $w$ is encoded by
+the $b$ signs $w,+1$. If $z$ is the binary address already reached,
+put the coefficient on this edge at the binary vertex $zw$ of depth
+$|z|+b-1$. Put zero at every unused vertex. This is a linear map
+of the downward edge coordinates.
+
+For $m\le d$ a power of $b$, binary subtrees of height $bm$ start
+at depths divisible by $bm$. Each with a valid address corresponds
+to a ternary root $v$ at a level divisible by $m$. An invalid prefix
+carries no later coefficients. For a valid address the test satisfies
+\begin{equation}\label{compare}
+      b^{-1/q}D^\xi_{v,m}(x)
+        \le R_P(y)\le 2 b^{-1/q}D^\xi_{v,m}(x).
+\end{equation}
+Every downward path portion is read by taking the prescribed $+1$
+after each child string. In the other direction the nonzero terms
+tested in a binary interval lie along a single ternary interval, with
+zeros allowed on that interval. A wrong final sign of a child code
+can change the sign of just its last contribution, since all further
+positions are then invalid. Bound the correctly signed portion and
+that last singleton separately. An invalid child string simply stops
+the test. This proves \eqref{compare}, including blocks reaching the
+bottom level. The only other binary height is one, with total
+contribution $\sum_e |x_e|^p$. It is between
+$\sum_v D^\xi_{v,1}(x)^p$ and three times this quantity.
+
+Take the $\ell_p$ sum of the binary images at each residue and then
+average their $p$th powers over the $d$ residues. At fixed height
+$m$, a ternary root $v$ is included exactly when its height is
+congruent to $a$ modulo $m$. This occurs for $d/m$ residues.
+Consequently by \eqref{compare} the norm so obtained is equivalent
+to $B_{\xi,d}$, uniformly in $d$. The factor multiplying
+$m^{p\sigma-1}$ in the comparison is between
+$b^{p\sigma-p/q}$ and $2^p b^{p\sigma-p/q}$ for the binary heights
+$bm$. The extra singleton contribution is uniformly controlled.
+By \eqref{block}, both type constants for $B_{\xi,d}$ are bounded
+independently of $d$.
+
+For finitely many vectors the norms increase to $B_\xi$, hence both
+type inequalities pass to the limit for finite data. In the
+completion finite-state maps can be approximated pointwise. For
+martingales, approximate each difference in $L_r$ by an adapted
+simple function with values in the finite support subspace, and
+subtract its conditional expectation given the preceding
+$\sigma$-field. These centered approximants take values in one finite
+dimensional coordinate space and converge in $L_r$. On that space
+the truncated norms converge pointwise and are dominated by $B_\xi$,
+so the same limiting argument applies.
+\end{proof}
+
+\subsection{Changing the end}
+\begin{lem}\label{comparable}
+For any ends $\xi,\zeta$ we have $B_\xi\le C_{p,r} B_\zeta$.
+\end{lem}
+\begin{proof}
+For distinct ends let $(v_j)_{j\in\Z}$ be their connecting geodesic,
+indexed toward $\zeta$. At vertices off the geodesic the downward
+tests agree. At $v_j$ a downward path away from $\xi$ runs along the
+geodesic for some initial portion and then, if it leaves, stays in
+one branch off the geodesic. At height $m$ the geodesic portion in
+reverse and the outward portion are each downward intervals away
+from $\zeta$ within height $2m$ below $v_{j+m}$. Their signs on the
+geodesic are reversed, which has no effect after taking absolute
+values separately. Therefore
+\[
+        D^\xi_{v_j,m}(x)
+              \le 2 b^{1/q}D^\zeta_{v_{j+m},bm}(x).
+\]
+For each $m$ the shift of $j$ is bijective, and $m\mapsto bm$ is
+injective on the allowed scales. After including the weights
+$m^{p\sigma-1}$ this proves the uniform comparison.
+\end{proof}
+
+Let $X$ be the completion under the norm
+\[
+                        B(x)=\sup_\xi B_\xi(x).
+\]
+This is equivalent to any fixed $B_\xi$ by Lemma~\ref{comparable},
+so $X$ has Markov type $p$ and martingale type $r$. The full
+automorphism group of the tree acts by linear isometries since
+it permutes the ends and the path tests with their orientations.
+
+\begin{lem}\label{path}
+For every simple path $P$ of length $n\ge1$ the signed edge chain
+$x_P$ satisfies $B(x_P)\asymp_{p,r}n^{1/r}$.
+\end{lem}
+\begin{proof}
+Fix an end. The path consists of at most two monotone portions.
+A portion of length $l\ge n/2$ can be read downwards, with a possible
+global sign. Take the smallest allowed $m\ge2l$, so $m<2bl$.
+For at least $m-l+1$ roots, namely the starting vertex of that
+downward portion and its first $m-l$ ancestors, the corresponding
+test is at least $m^{-1/q}l$. Thus its scale contributes at least
+$c_{p,r}m^{p\sigma-p/q}l^p\ge c'_{p,r}n^{p/r}$.
+
+For the upper bound at most $2(n+m)$ roots at scale $m$ see a path
+edge, by taking the ancestor intervals for each monotone portion.
+Each test is at most $m^{-1/q}\min(m,n)$. The whole sum at this
+scale is bounded by
+\[
+       2(n+m)m^{p\sigma-1-p/q}\min(m,n)^p .
+\]
+For $m\le n$ this is at most $4n m^{p\sigma}$, while for $m>n$
+it is at most $4n^p m^{p\sigma-p/q}$. Both geometric sums give
+$O_{p,r}(n^{p/r})$, uniformly over the end.
+\end{proof}
+
+
+\section{The separation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the right Cayley graph of $\FF$ as $\myT$. On $X$ let $\pi$
+be the representation by left translations, and let $u(g)$ be the
+signed indicator of the geodesic from $1$ to $g$. Cancellation of
+opposite edge traversals gives the cocycle identity. We have
+\[
+                        \n{u(g)}\asymp_{p,r}|g|^{1/r}
+\]
+by Lemma~\ref{path}.
+
+Now put $Y=X\oplus_p\ell_p$. It is separable. The scalar power inequality summed over coordinates gives
+martingale type $p$ on the second summand, hence martingale type $r$
+by downward permanence and Markov type $p$ by \cite{NPSS}. Both inequalities pass to
+the finite sum by using the equivalent $\ell_r$ sum for martingale
+type $r$ and the given sum for Markov type $p$. In particular $Y$
+is superreflexive \cite{Pisier}.
+
+Extend the action on $X$ trivially in the second coordinate.
+Lemma~\ref{NP} and \eqref{radial} rule out any larger compression
+exponent for any action on $Y$. Indeed $R_n\ge n/4$ with probability
+at least $1/3$ by its mean and the upper bound $R_n\le n$.
+The same reasoning with the constructed action rules out any larger
+martingale type exponent. To rule out Markov type above $p$ on
+the $\ell_p$ summand, start at a uniform sign vector in dimension $m$ and
+flip one uniform coordinate per step independently. For fixed $n$,
+all $n$ flipped indices are distinct with probability tending to one
+as $m\to\infty$. The displacement then equals $2n^{1/p}$, with
+each step of length two.
+
+Finally Theorem~\ref{nonattain} gives the necessary restriction on
+$a$, and Proposition~\ref{lowerAP} on the second summand, with trivial
+action on $X$, gives sufficiency. This proves all assertions.
+\end{proof}
+
+For the unrestricted cocycle the failure of a Markov type speed
+bound at exponent $p$ is polynomial. More precisely,
+\[
+   \frac{\EE\n{u(W_n)}^p}{n\,\EE\n{u(W_1)}^p}
+                    \asymp_{p,r} n^{p/r-1}.
+\]
+This follows from the same radial estimate. Thus even a space with
+Markov type two can exhibit a loss approaching a full power of
+time for unrestricted isometric actions.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172.
+\bibitem{Converse} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/4bdd28ad7c1c1df5304a8980f656716dfdef164b/research-notes/02-markov/converse.pdf}{\emph{Markov type and the critical exponent for Hilbert extension}}, AI-assisted research draft, December 30, 2026.
+\bibitem{NP} A. Naor and Y. Peres, \emph{Embeddings of discrete groups and the speed of random walks}, Int. Math. Res. Not. IMRN (2008), Art. ID rnn076. \href{https://arxiv.org/abs/0708.0853}{arXiv:0708.0853}.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield,
+\emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces}, Duke Math. J. \textbf{134} (2006), 165--197.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 2026.
+\bibitem{Pisier} G. Pisier, \emph{Martingales with values in uniformly convex spaces}, Israel J. Math. \textbf{20} (1975), 326--350.
+\bibitem{Spectrum} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/4904ee3eed8f7ae625c4e5028d399d663830b4e5/research-notes/02-markov/spectrum.pdf}{\emph{Which pairs of Markov and martingale type exponents can occur?}}, AI-assisted research draft, December 30, 2026.
+\end{thebibliography}
+\end{document}

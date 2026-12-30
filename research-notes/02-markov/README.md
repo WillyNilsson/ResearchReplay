@@ -1,5 +1,15 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Free group actions and the two type exponents · 30 December 2026
+
+[Read the 8-page paper](actions.pdf) · [LaTeX source](actions.tex)
+
+**The same space can give different optimal growth rates for two classes of isometric actions.** For every $1<r<p\le2$, Theorem 1 constructs a separable superreflexive space of martingale type $r$ and Markov type $p$, both optimal. An affine isometric action of the free group on two generators has displacement comparable to $n^{1/r}$ on every word of length $n$. For actions whose linear parts have relatively compact orbits, the best exponent is $1/p$, and the possible nonnegative lower bounds are exactly the functions $o(n^{1/p})$.
+
+This separates the roles of the hypotheses in the [Naor–Peres cocycle inequality](https://arxiv.org/abs/0708.0853). In general, Markov type alone cannot supply its speed bound. For almost periodic linear parts Theorem 3 gives the bound with the original Markov type constant. Theorem 4 treats every exact sphere. The separation uses the uniform binary-tree estimates from [the pair classification](spectrum.pdf). The additional conclusion for general sequence spaces uses [the extension and Cayley graph paper](converse.pdf).
+
+Build with `latexmk -pdf actions.tex`. This is a research draft by Willy Nilsson with substantial AI assistance and AI-assisted review. It has no external peer review or formal verification. We make no priority claim.
+
 ## Markov type from extension, graphs and actions · 30 December 2026
 
 **How much of a space's random walk geometry is visible from its extension properties?** Two research drafts by Willy Nilsson propose converses to Ball's sufficient condition.
