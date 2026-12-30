@@ -1,0 +1,1021 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 30 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Markov cotype and superreflexivity}}
+\pagestyle{plain}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ind}[1]{\one_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\iv}{\mathcal I}
+\newcommand{\ra}{r_d}
+\newcommand{\ran}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\allowdisplaybreaks[2]
+\begin{document}
+
+\drafttitle{BANACH SPACE GEOMETRY \quad / \quad REVERSIBLE PROCESSES}
+{Markov cotype and superreflexivity}
+{We propose a characterization of superreflexivity by the existence
+of linear Markov cotype at some finite exponent. We compare the
+one-step variation of a resolvent average with the variation of the
+original data up to geometric time, conditional on a positive number
+of steps. Uniform strict contraction for a single mean time at a single
+moment above one characterizes superreflexivity. On a superreflexive
+space the ratio decays at a power rate for every such moment.
+The obstruction uses reversible charts from the ordered walk of
+OpenAI, with circle maps preserving Lebesgue measure on average.
+At exponent two we also obtain a quantitative conclusion.
+A linear Markov cotype two constant $A$ gives martingale cotype at
+an exponent at most $C(1+A^2)$ with a universal constant in the
+original norm. For metric Markov cotype we obtain a separate result.
+A real Banach space with metric Markov cotype two and nontrivial Rademacher type is superreflexive.}
+
+\section{The resolvent test}
+
+Let $(Z_i)_{i\ge0}$ be a finite stationary reversible Markov chain with
+transition matrix $P$. For $t>0$, take an independent geometric variable
+$K$ on the nonnegative integers of mean $t$. Thus for data $f$ in a real
+Banach space $Y$,
+\begin{equation}\label{eq:res}
+ \PP(K=k)=\frac{t^k}{(1+t)^{k+1}},\qquad
+ V=(I+t(I-P))^{-1}f,\qquad V(z)=\EE[f(Z_K)\mid Z_0=z].
+\end{equation}
+For $1\le q<\infty$ write
+\[
+  D_q(f,t)=\big(\EE\n{f(Z_K)-f(Z_0)}^q\big)^{1/q}.
+\]
+In the linear Markov cotype inequality of Ball \cite{Ball,MN} the
+auxiliary map is prescribed by \eqref{eq:res}. The requirement is that
+for every $t>0$, chain and map,
+\begin{equation}\label{eq:full}
+ t\EE\n{V(Z_1)-V(Z_0)}^q+\EE\n{V(Z_0)-f(Z_0)}^q
+                  \le A^qD_q(f,t)^q.
+\end{equation}
+This is the convention in \cite[\S7]{MN} at parameter $1+t$.
+The zeroth term of the geometric law contributes zero on the right.
+The formulation there with symmetric stochastic matrices gives the same
+test. For rational stationary masses replace state $i$ by $d\pi_i$
+copies and assign transition probability $P_{ij}/(d\pi_j)$ to each copy
+of $j$, where $d$ clears denominators. For arbitrary positive masses
+approximate the symmetric stationary edge law by rational symmetric
+probability matrices, using continuity of \eqref{eq:res}. Null states
+can be omitted.
+
+Define $R_q(Y,t)$ as the least $R$ such that
+\begin{equation}\label{eq:gradient}
+  \big(\EE\n{V(Z_1)-V(Z_0)}^q\big)^{1/q}\le R D_q(f,t)
+\end{equation}
+for all such chains and maps. Jensen's inequality bounds the second
+term of \eqref{eq:full} by $D_q(f,t)^q$. Also, by stationarity,
+\[
+ \big(\EE\n{f(Z_1)-f(Z_0)}^q\big)^{1/q}
+     \le D_q(f,t)+D_q(f,t)(1+1/t)^{1/q}.
+\]
+Indeed insert $f(Z_{K+1})$ and compare the law of $K+1$ to that of
+$K$. Consequently $R_q(Y,t)\le 3+(1+1/t)^{1/q}$. In particular the
+edge term alone for $t\ge1$ suffices for finiteness of the constant in
+\eqref{eq:full}.
+
+\begin{thm}\label{thm:linco}
+A real Banach space has linear Markov cotype at some finite exponent
+if and only if it is superreflexive. The following estimates hold.
+\begin{enumerate}
+\item If $Y$ fails superreflexivity, then for every $t>0$ and every
+$1\le q<\infty$,
+\[
+                  R_q(Y,t)\ge (1+1/t)^{1/q}.
+\]
+\item If $Y$ is superreflexive, its dual has Markov type at some
+$p>1$. For each such $1<p\le2$ with constant $M$ and every $1<q<\infty$,
+\[
+ R_q(Y,t)\lesssim_{p,q} M t^{-\min\{1/q,\,1-1/p\}}
+                      \qquad(t\ge1).
+\]
+In particular \eqref{eq:full} holds at $q=p/(p-1)$.
+\end{enumerate}
+\end{thm}
+
+Equivalently, for any fixed $1<q<\infty$, superreflexivity holds
+exactly when at some $t>0$ the ratio
+\[
+  \frac{\big(\EE\n{V(Z_1)-V(Z_0)}^q\big)^{1/q}}
+       {\big(\EE[\n{f(Z_K)-f(Z_0)}^q\mid K>0]\big)^{1/q}}
+\]
+has supremum strictly less than one over all chains and maps with
+nonzero denominator. We use the convention that this supremum is zero
+for the zero space.
+Indeed $\PP(K>0)=t/(1+t)$. If one
+allows exponents $0<q<1$ in the definition, they add no nonzero spaces.
+For example on the cycle of length $m\ge4$ with the simple random walk
+use $f(j)=\sin(2\pi j/m)y$ for $\n{y}=1$ and $t=m^2$. The resolvent
+multiplies $f$ by $1/(1+t(1-\cos(2\pi/m)))$, bounded away from zero.
+A positive fraction of the edges have increments of order $1/m$.
+This contradicts \eqref{eq:full} for any $q<2$.
+
+The prescription of $V$ matters. In metric Markov cotype one can choose
+auxiliary points \cite{MN}. Ball proved failure of linear Markov cotype
+two for $\ell_1$ \cite{Ball}. The preprint \cite{OpenCotype} gives
+metric Markov cotype two for $\ell_1$. Theorem~\ref{thm:linco} concerns
+the linear notion throughout. We return to metric Markov cotype in Theorem~\ref{thm:metric-two}, using a simultaneous choice of vectors and functionals. That theorem applies at exponent two with no quantitative lower bound required on the amount of nontrivial Rademacher type. At larger exponents the argument uses a relation between the type exponents of the space and its dual.
+
+For a Banach space $X$, let $\mt_{s,n}(X)$ be the least $C$ such that
+\[
+  \EE\n{\sum_{i=1}^n d_i}^s\le C^s\sum_{i=1}^n\EE\n{d_i}^s
+\]
+for every sequence of $X$-valued martingale differences with finite
+$s$th moments, and put $\mt_s=\sup_n\mt_{s,n}$. We also have the
+following bound in the original norms.
+
+\begin{thm}\label{thm:quantitative}
+Suppose $R_2(Y,t)\le A/\sqrt t$ for every $t\ge1$ and set $B=1+A$.
+Then for every $n\ge1$,
+\[
+       \mt_{2,n}(Y^*)\lesssim B\sqrt{\frac{n}{\log(2n)}} .
+\]
+There are absolute constants $c,C>0$ such that for $s=1+c/B^2$
+we have $\mt_s(Y^*)\le C$. In particular $Y$ has martingale cotype
+$r=s/(s-1)\lesssim 1+A^2$ with universal constant, meaning that
+\[
+    \sum_i\EE\n{d_i}^r\le (2C)^r\EE\n{\sum_i d_i}^r
+\]
+for every finite sequence of $Y$-valued martingale differences.
+\end{thm}
+
+Our proof of the obstruction uses the ordered walk from the proof in
+\cite{OpenAI} that nontrivial Markov type forces superreflexivity.
+In our argument each chart carries a measure repeated
+over many periods. One step can move it by almost the largest
+distance needed at geometric time, even though its average drift is
+small. Thus the resolvent nearly preserves the one-step variation.
+The quadratic bound uses
+the network of \cite[\S9]{Spectrum}, with the resolvent test in place
+of Markov type on the dual. We include the details since no reflexivity
+of $Y$ is needed for this argument.
+
+\section{Pairing odd labels with endpoint differences}
+
+Permit marked transitions, so several edges can have the same endpoints,
+with reversal preserving stationary edge mass. At every step the next
+edge is sampled from the law at the present state. For odd labels
+$g(e)$ in $Y^*$, put $U_k=\sum_{i=1}^k g(E_i)$, where $E_i$ goes from
+$Z_{i-1}$ to $Z_i$. Ball's path argument \cite{Ball} gives the identity
+\begin{equation}\label{eq:linear-pair}
+ \EE\ip{U_K}{f(Z_K)-f(Z_0)}
+     =t\EE\ip{g(E_1)}{V(Z_1)-V(Z_0)}.
+\end{equation}
+Indeed, for the terminal pairing, conditional on $K\ge i$ and the
+first $i$ edges, the remaining horizon has the original geometric law.
+Summing $\PP(K\ge i)$ gives $t$, and reversal gives the initial
+pairing.
+\subsection{The superreflexive case}
+
+If $Y$ is superreflexive, its dual has martingale type at some
+$1<p\le2$ by Pisier's renorming theorem \cite{Pisier}, hence Markov
+type $p$ by \cite{NPSS}. Now fix \emph{any} Markov type $p>1$
+of $Y^*$ and let $M\ge1$ be a constant in that inequality. Thus the
+$p$th moment of the displacement of any $Y^*$-valued map over $k$
+steps is at most $M^p k$ times its one-step $p$th moment.
+For $k\ge1$ and unmarked chains we have
+\begin{equation}\label{eq:odd}
+             \EE\n{U_k}^p\le M^p k\EE\n{g(E_1)}^p
+\end{equation}
+for odd labels in $Y^*$. Here we
+use the box argument of \cite[Lemma~2.3]{OpenAI}. Adjoin one integer
+coordinate per unoriented edge in a large finite box. On traversing
+an edge shift its coordinate by one with the prescribed sign, rejecting
+a move out of the box by holding the entire state. The product of
+the original stationary law and the uniform box law is reversible.
+The potential summing each coordinate times its oriented label has
+the required increments away from rejections. For fixed $k$, the
+proportion of box starts close enough to a face for a rejection tends
+to zero. This proves \eqref{eq:odd} from the Markov type inequality
+for differences of potentials.
+
+For $1<a<\infty$ we claim the geometric-time estimate
+\begin{equation}\label{eq:moment}
+       \EE\n{U_K}^a\lesssim_{p,a} M^a t^{\max\{1,a/p\}}
+                                      \EE\n{g(E_1)}^a
+                         \qquad(t\ge1)
+\end{equation}
+where we take $M\ge1$. For $1<a<p$ fix $\lambda>0$, split the labels at norm
+$\lambda/(2M)$ and use the triangle inequality for the first moment
+of the larger terms. Writing $W=\n{g(E_1)}$, we obtain
+\[
+  \PP(\n{U_K}>\lambda)
+       \le (2M/\lambda)^p t\EE[W^p\ind{W\le\lambda/(2M)}]
+                       + (2t/\lambda)\EE[W\ind{W>\lambda/(2M)}].
+\]
+Both truncations preserve oddness. Integrating against $a\lambda^{a-1}\dd\lambda$ proves
+\eqref{eq:moment}.
+
+For $a\ge p$ use the maximal moment bound of
+\cite[Lemmas~5 and 7, (13)]{Spectrum}. In its notation the cost
+$w(x)=M^p\n{x}^p$ is an input cost by \eqref{eq:odd} and Lemma~5
+there. Use masses $\pi$, rates $tP_{ij}$ for $i\ne j$ and killing
+at independent rate one. Running the transitions at Poisson rate $t$
+gives $K$ steps including holds, whose labels are zero. Lemma~7
+there bounds the $a$th moment of the diameter of the partial sums by
+a constant times the $a/p$ moment of their total jump cost. Hence
+\[
+  \EE\n{U_K}^a
+  \lesssim_{p,a} M^a\EE\left(\sum_{i=1}^K\n{g(E_i)}^p\right)^{a/p}
+        \le M^a \EE[K^{a/p}]\EE[W^a].
+\]
+The last step conditions on $K$ and uses the power-mean inequality
+and stationarity. Now $\EE K^{a/p}\lesssim_{p,a}t^{a/p}$ by the
+geometric tail, proving \eqref{eq:moment}.
+
+Take $a=q/(q-1)$. By \eqref{eq:linear-pair} and H\"older's inequality,
+\[
+ t\abs{\EE\ip{g(E_1)}{V(Z_1)-V(Z_0)}}
+    \lesssim_{p,q}
+      M t^{\max\{1/a,1/p\}}\n{g(E_1)}_{L_a}D_q(f,t).
+\]
+Taking the supremum over odd labels of $L_a$ norm at most one proves
+part~\textup{(ii)} of Theorem~\ref{thm:linco}, since a difference
+of potentials is odd.
+
+\begin{rem}
+The two powers in part~\textup{(ii)} are optimal in general.
+On the two-point space with sign data and flip probability $1/t$,
+$V=f/3$ and $D_q(f,t)\le2$. Thus $R_q(Y,t)\ge t^{-1/q}/3$ for
+every nonzero $Y$. Put $v=p/(p-1)$. For $Y=\ell_v$ the dual $\ell_p$
+has Markov type $p$ by summing the scalar estimate in
+\cite[Lemma~4]{Spectrum} over coordinates.
+On the sign cube of dimension $m=\lceil t\rceil$, use uniform
+single-coordinate flips with data $f(\eps)=\eps$. Then
+$V=f/(1+2t/m)$ and $D_q(f,t)\le 2m^{1/v}$.
+Thus $R_q(\ell_v,t)\gtrsim t^{-1/v}$.
+
+The strict contraction criterion needs $q>1$. In fact, for every
+nonzero $Y$ we have $R_1(Y,t)\ge1+1/t$. Use scalar data
+$f=\one_{\{0\}}$ on the stationary nearest-neighbor walk on
+$\{0,\dots,H\}$, forced inward at the endpoints and moving right with
+probability $1-\eps$ in the interior, $0<\eps<1/2$. This birth-death
+chain is reversible. With $b(i)=\EE_i(Z_1-i)$ the edge mean absolute
+difference of $V$ dominates
+\[
+  \EE[(V(Z_0)-V(Z_1))(Z_1-Z_0)]
+       =2\EE[V(Z_0)b(Z_0)]
+       =2\pi_0\EE_0 b(Z_K)
+       \ge2\pi_0(1-2\eps-2\PP(K\ge H)).
+\]
+Here we used reversibility of the step and of the resolvent and that
+the walk from zero needs at least $H$ steps to reach $H$.
+Since $D_1(f,t)\le2\pi_0\PP(K>0)$, let $H\to\infty$ and
+$\eps\downarrow0$.
+\end{rem}
+
+\section{The obstruction from ordered motion}\label{sec:ordered}
+
+Suppose that $Y$ is not superreflexive. By the ordered norm construction
+of Brunel and Sucheston \cite{BS} in the form of
+\cite[Lemma~2.1]{OpenAI}, there is a norm $N$ on $c_{00}$ invariant
+under inserting zeros and contractive under merging adjacent entries
+by summation. Its finite initial coordinate spans embed linearly in
+$Y$ with arbitrarily small distortion above one. Thus
+\eqref{eq:gradient} holds with constant $R_q(Y,t)$ on each such span,
+by applying the inequality after embedding and taking a limit.
+Normalize $N(e_i)=1$ on the coordinate vectors.
+
+Put $p_i=e_{2i-1}-e_{2i}$ and $D_L=N(\sum_{i=1}^L p_i)$.
+Merging cancelling pairs shows that $D_L$ is nondecreasing. By
+spreading invariance and the triangle inequality, $D_L$ is subadditive
+and $D_L\le2L$.
+
+\subsection{Two cases detected by the cube}
+
+Either of the following conditions yields almost isometric copies of
+all finite-dimensional $\ell_\infty$ spaces or all finite-dimensional
+$\ell_1$ spaces, respectively:
+\[
+      \sup_L D_L<\infty,\qquad
+      \limsup_{L\to\infty} D_L/L>0.
+\]
+To see this put $N'(a)=N(\sum_i a_i p_i)$. In the first case
+$b=\sup_{\n a_\infty=1}N'(a)<\infty$ on finite arrays. Indeed a sign
+combination has norm at most $2\sup_L D_L$ by separating the two sign
+classes. Use convexity for all coefficients of modulus at most one.
+Choose a finite $w$ with $\n w_\infty=1$ and $N'(w)$ close to $b$.
+For the concatenation of the blocks $a_i w$, the $N'$ norm is at most
+$b\n a_\infty$ and at least $N'(w)\n a_\infty$ by merging away all
+pairs outside a largest block.
+
+In the second case take $c>0$ with $D_L\ge c L$ for arbitrarily large
+$L$. A norming functional for the sum takes values at least $c/2$ on
+arbitrarily many of its pairs, since each pair has norm at most two.
+By spreading invariance $N'(a)\ge(c/2)\n a_1$ for nonnegative arrays.
+For signed arrays merge away the sign class of smaller total absolute
+mass, so $b=\inf_{\n a_1=1}N'(a)>0$. Now take $\n w_1=1$ and $N'(w)$
+close to $b$. Concatenating $a_iw$ gives norm between $b\n a_1$ and
+$N'(w)\n a_1$. This proves both assertions.
+
+Fix $t>0$ and $1\le q<\infty$. Use the sign cube of dimension $m$
+with a uniform single coordinate flip. In $\ell_\infty^m$ take
+$f(\eps)=\eps$, and in $\ell_1^{2^m}$ take $f(\eps)=e_\eps$. For either
+map, a norm-one functional reads any prescribed sign. Each sign is
+an eigenfunction of $P$ of eigenvalue $1-2/m$, so the resolvent
+increment on each edge has norm at least $2/(1+2t/m)$, by reading
+the flipped sign. Also $D_q(f,t)\le 2\PP(K>0)^{1/q}$. Passing to
+arbitrarily accurate copies and letting $m\to\infty$ proves
+\[
+        R_q(Y,t)\ge\PP(K>0)^{-1/q}=(1+1/t)^{1/q}.
+\]
+
+\subsection{Circle maps with a stationary average}
+
+We are left with the case
+\begin{equation}\label{eq:D}
+                D_L\to\infty,\qquad D_L/L\to0 .
+\end{equation}
+One consequence of merging will control discretization errors. If
+an array $w$ has total sum zero, all prefix sums have modulus at most
+$\eta$, and at most $R$ entries are nonzero, then
+\begin{equation}\label{eq:discrep}
+                           N(w)\le2\eta D_R .
+\end{equation}
+Indeed, remove zeros and write $S_j$ for the successive prefix sums,
+starting and ending at zero. Integrate the arrays with entries
+$\ind{S_j>u}-\ind{S_{j-1}>u}$ over $-\eta<u<\eta$. Each integrand
+has alternating nonzero signs in complete opposite pairs, hence norm
+at most $D_R$, and their integral gives $w$.
+
+Fix an even integer $d\ge4$. For $s=0,\ldots,d-1$, partition the
+circle $\R/\Z$ into the arcs
+$A_s=[\alpha_s,\beta_s)=[s/d,(s+1)/d)$, and let $\bar s$ be
+$s+d/2$ modulo $d$. For $0\le s<d/2$ define $h_s$ by affine
+interpolation through
+\[
+  \alpha_{\bar s}\mapsto\beta_s-1,\qquad
+  \beta_{\bar s}\mapsto\alpha_s,\qquad
+  \alpha_{\bar s}+1\mapsto\beta_s ,
+\]
+extending by $h_s(x+1)=h_s(x)+1$. Set $h_{\bar s}=h_s^{-1}$.
+These are increasing homeomorphisms of $\R$ of displacement at most
+two. We use the same symbols for their circle projections.
+
+This is a variant of the lifts of \cite[\S4]{OpenAI}. Here the arcs
+partition the circle, so that Lebesgue probability $\mu$ satisfies
+\[
+                 \frac1d\sum_s (h_s)_*\mu=\mu.
+\]
+Indeed each lift sends the inverse arc onto the complement of its own
+arc and the complementary arc onto its own arc. The pushforward density
+is $d-1$ on $A_s$ and $1/(d-1)$ elsewhere. Take $M$ divisible by $d$
+and put equal probability on the $M$ midpoints $(j+1/2)/M$ in $[0,1)$,
+calling this measure $\mu_M$. Its discrepancy from $\mu$ on any
+circular interval is at most $2/M$. Preimages are circular intervals,
+so
+\begin{equation}\label{eq:circle}
+ \nu_M=\frac1d\sum_s(h_s)_*\mu_M-\mu_M,\qquad
+ |\nu_M([0,x))|\le4/M,\qquad
+ ((h_s)_*\mu_M-\mu_M)(A_s)=1-2/d .
+\end{equation}
+The last identity is exact since every arc has $\mu_M$-mass $1/d$.
+
+\subsection{Charts and state data}
+
+For $L\ge6$ place a translate of $\mu_M$ on each unit interval
+$[j,j+1)$ for $0\le j<L$, giving a measure $U$ on $\R$ of mass $L$.
+Take an integer $H\ge1$. For a word $w=s_1\cdots s_k$ write
+$h_w=h_{s_1}\circ\cdots\circ h_{s_k}$ with the identity for the empty
+word. Put
+\[
+           \Lambda=\{h_w(x): x\in\supp U,\ |w|\le H\}.
+\]
+Apply \cite[Proposition~3.2]{OpenAI} to the restrictions of $h_s$
+with domain $\Lambda\cap h_s^{-1}(\Lambda)$. For any $\delta>0$ this
+gives a finite stationary reversible chain on strictly increasing
+charts $C:\Lambda\to\{1,\ldots,B_0\}$ for some $B_0$. An independent
+uniform letter $s$ is drawn at each step. On a stationary transition
+$(C,s,C')$ the event
+\begin{equation}\label{eq:transport}
+          C'(x)=C(h_s(x))\qquad (x,h_s(x)\in\Lambda)
+\end{equation}
+holds simultaneously with probability at least $1-\delta$.
+We call such a step good. The proposition follows by finite Ramsey
+averaging of increasing charts and coupling their coordinate tuples
+with high agreement separately for each inverse pair. Write $P$ for
+the transition matrix on charts, forgetting the letters.
+
+Represent a measure $\rho$ on $\Lambda$ by the ordered array
+$T_C\rho=\sum_{x\in\Lambda}\rho(\{x\})e_{C(x)}$. Take
+$f(C)=T_C U$, so $N(f(C))\le L$. On a path of $k\le H$ good steps
+with letters forming $w$,
+\[
+                     f(C_k)=T_{C_0}((h_w)_* U),
+\]
+by transporting along all suffixes in \eqref{eq:transport}. Spreading
+invariance allows us to compute norms using the order on $\R$.
+
+\paragraph{Endpoint displacement.}
+The composition displaces points by at most $2k$ and commutes with
+unit translation. On the whole periods in $[2k,L-2k)$, the measure
+$(h_w)_* U$ thus repeats its circle probability $(h_w)_*\mu_M$.
+Indeed the full periodic extension of $U$ does so after pushforward,
+and points outside $[0,L)$ cannot contribute there. The difference
+from $U$ on these periods has norm at most $D_L$. Couple the two
+circle probabilities, repeat the same ordered pair in every period,
+and average. Each difference array in the average is zero or an
+alternating list of opposite pairs with one orientation throughout.
+The exterior positive and negative masses have total variation at most
+$8k$, including when there are no whole interior periods. We obtain
+\begin{equation}\label{eq:disp}
+           N(f(C_k)-f(C_0))\le\ind{k>0}D_L+8k .
+\end{equation}
+
+\paragraph{One-step displacement.}
+On a good step with letter $s$, retain the $L-5$ periods starting at
+$2+\alpha_s$ in $[2,L-2)$. The discarded mass of the difference has
+total variation at most $10$. In each retained period merge the
+coefficients on the translated arc $A_s$ and on its complement within
+that period, in this order. By \eqref{eq:circle} this gives
+$(1-2/d,-1+2/d)$ repeated $L-5$ times. Thus on every good step
+\begin{equation}\label{eq:onestep}
+  N(f(C_1)-f(C_0))
+      \ge(1-2/d)D_{L-5}-10\ge(1-2/d)D_L-20.
+\end{equation}
+
+\paragraph{Mean drift.}
+Given $C$, the ideal next array is $T_C((h_s)_* U)$ for a uniform
+letter $s$. Its conditional mean minus $f(C)$ repeats $\nu_M$ on
+the $L-4$ interior periods. This part has total zero, prefix bound
+$4/M$ and support size at most $(d+1)LM$. The exterior contribution
+has norm at most $8$. The actual next array differs from the ideal
+one only on failure of \eqref{eq:transport}, and then by norm at
+most $2L$. By \eqref{eq:discrep} and conditional Jensen,
+\begin{equation}\label{eq:drift}
+  \n{(I-P)f}_{L_q}
+                \le8+\frac8M D_{(d+1)LM}+2L\delta^{1/q}.
+\end{equation}
+Only the stationary failure probability is used. There is no
+conditioning of the letter law on success.
+
+\subsection{Taking limits}
+
+Fix $t,q,d$ and let $L$ tend to infinity. For each $L$, take $M$
+a multiple of $d$ so large that $D_{(d+1)LM}\le M$, possible by
+\eqref{eq:D}. Then choose $H$ large and $\delta$ small so that
+\[
+           2L\PP(K>H)^{1/q}\le1,\qquad
+           2L(H\delta)^{1/q}\le1.
+\]
+Construct the chain with these parameters. The probability of a bad
+step among the first $H$ steps is at most $H\delta$. Using
+\eqref{eq:disp} and the crude bound $2L$ on the two exceptional
+events gives
+\[
+          D_q(f,t)\le \PP(K>0)^{1/q}D_L+8\n K_{L_q}+2 .
+\]
+On the other hand the resolvent is contractive in $L_q$, so
+\eqref{eq:drift} gives
+\[
+ \n{V-f}_{L_q}\le t\n{(I-P)f}_{L_q}\le17t .
+\]
+By stationarity and \eqref{eq:onestep},
+\[
+  \n{V(C_1)-V(C_0)}_{L_q}
+       \ge(1-\delta)^{1/q}\big((1-2/d)D_L-20\big)-34t.
+\]
+Use \eqref{eq:gradient}, divide by $D_L$ and let $L\to\infty$.
+Since $\delta\to0$, this yields
+$R_q(Y,t)\PP(K>0)^{1/q}\ge 1-2/d$. Letting $d\to\infty$ proves
+part~\textup{(i)} of Theorem~\ref{thm:linco}.
+
+\section{Quantitative bounds at exponent two}
+\label{sec:quantitative}
+
+We prove Theorem~\ref{thm:quantitative} directly, independently of
+the ordered walk. The method is the long-jump network and martingale
+argument of \cite[\S9]{Spectrum}. Its essential hypothesis is an
+energy bound on harmonic extensions. That bound follows directly from
+\eqref{eq:gradient} for data in $Y$, and the martingale test can be
+run in $Y^*$ using only norming vectors in $Y$.
+
+\subsection{Harmonic measure}
+
+Take a finite graph with nonnegative symmetric conductances $c_{ab}$
+and a specified boundary. Assume that at every interior vertex $a$ the
+conductance $k_a$ to the boundary is positive and that $\sum_a k_a=1$.
+For boundary values $f_z\in Y$ of norm at most one, let $V_a$ be the
+expected value at the first boundary hit by the conductance walk from $a$.
+Then
+\begin{equation}\label{eq:quantenergy}
+        \sum_{a,b}c_{ab}\n{V_b-V_a}^2\le4A^2,
+\end{equation}
+where $a,b$ range over interior vertices, counting both orientations.
+Indeed choose $t\ge1$ large enough to put
+$P_{ab}=c_{ab}/(tk_a)$ for $a\ne b$ and fill the diagonal by holding.
+This chain is reversible with masses $k_a$. For
+$F_a=\sum_z c_{az} f_z/k_a$ the harmonic equations read
+$V=(I+t(I-P))^{-1}F$. Apply the hypothesis with $D_2(F,t)\le2$
+to obtain \eqref{eq:quantenergy}. The argument also holds for data
+in $L_2(G;Y)$ for a finite probability space $G$, since one can
+sum the squared resolvent inequalities over its coordinates.
+
+\subsection{A level walk with long jumps}
+
+On levels $0,\ldots,m-1$ put conductance $1/(j-i)^2$ between distinct
+levels $i,j$ and conductance $1/m$ from each level to an absorbing
+boundary. For $0\le i<m/4$ let $H_i(j)$ be the probability starting
+at $j$ of hitting the boundary before visiting any level at most $i$,
+with $H_i(j)=0$ for $j\le i$.
+
+\begin{lem}\label{lem:quantbarrier}
+Uniformly in $0\le i<m/4$, for all sufficiently large $m$,
+\[
+        \sum_{j=i+1}^{m-1}\frac{H_i(j)^2}{(j-i)^2}
+                         \gtrsim \frac{\log m}{m}.
+\]
+\end{lem}
+\begin{proof}
+On the full integer line write
+\[
+       \mathcal L u(r)=\sum_{h\ge1}
+                     \frac{2u(r)-u(r-h)-u(r+h)}{h^2}.
+\]
+For $u(x)=\sqrt{x_+}$ we claim
+$|\mathcal L u(r)|\lesssim r^{-3/2}$ when $r\ge1$. Indeed the sum
+equals $r^{-3/2}\sum_{h\ge1}F(h/r)$, where
+\[
+       F(t)=\frac{2-\sqrt{(1-t)_+}-\sqrt{1+t}}{t^2}.
+\]
+This function has bounded variation after assigning its limiting value
+at zero. Its derivative is bounded near zero, has at most an integrable
+inverse square-root singularity at one and is integrable near infinity.
+Moreover $\int_0^\infty F(t)\dd t=0$. Integration by parts gives half
+the limit as $\varepsilon\downarrow0$ of
+\[
+    \int_\varepsilon^1\frac{\dd t}{t\sqrt{1-t}}
+           -\int_\varepsilon^\infty\frac{\dd t}{t\sqrt{1+t}} .
+\]
+The two integrals are each $\log(4/\varepsilon)+o(1)$ by substituting
+$\sqrt{1-t}$ and $\sqrt{1+t}$, respectively. The right-endpoint
+Riemann sum at mesh $1/r$ differs from the integral by at most the total
+variation divided by $r$. This proves the claim.
+
+Fix a smooth cutoff $0\le\psi\le1$ equal to one on $(-\infty,1/4]$
+and zero on $[1/2,\infty)$. Put $u_m(x)=u(x)\psi(x/m)$.
+For $1\le r\le m/8$ the cutoff changes the sum by $O(m^{-1/2})$,
+by summing $O(h^{-3/2})$ over $h\ge m/8$.
+For $m/8\le r\le m/2$ split the sum at $h=m/16$. For smaller $h$
+the numerator is $O(h^2m^{-3/2})$ by the second derivative bound;
+for larger $h$ it is $O(\sqrt m)$. We conclude that
+\[
+            \mathcal L u_m(r)\lesssim m^{-1/2}
+                         \qquad(\sqrt m\le r\le m/2).
+\]
+
+Put $g(j)=c m^{-1/2}(u_m(j-i)-m^{1/4})_+$ with a sufficiently small
+absolute $c>0$. Write $\mathcal L_m g(j)$ for the sum of
+$(g(j)-g(l))/(j-l)^2$ over $0\le l<m$, $l\ne j$. At a point with
+$g(j)>0$ we have $\sqrt m<j-i<m/2$. Taking the positive part can only
+decrease the full-line Laplacian there, and restriction to the finite
+interval decreases it further because all omitted values of $g$ vanish.
+At a zero of $g$ the Laplacian is nonpositive. Therefore
+\[
+       (\mathcal L_m+1/m)g\le 1/m,\qquad g(j)=0\quad(j\le i).
+\]
+The hitting probability solves the corresponding equality on $j>i$
+by conditioning on the first step. At a positive maximum of $g-H_i$
+the Laplacian is nonnegative, so the strictly positive zeroth-order term
+would contradict the inequality. Thus $H_i\ge g$ and
+\[
+         H_i(i+r)\ge \tfrac c2\sqrt{r/m}
+          \qquad(4\lceil\sqrt m\rceil\le r\le m/8).
+\]
+Summing $1/(mr)$ over this range proves the lemma.
+\end{proof}
+
+
+\subsection{Averaging a martingale over tree automorphisms}
+
+First consider a deterministic binary martingale tree. Assign vectors
+$x_v\in X=Y^*$ to sign strings $v$ of lengths $0,\ldots,n-1$. For a uniform
+sign string $s$ of length $n$ put
+\[
+     Z_s=\sum_{i=0}^{n-1}s_{i+1}x_{s_{\le i}},
+       \qquad B_i=(\EE_s\n{x_{s_{\le i}}}^2)^{1/2},
+\]
+where $s_{\le i}$ is its length-$i$ prefix. Assume $Z$ is not identically
+zero. For any $0<\eta<1$, choose
+$u_s\in Y$ such that $\EE_s\n{u_s}^2\le1$ and
+\[
+  \EE_s\ip{u_s}{Z_s}\ge(1-\eta)(\EE_s\n{Z_s}^2)^{1/2}.
+\]
+Here the pairing between $Y$ and $Y^*$ can be written in either order.
+For $Z_s\ne0$, multiply a unit vector pairing with $Z_s$ to at least
+$(1-\eta)\n{Z_s}$ by $\n{Z_s}/(\EE_s\n{Z_s}^2)^{1/2}$.
+Use zero otherwise.
+Write $a_i=\EE_s\ip{u_s}{s_{i+1}x_{s_{\le i}}}$. Then
+\begin{equation}\label{eq:treeCS}
+   (1-\eta)(\EE_s\n{Z_s}^2)^{1/2}\le\sum_{i=0}^{n-1}a_i
+       \le \Big(\sum_i B_i^2\Big)^{1/2}
+          \Big(\sum_{i:B_i>0} a_i^2/B_i^2\Big)^{1/2}.
+\end{equation}
+
+Let $G$ be the automorphism group of the full rooted binary tree through
+level $n$, with uniform probability measure. At each internal vertex $v$
+write $\epsilon_v(g)$ for the sign such that
+$g(v\varepsilon)=(gv)(\epsilon_v(g)\varepsilon)$ for both signs
+$\varepsilon$. In $L_2(G;X)$ and $L_2(G;Y)$, with the same normalized
+measure, put
+\[
+             y_v(g)=\epsilon_v(g)x_{gv},\qquad f_s(g)=u_{gs}.
+\]
+For every $v,s$,
+\begin{equation}\label{eq:haartest}
+     \n{y_v}=B_{|v|},\qquad \n{f_s}\le1,\qquad
+     \ip{f_s}{y_v}=a_{|v|}h_v(s),
+\end{equation}
+where $h_v(s)$ is the next sign of $s$ if $s$ extends $v$, and zero
+otherwise. Indeed in the first case $gs$ is uniform and
+$\epsilon_v(g)=s_{|v|+1}(gs)_{|v|+1}$. In the second case composing
+on the right with the transposition of the children of $v$ leaves
+$gs,gv$ unchanged and reverses the sign.
+
+Take $m=4n$. Use all sign strings of lengths $0,\ldots,m-1$ as interior
+vertices of a network, with the strings of length $m$ as boundary.
+Between a vertex of length $j<m$ and its length-$i$ ancestor, $i<j$,
+put conductance $2^{-j}/(j-i)^2$. From each boundary string to each
+of its ancestors put conductance $2^{-m}/m$. Thus the total boundary
+conductance is one. Assign $f_{z_{\le n}}$ to the boundary vertex $z$
+and denote the harmonic extension by $V$.
+
+The process of lengths is the level walk of Lemma~\ref{lem:quantbarrier}.
+Indeed the total conductance from a string of length $i$ to any other
+interior level $j$ is $2^{-i}/(j-i)^2$, and the boundary conductance
+there is $2^{-i}/m$. Increasing length appends uniform signs, while
+decreasing length truncates. For a vertex $v$ of length $i<n$,
+the expected terminal $h_v$ from $v$ is zero by symmetry. From a
+descendant $w$ of length $j>i$, it has absolute value $H_i(j)$.
+The relevant sign is retained until a visit to a level at most $i$,
+and after such a visit its conditional contribution is zero.
+By \eqref{eq:haartest},
+\[
+         \n{V_w-V_v}\ge \frac{|a_i|}{B_i}H_i(j)
+                   \qquad(B_i>0).
+\]
+Summing just the increasing orientations of these edges in
+\eqref{eq:quantenergy} gives
+\[
+    4 A^2\ge
+      \sum_{i<n:\,B_i>0}\frac{a_i^2}{B_i^2}
+                   \sum_{j=i+1}^{m-1}\frac{H_i(j)^2}{(j-i)^2}.
+\]
+Let $\eta\downarrow0$. Lemma~\ref{lem:quantbarrier} and
+\eqref{eq:treeCS} give
+\begin{equation}\label{eq:finitequant}
+      (\EE_s\n{Z_s}^2)^{1/2}
+       \lesssim B\sqrt{\frac{n}{\log(2n)}}\Big(\sum_i B_i^2\Big)^{1/2}.
+\end{equation}
+The finitely many small values of $n$ are covered by the triangle
+inequality and $B\ge1$.
+
+\subsection{General martingales and exponents}
+
+A finite conditionally symmetric martingale difference sequence on a finite
+filtration is a mixture of the trees just treated. At each atom sample a
+value $x$ from the conditional law of the next difference, then prepare
+two child atoms sampled from the conditional transition law given $x$ and
+$-x$, respectively. Start by sampling the initial atom, and repeat this
+construction at all nodes down to depth $n$. After this preliminary
+randomness has been fixed, traverse the tree by independent uniform signs.
+Conditional symmetry gives the required law, also when $x=0$. Average
+the estimate for the deterministic trees.
+
+For arbitrary differences on a finite filtration, independently sample a
+copy of each difference given the preceding atom, using new auxiliary
+randomness. In the filtration enlarged by the samples up to each step,
+the differences between originals and copies are conditionally symmetric.
+Jensen's inequality on the output and the triangle inequality on the
+inputs cost at most a factor two. General square-integrable finite sequences
+follow by approximation. At each time approximate the partial sum by
+a simple function measurable at that time, use the increasing finite
+filtrations generated by the approximants and take conditional expectations
+of the terminal sum. The resulting partial sums converge in $L_2$ by
+contractivity. This proves \eqref{eq:finitequant}.
+
+\subsection{A uniform martingale type constant}
+
+With $M=B=1+A$, by \eqref{eq:finitequant} we may take
+$n=\lceil\exp(C_0M^2)\rceil\ge4$ with an absolute $C_0$ large enough
+that $\mt_{2,n}(X)\le\sqrt n/8$. Take $s=1+c/M^2$ with $0<c\le1$
+an absolute constant small enough that $n^{1-1/s}\le2$.
+
+For each integer $l\ge1$ let $B_l$ be the supremum of
+$\n{\sum_i x_i}_{L_2(X)}$ over conditionally symmetric martingale
+differences of length at most $l$ on finite filtrations satisfying
+$\sum_i\n{x_i}^s\le1$ almost surely. This is finite by the triangle
+inequality. Remove the terms with $\n{x_i}^s>1/n$. On any path at most
+$n$ such terms occur, so their sum has norm at most
+$n^{1-1/s}\le2$ by H\"older. The remaining terms, with zeros in the
+removed positions, are still conditionally symmetric since the decision
+is even in each current difference.
+
+Group the remaining sequence into $n$ consecutive blocks. End each of
+the first $n-1$ blocks when its sum of $s$th powers of norms first
+reaches $1/n$, including the crossing term, or at the end of the sequence
+if there is no crossing. Use the entire remainder for the last block.
+Empty blocks are allowed. Every block spends at most $2/n$ since each
+retained term costs at most $1/n$. For the last block use also that,
+if it is nonempty, its predecessors spent at least $(n-1)/n$.
+The block sums are martingale differences for the filtration at their
+successive endpoints by optional sampling. Each individual sum, expanded
+back into the original sequence with zeros outside its block, uses a
+predictable restriction to a stopping interval $(\tau_{j-1},\tau_j]$.
+Its terms are therefore conditionally symmetric. The definition of
+$B_l$ bounds the $L_2$ norm of each block sum by $(2/n)^{1/s}B_l$.
+Applying $\mt_{2,n}(X)$ to the block sums and restoring the removed
+terms gives
+\[
+          B_l\le2+\tfrac{\sqrt n}{8}\sqrt n\,(2/n)^{1/s}B_l
+             \le2+\tfrac12 B_l.
+\]
+Thus $B_l\le4$ at every length.
+
+Write $S^*$ for the largest norm of the partial sums and
+$V=(\sum_i\n{x_i}^s)^{1/s}$. For general conditionally symmetric
+differences in a finite filtration stop at the first partial sum of
+norm strictly greater than $t$. From then on retain subsequent differences
+up to, but excluding, the first that would make their new total $s$-cost
+exceed $(\alpha t)^s$, with $0<\alpha\le1/2$. This decision is even
+in the current difference. On $V\le\alpha t$ the overshoot is at most
+$\alpha t$ and all subsequent terms are retained. If also $S^*>2t$,
+the retained sum must at some point have norm exceeding $t/2$.
+Conditionally at the crossing, apply the budget bound after scaling
+by $1/(\alpha t)$ and use Doob's weak maximal inequality for the squared
+norm of the retained partial sums. We obtain
+\[
+ \PP\{S^*>2t\}\le\PP\{V>\alpha t\}
+                 +64\alpha^2\PP\{S^*>t\}.
+\]
+Take $\alpha=1/32$ and integrate against $st^{s-1}\dd t$. Since
+$2^{-s}\ge1/4$, absorption gives $\n{S^*}_{L_s}\lesssim\n{V}_{L_s}$
+with an absolute constant. Symmetrizing and approximating as above, now
+in $L_s$, proves the uniform assertion in Theorem~\ref{thm:quantitative}.
+
+
+
+\subsection{Returning to the given space}
+
+For completeness, put $r=s/(s-1)$ and take $Y$-valued martingale
+differences $d_i$ on a finite filtration $(\mathcal F_i)$. Write
+$\EE_i$ for conditional expectation at time $i$. Choose
+$h_i\in L_s(Y^*)$ with $\sum_i\EE\n{h_i}^s\le1$ norming the array
+of differences in $\ell_r(L_r(Y))$. The differences
+$e_i=\EE_i h_i-\EE_{i-1}h_i$ satisfy
+$\sum_i\EE\n{e_i}^s\le2^s$. By conditional expectation,
+\[
+  \Big(\sum_i\EE\n{d_i}^r\Big)^{1/r}
+    =\sum_i\EE\ip{h_i}{d_i}
+    =\EE\ip{\sum_i e_i}{\sum_i d_i}
+    \le2C\n{\sum_i d_i}_{L_r(Y)}.
+\]
+Approximation by finite filtrations as above completes the proof of
+Theorem~\ref{thm:quantitative}.
+
+\section{Metric Markov cotype and nontrivial type}
+
+Metric Markov cotype two holds
+on $\ell_1$ by \cite{OpenCotype}. The additional hypothesis of
+nontrivial Rademacher type restores a converse at exponent two.
+
+\begin{thm}\label{thm:metric-two}
+If a real Banach space $Y$ has nontrivial Rademacher type and metric
+Markov cotype two, then it is superreflexive. More generally, suppose
+$Y$ and $Y^*$ have Rademacher types $r,s_*>1$ respectively and $Y$ has
+metric Markov cotype $2\le q<\infty$. If
+\begin{equation}\label{eq:condmetric}
+                 \frac1{s_*}+\frac{1-2/q}{r}<1 ,
+\end{equation}
+then $Y$ is superreflexive.
+\end{thm}
+
+For $q=2$ use Pisier's theorem that nontrivial type, equivalently
+$K$-convexity, passes to the dual \cite{Pis}. Recall that type $u$ asks for
+\[
+  \EE\n{\sum_i\eps_i z_i}^u\le T_u^u \sum_i\n{z_i}^u
+\]
+for every finite sequence of vectors and independent uniform signs. For the proof of the general
+criterion suppose $Y$ is not superreflexive. By metric Markov cotype
+with constant $A$, for any finite stationary reversible chain $(Z_i)$,
+any data $f$ in $Y$ and any positive integer $t$, there exist data
+$h$ in $Y$ with
+\begin{equation}\label{eq:metricaux}
+ \EE\n{h(Z_0)-f(Z_0)}^q+t\EE\n{h(Z_1)-h(Z_0)}^q
+   \le \frac{A^q}{t}\sum_{k=1}^t\EE\n{f(Z_k)-f(Z_0)}^q .
+\end{equation}
+We will test this inequality with both vectors and functionals laid
+out in the order of the charts from \cite{OpenAI}.
+
+\subsection{Paired triangular arrays}
+
+There is a constant $a>0$ such that for any $B,L$ and $\varepsilon>0$
+one can find $x_i\in B_Y$, $\varphi_i\in B_{Y^*}$, $1\le i\le B$,
+satisfying
+\[
+  |\varphi_i(x_j)-a\one_{\{i\le j\}}|\le\varepsilon.
+\]
+Moreover for any $1\le m\le L$ and any $i_1<\cdots<i_{2m}$ the arrays
+may be taken to satisfy
+\begin{equation}\label{eq:alternating}
+  \n{\sum_{j=1}^m(x_{i_{2j-1}}-x_{i_{2j}})}\le C m^{1/r},\qquad
+  \n{\sum_{j=1}^m(\varphi_{i_{2j-1}}-\varphi_{i_{2j}})}\le C m^{1/s_*}.
+\end{equation}
+Constants here may depend on the type exponents and constants.
+Indeed choose a nonreflexive space finitely representable in $Y$ by the James--Enflo criterion, recalled in \cite[(2)]{OpenAI}.
+Formula (A.1) of \cite{OpenAI} in this space gives triangular arrays
+of any finite length. Embed the span of the vectors with distortion at
+most two, scaled so that the norm cannot increase. Pull the functionals
+to the image, divide by two, and extend by Hahn--Banach. This gives
+the stated triangle with fixed $a>0$ and arbitrarily small error.
+
+For each of the two arrays and every signed sum of at most $4L$
+terms, make the norm oscillate by at most one on increasing tuples of
+the corresponding length. This is possible on arbitrarily long finite
+subarrays by repeated finite Ramsey, rounding norms to integer parts.
+Fix $m\le L$ and consider one array $z_i$ of type $u$ equal to $r$
+or $s_*$. For $2m$ successive differences $z_{2i-1}-z_{2i}$, the
+type bound gives signs with signed sum of norm at most
+$2T_u(2m)^{1/u}$. Reverse all signs if necessary and retain exactly
+$m$ positive pairs. To justify discarding the other pairs, place
+each pair in a separate consecutive block of $2m+1$ indices in the
+homogeneous sequence, choosing its length at least $\max(B,2L(2L+1))$. Fix the retained pairs and average each discarded
+pair over all $2m$ adjacent placements within its block. Its average
+has norm at most $1/m$ by telescoping. Every full signed sum still
+satisfies the preceding bound plus one. Thus the retained sum has norm
+at most $2T_u(2m)^{1/u}+2$. Another unit of oscillation gives
+\eqref{eq:alternating} for all the required tuples.
+
+\subsection{Data and a test of small divergence}
+
+Use the four circle lifts $h_s$ above with arcs
+$A_s=[\alpha_s,\beta_s)=[s/4,(s+1)/4)$, $0\le s<4$,
+and $\bar s=s+2$ modulo four. Take $0,1$ as positive letters.
+Fix $\theta=1/8$, a large integer $L$, and $t=\lceil L^{2/r}\rceil$.
+The ordered set for the chart construction is
+\[
+  \Lambda=\{\alpha_s+j,\beta_s+j:0\le s<4,\ -2\le j\le L+2\}
+        \cup\{h_w(\theta+j):|w|\le t,\ 0\le j<L\}.
+\]
+Apply \cite[Proposition 3.2]{OpenAI} as before with stationary failure
+probability at most $\delta=L^{-10q}$ and let $B$ be the resulting
+number of available coordinate ranks. Use the paired arrays with this
+$B,L$ and $\varepsilon=L^{-3}$. In what follows $C$ denotes a chart in a subscript or an argument, and a generic constant in estimates. Define state data $f$ in $Y$ and
+functionals $G_s$ in $Y^*$ by
+\[
+ f(C)=\sum_{j=0}^{L-1}x_{C(\theta+j)},\qquad
+ G_s(C)=\sum_{j=0}^{L-1}
+       (\varphi_{C(\alpha_s+j)}-\varphi_{C(\beta_s+j)}).
+\]
+On a positive edge $(C,s,C')$ put $g=G_s(C)$. On a negative edge
+use the negative of the functional on its reversal. Then
+$\n{g}\le C L^{1/s_*}$.
+
+On a good edge with letter $\bar s$ for positive $s$,
+$g=-G_s(C')$. The transport identities and
+$h_{\bar s}(\alpha_s)=\beta_{\bar s}$,
+$h_{\bar s}(\beta_s)=\alpha_{\bar s}+1$ yield
+\[
+    g=G_{\bar s}(C)+
+       \varphi_{C(\alpha_{\bar s}+L)}-\varphi_{C(\alpha_{\bar s})}.
+\]
+The sum of $G_s(C)$ over the four letters telescopes to two endpoint
+terms. Since letters are uniform given the chart, the conditional mean
+$b(C)=\EE[g\mid C_0=C]$ satisfies, with $q'=q/(q-1)$,
+\[
+               \n b_{L_{q'}}\le 3+C L^{1/s_*}\delta^{1/q'}\le C .
+\]
+This uses conditional Jensen for the contribution of the bad edges.
+
+In contrast, with $\Delta f=f(C_1)-f(C_0)$,
+\begin{equation}\label{eq:forcedpair}
+                   \EE\ip{g}{\Delta f}\ge c L .
+\end{equation}
+Indeed on a good positive edge the pairing is, up to $4L^2\varepsilon$,
+$a$ times the change in the number of the $L$ landmarks falling in
+the union of the translated arcs $A_s+j$, $0\le j<L$. By transport
+the new points are $h_s(\theta)+j$. For $s=0,1$ these lie modulo one
+in $A_s$, since $\theta\notin A_{\bar s}$. At most two are lost at the
+ends. For $s=1$ the initial count is zero. Thus both contributions
+are bounded below by a negative absolute constant, and the second
+is at least $a L-O(1)$. Reversal gives the same pairing on inverse
+edges. The crude bound $4L^2$ times the stationary failure probability
+absorbs the bad paths.
+
+\subsection{Translation of the repeated landmarks}
+
+For independent uniform letters forming a word $w$ of length $k$, put
+$T_w=h_w(\theta)-\theta$. Then
+\begin{equation}\label{eq:translation}
+                      \n{T_w}_{L_q}\le C_q\sqrt k \qquad(k\ge1).
+\end{equation}
+Every increasing lift $h$ commuting with unit translations has
+displacement function $h(x)-x$ of oscillation at most one by comparing
+points at distance at most one. Hence $|T_w+T_{w^{-1}}|\le1$ and the
+mean of $T_w$ has modulus at most one by inversion.
+Changing a single letter changes $T_w$ by at most five, since at
+that step the two images are within four and the remaining composition
+can enlarge any distance by at most one. Thus the conditional-expectation martingale obtained by revealing the letters has differences of modulus at most five. The scalar Azuma--Hoeffding bound and integration prove \eqref{eq:translation}.
+
+For $1\le k\le t$ good steps,
+\[
+           f(C_k)=\sum_{j=0}^{L-1}x_{C_0(h_w(\theta)+j)}
+\]
+by transporting all suffixes. Pair each terminal point with the
+initial one shifted by $\lfloor T_w\rfloor$ when that index is present.
+The paired differences form an alternating array or are all zero.
+At most $2|\lfloor T_w\rfloor|$ terms remain. Thus
+\[
+  \n{f(C_k)-f(C_0)}_{L_q}
+     \le C L^{1/r}+C_q\sqrt k+2L(k\delta)^{1/q}
+     \le C_q' L^{1/r}.
+\]
+Here \eqref{eq:translation} was used without conditioning on good steps.
+
+Apply \eqref{eq:metricaux}. By reversal,
+$\EE\ip{g}{\Delta(f-h)}=-2\EE\ip b{f-h}$.
+Using \eqref{eq:forcedpair} and H\"older we obtain
+\[
+ cL\le \n{g}_{L_{q'}}\n{\Delta h}_{L_q}
+       +2\n b_{L_{q'}}\n{f-h}_{L_q}
+ \le C A\left(L^{1/s_*+(1-2/q)/r}+L^{1/r}\right).
+\]
+This contradicts \eqref{eq:condmetric} for large $L$, proving
+Theorem~\ref{thm:metric-two}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ball} K. Ball, \emph{Markov chains, Riesz transforms and Lipschitz maps}, Geom. Funct. Anal. \textbf{2} (1992), 137--172. \href{https://doi.org/10.1007/BF01896971}{doi:10.1007/BF01896971}.
+\bibitem{BS} A. Brunel and L. Sucheston, \emph{Equal signs additive sequences in Banach spaces}, J. Funct. Anal. \textbf{21} (1976), 286--304. \href{https://doi.org/10.1016/0022-1236(76)90041-0}{doi:10.1016/0022-1236(76)90041-0}.
+\bibitem{MN} M. Mendel and A. Naor, \emph{Spectral calculus and Lipschitz extension for barycentric metric spaces}, \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield, \emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces}, Duke Math. J. \textbf{134} (2006), 165--197. \href{https://doi.org/10.1215/S0012-7094-06-13415-4}{doi:10.1215/S0012-7094-06-13415-4}.
+\bibitem{Spectrum} W. Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/blob/4904ee3eed8f7ae625c4e5028d399d663830b4e5/research-notes/02-markov/spectrum.pdf}{\emph{Which pairs of Markov and martingale type exponents can occur?}}, AI-assisted research draft, December 30, 2026.
+\bibitem{OpenAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf}{\emph{Nontrivial Markov Type Forces Superreflexivity}}, preprint, September 23, 2026. \href{https://doi.org/10.83295/8u3k-23gp}{doi:10.83295/8u3k-23gp}.
+\bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026. \href{https://doi.org/10.83295/sqwg-s4mh}{doi:10.83295/sqwg-s4mh}.
+\bibitem{Pis} G. Pisier, \emph{Holomorphic semigroups and the geometry of Banach spaces}, Ann. of Math. (2) \textbf{115} (1982), 375--392.
+\bibitem{Pisier} G. Pisier, \emph{Martingales with values in uniformly convex spaces}, Israel J. Math. \textbf{20} (1975), 326--350. \href{https://doi.org/10.1007/BF02760337}{doi:10.1007/BF02760337}.
+\end{thebibliography}
+\end{document}

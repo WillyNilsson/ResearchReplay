@@ -1,5 +1,17 @@
 # Can reversible walks and martingales have different best exponents?
 
+## Markov cotype and superreflexivity · 30 December 2026
+
+[Read the 14-page manuscript](linear-cotype.pdf) · [LaTeX source](linear-cotype.tex) · [Finite checks](check_cotype.py)
+
+**Theorem 1 proposes that a real Banach space is superreflexive exactly when it has linear Markov cotype at some finite exponent.** An equivalent test uses just one mean time. Take an average of the data after a geometrically distributed number of steps of a reversible walk. At any fixed moment greater than one, ask for a uniform strict contraction of its one-step variation relative to the original displacement conditioned on positive time.
+
+The distinction between two definitions is essential. In the linear definition the averaging operator is prescribed. In the metric definition the auxiliary data may be chosen freely. [OpenAI's theorem for $\ell_1$](https://doi.org/10.83295/sqwg-s4mh) shows why the latter alone cannot characterize superreflexivity. Theorem 5 proposes that metric Markov cotype two **together with nontrivial Rademacher type** implies superreflexivity. Its larger-exponent conclusion requires the extra inequality (18).
+
+Theorem 2 gives a quantitative result in the linear case. A linear Markov cotype two bound $A$ implies martingale cotype at an exponent at most $C(1+A^2)$, with a universal constant in the given norm. Its proof adapts the network argument in the pair classification. The ordered constructions in Sections 3 and 5 use the [OpenAI reversible charts](https://doi.org/10.83295/8u3k-23gp).
+
+Build with `latexmk -pdf linear-cotype.tex`. Run `python3 check_cotype.py` for 3,888 grid and letter choices, 5,460 words, and 100 dual cancellation identities. These are checks on local calculations only. The draft by Willy Nilsson has had substantial AI assistance and AI-assisted review. It has no external peer review or formal verification. We make no priority claim.
+
 ## Three type exponents and the failure of Lipschitz extension · 30 December 2026
 
 [Read the 18-page manuscript](triples.pdf) · [LaTeX source](triples.tex) · [Finite checks](check_extension.py)
