@@ -4,6 +4,17 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Almost full rank near the middle of a power](center.pdf)
+
+[Source](center.tex) · [Integer checks](center_check.py) · [Output](center_checks.txt)
+
+For the opposite degrees \(mn\pm k\) on the \(m\)-th power of a smooth projective \(n\)-fold, one algebraic construction always gives rank loss at most a constant times \(k/\sqrt m\) near the middle. Near-full rank by itself therefore has limited force. In complex Betti cohomology the draft gives a converse threshold of \(k/(2mv)\) to leading order for sublinear offsets, where \(v\) is the degree variance. Reaching strictly below this threshold in the stated limiting sense would imply the Lefschetz standard conjecture. The proof does not supply maps reaching it.
+
+- [Ranks on powers](tilt.pdf) ([source](tilt.tex)) treats exponential decay at fixed interior slopes under algebraic parity over the complex numbers. It separates numerical and cohomological rank in other characteristics.
+- [Sparse degrees](odd.pdf) ([source](odd.tex)) gives a quantitative bound without parity and constructs equality examples for restricted systems of correspondences. The restrictions exclude some graphs of actual morphisms.
+- [Odd derivations](super.pdf) ([source](super.tex), [matrix checks](super_check.py), [output](super_checks.txt)) treats the case in which adjoining parity would supply the missing inverses. The proposed argument uses invariant theory to produce a differential. The finite checks concern the enveloping-algebra signs.
+- [Primitive Frobenius spectra](spectra.pdf) ([source](spectra.tex)) identifies a finite-field hypothesis under which the filtration proof gives bounds on actual cohomological ranks at selected primes.
+
 ## [Detecting a Lefschetz inverse one pair at a time](pairs.pdf)
 
 [Source](pairs.tex) · [Exhaustive matrix checks](pairs_check.py) · [Output](pairs_checks.txt)
