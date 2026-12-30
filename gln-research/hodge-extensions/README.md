@@ -2,7 +2,19 @@
 
 **Willy Nilsson · Research drafts with substantial AI assistance · 30 December 2026**
 
-These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification or formal verification.
+These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
+
+## [Amplifying a missing Lefschetz inverse](slices.pdf)
+
+[Source](slices.tex) · [Checks](slices_check.py) · [Output](slices_checks.txt)
+
+If a first Lefschetz inverse fails to be algebraic, a geometric generic section gives a specific discrepancy in two cycle counts on a blowup. The proposed identity in §§10–13 measures that discrepancy by the difference of the dimensions of two classical groups. A sublinear growth bound in total Betti number on these examples would suffice for the Lefschetz conjecture. The proof does not give that bound. The parameters for the generic sections are transcendental.
+
+## [A divisor index theorem for Schur classes](schur.pdf)
+
+[Source](schur.tex) · [Checks](schur_check.py) · [Output](schur_checks.txt) · [Rational cancellation tests](slices_check.py)
+
+The proposed argument gives strict signature for products of derived Schur classes of ample bundles in any characteristic. It includes strict log-concavity of the unweighted Chern sequence. Sections 10–12 treat integral projective bases, products of derived Schubert classes and a broader condition using one integral representative on a product of flags. The example on page 13 rules out arbitrary positive sums. The geometric weak sign is the main input to examine. The note uses the cyclic construction of the [primitive sign draft](../hodge/hodge-signs/) and the flag construction of [Li](https://arxiv.org/abs/2611.31862). No priority claim is intended.
 
 ## [A square-root gap for numerical and homological equivalence](growth.pdf)
 
@@ -72,6 +84,10 @@ python3 quintics_check.py | diff - quintics_checks.txt
 python3 cmtriple_check.py | diff - cmtriple_checks.txt
 python3 fourfold_check.py | diff - fourfold_checks.txt
 python3 ranks_check.py | diff - ranks_checks.txt
+python3 schur_check.py | diff - schur_checks.txt
+python3 slices_check.py | diff - slices_checks.txt
+tectonic schur.tex
+tectonic slices.tex
 tectonic prime.tex
 tectonic twoforms.tex
 tectonic quintics.tex
