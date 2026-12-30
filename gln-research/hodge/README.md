@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [The standard conjectures and geometric fields](descent/) | Reduction of universal $B$ and fixed-dimensional $D$ to the geometric finite field. Tate surjectivity in fixed codimension from finite fields without arithmetic semisimplicity | Includes a relative crystalline version. The application to varieties with small support for zero-cycles assumes the recent divisorial Tate input |
 | [The Hodge standard sign from ordinary hard Lefschetz](hodge-signs/) | Primitive intersection sign and exact numerical radical, equivalent universal numerical conjectures, and Grothendieck's signed incidence question | Primitivity in cohomology. Numerical signs under $A$, homological signs under $D$. A test on $X^2$ assumes algebraic degree projectors |
 | [Three ways to detect a product](three-losses/) | All triples of global, stalk and derived losses at fixed dimensions, including arbitrarily large losses invisible on both ordinary tests | Projective examples with abelian general fiber and simply connected base. A separate construction has reduced fibers |
 | [De Rham Wu classes and Frobenius square classes](wu/) | Proposed characteristic-two extension of the Elsenhans–Jahnel square theorem, a formula at a negative root and deformation invariance of the abstract Hodge exponent modulo two | Uses Carmeli–Feng. The de Rham calculation works for classes without crystalline lifts. The odd-prime Wu argument is separate |
