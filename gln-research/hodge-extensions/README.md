@@ -4,6 +4,18 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [The interior rank profile of Lefschetz inverses on powers](exterior.pdf)
+
+For fixed interior slopes the proposed limiting rank fraction in Betti cohomology has three cases. The new argument gives an explicit exterior algebra formula when adjoining parity formally suffices but the actual conjecture fails. It also distinguishes exponential and polynomial losses for homological and numerical classes without assuming projectors. These are criteria, and proving the required geometric lower bound is open. [Source](exterior.tex) · [Earlier invariant argument](super.pdf).
+
+## [Testing odd differentials with rational permutation idempotents](hook.pdf)
+
+A hypothetical nonzero odd tensor differential forces a specific rectangular Young projector on a power to be nonzero in cohomology and numerically zero. The rectangle is minimal for detecting the difference between cohomology and the homology of this differential. No actual example of this failure for all algebraic cycles is known here. [Source](hook.tex).
+
+## [Odd operations on sections and products](sections.pdf)
+
+If an odd operator annihilates all genuine algebraic tensors on powers, it extends uniquely across smooth ample sections. Pairing two copies isolates each primitive part without assuming its projector is algebraic. The same argument explains why adjoining varieties already satisfying the Lefschetz conjecture does not alone rule out such an operator. [Source](sections.tex).
+
 ## [Mixed products of K3 and Mumford families over five fields](forest.pdf)
 
 An exact minimization over a finite forest combines the three quartic constructions and the two cubic-base Mumford constructions. The conclusion depends on the specified geometric inputs and the lists of admissible periods. Sharing two elliptic characters between the same two sources can defeat the shift argument. This is a limitation of the proof method. [Source](forest.tex) · [Finite tests](forest_check.py) · [Output](forest_checks.txt).
