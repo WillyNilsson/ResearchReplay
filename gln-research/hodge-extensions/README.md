@@ -4,6 +4,12 @@
 
 These arguments are open for review. No manuscript here claims a resolution of the full Hodge standard conjecture or the Millennium Prize Hodge conjecture. The computational checks test finite steps. The drafts have had targeted AI review. They have no independent human certification. A few finite lemmas have passed local Lean kernel replay. The full geometric arguments remain written proofs.
 
+## [Detecting a Lefschetz inverse one pair at a time](pairs.pdf)
+
+[Source](pairs.tex) · [Exhaustive matrix checks](pairs_check.py) · [Output](pairs_checks.txt)
+
+For every pair with nonzero Lefschetz pairing, ask for a single integral subvariety of the square which pairs nontrivially with the corresponding product of upper classes. It can depend on the pair. Closure under composition with an inserted Lefschetz map makes this equivalent to existence of one rational inverse. Over a finite field the first input may be restricted to Frobenius eigenvectors. Allowing generalized eigenvectors in the second slot matters. The criterion still requires geometric witnesses.
+
 ## [Lifting a numerical primitive part on the original square](square.pdf)
 
 [Source](square.tex) · [One scalar](scalar.pdf) ([source](scalar.tex), [checks](scalar_check.py), [output](scalar_checks.txt)) · [Auxiliary tests](lift.pdf) ([source](lift.tex), [checks](lift_check.py), [output](lift_checks.txt)) · [A filtered Kummer example](wall.pdf) ([source](wall.tex))
