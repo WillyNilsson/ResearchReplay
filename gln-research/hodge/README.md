@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Paired correspondences from two matched branch points](matched-pairs/) | A splitting for independent cyclic covers, including a proposed solution to the remaining pairing in rStation Hodge 59, section 9 | The unbounded family has the paired splitting. Full powers statements use the specified fourfold data and CM conditions |
 | [Paired correspondences for fifth cyclotomic fourfolds](fifth-root/) | Ordinary and generalized Hodge for all powers of every fourfold in the specified Hermitian datum and its paired eightfolds | Ordinary Hodge holds on mixed powers too. For mixed generalized Hodge we impose independence of the simple CM sign characters |
 | [Two twists and diagonal intersections](two-twists/) | Geometric splittings beyond abelian realization and generalized Hodge for mixed powers of cyclic covers of unbounded order | The arbitrary smooth-intersection claim concerns a specified character. The full Jacobian results use Hodge genericity |
 | [Cyclic covers beyond abelian realization](cyclic-powers/) | Generalized Hodge on all powers for specified cyclic factors, with Chow splittings where abelian sources are insufficient | The corrected exterior power works at every configuration. The all-powers statement uses signature and group hypotheses |
