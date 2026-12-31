@@ -1,0 +1,697 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Loewy's Fourier critical points and conjugate roots}}
+\pagestyle{plain}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\cc}{\mathbb C}
+\newcommand{\heat}{\mathsf H}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\begin{document}
+\drafttitle{REAL POLYNOMIALS \quad / \quad BUDAN--FOURIER VARIATION}
+{Loewy's Fourier critical points\\ and conjugate roots}
+{Alfred Loewy asked in 1917 for a correspondence free of arbitrary choices
+between the individual critical locations in Fourier's rule and the nonreal pairs
+of a real polynomial, assuming every location has excess two.
+We give a geometric matching and determine the limit to its continuity.
+Under the polynomial heat flow, each conjugate pair and its matched location
+can be followed back to the same real collision. The rule is semialgebraic,
+commutes with all real affine changes of variable and is forced by noncrossing
+on a dense open set. At exceptional collisions we give explicit conventions.
+No matching can be continuous on the whole simple-root locus with simple
+critical locations in degree five or higher. In fact every braid of the pairs occurs while only two coefficients vary
+and all critical locations stay fixed. In lower degrees a continuous
+matching exists.}
+
+\section{The historical question}
+
+Writing to H.\,C.\ Schumacher in 1833, Gauss doubted that a link existed
+between Fourier's critical points and \emph{specific} pairs of imaginary
+roots. He reconsidered on 20 June 1836. Four days later he again
+doubted that such a link could be made free of
+arbitrary choices \cite[pp.~130--133]{Loewy}. In his editorial note, Alfred
+Loewy corrected the counting convention and posed a precise restriction on
+the input. The final question reads in part \cite[p.~134]{Loewy}
+\begin{quote}\small
+\textquotedblleft gibt es dann \guillemotright einen willk\"urfreien Zusammenhang\guillemotleft\
+(vergl.\ die Briefstelle [4.]) zwischen den einzelnen dieser $m$ kritischen
+Stellen und $m$ Paaren von imagin\"aren Wurzeln der Gleichung $f(x)=0$?\textquotedblright
+\end{quote}
+In English, is there then a connection free of arbitrariness between the
+individual $m$ critical locations and the $m$ pairs of imaginary roots?
+His hypothesis is $\sigma=2$ at each location, with $m\le n/2$.
+The phrase \emph{willk\"urfrei} has no formal regularity requirement in
+the text. We distinguish a geometric rule intrinsic to the polynomial
+from a continuous choice. These lead to different conclusions.
+
+For a real polynomial $p$ of degree $n\ge1$, let
+\[
+ V_p(x)=\text{number of sign changes in }
+   (p(x),p'(x),\ldots,p^{(n)}(x)),
+\]
+omitting zeros. Put $r_p(a)=\mult_a p$, zero at a nonroot. Then Loewy's
+integer is
+\begin{equation}\label{sigma}
+ \sigma_p(a)=V_p(a-)-V_p(a+)-r_p(a).
+\end{equation}
+Call $a$ a \emph{mark} if $\sigma_p(a)>0$, and give it multiplicity
+$\sigma_p(a)/2$. Write $\A(p)$ for this multiset and $\U(p)$ for the
+multiset of zeros of $p$ in $\HH=\{z\in\cc:\im z>0\}$. An element of
+$\U(p)$ represents the pair $\{z,\bar z\}$. We allow repeated roots.
+A matching assigns a value in $\HH$ to each individual mark,
+using each root as many times as its multiplicity requires. Repeated
+copies of the same root carry no external labels.
+
+\begin{thm}\label{main}
+On all degree $n$ polynomials with every mark simple there is a matching
+$\A(p)\to\U(p)$ with the following properties.
+\begin{enumerate}
+\item It commutes with real affine coordinate changes and is unchanged by
+scaling the polynomial by a nonzero constant. Its graph is semialgebraic.
+\item With $p_t=\heat_t p=\exp(t\,d^2/dx^2)p$, each matched pair has an
+origin $(s,b)$, $s<0$, at a multiple real root $b$ of $p_s$.
+There are continuous paths $a(t),z(t)$ on $[s,0]$, both starting at $b$,
+such that for $s<t\le0$
+\[
+ a(t)\in\A(p_t),\qquad z(t)\in\U(p_t).
+\]
+Their endpoints are the matched values. Together the paths born strictly
+before each time $t\le0$ exhaust both multisets at that time, including
+multiplicities. At an origin of order $k$, exactly $\lfloor k/2\rfloor$
+paths of each kind are born.
+\item Real paths never reverse order once both have been born.
+On a dense open set of coefficients these conditions alone force the
+matching and it is locally continuous there.
+\end{enumerate}
+\end{thm}
+Here a real affine change $z\mapsto u z+v$ with $u<0$ sends an upper
+representative to $u\bar z+v$. The geometric requirement in (ii)
+links the two configurations throughout the same deformation. In
+particular, assigning pairs by their final real parts alone would
+not enforce it.
+
+\begin{thm}\label{cont}
+A matching continuous on the locus of polynomials with simple roots and
+simple marks exists exactly in degrees $n\le4$. In degrees $n\ge5$
+the obstruction already occurs on a loop with just two marks. For every admissible $m\ge2$
+in those degrees all braids of $m$ pairs occur with every mark fixed
+in a two-parameter family (Theorem~\ref{braid}).
+\end{thm}
+
+The underlying variation count also appears in the theory of virtual roots
+\cite{GLM,CLLR,Galligo}. Related deformations via fractional derivatives
+were studied in \cite{BG,GalligoD}. Our matching uses the same differential
+operator on the entire derivative sequence and needs no chosen origin in
+the plane. A different usage of \emph{Fourier critical point} in
+\cite{EH,MM1,MM2} concerns the real zeros of $(p'/p)'$.
+Loewy's definition is determined by the full list of derivatives.
+For $p(x)=x^2+1$ it gives the single location $0$, whereas $(p'/p)'$
+vanishes at $-1$ and $1$.
+
+\section{Variation and heat}
+
+\begin{lem}\label{count}
+Every $\sigma_p(a)$ is a nonnegative even integer, and
+$|\A(p)|=|\U(p)|$. A real affine coordinate change carries the multiset
+of marks to its affine image.
+\end{lem}
+\begin{proof}
+A leading run of $r$ vanishing entries contributes $r$ to the drop in
+variation. For an interior run of $l$ zero entries let $A,B$ be the signs
+just before and after the run. On the right the zero entries become
+$B,\ldots,B$ in sign. On the left they alternate, ending with $-B$.
+The drop from that run is $l$ if $l$ is even, $l+1$ if $l$ is odd
+and $A=B$, and $l-1$ otherwise. This gives exactly Loewy's $e-c+d$
+\cite[pp.~133--134]{Loewy}, where $e$ counts the interior zero entries,
+and $c,d$ count odd runs between unlike and like signs respectively.
+Summing \eqref{sigma} gives $n-\sum_a r_p(a)=2|\U(p)|$.
+Reflection preserves the comparison of the two neighboring signs for
+odd runs because their indices differ by an even integer. The other
+affine operations are immediate.
+\end{proof}
+
+The heat operators form a group on polynomials and have the finite
+expression
+\[
+ \heat_t p=\sum_{j=0}^{\lfloor n/2\rfloor}\frac{t^j}{j!}p^{(2j)}.
+\]
+If $q(x)=c\,p((x-v)/u)$, then
+$q_{u^2t}(ux+v)=c\,p_t(x)$. In particular no time scale is selected.
+
+\begin{lem}\label{heat}
+All roots of $p_t$ are real and simple for sufficiently negative $t$.
+There are only finitely many times at which $p_t$ has a multiple root.
+At an order $k$ root $b$ of $p_s$, the $k$ nearby roots of $p_{s-h}$
+have the form
+\[
+ b+\sqrt h\,\lambda_j+O(h),\qquad j=1,\ldots,k,
+\]
+and those of $p_{s+h}$ have the form
+$b+i\sqrt h\,\lambda_j+O(h)$, as $h\downarrow0$.
+Here $\lambda_1<\cdots<\lambda_k$ are real, symmetric about $0$.
+If $b$ is real, all $k$ incoming roots are real. Among the outgoing
+roots exactly $k\bmod 2$ are real.
+\end{lem}
+\begin{proof}
+The polynomial $H_k(y)=\heat_{-1}y^k$ is a rescaled Hermite polynomial.
+Its roots are simple and real, for example by induction using
+$H_0=1$, $H_1=y$ and $H_{k+1}=yH_k-2kH_{k-1}$, which gives strict
+interlacing. Also $\heat_1 y^k=i^kH_k(y/i)$.
+Expanding $p_s(b+w)=Cw^k+O(w^{k+1})$, and using the finite heat sum,
+we obtain, coefficientwise,
+\[
+ h^{-k/2}p_{s\pm h}(b+\sqrt h\,y)
+ =C\heat_{\pm1} y^k+O(\sqrt h).
+\]
+Simple roots persist with an error $O(\sqrt h)$ in $y$. Conjugation
+gives the real-root assertions. At large negative times, if $L$ is the
+leading coefficient of $p$, then
+$T^{-n/2}p_{-T}(\sqrt T\,y)\to LH_n(y)$ as $T\to\infty$.
+Consequently the discriminant in $t$ is a nonzero polynomial.
+\end{proof}
+
+\begin{lem}[Local balance]\label{balance}
+At a real location $b$ at time $s$, set $k=r_{p_s}(b)$ and
+$K=\sigma_{p_s}(b)/2$. For a sufficiently small fixed neighborhood of
+$b$, the number of marks there is $K$ at all sufficiently close earlier
+times and $K+\lfloor k/2\rfloor$ at all sufficiently close later times.
+All these marks converge to $b$.
+\end{lem}
+\begin{proof}
+Take endpoints avoiding zeros of all derivatives of $p_s$, enclosing
+no other such zeros. The variation difference across the endpoints stays
+constant for nearby times. The numbers of real roots inside, counted with
+multiplicity, are $k$ before and $k\bmod2$ after by Lemma~\ref{heat}.
+Apply \eqref{sigma} throughout the interval. Any limiting mark must be a
+zero of a derivative of $p_s$.
+\end{proof}
+
+Thus at times without real multiple roots, the sorted list of marks
+varies continuously, even when two marks coincide. Indeed all positions
+are among the zeros of finitely many fixed-degree polynomial families
+with constant nonzero leading coefficients. They are locally bounded,
+and Lemma~\ref{balance} controls every cluster.
+
+\section{A matching with simultaneous collisions}
+
+We first prove a symmetry fact. It is the only place where the restriction
+on the \emph{terminal} marks matters for resolving collisions.
+
+\begin{lem}\label{sym}
+Suppose every mark of $p$ is simple, and $p$ has parity about $a$,
+meaning $p(a-x)=(-1)^np(a+x)$. At all times $t\le0$ there is at most
+one upper root of $p_t$ on the vertical line through $a$, counted with
+multiplicity. At a real collision there at $s<0$, exactly one upper
+root is born. The number of old marks converging to $a$ is even.
+\end{lem}
+\begin{proof}
+Write $p(a+x)=x^r\sum_{j=0}^d c_j x^{2j}$ with $c_0c_d\ne0$.
+The number of upper roots on the line is at most the sign variation
+of $((-1)^jc_j)_{j=0}^d$, by Descartes' rule applied to the variable
+$y^2$ at $x=iy$. Each sign change costs at least one mark at $a$.
+Indeed successive nonzero coefficients at indices $j<k$ give a zero run
+of length $2(k-j)-1$ in the derivative list. If $k-j\ge2$ its
+contribution to $\sigma_p(a)$ is at least two by Lemma~\ref{count}.
+For $k-j=1$, a sign change in the modified list requires $c_j,c_k$
+to have the same sign, again contributing two.
+Thus the terminal number is at most one.
+
+Parity persists along the flow. Up to the factor $i^{-r}$,
+$p_t(a+iy)$ is a real polynomial in $y$ evolving by \emph{backward}
+heat. Its positive real roots are nondecreasing in number, with
+multiplicity. Indeed at a positive multiple root the backward version
+of Lemma~\ref{heat} turns all nearby branches real as time increases,
+and at zero only new positive branches can appear. A collision of
+order $k$ at $a$ therefore emits $\lfloor k/2\rfloor$ upper roots on
+the line. There must be exactly one and there were none there just
+before the collision. Reflection then pairs off all the old upper roots.
+By Lemma~\ref{count} the old marks are even in total, and those outside
+a small symmetric neighborhood of $a$ occur in reflected pairs.
+\end{proof}
+
+\subsection{The rule}
+Run the flow from negative times to zero. There are initially neither
+marks nor upper roots. Between multiple roots of $p_t$, follow upper
+roots by continuous continuation and real marks by rank in their sorted
+list. Equal values still occupy successive ranks. At a collision the
+incoming lists have limits by Lemmas~\ref{heat} and \ref{balance}.
+
+At an event $(s,b)$, put $a=\re b$. If $p_s$ has no parity about $a$,
+orient the horizontal line intrinsically as follows. In
+$p_s(a+x)=\sum d_jx^j$ take the largest $j$ of parity opposite to
+$n$ with $d_j\ne0$. Use increasing order in the coordinate
+$\operatorname{sign}(d_j/d_n)x$. Under $x\mapsto ux$ the ratio is
+multiplied by $u^{n-j}$, so reflection carries this order to the new
+order. Parity at time $s$ would imply parity at time zero since
+$\heat_{-s}$ commutes with reflection.
+
+\begin{enumerate}
+\item At a real multiple root $b$, let $R=\lfloor k/2\rfloor$ and let $K$
+be the number of old marks converging to $b$. There are $K+R$ outgoing
+ranks at $b$ by Lemma~\ref{balance}. If the orientation is defined,
+insert the $R$ new marks in the first $R$ of these ranks in that order.
+Match them in order to the newly born upper roots by increasing height
+immediately after the event. The heights are distinct by
+Lemma~\ref{heat}. If parity holds, $R=1$ and $K$ is even by
+Lemma~\ref{sym}. Insert the new mark in the middle rank and match
+it to the unique new upper root. In either case keep the old marks
+in their previous order in the remaining ranks.
+\item At an upper multiple root $b$, the orientation is always defined
+by Lemma~\ref{sym}. Continue incoming upper roots in oriented horizontal
+order just before the collision into outgoing upper roots in order of
+increasing height just after it. Both orders are strict for sufficiently
+small time differences by Lemma~\ref{heat}.
+\end{enumerate}
+
+Apply these instructions at times $s<0$, independently at distinct
+collision points. At zero take limits of the old lists, without inserting
+new ranks. At a multiple real root at time zero there are exactly
+$K$ terminal marks, as required by Lemma~\ref{balance}.
+At an upper collision at zero all the corresponding roots have the
+same terminal value. This constructs the paths in Theorem~\ref{main}.
+The assigned ranks of old marks never reverse. Reflection preserves
+the rules, including the middle-rank rule. All other claimed
+equivariances follow from the scaling of the flow.
+
+\subsection{Definability and generic uniqueness}
+For clarity, semialgebraic here means that membership of
+$(p,a,z)$ in the matching is given by a finite Boolean combination of
+real polynomial sign conditions in the coefficients, $a$, $\re z$ and
+$\im z$, for each fixed $n$. The event times are ordered real zeros of
+the discriminant, with a bound on their number depending only on $n$.
+The sorted mark lists are semialgebraic by the zero-run computation.
+Over any open time interval between successive events, the upper-root
+branches are exactly the connected components of
+\[
+ \{(t,z):t\text{ in that interval},\ p_t(z)=0,\ \im z>0\}.
+\]
+Indeed the roots are simple and continue on the entire interval.
+Membership in the same component of such a fiber is a semialgebraic
+relation in the data, by semialgebraic triviality \cite{Hardt}.
+The left endpoint at $-\infty$ presents no issue since that initial
+interval has no upper roots. Limits, and comparisons valid sufficiently
+close to an endpoint, are first-order conditions over the reals.
+Composing the bounded list of transitions gives the assertion by
+quantifier elimination.
+
+Generically the terminal polynomial has simple roots, and no two
+distinct derivatives, including order zero, have a common zero.
+These conditions exclude only proper algebraic subsets, as seen also
+by imposing the two independent jet conditions at a variable complex
+point over $\cc$. They imply simple marks. We can further exclude,
+at any time $s<0$, the following events:
+\begin{itemize}
+\item an upper multiple root,
+\item a multiple real root at which any derivative of order $j\ge2$
+vanishes,
+\item two distinct real multiple roots at the same time.
+\end{itemize}
+Each exclusion has lower-dimensional closure in real coefficient space.
+For fixed $s$ the coefficients of $p_s$ are freely variable. A nonreal
+double root imposes four real conditions at a fixed point, with only
+three parameters for the point and time. A double real root and a
+further vanishing derivative impose three with two parameters. Two real
+double roots impose four with three parameters. These are independent
+linear conditions by polynomial interpolation whenever possible.
+The sets are semialgebraic, so taking closure preserves dimension.
+
+Every remaining birth has $K=0$, $R=1$. Upper continuation is unique.
+Noncrossing forces the continuation of all old ranks and the insertion
+rank is forced since the new location is separate. This proves uniqueness
+under the path requirements. Local continuity follows after deleting a
+further lower-dimensional set by semialgebraic cell decomposition,
+applied to the matching in increasing order of the terminal marks.
+This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\begin{rem}
+The two tie conventions are explicit and use only the polynomial.
+We do not claim that they are the only possible conventions.
+The common origin and noncrossing are independent of their use.
+At a simple terminal configuration in the generic set, neither
+convention is needed.
+\end{rem}
+
+\section{Every braid with all marks fixed}
+
+For $2m\le n$, let $\mathcal P_{n,m}$ consist of degree $n$ real
+polynomials with simple roots, $m$ upper roots and all marks simple.
+Write $\operatorname{UConf}_m(\HH)$ for unordered configurations of
+$m$ distinct points of $\HH$. Its fundamental group is the braid
+group $B_m$. We use the elementary description of its generators as
+half twists of neighboring points in a row \cite{Birman}.
+
+\begin{thm}\label{braid}
+If $n\ge5$ and $2\le m\le\lfloor n/2\rfloor$, there is an affine
+two-plane of degree $n$ real polynomials and a connected open subset
+of this plane lying in $\mathcal P_{n,m}$ such that
+\begin{enumerate}
+\item the $m$ marks are constant on the subset,
+\item the map $p\mapsto\U(p)$ on this subset induces a surjection on
+fundamental groups onto $B_m$.
+\end{enumerate}
+Only two coefficients need vary. They are the constant and linear
+coefficients if $n>2m$, and the constant and quadratic coefficients
+if $n=2m$. In this latter case varying just the constant and linear
+coefficients with the marks fixed cannot produce even one nontrivial braid.
+\end{thm}
+Thus even if the positions of all the marks are given in advance
+as in the theorem, no one mark can be matched continuously there.
+
+\subsection{Two pairs and a quintic from Gauss's notes}
+Gauss's own
+\href{https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN236018647:00000136/full/980,/0/default.jpg}{example}
+\cite[p.~130]{Loewy} yields the case $n=5$, $m=2$.
+Set the parameter $g$ in his formula to zero and take
+\[
+ P(x)=x\big((x-1)^2+1\big)^2.
+\]
+We have
+$P'(x)=(x^2-2x+2)(5x^2-6x+2)\ge1/5$
+and $P'''(x)=60x^2-96x+48>0$.
+Hence $P''$ and $P''''$ each have a single simple real zero.
+The two are distinct since $P''''(4/5)=0$ and $P''(4/5)=48/25$.
+Each zero is a mark. Vary only the linear and constant coefficients by
+\[
+ P_\theta(x)=P(x)+\rho\big((\cos\theta+\sin\theta)x-2\sin\theta\big),
+ \qquad 0\le\theta\le2\pi .
+\]
+For small fixed $\rho>0$ the two marks remain at exactly the same
+locations since $P'_\theta>0$ and $P''_\theta=P''$. Yet the two
+upper roots perform a half twist. Indeed with $z=1+i$ we have
+\[
+ \rho^{-1}P_\theta(z+\sqrt\rho\,w)
+       =z(e^{i\theta}-4w^2)+O(\sqrt\rho)
+\]
+uniformly for bounded $w$ and all $\theta$. In fact $\rho=1/100$ works.
+On either circle $|w\mp e^{i\theta/2}/2|=1/10$ the main term has
+modulus at least $4\sqrt2(1/10)(9/10)>1/2$. Writing
+$\delta=\sqrt\rho$, the error is
+\[
+ \delta\big((4iz-4)w^3+(\cos\theta+\sin\theta)w\big)
+       +\delta^2(4i+z)w^4+\delta^3 w^5 .
+\]
+Its modulus is below $0.35$ since $|w|\le0.6$ and $|z|<1.5$.
+Thus each moving disk contains precisely one simple root by
+Rouch\'e's theorem. At the end of the loop the disks have switched
+places.
+Joining the nearby roots to the limiting ones by short segments
+identifies the braids. Conjugation and strict monotonicity on
+the real line account for all remaining roots. A small connected
+open neighborhood of the loop in the indicated plane still has the
+same marks. We explain below how to raise the degree.
+
+\subsection{A two-parameter model for all braids}
+
+For context, Kulikov \cite[Theorem~1 and \S\S2.3--2.5]{Kulikov}
+proved full braid monodromy for the fibers of a complex polynomial
+with distinct simple critical values, using the special case
+$w^m-mw$ and twists along a star. We use that star construction
+with a restriction. The constant term must stay real, so we move
+the linear coefficient along a horizontal line to bring each
+critical parameter onto the real axis.
+
+\begin{lem}\label{le:star}
+For $m\ge3$ consider the complex roots of
+\[
+                   F_{s,t}(w)=w^m+(s+i)w+t,\qquad s,t\in\R .
+\]
+The root braids along finitely many loops based at $(0,0)$ and avoiding
+multiple roots generate $B_m$.
+\end{lem}
+\begin{proof}
+At $t=0$ the roots are $0$ and the $m-1$ outer roots
+$u_j(s)^{m-1}=-(s+i)$. Fix any one branch of the latter.
+The critical point on its ray is
+$v_j(s)=m^{-1/(m-1)}u_j(s)$, and the parameter at which this
+point is a double root is $t_j(s)=(m-1)v_j(s)^m$.
+As $s$ runs over $\R$, a continuous argument of $v_j(s)$
+traverses an open interval of length $\pi/(m-1)$. Hence the argument
+of $t_j(s)$ traverses an interval of length strictly greater than
+$\pi$, and $t_j(s_*)$ is real at some finite $s_*$. None of the
+critical points is real, and their critical parameters are distinct
+and of the same modulus for fixed $s$.
+
+Travel first along $t=0$ to $s_*$ and then along the real $t$-axis
+at that $s$ almost to $t_j(s_*)$. Two roots move toward each other
+on the spoke from $0$ to $u_j(s_*)$. Indeed on this segment,
+$w=h u_j(s_*)$, $0\le h\le1$, the equation becomes
+$t=u_j(s_*)^m(h-h^m)$, with just one interior maximum of $h-h^m$.
+The segment joining these two roots meets no other root.
+At the collision the derivative in the two real parameters is
+$(\dot s,\dot t)\mapsto v_j(s_*)\dot s+\dot t$, an isomorphism
+onto $\cc$. The double root is ordinary since $F''(v_j)\ne0$.
+A small loop about the collision therefore gives one half twist.
+Indeed the local critical point $v_j(s)$ depends smoothly on $s$,
+and near it
+$F_{s,t}(w)=t-t_j(s)+(w-v_j(s))^2 G_s(w)$ with $G_s$ nonvanishing.
+Taking a local square root of $G_s$ gives the square-root model.
+All other roots stay in disjoint small disks.
+
+Return along the incoming path. The arcs joining the two approaching
+roots can be transported as the shrinking straight segments above.
+On $t=0$ the whole star simply rotates and scales. We thus obtain
+a half twist along each spoke at the base configuration, up to inversion.
+These twists generate $B_m$. To see this, list the outer vertices in
+circular order. A half twist between consecutive outer vertices along
+an arc in the intervening sector is a conjugate of one spoke twist
+by the other or its inverse, by moving their common endpoint along
+one spoke. Such arcs can be chosen just inside the outer circle.
+Taking the first spoke followed by successive sector arcs gives a
+simple chain through all the vertices. Straighten this chain to
+obtain the usual generators.
+\end{proof}
+
+\subsection{Realizing the model with fixed marks}
+
+Take first $n=2m$, $m\ge3$. Put $D(x)=x^2+1$, and let
+\[
+ R(x)=\sum_{j=3}^m 2j^2\binom mj x^{2j-1},\qquad
+ P(x)=D(x)^m+(2\rho)^{m-1}x D(x)+\rho^{m+1}R(x).
+\]
+For small $\rho>0$ each $P^{(2j-1)}$ has one simple zero $a_j$
+near zero. Both neighboring derivatives there are positive.
+The displacement obtained from the constant and linear terms is
+\[
+ a_1\sim-\frac{(2\rho)^{m-1}}{2m},\qquad
+ a_2\sim-\frac{(2\rho)^{m-1}}{4\binom m2},\qquad
+ a_j\sim-j\rho^{m+1}\quad(3\le j\le m).
+\]
+Indeed the linear coefficient in $P^{(2j-1)}$ is
+$(2j)!\binom mj$, and the constant term is
+$(2j-1)![x^{2j-1}]P$. Thus the $a_j$ are distinct. Consider
+\[
+ P_{s,t}(x)=P(x)+(2\rho)^{m-1}s\big(D(x)-2a_1x\big)+(2\rho)^m t.
+\]
+The specified odd derivatives still vanish at the same $a_j$,
+and their neighboring derivatives retain their signs uniformly for
+bounded $s,t$ as $\rho\to0$. For $x=i(1-\rho w)$ we have
+$D(x)=2\rho w-\rho^2w^2$, hence
+\[
+ (2\rho)^{-m}P_{s,t}(i(1-\rho w))=F_{s,t}(w)+O(\rho)
+\]
+uniformly for bounded $s,t,w$. Here the correction involving $a_1$
+costs $O(\rho^{m-2})$ after scaling, which is why $m\ge3$ suffices.
+
+On the compact union of loops in Lemma~\ref{le:star}, the model roots
+are uniformly bounded and separated. By Rouch\'e's theorem the scaled
+roots can be made uniformly close to them, so the roots near $i$
+are simple and realize the same braids up to a common basepoint change.
+The affine map from $w$ to $x$ preserves orientation and sends a disk
+containing these braids into $\HH$. The conjugates give all other
+roots. Each $a_j$ contributes at least one mark, so by
+Lemma~\ref{count} they are precisely the $m$ marks and are simple.
+This holds on a connected open neighborhood of the loops.
+
+A translation $x=y+a_1$ changes the quadratic perturbing polynomial
+to $y^2+1-a_1^2$. Thus only the constant and quadratic coefficients
+need vary. In this case varying the constant and linear coefficients
+would be insufficient. Indeed each polynomial without real roots
+has a point minimizing its absolute value on $\R$, and every such
+point is a mark. At a minimum, the first nonzero derivative after
+order zero has even order and the sign of the polynomial, so the
+intervening run contributes at least two by Lemma~\ref{count}.
+For a fixed finite set of marks and fixed coefficients of degrees
+at least two, the derivative must therefore vanish at some point
+of that set. This leaves only finitely many possible linear coefficients.
+On a connected family this coefficient is constant, and a loop in a
+real line cannot give a nontrivial braid.
+
+\subsection{When there is a real root}
+
+For $n=2m+1$ and $m\ge3$ take
+\[
+ P(x)=xD(x)^m+(2\rho)^{m-1}D(x)+
+ \rho^{m+1}\sum_{j=2}^m j(2j+1)\binom mj x^{2j}.
+\]
+The same constant-to-linear coefficient computation gives for the zeros
+of $P^{(2j)}$ near zero the displacements
+$-(2\rho)^{m-1}/(3m)$ for $j=1$ and $-j\rho^{m+1}$ for
+$2\le j\le m$, to leading order. Both neighboring derivatives are
+positive. Perturb by $(2\rho)^m(sx+t)$. All these zeros stay fixed,
+and at $x=i(1-\rho w)$ the scaled polynomials now tend to
+$i w^m+w+is+t$. Here the constant term ranges freely over $\cc$.
+Its braids generate $B_m$ by \cite[Theorem~1]{Kulikov}
+or the spoke argument of Lemma~\ref{le:star}. Indeed divide by $i$ and use the fixed nonzero
+linear coefficient $-i$, approaching each critical parameter along
+its own radius in the complex constant plane.
+The same uniform root comparison realizes all generators near $i$.
+The conjugates leave just one remaining root, necessarily real and
+simple. As before the derivative zeros give all $m$ marks.
+
+For $n>d=2m+1$ take this construction or, when $m=2$, the quintic
+construction, keeping $\rho$ fixed. Replace the unperturbed $P$ by
+\[
+             P(x)\prod_{j=1}^{n-d}(1-j\delta x)
+\]
+with small $\delta>0$. The selected derivative zeros persist nearby
+and remain distinct with their neighboring signs unchanged. Use
+the same perturbations of the linear and constant coefficients as
+before. This preserves the new marks exactly throughout the parameter
+plane near the loops. The bounded roots on the loops persist uniformly
+with the same braids. On writing $x=y/\delta$ and multiplying by
+$\delta^d$ the polynomials tend on bounded $y$-sets to
+$y^d\prod_{j=1}^{n-d}(1-jy)$ uniformly on the loops.
+This gives $n-d$ more simple real roots, one near each nonzero limiting
+root in that scale. Thus the mark count and the neighborhood assertion
+are unchanged, proving Theorem~\ref{braid}.
+\hfill$\square$
+
+
+\begin{proof}[Proof of Theorem~\ref{cont}]
+The ordered marks vary continuously near every polynomial with simple
+roots and simple marks. In small disjoint neighborhoods of the marks,
+choose endpoints avoiding all derivative zeros. Their variation
+differences and the enclosed real root counts are locally constant
+under coefficient perturbations. Apply \eqref{sigma}.
+In degrees at most three there is at most one pair. In degree four,
+if there are two pairs their real parts are distinct. Otherwise, after
+translation and scaling, the polynomial is
+$(x^2+b^2)(x^2+c^2)$ with $b,c>0$, and $\sigma_p(0)=4$.
+Matching the increasing real parts to the increasing marks works
+continuously in these degrees. For $n\ge5$, Theorem~\ref{braid}
+with $m=2$ gives a loop exchanging the two upper roots while the
+lesser mark returns to itself.
+\end{proof}
+
+The obstruction concerns the whole locus singled out by Loewy, even
+after restricting to simple roots. It explains why requiring a rule
+to vary continuously through all such configurations would be stronger
+than requiring a correspondence defined by the polynomial itself.
+
+\begin{thebibliography}{99}\small
+\bibitem{BG} D.~Bemb\'e and A.~Galligo,
+\href{https://doi.org/10.1145/1993886.1993897}{Virtual roots of a real
+polynomial and fractional derivatives}, ISSAC 2011, 27--34.
+
+\bibitem{Birman} J.~S.~Birman, \emph{Braids, Links, and Mapping Class Groups}, Annals of Mathematics Studies \textbf{82}, Princeton University Press, 1974.
+
+\bibitem{CLLR} M.~Coste, T.~Lajous-Loaeza, H.~Lombardi and M.-F.~Roy,
+\href{https://doi.org/10.1016/j.jco.2004.11.003}{Generalized
+Budan--Fourier theorem and virtual roots}, J. Complexity \textbf{21}
+(2005), 479--486.
+
+\bibitem{EH} S.~Edwards and A.~Hinkkanen,
+\href{https://doi.org/10.1007/BF03321786}{Level sets, a Gauss--Fourier
+conjecture, and a counter-example to a conjecture of Borcea and Shapiro},
+Comput. Methods Funct. Theory \textbf{11} (2011), 1--12.
+
+\bibitem{GalligoD} A.~Galligo,
+\href{https://doi.org/10.1016/j.jsc.2012.05.011}{Deformation of roots of
+polynomials via fractional derivatives}, J. Symbolic Comput. \textbf{52}
+(2013), 35--50.
+
+\bibitem{Galligo} A.~Galligo,
+\href{https://doi.org/10.1016/j.jsc.2012.11.004}{Budan tables of real
+univariate polynomials}, J. Symbolic Comput. \textbf{53} (2013), 64--80.
+
+\bibitem{GLM} L.~Gonz\'alez-Vega, H.~Lombardi and L.~Mah\'e,
+\href{https://doi.org/10.1016/S0022-4049(96)00102-8}{Virtual roots of
+real polynomials}, J. Pure Appl. Algebra \textbf{124} (1998), 147--166.
+
+\bibitem{Hardt} R.~M.~Hardt, Semi-algebraic local-triviality in
+semi-algebraic mappings, Amer. J. Math. \textbf{102} (1980), 291--302.
+
+\bibitem{Kulikov} Vik.\,S.~Kulikov,
+\href{https://arxiv.org/abs/2008.05187v2}{On the braid monodromy group
+of a polynomial in one variable}, arXiv:2008.05187v2 (2020).
+
+\bibitem{Loewy} A.~Loewy, Bemerkungen II, in C.\,F.~Gauss,
+\href{https://gdz.sub.uni-goettingen.de/id/PPN236018647}{\emph{Werke},
+vol.~X, part~1}, 1917, pp.~133--134.
+See the
+\href{https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN236018647:00000139/full/1400,/0/default.jpg}{definition}
+and the
+\href{https://gdz.sub.uni-goettingen.de/iiif/image/gdz:PPN236018647:00000140/full/1400,/0/default.jpg}{question}
+in the G\"ottingen scans. The letters from Gauss to Schumacher
+dated 2 April 1833 and 20 and 24 June 1836 appear on pp.~130--133.
+We located the question through the
+\href{https://hexagonmath.org/abs/2612.01873v3}{Hexagon transcription}
+coordinated by Floris Alderliefste and checked it against the scans.
+
+\bibitem{MM1} L.~Ma and Z.~Ma, Comprehensive resolution of the
+Gauss--Fourier conjecture for the first kind of zeros,
+\href{https://arxiv.org/abs/2610.30620}{arXiv:2610.30620}, 2026.
+
+\bibitem{MM2} L.~Ma and Z.~Ma, Principle of generating critical points of
+rational functions and Gauss--Fourier conjecture for second-kind zeros,
+\href{https://arxiv.org/abs/2610.29790}{arXiv:2610.29790}, 2026.
+\end{thebibliography}
+\end{document}
