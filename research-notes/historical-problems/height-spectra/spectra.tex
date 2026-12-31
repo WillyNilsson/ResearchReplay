@@ -1,0 +1,569 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Height spectra of elliptic curves and isogenies up to quadratic twist}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\usepackage{xurl,booktabs}
+\renewcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ge}{\mathcal G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\hatH}{\widehat h}
+\newcommand{\bQ}{\overline{\Q}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Pol}{\operatorname{poly}}
+\newcommand{\ph}{\varphi}
+\newcommand{\isog}{\longrightarrow}
+\newcommand{\br}[1]{\left(#1\right)}
+\begin{document}
+\drafttitle{ELLIPTIC CURVES \quad / \quad INVERSE PROBLEMS}
+{Height spectra of elliptic curves\\and isogenies up to quadratic twist}
+{Record the set of positive canonical heights of rational points on all quadratic twists of an elliptic curve over $\Q$. Forget the points, the twists and even the multiplicities. We show that these numbers determine the curve up to quadratic twist. More generally $m$ times the spectrum of $F$ is contained in the spectrum of $E$ if and only if $F$ admits a rational isogeny of degree $m$ to a quadratic twist of $E$.
+
+For any finite family of positively scaled spectra we determine the exponential rate of their intersection from the least common degree of isogenies from one curve, with the given scaling. We give an asymptotic with a smaller exponential error. In the absence of such isogenies the intersection grows at most polynomially in the logarithmic height cutoff. We also bound the number of pairs of heights on real algebraic curves, uniformly in the coefficients apart from specified line components. The proof combines counting for Pfaffian functions with the two periods of the Weierstrass sigma function. It uses no conjectural arithmetic input.}
+
+\section{An inverse problem for exact heights}
+Let $E/\Q$ be an elliptic curve and $\hatH_E$ its absolute Néron--Tate height for the divisor of the origin, normalized by
+$\hatH_E(P)=\tfrac12 h(x(P))+O_E(1)$ in Weierstrass coordinates, as in \cite[Chapter VIII]{Sil}. Here $h$ is the logarithmic Weil height. Put
+\[
+  \Sp(E)=\bigcup_{d\in\Q^\times/\Q^{\times2}}
+      \{\hatH_{E^{(d)}}(P):P\in E^{(d)}(\Q)\}\ \setminus\ \{0\}.
+\]
+We call this set the height spectrum. We include both signs of $d$. In a short model $E:y^2=f(x)$, one can take $E^{(d)}:d y^2=f(x)$. The geometric identification with $E$ preserves the height, and every rational $x$ lifts on some twist. Equivalently, on the quotient $x:E\to E/\{\pm1\}=\PP^1$ put
+\[
+ h_E^*(x)=\hatH_E(P)\quad\text{for }x=x(P).
+\]
+Then $\Sp(E)$ is precisely the set of positive values of $h_E^*$ on $\PP^1(\Q)$. Only finitely many rational coordinates have height zero.
+
+\begin{thm}[Inverse isogeny criterion]\label{th:inverse}
+For elliptic curves $E,F$ over $\Q$ and a real number $m>0$ the following are equivalent.
+\begin{enumerate}
+\item The number $m$ is an integer and some quadratic twist of $E$ receives a $\Q$-isogeny of degree $m$ from $F$.
+\item $m\Sp(F)\subseteq\Sp(E)$.
+\item A positive upper proportion of the distinct values $t\in\Sp(F)$ in order of increasing height satisfy $mt\in\Sp(E)$.
+\end{enumerate}
+In particular equality of spectra characterizes quadratic twists. Even one-sided inclusion of unscaled spectra implies equality.
+\end{thm}
+
+The implication from (i) to (ii) is the isogeny formula, applied to all simultaneous twists. To prove the converse we count coincidences of exact real numbers. For $s\ge1$ fix elliptic curves $E_i/\Q$ and numbers $a_i\in\R_{>0}$, $1\le i\le s$. Let
+\[
+ N(T)=\#\Big((0,T]\cap\bigcap_{i=1}^s a_i\Sp(E_i)\Big).
+\]
+Consider elliptic curves $G/\Q$ with $\Q$-isogenies $\phi_i:G\to E_i^{(d_i)}$ for some choices of quadratic twists. Define
+\begin{equation}\label{eq:D}
+ D=\min\{a_1\deg\phi_1:\ a_1\deg\phi_1=\cdots=a_s\deg\phi_s\},
+\end{equation}
+taking $D=\infty$ for the empty set. When the set is nonempty it is discrete with a least element.
+
+\begin{thm}[Intersections]\label{th:family}
+If $D=\infty$, then $N(T)\ll (1+T)^C$. If $D<\infty$ there are $c,\delta>0$ such that
+\begin{equation}\label{eq:asym}
+       N(T)=c e^{4T/D}+O\big(e^{(4/D-\delta)T}\big).
+\end{equation}
+Constants may depend on the curves and the weights.
+\end{thm}
+
+To obtain Theorem~\ref{th:inverse}, take $E_1=F$, $a_1=m$, $E_2=E$, $a_2=1$. The denominator in the proportion, up to cutoff $mt\le T$, has order $e^{4T/m}$ by the one-curve case. A positive upper proportion requires $D=m$. The first isogeny then has degree one. Untwisting gives (i). For instance, overlapping spectra of two curves that are not quadratic twists have at most $O(e^{2T})$ common heights up to $T$, against order $e^{4T}$ heights on each side.
+
+\subsection{Multiplicity for one curve}
+The count for one curve can be made more precise. Write $M_E(T)$ for the number of rational coordinates with $0<h_E^*(x)\le T$. Multiplicity counts rational coordinates, so the two signs of a point count just once. Put
+\[
+    g_E=|E[2](\Q)|\,\big(1+\mathbf1_{j(E)=1728}\big).
+\]
+\begin{thm}\label{th:single}
+For some $A_E>0$,
+\[
+ M_E(T)=A_E e^{4T}+O_E\big((1+T)e^{2T}\big).
+\]
+If $j(E)\ne287496$, all but $O_E((1+T)^C)$ of the coordinates counted have height of multiplicity exactly $g_E$. When $j(E)=287496$ we have $g_E=2$. Outside the same polynomial size of exceptional set, multiplicities are two or four, and the number of distinct heights of multiplicity four is
+\[
+    c_E e^{2T}+O_E\big((1+T)e^T\big),\qquad c_E>0.
+\]
+In particular $\#(\Sp(E)\cap(0,T])\sim (A_E/g_E)e^{4T}$ in every case.
+\end{thm}
+
+
+\subsection{Context and proof strategy}
+
+The height on a rational coordinate, and the reduction to it across a quadratic twist family, are classical. For example Le Boudec \cite[\S2.2]{LB} studies the least positive height on individual twists, ordered by twist parameter. Here we pool the coordinates of the entire family and retain exact distinct values up to a height cutoff. The inverse question also differs from pointwise equality of two dynamical heights on a common domain, as in Kawaguchi--Silverman \cite{KS}. One loses all information about which input produced which value. For counting inputs with a dynamical canonical height constraint see also Takehira \cite{Takehira}. In a separate usage, Peng \cite{Peng} studies closures of sets of heights from compositions of maps at a given point.
+
+There is an important recent comparison. The much broader height-relations theorem announced by He and Jian \cite[Theorem 1.1]{HJ} gives an alternative path to the rigidity underlying our results, and even emptiness of the positive intersection for $D=\infty$ when the weights have rational ratios. We give the short implication separately in Section~\ref{sec:related}. Their theorem uses recent period results. Our proofs of Theorems~\ref{th:inverse}--\ref{th:single} do not use that theorem or those inputs.
+
+The count of rational inputs is an elementary instance of counting with local height factors. The main question is how much information is lost on passing to the set of outputs. For two inputs giving the same weighted height we keep their reduced denominators as additional coordinates. We then apply the block counting theorem of Binyamini, Novikov and Zak \cite{BNZ}. On the resulting arcs we continue an identity of real height factors around loops on an algebraic curve. The two independent periods force a linear map of elliptic uniformizations, and the translation is forced to be torsion. Finally we descend the resulting curves through the independent signs of the coordinates. The method is qualitative about individual exceptions. It gives no test for equality of two arbitrarily specified real heights.
+
+\section{Local factors and counting rational inputs}\label{sec:local}
+Use a short model $E:y^2=f(x)=x^3+A x+B$ with $A,B\in\Z$. For a rational coordinate $x=[u:v]$ take coprime integers $u,v$. The homogeneous lift of duplication is
+\[
+  \Delta(u,v)=
+  (u^4-2A u^2v^2-8Buv^3+A^2v^4,\,
+     4v(u^3+Auv^2+Bv^3)).
+\]
+Write $\Delta x$ for the projective image. The forms have no common projective zero in characteristic zero or away from $2\operatorname{disc}(f)$. Indeed at a finite root of $f$ the first coordinate in the chart $v=1$ is $f'(x)^2$, and at infinity the first coordinate is a unit.
+
+\subsection{Finite places}
+For $x\in\PP^1(\Q_p)$ choose primitive local coordinates and write $l_p(x)$ for the minimum of the two output valuations. Put
+\[
+ \kappa_p(x)=p^{-\sum_{j\ge0}4^{-j-1}l_p(\Delta^j x)}.
+\]
+Only the primes just indicated need be used. The function $l_p$ is well defined, nonnegative, bounded and locally constant by compactness.
+
+\begin{lem}\label{lem:finite}
+Each $\kappa_p$ is locally constant and takes finitely many positive algebraic values.
+\end{lem}
+\begin{proof}
+Let $L$ be the compositum of all quadratic extensions of $\Q_p$, a finite extension by finiteness of local squareclasses. The compact subset
+$Y=\{P\in E(L):x(P)\in\PP^1(\Q_p)\}$ maps onto $\PP^1(\Q_p)$ and is stable under doubling. There is an open subgroup $U\subset E(L)$ such that $P,Q\in Y$ congruent modulo $U$ have the same $l_p$ on their coordinates. Indeed the congruence subgroups are a neighborhood basis at the origin and compactness supplies a single level. Congruence modulo $U$ is preserved by doubling. Thus all subsequent losses agree as well. They are eventually periodic because $E(L)/U$ is finite, so the weighted sum is rational. The function on $Y$ factors through this finite discrete quotient. It descends continuously since the map of compact $Y$ onto the Hausdorff space $\PP^1(\Q_p)$ is a quotient map. Its finite image gives the claim.
+\end{proof}
+
+\subsection{The real height factor}\label{sec:real}
+Take the period lattice $\Lambda$ for which $x=\wp(z),\ y=\wp'(z)/2$. Its invariants are $-4A,-4B$ and $\bar\Lambda=\Lambda$. We use the Weierstrass sigma function with $\sigma'(0)=1$, $\zeta=\sigma'/\sigma$ and the real-linear extension $\eta$ of the zeta quasi-periods. The standard identities are
+\begin{align*}
+ \sigma(z+\lambda)^2 &=\exp\big(\eta(\lambda)(2z+\lambda)\big)\sigma(z)^2
+                  &&(\lambda\in\Lambda),\\
+ \sigma(2z)&=-\wp'(z)\sigma(z)^4,\\
+ \eta(z)&=\alpha z+\beta\bar z,\qquad
+   \alpha\in\R,\qquad \beta=\pi/\area(\C/\Lambda)>0 .
+\end{align*}
+For the last identity use conjugation and Legendre's relation
+$\eta(\lambda_1)\lambda_2-\eta(\lambda_2)\lambda_1=2\pi i$
+for an oriented period basis. See \cite{DLMF} for the classical Weierstrass formulas.
+
+Define
+\begin{equation}\label{eq:H}
+ H(z)=\frac{\exp(\re(z\eta(z)))}{|\sigma(z)|^2},\qquad
+ \HH_E(u,v)=|v|H(z)\quad(\wp(z)=u/v,\ v\ne0).
+\end{equation}
+The real bilinear form $\re(z\eta(w))$ is symmetric. Hence $H$ is periodic and even. It satisfies $H(2z)=H(z)^4/|\wp'(z)|^2$ off the poles and half-periods. As $z\to0$, $\sigma(z)\sim z$ and $\wp(z)\sim z^{-2}$. Consequently $\HH_E(u,0)=|u|$ extends the function continuously, and
+\begin{equation}\label{eq:lift}
+ \HH_E(\Delta(u,v))=\HH_E(u,v)^4,\qquad
+ \HH_E(u,v)\asymp_E\max\{|u|,|v|\}.
+\end{equation}
+These statements follow first on the indicated open set and then by continuity and homogeneity.
+
+On the unit circle the function $\HH_E$ is Lipschitz and piecewise real analytic. Away from the branch points this follows by local inversion. At a finite branch point $\wp(z_0)$ the local involution sends $w=z-z_0$ to $-w$, and we may use an odd local coordinate in which the map to the real base is a square. The pullback of $H$ is real analytic and even. Restricting to either of the two real lines over the real base gives a convergent expansion in the square, with possibly different expansions on the two sides. At infinity use $H(z)/|\wp(z)|$, real analytic, even and nonzero near zero by cancellation of the pole, and the same argument for $1/\wp$.
+
+For coprime integral $u,v$ we obtain exactly
+\begin{equation}\label{eq:height}
+ \exp(2h_E^*([u:v]))=\HH_E(u,v)\prod_p \kappa_p([u:v]).
+\end{equation}
+Each duplication followed by primitivization divides the archimedean output by $\prod_p p^{l_p}$. Iterate \eqref{eq:lift}, take logarithms, divide by the corresponding power of four and use the duplication limit for $\hatH_E$. The bounded difference from the naive logarithmic height disappears in the limit.
+
+
+\subsection{Rational parametrizations}
+\begin{lem}\label{lem:count}
+If $R:\PP^1\to\PP^1$ is a rational map over $\Q$ of degree $n\ge1$, the number of $t\in\PP^1(\Q)$ with $h_E^*(R(t))\le T$ is
+\[
+ A(E,R)\exp(4T/n)+O_{E,R}\big((1+T)\exp(2T/n)\big)
+\]
+for a positive constant $A(E,R)$.
+\end{lem}
+\begin{proof}
+Represent $R$ by homogeneous integral forms $U,V$ of degree $n$ without a common projective zero. On primitive pairs put
+\[
+ W_\infty(u,v)=\HH_E(U(u,v),V(u,v))^{1/n},
+ \quad W_p(u,v)=\big(p^{-b_p(u,v)}\kappa_p([U:V])\big)^{1/n},
+\]
+where $b_p=\min(v_p(U),v_p(V))$. These exponents are locally constant and zero off primes dividing the resultant. The archimedean function is positive away from the origin, homogeneous in absolute value of degree one and Lipschitz on the unit circle. Let $V_\infty$ be the area of its unit ball in $v>0$ and let $\mu_p$ be Haar measure restricted to primitive pairs in $\Z_p^2$, normalized to mass one there. Then
+\begin{equation}\label{eq:area}
+ A(E,R)=\frac{V_\infty}{\zeta(2)}
+     \prod_p \int W_p^{-2}\,d\mu_p.
+\end{equation}
+Here $\zeta(2)$ denotes the Riemann zeta value.
+
+Indeed the cutoff in \eqref{eq:height} becomes $W_\infty\prod W_p\le B_0=\exp(2T/n)$. Choose a fixed modulus $M$ realizing the finitely many local partitions. For each primitive class at these primes, use Möbius inversion on divisors $k$ of both coordinates coprime to $M$. The domain is a dilate by $B_0/(k\prod W_p)$ of the archimedean half ball. Its boundary is rectifiable by the radial description. A single residue class modulo $M$ therefore gives its area divided by $M^2$ with error $O(1+B_0/k)$ by counting grid squares at the boundary. Sum for $k\ll B_0$, beyond which there is no nonzero vector, and extend the area sum to infinity for a cost $O(B_0)$. The factor $\sum_{(k,M)=1}\mu(k)/k^2$ combines with the proportion of primitive classes to give $1/\zeta(2)$. The possible point at infinity contributes at most one. This proves \eqref{eq:area} and the count. Taking $R$ to be the identity gives the first assertion of Theorem~\ref{th:single} with $A_E=A(E,\Id)$, since the zero-height set is finite.
+\end{proof}
+
+
+\section{Polynomial relations on pairs of heights}\label{sec:pfaff}
+We give a more general statement than is needed for intersections. A polynomial bound below means a bound $C(1+d+T)^C$ with $C$ depending only on the two elliptic curves. There is no restriction on the size or arithmetic nature of the real coefficients.
+
+\begin{thm}[Incidence bound]\label{th:inc}
+Let $P\in\R[X,Y]$ be nonzero of degree at most $d$. For $x_i\in\PP^1(\Q)$ put $t_i=h_{E_i}^*(x_i)$. Among the ordered rational coordinate pairs $(x_1,x_2)$ satisfying
+\[
+   0<t_1,t_2\le T,\qquad P(t_1,t_2)=0,
+\]
+only polynomially many lie off the following components of the zero set of $P$.
+\begin{enumerate}
+\item horizontal or vertical lines,
+\item lines $Y=qX$ with positive rational $q$.
+\end{enumerate}
+On any one line of the second kind, all but polynomially many of the pairs lie on a finite list of images in $\PP^1\times\PP^1$ of torsion translates of elliptic subgroups of $E_1\times E_2$. On each subgroup with projection degrees $d_1,d_2$ one has $d_2=q d_1$. The list may depend on $q$ but is independent of $T$.
+\end{thm}
+
+For instance, on taking $E_1=E_2=E$, put $S=\Sp(E)\cap(0,T]$. Each fixed nonzero difference, each sum and each product of two elements of $S$ have at most polynomially many ordered representations. The bounds are uniform in the chosen value. A single level also has polynomial multiplicity by pairing it with a fixed positive level of different height on the same curve. Two distinct fixed reference levels suffice, and their existence follows from Lemma~\ref{lem:count} and Northcott. In particular with Theorem~\ref{th:single} one has
+\[
+ \#(S+S),\ \#(S-S),\ \#(S\cdot S)
+       \gg_E e^{8T}/(1+T)^C\qquad (T\ge T_E).
+\]
+For differences, discard the diagonal. The second assertion of Theorem~\ref{th:inc} requires the geometry of the curves even to describe the exceptional lines.
+
+\subsection{Retaining the rational denominators}
+Write $x_i=u_i/v_i$ in lowest terms with $v_i>0$. Positive height excludes infinity and roots of the cubic. On each open interval of constant nonzero sign of $f_i$ let $H_i(x_i)$ denote the value of \eqref{eq:H} on a lift to $E_i$. Fix one of the finitely many possible values $\kappa_i$ of the product of the finite factors in Lemma~\ref{lem:finite}. Consider the real set in four variables $(x_1,v_1,x_2,v_2)$ defined by
+\begin{equation}\label{eq:real}
+ v_i>0,\quad L_i=\log(\kappa_i v_i H_i(x_i)),\qquad
+               P(L_1/2,L_2/2)=0 .
+\end{equation}
+Only the counted rational points must have the correct reduced denominators and local factors. By \eqref{eq:height} they have $L_i=2t_i$. The four coordinates have ordinary multiplicative heights at most $\exp(O(1+T))$.
+
+\subsection{The counting input}
+We use the block form of the counting theorem of Binyamini, Novikov and Zak \cite[Theorem 2]{BNZ}. We give the specific complexity and projection details since they are essential for a uniform bound even when the polynomial coefficients vary.
+
+
+On one sign interval choose a continuous lift $z$ with $\wp(z)=x$. With $\epsilon=\operatorname{sgn} f(x)$ there is a constant period $\lambda_0$ with
+\[
+       \bar z=\epsilon z+\lambda_0,\qquad
+       \bar\lambda_0=-\epsilon\lambda_0.
+\]
+Indeed $\wp'(z)$ is real or purely imaginary according to $\epsilon$, and conjugation respects the chosen uniformization. On this interval $H(x)$ is the restriction of the meromorphic function
+\begin{equation}\label{eq:continuation}
+        F(z)=C_0\,\frac{\exp((\alpha+\epsilon\beta)z^2+
+                                     2\beta\lambda_0 z)}
+                              {\sigma(z)^2}
+\end{equation}
+for a nonzero constant $C_0$. To see this, write $|\sigma(z)|^2=\sigma(z)\sigma(\bar z)$ and substitute the displayed expression for $\bar z$, using the quasi-period law and oddness. Equivalently, differentiating $\log H$ along the interval gives
+\[
+  \frac{d\log H}{dx}
+   =2\big((\alpha+\epsilon\beta)z+\beta\lambda_0-\zeta(z)\big)\frac{dz}{dx}.
+\]
+Thus $L=\log(\kappa v H(x))$ belongs to a Pfaffian chain. Take $|f|^{-1/2}$, the real and imaginary parts of $z,\zeta(z)$, then $1/v$ and $L$. The derivative of the first function is polynomial in it and $x$, the derivative of $z$ is a constant times the first function, and $d\zeta=-x\,dz$. The final derivatives use the logarithmic derivative just displayed and $\partial L/\partial v=1/v$.
+
+For each $T$ choose compact subintervals of the open sign intervals and of $v_i>0$ containing all the finitely many coordinates in question in their interiors. On affine rescaling to unit intervals the two chains are restricted Pfaffian with bounded format and degree independent of $T$, as in the truncation in \cite[proof of Corollary 1]{BNZ}. Rescale only the auxiliary chain variables if necessary, retaining the original four coordinates by affine equations and projection. The entire set \eqref{eq:real} on these boxes then has bounded format and degree polynomial in $1+d$. In particular no size bound on the real coefficients is used.
+
+The cited theorem covers the rational points under consideration by polynomially many basic blocks. Each is a connected regular subset of our set contained in a regular semialgebraic set $S_0$ of the same dimension, with bounded format and polynomial degree in the semialgebraic filtration of \cite{BNZ}. The regularity means that the two sets are locally $C^1$ manifolds, as in \cite[proof of Proposition 6]{BNZ}. The block is relatively open in $S_0$ by invariance of domain. Let $\pi$ denote projection to $(x_1,x_2)$. There are only polynomially many values of $\pi$ on the locus of $S_0$ where it is locally constant. Indeed its image there is semialgebraic and finite, since disjoint nonempty relatively open sets are at most countable in a second countable space. The locus has a fixed-length first-order description from $S_0$ by quantifying a positive radius and the points in the corresponding ball. The closure under projections and complements and the one-dimensional component bound in \cite[\S2]{BNZ} applied to each coordinate of the image give the polynomial bound. Each such value accounts for at most one pair with its prescribed primitive denominators.
+
+For every remaining counted point, a semialgebraic arc in the block approaches the point with nonconstant $\pi$. Indeed apply semialgebraic curve selection in a small relative neighborhood in $S_0$, excluding the fibre of the given $\pi$-value. On a smaller open parameter interval the coordinates on the arc are real analytic and algebraic over the field of rational functions in the parameter. We will only need conclusions closed under taking the limit back to the original point.
+
+
+\section{Continuation around loops}\label{sec:loops}
+\subsection{A line forced by small loops}
+There is a useful version of the incidence bound for any fixed number of coordinates.
+
+\begin{thm}\label{th:multi}
+Fix $k\ge1$ elliptic curves $E_1,\ldots,E_k$ over $\Q$, allowing repetitions. Let $P$ be a nonzero real polynomial in $k$ variables of degree at most $d$. For rational coordinates $x_i$ put $t_i=h^*_{E_i}(x_i)$. Among ordered tuples with
+$0<t_i\le T$ and $P(t_1,\ldots,t_k)=0$, all but at most
+$C(1+d+T)^C$ have the following property. There is a nonzero vector $\mathbf n\in\Z_{\ge0}^k$ for which
+\[
+             P(\mathbf t+u\mathbf n)=0\qquad(u\in\R).
+\]
+Here $C$ depends only on the list of curves.
+\end{thm}
+\begin{proof}
+Use Section~\ref{sec:pfaff} with $2k$ real variables $(x_i,v_i)$, $k$ chains, $P(L_1/2,\ldots,L_k/2)$ and projection to all $k$ coordinates $x_i$. The format is still bounded for fixed $k$ and degree is polynomial in $1+d$. We obtain, outside the stated cost, an analytic semialgebraic arc approaching the counted point with at least one $x_i$ varying.
+
+Complexify the arc and take a smooth projective curve $X$ on which the coordinate functions $x_i,v_i$ and the lifts $p_i:X\to E_i$ are meromorphic functions and morphisms respectively. This is obtained by adjoining the coordinates and the square roots of $f_i(x_i)$ to the parameter function field, taking the branches along the arc. On the universal cover of $X$ with finitely many points removed we may lift the maps to functions $z_i$ valued in $\C$ and take logs of $\kappa_i v_i F_i(z_i)$. Remove zeros and poles of the $v_i$ and preimages of the origins, so these logs are holomorphic. No $p_i$ is identically the origin. Take the branches agreeing with $L_i$ on the arc. The polynomial identity persists by analytic continuation.
+
+At $a\in X$ take a small loop in a local chart and transport it back to the base point along a fixed path. Each $p_i$ lifts across the whole chart, and \eqref{eq:continuation} has double poles at lattice points and no zeros. Thus the change of $L_i$ is
+\[
+      2\pi i\big(\operatorname{ord}_a(v_i)-2\operatorname{ord}_a(p_i^*[O_i])\big).
+\]
+There is no change in the lift $z_i$ on returning. In particular these increments just add when the loops are composed. Take once each of the finitely many loops with any nonzero term. The sum of the orders of $v_i$ is zero, so the total increment of $L_i$ is $-4\pi i\,n_i$, where $n_i=\deg p_i$ for nonconstant $p_i$, and $n_i=0$ otherwise. At least one $n_i$ is positive.
+
+Repeating the composite loop shows that $P$ vanishes at $\mathbf L/2-2\pi i m\mathbf n$ for every integer $m$ and every base point on the arc. It therefore vanishes on the whole line by polynomiality. Pass to the limit along the arc. This gives the claim at the original height tuple.
+\end{proof}
+
+\begin{cor}\label{cor:kfold}
+For each fixed $k$, the number of ordered representations of any real number as a sum or product of $k$ positive heights at most $T$ on the indicated curves is at most $C(1+T)^C$, even counting rational coordinates. The same holds for any fixed-degree polynomial function strictly increasing in each coordinate on the positive orthant, uniformly in its coefficients.
+\end{cor}
+\begin{proof}
+Such a level set cannot contain a line of the indicated direction through a positive point. The polynomial given by subtracting the specified value is nonzero.
+\end{proof}
+Consequently, for the distinct heights $S$ of a single curve up to $T$, both the $k$-fold sumset and the $k$-fold product set have size at least $e^{4kT}/(C(1+T)^C)$ for large $T$, by Lemma~\ref{lem:count} and the result for a single coordinate.
+
+\subsection{The direction and the translation in dimension two}
+Return to an arc in two coordinates. Some irreducible factor of $P$ over $\C$ vanishes identically along the arc. The preceding proof applied to this factor forces it to vanish on a whole line through a real point. It therefore defines that line. If one projection of the lifts is constant, the direction vector forces a horizontal or vertical component. For the other lines $L_2=q L_1+b$ on the arc, with $q>0$ rational and $b\in\R$, and both maps to elliptic curves are nonconstant.
+
+Suppress the index $i$ for one coordinate. A deck transformation $\gamma$ sends $z$ to $z+\lambda$ with $\lambda\in\Lambda$. Write
+\[
+  K(\lambda)=(\alpha+\epsilon\beta)\lambda-\eta(\lambda)
+             =\beta(\epsilon\lambda-\bar\lambda).
+\]
+Using \eqref{eq:continuation}, the change of the logarithm is
+\begin{equation}\label{eq:change}
+ L\circ\gamma-L
+    =2K(\lambda)z+K(\lambda)\lambda
+                +2\beta\lambda_0\lambda+2\pi i n_\gamma
+             \qquad(n_\gamma\in\Z).
+\end{equation}
+The integer is constant on the connected cover. It includes the monodromy of $\log v$. The periods contain a sublattice of finite index. Indeed, remove branch values and images of deleted points and use the finite covering over the remaining part of $E$. Its fundamental group maps with finite index, and filling in the missing points on $E$ surjects on the full period group.
+
+
+Restore indices on periods and on $K_i$. Differentiating the difference of the two monodromies for an arbitrary loop gives
+\[
+           K_2(\lambda_2)\,dz_2=q K_1(\lambda_1)\,dz_1 .
+\]
+Choosing $K_1(\lambda_1)\ne0$ shows $z_2=c z_1+h$ for constants $c\ne0,h\in\C$. Thus $\lambda_2=c\lambda_1$ for every loop, so $c\Lambda_1$ and $\Lambda_2$ are commensurable. For the independent periods and hence, by real linearity, for every $\lambda\in\C$ we have
+\[
+   c\beta_2(\epsilon_2 c\lambda-\bar c\bar\lambda)
+             =q\beta_1(\epsilon_1\lambda-\bar\lambda).
+\]
+Comparison gives
+\begin{equation}\label{eq:slope}
+   q=\frac{\beta_2|c|^2}{\beta_1}>0,\qquad
+   c^2=\epsilon_1\epsilon_2 |c|^2 .
+\end{equation}
+In particular $c$ is one of at most four numbers for fixed $q$. Put
+$\Lambda'=\Lambda_1\cap c^{-1}\Lambda_2$. The elliptic curve $\C/\Lambda'$ maps by $z\mapsto(z,c z)$ isomorphically to a subgroup of $E_1\times E_2$. The degrees of its two projections are
+\[
+       d_1=[\Lambda_1:\Lambda'],\qquad d_2=[\Lambda_2:c\Lambda'].
+\]
+By covolumes $q=d_2/d_1$, so $q$ is rational.
+
+
+\subsection{The translation}
+The chosen real branches satisfy
+$\lambda_{0,2}=\bar c\lambda_{0,1}+\bar h-\epsilon_2 h$, by \eqref{eq:slope} and conjugation along the arc. Compare the constant terms of \eqref{eq:change} for the two coordinates. The terms $K_i(\lambda_i)\lambda_i$ cancel after scaling, and the remaining nonintegral terms give
+\begin{align*}
+ &2K_2(\lambda_2)h
+       +2\beta_2\lambda_{0,2}\lambda_2
+       -2q\beta_1\lambda_{0,1}\lambda_1\\
+ &\hspace{15mm}=2\beta_2(\bar h\lambda_2-h\bar\lambda_2)
+           \ \in\ 2\pi i(\Z+q\Z).
+\end{align*}
+It follows that $h$ modulo $\Lambda_2$ is torsion. Indeed this states that its signed areas with two independent periods, divided by the full lattice area, are rational. Those periods span a finite-index sublattice.
+
+The subgroup and its projections are algebraic over $\bQ$. For example take an integer $m>0$ with $mc\Lambda_1\subseteq\Lambda_2$. The map $[mc]:E_1\to E_2$ is an isogeny, defined over $\bQ$ by quotienting by its finite torsion kernel and then using an isomorphism of elliptic curves. The image of $([m],[mc])$ is the subgroup above. All algebraic pairs on its translate by $(0,h)$, and therefore on the image of that translate under the two $x$-maps, have
+\begin{equation}\label{eq:pure}
+                     h_{E_2}^*(x_2)=q h_{E_1}^*(x_1).
+\end{equation}
+This follows by lifting to an algebraic point of the source, using the isogeny formula for the two projection degrees and invariance under torsion translation. The original point is in this closed image, including when it was obtained by curve selection as a limit. Thus at a counted point the intercept $b$ must be zero.
+
+For a fixed $q$ we need only finitely many translates. Choose the integer $m$ just used for each possible $c$. At rational coordinates the lifts $P_i$ have degrees at most two and may be chosen so that
+\[
+             [m]h=[m]P_2-[mc]P_1.
+\]
+The right hand side is defined over a field of bounded degree for this fixed isogeny. It is torsion, so the possible values form a finite set by Northcott. The same holds for $h$. For the assertion about any individual line one may apply the argument with that line alone as the input polynomial. This completes the proof of Theorem~\ref{th:inc}.
+
+\begin{rem}
+The polynomial bound on the number of exceptions is uniform even when $q$ varies. We do not need uniform bounds on the degrees or the number of the curves used on a given exceptional line. Using the four rational coordinates in \eqref{eq:real} keeps denominators of slopes out of the counting bound.
+\end{rem}
+
+
+\section{Descent and the exponential rate}\label{sec:descent}
+We prove Theorem~\ref{th:family}. If some $a_i/a_j$ is irrational, $D=\infty$ and Theorem~\ref{th:inc} applied to the two curves gives the polynomial bound immediately. We now allow any fixed list with rational ratios. In this section a polynomial cost means $O((1+T)^C)$ for the fixed data.
+
+\subsection{A finite set of curves}
+Choose rational coordinates for any common positive scaled value up to $T$. Pair the first coordinate with every other one in Theorem~\ref{th:inc}, enlarging the unscaled cutoff by a fixed factor. Except for polynomially many values we obtain pairs on the finite lists in that theorem. Indeed a single exceptional pair determines the value in question.
+
+Lift these conditions to $\prod_i E_i$ using the quotient by independent signs. The inverse image of a projected translate from Theorem~\ref{th:inc} is the union of its sign translates. For each set of sign choices and pairwise curves, the simultaneous conditions are intersections of translates of algebraic subgroups by torsion. Each nonempty intersection is a finite union of torsion translates of a connected subgroup. For example, take the simultaneous homomorphism to the product of the pairwise quotient varieties. A fibre over torsion in its image contains torsion, by lifting first under an isogeny from a complementary abelian subvariety and then accounting for the finite component group of the kernel.
+
+Projection to the first coordinate on this intersection is finite since all the pairwise projections are finite. The zero-dimensional components therefore contribute only torsion, and the remaining components are
+\[
+                    H+U\subset \prod_i E_i
+\]
+with $H$ an elliptic subgroup, $U$ torsion and each projection $\pi_i:H\to E_i$ an isogeny. In fact the nonconstant first projection forces the others to be nonconstant as well. Write $n_i=\deg\pi_i$. By the pairwise projection ratios,
+\begin{equation}\label{eq:Dcurve}
+             D_H=a_i n_i\quad\text{is independent of }i .
+\end{equation}
+One can also see this directly by factoring the maps to each pair through its elliptic subgroup. On the whole projected curve
+$\Gamma\subset(\PP^1)^s$ of $H+U$ all algebraic coordinates give equal scaled heights. For $s=1$ the same description uses $H=E_1$, $U=0$.
+
+\subsection{Which subgroups descend?}
+A projected curve not defined over $\Q$ has only finitely many rational points since it meets a distinct conjugate in a finite set. For one defined over $\Q$, each Galois conjugate of $H+U$ agrees with a sign translate. Thus for every $\sigma\in\Gal(\bQ/\Q)$ one has
+\[
+                     {}^\sigma H=\varepsilon(\sigma)H,\qquad
+       \varepsilon(\sigma)\in\{\pm1\}^s,\quad \varepsilon_1(\sigma)=1.
+\]
+There is a unique such sign tuple. The stabilizer of $H$ consists exactly of the two constant signs, because its tangent line at the origin has no zero coordinate. Uniqueness and the fact that sign changes are rational give a homomorphism, continuous since the subgroup is defined over a number field. Twisting the factors by the resulting quadratic characters descends $H$ to an elliptic subgroup over $\Q$ of the twisted product. Its projections are rational isogenies of degrees $n_i$. In particular
+\begin{equation}\label{eq:min}
+                           D_H\ge D .
+\end{equation}
+This proves the assertion when $D=\infty$.
+
+\subsection{Counting tuples on a projected curve}
+Pass to the smooth normalization of $\Gamma$, ignoring finitely many points. It is the quotient of $H+U$ by its sign stabilizer, since a sign change outside the stabilizer sends it to a different translate or subgroup translate meeting it at only finitely many points. The stabilizer is either trivial or consists of the two constant signs. In the first case the normalization has genus one. If it has a rational point, it is an elliptic curve over $\Q$ and contributes only polynomially many rational points up to the cutoff. Indeed the height pulled back from the first coordinate is ample, so it bounds a canonical height there up to a constant factor and an additive constant. Apply Mordell--Weil and lattice counting. The same polynomial bound applies if there are no rational points.
+
+In the second case the normalization has genus zero. The involution on $H$ is inversion followed by a translation and has four fixed points. Each coordinate map from the normalization has degree $n_i$, since the original map from $H$ had degree $2n_i$. If the normalization has a rational point, identify it with $\PP^1$ over $\Q$ and write $R_{\Gamma,i}$ for its $i$-th coordinate map. By Lemma~\ref{lem:count} the number of rational tuples of positive common scaled height at most $T$ on it is
+\begin{equation}\label{eq:tuple}
+ A(E_1,R_{\Gamma,1}) e^{4T/D_H}
+       +O\big((1+T)e^{2T/D_H}\big).
+\end{equation}
+The leading constant is intrinsic to the curve with these maps, as is also clear from the count. We retain distinct images with rational normalization only.
+
+If $D<\infty$ there is always a projected curve of this last kind with $D_H=D$. Indeed choose a minimizing tuple of isogenies in \eqref{eq:D}. The common kernel must be trivial, since quotienting it out would strictly reduce the common degree. Thus the product map embeds $G$ into the product of the twists. Its image modulo the signs, parametrized by $G/\{\pm1\}$, has the required degrees, and the twists have rationally identified quotient lines. Add this curve to the finite list if necessary.
+
+
+\subsection{Passing from tuples to distinct heights}
+Keep the finitely many distinct curves of \eqref{eq:tuple} with $D_H=D$, calling the list $\mathcal M$. All the discarded counts above are $O(e^{(4/D-\delta)T})$ for some $\delta>0$ when $D<\infty$, since there are finitely many exponents. Put
+\[
+  w_\Gamma(t)=a_1 h_{E_1}^*(R_{\Gamma,1}(t)),\qquad \Gamma\in\mathcal M .
+\]
+Compare equal values on any two members $\Gamma,\Gamma'$, allowing equality of the members. By Theorem~\ref{th:inc} for $E_1$ paired with itself, apart from polynomially many pairs of parameters, every collision lies on a fixed finite set of algebraic curves in $\PP^1\times\PP^1$ in the parameters. Indeed take the inverse images of the pairwise curves under $(R_{\Gamma,1},R_{\Gamma',1})$. These maps have finite fibres, and all algebraic points on each inverse image give equal heights.
+
+Take geometric components, ignoring singularities, intersections and curves not defined over $\Q$ at a finite cost. Every projection is nonconstant. Components of genus at least two give finitely many rational points by Faltings, and those of genus one have polynomial cost as above. Alternatively the genus bound of one here follows by applying the simultaneous lifting argument to the concatenated tuple of the two curves and the matching relation on their first coordinates. In genus zero with a rational point and first projection degree $k\ge2$, Lemma~\ref{lem:count} gives $O(e^{2T/D})$ pairs. Indeed the composite map onto the first coordinate in the original product has degree $kD/a_1$.
+
+It remains to consider first projection of degree one, giving a rational map $t'=f(t)$ on the normalization lines over $\Q$. In fact $f$ is an isomorphism. For rational $t$ we have
+\[
+ w_\Gamma(t)=\tfrac12 D h(t)+O(1),\qquad
+ w_{\Gamma'}(f(t))=\tfrac12 D(\deg f)h(t)+O(1).
+\]
+Since these agree for unbounded heights, $\deg f=1$. Thus, except for $O((1+T)^C+e^{2T/D})$ pairs, every equality is induced by a rational fractional linear isomorphism preserving $w$.
+
+There are only finitely many such isomorphisms between any two members. For example fix three distinct rational inputs. Their images each belong to a finite set by Northcott and determine the isomorphism. Identify members related by such isomorphisms, and for each representative let $G_\Gamma$ be its finite group of height-preserving rational fractional linear self-maps. The number of orbits equals the count \eqref{eq:tuple} divided by $|G_\Gamma|$ up to $O(1)$, since each nonidentity map has at most two fixed points. Every further loss in counting distinct values is bounded by the number of exceptional colliding pairs just estimated. We conclude \eqref{eq:asym} with
+\[
+             c=\sum_{[\Gamma]\in\mathcal M/{\sim}}
+                       \frac{A(E_1,R_{\Gamma,1})}{|G_\Gamma|}>0 .
+\]
+This proves Theorem~\ref{th:family} and hence Theorem~\ref{th:inverse}.
+
+\begin{cor}[Translations and scales]
+Let $a>0$, $b\in\R$ and $E,F$ be fixed. Unless $b=0$ and $a$ is rational, the number of values $t\in\Sp(F)$ up to $T$ for which $at+b\in\Sp(E)$ is at most polynomial in $1+T$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{th:inc} to the indicated line with cutoff $\max(T,aT+|b|)$.
+\end{proof}
+
+
+\section{Multiplicity and the four exceptional conics}\label{sec:multi}
+\subsection{The universal symmetries}
+Let $\Ge$ be the group on the quotient line of $E$ induced by translations by $E[2](\Q)$, adjoining $x\mapsto -x$ in a short model if $j(E)=1728$. Translation by two-torsion descends since it commutes with inversion. The translations act faithfully and the additional map comes from multiplication by $i$, normalizes them and fixes infinity. No nonidentity translation fixes infinity. This gives $|\Ge|=g_E$. The action preserves height and only finitely many coordinates have nontrivial stabilizer.
+
+Apply the proof of Theorem~\ref{th:inc} with equal weights, on two copies of $E$. Up to polynomially many pairs, equality is induced by a slope $c=\pm1$ or $c=\pm i$ in \eqref{eq:slope}, followed by addition of a torsion point. Here and below a polynomial cost is $O_E((1+T)^C)$. We may discard all the coordinates at the heights of any polynomial number of exceptional pairs at polynomial cost, by the single-level bound following Theorem~\ref{th:inc}.
+
+For slope $1$ we have lifts $Q=P+T_0$ with $T_0$ torsion. For a nontorsion lift with rational $x$ the Galois action is by a sign character. The two characters here agree, as unequal signs would imply that $2P$ is torsion. Thus they also give the action on $T_0$. If $2T_0=0$ we have rational two-torsion. Otherwise $T_0$ determines the character uniquely. Only finitely many $T_0$ occur by Northcott, since $T_0$ has degree at most four. Each corresponding fixed quadratic twist contributes at most polynomially many points by Mordell--Weil. This settles both slopes $\pm1$, and also $\pm i$ when $j=1728$ by applying the rational symmetry first.
+
+\subsection{The only other possible order}
+A slope $i$ requires $i\Lambda$ commensurable with $\Lambda$. Then $\End^0_{\bQ}(E)=\Q(i)$ and the endomorphism order is $\Z+f\Z[i]$. By the main theorem of complex multiplication the order has class number one, since $j(E)$ is rational. For $f>1$ the class number formula is
+\[
+              \frac f2 \prod_{p\mid f}
+                      \left(1-\frac{\chi_{-4}(p)}p\right).
+\]
+See \cite{Cox} for these classical results. This is at least $\varphi(f)/2$. Of $f=2,3,4,6$ only $2$ gives one. For $f=1$ the invariant is $1728$. For $f=2$ the lattice is homothetic to $\Z+2\Z[i]$. It contains $2\Z[i]$ with index two, so this elliptic curve is the quotient of a square elliptic curve by a subgroup of order two not invariant under $i$. There are two such subgroups interchanged by $i$. Thus we need only the following example.
+
+Write
+\[
+ E_0:\ s^2=t^3-t,\qquad
+ E_*:\ Y^2=x^3-6x^2+x .
+\]
+The usual two-isogeny $\phi:E_0\to E_*$ with kernel generated by $(1,0)$ and its dual $\psi$ act on the quotient lines by
+\begin{equation}\label{eq:isogs}
+      x=\frac{t(t+1)}{t-1},\qquad t=B(x)=\frac{(x-1)^2}{4x}.
+\end{equation}
+For example, first shift $t$ by one to move the kernel point to the origin and use the two-isogeny formula, or check the maps directly with $Y=s(1-2/(t-1)^2)$ and $s=Y(1-1/x^2)/8$ respectively. The composite gives duplication up to sign. Here $j(E_*)=287496$ and $E_*[2](\Q)$ has order two, with nontrivial action $x\mapsto1/x$. Every elliptic curve over $\Q$ of this invariant is a quadratic twist of $E_*$ up to rational isomorphism, and the induced change of quotient coordinate is rational and preserves heights.
+
+\subsection{All extra partners at \texorpdfstring{$j=287496$}{j = 287496}}
+Consider two rational coordinates $x,y$ on $E_*$ with nontorsion lifts $P,Q$. If they are related by a slope $\pm i$ as above, choose signs so that
+\[
+                         \psi(Q)=i\psi(P)+T_0
+\]
+with $T_0$ torsion on $E_0$. This follows from complex linearity on the uniformizations and the fact that $\psi$ sends torsion to torsion. Each side before adding $T_0$ transforms by a sign character, since $i$ is defined over $\Q(i)$ with conjugation changing its sign. As before the two characters must agree. Here $T_0$ has degree at most eight, so again the cases $2T_0\ne0$ cost only polynomially many points. We are left with $T_0\in E_0[2](\Q)$. Conversely every such relation gives equal heights by \eqref{eq:isogs}.
+
+On the quotient line of $E_0$, the four translations act by $z$, $-1/z$, $(z+1)/(z-1)$ and $(1-z)/(z+1)$. Write $b=B(x)$. Since multiplication by $i$ acts by negation on that line, the relations are the four alternatives $B(y)=u$ in the table. The equation for $y$ has discriminant $16u(u+1)$. The last column gives the resulting double cover of the $x$-line up to birational equivalence.
+\[
+\begin{array}{c|c|c}
+ T_0&u& \text{equation}\\ \hline
+ O& -b & w^2=x^2-6x+1\\
+ (0,0)&1/b & w^2=x\\
+ (1,0)&(b-1)/(b+1)& w^2=2(x^2-6x+1)\\
+ (-1,0)&(1+b)/(1-b)& w^2=2x
+\end{array}
+\]
+Indeed divide $u(u+1)$ by each displayed right side to obtain a rational square. All four covers are geometrically integral. Each is rational over $\Q$, using $x=0$ on the first, $x=-1$ on the third and the immediate parametrizations on the others. They are distinct in the $(x,y)$-plane. Each has first projection degree two, and each meets the graphs $y=x$ and $y=1/x$ only finitely often. Omissions from clearing denominators or normalizing have finite cost.
+
+
+Given $x$, any two partners from these four relations have lifts differing up to sign by torsion, since their images under $\psi$ do. Outside the earlier polynomial exceptional set they therefore make up at most one $\Ge$-orbit. After discarding whole exceptional levels we have either one orbit or two. In the latter case the level contributes $2g_E^2=8$ ordered pairs between the orbits. Each is on one of our four curves, and each rational pair on those curves is a collision. Distinct curves meet only finitely often. Lemma~\ref{lem:count} with $n=2$ proves that the number of levels of multiplicity four is
+\[
+ c_E e^{2T}+O_E\big((1+T)e^T\big),\qquad
+             c_E=\frac18\sum_{j=1}^4 A(E_*,R_j)>0 ,
+\]
+where $R_j$ is the $x$-map on a rational parametrization of the $j$-th cover. The same count for $E_*$ uses the chosen Weierstrass coordinate, or equivalently its shift by $-2$ to a short model. This proves Theorem~\ref{th:single}.
+
+\begin{rem}[An explicit collision]
+On $E_*$ the four distinct rational coordinates
+\[
+                        4,\quad 1/4,\quad 9,\quad 1/9
+\]
+all have the same positive height. Indeed $B(4)=9/16$ and $B(9)=16/9$ give the second row, while reciprocation accounts for the two translations. For positivity the point $(9,6\sqrt7)$ maps under $\psi$ to $(16/9,20\sqrt7/27)$ on $E_0$. On $y^2=x^3-49x$ this is the rational point $(112/9,980/27)$, nontorsion by Nagell--Lutz. This verifies at least four occurrences. The asymptotic argument is not an upper bound on this individual level.
+\end{rem}
+
+\section{Comparison with the recent height-relations theorem}\label{sec:related}
+The proof above uses classical elliptic functions and counting on restricted Pfaffian sets. There is a separate, shorter implication if one imports a recent transcendence result. We specify it so that the logical and priority issues can be assessed separately.
+
+\begin{prop}[Assuming He--Jian]\label{prop:HJ}
+Assume the height-relation assertion of \cite[Theorem 1.1]{HJ} over $\Q$. For positive rational $a_i$, if even one positive height belongs to all $a_i\Sp(E_i)$, then $D<\infty$ in \eqref{eq:D}. More precisely, the tuple realizing it on suitable twists lies on a torsion translate of an elliptic subgroup over $\Q$ with all $a_i\deg\pi_i$ equal.
+\end{prop}
+\begin{proof}
+Choose the twists on which the lifts $P_i$ are rational. Let $B$ be the identity component of the Zariski closure of the cyclic subgroup generated by $(P_i)$ on their product. It projects onto each factor by a map $\pi_i$ since the $P_i$ are nontorsion. By the cited statement the equalities of weighted heights imply equality of the classes
+\[
+                a_i\pi_i^*[O_i]\in\operatorname{NS}(B)_\Q.
+\]
+There is no conjugate averaging here since the points and curves are rational. On the identity component of the kernel of any projection these classes restrict to zero. A nonzero map to an elliptic curve would pull the origin class back to a nonzero numerical class, as one sees by restriction to a curve mapping onto it. Thus the connected kernels coincide and their intersection is trivial. Consequently $B$ is elliptic and the common class has degree $a_i\deg\pi_i$. Some multiple of the tuple lies on $B$, and divisibility in $B(\bQ)$ gives the torsion translate.
+\end{proof}
+In particular the cited theorem, if accepted, eliminates the polynomial remainder in the empty-isogeny case for rational weight ratios, on dividing all weights by the first. This qualification matters. For geometrically nonisogenous curves choose positive heights $h_1,h_2$ and weights $h_2,h_1$. The product $h_1 h_2$ then belongs to both scaled spectra even though $D=\infty$. It also constrains individual algebraic relations. The polynomial bound for arbitrary real plane curves in Theorem~\ref{th:inc} allows real coefficients unrelated to any specified period field. We have not audited the external period-theoretic inputs to \cite{HJ}.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{BNZ} G.~Binyamini, D.~Novikov and B.~Zak, Wilkie's conjecture for Pfaffian structures, \emph{Ann. of Math.} \textbf{199} (2024), \href{https://doi.org/10.4007/annals.2024.199.2.5}{795--821}. Our numbering follows \href{https://arxiv.org/abs/2202.05305v1}{arXiv:2202.05305v1} (third author's name given there as Zack), especially Theorem~2, Corollary~1 and Section~2.
+\bibitem{Cox} D.~A.~Cox, \emph{Primes of the Form $x^2+ny^2$}, second edition, Wiley, 2013, Chapters~2--3.
+\bibitem{DLMF} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/23}{Chapter~23}, in particular Sections~23.2 and~23.10.
+\bibitem{HJ} K.~He and W.~Jian, Algebraic relations among canonical heights on abelian varieties, \href{https://hexagonmath.org/abs/2612.08412v1}{hexagon:2612.08412v1}. See Theorem~1.1 and the discussion immediately following it for dependencies on recent period results, including the December 11 OpenAI papers.
+\bibitem{KS} S.~Kawaguchi and J.~H.~Silverman, Dynamics of projective morphisms having identical canonical heights, \emph{Proc. London Math. Soc.} \textbf{95} (2007), \href{https://doi.org/10.1112/plms/pdm022}{519--544}. See also \textbf{97} (2008), \href{https://doi.org/10.1112/plms/pdn003}{272}.
+\bibitem{LB} P.~Le Boudec, Height of rational points on quadratic twists of a given elliptic curve, \emph{Bull. London Math. Soc.} \textbf{48} (2016), \href{https://doi.org/10.1112/blms/bdv068}{99--108}, \href{https://arxiv.org/abs/1404.7738v2}{arXiv:1404.7738v2}.
+\bibitem{Peng} W.~Peng, Hausdorff dimension of canonical height spectra, \href{https://arxiv.org/abs/2610.32625v1}{arXiv:2610.32625v1}.
+\bibitem{Takehira} K.~Takehira, On the number of points with bounded dynamical canonical height, \href{https://arxiv.org/abs/2404.00955}{arXiv:2404.00955}.
+\bibitem{Sil} J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition, Springer, 2009, Chapters VI and VIII.
+\end{thebibliography}
+\end{document}
