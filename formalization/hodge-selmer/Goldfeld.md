@@ -63,7 +63,6 @@ The arithmetic realization of the Tate lattice, its isogeny, the dual polarizati
 Run in the shared project with Lean 4.36.0 and Mathlib v4.36.0. The two terminal imports cover all nineteen modules.
 
 ```bash
-cd formalization/hodge-selmer
 lake exe cache get Mathlib.NumberTheory.Padics.RingHoms
 lake build Nilsson.GoldMain Nilsson.GoldBasis
 ```

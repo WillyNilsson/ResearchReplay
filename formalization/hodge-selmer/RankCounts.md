@@ -66,7 +66,6 @@ The formal statements cross-multiply the finite sums. The exact probabilities, m
 Lean 4.36.0, Mathlib v4.36.0. The terminal import builds all eleven new modules in the shared project.
 
 ```bash
-cd formalization/hodge-selmer
 lake build Nilsson.AllRanksTransfer
 ```
 

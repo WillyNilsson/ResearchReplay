@@ -80,7 +80,6 @@ No arithmetic construction of a family, estimate on the required character sums,
 Lean 4.36.0 and Mathlib v4.36.0 in the shared project.
 
 ```bash
-cd formalization/hodge-selmer
 lake build Nilsson.RankOneSampleBias
 ```
 

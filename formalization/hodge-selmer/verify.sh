@@ -18,9 +18,10 @@ python3 - <<'PY'
 import re
 names = [line.split()[2] for line in open("Audit.lean") if line.startswith("#print axioms ")]
 text = open("logs/statements.log").read()
-checked = re.findall(r"'(Nilsson\.[^']+)' depends on axioms: \[([^\]]*)\]",text)
-assert len(set(names)) == len(names) == len(checked)
-assert set(names) == {name for name, _ in checked}
+checked = re.findall(r"^'(Nilsson\.[^']+)' depends on axioms: \[([^\]]*)\]$",text,re.M)
+pure = re.findall(r"^'(Nilsson\.[^']+)' does not depend on any axioms$",text,re.M)
+assert len(set(names)) == len(names) == len(checked) + len(pure)
+assert set(names) == {name for name, _ in checked}.union(pure)
 for name, ax in checked:
     assert set(a.strip() for a in ax.split(",")) <= {"propext","Classical.choice","Quot.sound"}, (name,ax)
 print("Axiom audit passed for", len(names), "declarations")

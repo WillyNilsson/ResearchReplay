@@ -76,7 +76,6 @@ Here `Member` imposes M ≠ 0, q dividing Bᵣᵢ Bᵣⱼ−BᵣᵣBᵢⱼ for a
 Lean 4.36.0 and Mathlib v4.36.0 in the shared project.
 
 ```bash
-cd formalization/hodge-selmer
 lake exe cache get Mathlib.Analysis.PSeries Mathlib.Data.Nat.Factorization.Basic
 lake build Nilsson.MomentReduction
 lake build Nilsson.MomentCorner
