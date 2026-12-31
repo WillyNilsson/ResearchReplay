@@ -1,0 +1,925 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Quadratic fields with everywhere good reduction and irrational invariant}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rd}{\mathfrak d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tN}{N^{(1)}}
+\newcommand{\K}{\overline{\Q}}
+\begin{document}
+\drafttitle{ARITHMETIC GEOMETRY \quad / \quad COUNTING FIELDS}
+{Quadratic fields with everywhere good\\reduction and irrational invariant}
+{Assuming the bounded-degree truncated height inequality of Vojta, we prove Conjecture~1.4 of Matschke and Mudigonda. Allowing arbitrary elliptic invariants preserves their leading constants over both real and imaginary quadratic fields. Among quadratic fields of absolute discriminant at most $X$, at most $X^{5/12+o(1)}$ real fields and $X^{1/3+o(1)}$ imaginary fields admit a locally realizable irrational invariant. Both exponents are sharp for local realizability. The upper bounds count the invariants themselves. We combine congruences for tuples with polynomial partitioning in the plane of two norms. Separate sieves give unconditional lower bounds for both global and local families.}
+
+\section{The counting question}
+
+Put $c=1728$ throughout. An elliptic curve over a number field has everywhere good reduction if it has good reduction at every finite place. For a sign $\delta=+,-$, count isomorphism classes of quadratic fields $K$ with $0<\delta D_K\le X$, where $D_K$ is the signed field discriminant. Let $R_\delta(X)$ count the fields admitting an elliptic curve with everywhere good reduction and rational $j$, and let $A_\delta(X)$ allow any $j\in K$. Matschke and Mudigonda \cite[Theorem~A]{MM} prove under $abc$ that
+\[
+             R_\delta(X)\sim c_\delta X/\sqrt{\log X}
+\]
+with explicit positive constants $c_+,c_-$, denoted $c_R,c_I$ there. Their Conjecture~1.4 asks whether this remains true for $A_\delta$. A field can admit both rational and irrational invariants.
+
+\begin{thm}\label{main}
+Assume the bounded-degree truncated Vojta inequality \eqref{vo} below. For every $\varepsilon>0$,
+\[
+  0\le A_\delta(X)-R_\delta(X)\ll_{\varepsilon}
+     X^{\beta_\delta+\varepsilon},\qquad
+             \beta_+=5/12,\quad\beta_-=1/3 .
+\]
+In particular $A_\delta(X)\sim c_\delta X/\sqrt{\log X}$ for both signs.
+\end{thm}
+
+For the asymptotic we use \cite[Theorem~A]{MM}, since \eqref{vo} on the three-marked line implies $abc$. The bound for the difference uses only \eqref{vo}. We take the assertion of \cite[Theorem~A]{OAI} as an external hypothesis. No verification of that preprint is part of this paper.
+
+\subsection{Local and global invariants}
+
+An irrational $j\in K$ is \emph{locally realizable} if at every finite place $w$ there is an elliptic curve over $K_w$ with invariant $j$ and good reduction. We allow independent choices at different places. A necessary condition, also for a single global curve, is
+\begin{equation}\label{ideals}
+   j\in\mathcal O_K,\quad (j)=\mathfrak a^3,\quad
+                   (j-c)=\mathfrak b^2
+       \qquad(\mathfrak a,\mathfrak b\text{ integral ideals}).
+\end{equation}
+Indeed, on a good local equation $c_4^3=j\Delta$ and $c_6^2=(j-c)\Delta$ with unit discriminant $\Delta$. Write $I_\delta(X)$ for the number of conjugate pairs of irrational $j$ satisfying \eqref{ideals} in the indicated fields. Let $L_\delta(X)$ count fields with a locally realizable irrational invariant, and $G_\delta(X)$ fields with an everywhere good elliptic curve of irrational invariant.
+
+\begin{thm}\label{sharp}
+Assuming \eqref{vo}, for either sign we have
+\[
+       X^{\beta_\delta}\ll L_\delta(X)\le I_\delta(X)
+               \ll_\varepsilon X^{\beta_\delta+\varepsilon}.
+\]
+Moreover $G_+(X)\gg X^{7/24}$ and $G_-(X)\gg X^{1/9}$. The lower bounds for $G_\delta$ and $L_+$ are unconditional. Without \eqref{vo} we also obtain $L_-(X)\ge X^{1/3-o(1)}$.
+\end{thm}
+
+Theorem~\ref{main} follows because $A_\delta-R_\delta\le G_\delta\le L_\delta$. We do not assert that the local exponents are sharp for $G_\delta$ or for the difference. A global twist must satisfy compatibility conditions, and even a global example need not give a new field in the difference.
+
+\subsection{Why two exponents occur}
+
+Write $x=j$, $y=j'$ for its conjugate, and set
+\begin{equation}\label{norms}
+      u=xy=a^3,\qquad v=(x-c)(y-c)=\pm b^2,\qquad
+      t=x+y=(u+c^2-v)/c ,
+\end{equation}
+where $a\in\Z$, $b\in\Z_{>0}$. These norms determine the unordered pair. Write $\HH(j)=e^{2h(j)}=\max(1,|x|)\max(1,|y|)$, where $h$ denotes absolute logarithmic Weil height. In a range $H\le\HH(j)<2H$ there are $O(H^{5/6})$ possible pairs, since $|u|,|v|\ll H$. For imaginary fields $u=|x|^2$, $v=|x-c|^2$, so
+\begin{equation}\label{imag}
+               a>0,\quad |b-a^{3/2}|\le c.
+\end{equation}
+This gives $O(H^{1/3})$ pairs. The real count is therefore sufficient up to $H=X^{1/2}$ and the imaginary count up to $H=X$. In the remaining ranges we need a saving from the size of the field discriminant.
+
+The proof below gives, up to $X^\varepsilon$, a count $X^{1/2}H^{-1/6}$ away from plane curves of bounded degree. To obtain it we impose one congruence on each conjugate pair and use the height inequality on many such pairs together. The exceptional set can force \emph{different curves for different residue classes}. We use many primes and a real polynomial partition to obtain a bound in spite of this dependence. On curves a separate height calculation uses just one member of each conjugate pair.
+
+\paragraph{Related work.}
+The rational-invariant case has a description going back to Setzer, with corrections discussed in \cite{CTL,MM}. Our earlier note \cite{many} asks how many fields admit a model with a single prescribed large invariant. Only a rational invariant can occur over more than one quadratic field. For the use of truncated heights on tuples and congruences in field counting, compare Goel \cite[Sections~3--4]{Goel}. Related arguments for counting quadratic twists and elliptic curves by conductor appear in \cite{Kang,RO,JOP}. The application here requires retaining both conjugate coordinates while imposing only one rational congruence.
+
+\section{A height estimate for congruent tuples}
+
+For a number field $E$ put $\rd(E)=\log|D_E|/[E:\Q]$. For a point $P$ defined over $E$, $\tN_E(D,P)$ is the sum of $\log\#\kappa(w)$ over the finite places of $E$ where $P$ reduces into the boundary $D$, divided by $[E:\Q]$. Each place is counted once, even at an intersection. We may omit any fixed finite set of rational primes, contributing $O(1)$.
+
+\paragraph{Height input.} For a smooth integral projective variety $Y/\Q$, a reduced divisor $D$ with geometric normal crossings, a big line bundle $B$, a fixed degree bound and $\eta>0$, we use
+\begin{equation}\label{vo}
+ h_{K_Y+D}(P)\le \rd(E)+\tN_E(D,P)+\eta h_B(P)+O(1)
+\end{equation}
+off a fixed proper closed set, for $E=\Q(P)$ of the indicated bounded degree. This is the qualitative form of \cite[Theorem~A]{OAI}. For a compositum $E$ of at most $k$ quadratic fields in our range,
+\begin{equation}\label{disc}
+      [E:\Q]\le 2^k,\qquad \rd(E)\le (k/2)\log X .
+\end{equation}
+Indeed when the degree doubles the product of integral bases spans an order whose discriminant gives subadditivity of $\rd$ by the trace formula. Redundant fields can be omitted.
+
+\begin{lem}[One congruence at many places]\label{blow}
+Let $Y,D,B$ be as above with $D$ simple normal crossings, and let finitely many smooth closed centers of codimension at least $r\ge2$ be given on a fixed open set $U\subset Y\setminus D$. Fix a bound on $[E:\Q]$. Suppose that $p$ is a sufficiently large rational prime unramified in $E$. Suppose for every $w\mid p$ the reduction of $P$ lies in $U$ on one of the centers, possibly depending on $w$. Outside a fixed proper closed subset, \eqref{vo} implies
+\begin{equation}\label{bloweq}
+ h_{K_Y+D}(P)+(r-1)\log p
+    \le \rd(E)+\tN_E(D,P)+\eta h_B(P)+O(1).
+\end{equation}
+The exceptional subset, prime threshold and implied constant are independent of $p$ and $P$.
+\end{lem}
+
+\begin{proof}
+Take a smooth projective birational model $f:W\to Y$ principalizing the ideals of all center closures and resolving the total transform of $D$, by resolution in characteristic zero \cite{Hir}. Put $\Delta=(f^{-1}D)_{\rm red}$. We have
+\[
+        K_W+\Delta=f^*(K_Y+D)+J,\qquad J\ge0.
+\]
+Indeed the determinant of pullback of logarithmic differentials has no poles and is generically nonzero. Above $U$ the model factors through the ordinary blowup of each smooth center. The relative canonical divisor of a smooth blowup is the exceptional divisor times the codimension minus one, and any further smooth birational source contributes an effective Jacobian divisor. Consequently above $U$, $J$ dominates $(r-1)$ times the inverse image divisor of each center ideal.
+
+Use \eqref{vo} on $W$ with the big bundle $f^*B$. Work on the open of birational isomorphism for the generic point being evaluated, shrinking this open to avoid all exceptional sets and supports as needed. Its lift has the same field of definition. All the indicated morphisms, supports and effective comparisons spread out away from a fixed finite set of primes. Thus the truncated count on $W$ agrees with the one on $Y$ up to $O(1)$, since their contact tests agree. Each $w\mid p$ gives multiplicity at least $r-1$ in the evaluation of $J$ by the local comparison for its center. The other local terms of the effective divisor are bounded below with total normalized loss $O(1)$, using integral models and compactness at infinity. Since $p$ is unramified, $\sum_{w\mid p}\log\#\kappa(w)=[E:\Q]\log p$. This proves \eqref{bloweq}.
+\end{proof}
+
+\subsection{Heights and prime exclusions}
+
+For any tuple of coordinates $z$ equal to invariants satisfying \eqref{ideals} or their conjugates, over their compositum $E$ the boundary $0,c,\infty$ in each coordinate has total truncated count at most
+\begin{equation}\label{cost}
+     \sum_z\big(\tfrac13 h(z)+\tfrac12 h(z-c)\big)
+                   \le \tfrac56\sum_z h(z)+O_k(1).
+\end{equation}
+The same divisibilities hold after extension. For each integral coordinate the finite sum of its zero orders with residue weights, normalized by field degree, is at most its height. An integral auxiliary parameter with only the boundary $\infty$ costs nothing at finite places.
+
+On a single three-marked line the logarithmic canonical height is $h+O(1)$. Applying \eqref{vo} with $\eta=1/60$, and including its finitely many exceptions by enlarging the constant, gives $(3/20)h(j)\le\tfrac12\log X+O(1)$. Thus
+\begin{equation}\label{height}
+                    \HH(j)\le X^7
+\end{equation}
+for large $X$. Work with a finite set $S_H$ of pairs $(u,v)$ arising as in \eqref{norms} for a fixed signature and a dyadic height range $[H,2H)$. A prime $p$ is \emph{usable} for a pair if
+\[
+                         p\nmid 6uv(t^2-4u).
+\]
+Both roots then avoid the marks and are distinct modulo every place over $p$. Also $p$ is unramified in $K$ and in any compositum formed from pairs for which it is usable. For fixed $\gamma>0$, each pair excludes $O_\gamma(1)$ primes $p\ge X^\gamma$, by \eqref{height}.
+
+We use the following elementary observation several times. If a nonzero polynomial in $k$ blocks of variables vanishes on the Cartesian power $S^k$, then $S$ lies in the zero set of a nonzero polynomial in one block of at most the original degree. Indeed otherwise evaluation on $S$ is injective on the space of polynomials of that degree, and the same holds for the tensor power of the evaluation map. In one variable this bounds $\#S$ by the degree.
+
+\subsection{A short proof that the leading constants do not change}
+
+We record an easier route to the asymptotic in Theorem~\ref{main}. Fix $0<\gamma<1/20$ and choose a prime of size
+$X^\gamma\max\{1,X^{1/2}H^{-1/12}\}$ usable for at least half the pairs. This is possible by averaging. At most $p^2$ residue pairs $(u,v)\bmod p$ occur. As shown in the proof of Lemma~\ref{wall} below, using only Lemma~\ref{blow}, each residue pair contains $O_\gamma(1)$ usable points. Thus
+\[
+  \#S_H \ll_\gamma \min\{H^{5/6},\,X^{2\gamma}\max(1,XH^{-1/6})\}
+                   \ll_\gamma X^{5/6+2\gamma},
+\]
+splitting at $H=X$. This already suffices for Conjecture~1.4 after summing over the height ranges. We now obtain the sharp local exponents.
+
+\section{Conjugate pairs and a plane partition}
+
+\begin{lem}\label{classes}
+Fix $0<\gamma<1/10$ and put
+\[
+           P=X^\gamma\max\{1,X^{1/2}H^{-1/6}\}.
+\]
+There are an injective integer label $\ell$ on $S_H$, with $|\ell|\ll X^{20}$, and a constant $B_\gamma$ such that for every prime $P\le p\le2P$, the usable members of each class $\ell\bmod p$ lie on a plane curve of degree at most $B_\gamma$ in the variables $u,v$.
+\end{lem}
+
+\begin{proof}
+For large $X$ take the common integer $T=\lceil X^{12}\rceil$ and set $\ell=u+Tv$. By \eqref{height} this has the required size and is injective. The parameter $T$ will be a coordinate in the height inequality, so that the exceptional set is independent of its specialization.
+
+Take one copy of $\PP^1$ with boundary $\infty$ for $T$, and $k$ copies of the pair $(x_i,y_i)$ of three-marked lines. Use the product and the sum of the boundary pullbacks. In the open complement where also $x_i\ne y_i$ the equations
+\[
+      x_i y_i+T(x_i-c)(y_i-c)=x_1 y_1+T(x_1-c)(y_1-c)
+                        \qquad(2\le i\le k)
+\]
+define a smooth center of codimension $k-1$. Indeed the two partial derivatives in each pair cannot vanish simultaneously, since they are $(1+T)y_i-Tc$ and $(1+T)x_i-Tc$. Give each pair its two conjugate values in either order. For any tuple from one usable class its reduction belongs to this center at every place above $p$.
+
+Apply Lemma~\ref{blow} with $r=k-1$, with $B$ of multidegree one, and with the degree bound \eqref{disc}. The logarithmic canonical height on the product is the sum of the $2k$ coordinate heights minus $h(T)$, up to $O_k(1)$. By \eqref{cost}, outside a fixed proper closed set we obtain
+\begin{equation}\label{pairgain}
+   (k-2)\log p + (1/6-\eta)k\log H
+      \le (k/2)\log X+(1+\eta)h(T)+O_k(1).
+\end{equation}
+Here and below the constant may also depend on the fixed tolerance. Fix $\eta<\gamma/50$, then $k>100/\gamma$. Since $\log H\le7\log X$, $\log p\le\log X$ and $h(T)\le13\log X$, the definition of $P$ contradicts \eqref{pairgain} for large $X$.
+
+A nonzero polynomial vanishing on the affine part of the exceptional set remains nonzero after specializing $T$ for all sufficiently large $X$, since only finitely many specializations can annihilate all coefficients. The Cartesian observation applied to the ordered pairs in the class gives a nonzero polynomial $f(x,y)$ of bounded degree vanishing on the chosen representatives. The symmetric polynomial $f(x,y)f(y,x)$ is nonzero and is a polynomial in $u,t$. Substitute $t=(u+c^2-v)/c$ to get the required plane curve. One may take a nonzero real or imaginary part of its coefficients.
+\end{proof}
+
+\subsection{Combining primes}
+
+The bounded degree in Lemma~\ref{classes} is uniform even though the curve can change with both the class and the prime. The next step uses this distinction.
+
+\begin{prop}\label{partition}
+Let $M_H$ be the maximum number of members of $S_H$ on any irreducible complex plane curve of degree at most $B_\gamma$. Then
+\[
+      \# S_H\ll_\gamma (\log X)^4(P+M_H)
+\]
+for large $X$.
+\end{prop}
+
+\begin{proof}
+Write $N=\#S_H$, $r=\lceil(\log X)^4\rceil$ and let $q\asymp P/\log P$ denote the number of primes in $[P,2P]$. Choose one curve per nonempty usable class for each prime, retaining the class as a designated subset of its real points. Keep the labels even for identical curves. This gives $O(qP)$ labeled curves. Two different points are designated together at most $O_\gamma(1)$ times, since each corresponding prime divides their nonzero label difference of size $O(X^{20})$.
+
+Polynomial partitioning in the real plane \cite{GK} gives a nonzero polynomial of degree $O(r)$, with $O(r^2)$ open complementary cells, each containing $O(N/r^2)$ points. We can assume $N\gg rP$, since otherwise the assertion holds already. A curve of bounded degree meets $O_\gamma(r)$ cells. Indeed, ignore components in the zero set of the partition polynomial, which we call the wall. The other components have $O_\gamma(r)$ intersections with it by B\'ezout, and cutting the boundedly many real arcs of a bounded-degree curve there gives the estimate. The uniform arc bound follows for instance by a semialgebraic cell decomposition \cite{BPR}.
+
+In each cell count the designated points of each labeled curve meeting it, calling these counts $n_i$ over all such incidences of cells with curves. Put $I=\sum_i n_i$. The pair bound gives
+\[
+  \sum_i n_i^2\le I+O_\gamma(N^2/r^2),\qquad
+  I^2\ll_\gamma qPr\,(I+N^2/r^2).
+\]
+In particular $I\ll_\gamma qPr+N\sqrt{qP/r}$. Every point off the wall contributes for all but $O_\gamma(1)$ primes. Thus the number of these points is
+\[
+       O_\gamma\big(Pr+N\sqrt{\log P/r}\big).
+\]
+On the wall, components of degree at most $B_\gamma$ account for $O(r M_H)$ points. Choose one prime with at most $O_\gamma(N/q)$ unusable points by averaging. The remaining wall components share no component with any of its $O(P)$ curves. Their intersections contribute $O_\gamma(Pr)$ points by B\'ezout, including any points also on smaller components. Absorb the $o(N)$ terms to finish.
+\end{proof}
+
+\section{Counting on an arbitrary curve}
+
+\begin{lem}\label{wall}
+For a plane curve $C$ of bounded degree, uniformly in its coefficients,
+\[
+ \#(C\cap S_H)\ll_\gamma X^\gamma\max\{1,X^{1/2} H^{-1/12}\}.
+\]
+On a vertical line $u=u_0$ one may replace $H^{-1/12}$ by $H^{-1/4}$.
+\end{lem}
+
+\begin{proof}
+Put $\lambda=1/12$ or $1/4$ respectively, and $P_1=X^\gamma\max\{1,X^{1/2}H^{-\lambda}\}$. There is a prime $p\in[P_1,2P_1]$ usable for at least half the points in question, by the bound on excluded primes. The integral points on $C$ lie on a nonzero primitive integral polynomial of the same degree bound. Indeed evaluation gives a system of rational linear equations with nonzero complex kernel. Its reduction has $O_{\deg C}(p)$ zeros in $\F_p^2$ by the polynomial zero bound.
+
+Fix one residue pair $(u,v)\bmod p$ and take $k$ invariants $x_i$, one per chosen conjugate pair, allowing repetition. At every place over $p$ their reductions take at most two values, being roots of the same quadratic by \eqref{norms}. On the product of $k$ three-marked lines use all centers given by partitioning the indices into two nonempty blocks, with equality within each block. Each center is smooth of codimension $k-2$ on the complement of the marks. We allow all values to coincide. Lemma~\ref{blow} gives a gain of $(k-3)\log p$ even if the partition changes with the place.
+
+For the general case use \eqref{cost}. In the vertical case the primes of any $x_i$ all lie above divisors of $u_0$ and so their \emph{joint} truncated cost is at most $\log |u_0|\le\log(2H)$. The marks at $c$ cost at most $\tfrac12\sum_i h(x_i)+O_k(1)$. Thus in both cases \eqref{bloweq} with $B$ of multidegree one yields, outside a fixed proper closed subset,
+\[
+    (k-3)\log p+(\lambda-\eta/2)k\log H
+              \le (k/2)\log X+\log(2H)+O_k(1).
+\]
+Choose $\eta<\gamma/50$ and $k>100/\gamma$. This is impossible for large $X$ by the definition of $P_1$ and \eqref{height}. The Cartesian observation in one variable now bounds the number of usable points per residue pair by a constant. Summing proves the lemma.
+\end{proof}
+
+We will also use a uniform lattice estimate for the region \eqref{imag}. We include details since the curves on the partition wall vary with the counting parameter. Compare the determinant method of Heath-Brown \cite{HB}.
+
+\begin{lem}\label{lem:thinwall}
+Let $c>0$, $D\ge1$ and $\delta>0$ be fixed. On any plane
+curve of degree at most $D$, the number of integral points
+satisfying
+\[
+           A\le a\le 2A,\qquad |b-a^{3/2}|\le c
+\]
+is $O_{c,D,\delta}(A^{1/2+\delta})$, uniformly in the
+coefficients of the curve.
+\end{lem}
+
+\begin{proof}
+We give the determinant argument to make the uniformity explicit.
+Work on one irreducible component $F=0$ over $\mathbf C$, of
+degree $d$. Unless there are at most $d^2$ points, $F$ may be
+taken primitive integral with coefficients $O_{c,D}(A^{C_D})$
+for a constant $C_D$. Indeed the degree-at-most-$d$ evaluation
+matrix at these points has one-dimensional kernel by B\'ezout.
+Its maximal nonzero minors give such a representative. Increase
+$C_D$ so that the two first derivatives at all these points
+have the same bound.
+
+Give $a,b$ weights $1,3/2$. Suppose the largest weight $t$ in
+$F$ is at least three. In a monomial order comparing weight first
+let $a^i b^j$ be the leading monomial. Take all monomials of weight
+at most $M$ not divisible by $a^i b^j$. Their number $R$ and sum
+of weights $W$ satisfy
+\[
+       R=\tfrac{2t}{3}M+O_D(1),\qquad
+       W=\tfrac t3 M^2+O_D(M)
+\]
+by summing over the first $i$ columns and first $j$ rows of
+the exponent array. Fix $M$ so large that
+$2W/(R(R-1))<1/2+\delta/2$, possible since the limit
+is $3/(2t)\le1/2$.
+
+For a prime $p\in[A^{1/2+\delta},2A^{1/2+\delta}]$, take any $R$
+of our points with the same nonsingular reduction on $F=0$.
+The determinant of their evaluations on the chosen monomials is
+divisible by $p^{R(R-1)/2}$. Indeed by the $p$-adic implicit
+function theorem one coordinate is an integral power series in
+the difference of the other from its value at the first point.
+This difference belongs to $p\mathbf Z_p$. In the multilinear
+expansion of the determinant the nonzero terms must use $R$
+distinct nonnegative exponents. The determinant has absolute
+value $O_{M,c}(A^W)$, so it vanishes for large $A$.
+Consequently all the points of any such residue class lie on
+one nonzero polynomial in the indicated span. By the leading
+monomial condition $F$ does not divide it, giving $O_{D,M}(1)$
+points by B\'ezout.
+
+There are at most $dp$ residue classes on the reduction of $F$
+by the polynomial zero bound, since $F$ is primitive. Take
+$2C_D+4$ distinct primes in the indicated interval for large
+$A$, increasing $C_D$ to an integer. Every nonsingular point
+in characteristic zero has nonsingular reduction at one of
+these primes, since their product exceeds the bound for a
+nonzero derivative. There are only $O_D(1)$ singular points.
+This proves the claim for $t\ge3$.
+
+If $t<3$, write $F=P(a)+(h+\ell a)b$, with $\deg P\le2$.
+The case $h=\ell=0$ is immediate. If $\ell\ne0$, then
+$h+\ell a$ divides the nonzero integer $\ell^2P(-h/\ell)$,
+which is nonzero by irreducibility. Its size is polynomial in
+$A$, so the divisor bound suffices. Otherwise $b$ is a quadratic
+polynomial in $a$ of degree at most two. Among $N\ge8$ such
+points choose four whose $a$-coordinates have pairwise gaps
+$\gg N$. The third divided difference of $a^{3/2}$ at these
+points is $O(cN^{-3})$ by subtracting the polynomial. Its
+absolute value is $\gg A^{-3/2}$ by the mean value theorem.
+Thus $N\ll_c A^{1/2}$.
+\end{proof}
+
+\subsection{Finishing the upper bounds}
+
+Fix $\gamma$ small. In the real case on a nonvertical irreducible plane curve, each $u$ permits boundedly many $v$. Since $u$ is a cube, the count is
+\[
+  \ll_\gamma \min\{H^{1/3},X^\gamma\max(1,X^{1/2}H^{-1/12})\}
+        \ll_\gamma X^{2/5+\gamma}
+\]
+by Lemma~\ref{wall}, splitting at $H=X^{6/5}$. On a vertical line the count is
+\[
+  \ll_\gamma \min\{H^{1/2}, X^\gamma\max(1,X^{1/2}H^{-1/4})\}
+        \ll_\gamma X^{1/3+\gamma}
+\]
+by splitting at $H=X^{2/3}$. Thus the real wall costs less than the exponent $5/12$ for small $\gamma$.
+
+For imaginary fields, pulling any curve back by $(a,b)\mapsto(a^3,b^2)$ gives a nonzero equation of bounded degree. For $H$ large, $a\asymp H^{1/3}$ by \eqref{imag} and $\HH(j)=u$. Lemmas~\ref{lem:thinwall} and~\ref{wall} give
+\[
+   \ll_\gamma \min\{H^{1/6+\gamma},X^\gamma\max(1,X^{1/2}H^{-1/12})\}
+        \ll_\gamma X^{1/3+2\gamma}
+\]
+by splitting at $H=X^2$.
+
+Use the elementary counts after \eqref{norms} for $H\le X^{1/2}$ in the real case and $H\le X$ in the imaginary case. Above the respective cutoffs $P\le X^{\beta_\delta+\gamma}$. Proposition~\ref{partition} and the preceding estimates bound each range, and \eqref{height} leaves $O(\log X)$ ranges. Taking $\gamma$ sufficiently small in terms of $\varepsilon$ proves the upper bounds in Theorem~\ref{sharp} and hence Theorem~\ref{main}.
+
+\section{Sharp local lower bounds}
+\label{sec:locallower}
+We first use \eqref{vo} to control multiplicities. Section~\ref{sec:unconditionallower} gives alternative arguments independent of that input.
+
+\subsection{Multiplicity in one field}
+For fixed $\eta>0$ the number of locally realizable $j\in K$ with
+$h(j)\ge\eta\log X$ is bounded independently of $K$ and $X$ for
+large $X$. Indeed such a $j$ is integral, with valuations of $j$
+divisible by three and those of $j-1728$ divisible by two. This
+follows from the invariants of a good local equation. On
+$(\mathbf P^1)^k$ take the boundary given in each factor by
+$0,1728,\infty$. The logarithmic canonical bundle is
+$\mathcal O(1,\ldots,1)$. The truncated finite count of this
+boundary for a tuple of such invariants is at most
+\[
+  \sum_{i=1}^k \left(\tfrac13 h(j_i)+\tfrac12 h(j_i-1728)\right)
+       \le \tfrac56\sum_{i=1}^k h(j_i)+O_k(1).
+\]
+Since all points lie in the same quadratic field, the discriminant
+term is at most $\tfrac12\log X$, independent of $k$. With error
+coefficient $1/24$ the height inequality gives
+\[
+            \tfrac18\sum_{i=1}^k h(j_i)
+                   \le \tfrac12\log X+O_k(1)
+\]
+off a fixed proper closed subset. Choose $k>4/\eta$. For $X$
+large every such tuple belongs to the exceptional set. A nonzero
+polynomial vanishing on its affine part cannot vanish on a Cartesian
+power of a set larger than its degree, by interpolation in each
+variable. This gives the asserted bound.
+
+\subsection{A norm parametrization and a model}
+Put $c=1728$. Choose positive integers $a,b$ satisfying
+\begin{equation}\label{eq:localcrt}
+    a\equiv b^2\equiv1\bmod c,\qquad
+    \gcd(a,b^2-c^2)=\gcd(b,a^3-c^2)=1 .
+\end{equation}
+Set
+\[
+     t=(a^3+c^2-b^2)/c,\qquad
+     D=t^2-4a^3,\qquad j=(t+\sqrt D)/2 .
+\]
+When $D$ is nonsquare, $j$ is integral of degree two, and
+$K=\mathbf Q(j)$ has $|\operatorname{disc}K|\le |D|$.
+The norms of $j$ and $j-c$ are $a^3$ and $b^2$, respectively,
+so $j$ determines the pair $(a,b)$. At primes above two and three
+both are units. If a rational prime divides $a$, it does not divide
+$t$ by \eqref{eq:localcrt}. Hence $(j)$ and its conjugate are
+coprime, and $(j)$ is a cube of an ideal. The same argument for
+$b$ and $t-2c$ shows that $(j-c)$ is an ideal square and is an
+ideal fourth power if $b$ is a square.
+
+Consider
+\begin{equation}\label{eq:localmodel}
+    y^2+xy=x^3+\frac{36}{j}x-\frac1j+\frac{3456}{j^2}.
+\end{equation}
+The invariants are $c_4=1-c/j$, $c_6=-(1-c/j)^2$ and
+$\Delta=(1-c/j)^3/j$, giving invariant $j$. Above two and three
+this model is integral with unit discriminant. Elsewhere,
+\[
+               v(\Delta)=3v(j-c)-4v(j)\in6\mathbf Z .
+\]
+A local quadratic twist, if needed, adds six to this valuation,
+so it can be made divisible by twelve. Scale the corresponding
+short model to make the discriminant a unit. The scaled $c_4,c_6$
+are integral since $j,j-c$ are integral and the discriminant is a
+unit. This gives good reduction away from six, as required for
+local realizability. If $b$ is square, all displayed valuations
+already lie in $12\mathbf Z$, so the curve defined by \eqref{eq:localmodel} has
+good reduction everywhere by local rescaling alone.
+
+\subsection{Real quadratic fields}
+Put $Y=\sqrt X$, $A=Y^{1/3}$ and $B=Y^{1/(2e)}$ for
+$e\in\{1,2\}$. Take
+\[
+                 2A<a\le 3A,\qquad B<v\le \tfrac{11}{10}B,
+                 \qquad b=v^e .
+\]
+Then $t\asymp Y$, $0<D<X$ for large $X$, and one root has
+size $\asymp Y$. There are $\gg AB$ pairs satisfying
+\eqref{eq:localcrt}. To see this impose $a,v\equiv1\bmod c$ and
+sieve the coprimalities at primes $p\ge5$. At each $p$ the forbidden
+residue pairs number at most $2e+3$, and the pair $(0,0)$ is
+permitted. Thus sieving up to any fixed $P$ leaves a positive
+limiting proportion, bounded below independently of $P$ by
+convergence of the local product. For $p>P$ the count of excluded
+pairs is
+\[
+ \ll \sum_{P<p\le 3(A+B)}
+  \left(\frac{AB}{p^2}+\frac{A+B}{p}+1\right)
+ \ll \frac{AB}{P}+(A+B)\log(2A+2B).
+\]
+Choose $P$ sufficiently large. Squares $D=s^2$ cost at most
+$A Y^{o(1)}$ pairs by $(t-s)(t+s)=4a^3$ and the divisor bound.
+For the remaining pairs $h(j)\ge\tfrac14\log X-O(1)$.
+The multiplicity bound gives $\gg X^{5/12}$ distinct fields
+for $e=1$ and $\gg X^{7/24}$ for $e=2$, with the global reduction
+assertion in the latter case.
+
+\subsection{Imaginary quadratic fields}
+Put $A=X^{1/3}/4$ and let $A<a\le 2A$ be nonsquare and
+$1\bmod c$. In this case one must arrange cancellation in
+$a^3-b^2$. The open interval
+\begin{equation}\label{eq:shortb}
+                      a^{3/2}-c < b < a^{3/2}+c
+\end{equation}
+contains exactly sixteen integers satisfying $b^2\equiv1\bmod c$.
+Indeed $c=64\cdot27$ gives eight residue classes and neither
+endpoint is integral. Each choice gives $D<0$, since
+\[
+   c^2D=\big((a^{3/2}-c)^2-b^2\big)
+         \big((a^{3/2}+c)^2-b^2\big).
+\]
+We have $|D|\le4a^3<X$ and $h(j)=\tfrac32\log a$.
+
+For $p>A^{2/5}$ we eventually have $p>4c$. A prime in this
+range dividing $a$ rules out at most two of the sixteen choices
+by $b\equiv\pm c\bmod p$. A prime dividing $a^3-c^2$ rules out
+at most one by $b\equiv0\bmod p$. The total number of forbidden
+choices from all these primes is at most
+\[
+       \frac{2\log a+\log(a^3-c^2)}{(2/5)\log A}
+                        =12.5+o(1)<16.
+\]
+It remains to ensure for $\gg A$ values of $a$ that smaller
+primes impose no exclusions.
+
+Fix a large constant $P>8c$. For $5\le p<P$ restrict $a$ to
+one class avoiding $a(a^3-c^2)\equiv0\bmod p$, possible since
+there are at most four forbidden classes. Together with
+$a\equiv1\bmod c$ this fixes a progression of modulus $M$
+independent of $A$. For $P\le p\le A^{2/5}$, if any of the
+sixteen choices fails at $p$ then
+\[
+       p\mid a(a^3-c^2),\qquad
+       \big\|a^{3/2}/p\big\|_{\mathbf R/\mathbf Z}\le 2c/p
+\]
+by \eqref{eq:shortb}. There are at most four candidate progressions
+of modulus $Mp$. In such a progression write $a=a_0+Mpn$ and
+$f(n)=a^{3/2}/p$. The length $L$ is $\asymp A/(Mp)$, and
+\[
+                     f''(n)\asymp M^2 p A^{-1/2}.
+\]
+The van der Corput second derivative estimate \cite{IK} gives, for
+$1\le h\le A^{1/40}$,
+\[
+ \frac1L\left|\sum_n \exp(2\pi i h f(n))\right|
+ \ll
+    \big(hM^2p A^{-1/2}\big)^{1/2}
+          +\frac1{L\big(hM^2p A^{-1/2}\big)^{1/2}}
+ \ll_M A^{-3/80}.
+\]
+For the last inequality use $p\le A^{2/5}$ in both terms.
+The Erd\H os--Tur\'an inequality with this cutoff gives at most
+\[
+               L\big(4c/p+O_M(A^{-1/40})\big)
+\]
+exceptions per progression. Summing over the primes excludes
+at most
+\[
+        \frac A M\left(O(c/P)+o_M(1)\right)
+\]
+values of $a$, with absolute implied constant in the first
+term. First choose $P$ and hence $M$, then let $A$ grow.
+Discarding squares costs only $O(\sqrt A)$. A positive proportion
+of the progression remains. For every remaining $a$ at least one
+choice of $b$ meets all of \eqref{eq:localcrt}. The multiplicity
+bound now gives $\gg X^{1/3}$ distinct imaginary fields.
+
+\subsection{One global curve in the imaginary case}
+
+We can force the additional condition $b=s^2$ by fitting two polynomials at the edge of \eqref{eq:shortb}. For an integer $m$ coprime to six put
+\[
+   a=m^4+96m,\qquad s=m^3+72,\qquad b=s^2 .
+\]
+Then $as$ is prime to six and direct expansion gives
+\begin{align*}
+ t=(a^3+c^2-s^4)/c&=-2m^6-352m^3-13824,\\
+ t^2-4a^3 &=256(m^3+108)(m^6+160m^3+6912).
+\end{align*}
+The second polynomial has degree nine. The choice of coefficients cancels the top degrees because $s^2-a^{3/2}$ tends to $c$ as $m\to-\infty$. The two coprimalities in \eqref{eq:localcrt} hold since
+\[
+ \left|\operatorname{Res}_m(a,s^4-c^2)\right|=2^{60}3^{18},\qquad
+ \left|\operatorname{Res}_m(s,a^3-c^2)\right|=2^{42}3^{15}.
+\]
+Here only integrality of $t$ and $(as,6)=1$ are needed in place of the first congruence in \eqref{eq:localcrt}. The model \eqref{eq:localmodel} therefore gives everywhere good reduction whenever $m$ is sufficiently negative. Taking $X^{1/9}/8\le -m\le X^{1/9}/4$ gives distinct $a$, negative discriminants of absolute value below $X$ for large $X$, and $h(j)=\tfrac23\log X+O(1)$. The multiplicity bound gives $\gg X^{1/9}$ fields and finishes the proof of Theorem~\ref{sharp}.
+
+\paragraph{Example.}
+At $m=-5$ one obtains $a=145$, $s=-53$, and
+\[
+       j^2+1074 j+145^3=0,\qquad D_{\Q(j)}=-172516.
+\]
+At $m=1$ the same formulas give an irrational invariant over a real field of discriminant $770957$. The accompanying PARI/GP check returns conductor norm one in both cases and four further examples. These computations play no role in the asymptotic estimates.
+
+\section{Lower bounds independent of height conjectures}
+\label{sec:unconditionallower}
+We give alternatives to the multiplicity argument of
+Section~\ref{sec:locallower}. The use of a truncated height
+inequality can be removed entirely from both real lower bounds,
+and from the imaginary lower bound at the cost of $X^{o(1)}$.
+The main ingredient is to sieve the two factors
+\begin{equation}\label{eq:factorD}
+   c^2D=(a^3-(b+c)^2)(a^3-(b-c)^2),\qquad c=1728 .
+\end{equation}
+
+\subsection{The real local bound}
+Use the real construction with $e=1$ and the stronger initial
+congruences
+\[
+             a\equiv1+c,\qquad b\equiv1\pmod{c^2}.
+\]
+Thus $t\equiv3\bmod6$ and $D$ is prime to six. At primes $p\ge5$
+impose, in addition to the earlier coprimalities, that neither
+factor in \eqref{eq:factorD} is divisible by $p^2$. The allowed
+density is positive at each prime, as $a=b=0$ modulo $p$ is
+permitted. The additional excluded density is $O(p^{-2})$:
+under the coprimalities we can ignore $p\mid a$, and for each
+remaining $a$ there are at most four forbidden classes of $b$
+modulo $p^2$. The two factors have no common prime divisor away
+from six, since such a prime would divide $b$ and $a^3-c^2$.
+
+For $p>P$ the total cost of the new exclusions is
+\[
+         \ll A\sum_{P<p\ll B}(B/p^2+1)
+             \ll AB/P+AB/\log B,
+\]
+because the absolute values of both factors are $O(B^2)$.
+This leaves $\gg AB$ pairs with squarefree $D$. Now
+$\operatorname{disc} K=D$ and
+$t-\sqrt D=4a^3/(t+\sqrt D)=O(1)$. For given $D$ only boundedly
+many $t$ occur, and $(t,D)$ determines $a,b$. This proves the
+real local lower bound unconditionally.
+
+\subsection{A counting observation for large squares}
+We shall use the standard Davenport--Heilbronn bound \cite[Theorem~2]{BST}
+\begin{equation}\label{eq:dh}
+  \sum_{\substack{1<|d|\le M\\d\ \mathrm{squarefree}}}
+     \#\operatorname{Cl}(\mathbf Q(\sqrt d))[3] \ll M .
+\end{equation}
+The same bound with $d=-1$ included is immediate.
+
+Consider primitive representations
+\begin{equation}\label{eq:normeqlower}
+     a^3=u^2-m p^2,\qquad
+     a\asymp A,\quad u>0,\quad\gcd(a,2u)=1,
+     \qquad 0<|m|\le M,\quad p>0
+\end{equation}
+with all variables integral. If $m<0$, the total number is
+\begin{equation}\label{eq:widecount}
+                 \ll M+A\sqrt M\log(2M).
+\end{equation}
+If instead $|u-a^{3/2}|\ll1$, for either sign of $m$ the count is
+\begin{equation}\label{eq:narrowcount}
+                 \ll M+A^{1/4}\sqrt M\log(2M).
+\end{equation}
+
+Write $m=d e^2$ for signed squarefree $d$ and $e>0$. First
+suppose $d\ne1$, and put $\alpha=u+ep\sqrt d$. The ideals of
+$\alpha$ and $\overline\alpha$ are coprime by primitivity, so
+$(\alpha)=\mathfrak a^3$ for an ideal of norm $a$ in
+$\mathbf Q(\sqrt d)$. For each possible class of $\mathfrak a$
+choose an integral representative $J$ of its inverse, with
+$J^3=(\beta)$. Then
+\[
+  \mathfrak aJ=(\gamma),\qquad
+  \gamma\in J,\qquad
+  |\mathrm N\gamma|=a\,\mathrm N J,\qquad
+  \alpha=\xi\gamma^3/\beta
+\]
+where the unit $\xi$ may be taken from a fixed set of bounded
+cardinality modulo cubes. For fixed $m,J,\xi$, set
+$r=\gamma/\overline\gamma$. Distinct solutions have distinct
+$r$. Indeed equal ratios make the two $\gamma$ rational
+multiples of one another, hence the two $\alpha$ differ by a
+rational cube factor. Coprimality with their conjugates forces
+this factor to be a unit and positivity of $u$ fixes the sign.
+Any two distinct ratios satisfy
+\[
+ \frac{|r-r'|}{\sqrt{|rr'|}}
+  =\frac{|\gamma\overline{\gamma'}-\gamma'\overline\gamma|}
+         {\sqrt{|\mathrm N\gamma\,\mathrm N\gamma'|}}
+  \gg\frac{\sqrt{|d|}}A ,
+\]
+since the numerator is a positive integer multiple of
+$\sqrt{|\operatorname{disc}\mathbf Q(\sqrt d)|}\,\mathrm N J$,
+by the determinant formula on the lattice $J$.
+
+For negative $m$ these ratios lie on the unit circle, so there
+are $O(1+A/\sqrt{|d|})$ possibilities. Under the narrow
+restriction one has $ep\sqrt{|d|}\ll A^{3/4}$, hence
+\[
+    r^3=(\beta\overline\xi/(\overline\beta\xi))
+                           (1+O(A^{-3/4})).
+\]
+On the unit circle, or on the real line in logarithmic absolute
+value with sign fixed, this limits the count to
+$O(1+A^{1/4}/\sqrt{|d|})$. If $d=1$ in the narrow case, the two
+positive integers $u\pm ep$ are coprime cubes, say $l^3,n^3$.
+The reduced fractions $l/n$ are within $O(A^{-3/4})$ of one,
+with denominators $\ll\sqrt A$. There are $O(1+A^{1/4})$ of
+them. Finally sum over $d,e$ using \eqref{eq:dh} and partial
+summation, with at most $\sqrt{M/|d|}$ choices of $e$. This
+proves \eqref{eq:widecount} and \eqref{eq:narrowcount}.
+
+\subsection{The global real bound}
+Use the same stronger initial congruences as in the real local
+case, with $b=v^2$, $v\equiv1\bmod c^2$ and $B=Y^{1/4}$.
+At fixed primes the additional squarefree exclusions again have
+positive local product. For $P<p\le A$ fix $v$ and solve for
+$a$ modulo $p^2$. Away from $p\mid a$ there are at most three
+classes per factor. The case $p\mid a$ is harmless by the coprimalities.
+Thus the extra cost is $\ll AB/P+AB/\log A$. For $p>A$ set
+$u=v^2\pm c$ and $m=(u^2-a^3)/p^2$. Both signs give $m<0$ by
+the chosen ranges, and $|m|\ll A$. Thus \eqref{eq:widecount}
+bounds the cost by $O(A^{3/2}\log A)=o(AB)$.
+This leaves $\gg AB$ squarefree values counted with bounded
+multiplicity as before. In particular, unconditionally,
+$\gg X^{7/24}$ real quadratic fields admit an elliptic curve with
+everywhere good reduction and irrational invariant.
+
+\subsection{Squares in a strip about a cusp}
+For primes $5\le p\le A^{13/50}$ let $U_p$ count the pairs
+\begin{equation}\label{eq:cuspstrip}
+ A<a\le 2A,\qquad |u-a^{3/2}|\le2c,\qquad
+ p\nmid a,\quad a^3\equiv u^2\bmod p^2 .
+\end{equation}
+We show that for $Q\ge5$
+\begin{equation}\label{eq:cuspsum}
+              \sum_{Q<p\le A^{13/50}} U_p
+                          \ll_c A/Q+o(A).
+\end{equation}
+The key cancellation occurs because the stationary phases of the
+finite and real transforms agree before applying reciprocity.
+
+Use the notation $e_m(t)=\exp(2\pi i t/m)$. A complete cubic
+sum modulo $m$ with leading coefficient prime to $m$ and
+arbitrary linear term satisfies
+\[
+  \left|\sum_{x\bmod m}e_m(lx^3+nx)\right|
+                           \ll_\varepsilon m^{2/3+\varepsilon}.
+\]
+Here is a reminder of the bound. By the Chinese remainder theorem
+it suffices to get an absolute constant times $p^{2s/3}$ for
+$m=p^s$. At $s=1$ use the Weil bound, treating $p=2,3$ trivially.
+At $s\ge2$ summing over translations by $p^{\lceil s/2\rceil}$
+leaves only $x$ with $3lx^2+n\equiv0\bmod p^{\lfloor s/2\rfloor}$.
+For $p\ne3$, if $p\nmid n$ there are at most four such residue
+classes modulo $p^{\lfloor s/2\rfloor}$, giving $O(p^{\lceil s/2\rceil})$ and the result. If
+$p\mid n$, only multiples of $p$ survive. This suffices at $s=2$.
+For $s\ge3$ substitute $x=py$. If $p^2\nmid n$ the sum vanishes
+by a last-digit translation modulo $p^{s-2}$. Otherwise the sum
+is $p^2$ times the same sum at exponent $s-3$ with linear
+coefficient $n/p^2$. For $p=3$ we may treat $s\le3$ trivially.
+For $s\ge4$ there are either no classes, at most six classes if
+$3\Vert n$, or only multiples of three if $9\mid n$, when the
+same recursion applies. This proves the bound. By ordinary
+Fourier completion on intervals, for $(l,m)=1$,
+\begin{equation}\label{eq:cubicshort}
+   \left|\sum_{x\in I\cap\mathbf Z} e_m(lx^3)\right|
+       \ll_\varepsilon (1+|I|/m)m^{2/3+\varepsilon}
+\end{equation}
+for every interval $I$.
+
+Put $q=p^2$. Choose nonnegative smooth compactly supported
+functions $W,V$ majorizing the indicators of $[1,2]$ and
+$[-2c,2c]$, with $W$ supported inside $(0,\infty)$. In
+\eqref{eq:cuspstrip} the allowed residue classes are
+$(r^2,r^3)$ for units $r\bmod q$. Apply Poisson summation on
+these classes to $W(a/A)V(u-a^{3/2})$. This gives
+\[
+ U_p\le q^{-2}\sum_{h,k\in\mathbf Z}
+       S_q(h,k)\widehat V(k/q)I_q(h,k),
+\]
+\[
+ S_q(h,k)=\sum_{r\bmod q}^{*}e_q(hr^2+kr^3),\qquad
+ I_q(h,k)=\int W(x/A)e_q(-hx-kx^{3/2})\,dx .
+\]
+The term $(0,0)$ is $O_c(A/q)$. By symmetry take $k>0$.
+Outside $h<0$, $|h|\asymp k\sqrt A$ with a suitably enlarged
+fixed range, repeated integration by parts gives
+\[
+ |I_q(h,k)|\ll_N A
+    \big(1+(|h|A+|k|A^{3/2})/q\big)^{-N}.
+\]
+This handles also $k=0$, $h\ne0$, for a total negligible error.
+In the remaining range the stationary phase estimate gives
+\begin{equation}\label{eq:cuspstat}
+ I_q(h,k)= A^{1/4}(q/k)^{1/2}
+      W_1\big(h/(k\sqrt A)\big)
+      e_q\big(-4h^3/(27k^2)\big)
+              +O\big(q/(k\sqrt A)\big),
+\end{equation}
+with fixed smooth compactly supported $W_1$. Indeed the critical
+point is $x=4h^2/(9k^2)$ and the phase parameter on scaling
+$x$ by $A$ is $kA^{3/2}/q$. Even using $|S_q|\le q$ the error,
+summed with the rapidly decreasing weights $\widehat V(k/q)$,
+costs $O(q)$ per prime, which is sufficient.
+
+If exactly one of $h,k$ is a multiple of $p$ then $S_q=0$ by
+translation by multiples of $p$. When both are multiples of
+$p$ but not both of $q$, the Weil bound gives $S_q\ll p^{3/2}$
+on reducing to modulus $p$. In the remaining divisible case use
+$|S_q|\le p^2$. Their total contributions to the main term of
+\eqref{eq:cuspstat}, respectively, are
+\[
+ \ll p^{-4}p^{3/2} A^{1/4}
+       \sum_{j\ge1} j\sqrt A\,(p/j)^{1/2}(1+j/p)^{-3}
+      \ll A^{3/4}p^{-1/2},\qquad
+ \ll A^{3/4}p^{-2},
+\]
+on putting $k=pj$ and $k=p^2j$ in turn.
+
+Finally suppose $p\nmid hk$. Translation by multiples of $p$
+leaves the unique unit stationary class
+$r\equiv-2h/(3k)\bmod p$, whence
+\[
+  S_q(h,k)=p\,e_q(4h^3\overline{27k^2}),
+\]
+where the bar denotes a modular inverse modulo $q$. Combining
+this with the real stationary phase gives exactly
+\[
+   e_q(4h^3\overline{27k^2})\,
+   e_q(-4h^3/(27k^2))
+       = e_{27k^2}(-4\overline q\, h^3),
+\]
+now using the inverse modulo $27k^2$. Apply
+\eqref{eq:cubicshort}, reducing the modulus by its common factor
+with four, and partial summation for the smooth weight in $h$.
+Removing $p\mid h$ costs at most the same bound, by substituting
+$h=pj$ and using $p\nmid 27k^2$. The resulting $h$-sum is
+\[
+           \ll_\varepsilon (1+\sqrt A/k)k^{4/3+\varepsilon}.
+\]
+Thus the remaining contribution per prime is
+\begin{align*}
+ &\ll_\varepsilon q^{-1} A^{1/4}
+       \sum_{k\ge1} k^{-1/2}(1+\sqrt A/k)
+                     k^{4/3+\varepsilon}(1+k/q)^{-4}\\
+ &\ll_\varepsilon A^{1/4}q^{5/6+\varepsilon}
+                    +A^{3/4}q^{-1/6+\varepsilon}.
+\end{align*}
+Over $p\le A^{13/50}$ these errors sum to $o(A)$, since
+$1/4+(8/3)(13/50)<1$ and $3/4+(2/3)(13/50)<1$.
+This proves \eqref{eq:cuspsum}.
+
+\subsection{The imaginary local bound}
+Return to the imaginary construction in
+Section~\ref{sec:locallower}. For each $5\le p<P$ take the
+initial residue class of $a$ to be a quadratic nonresidue
+modulo $p$. This ensures the required coprimalities at these
+primes, as $a^3$ is a nonsquare, and also excludes these primes
+from \eqref{eq:factorD}. For clarity we explain how to add the
+squarefree constraints while preserving a positive proportion
+of the progression of modulus $M$.
+
+First restrict the two valuations $v_2(D),v_3(D)$ to be bounded
+by a sufficiently large absolute constant $L$. This costs
+$O((2^{-L}+3^{-L})A/M)+o_{L,M}(A)$ candidate values of $a$,
+even on excluding an $a$ if any of the sixteen choices fails.
+Indeed fix the class of $a$ modulo $c q^L$ for $q=2,3$.
+The congruence $t^2\equiv4a^3\bmod q^L$ has a bounded number
+of solutions since $a$ is prime to $q$, dividing by four first
+when $q=2$. For each, the congruence
+$b^2\equiv a^3+c^2-ct\bmod c q^L$ has a bounded number of
+solutions, since the right side is a unit. On each fixed
+progression $a^{3/2}$ is uniformly distributed modulo any fixed
+positive integer by the same second derivative estimate as
+before. A specified class of $b$ therefore contributes on average
+$2c/(c q^L)$ choices in the interval \eqref{eq:shortb}.
+This proves the claim upon summing over the fixed progressions.
+
+Fix $Q>P$, to be chosen after $M$. For $P\le p\le Q$ and
+$p\nmid a$, at most four residue classes of $b\bmod p^2$ make
+either factor vanish modulo $p^2$. The same fixed-modulus
+equidistribution, now conditioning on $a\bmod p^2$, excludes
+at most $O(cA/(MP))+o_{M,Q}(A)$ further values of $a$ in total.
+After the coprimality test, primes dividing $a$ cannot divide
+either factor. For $Q<p\le A^{13/50}$ use \eqref{eq:cuspsum}
+with $u=b\pm c$, discarding $O_c(A/Q)+o(A)$ choices in all,
+even without restricting to the progression. For
+$p>A^{13/50}$ a square factor would give
+\eqref{eq:normeqlower} with $0<|m|\ll_c A^{3/2-26/50}
+=A^{49/50}$ and $|u-a^{3/2}|\le 2c$. The count in
+\eqref{eq:narrowcount} is then $o(A)$.
+
+Taking $L,P$ sufficiently large and $Q$ sufficiently large in
+terms of $M$ leaves $\gg A$ values of $a$ together with the
+coprimality and pigeonhole argument above. Each admits a
+choice of $b$ with $D$ squarefree away from six, its two
+remaining valuations bounded by $L$. For given field there are
+only $O_L(1)$ such $D$, since its square class is specified.
+For fixed $D$ use
+\[
+                   D=(t-2c-2b)(t-2c+2b).
+\]
+The divisor bound gives at most $X^{o(1)}$ pairs $(t,b)$,
+which also determine $a$. We have thus constructed
+$X^{1/3-o(1)}$ distinct imaginary quadratic fields with a
+locally realizable irrational invariant, without appealing to the
+height inequality.
+
+
+\subsection{The global imaginary bound}
+
+In the family from Section~\ref{sec:locallower}, put $m=-n$ and $Z=X^{1/9}/8$. We show that $\gg Z$ integers $Z\le n\le2Z$ prime to six have a prime divisor $p>2Z$ of $f(n)=n^3-108$ to exponent exactly one. This irreducible cubic is coprime to $n^6-160n^3+6912$, the other factor in $D$ apart from constants. Thus all these large primes ramify in the corresponding quadratic fields for large $Z$. Each such field has $O(1)$ ramified primes larger than $2Z$ by its discriminant bound, and any one of these primes accounts for at most three parameters, by reduction modulo $p$. This will prove $G_-(X)\gg X^{1/9}$.
+
+Let $N\asymp Z$ count the integers under consideration before the large-prime condition. The sum of $\log f(n)$ is $3N\log Z+O(N)$. Neither two nor three divides $f(n)$. For $5\le p\le2Z$, each $p^l$ has at most $\rho(p)$ roots by Hensel lifting, where $\rho(p)=1$ if $p\equiv2\bmod3$ and $\rho(p)\le3$ otherwise. Each root gives $N/p^l+O(1)$ integers in the range by counting in the two allowed classes modulo six. Thus the total contribution from such primes is at most
+\[
+  N\sum_{5\le p\le2Z}\frac{\rho(p)\log p}{p-1}
+       +O(\pi(2Z)\log Z)\le (2+o(1))N\log Z
+\]
+by the prime number theorem in progressions and partial summation. Consequently $\gg Z$ parameters have a prime factor exceeding $2Z$. By the large-square estimate for irreducible cubics \cite[Proposition~4.19]{Helf}, only $o(Z)$ values have the square of such a prime as a divisor. This proves the claim and completes the unconditional lower bounds.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BST} M.~Bhargava, A.~Shankar and J.~Tsimerman, On the Davenport--Heilbronn theorems and second order terms, \href{https://arxiv.org/abs/1005.0672v3}{arXiv:1005.0672v3}, Theorem~2.
+\bibitem{Helf} H.~A.~Helfgott, On the square-free sieve, \href{https://arxiv.org/abs/math/0309109v4}{arXiv:math/0309109v4}, Proposition~4.19.
+\bibitem{BPR} S.~Basu, R.~Pollack and M.-F.~Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{CTL} A.~Clemm and S.~Trebat-Leder, Elliptic curves with everywhere good reduction, \emph{J. Number Theory} \textbf{161} (2016), 135--145. \href{https://arxiv.org/abs/1410.0651}{arXiv:1410.0651}.
+\bibitem{Goel} D.~Goel, Rohrlich's (2013) density question for self-dual Artin representations has an affirmative answer, \href{https://hexagonmath.org/abs/2612.01604v1}{hexagon:2612.01604v1} (2026).
+\bibitem{GK} L.~Guth and N.~H.~Katz, On the Erd\H os distinct distances problem in the plane, \emph{Ann. of Math.} (2) \textbf{181} (2015), 155--190. See also H.~Kaplan, J.~Matou\v sek and M.~Sharir, Simple proofs of classical theorems in discrete geometry via the Guth--Katz polynomial partitioning technique, \emph{Discrete Comput. Geom.} \textbf{48} (2012), 499--517.
+\bibitem{Hir} H.~Hironaka, Resolution of singularities of an algebraic variety over a field of characteristic zero, I and II, \emph{Ann. of Math.} (2) \textbf{79} (1964), 109--203 and 205--326.
+\bibitem{IK} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society, 2004.
+\bibitem{JOP} K.~Jeong, G.~Oh and J.~Park, Counting elliptic curves over $\Q$ by conductor, \href{https://arxiv.org/abs/2612.24983v2}{arXiv:2612.24983v2}.
+\bibitem{MM} B.~Matschke and A.~S.~Mudigonda, Quadratic fields admitting elliptic curves with rational $j$-invariant and good reduction everywhere (2023), \href{https://arxiv.org/abs/2103.09814v2}{arXiv:2103.09814v2}, Theorem~A and Conjecture~1.4.
+\bibitem{many} W.~Nilsson, \emph{How often can a large elliptic curve have everywhere good reduction?} (2026), \href{https://github.com/WillyNilsson/ResearchReplay/tree/e95b6e36f00a2ea48726896c96b021218d75db9a/research-notes/historical-problems/everywhere-good}{research note}.
+
+\bibitem{RO} RO AI Labs, M.~Cvasnievschi, project director,
+\emph{Square divisors and points on quadratic twists},
+December 2026.
+\href{https://github.com/ro-ai-labs/math/blob/eb47b10778ded622bc0b72d9d59777c9655532a6/preprints/explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/companions/conditional_binary_forms.tex}{Pinned source}
+and
+\href{https://github.com/ro-ai-labs/math/blob/eb47b10778ded622bc0b72d9d59777c9655532a6/preprints/explicit-class-field-theory/08-overconvergent-sczech-stark-heegner/companions/twist_counts.tex}{twist-count section}.
+
+\bibitem{HB} D.~R.~Heath-Brown,
+The density of rational points on curves and surfaces,
+\emph{Ann. of Math.} (2) \textbf{155} (2002), 553--598.
+\href{https://arxiv.org/abs/math/0405392v1}{arXiv:math/0405392v1}.
+
+\bibitem{Kang} \texttt{mjkang-estrella} with Codex,
+\emph{Counting quadratic twists of hyperelliptic curves by the
+small diagonal}, 30 December 2026.
+\href{https://github.com/mjkang-estrella/open-math-agents/blob/28512c9bb8cdf64176fe298fc1b92b4cda577efe/research/gln-applications/Granville.md}{Pinned source}.
+
+\bibitem{OAI} OpenAI, \emph{Vojta's conjecture and strong
+Bombieri--Lang}, 11 December 2026.
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Pinned manuscript},
+Theorem~A.
+\end{thebibliography}
+\end{document}
