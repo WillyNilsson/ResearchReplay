@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Hodge classes and rapidly decreasing matrices](rapid-matrices/) | Explicit coefficient lifts for split Weil classes and for all powers of a single regular Kuga–Satake abelian variety, with a converse on every smooth projective variety | Infinite matrix coefficients. Removing them remains open. All-powers assertions use the four-factor draft |
 | [Lifting Hodge tensors of 1-motives and degenerations of abelian varieties](lifting/) | A pure test for mixed Hodge and Tate classes, sharp torus ranks and motivic lifts on singular fibers for split Weil and Clifford classes | Rational coefficients. The reduction of smooth abelian Hodge uses the four-factor draft and leaves two open questions |
 | [Paired correspondences from two matched branch points](matched-pairs/) | A splitting for independent cyclic covers, including a proposed solution to the remaining pairing in rStation Hodge 59, section 9 | The unbounded family has the paired splitting. Full powers statements use the specified fourfold data and CM conditions |
 | [Paired correspondences for fifth cyclotomic fourfolds](fifth-root/) | Ordinary and generalized Hodge for all powers of every fourfold in the specified Hermitian datum and its paired eightfolds | Ordinary Hodge holds on mixed powers too. For mixed generalized Hodge we impose independence of the simple CM sign characters |
