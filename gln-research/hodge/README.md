@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Trace-class lifts and the Hodge filtration](trace-levels/) | Integral image of trace-class coefficients on every smooth projective complex variety in all degrees. A larger ideal range over the algebraic numbers | Uses the preceding comparison and homology drafts. This concerns operator coefficients, leaving the ordinary Hodge conjecture open |
 | [Betti K-theory from discrete operator coefficients](betti/) | Integral comparison on all separated finite type complex schemes for compact operators and the union of Schatten classes, with algebraic tensor products | Proposed proof. Includes the homotopy K-theory of individual Schatten coefficients. Does not remove operator coefficients |
 | [Absolute Hochschild homology of rapid operators](rapid-homology/) | A bound on the loss of decay in each positive degree, and a mixed-complex comparison after tensoring with a complex algebra | Uses weighted categories and graph restriction from Hexagon 2612.11875. Alternate proof of the point calculation, with an explicit exponent before passage to the union |
 | [Positive algebraic K-theory of operator ideals](positive/) | Proposed sharp image test in every positive even degree. Degree 2k requires the weak Schatten 3k−1 ideal. Projective Hodge level bounds with equality at general abelian periods in the stated range | Absolute groups and complex unitizations. No kernel classification. Uses the negative-degree companion |
