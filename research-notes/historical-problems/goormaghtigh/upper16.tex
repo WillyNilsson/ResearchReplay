@@ -1,0 +1,111 @@
+\section{A longer explicit-formula test for (16,5)}\label{sec:upper16}
+We finish Theorem~\ref{t:new} here. All arithmetic in this section can be
+reproduced using \texttt{check\_signs.py 16}, \texttt{enumerate.cpp} and
+\texttt{rank16.py}. The general form of the test follows the approach of
+\cite{goorBober,goorJustin}.
+
+\subsection{Bad reduction and parity}
+Put $\Delta_j(T)=\operatorname{disc}_Z(R_j(Z)-T)$. The resultant in
+absolute value satisfies
+\[
+\begin{aligned}
+D&=|\operatorname{Res}_T(\Delta_{16},\Delta_5)|=p_1p_2,\\
+p_1&=31089565477825821739379299760479,\\
+p_2&=11525305337402708832147188346510951271622089.
+\end{aligned}
+\]
+The two primes and the signs here agree with the computation in
+\cite{goorJustin}. To certify primality recursively, factor $p_i-1$ and
+exhibit an element whose order modulo $p_i$ is $p_i-1$. Check its
+$(p_i-1)$st power and exclude each quotient exponent by a prime
+divisor, doing the same for those prime divisors and ending by trial
+division. The code only needs candidate factors from the factoring routine.
+
+The infinity chart in Section~\ref{sec:rank16} works over every prime.
+An affine singularity forces a common critical value, hence a prime
+dividing $D$. At $p_1,p_2$ both derivative leading coefficients are
+units. The determinant of multiplication by $R_{16}(X)-R_5(Y)$ on
+$\mathbb Z_p[X,Y]/(R_{16}'(X),R_5'(Y))$ is the resultant up to a unit,
+by the product formula for resultants. Thus the quotient by this
+difference has length one over $\mathbb Z_p$. Each bad fiber has one
+rational ordinary node. More explicitly, taking the gcd of the two
+discriminants modulo $p$ gives $T-t$ and taking the gcd of each
+$R_j-t$ with $R_j'$ gives the corresponding coordinate of the node.
+At these coordinates $R_{16}''(x)R_5''(y)$ is nonzero and has
+quadratic character $-1$ at $p_1$ and $+1$ at $p_2$. The critical points
+lift by Hensel's lemma and the difference of the critical values at those
+lifts has valuation one by the same determinant. The total space is
+therefore regular. The fibers are geometrically integral since every
+component must meet the unique smooth point at infinity.
+
+Consequently $J$ is semistable with toric rank one at each bad prime,
+so its conductor is $D$. The two nodes give finite signs $+1,-1$
+respectively, by nonsplit and split tangents. The real sign is
+$(-1)^{21}$, giving $w_J=+1$. Under (A) and (B), $r$ must be even.
+
+\subsection{The finite calculation}
+Let $h$ vanish outside $[0,14)$ and give it the following values on
+successive unit intervals.
+\[
+(58,77,87,95,99,100,100,100,100,99,95,87,77,58).
+\]
+Write $f(t)=\int h(u)h(u+t)\,du$, $w_i=f(i)$ and
+$\Phi(z)=\int f(t)e^{zt}\,dt$. Thus $f$ is a linear interpolation,
+$\Phi(0)=1517824$, and $\Phi(iu)\ge0$ for real $u$. Put
+\[
+ I=\int_0^\infty\frac{f(0)-f(t)}{e^t-1}\,dt,\qquad
+ S=2\sum_{p^k\le e^{14}}\frac{a_{p^k}\log p}{p^k}f(k\log p).
+\]
+All primes that occur in the sum are good. For $q=p^k$ the trace
+$a_q=q-\#\{(x,y)\in\mathbb F_q^2:R_{16}(x)=R_5(y)\}$ follows from the
+trace formula and the unique rational point at infinity.
+Apply the explicit formula as derived in \eqref{eq:goor-test} below,
+changing the support from $13$ to $14$. All noncentral zeros give
+nonnegative contributions under (A) and (B), so
+\[
+ r\Phi(0)\le w_0\big(\log D-42(\gamma+\log(2\pi))\big)+42 I-S .
+\]
+Here are sufficient outward bounds from the integer calculation.
+\[
+\begin{gathered}
+ w_0=111376,\qquad \log D<171.66754403,\qquad
+ \gamma+\log(2\pi)>2.4150927,\\
+ I<7859.958327,\qquad S>-6998226.943 .
+\end{gathered}
+\]
+They give $r<9.981848$. Evenness implies $r\le8$, proving
+Theorem~\ref{t:new} by Proposition~\ref{prop:rank16}.
+
+\paragraph{Reproduction details.}
+The enumeration uses the $93371$ prime powers up to $1202605$.
+The inequalities $1202604<e^{14}<1202605$ follow by bounding $e$
+by its series through $1/25!$ and adding at most $2/26!$.
+The test function is zero above the true cutoff. For each $q$
+make a histogram of $R_5(y)$ and sum its entries at $R_{16}(x)$.
+For prime fields the program splits the inputs into arithmetic
+progressions of step $16$. On each, the first $j$ values of $R_j$
+determine all forward differences since the difference of order $j$
+vanishes, also in small characteristic. For a proper extension use
+polynomials modulo a monic polynomial of degree $k$ over $\mathbb F_p$,
+rejecting all candidates with a monic divisor of degree from one through
+$\lfloor k/2\rfloor$. The histogram counts are bounded by the polynomial
+degrees. Only integer operations are used.
+
+For reproducibility, the scale of the fixed-point intervals in
+\texttt{rank16.py} is $B=10^{21}$. For $1\le a/b\le2$ and
+$z=(a-b)/(a+b)$ use $2\sum_{j=0}^{24}z^{2j+1}/(2j+1)$ for the
+logarithm. The tail is $<B^{-1}$. Rounding successive powers down
+after multiplication by $z^2$ costs less than two units in any power,
+hence the total error after division and doubling is below $151$
+units. Extracting powers of two reduces all logarithms to this range.
+The interval for $\log p$ also bounds $f(k\log p)$ since the knots
+are nonincreasing. Bound each factor by the appropriate endpoint
+taking account of the sign of the trace.
+
+As in Section~\ref{sec:goor-rank}, use the dilogarithm differences
+for $I$, here through the knot at $14$. At positive integer knots
+use the first $80$ terms of the series for
+$\operatorname{Li}_2(e^{-j})$, bounding the tail by $2^{-80}$ and
+allowing one rounding unit per term. At zero use $\pi^2/6$ with
+$3.14159265<\pi<3.14159266$ from Machin's formula. For $\gamma$ use
+$H_{10000}-\log(10000)-1/20000$ as a lower bound.

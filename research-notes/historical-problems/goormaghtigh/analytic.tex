@@ -1,0 +1,419 @@
+\section{Twelve rank comparisons for the Goormaghtigh curves}
+\label{sec:goor-rank}
+
+We use the long length $m$ first. Write $R_j(T)=1+T+\dots+T^{j-1}$ and set
+\[
+  C=C_{m,n}\colon R_m(x)=R_n(y),\qquad A=\operatorname{Jac}(C).
+\]
+Here and below $C$ denotes the smooth completion when discussing its Jacobian.
+Our inputs are the abelian-variety instance of the completed-function assertions
+in \cite{goorGLn}, Theorem~1.1 of \cite{goorBSD}, and the local calculations
+of justin \cite{goorJustin}. The cited works are recent. We detail which assertions
+are needed and how the normalizations match. This is a mathematical deduction
+from those inputs, with computational checks of the finite comparisons. We have
+not formally verified the deduction or independently verified the upstream
+automorphy and Birch--Swinnerton-Dyer proofs.
+
+\begin{proposition}\label{prop:goor-twelve}
+For the twelve rows in Table~\ref{tab:goor-rank} these inputs give
+\[
+  C_{m,n}(\mathbb Q)=\{\infty\}\cup
+  \{(x,y)\in\{-1,0,1,2\}^2:R_m(x)=R_n(y)\}.
+\]
+In particular none of the rows admits an integer solution with $2\le x<y$.
+\end{proposition}
+
+The rank strategy, the rational classes and residue disks, the local
+conductor analysis, and the common test function with its numerical bounds
+are all due to justin. In particular \cite{goorJustin}, ancillary file
+\texttt{Formula/explicit.md}, already tabulates these comparisons
+under the analytic hypotheses. Four of the twelve rows, $(12,5)$ and
+$(8,6),(9,6),(10,6)$, belong to the set treated by explicit abc in that
+paper's main theorem. We use its alternative rank argument for these rows.
+The inputs below place all twelve on the same footing and avoid a separate
+zero search at $(15,4)$.
+
+\subsection{The common test and the finite bounds}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{rrrrrrr}
+\hline
+$m$ & $n$ & $g$ & $p_0$ & $r_0$ & Upper bound before rounding & Disk tests\\
+\hline
+8&4&6&3&2&2.030490&6\\
+9&4&7&2&4&4.039269&7\\
+11&4&9&2&3&3.106508&6\\
+12&4&10&3&5&5.109678&9\\
+14&4&12&3&5&5.220005&6\\
+15&4&13&2&6&6.525323&6\\
+8&5&9&2&3&3.093034&6\\
+10&5&12&2&8&8.126920&6\\
+12&5&15&2&2&3.958067&6\\
+8&6&12&3&4&4.125709&6\\
+9&6&14&2&8&8.170376&8\\
+10&6&16&3&5&5.865999&9\\
+\hline
+\end{tabular}
+\caption{Rank comparisons of \cite{goorJustin}, from
+\texttt{Formula/bounds.csv} and \texttt{Jacobian/rank.csv}.
+The real bounds are rounded upwards to six decimals.
+Here $p_0$ is the prime for the local calculation and $r_0$ its number
+of independent classes.}\label{tab:goor-rank}
+\end{table}
+
+We review the finite inputs and give a reproducible procedure. Set
+$d=n-1$, $M=m-1$, so $\gcd(d,M)=1$ in the table.
+Let $\Delta_j(T)$ be the discriminant of $R_j(Z)-T$ in $Z$ and put
+\[
+ D=\left|\operatorname{Res}_T(\Delta_m,\Delta_n)\right|,
+ \qquad D^*=D/\prod_p p^{b_p}.
+\]
+The only nonzero $b_p$ are $b_2=6,11,6$ for $(8,4),(12,4),(14,4)$
+respectively, $b_2=10,8$ for $(8,6),(10,6)$ respectively, and $b_3=5$
+for $(9,6)$. The local input of \cite{goorJustin},
+\texttt{Formula/local.md}, gives
+\begin{equation}\label{eq:goor-trace}
+ N_A\le D^*,\qquad
+ a_{p^j}:=\operatorname{tr}(\operatorname{Fr}_p^j\mid (H^1)^{I_p})
+       =p^j-\#\{(x,y)\in\mathbb F_{p^j}^2:R_m(x)=R_n(y)\}.
+\end{equation}
+The geometric justification, including bad reduction, is reviewed below.
+
+Use the step function $h$ supported on $[0,13)$ with successive unit
+interval values
+\[
+ (57,79,90,98,100,98,96,98,100,98,90,79,57).
+\]
+Put $f(t)=\int h(u)h(u+t)\,du$ and $\Phi(z)=\int f(t)e^{zt}\,dt$.
+Then $\Phi(0)=1299600$ and $\Phi(iu)\ge0$ for real $u$, being a
+squared Fourier modulus. The explicit formula gives
+\begin{align}
+ r\Phi(0) \le{}& f(0)(\log D^*-2g(\gamma+\log(2\pi)))
+       +2g\int_0^\infty\frac{f(0)-f(t)}{e^t-1}\,dt \notag\\
+       &-2\sum_{p^j\le e^{13}}\frac{a_{p^j}\log p}{p^j}f(j\log p).
+       \label{eq:goor-test}
+\end{align}
+Indeed, for the identity use the actual conductor and the sum of
+$\Phi(\rho-1)$ over all completed zeros with multiplicity on the left.
+One obtains it by integrating the logarithmic derivative on
+$\Re s=1+c$, $c>1/2$, and reflecting. The prime terms follow by
+absolute convergence and Fourier inversion. For the gamma terms use
+$\Gamma'(1+z)/\Gamma(1+z)=-\gamma+
+\int_0^\infty(1-e^{-zt})/(e^t-1)\,dt$.
+Equivalently one can first smooth $h$ by convolution with a smooth
+compactly supported approximate identity. The bounded variations give
+a uniform $O((1+|u|)^{-2})$ bound on the squared Fourier transforms.
+The completed function has order at most one, so the resulting zero
+sums converge by domination. The autocorrelations are uniformly
+Lipschitz with common bounded support, which also justifies passage
+to the limit in the remaining terms. The central order and
+nonnegativity on the critical line prove \eqref{eq:goor-test}.
+
+
+Here are details of the numerical verification of \eqref{eq:goor-test}.
+For $i=0,\ldots,13$ set $w_i=f(i)$, given by the discrete correlation
+of the listed step heights. The function is linear between these knots,
+decreasing and nonnegative. Integration by parts on each interval gives
+\[
+  \int_0^\infty\frac{f(0)-f(t)}{e^t-1}\,dt
+   = \sum_{i=0}^{12}(w_i-w_{i+1})
+       \left(\operatorname{Li}_2(e^{-i})-\operatorname{Li}_2(e^{-i-1})\right)
+   <8042.894809.
+\]
+Our check \texttt{check\_bounds.py} uses integer intervals at scale $10^{28}$.
+It computes the discriminants directly from $R_j-T$ and takes symbolic
+resultants. For the dilogarithm at $1$ use $\pi^2/6$, and for each other
+argument sum $100$ terms with tail bounded by $2^{-100}$. Alternating
+series for $e^{-1}$ and for the arctangents in Machin's identity bound
+the arguments and $\pi$. The lower bound
+$\gamma+\log(2\pi)>2.4150927$ follows from
+$\gamma>H_{100000}-\log(100000)-1/200000$, by strict convexity of
+$1/x$ on each unit interval. Reduce logarithms to $1\le a/b\le 2$
+and use $2\sum_{j=0}^{33} z^{2j+1}/(2j+1)$ for $z=(a-b)/(a+b)$.
+The omitted tail is below one unit at this scale. Each floor introduces
+at most one further unit. For a trace of positive sign, a lower bound
+on $\log p$ and an upper bound on the argument of $f$ give a lower
+bound for its term in the sum, with endpoints reversed for negative
+traces. There are $37308$ prime powers through
+$\lfloor e^{13}\rfloor=442413$.
+
+For an independent check of the integer counts,
+\texttt{recount.cpp} constructs the fields from
+\texttt{Formula/fields.csv}, checking all possible monic divisors
+of the defining polynomial up to half its degree. For every $t$ in
+a field compute $R_{j+1}(t)=1+tR_j(t)$, starting with $R_1=1$.
+Form the histogram of $R_n$ and sum its entries at $R_m(t)$ over $t$.
+This counts exactly the affine solutions in \eqref{eq:goor-trace}.
+The calculation uses polynomial arithmetic in the indicated basis, or
+ordinary modular arithmetic in prime fields.
+
+At $(12,5)$ the extra parity step of \cite{goorJustin},
+\texttt{Formula/explicit.md}, Section 3, is needed. The discriminant
+resultant is squarefree with prime factors
+\[
+       23,\quad 487,\quad 744547,\quad
+       296562403302019906868318345857430770417 .
+\]
+Each gives one rational node since the local Jacobian scheme has length
+one. The split test is whether $R_{12}''(x)R_5''(y)$ is a square at
+that node. In the indicated order the answers are no, yes, no, no.
+Our script constructs and verifies primality certificates and computes
+the nodes by taking polynomial greatest common divisors over each
+residue field. Thus the product of the finite signs is $-1$ and the
+infinite sign is $(-1)^{15}=-1$. The central order is even. This gives
+$r\le2$ from $r\le3.958067$. All other bounds give $r\le r_0$ by
+ordinary rounding down.
+
+\subsection{The geometric input to the trace calculation}
+
+We give details of the local argument of \cite{goorJustin} to specify
+why the affine counts suffice. Complete the equation in the weighted
+projective plane of weights $d,M,1$. For $da+Mb=1$ use the chart
+$s=x^{-a}y^{-b}$, $u=y^d/x^M$ near infinity, where
+$x=s^{-d}u^{-b}$ and $y=s^{-M}u^a$. At $s=0$ the equation has the
+unique solution $u=1$ with unit derivative, so $u=1+O(s^d)$.
+Every geometric fiber is integral since every component must meet the
+same smooth point at infinity. The model is flat, proper and locally
+a complete intersection. The $x^iy^j$ with $i\ge0$, $0\le j<d$
+have distinct pole orders $di+Mj$ and form an affine basis. Counting
+the gaps gives $g=(d-1)(M-1)/2$.
+
+Direct calculation gives $D\ne0$, $\gcd(D,Md)=1$, and the primes
+dividing both $D$ and $mn$ divide $\gcd(m,n)$. A bad fiber forces a
+common critical value and hence $p\mid D$. At such a prime both leading
+derivative coefficients are units. In the free algebra
+$\mathbb Z_p[X,Y]/(R_m'(X),R_n'(Y))$ the determinant of multiplication by
+$R_m(X)-R_n(Y)$ is $D$ up to a unit, by evaluating at the critical
+points with multiplicity. Thus the length of the Jacobian scheme is
+$v_p(D)$. This is the degree of the localized second Chern class:
+the cotangent presentation on the affine chart has one relation given
+by the two partial derivatives. They cut out a zero-dimensional
+subscheme on the Cohen--Macaulay surface and form a regular sequence.
+The infinity chart is smooth. The surface is normal by the codimension
+one regularity criterion.
+
+We recall the exceptional-curve check in \texttt{Formula/local.md},
+working over the completed strict henselization. A multiplicity-two
+point with smooth projective quadratic tangent cone resolves in one
+blowup. A split cone of distinct lines allows parameters $U,V,W$
+with initial form $UV$. At each higher degree absorb all terms
+divisible by $U$ or $V$ into the product, changing each parameter by
+terms of order at least two. This converges by completeness to
+$UV+\lambda W^j$ for a unit $\lambda$ and $j\ge3$.
+The case with no pure $W$ term is excluded by normality.
+If the initial remainder has weighted degree at least $a+b$ for
+weights $(a,b,1)$, the successive corrections to $U,V$ have weights
+at least $a,b$, respectively. Thus $j\ge a+b$. This uses the
+filtration by monomial ideals in a regular parameter system, so also
+works in mixed characteristic. In the $W$ chart a blowup lowers $j$
+by two, the other charts being regular. This yields a tree of
+$j-1$ smooth rational curves, with one final smooth conic for even
+$j$. Every blowup used here has discrepancy zero by adjunction for a
+double point in a regular threefold.
+
+Away from $p\mid\gcd(m,n)$ the critical points are simple: differentiate
+$(Z-1)^2R_j'(Z)=(j-1)Z^j-jZ^{j-1}+1$ and note that $0,1$ are
+not critical. Here $p$ is odd. Restricting the quadratic cone to
+the special plane gives two distinct directions. If the total space
+is singular it therefore has one of the two cone types above.
+At $p\mid\gcd(m,n)$ use
+$R_{p^a k}(Z)=(Z-1)^{p^a-1}R_k(Z)^{p^a}$ in characteristic $p$.
+The singularities of the fiber are precisely the pairs of multiple
+roots. With $P$ denoting the initial form of the prime, the required
+checks are as follows.
+\begin{itemize}
+\item For $p=2$, $n=4$, put $t=Y+1$.
+For $(8,4)$ take $W=X+1,\ U=t,\ V=t^2-2t+2$ with weights $(2,5,1)$.
+The relation $2(1-U)=V-U^2$ gives weight at least four to $2$.
+The three factors of
+\[
+ R_8(-1+W)=W(W^2-2W+2)(W^4-4W^3+6W^2-4W+2)
+\]
+have weights at least $1,2,4$. For $(12,4)$ at $X=-1$ take
+$W=X+1$, $V=W-t$, $U=W^2+Wt+t^2-2(W+t)+2$ with weights
+$(3,3,1)$. The equation is $UV+X^4R_8(X)=0$. Now $2$ has weight
+at least two and $2+W^2$ at least three, by substituting $t=W-V$
+in $U$. The displayed factors have weights at least $1,3,2$.
+At the other two points take $W=X^3-1$ and $U,V$ from $(8,4)$
+with weights $(2,2,1)$. The numerator of $R_{12}(X)$ is
+$W(W+2)(W^2+2W+2)$, of weight at least four. These give at least
+six and $5+3+3=11$ exceptional curves respectively.
+For $(14,4)$ at each of the six points use $z=X^7-1$. The cone is
+$A z^2+P(Az+t)$ with $A\ne0$, hence smooth in the projective plane.
+\item For $p=2$, $n=6$, put $U=Y^3-1$, $V=Y^3+1$.
+For $(8,6)$ multiply by $Y-1$ and take $W=X+1$ with weights
+$(3,3,1)$. Then $2=V-U$ has weight at least three and the
+displayed three factors have weights at least $1,2,3$.
+There are two points, giving at least ten exceptional curves.
+For $(10,6)$ use $z=X^5-1$. At each of eight points the cone is
+$A z^2+B U^2+P(Az+BU)$ with
+$A=(\bar X-1)^{-1}$, $B=(\bar Y-1)^{-1}$ distinct and nonzero.
+It is smooth in the projective plane.
+\item At $(9,6)$ and $p=3$ the point with $Y=1$ has regular total
+space by the constant term. At $Y=-1$ take $W=X-1$, $t=Y+1$,
+$U=3$, $V=(R_9(1+W)-W^8)/3-t$ with weights $(4,2,1)$.
+Then $t$ has weight at least two and the equation is
+$UV+W^8+6t^2-7t^3+4t^4-t^5=0$. This gives at least five
+exceptional curves.
+\item At $(10,5)$ and $p=5$ lift the multiple roots by $Y=1$ and
+$X=\pm1$. The constant terms have valuation one, so the total
+space is regular.
+\end{itemize}
+
+Resolving these points does not change $H^1$ of the geometric special
+fiber, since the exceptional fibers are trees of rational curves.
+For the regular model that $H^1$ identifies with inertia invariants
+of the generic $H^1$. One way to see the last step is to work over
+the strict henselization. By taking closures of divisors, restriction
+on Picard groups is surjective, with kernel generated by vertical
+components. The intersection matrix is negative definite modulo the
+fiber. Since the model has a section, multidegree-zero classes inject
+into the generic degree-zero Picard group with finite cokernel.
+All torsion classes on the model have multidegree zero.
+Taking rational $\ell$-adic Tate modules and applying the Kummer
+sequence and proper base change gives the assertion equivariantly.
+The curve and its Jacobian have the same generic $H^1$. The trace
+formula on the original geometrically integral fiber, with its one
+point at infinity, now gives the second part of \eqref{eq:goor-trace}.
+Finally apply \cite[Theorem 1.4, Remark 4.0.1 and Corollaries 4.2--4.3]{goorEriksson}.
+The Euler-characteristic difference for the original model plus the
+Swan term is the conductor exponent. At each total-space singularity
+the discrepancy and the first Betti number of the exceptional divisor
+vanish. The remaining correction is the number of its geometric
+components plus a nonnegative geometric-genus term. This gives the
+first part of \eqref{eq:goor-trace}.
+
+
+\subsection{The lower bounds and the disk test}
+
+For completeness we explain the certificate format used in
+\cite{goorJustin}, ancillary directory \texttt{Jacobian}.
+At the prime $p_0$ in Table~\ref{tab:goor-rank} one has $p_0\nmid D$.
+Write $p=p_0$ within this subsection. In the formal group filtration
+$F^e=\ker(A(\mathbb Z_p)\to A(\mathbb Z/p^e))$, the successive
+quotients at depth $e\ge1$ identify with
+$H^0(C_{\mathbb F_p},\Omega^1)^\vee$.
+Multiplication by $p$ carries leading vectors unchanged to the next
+depth whenever $e\ge e_0$, where $e_0=1$ for $p=3$ and $2$ for $p=2$.
+Indeed the quadratic term of multiplication is $\binom{p}{2}$ times
+the bilinear term evaluated on the diagonal, and higher terms have
+depth at least $3e$.
+Thus rational classes in these depths whose leading vectors are
+independent over $\mathbb F_p$ are independent over $\mathbb Z$.
+A nonzero relation would give a relation at the least depth, after
+allowing for the valuations of its coefficients.
+
+The following describes the finite procedures used to check the
+$r_0$ independent classes and the claimed rank increase in the
+presence of a further rational point.
+\begin{enumerate}
+\item
+Use the orbit sums on the fibers $R_m(x)=R_n(y)=0,1$ and on the
+diagonal selected by \texttt{classes.py}, together with the rational
+points displayed in Proposition~\ref{prop:goor-twelve} and the extra
+divisors in \texttt{extra.json}, subtracting the degree times infinity.
+In a cyclotomic orbit the two coordinates are zero or powers of a
+primitive root, with the nonzero coordinates generating the
+cyclotomic ring. For the other divisors one coordinate is the
+parameter itself. The residue algebras are free with their specified
+monic relations, and evaluation checks the curve equation. They
+therefore define finite flat divisors, even when the reduction is
+nonreduced. Multiply the rational classes by the auxiliary integer
+in \texttt{Jacobian/rank.csv} and check membership in $F^1$.
+If necessary at $2$, take the negative double to enter $F^2$.
+Use integer combinations, shifting depths by powers of $p$ before
+elimination. The retained leading vectors have rank $r_0$.
+\item
+All class operations take place modulo $p^l$ at $l=8$ or $9$.
+Set $V_b=H^0(C,\mathcal O(b\infty))$, in the monomial basis of
+weights at most $b$ above. Choose $b\ge 2g+1$ so that a divisor
+of any used degree $h$ can be padded to degree $b$ by the affine
+zeros of a monomial of weight $b-h$. Represent $[D_1-b\infty]$
+by $W_{D_1}=H^0(2b\infty-D_1)\subset V_{2b}$.
+For two representatives take the span of products of sections
+in $V_{4b}$ and intersect with $V_{3b}$. This gives
+$T=H^0(3b\infty-D_1-D_2)$. Choose $f\in T$ monic of weight $3b$
+and put $H=(f)+3b\infty-D_1-D_2$. Then $W_H$ is the kernel on
+$V_{2b}$ of the tests $zT\subset fV_{2b}$, and $H$ represents the
+negative sum. In each step the inclusion in the needed direction
+follows by multiplication. Equality is checked by reaching the
+prescribed rank with unit pivots and testing residual rows for zero.
+The target spaces are direct summands of the predicted ranks by
+Riemann--Roch and base change, as all relevant degrees exceed
+$2g-2$. In particular the choice of a subset of sections in the
+program does not assume a generic-rank heuristic.
+\item
+For reading the leading vector, project $W_{D_1}$ to the coefficient
+positions $b+j$ with $0\le j\le b$ a nongap. Solve for a row with
+coefficient one at $b$ and zero at all other such positions, checking
+the unit pivot conditions. Write that row as $A_0+p^e H_0$, with
+$A_0$ monic of weight $b$ and $H_0$ supported at $b+$gap.
+Here $e$ is the smallest valuation of the higher terms, truncated at
+$l$. At depth $e\ge1$ the affine zeros of $A_0$ agree with $D_1$
+modulo $p^e$, by containment and equality of finite flat degrees.
+At the next depth the transition function gives the principal part
+$H_0/A_0$ up to a common sign. Indeed the chosen row reduces to a
+generator of the affine divisor ideal, hence generates it on the
+finite thickening. Compare with $A_0$ near infinity.
+
+For the pairing use the basis $U\eta$ with $U$ a monomial of
+weight at most $2g-2$ and $\eta=dx/R_n'(y)=dy/R_m'(x)$.
+The infinity expansion is
+$\eta=-s^{2g-2}(1+O(s^d))\,ds$, using the expression whose
+leading denominator coefficient is a unit. Reduce $UH_0$ above
+weight $b+2g-1$ by monomial multiples of $A_0$. This only changes
+the differential after division by one regular on the affine chart,
+so does not change its residue by the residue theorem. The coefficient
+at $b+2g-1$ now gives the desired component up to that common sign.
+\item
+The disk enumeration in \texttt{disks.py} works by the following
+criteria. At an affine residue point the tangent direction in the
+Jacobian is the vector of monomial evaluations up to a nonzero factor.
+At infinity it is the last coordinate vector. A difference from a
+known point at exact depth $e\ge e_0$ with direction outside the
+retained span proves a rank increase. For a point of depth one at
+infinity when $p=2$, double first and take the sum of the last two
+coordinate vectors. Indeed for formal coordinates $as+cs^2+\cdots$
+and bilinear group-law term $B$ the doubled leading vector is
+$a+B(a,a)$ modulo two. This is the sum of the constant and linear
+coefficients of the invariant differentials modulo two, since those
+coefficients are $a$ and $2c-B(a,a)$. The last two monomial weights
+are $2g-3,2g-2$ in these rows.
+
+On finite branches the program enumerates lifts modulo $p^k$.
+At $3$ on a branch containing no listed residue point, multiply a
+sample point class by the same auxiliary integer $N_0$ and check
+the result in $F^1$. The uncertainty then has depth at least
+$k+v_3(N_0)$. For branches with a known center in the original
+residue disk take the difference from that center and at $2$ take
+its negative double, starting at $k\ge2$. The uncertainty then has
+depth at least $k$ at $3$ and $k+1$ at $2$. Shift the sample class
+if necessary by a power of $p$ to reach the largest retained basis
+depth, shifting the uncertainty equally. Eliminate leading terms
+by rational combinations of the retained classes. Only a new vector
+strictly below both the uncertainty depth and the precision cutoff
+is accepted.
+
+If a tangent belongs to the retained span one can still treat an
+entire tail by testing a sample difference $D(t_0)$ at parameter
+depth $h\ge3$. For $v_p(t)=c\ge h$ take an integer
+$u\equiv t/t_0\bmod p^c$. In the formal group,
+\[
+  D(t)-[u]D(t_0)\in F^{c+h-1},\qquad v_p(u)=c-h .
+\]
+This follows from the linear expansion with quadratic error, since
+the first multiplication by $p$ incurs error of depth at least $2h$
+and each subsequent multiplication raises that depth by one. Unit
+multiplication preserves the required bound. Thus separation strictly
+before depth $2h-1$ for the sample, with the corresponding shift for
+any power of $p$ applied in elimination, transfers to the whole tail.
+The shallower branches are enumerated individually.
+\end{enumerate}
+
+The two runs of \texttt{Jacobian/verify.py} use different choices of
+sections, different precisions and different auxiliary degrees. In
+each run the number of successful final disk tests is given in
+Table~\ref{tab:goor-rank}, with no unresolved branch. Consequently a
+point outside the displayed list would force $r\ge r_0+1$ in its row.
+This contradicts \eqref{eq:goor-test} and the parity comparison.
+This proves Proposition~\ref{prop:goor-twelve}.\hfill$\square$

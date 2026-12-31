@@ -1,0 +1,107 @@
+\section{The completed function and the central order}\label{sec:completion}
+
+We spell out the passage from \cite{goorGLn} to the analytic input. The
+line references below refer to \texttt{Challenge.lean} at the revision
+in the bibliography. The challenge file specifies statements. The proof
+source for the result declarations is \texttt{Results/Main.lean} and its imports.
+For an interpretation of the statements see also \cite[Section 4.6 and
+Appendix B.16]{goorRaum}.
+
+Let $A/\mathbb Q$ be an abelian variety of dimension $g$. Its local factors
+in the following argument are
+\[
+  L_p(s)^{-1}=\det(1-p^{-s}\operatorname{Fr}_p
+       \mid H^1_{\mathrm{\acute et}}(A_{\overline{\mathbb Q}},
+                       \mathbb Q_\ell)^{I_p}), \qquad \ell\ne p ,
+\]
+where $\operatorname{Fr}_p$ is geometric Frobenius. Write $N_A$ for its
+Artin conductor, $L(s)=\prod_p L_p(s)$ for $\Re s>3/2$, and
+\[
+  \Lambda(s)=N_A^{s/2}(2\pi)^{-gs}\Gamma(s)^g L(s).
+\]
+The assertions we use are that this function continues to an entire function
+of order at most one with $\Lambda(s)=w_A\Lambda(2-s)$ and $w_A$ the product
+of the usual local root numbers. We only need the value of the sign for
+two semistable curves in the rank comparisons.
+
+Here are the projections giving those assertions.
+\begin{enumerate}
+\item
+\texttt{Results.words} includes \texttt{LocalCorrespondence.LLC}, which
+supplies a choice of the local data, and \texttt{LocalConstantsAreDeligne}
+(lines 8289, 19589 and 37621--37623). In
+\texttt{Results.weights\_zero\_one\_iff\_abelian\_varieties}
+(lines 37686--37690) take the all-number-fields clause for this choice
+and $F=\mathbb Q$. In \texttt{AbelGeometry.Clauses} take
+\texttt{Modularity}, then \texttt{IsEtaleModular.modular}
+(lines 33841--33866 and the definition of \texttt{Clauses} immediately
+following). The input abelian variety is a proper geometrically integral group
+scheme, as required in line 19092.
+\item
+The resulting \texttt{IsModular} has one system $D$ of factors for all
+coefficient primes (lines 24532 ff.). The actual rational Tate module
+in an integral basis is a \texttt{Tate} realization in lines 19170 ff.:
+the quotient map $V_\ell A\to V_\ell A/T_\ell A=A[\ell^\infty]$
+is equivariant with the specified lattice kernel. Extend the matrices
+to $\overline{\mathbb Q}_\ell$. The \texttt{cohomology} and
+\texttt{galois} clauses allow the dual representation itself as its
+semisimplification. This dual is $H^1$ by the usual Tate-module
+identification. In \texttt{IsGaloisSide.factors} take $D'=D$
+(lines 24258 ff.). The resulting \texttt{IsSerreFactors} includes
+\texttt{IsIntrinsic.away}, which gives exactly the polynomial on inertia
+invariants above, including the inverse of an arithmetic Frobenius
+(lines 24138 ff.). The same $D$ applies as we vary $\ell$ away from each
+$p$, so the argument includes the bad primes.
+\item
+For the conductor choose the standard model of $\mathbb Q$ inside the
+algebraic numbers and identify the two algebraic closures over it.
+In \texttt{IsGaloisSide.models} use
+\texttt{IsCompatible.conductor} (lines 24249 ff.).
+The \texttt{HasArtinConductor} formula (lines 19613--19624) has
+discriminant factor $1$ over $\mathbb Q$. Its local exponent is the
+finite-inertia Artin sum in the lower ramification numbering
+(lines 7133--7142), plus
+$\dim V^{I}-\dim(\ker N)^{I}$ for the Weil--Deligne representation
+$(V,N)$. This is the usual conductor formula. For each fixed prime choose
+$\ell\ne p$ to use the ordinary inertia exponential in lines 1257 and 9545.
+The completion parameter is common to all these choices, so its
+$p$-adic exponent is the one just described for every $p$.
+\item
+In \texttt{IsModular.equation} the pole multiset is empty,
+the weight is $1$, and the gamma factor is $\Gamma_{\mathbb C}(s)^g$.
+In lines 9833--9836 and 24158 ff. the shifted variable is $z=s-1/2$.
+The completed function therefore differs from $\Lambda(s)$ by the
+constant $2^g N_A^{-1/4}$, using
+$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)$.
+The predicate \texttt{Completes} includes entireness, and
+\texttt{IsLFunction.analytic} supplies the order bound via
+\texttt{IsAnalytic.complete} (lines 24174 ff., 24240 ff.).
+The equation reflects $s$ about $1$. Its sign at the center is given by
+\texttt{IsCompleted.rootNumber}, with archimedean contribution
+$(-1)^g$ from the $g$ zeros and $g$ ones in the Hodge multiset
+(line 24125). At a finite prime \texttt{IsFiniteAlong} uses the
+Weil--Deligne epsilon factor of line 1387 with standard character and
+self-dual measure. Over $\mathbb Q_p$ the character has conductor zero.
+At a semistable prime the underlying Weil action is unramified, so at
+$s=1$ the only possible sign is that of $-p^{-1}\operatorname{Fr}_p$
+on $V^{I}/(\ker N)^I$. For a single rational node this sign is $-1$
+for split tangents and $+1$ for nonsplit tangents.
+\end{enumerate}
+
+For the rank we use the exact finite Euler product just identified.
+Theorem~1.1 of \cite{goorBSD} states that, with
+$r=\operatorname{rank} A(\mathbb Q)$, the quotient
+$L(s)/(s-1)^r$ has a single-valued holomorphic continuation without
+zeros on the union of $\Re s>1$ and a disk about $1$. The two
+continuations agree by the identity theorem, since their Euler products
+agree in absolute convergence. The completing factors are nonzero and
+holomorphic on this right half-plane and near $1$. Thus
+\[
+ \operatorname{ord}_{s=1}\Lambda(s)=r,
+ \qquad \Lambda(s)=0\ \Longrightarrow\ \Re s=1 .
+\]
+For the last implication use reflection. In particular the bounded
+rectangle of \cite[Section 13]{goorJustin} contains no zero.
+The critical-line assertion is also present in the
+\texttt{zeros} field of \texttt{IsCompleted} above. The central order
+is where the arithmetic input from \cite{goorBSD} is essential.
