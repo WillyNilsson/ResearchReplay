@@ -3150,3 +3150,1631 @@ import Nilsson
 #print axioms Nilsson.Hessian.first_alternating
 #check Nilsson.Hessian.radical_pairing
 #print axioms Nilsson.Hessian.radical_pairing
+#check Nilsson.ShaBase.Pencil.Model.density
+#print axioms Nilsson.ShaBase.Pencil.Model.density
+#check Nilsson.ShaBase.Pencil.Model.local_result
+#print axioms Nilsson.ShaBase.Pencil.Model.local_result
+#check Nilsson.ShaBase.density_ctbits
+#print axioms Nilsson.ShaBase.density_ctbits
+#check Nilsson.ShaBase.Pencil.Model.factor
+#print axioms Nilsson.ShaBase.Pencil.Model.factor
+#check Nilsson.ShaBase.Pencil.Model.test_iff
+#print axioms Nilsson.ShaBase.Pencil.Model.test_iff
+#check Nilsson.ShaBase.Pencil.Model.second_congr
+#print axioms Nilsson.ShaBase.Pencil.Model.second_congr
+#check Nilsson.ShaBase.Pencil.Model.G_symmetric
+#print axioms Nilsson.ShaBase.Pencil.Model.G_symmetric
+#check Nilsson.ShaBase.Pencil.Model.H_symmetric
+#print axioms Nilsson.ShaBase.Pencil.Model.H_symmetric
+#check Nilsson.ShaBase.Pencil.Model.G_unit
+#print axioms Nilsson.ShaBase.Pencil.Model.G_unit
+#check Nilsson.ShaBase.Pencil.Model.operator
+#print axioms Nilsson.ShaBase.Pencil.Model.operator
+#check Nilsson.ShaBase.Pencil.Model.G_square
+#print axioms Nilsson.ShaBase.Pencil.Model.G_square
+#check Nilsson.Bit.symmetric_count_of_card
+#print axioms Nilsson.Bit.symmetric_count_of_card
+#check Nilsson.Bit.quartic
+#print axioms Nilsson.Bit.quartic
+#check Nilsson.Split.half
+#print axioms Nilsson.Split.half
+#check Nilsson.Split.binary
+#print axioms Nilsson.Split.binary
+#check Nilsson.Split.quartet_pair
+#print axioms Nilsson.Split.quartet_pair
+#check Nilsson.Split.classification
+#print axioms Nilsson.Split.classification
+#check Nilsson.Split.orthogonal
+#print axioms Nilsson.Split.orthogonal
+#check Nilsson.Split.determinant
+#print axioms Nilsson.Split.determinant
+#check Nilsson.Split.rotate
+#print axioms Nilsson.Split.rotate
+#check Nilsson.Split.twist_pair
+#print axioms Nilsson.Split.twist_pair
+#check Nilsson.Split.rotated
+#print axioms Nilsson.Split.rotated
+#check Nilsson.Bit.shift_accepts
+#print axioms Nilsson.Bit.shift_accepts
+#check Nilsson.Bit.operator_charpoly
+#print axioms Nilsson.Bit.operator_charpoly
+#check Nilsson.Bit.multiplicity
+#print axioms Nilsson.Bit.multiplicity
+#check Nilsson.Bit.per_label
+#print axioms Nilsson.Bit.per_label
+#check Nilsson.Bit.count
+#print axioms Nilsson.Bit.count
+#check Nilsson.Bit.criterion
+#print axioms Nilsson.Bit.criterion
+#check Nilsson.Bit.operator_count
+#print axioms Nilsson.Bit.operator_count
+#check Nilsson.Bit.basis_exists
+#print axioms Nilsson.Bit.basis_exists
+#check Nilsson.Bit.cubic
+#print axioms Nilsson.Bit.cubic
+#check Nilsson.Bit.irreducible
+#print axioms Nilsson.Bit.irreducible
+#check Nilsson.Bit.no_root
+#print axioms Nilsson.Bit.no_root
+#check Nilsson.Bit.delta_ne
+#print axioms Nilsson.Bit.delta_ne
+#check Nilsson.Bit.root_iff
+#print axioms Nilsson.Bit.root_iff
+#check Nilsson.Bit.derivative
+#print axioms Nilsson.Bit.derivative
+#check Nilsson.Bit.functional
+#print axioms Nilsson.Bit.functional
+#check Nilsson.Bit.norm_square
+#print axioms Nilsson.Bit.norm_square
+#check Nilsson.Bit.decompose
+#print axioms Nilsson.Bit.decompose
+#check Nilsson.Bit.transfer
+#print axioms Nilsson.Bit.transfer
+#check Nilsson.Bit.matrix_count
+#print axioms Nilsson.Bit.matrix_count
+#check Nilsson.Bit.pulled_left
+#print axioms Nilsson.Bit.pulled_left
+#check Nilsson.Bit.represent
+#print axioms Nilsson.Bit.represent
+#check Nilsson.Bit.gram_det
+#print axioms Nilsson.Bit.gram_det
+#check Nilsson.Bit.normalized_squares
+#print axioms Nilsson.Bit.normalized_squares
+#check Nilsson.Bit.shift_delta
+#print axioms Nilsson.Bit.shift_delta
+#check Nilsson.Bit.scalar_charpoly
+#print axioms Nilsson.Bit.scalar_charpoly
+#check Nilsson.Bit.cubic_charpoly
+#print axioms Nilsson.Bit.cubic_charpoly
+#check Nilsson.Bit.shift_injective
+#print axioms Nilsson.Bit.shift_injective
+#check Nilsson.Bit.shift_exhaust
+#print axioms Nilsson.Bit.shift_exhaust
+#check Nilsson.Bit.labels_count
+#print axioms Nilsson.Bit.labels_count
+#check Nilsson.Bit.symmetric_iff
+#print axioms Nilsson.Bit.symmetric_iff
+#check Nilsson.Bit.unit
+#print axioms Nilsson.Bit.unit
+#check Nilsson.Bit.coordinates_act
+#print axioms Nilsson.Bit.coordinates_act
+#check Nilsson.Bit.coordinates_poly
+#print axioms Nilsson.Bit.coordinates_poly
+#check Nilsson.Bit.coordinates_pair
+#print axioms Nilsson.Bit.coordinates_pair
+#check Nilsson.Bit.coordinates_symmetric
+#print axioms Nilsson.Bit.coordinates_symmetric
+#check Nilsson.Bit.dual_vector
+#print axioms Nilsson.Bit.dual_vector
+#check Nilsson.Bit.frame_pairing
+#print axioms Nilsson.Bit.frame_pairing
+#check Nilsson.Bit.split_model
+#print axioms Nilsson.Bit.split_model
+#check Nilsson.Bit.normal_exists
+#print axioms Nilsson.Bit.normal_exists
+#check Nilsson.Bit.compare
+#print axioms Nilsson.Bit.compare
+#check Nilsson.Bit.normalize
+#print axioms Nilsson.Bit.normalize
+#check Nilsson.Bit.act_realizes
+#print axioms Nilsson.Bit.act_realizes
+#check Nilsson.Bit.act_eq
+#print axioms Nilsson.Bit.act_eq
+#check Nilsson.Bit.signed_orbit
+#print axioms Nilsson.Bit.signed_orbit
+#check Nilsson.Bit.signed_injective
+#print axioms Nilsson.Bit.signed_injective
+#check Nilsson.Bit.signed_exhaust
+#print axioms Nilsson.Bit.signed_exhaust
+#check Nilsson.Bit.orbit_count
+#print axioms Nilsson.Bit.orbit_count
+#check Nilsson.Bit.symmetric_count
+#print axioms Nilsson.Bit.symmetric_count
+#check Nilsson.Bit.bitdensity
+#print axioms Nilsson.Bit.bitdensity
+#check Nilsson.Bit.restrict_eval
+#print axioms Nilsson.Bit.restrict_eval
+#check Nilsson.Bit.nonscalar
+#print axioms Nilsson.Bit.nonscalar
+#check Nilsson.Bit.field_block
+#print axioms Nilsson.Bit.field_block
+#check Nilsson.Bit.field_range
+#print axioms Nilsson.Bit.field_range
+#check Nilsson.Bit.cubic_action
+#print axioms Nilsson.Bit.cubic_action
+#check Nilsson.Bit.cyclic
+#print axioms Nilsson.Bit.cyclic
+#check Nilsson.Bit.commute
+#print axioms Nilsson.Bit.commute
+#check Nilsson.Bit.selfadjoint
+#print axioms Nilsson.Bit.selfadjoint
+#check Nilsson.Bit.label_exists
+#print axioms Nilsson.Bit.label_exists
+#check Nilsson.Bit.sign_count
+#print axioms Nilsson.Bit.sign_count
+#check Nilsson.Bit.signs_count
+#print axioms Nilsson.Bit.signs_count
+#check Nilsson.Split.swap
+#print axioms Nilsson.Split.swap
+#check Nilsson.Split.plus
+#print axioms Nilsson.Split.plus
+#check Nilsson.Split.scale
+#print axioms Nilsson.Split.scale
+#check Nilsson.Split.expand
+#print axioms Nilsson.Split.expand
+#check Nilsson.Split.perfect
+#print axioms Nilsson.Split.perfect
+#check Nilsson.Split.comp_apply
+#print axioms Nilsson.Split.comp_apply
+#check Nilsson.Split.inv_comp
+#print axioms Nilsson.Split.inv_comp
+#check Nilsson.Split.comp_inv
+#print axioms Nilsson.Split.comp_inv
+#check Nilsson.Split.exchange
+#print axioms Nilsson.Split.exchange
+#check Nilsson.Split.fiber_card
+#print axioms Nilsson.Split.fiber_card
+#check Nilsson.Split.first_count
+#print axioms Nilsson.Split.first_count
+#check Nilsson.Split.next_count
+#print axioms Nilsson.Split.next_count
+#check Nilsson.Split.orthogonal_card
+#print axioms Nilsson.Split.orthogonal_card
+#check Nilsson.Split.fixed_tail
+#print axioms Nilsson.Split.fixed_tail
+#check Nilsson.Split.stabilizer
+#print axioms Nilsson.Split.stabilizer
+#check Nilsson.Split.both_count
+#print axioms Nilsson.Split.both_count
+#check Nilsson.Split.self_iff
+#print axioms Nilsson.Split.self_iff
+#check Nilsson.Split.null_e
+#print axioms Nilsson.Split.null_e
+#check Nilsson.Split.adjacent_f
+#print axioms Nilsson.Split.adjacent_f
+#check Nilsson.Split.adjacent_iff
+#print axioms Nilsson.Split.adjacent_iff
+#check Nilsson.Split.transitive
+#print axioms Nilsson.Split.transitive
+#check Nilsson.Split.transitive_next
+#print axioms Nilsson.Split.transitive_next
+#check Nilsson.Split.nz_count
+#print axioms Nilsson.Split.nz_count
+#check Nilsson.Split.adjacent_count
+#print axioms Nilsson.Split.adjacent_count
+#check Nilsson.Split.null_count
+#print axioms Nilsson.Split.null_count
+#check Nilsson.Kuga.constant_mem
+#print axioms Nilsson.Kuga.constant_mem
+#check Nilsson.Kuga.linear_mem
+#print axioms Nilsson.Kuga.linear_mem
+#check Nilsson.Kuga.flip_apply
+#print axioms Nilsson.Kuga.flip_apply
+#check Nilsson.Kuga.flip_expand
+#print axioms Nilsson.Kuga.flip_expand
+#check Nilsson.Kuga.coeffs
+#print axioms Nilsson.Kuga.coeffs
+#check Nilsson.Kuga.interpolate
+#print axioms Nilsson.Kuga.interpolate
+#check Nilsson.Kuga.end_full
+#print axioms Nilsson.Kuga.end_full
+#check Nilsson.MatrixClosure.entry_mem
+#print axioms Nilsson.MatrixClosure.entry_mem
+#check Nilsson.MatrixClosure.factors_iff
+#print axioms Nilsson.MatrixClosure.factors_iff
+#check Nilsson.MatrixClosure.scalar
+#print axioms Nilsson.MatrixClosure.scalar
+#check Nilsson.MatrixClosure.scalar_test
+#print axioms Nilsson.MatrixClosure.scalar_test
+#check Nilsson.MatrixClosure.add_test
+#print axioms Nilsson.MatrixClosure.add_test
+#check Nilsson.MatrixClosure.mul_test
+#print axioms Nilsson.MatrixClosure.mul_test
+#check Nilsson.MatrixClosure.symm_factor
+#print axioms Nilsson.MatrixClosure.symm_factor
+#check Nilsson.MatrixClosure.symm_odd
+#print axioms Nilsson.MatrixClosure.symm_odd
+#check Nilsson.MatrixClosure.parity_monomial
+#print axioms Nilsson.MatrixClosure.parity_monomial
+#check Nilsson.MatrixClosure.polynomial
+#print axioms Nilsson.MatrixClosure.polynomial
+#check Nilsson.MatrixClosure.transfer
+#print axioms Nilsson.MatrixClosure.transfer
+#check Nilsson.MatrixClosure.lift_closed
+#print axioms Nilsson.MatrixClosure.lift_closed
+#check Nilsson.Kuga.test_left
+#print axioms Nilsson.Kuga.test_left
+#check Nilsson.Kuga.test_right
+#print axioms Nilsson.Kuga.test_right
+#check Nilsson.Kuga.test_grade
+#print axioms Nilsson.Kuga.test_grade
+#check Nilsson.Kuga.all_conjugates
+#print axioms Nilsson.Kuga.all_conjugates
+#check Nilsson.Kuga.quadratics
+#print axioms Nilsson.Kuga.quadratics
+#check Nilsson.Kuga.rel_neg
+#print axioms Nilsson.Kuga.rel_neg
+#check Nilsson.Kuga.closure_lift
+#print axioms Nilsson.Kuga.closure_lift
+#check Nilsson.Kuga.four_dense
+#print axioms Nilsson.Kuga.four_dense
+#check Nilsson.MatrixClosure.basic
+#print axioms Nilsson.MatrixClosure.basic
+#check Nilsson.MatrixClosure.monotone
+#print axioms Nilsson.MatrixClosure.monotone
+#check Nilsson.MatrixClosure.closed_locus
+#print axioms Nilsson.MatrixClosure.closed_locus
+#check Nilsson.MatrixClosure.test
+#print axioms Nilsson.MatrixClosure.test
+#check Nilsson.MatrixClosure.separate
+#print axioms Nilsson.MatrixClosure.separate
+#check Nilsson.MatrixClosure.commute
+#print axioms Nilsson.MatrixClosure.commute
+#check Nilsson.MatrixClosure.bilinear
+#print axioms Nilsson.MatrixClosure.bilinear
+#check Nilsson.MatrixClosure.pairing
+#print axioms Nilsson.MatrixClosure.pairing
+#check Nilsson.MatrixClosure.image_locus
+#print axioms Nilsson.MatrixClosure.image_locus
+#check Nilsson.MatrixClosure.conjugate
+#print axioms Nilsson.MatrixClosure.conjugate
+#check Nilsson.Kuga.symmetries
+#print axioms Nilsson.Kuga.symmetries
+#check Nilsson.Kuga.retract_vector
+#print axioms Nilsson.Kuga.retract_vector
+#check Nilsson.Kuga.projected
+#print axioms Nilsson.Kuga.projected
+#check Nilsson.Kuga.projection_poly
+#print axioms Nilsson.Kuga.projection_poly
+#check Nilsson.Kuga.normal_closure
+#print axioms Nilsson.Kuga.normal_closure
+#check Nilsson.Kuga.generated_dense
+#print axioms Nilsson.Kuga.generated_dense
+#check Nilsson.Kuga.four_generated
+#print axioms Nilsson.Kuga.four_generated
+#check Nilsson.Kuga.swap
+#print axioms Nilsson.Kuga.swap
+#check Nilsson.Kuga.e_mul
+#print axioms Nilsson.Kuga.e_mul
+#check Nilsson.Kuga.f_mul
+#print axioms Nilsson.Kuga.f_mul
+#check Nilsson.Kuga.rotor_sq
+#print axioms Nilsson.Kuga.rotor_sq
+#check Nilsson.Kuga.rotor_even
+#print axioms Nilsson.Kuga.rotor_even
+#check Nilsson.Kuga.spinor_even
+#print axioms Nilsson.Kuga.spinor_even
+#check Nilsson.Kuga.spinor_mul
+#print axioms Nilsson.Kuga.spinor_mul
+#check Nilsson.Kuga.mul_spinor
+#print axioms Nilsson.Kuga.mul_spinor
+#check Nilsson.Kuga.cancel_spinor
+#print axioms Nilsson.Kuga.cancel_spinor
+#check Nilsson.Kuga.spin_apply
+#print axioms Nilsson.Kuga.spin_apply
+#check Nilsson.Kuga.sign_spin
+#print axioms Nilsson.Kuga.sign_spin
+#check Nilsson.Kuga.across_mul
+#print axioms Nilsson.Kuga.across_mul
+#check Nilsson.Kuga.spinor_relation
+#print axioms Nilsson.Kuga.spinor_relation
+#check Nilsson.Kuga.spinor_conjugate
+#print axioms Nilsson.Kuga.spinor_conjugate
+#check Nilsson.Kuga.spin_conjugate
+#print axioms Nilsson.Kuga.spin_conjugate
+#check Nilsson.Kuga.spin_normal
+#print axioms Nilsson.Kuga.spin_normal
+#check Nilsson.Kuga.spin_action
+#print axioms Nilsson.Kuga.spin_action
+#check Nilsson.Kuga.rotation_apply
+#print axioms Nilsson.Kuga.rotation_apply
+#check Nilsson.Kuga.rotation_ortho
+#print axioms Nilsson.Kuga.rotation_ortho
+#check Nilsson.Kuga.rotation_perp
+#print axioms Nilsson.Kuga.rotation_perp
+#check Nilsson.Kuga.norm_two
+#print axioms Nilsson.Kuga.norm_two
+#check Nilsson.Kuga.parallel
+#print axioms Nilsson.Kuga.parallel
+#check Nilsson.Kuga.transverse
+#print axioms Nilsson.Kuga.transverse
+#check Nilsson.Kuga.rotation_e
+#print axioms Nilsson.Kuga.rotation_e
+#check Nilsson.Kuga.rotation_f
+#print axioms Nilsson.Kuga.rotation_f
+#check Nilsson.Kuga.rotor_adjoint
+#print axioms Nilsson.Kuga.rotor_adjoint
+#check Nilsson.Kuga.spin_compatible
+#print axioms Nilsson.Kuga.spin_compatible
+#check Nilsson.Kuga.Compatible.identity
+#print axioms Nilsson.Kuga.Compatible.identity
+#check Nilsson.Kuga.Compatible.product
+#print axioms Nilsson.Kuga.Compatible.product
+#check Nilsson.Kuga.Compatible.inverse
+#print axioms Nilsson.Kuga.Compatible.inverse
+#check Nilsson.Kuga.Action.identity
+#print axioms Nilsson.Kuga.Action.identity
+#check Nilsson.Kuga.Action.product
+#print axioms Nilsson.Kuga.Action.product
+#check Nilsson.Kuga.Action.inverse
+#print axioms Nilsson.Kuga.Action.inverse
+#check Nilsson.Kuga.compatible_group
+#print axioms Nilsson.Kuga.compatible_group
+#check Nilsson.Kuga.projection_words
+#print axioms Nilsson.Kuga.projection_words
+#check Nilsson.Kuga.projection_lift
+#print axioms Nilsson.Kuga.projection_lift
+#check Nilsson.Kuga.projection_group
+#print axioms Nilsson.Kuga.projection_group
+#check Nilsson.Kuga.spins_act
+#print axioms Nilsson.Kuga.spins_act
+#check Nilsson.Kuga.spins_project
+#print axioms Nilsson.Kuga.spins_project
+#check Nilsson.Kuga.circle_generators
+#print axioms Nilsson.Kuga.circle_generators
+#check Nilsson.Kuga.four_circles
+#print axioms Nilsson.Kuga.four_circles
+#check Nilsson.Kuga.Circle.ext
+#print axioms Nilsson.Kuga.Circle.ext
+#check Nilsson.Kuga.half_angle
+#print axioms Nilsson.Kuga.half_angle
+#check Nilsson.Kuga.double_surjective
+#print axioms Nilsson.Kuga.double_surjective
+#check Nilsson.Kuga.remainder_e
+#print axioms Nilsson.Kuga.remainder_e
+#check Nilsson.Kuga.remainder_f
+#print axioms Nilsson.Kuga.remainder_f
+#check Nilsson.Kuga.Turns.unique
+#print axioms Nilsson.Kuga.Turns.unique
+#check Nilsson.Kuga.rotation_turns
+#print axioms Nilsson.Kuga.rotation_turns
+#check Nilsson.Kuga.rotation_eq
+#print axioms Nilsson.Kuga.rotation_eq
+#check Nilsson.MatrixClosure.translate
+#print axioms Nilsson.MatrixClosure.translate
+#check Nilsson.MatrixClosure.product
+#print axioms Nilsson.MatrixClosure.product
+#check Nilsson.MatrixClosure.inverse_poly
+#print axioms Nilsson.MatrixClosure.inverse_poly
+#check Nilsson.MatrixClosure.inverse
+#print axioms Nilsson.MatrixClosure.inverse
+#check Nilsson.MatrixClosure.hull_iff
+#print axioms Nilsson.MatrixClosure.hull_iff
+#check Nilsson.MatrixClosure.standard
+#print axioms Nilsson.MatrixClosure.standard
+#check Nilsson.MatrixClosure.tensor_polynomial
+#print axioms Nilsson.MatrixClosure.tensor_polynomial
+#check Nilsson.MatrixClosure.fixes_generated
+#print axioms Nilsson.MatrixClosure.fixes_generated
+#check Nilsson.MatrixClosure.fixes_closure
+#print axioms Nilsson.MatrixClosure.fixes_closure
+#check Nilsson.Kuga.spin_pairing
+#print axioms Nilsson.Kuga.spin_pairing
+#check Nilsson.Kuga.circle_two_iff
+#print axioms Nilsson.Kuga.circle_two_iff
+#check Nilsson.Kuga.ordinary_circles
+#print axioms Nilsson.Kuga.ordinary_circles
+#check Nilsson.Kuga.four_ordinary
+#print axioms Nilsson.Kuga.four_ordinary
+#check Nilsson.Kuga.test_generators
+#print axioms Nilsson.Kuga.test_generators
+#check Nilsson.Kuga.test_recognition
+#print axioms Nilsson.Kuga.test_recognition
+#check Nilsson.Cone.entry
+#print axioms Nilsson.Cone.entry
+#check Nilsson.Cone.outer
+#print axioms Nilsson.Cone.outer
+#check Nilsson.Cone.onto
+#print axioms Nilsson.Cone.onto
+#check Nilsson.Cone.scale_point
+#print axioms Nilsson.Cone.scale_point
+#check Nilsson.Cone.scale_inj
+#print axioms Nilsson.Cone.scale_inj
+#check Nilsson.Cone.scale_onto
+#print axioms Nilsson.Cone.scale_onto
+#check Nilsson.Cone.fiber
+#print axioms Nilsson.Cone.fiber
+#check Nilsson.Cone.coordinates_fst
+#print axioms Nilsson.Cone.coordinates_fst
+#check Nilsson.Cone.point_count
+#print axioms Nilsson.Cone.point_count
+#check Nilsson.Cone.sum_points
+#print axioms Nilsson.Cone.sum_points
+#check Nilsson.Cone.polar_add
+#print axioms Nilsson.Cone.polar_add
+#check Nilsson.Cone.polar_scale
+#print axioms Nilsson.Cone.polar_scale
+#check Nilsson.Cone.trivial_on_radical
+#print axioms Nilsson.Cone.trivial_on_radical
+#check Nilsson.Cone.rows
+#print axioms Nilsson.Cone.rows
+#check Nilsson.Cone.proper
+#print axioms Nilsson.Cone.proper
+#check Nilsson.Cone.difference
+#print axioms Nilsson.Cone.difference
+#check Nilsson.Cone.polar_sum
+#print axioms Nilsson.Cone.polar_sum
+#check Nilsson.Cone.correlation
+#print axioms Nilsson.Cone.correlation
+#check Nilsson.Cone.norm_identity
+#print axioms Nilsson.Cone.norm_identity
+#check Nilsson.Cone.combine_inj
+#print axioms Nilsson.Cone.combine_inj
+#check Nilsson.Cone.combine_bijective
+#print axioms Nilsson.Cone.combine_bijective
+#check Nilsson.Cone.detects_line
+#print axioms Nilsson.Cone.detects_line
+#check Nilsson.Cone.radical_dilate
+#print axioms Nilsson.Cone.radical_dilate
+#check Nilsson.Cone.averaging
+#print axioms Nilsson.Cone.averaging
+#check Nilsson.Cone.bound_real
+#print axioms Nilsson.Cone.bound_real
+#check Nilsson.Cone.power_bound
+#print axioms Nilsson.Cone.power_bound
+#check Nilsson.Cone.fourier_bound
+#print axioms Nilsson.Cone.fourier_bound
+#check Nilsson.Cone.scalar_sum
+#print axioms Nilsson.Cone.scalar_sum
+#check Nilsson.Cone.scalar_cancel
+#print axioms Nilsson.Cone.scalar_cancel
+#check Nilsson.Cone.quotient_sum
+#print axioms Nilsson.Cone.quotient_sum
+#check Nilsson.Cone.vanishing
+#print axioms Nilsson.Cone.vanishing
+#check Nilsson.Cone.strong_bound
+#print axioms Nilsson.Cone.strong_bound
+#check Nilsson.Cone.lift_frequency
+#print axioms Nilsson.Cone.lift_frequency
+#check Nilsson.Cone.cardinality
+#print axioms Nilsson.Cone.cardinality
+#check Nilsson.Cone.natural_count
+#print axioms Nilsson.Cone.natural_count
+#check Nilsson.Cone.reindex_sum
+#print axioms Nilsson.Cone.reindex_sum
+#check Nilsson.Cone.ten_count
+#print axioms Nilsson.Cone.ten_count
+#check Nilsson.Cone.coefficient_eq
+#print axioms Nilsson.Cone.coefficient_eq
+#check Nilsson.Cone.zero_frequency
+#print axioms Nilsson.Cone.zero_frequency
+#check Nilsson.Cone.quaternary_bound
+#print axioms Nilsson.Cone.quaternary_bound
+#check Nilsson.Cone.product_eq
+#print axioms Nilsson.Cone.product_eq
+#check Nilsson.Cone.factor_bound
+#print axioms Nilsson.Cone.factor_bound
+#check Nilsson.Cone.product_bound
+#print axioms Nilsson.Cone.product_bound
+#check Nilsson.Cone.zero_product
+#print axioms Nilsson.Cone.zero_product
+#check Nilsson.Cone.fixed_bound
+#print axioms Nilsson.Cone.fixed_bound
+#check Nilsson.Cone.modulus_pos
+#print axioms Nilsson.Cone.modulus_pos
+#check Nilsson.Cone.fixed_mass
+#print axioms Nilsson.Cone.fixed_mass
+#check Nilsson.Cone.mixed_bound
+#print axioms Nilsson.Cone.mixed_bound
+#check Nilsson.Cone.mixed_zero
+#print axioms Nilsson.Cone.mixed_zero
+#check Nilsson.Cone.decompose
+#print axioms Nilsson.Cone.decompose
+#check Nilsson.Cone.restrict_pair
+#print axioms Nilsson.Cone.restrict_pair
+#check Nilsson.Cone.normalized_eq
+#print axioms Nilsson.Cone.normalized_eq
+#check Nilsson.Cone.conductor_bound
+#print axioms Nilsson.Cone.conductor_bound
+#check Nilsson.Cone.normalized_zero
+#print axioms Nilsson.Cone.normalized_zero
+#check Nilsson.Cone.finite_sum
+#print axioms Nilsson.Cone.finite_sum
+#check Nilsson.Cone.packed_sum
+#print axioms Nilsson.Cone.packed_sum
+#check Nilsson.Recognition.mem_nz
+#print axioms Nilsson.Recognition.mem_nz
+#check Nilsson.Recognition.chosen
+#print axioms Nilsson.Recognition.chosen
+#check Nilsson.Recognition.minimal
+#print axioms Nilsson.Recognition.minimal
+#check Nilsson.Recognition.erase
+#print axioms Nilsson.Recognition.erase
+#check Nilsson.Recognition.pivot
+#print axioms Nilsson.Recognition.pivot
+#check Nilsson.Recognition.scalar_descent
+#print axioms Nilsson.Recognition.scalar_descent
+#check Nilsson.Recognition.fixed_stable
+#print axioms Nilsson.Recognition.fixed_stable
+#check Nilsson.Recognition.fixed_descent
+#print axioms Nilsson.Recognition.fixed_descent
+#check Nilsson.Kuga.circle_iff
+#print axioms Nilsson.Kuga.circle_iff
+#check Nilsson.Kuga.pairs_defined
+#print axioms Nilsson.Kuga.pairs_defined
+#check Nilsson.Kuga.one_conjugate
+#print axioms Nilsson.Kuga.one_conjugate
+#check Nilsson.Descent.specialize
+#print axioms Nilsson.Descent.specialize
+#check Nilsson.Descent.specialize_base
+#print axioms Nilsson.Descent.specialize_base
+#check Nilsson.Descent.pencil_descent
+#print axioms Nilsson.Descent.pencil_descent
+#check Nilsson.Descent.base_matrix
+#print axioms Nilsson.Descent.base_matrix
+#check Nilsson.Descent.extension_matrix
+#print axioms Nilsson.Descent.extension_matrix
+#check Nilsson.Descent.tested_mem
+#print axioms Nilsson.Descent.tested_mem
+#check Nilsson.Descent.spans_of_det
+#print axioms Nilsson.Descent.spans_of_det
+#check Nilsson.Descent.witnesses
+#print axioms Nilsson.Descent.witnesses
+#check Nilsson.Descent.specialize_orbit
+#print axioms Nilsson.Descent.specialize_orbit
+#check Nilsson.Descent.descend
+#print axioms Nilsson.Descent.descend
+#check Nilsson.Descent.sub_inj
+#print axioms Nilsson.Descent.sub_inj
+#check Nilsson.Descent.dim_extend
+#print axioms Nilsson.Descent.dim_extend
+#check Nilsson.Descent.meet_extend
+#print axioms Nilsson.Descent.meet_extend
+#check Nilsson.Descent.mem_orbit
+#print axioms Nilsson.Descent.mem_orbit
+#check Nilsson.Descent.orbit_self
+#print axioms Nilsson.Descent.orbit_self
+#check Nilsson.Descent.orbit_stable
+#print axioms Nilsson.Descent.orbit_stable
+#check Nilsson.Descent.mem_extended
+#print axioms Nilsson.Descent.mem_extended
+#check Nilsson.Descent.extended_self
+#print axioms Nilsson.Descent.extended_self
+#check Nilsson.Descent.extended_stable
+#print axioms Nilsson.Descent.extended_stable
+#check Nilsson.Descent.extended_le
+#print axioms Nilsson.Descent.extended_le
+#check Nilsson.Descent.extend_orbit
+#print axioms Nilsson.Descent.extend_orbit
+#check Nilsson.Descent.orbit_basis
+#print axioms Nilsson.Descent.orbit_basis
+#check Nilsson.Descent.extended_basis
+#print axioms Nilsson.Descent.extended_basis
+#check Nilsson.Descent.restrict_comp
+#print axioms Nilsson.Descent.restrict_comp
+#check Nilsson.Descent.restrict_extend
+#print axioms Nilsson.Descent.restrict_extend
+#check Nilsson.Descent.spans_iff
+#print axioms Nilsson.Descent.spans_iff
+#check Nilsson.Descent.spans_extension
+#print axioms Nilsson.Descent.spans_extension
+#check Nilsson.Descent.cyclic
+#print axioms Nilsson.Descent.cyclic
+#check Nilsson.Descent.descent
+#print axioms Nilsson.Descent.descent
+#check Nilsson.Digits.rank₂_add
+#print axioms Nilsson.Digits.rank₂_add
+#check Nilsson.Digits.projection
+#print axioms Nilsson.Digits.projection
+#check Nilsson.Digits.low_collision
+#print axioms Nilsson.Digits.low_collision
+#check Nilsson.Digits.many_orthogonal
+#print axioms Nilsson.Digits.many_orthogonal
+#check Nilsson.Digits.separated_sums
+#print axioms Nilsson.Digits.separated_sums
+#check Nilsson.Digits.diagonal_rank
+#print axioms Nilsson.Digits.diagonal_rank
+#check Nilsson.Digits.front_apply
+#print axioms Nilsson.Digits.front_apply
+#check Nilsson.Digits.cube_comm
+#print axioms Nilsson.Digits.cube_comm
+#check Nilsson.Digits.IsCube.front
+#print axioms Nilsson.Digits.IsCube.front
+#check Nilsson.Digits.bitInj
+#print axioms Nilsson.Digits.bitInj
+#check Nilsson.Digits.IsCube.symm
+#print axioms Nilsson.Digits.IsCube.symm
+#check Nilsson.Digits.row_apply
+#print axioms Nilsson.Digits.row_apply
+#check Nilsson.Digits.row_symm
+#print axioms Nilsson.Digits.row_symm
+#check Nilsson.Digits.rows_symm
+#print axioms Nilsson.Digits.rows_symm
+#check Nilsson.Digits.rows_slice
+#print axioms Nilsson.Digits.rows_slice
+#check Nilsson.Digits.rows_diagonal
+#print axioms Nilsson.Digits.rows_diagonal
+#check Nilsson.Digits.many_large
+#print axioms Nilsson.Digits.many_large
+#check Nilsson.Digits.sign_le
+#print axioms Nilsson.Digits.sign_le
+#check Nilsson.Digits.sign_front
+#print axioms Nilsson.Digits.sign_front
+#check Nilsson.Digits.sign_row
+#print axioms Nilsson.Digits.sign_row
+#check Nilsson.Digits.sign_base
+#print axioms Nilsson.Digits.sign_base
+#check Nilsson.Digits.diagonal_limit
+#print axioms Nilsson.Digits.diagonal_limit
+#check Nilsson.Digits.top_cube
+#print axioms Nilsson.Digits.top_cube
+#check Nilsson.Digits.uniform_decay
+#print axioms Nilsson.Digits.uniform_decay
+#check Nilsson.Digits.all_digits
+#print axioms Nilsson.Digits.all_digits
+#check Nilsson.Digits.all_digits_polynomial
+#print axioms Nilsson.Digits.all_digits_polynomial
+#check Nilsson.Selmer.all_prescription
+#print axioms Nilsson.Selmer.all_prescription
+#check Nilsson.Weighted.all_controls
+#print axioms Nilsson.Weighted.all_controls
+#check Nilsson.Hessian.direct_relative
+#print axioms Nilsson.Hessian.direct_relative
+#check Nilsson.Hessian.direct_sites
+#print axioms Nilsson.Hessian.direct_sites
+#check Nilsson.Hessian.direct_bits
+#print axioms Nilsson.Hessian.direct_bits
+#check Nilsson.Hessian.direct_density
+#print axioms Nilsson.Hessian.direct_density
+#check Nilsson.Hessian.direct_counts
+#print axioms Nilsson.Hessian.direct_counts
+#check Nilsson.Hessian.direct_height
+#print axioms Nilsson.Hessian.direct_height
+#check Nilsson.Hessian.direct_group_transfer
+#print axioms Nilsson.Hessian.direct_group_transfer
+#check Nilsson.Hessian.direct_groups
+#print axioms Nilsson.Hessian.direct_groups
+#check Nilsson.Symplectic.direct_exact_transfer
+#print axioms Nilsson.Symplectic.direct_exact_transfer
+#check Nilsson.Symplectic.direct_exact
+#print axioms Nilsson.Symplectic.direct_exact
+#check Nilsson.Digits.fourier_discrepancy
+#print axioms Nilsson.Digits.fourier_discrepancy
+#check Nilsson.Digits.fiber_discrepancy
+#print axioms Nilsson.Digits.fiber_discrepancy
+#check Nilsson.ShaBase.eigen_ctbits
+#print axioms Nilsson.ShaBase.eigen_ctbits
+#check Nilsson.ShaBase.Pencil.scalar_row
+#print axioms Nilsson.ShaBase.Pencil.scalar_row
+#check Nilsson.ShaBase.Pencil.scalar_coord
+#print axioms Nilsson.ShaBase.Pencil.scalar_coord
+#check Nilsson.ShaBase.Pencil.row_embedded
+#print axioms Nilsson.ShaBase.Pencil.row_embedded
+#check Nilsson.ShaBase.Pencil.coord_ne
+#print axioms Nilsson.ShaBase.Pencil.coord_ne
+#check Nilsson.ShaBase.Pencil.evaluate
+#print axioms Nilsson.ShaBase.Pencil.evaluate
+#check Nilsson.ShaBase.Pencil.evaluate_first
+#print axioms Nilsson.ShaBase.Pencil.evaluate_first
+#check Nilsson.ShaBase.Pencil.square_eigen
+#print axioms Nilsson.ShaBase.Pencil.square_eigen
+#check Nilsson.ShaBase.Pencil.root_lift
+#print axioms Nilsson.ShaBase.Pencil.root_lift
+#check Nilsson.ShaBase.Pencil.square_lift
+#print axioms Nilsson.ShaBase.Pencil.square_lift
+#check Nilsson.ShaBase.Pencil.square_residue
+#print axioms Nilsson.ShaBase.Pencil.square_residue
+#check Nilsson.ShaBase.Pencil.Model.generic_vector
+#print axioms Nilsson.ShaBase.Pencil.Model.generic_vector
+#check Nilsson.ShaBase.Pencil.Model.generic_quad
+#print axioms Nilsson.ShaBase.Pencil.Model.generic_quad
+#check Nilsson.ShaBase.Pencil.Model.generic_test
+#print axioms Nilsson.ShaBase.Pencil.Model.generic_test
+#check Nilsson.ShaBase.Pencil.Model.evaleigen
+#print axioms Nilsson.ShaBase.Pencil.Model.evaleigen
+#check Nilsson.ShaBase.Pencil.Model.polynomial
+#print axioms Nilsson.ShaBase.Pencil.Model.polynomial
+#check Nilsson.ShaBase.Pencil.Model.embedding
+#print axioms Nilsson.ShaBase.Pencil.Model.embedding
+#check Nilsson.ShaBase.Pencil.Model.adjoint_field
+#print axioms Nilsson.ShaBase.Pencil.Model.adjoint_field
+#check Nilsson.ShaBase.Pencil.Model.adjoint
+#print axioms Nilsson.ShaBase.Pencil.Model.adjoint
+#check Nilsson.ShaBase.Pencil.power_act
+#print axioms Nilsson.ShaBase.Pencil.power_act
+#check Nilsson.ShaBase.Pencil.poly_act
+#print axioms Nilsson.ShaBase.Pencil.poly_act
+#check Nilsson.ShaBase.Pencil.poly_adjoint
+#print axioms Nilsson.ShaBase.Pencil.poly_adjoint
+#check Nilsson.ShaBase.Pencil.poly_map
+#print axioms Nilsson.ShaBase.Pencil.poly_map
+#check Nilsson.ShaBase.Pencil.projection
+#print axioms Nilsson.ShaBase.Pencil.projection
+#check Nilsson.ShaBase.Pencil.map_derivative
+#print axioms Nilsson.ShaBase.Pencil.map_derivative
+#check Nilsson.ShaBase.Pencil.map_action
+#print axioms Nilsson.ShaBase.Pencil.map_action
+#check Nilsson.ShaBase.Pencil.map_quad
+#print axioms Nilsson.ShaBase.Pencil.map_quad
+#check Nilsson.ShaBase.Pencil.lift_vector
+#print axioms Nilsson.ShaBase.Pencil.lift_vector
+#check Nilsson.ShaBase.Pencil.value_ne
+#print axioms Nilsson.ShaBase.Pencil.value_ne
+#check Nilsson.ShaBase.Pencil.transfer_value
+#print axioms Nilsson.ShaBase.Pencil.transfer_value
+#check Nilsson.ShaBase.Pencil.vector_of_root
+#print axioms Nilsson.ShaBase.Pencil.vector_of_root
+#check Nilsson.ShaBase.Pencil.simple_of_separable
+#print axioms Nilsson.ShaBase.Pencil.simple_of_separable
+#check Nilsson.ShaBase.Pencil.Model.integral_root
+#print axioms Nilsson.ShaBase.Pencil.Model.integral_root
+#check Nilsson.ShaBase.Pencil.Model.one_root
+#print axioms Nilsson.ShaBase.Pencil.Model.one_root
+#check Nilsson.ShaBase.Pencil.coord_mul
+#print axioms Nilsson.ShaBase.Pencil.coord_mul
+#check Nilsson.ShaBase.Pencil.coord_smul
+#print axioms Nilsson.ShaBase.Pencil.coord_smul
+#check Nilsson.ShaBase.Pencil.supported
+#print axioms Nilsson.ShaBase.Pencil.supported
+#check Nilsson.ShaBase.Pencil.row
+#print axioms Nilsson.ShaBase.Pencil.row
+#check Nilsson.ShaBase.Pencil.row_eigen
+#print axioms Nilsson.ShaBase.Pencil.row_eigen
+#check Nilsson.ShaBase.Pencil.line
+#print axioms Nilsson.ShaBase.Pencil.line
+#check Nilsson.ShaBase.Pencil.nonisotropic
+#print axioms Nilsson.ShaBase.Pencil.nonisotropic
+#check Nilsson.ShaBase.Pencil.Model.readout
+#print axioms Nilsson.ShaBase.Pencil.Model.readout
+#check Nilsson.FourMain.Adjoint.projection
+#print axioms Nilsson.FourMain.Adjoint.projection
+#check Nilsson.FourMain.Adjoint.split
+#print axioms Nilsson.FourMain.Adjoint.split
+#check Nilsson.FourMain.Balanced.cm
+#print axioms Nilsson.FourMain.Balanced.cm
+#check Nilsson.FourMain.Balanced.companions
+#print axioms Nilsson.FourMain.Balanced.companions
+#check Nilsson.FourMain.CM.Test.compare
+#print axioms Nilsson.FourMain.CM.Test.compare
+#check Nilsson.FourMain.CM.Test.four
+#print axioms Nilsson.FourMain.CM.Test.four
+#check Nilsson.FourMain.CM.Test.of_galois
+#print axioms Nilsson.FourMain.CM.Test.of_galois
+#check Nilsson.FourMain.CM.Test.three
+#print axioms Nilsson.FourMain.CM.Test.three
+#check Nilsson.FourMain.CM.Test.two
+#print axioms Nilsson.FourMain.CM.Test.two
+#check Nilsson.FourMain.CM.normalize
+#print axioms Nilsson.FourMain.CM.normalize
+#check Nilsson.FourMain.CMType.invariant
+#print axioms Nilsson.FourMain.CMType.invariant
+#check Nilsson.FourMain.CMType.positive
+#print axioms Nilsson.FourMain.CMType.positive
+#check Nilsson.FourMain.CMType.square
+#print axioms Nilsson.FourMain.CMType.square
+#check Nilsson.FourMain.CMType.term_pos
+#print axioms Nilsson.FourMain.CMType.term_pos
+#check Nilsson.FourMain.Clifford.onto
+#print axioms Nilsson.FourMain.Clifford.onto
+#check Nilsson.FourMain.Clifford.quartic
+#print axioms Nilsson.FourMain.Clifford.quartic
+#check Nilsson.FourMain.Column.Build.agree
+#print axioms Nilsson.FourMain.Column.Build.agree
+#check Nilsson.FourMain.Column.Build.prefix_fix
+#print axioms Nilsson.FourMain.Column.Build.prefix_fix
+#check Nilsson.FourMain.Column.Padded.det
+#print axioms Nilsson.FourMain.Column.Padded.det
+#check Nilsson.FourMain.Column.Pair.dual
+#print axioms Nilsson.FourMain.Column.Pair.dual
+#check Nilsson.FourMain.Column.Simple.schur
+#print axioms Nilsson.FourMain.Column.Simple.schur
+#check Nilsson.FourMain.Column.Spin.action
+#print axioms Nilsson.FourMain.Column.Spin.action
+#check Nilsson.FourMain.Column.Spin.fourth
+#print axioms Nilsson.FourMain.Column.Spin.fourth
+#check Nilsson.FourMain.Column.SplitTest.det
+#print axioms Nilsson.FourMain.Column.SplitTest.det
+#check Nilsson.FourMain.Column.Step.scalar
+#print axioms Nilsson.FourMain.Column.Step.scalar
+#check Nilsson.FourMain.Column.Version.scalar
+#print axioms Nilsson.FourMain.Column.Version.scalar
+#check Nilsson.FourMain.Column.Volume.det
+#print axioms Nilsson.FourMain.Column.Volume.det
+#check Nilsson.FourMain.Column.Wedge.built
+#print axioms Nilsson.FourMain.Column.Wedge.built
+#check Nilsson.FourMain.Column.Wedge.det
+#print axioms Nilsson.FourMain.Column.Wedge.det
+#check Nilsson.FourMain.Column.Wedge.root
+#print axioms Nilsson.FourMain.Column.Wedge.root
+#check Nilsson.FourMain.Column.Wedge.scalar
+#print axioms Nilsson.FourMain.Column.Wedge.scalar
+#check Nilsson.FourMain.Column.balance
+#print axioms Nilsson.FourMain.Column.balance
+#check Nilsson.FourMain.Column.bounded_volume
+#print axioms Nilsson.FourMain.Column.bounded_volume
+#check Nilsson.FourMain.Column.quartic
+#print axioms Nilsson.FourMain.Column.quartic
+#check Nilsson.FourMain.Column.scalar_det
+#print axioms Nilsson.FourMain.Column.scalar_det
+#check Nilsson.FourMain.Column.signature
+#print axioms Nilsson.FourMain.Column.signature
+#check Nilsson.FourMain.Column.wedge_weight
+#print axioms Nilsson.FourMain.Column.wedge_weight
+#check Nilsson.FourMain.Constraints.invariant
+#print axioms Nilsson.FourMain.Constraints.invariant
+#check Nilsson.FourMain.Ideal.Center.matching
+#print axioms Nilsson.FourMain.Ideal.Center.matching
+#check Nilsson.FourMain.Ideal.Diagram.inner
+#print axioms Nilsson.FourMain.Ideal.Diagram.inner
+#check Nilsson.FourMain.Ideal.Occurs.intertwine
+#print axioms Nilsson.FourMain.Ideal.Occurs.intertwine
+#check Nilsson.FourMain.Ideal.Occurs.scalar
+#print axioms Nilsson.FourMain.Ideal.Occurs.scalar
+#check Nilsson.FourMain.Ideal.Occurs.special
+#print axioms Nilsson.FourMain.Ideal.Occurs.special
+#check Nilsson.FourMain.Ideal.normal
+#print axioms Nilsson.FourMain.Ideal.normal
+#check Nilsson.FourMain.Ideal.triality
+#print axioms Nilsson.FourMain.Ideal.triality
+#check Nilsson.FourMain.Metric.positive
+#print axioms Nilsson.FourMain.Metric.positive
+#check Nilsson.FourMain.Metric.solves
+#print axioms Nilsson.FourMain.Metric.solves
+#check Nilsson.FourMain.Original.detect
+#print axioms Nilsson.FourMain.Original.detect
+#check Nilsson.FourMain.Original.restrict
+#print axioms Nilsson.FourMain.Original.restrict
+#check Nilsson.FourMain.Polarized.Places.companion_trace
+#print axioms Nilsson.FourMain.Polarized.Places.companion_trace
+#check Nilsson.FourMain.Polarized.Places.pairs
+#print axioms Nilsson.FourMain.Polarized.Places.pairs
+#check Nilsson.FourMain.Polarized.anisotropic
+#print axioms Nilsson.FourMain.Polarized.anisotropic
+#check Nilsson.FourMain.Polarized.companion
+#print axioms Nilsson.FourMain.Polarized.companion
+#check Nilsson.FourMain.Polarized.diagonal
+#print axioms Nilsson.FourMain.Polarized.diagonal
+#check Nilsson.FourMain.Polarized.diagonal_formula
+#print axioms Nilsson.FourMain.Polarized.diagonal_formula
+#check Nilsson.FourMain.Polarized.nondegenerate
+#print axioms Nilsson.FourMain.Polarized.nondegenerate
+#check Nilsson.FourMain.Polarized.remove
+#print axioms Nilsson.FourMain.Polarized.remove
+#check Nilsson.FourMain.Polarized.smul_right
+#print axioms Nilsson.FourMain.Polarized.smul_right
+#check Nilsson.FourMain.Polarized.split
+#print axioms Nilsson.FourMain.Polarized.split
+#check Nilsson.FourMain.Polarized.symmetry
+#print axioms Nilsson.FourMain.Polarized.symmetry
+#check Nilsson.FourMain.Polarized.unique
+#print axioms Nilsson.FourMain.Polarized.unique
+#check Nilsson.FourMain.Presented.adjust
+#print axioms Nilsson.FourMain.Presented.adjust
+#check Nilsson.FourMain.RationalForm.transfer
+#print axioms Nilsson.FourMain.RationalForm.transfer
+#check Nilsson.FourMain.Reduction.adjoint
+#print axioms Nilsson.FourMain.Reduction.adjoint
+#check Nilsson.FourMain.Reduction.centers
+#print axioms Nilsson.FourMain.Reduction.centers
+#check Nilsson.FourMain.Reduction.of_local
+#print axioms Nilsson.FourMain.Reduction.of_local
+#check Nilsson.FourMain.Reduction.restrict
+#print axioms Nilsson.FourMain.Reduction.restrict
+#check Nilsson.FourMain.Reduction.stabilize
+#print axioms Nilsson.FourMain.Reduction.stabilize
+#check Nilsson.FourMain.Spectrum.one_active
+#print axioms Nilsson.FourMain.Spectrum.one_active
+#check Nilsson.FourMain.Spectrum.step
+#print axioms Nilsson.FourMain.Spectrum.step
+#check Nilsson.FourMain.TypeA.balanced
+#print axioms Nilsson.FourMain.TypeA.balanced
+#check Nilsson.FourMain.TypeA.interior
+#print axioms Nilsson.FourMain.TypeA.interior
+#check Nilsson.FourMain.TypeA.spectrum
+#print axioms Nilsson.FourMain.TypeA.spectrum
+#check Nilsson.FourMain.TypeA.spread
+#print axioms Nilsson.FourMain.TypeA.spread
+#check Nilsson.FourMain.Weights.subproduct
+#print axioms Nilsson.FourMain.Weights.subproduct
+#check Nilsson.FourMain.all_powers
+#print axioms Nilsson.FourMain.all_powers
+#check Nilsson.FourMain.approximate
+#print axioms Nilsson.FourMain.approximate
+#check Nilsson.FourMain.choose_signs
+#print axioms Nilsson.FourMain.choose_signs
+#check Nilsson.FourMain.compare
+#print axioms Nilsson.FourMain.compare
+#check Nilsson.FourMain.continuous_form
+#print axioms Nilsson.FourMain.continuous_form
+#check Nilsson.FourMain.derived_map
+#print axioms Nilsson.FourMain.derived_map
+#check Nilsson.FourMain.diagonal
+#print axioms Nilsson.FourMain.diagonal
+#check Nilsson.FourMain.finite_inputs
+#print axioms Nilsson.FourMain.finite_inputs
+#check Nilsson.FourMain.galois
+#print axioms Nilsson.FourMain.galois
+#check Nilsson.FourMain.galois_fixed
+#print axioms Nilsson.FourMain.galois_fixed
+#check Nilsson.FourMain.independent
+#print axioms Nilsson.FourMain.independent
+#check Nilsson.FourMain.inverse_on_range
+#print axioms Nilsson.FourMain.inverse_on_range
+#check Nilsson.FourMain.isometry_det
+#print axioms Nilsson.FourMain.isometry_det
+#check Nilsson.FourMain.main
+#print axioms Nilsson.FourMain.main
+#check Nilsson.FourMain.profile
+#print axioms Nilsson.FourMain.profile
+#check Nilsson.FourMain.rational_polarization
+#print axioms Nilsson.FourMain.rational_polarization
+#check Nilsson.FourMain.rationalize
+#print axioms Nilsson.FourMain.rationalize
+#check Nilsson.FourMain.shifted_square
+#print axioms Nilsson.FourMain.shifted_square
+#check Nilsson.FourMain.signs_iff
+#print axioms Nilsson.FourMain.signs_iff
+#check Nilsson.FourMain.vector_omitted
+#print axioms Nilsson.FourMain.vector_omitted
+#check Nilsson.Recognition.mat_one
+#print axioms Nilsson.Recognition.mat_one
+#check Nilsson.Recognition.mat_mul
+#print axioms Nilsson.Recognition.mat_mul
+#check Nilsson.Recognition.mat_of_inverse
+#print axioms Nilsson.Recognition.mat_of_inverse
+#check Nilsson.Recognition.representation_apply
+#print axioms Nilsson.Recognition.representation_apply
+#check Nilsson.Recognition.poly_entry
+#print axioms Nilsson.Recognition.poly_entry
+#check Nilsson.Recognition.poly_coord
+#print axioms Nilsson.Recognition.poly_coord
+#check Nilsson.Recognition.poly_power
+#print axioms Nilsson.Recognition.poly_power
+#check Nilsson.Recognition.doubled_matrix
+#print axioms Nilsson.Recognition.doubled_matrix
+#check Nilsson.Recognition.pair_matrix
+#print axioms Nilsson.Recognition.pair_matrix
+#check Nilsson.Recognition.four_matrix
+#print axioms Nilsson.Recognition.four_matrix
+#check Nilsson.Recognition.invariant_iff
+#print axioms Nilsson.Recognition.invariant_iff
+#check Nilsson.Recognition.pair_iff
+#print axioms Nilsson.Recognition.pair_iff
+#check Nilsson.Recognition.four_iff
+#print axioms Nilsson.Recognition.four_iff
+#check Nilsson.Kuga.defined_fixed
+#print axioms Nilsson.Kuga.defined_fixed
+#check Nilsson.Kuga.rational_stabilizer
+#print axioms Nilsson.Kuga.rational_stabilizer
+#check Nilsson.Kuga.geometric_fix
+#print axioms Nilsson.Kuga.geometric_fix
+#check Nilsson.Kuga.generate
+#print axioms Nilsson.Kuga.generate
+#check Nilsson.Kuga.generate_iff
+#print axioms Nilsson.Kuga.generate_iff
+#check Nilsson.Kuga.rational_source
+#print axioms Nilsson.Kuga.rational_source
+#check Nilsson.Kuga.collection_fixed
+#print axioms Nilsson.Kuga.collection_fixed
+#check Nilsson.Kuga.one
+#print axioms Nilsson.Kuga.one
+#check Nilsson.Selmer.cyclic_powers
+#print axioms Nilsson.Selmer.cyclic_powers
+#check Nilsson.Selmer.ordered_model
+#print axioms Nilsson.Selmer.ordered_model
+#check Nilsson.Selmer.model_exists
+#print axioms Nilsson.Selmer.model_exists
+#check Nilsson.Selmer.finite_of_doubling
+#print axioms Nilsson.Selmer.finite_of_doubling
+#check Nilsson.Selmer.point_conclusion
+#print axioms Nilsson.Selmer.point_conclusion
+#check Nilsson.Selmer.observe
+#print axioms Nilsson.Selmer.observe
+#check Nilsson.Selmer.common_power
+#print axioms Nilsson.Selmer.common_power
+#check Nilsson.Selmer.killed_zmod
+#print axioms Nilsson.Selmer.killed_zmod
+#check Nilsson.Selmer.killed_product
+#print axioms Nilsson.Selmer.killed_product
+#check Nilsson.Selmer.Model.card
+#print axioms Nilsson.Selmer.Model.card
+#check Nilsson.Selmer.plan_exists
+#print axioms Nilsson.Selmer.plan_exists
+#check Nilsson.Hessian.group_transfer
+#print axioms Nilsson.Hessian.group_transfer
+#check Nilsson.Hessian.four_groups
+#print axioms Nilsson.Hessian.four_groups
+#check Nilsson.Hessian.all_groups
+#print axioms Nilsson.Hessian.all_groups
+#check Nilsson.Lengths.mult_sum
+#print axioms Nilsson.Lengths.mult_sum
+#check Nilsson.Lengths.mult_combined
+#print axioms Nilsson.Lengths.mult_combined
+#check Nilsson.Lengths.mult_length
+#print axioms Nilsson.Lengths.mult_length
+#check Nilsson.Lengths.mult_upper
+#print axioms Nilsson.Lengths.mult_upper
+#check Nilsson.Lengths.paired_shape
+#print axioms Nilsson.Lengths.paired_shape
+#check Nilsson.Lengths.level_killed
+#print axioms Nilsson.Lengths.level_killed
+#check Nilsson.Lengths.level_primary
+#print axioms Nilsson.Lengths.level_primary
+#check Nilsson.Lengths.enlarge
+#print axioms Nilsson.Lengths.enlarge
+#check Nilsson.Lengths.tor_level
+#print axioms Nilsson.Lengths.tor_level
+#check Nilsson.Lengths.lower
+#print axioms Nilsson.Lengths.lower
+#check Nilsson.Lengths.Family.divide
+#print axioms Nilsson.Lengths.Family.divide
+#check Nilsson.Lengths.Family.level_lift
+#print axioms Nilsson.Lengths.Family.level_lift
+#check Nilsson.Lengths.Family.kernel_card
+#print axioms Nilsson.Lengths.Family.kernel_card
+#check Nilsson.Lengths.product_killed
+#print axioms Nilsson.Lengths.product_killed
+#check Nilsson.Lengths.size_one
+#print axioms Nilsson.Lengths.size_one
+#check Nilsson.Lengths.shape_invariants
+#print axioms Nilsson.Lengths.shape_invariants
+#check Nilsson.Lengths.shape_necessary
+#print axioms Nilsson.Lengths.shape_necessary
+#check Nilsson.Lengths.finite_support
+#print axioms Nilsson.Lengths.finite_support
+#check Nilsson.Lengths.support_iff
+#print axioms Nilsson.Lengths.support_iff
+#check Nilsson.Lengths.Family.proj_onto
+#print axioms Nilsson.Lengths.Family.proj_onto
+#check Nilsson.Lengths.finite_fiber
+#print axioms Nilsson.Lengths.finite_fiber
+#check Nilsson.Lengths.Family.level_count
+#print axioms Nilsson.Lengths.Family.level_count
+#check Nilsson.Lengths.Family.finite
+#print axioms Nilsson.Lengths.Family.finite
+#check Nilsson.Lengths.tor_full
+#print axioms Nilsson.Lengths.tor_full
+#check Nilsson.Lengths.Family.level_shape
+#print axioms Nilsson.Lengths.Family.level_shape
+#check Nilsson.Lengths.circle_primary
+#print axioms Nilsson.Lengths.circle_primary
+#check Nilsson.Lengths.circle_half
+#print axioms Nilsson.Lengths.circle_half
+#check Nilsson.Lengths.circle_card
+#print axioms Nilsson.Lengths.circle_card
+#check Nilsson.Lengths.points_card
+#print axioms Nilsson.Lengths.points_card
+#check Nilsson.Lengths.points_primary
+#print axioms Nilsson.Lengths.points_primary
+#check Nilsson.Lengths.Primary.prod
+#print axioms Nilsson.Lengths.Primary.prod
+#check Nilsson.Lengths.occurs_iff
+#print axioms Nilsson.Lengths.occurs_iff
+#check Nilsson.Lengths.necessary
+#print axioms Nilsson.Lengths.necessary
+#check Nilsson.Lengths.support
+#print axioms Nilsson.Lengths.support
+#check Nilsson.Lengths.minimal
+#print axioms Nilsson.Lengths.minimal
+#check Nilsson.Lengths.Last.card
+#print axioms Nilsson.Lengths.Last.card
+#check Nilsson.Lengths.tor_saturate
+#print axioms Nilsson.Lengths.tor_saturate
+#check Nilsson.Lengths.bounded_of_stable
+#print axioms Nilsson.Lengths.bounded_of_stable
+#check Nilsson.Lengths.even_jump
+#print axioms Nilsson.Lengths.even_jump
+#check Nilsson.Lengths.last_invariant
+#print axioms Nilsson.Lengths.last_invariant
+#check Nilsson.Selmer.Data.tail_on_survivors
+#print axioms Nilsson.Selmer.Data.tail_on_survivors
+#check Nilsson.Selmer.Data.tail_triangular_lift
+#print axioms Nilsson.Selmer.Data.tail_triangular_lift
+#check Nilsson.Selmer.Data.tail_detects
+#print axioms Nilsson.Selmer.Data.tail_detects
+#check Nilsson.Selmer.Data.tail_support
+#print axioms Nilsson.Selmer.Data.tail_support
+#check Nilsson.Selmer.Data.tail_gen_top
+#print axioms Nilsson.Selmer.Data.tail_gen_top
+#check Nilsson.Selmer.Data.tail_gen_killed
+#print axioms Nilsson.Selmer.Data.tail_gen_killed
+#check Nilsson.Selmer.Data.tail_combine_nat
+#print axioms Nilsson.Selmer.Data.tail_combine_nat
+#check Nilsson.Selmer.Data.tail_generate
+#print axioms Nilsson.Selmer.Data.tail_generate
+#check Nilsson.Selmer.Data.tail_kernel_two
+#print axioms Nilsson.Selmer.Data.tail_kernel_two
+#check Nilsson.Selmer.Data.tail_independent_generators
+#print axioms Nilsson.Selmer.Data.tail_independent_generators
+#check Nilsson.Selmer.Data.tail_level
+#print axioms Nilsson.Selmer.Data.tail_level
+#check Nilsson.Lengths.kernel_size
+#print axioms Nilsson.Lengths.kernel_size
+#check Nilsson.Lengths.prescribed
+#print axioms Nilsson.Lengths.prescribed
+#check Nilsson.ShaBase.trace_proportion
+#print axioms Nilsson.ShaBase.trace_proportion
+#check Nilsson.ShaBase.orbit_coverage
+#print axioms Nilsson.ShaBase.orbit_coverage
+#check Nilsson.ShaBase.orbit_twists
+#print axioms Nilsson.ShaBase.orbit_twists
+#check Nilsson.ShaBase.response_eq
+#print axioms Nilsson.ShaBase.response_eq
+#check Nilsson.ShaBase.response_law
+#print axioms Nilsson.ShaBase.response_law
+#check Nilsson.ShaBase.trace_cover
+#print axioms Nilsson.ShaBase.trace_cover
+#check Nilsson.ShaBase.shortMass_pos
+#print axioms Nilsson.ShaBase.shortMass_pos
+#check Nilsson.ShaBase.orbit_sum
+#print axioms Nilsson.ShaBase.orbit_sum
+#check Nilsson.ShaBase.many_places
+#print axioms Nilsson.ShaBase.many_places
+#check Nilsson.ShaBase.allowable_error
+#print axioms Nilsson.ShaBase.allowable_error
+#check Nilsson.ShaBase.TraceOrbit.move_gram
+#print axioms Nilsson.ShaBase.TraceOrbit.move_gram
+#check Nilsson.ShaBase.TraceOrbit.move_test
+#print axioms Nilsson.ShaBase.TraceOrbit.move_test
+#check Nilsson.ShaBase.TraceOrbit.dim
+#print axioms Nilsson.ShaBase.TraceOrbit.dim
+#check Nilsson.ShaBase.TraceOrbit.gram_properties
+#print axioms Nilsson.ShaBase.TraceOrbit.gram_properties
+#check Nilsson.ShaBase.TraceOrbit.read
+#print axioms Nilsson.ShaBase.TraceOrbit.read
+#check Nilsson.ShaBase.orbit_transfer
+#print axioms Nilsson.ShaBase.orbit_transfer
+#check Nilsson.ShaBase.orbit_proportion
+#print axioms Nilsson.ShaBase.orbit_proportion
+#check Nilsson.Symplectic.cyclic_nat
+#print axioms Nilsson.Symplectic.cyclic_nat
+#check Nilsson.Symplectic.cyclic_one
+#print axioms Nilsson.Symplectic.cyclic_one
+#check Nilsson.Symplectic.cyclic_val
+#print axioms Nilsson.Symplectic.cyclic_val
+#check Nilsson.Symplectic.cyclic_injective
+#print axioms Nilsson.Symplectic.cyclic_injective
+#check Nilsson.Symplectic.hom_val
+#print axioms Nilsson.Symplectic.hom_val
+#check Nilsson.Symplectic.hom_ext
+#print axioms Nilsson.Symplectic.hom_ext
+#check Nilsson.Symplectic.std
+#print axioms Nilsson.Symplectic.std
+#check Nilsson.Symplectic.dot_single
+#print axioms Nilsson.Symplectic.dot_single
+#check Nilsson.Symplectic.dot_injective
+#print axioms Nilsson.Symplectic.dot_injective
+#check Nilsson.Symplectic.dot_surjective
+#print axioms Nilsson.Symplectic.dot_surjective
+#check Nilsson.Symplectic.pull_apply
+#print axioms Nilsson.Symplectic.pull_apply
+#check Nilsson.Symplectic.pull_injective
+#print axioms Nilsson.Symplectic.pull_injective
+#check Nilsson.Symplectic.pull_surjective
+#print axioms Nilsson.Symplectic.pull_surjective
+#check Nilsson.Symplectic.dual_exists
+#print axioms Nilsson.Symplectic.dual_exists
+#check Nilsson.Symplectic.Perfect.skew
+#print axioms Nilsson.Symplectic.Perfect.skew
+#check Nilsson.Symplectic.Perfect.rebase
+#print axioms Nilsson.Symplectic.Perfect.rebase
+#check Nilsson.Symplectic.Perfect.factor
+#print axioms Nilsson.Symplectic.Perfect.factor
+#check Nilsson.Symplectic.SelfDual.alternating
+#print axioms Nilsson.Symplectic.SelfDual.alternating
+#check Nilsson.Symplectic.SelfDual.alt_apply
+#print axioms Nilsson.Symplectic.SelfDual.alt_apply
+#check Nilsson.Symplectic.SelfDual.symplectic
+#print axioms Nilsson.Symplectic.SelfDual.symplectic
+#check Nilsson.Symplectic.double_perfect
+#print axioms Nilsson.Symplectic.double_perfect
+#check Nilsson.Symplectic.Split.project
+#print axioms Nilsson.Symplectic.Split.project
+#check Nilsson.Symplectic.Split.project_val
+#print axioms Nilsson.Symplectic.Split.project_val
+#check Nilsson.Symplectic.Split.project_fix
+#print axioms Nilsson.Symplectic.Split.project_fix
+#check Nilsson.Symplectic.Split.equiv
+#print axioms Nilsson.Symplectic.Split.equiv
+#check Nilsson.Symplectic.Split.lt
+#print axioms Nilsson.Symplectic.Split.lt
+#check Nilsson.Symplectic.Split.perfect
+#print axioms Nilsson.Symplectic.Split.perfect
+#check Nilsson.Symplectic.split_plane
+#print axioms Nilsson.Symplectic.split_plane
+#check Nilsson.Symplectic.extract
+#print axioms Nilsson.Symplectic.extract
+#check Nilsson.Symplectic.decompose
+#print axioms Nilsson.Symplectic.decompose
+#check Nilsson.Symplectic.Perfect.isDouble
+#print axioms Nilsson.Symplectic.Perfect.isDouble
+#check Nilsson.Symplectic.IsDouble.killed
+#print axioms Nilsson.Symplectic.IsDouble.killed
+#check Nilsson.Symplectic.classify
+#print axioms Nilsson.Symplectic.classify
+#check Nilsson.Symplectic.rational_torsion
+#print axioms Nilsson.Symplectic.rational_torsion
+#check Nilsson.Symplectic.Perfect.change
+#print axioms Nilsson.Symplectic.Perfect.change
+#check Nilsson.Symplectic.rational_classification
+#print axioms Nilsson.Symplectic.rational_classification
+#check Nilsson.Symplectic.exact_width
+#print axioms Nilsson.Symplectic.exact_width
+#check Nilsson.Symplectic.goal_eq
+#print axioms Nilsson.Symplectic.goal_eq
+#check Nilsson.Symplectic.exact_transfer
+#print axioms Nilsson.Symplectic.exact_transfer
+#check Nilsson.Symplectic.exact_four
+#print axioms Nilsson.Symplectic.exact_four
+#check Nilsson.Symplectic.exact_all
+#print axioms Nilsson.Symplectic.exact_all
+#check Nilsson.Recognition.coeff_component
+#print axioms Nilsson.Recognition.coeff_component
+#check Nilsson.Recognition.eval_component
+#print axioms Nilsson.Recognition.eval_component
+#check Nilsson.Recognition.scalar_test
+#print axioms Nilsson.Recognition.scalar_test
+#check Nilsson.Recognition.form_eval
+#print axioms Nilsson.Recognition.form_eval
+#check Nilsson.Recognition.some_bound
+#print axioms Nilsson.Recognition.some_bound
+#check Nilsson.Recognition.change_rows
+#print axioms Nilsson.Recognition.change_rows
+#check Nilsson.Recognition.row_zero
+#print axioms Nilsson.Recognition.row_zero
+#check Nilsson.Recognition.square_tmul
+#print axioms Nilsson.Recognition.square_tmul
+#check Nilsson.Recognition.middle
+#print axioms Nilsson.Recognition.middle
+#check Nilsson.Recognition.difference
+#print axioms Nilsson.Recognition.difference
+#check Nilsson.Recognition.reduce_bound
+#print axioms Nilsson.Recognition.reduce_bound
+#check Nilsson.Recognition.reduced
+#print axioms Nilsson.Recognition.reduced
+#check Nilsson.Recognition.base_map
+#print axioms Nilsson.Recognition.base_map
+#check Nilsson.Recognition.displacement_map
+#print axioms Nilsson.Recognition.displacement_map
+#check Nilsson.Recognition.scalar_row_map
+#print axioms Nilsson.Recognition.scalar_row_map
+#check Nilsson.Recognition.independent
+#print axioms Nilsson.Recognition.independent
+#check Nilsson.Recognition.power_apply
+#print axioms Nilsson.Recognition.power_apply
+#check Nilsson.Recognition.power_map
+#print axioms Nilsson.Recognition.power_map
+#check Nilsson.Recognition.power_alg
+#print axioms Nilsson.Recognition.power_alg
+#check Nilsson.Recognition.power_one
+#print axioms Nilsson.Recognition.power_one
+#check Nilsson.Recognition.power_mul
+#print axioms Nilsson.Recognition.power_mul
+#check Nilsson.Recognition.fix_iff
+#print axioms Nilsson.Recognition.fix_iff
+#check Nilsson.Recognition.fix_base
+#print axioms Nilsson.Recognition.fix_base
+#check Nilsson.Recognition.Fix.extend
+#print axioms Nilsson.Recognition.Fix.extend
+#check Nilsson.Recognition.Fix.mul
+#print axioms Nilsson.Recognition.Fix.mul
+#check Nilsson.Recognition.Fix.inverse
+#print axioms Nilsson.Recognition.Fix.inverse
+#check Nilsson.Recognition.defect_map
+#print axioms Nilsson.Recognition.defect_map
+#check Nilsson.Recognition.satisfies
+#print axioms Nilsson.Recognition.satisfies
+#check Nilsson.Recognition.universal_fix
+#print axioms Nilsson.Recognition.universal_fix
+#check Nilsson.Recognition.generic_assignment
+#print axioms Nilsson.Recognition.generic_assignment
+#check Nilsson.Recognition.congruence
+#print axioms Nilsson.Recognition.congruence
+#check Nilsson.Recognition.inverse_exists
+#print axioms Nilsson.Recognition.inverse_exists
+#check Nilsson.Recognition.specialize
+#print axioms Nilsson.Recognition.specialize
+#check Nilsson.Recognition.point_nil
+#print axioms Nilsson.Recognition.point_nil
+#check Nilsson.Recognition.ratio
+#print axioms Nilsson.Recognition.ratio
+#check Nilsson.Recognition.displacement_independent
+#print axioms Nilsson.Recognition.displacement_independent
+#check Nilsson.Recognition.equations_exact
+#print axioms Nilsson.Recognition.equations_exact
+#check Nilsson.Recognition.geometric
+#print axioms Nilsson.Recognition.geometric
+#check Nilsson.Recognition.fiber_card
+#print axioms Nilsson.Recognition.fiber_card
+#check Nilsson.Recognition.match_labels
+#print axioms Nilsson.Recognition.match_labels
+#check Nilsson.Recognition.match_word
+#print axioms Nilsson.Recognition.match_word
+#check Nilsson.Recognition.enumerate
+#print axioms Nilsson.Recognition.enumerate
+#check Nilsson.Recognition.value_exists
+#print axioms Nilsson.Recognition.value_exists
+#check Nilsson.Recognition.generic_entry
+#print axioms Nilsson.Recognition.generic_entry
+#check Nilsson.Recognition.average_entry
+#print axioms Nilsson.Recognition.average_entry
+#check Nilsson.Recognition.entry_append
+#print axioms Nilsson.Recognition.entry_append
+#check Nilsson.Recognition.avg_scalar
+#print axioms Nilsson.Recognition.avg_scalar
+#check Nilsson.Recognition.avg_append
+#print axioms Nilsson.Recognition.avg_append
+#check Nilsson.Recognition.defect_sum
+#print axioms Nilsson.Recognition.defect_sum
+#check Nilsson.Recognition.avg_insert
+#print axioms Nilsson.Recognition.avg_insert
+#check Nilsson.Recognition.avg_relation
+#print axioms Nilsson.Recognition.avg_relation
+#check Nilsson.Recognition.avg_vanish
+#print axioms Nilsson.Recognition.avg_vanish
+#check Nilsson.Recognition.avg_one
+#print axioms Nilsson.Recognition.avg_one
+#check Nilsson.Recognition.avg_defect
+#print axioms Nilsson.Recognition.avg_defect
+#check Nilsson.Recognition.recover
+#print axioms Nilsson.Recognition.recover
+#check Nilsson.Recognition.regular_inj
+#print axioms Nilsson.Recognition.regular_inj
+#check Nilsson.Recognition.project_mem
+#print axioms Nilsson.Recognition.project_mem
+#check Nilsson.Recognition.project_test
+#print axioms Nilsson.Recognition.project_test
+#check Nilsson.Recognition.project_eq
+#print axioms Nilsson.Recognition.project_eq
+#check Nilsson.Recognition.project_fixed
+#print axioms Nilsson.Recognition.project_fixed
+#check Nilsson.Recognition.join_apply
+#print axioms Nilsson.Recognition.join_apply
+#check Nilsson.Recognition.sum_append
+#print axioms Nilsson.Recognition.sum_append
+#check Nilsson.Recognition.power_perm
+#print axioms Nilsson.Recognition.power_perm
+#check Nilsson.Recognition.sum_perm
+#print axioms Nilsson.Recognition.sum_perm
+#check Nilsson.Recognition.beta_perm
+#print axioms Nilsson.Recognition.beta_perm
+#check Nilsson.Recognition.act_join
+#print axioms Nilsson.Recognition.act_join
+#check Nilsson.Recognition.beta_join
+#print axioms Nilsson.Recognition.beta_join
+#check Nilsson.Recognition.join_single
+#print axioms Nilsson.Recognition.join_single
+#check Nilsson.Recognition.mulVec_join_single
+#print axioms Nilsson.Recognition.mulVec_join_single
+#check Nilsson.Recognition.proj_perm
+#print axioms Nilsson.Recognition.proj_perm
+#check Nilsson.Recognition.proj_join
+#print axioms Nilsson.Recognition.proj_join
+#check Nilsson.Recognition.perm_single
+#print axioms Nilsson.Recognition.perm_single
+#check Nilsson.Recognition.symmetric
+#print axioms Nilsson.Recognition.symmetric
+#check Nilsson.Recognition.inserts
+#print axioms Nilsson.Recognition.inserts
+#check Nilsson.Recognition.over_nil
+#print axioms Nilsson.Recognition.over_nil
+#check Nilsson.Recognition.over_exact
+#print axioms Nilsson.Recognition.over_exact
+#check Nilsson.Recognition.over_recover
+#print axioms Nilsson.Recognition.over_recover
+#check Nilsson.Recognition.normalized
+#print axioms Nilsson.Recognition.normalized
+#check Nilsson.Recognition.in_stable
+#print axioms Nilsson.Recognition.in_stable
+#check Nilsson.Recognition.generated_stable
+#print axioms Nilsson.Recognition.generated_stable
+#check Nilsson.Recognition.recognition
+#print axioms Nilsson.Recognition.recognition
+#check Nilsson.Recognition.act_perm
+#print axioms Nilsson.Recognition.act_perm
+#check Nilsson.Recognition.act_join_eq
+#print axioms Nilsson.Recognition.act_join_eq
+#check Nilsson.Recognition.power_transpose
+#print axioms Nilsson.Recognition.power_transpose
+#check Nilsson.Recognition.act_unit
+#print axioms Nilsson.Recognition.act_unit
+#check Nilsson.Recognition.act_cap
+#print axioms Nilsson.Recognition.act_cap
+#check Nilsson.Recognition.fix_cap
+#print axioms Nilsson.Recognition.fix_cap
+#check Nilsson.Recognition.base_join
+#print axioms Nilsson.Recognition.base_join
+#check Nilsson.Recognition.base_cap
+#print axioms Nilsson.Recognition.base_cap
+#check Nilsson.Recognition.fixed_expression
+#print axioms Nilsson.Recognition.fixed_expression
+#check Nilsson.Recognition.Coform.perfect
+#print axioms Nilsson.Recognition.Coform.perfect
+#check Nilsson.Recognition.adjugate
+#print axioms Nilsson.Recognition.adjugate
+#check Nilsson.Recognition.Coform.isometry
+#print axioms Nilsson.Recognition.Coform.isometry
+#check Nilsson.Recognition.value_base
+#print axioms Nilsson.Recognition.value_base
+#check Nilsson.Recognition.positive_power
+#print axioms Nilsson.Recognition.positive_power
+#check Nilsson.Recognition.metric_restricted
+#print axioms Nilsson.Recognition.metric_restricted
+#check Nilsson.Recognition.tensor_recognition
+#print axioms Nilsson.Recognition.tensor_recognition
+#check Nilsson.Recognition.group_recognition
+#print axioms Nilsson.Recognition.group_recognition
+#check Nilsson.Recognition.tensor_comp
+#print axioms Nilsson.Recognition.tensor_comp
+#check Nilsson.Recognition.factor_fixed
+#print axioms Nilsson.Recognition.factor_fixed
+#check Nilsson.Recognition.factor_recognition
+#print axioms Nilsson.Recognition.factor_recognition
+#check Nilsson.Bit.named_degree
+#print axioms Nilsson.Bit.named_degree
+#check Nilsson.Bit.named_exists
+#print axioms Nilsson.Bit.named_exists
+#check Nilsson.Bit.named_inj
+#print axioms Nilsson.Bit.named_inj
+#check Nilsson.Bit.named_irr
+#print axioms Nilsson.Bit.named_irr
+#check Nilsson.Bit.forget_fiber
+#print axioms Nilsson.Bit.forget_fiber
+#check Nilsson.Bit.cubic_count_of_extension
+#print axioms Nilsson.Bit.cubic_count_of_extension
+#check Nilsson.Bit.cubic_count
+#print axioms Nilsson.Bit.cubic_count
+#check Nilsson.Bit.short_product
+#print axioms Nilsson.Bit.short_product
+#check Nilsson.Bit.matrix_product
+#print axioms Nilsson.Bit.matrix_product
+#check Nilsson.Bit.product_ratio
+#print axioms Nilsson.Bit.product_ratio
+#check Nilsson.Bit.product_bound
+#print axioms Nilsson.Bit.product_bound
+#check Nilsson.Bit.short_density
+#print axioms Nilsson.Bit.short_density
+#check Nilsson.Bit.volume_bounds
+#print axioms Nilsson.Bit.volume_bounds
+#check Nilsson.Bit.rho_pos
+#print axioms Nilsson.Bit.rho_pos
+#check Nilsson.Bit.exact_ratio
+#print axioms Nilsson.Bit.exact_ratio
+#check Nilsson.Bit.ratio_le
+#print axioms Nilsson.Bit.ratio_le
+#check Nilsson.Bit.short_eq
+#print axioms Nilsson.Bit.short_eq
+#check Nilsson.Bit.translate_iff
+#print axioms Nilsson.Bit.translate_iff
+#check Nilsson.Bit.translate_injective
+#print axioms Nilsson.Bit.translate_injective
+#check Nilsson.Bit.translate_surjective
+#print axioms Nilsson.Bit.translate_surjective
+#check Nilsson.Bit.short_count
+#print axioms Nilsson.Bit.short_count
+#check Nilsson.Bit.decode
+#print axioms Nilsson.Bit.decode
+#check Nilsson.Bit.quartics_count
+#print axioms Nilsson.Bit.quartics_count
+#check Nilsson.Bit.mem_quartics
+#print axioms Nilsson.Bit.mem_quartics
+#check Nilsson.Bit.type13_count
+#print axioms Nilsson.Bit.type13_count
+#check Nilsson.Bit.quartic_density
+#print axioms Nilsson.Bit.quartic_density
+#check Nilsson.Bit.quartic_le
+#print axioms Nilsson.Bit.quartic_le
+#check Nilsson.Bit.cubic_noroot
+#print axioms Nilsson.Bit.cubic_noroot
+#check Nilsson.Bit.affine_root
+#print axioms Nilsson.Bit.affine_root
+#check Nilsson.Bit.leading
+#print axioms Nilsson.Bit.leading
+#check Nilsson.Bit.encode_injective
+#print axioms Nilsson.Bit.encode_injective
+#check Nilsson.Bit.encoded
+#print axioms Nilsson.Bit.encoded
+#check Nilsson.Lengths.attains_of_upper
+#print axioms Nilsson.Lengths.attains_of_upper
+#check Nilsson.Lengths.attains_level
+#print axioms Nilsson.Lengths.attains_level
+#check Nilsson.Lengths.width_card
+#print axioms Nilsson.Lengths.width_card
+#check Nilsson.Lengths.dimension_quotient
+#print axioms Nilsson.Lengths.dimension_quotient
+#check Nilsson.Lengths.shape_width
+#print axioms Nilsson.Lengths.shape_width
+#check Nilsson.Lengths.dimension_level
+#print axioms Nilsson.Lengths.dimension_level
+#check Nilsson.Lengths.from_level
+#print axioms Nilsson.Lengths.from_level
+#check Nilsson.Hessian.quotient_counts
+#print axioms Nilsson.Hessian.quotient_counts
+#check Nilsson.Hessian.quotient_proportion
+#print axioms Nilsson.Hessian.quotient_proportion
+#check Nilsson.Hessian.joint_quotients
+#print axioms Nilsson.Hessian.joint_quotients
+#check Nilsson.Hessian.holds_some
+#print axioms Nilsson.Hessian.holds_some
+#check Nilsson.Hessian.holds_mono
+#print axioms Nilsson.Hessian.holds_mono
+#check Nilsson.Hessian.quotient_iff
+#print axioms Nilsson.Hessian.quotient_iff
+#check Nilsson.Hessian.level_iff
+#print axioms Nilsson.Hessian.level_iff
+#check Nilsson.Hessian.compatible_padding
+#print axioms Nilsson.Hessian.compatible_padding
+#check Nilsson.Hessian.enroll
+#print axioms Nilsson.Hessian.enroll
+#check Nilsson.Hessian.quotient_from_switches
+#print axioms Nilsson.Hessian.quotient_from_switches
+#check Nilsson.Hessian.level_from_switches
+#print axioms Nilsson.Hessian.level_from_switches
+#check Nilsson.Lengths.tor_card
+#print axioms Nilsson.Lengths.tor_card
+#check Nilsson.Lengths.tor_prod
+#print axioms Nilsson.Lengths.tor_prod
+#check Nilsson.Lengths.tor_cyclic
+#print axioms Nilsson.Lengths.tor_cyclic
+#check Nilsson.Lengths.tor_product
+#print axioms Nilsson.Lengths.tor_product
+#check Nilsson.Lengths.size_succ
+#print axioms Nilsson.Lengths.size_succ
+#check Nilsson.Lengths.tail_step
+#print axioms Nilsson.Lengths.tail_step
+#check Nilsson.Lengths.mult_eq
+#print axioms Nilsson.Lengths.mult_eq
+#check Nilsson.Lengths.reindex
+#print axioms Nilsson.Lengths.reindex
+#check Nilsson.Lengths.mult_zero
+#print axioms Nilsson.Lengths.mult_zero
+#check Nilsson.Lengths.multiplicities
+#print axioms Nilsson.Lengths.multiplicities
+#check Nilsson.Lengths.bounded
+#print axioms Nilsson.Lengths.bounded
+#check Nilsson.Lengths.decompose
+#print axioms Nilsson.Lengths.decompose
+#check Nilsson.Lengths.determine
+#print axioms Nilsson.Lengths.determine
+#check Nilsson.Lengths.Descend.tor_iff
+#print axioms Nilsson.Lengths.Descend.tor_iff
+#check Nilsson.Lengths.Descend.section_eq
+#print axioms Nilsson.Lengths.Descend.section_eq
+#check Nilsson.Lengths.Descend.shift
+#print axioms Nilsson.Lengths.Descend.shift
+#check Nilsson.Lengths.Descend.finite
+#print axioms Nilsson.Lengths.Descend.finite
+#check Nilsson.Lengths.Descend.tor_card
+#print axioms Nilsson.Lengths.Descend.tor_card
+#check Nilsson.Lengths.compare
+#print axioms Nilsson.Lengths.compare
+#check Nilsson.Lengths.Primary.square
+#print axioms Nilsson.Lengths.Primary.square
+#check Nilsson.Lengths.adjoint_onto
+#print axioms Nilsson.Lengths.adjoint_onto
+#check Nilsson.Lengths.finite_from_norm
+#print axioms Nilsson.Lengths.finite_from_norm
+#check Nilsson.Lengths.tower
+#print axioms Nilsson.Lengths.tower
+#check Nilsson.Weighted.fixed_digit
+#print axioms Nilsson.Weighted.fixed_digit
+#check Nilsson.Weighted.prescribe
+#print axioms Nilsson.Weighted.prescribe
+#check Nilsson.Weighted.full_controls
+#print axioms Nilsson.Weighted.full_controls
+#check Nilsson.Hessian.full_relative
+#print axioms Nilsson.Hessian.full_relative
+#check Nilsson.Lengths.final_count
+#print axioms Nilsson.Lengths.final_count
+#check Nilsson.Lengths.final_target
+#print axioms Nilsson.Lengths.final_target

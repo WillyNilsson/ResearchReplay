@@ -1,0 +1,380 @@
+def Nilsson.Kuga.Regular.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} → [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → QuadraticForm K T → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q => Function.Injective ⇑(QuadraticMap.polarBilin Q)
+structure Nilsson.Kuga.Plane.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) : Type u_2
+number of parameters: 6
+fields:
+  Nilsson.Kuga.Plane.e : T
+  Nilsson.Kuga.Plane.f : T
+  Nilsson.Kuga.Plane.ee : Q self.e = 1
+  Nilsson.Kuga.Plane.ff : Q self.f = 1
+  Nilsson.Kuga.Plane.ef : ((QuadraticMap.polarBilin Q) self.e) self.f = 0
+constructor:
+  Nilsson.Kuga.Plane.mk.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} (e f : T) (ee : Q e = 1) (ff : Q f = 1) (ef : ((QuadraticMap.polarBilin Q) e) f = 0) :
+    Nilsson.Kuga.Plane Q
+structure Nilsson.Kuga.Circle.{u_3} (k : Type u_3) [Field k] : Type u_3
+number of parameters: 2
+fields:
+  Nilsson.Kuga.Circle.c : k
+  Nilsson.Kuga.Circle.s : k
+  Nilsson.Kuga.Circle.norm : self.c * self.c + self.s * self.s = 1
+constructor:
+  Nilsson.Kuga.Circle.mk.{u_3} {k : Type u_3} [Field k] (c s : k) (norm : c * c + s * s = 1) : Nilsson.Kuga.Circle k
+def Nilsson.Kuga.spinor.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] → (Q : QuadraticForm K T) → Nilsson.Kuga.Plane Q → K → K → CliffordAlgebra Q :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q E a b => a • 1 + b • Nilsson.Kuga.rotor Q E
+def Nilsson.Kuga.spin.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            Nilsson.Kuga.Plane Q → Nilsson.Kuga.Circle K → CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q E t =>
+  { toFun := fun x => Nilsson.Kuga.spinor Q E t.c t.s * x, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun x => Nilsson.Kuga.spinor Q E t.c (-t.s) * x, left_inv := ⋯, right_inv := ⋯ }
+structure Nilsson.Kuga.Paired.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) (p q : Module.End K T) : Prop
+number of parameters: 8
+fields:
+  Nilsson.Kuga.Paired.pp : ∀ (t : T), p (p t) = p t
+  Nilsson.Kuga.Paired.qq : ∀ (t : T), q (q t) = q t
+  Nilsson.Kuga.Paired.pq : ∀ (t : T), p (q t) = 0
+  Nilsson.Kuga.Paired.qp : ∀ (t : T), q (p t) = 0
+  Nilsson.Kuga.Paired.adj : ∀ (x y : T), ((QuadraticMap.polarBilin Q) (p x)) y = ((QuadraticMap.polarBilin Q) x) (q y)
+constructor:
+  Nilsson.Kuga.Paired.mk.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} {p q : Module.End K T} (pp : ∀ (t : T), p (p t) = p t) (qq : ∀ (t : T), q (q t) = q t)
+    (pq : ∀ (t : T), p (q t) = 0) (qp : ∀ (t : T), q (p t) = 0)
+    (adj : ∀ (x y : T), ((QuadraticMap.polarBilin Q) (p x)) y = ((QuadraticMap.polarBilin Q) x) (q y)) :
+    Nilsson.Kuga.Paired Q p q
+def Nilsson.Kuga.Blocks.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          QuadraticForm K T →
+            {I : Type u_3} →
+              {J : Type u_4} →
+                Submodule K T →
+                  (I → Submodule K T) → (J → Module.End K T) → (J → Module.End K T) → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q {I} {J} N S p q g =>
+  (∀ (t : T), Q (g t) = Q t) ∧
+    (∀ t ∈ N, g t = t) ∧
+      (∀ (i : I), Nilsson.Kuga.Oriented (S i) g) ∧ ∀ (j : J), Nilsson.Kuga.Stable (p j) g ∧ Nilsson.Kuga.Stable (q j) g
+def Nilsson.Kuga.Oriented.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → Submodule K T → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] S g => ∃ (h : ∀ x ∈ S, g x ∈ S), LinearMap.det ((↑g).restrict h) = 1
+def Nilsson.Kuga.Stable.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → Module.End K T → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] p g => ∀ (t : T), p t = t → p (g t) = g t
+structure Nilsson.Kuga.Turns.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) (E : Nilsson.Kuga.Plane Q) (t : Nilsson.Kuga.Circle K) (g : T ≃ₗ[K] T) : Prop
+number of parameters: 9
+fields:
+  Nilsson.Kuga.Turns.first : g E.e = t.c • E.e - t.s • E.f
+  Nilsson.Kuga.Turns.second : g E.f = t.s • E.e + t.c • E.f
+  Nilsson.Kuga.Turns.fixed : ∀ (x : T),
+      ((QuadraticMap.polarBilin Q) E.e) x = 0 → ((QuadraticMap.polarBilin Q) E.f) x = 0 → g x = x
+constructor:
+  Nilsson.Kuga.Turns.mk.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} {E : Nilsson.Kuga.Plane Q} {t : Nilsson.Kuga.Circle K} {g : T ≃ₗ[K] T}
+    (first : g E.e = t.c • E.e - t.s • E.f) (second : g E.f = t.s • E.e + t.c • E.f)
+    (fixed : ∀ (x : T), ((QuadraticMap.polarBilin Q) E.e) x = 0 → ((QuadraticMap.polarBilin Q) E.f) x = 0 → g x = x) :
+    Nilsson.Kuga.Turns Q E t g
+def Nilsson.Kuga.ordinary.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] → (Q : QuadraticForm K T) → Set (Nilsson.Kuga.Plane Q) → Set (T ≃ₗ[K] T) :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q B => {u | ∃ E ∈ B, ∃ t, Nilsson.Kuga.Turns Q E t u}
+structure Nilsson.Kuga.OrthogonalInput.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T]
+  [Module K T] (Q : QuadraticForm K T) (D : CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q))
+  (B : Set (Nilsson.Kuga.Plane Q)) {I : Type u_3} {J : Type u_4} (N : Submodule K T) (S : I → Submodule K T)
+  (p q : J → Module.End K T) : Prop
+number of parameters: 14
+fields:
+  Nilsson.Kuga.OrthogonalInput.nonempty : B.Nonempty
+  Nilsson.Kuga.OrthogonalInput.polarized : ∀ E ∈ B, Nilsson.Kuga.Polarized Q E ↑D
+  Nilsson.Kuga.OrthogonalInput.adj : ∀ (j : J), Nilsson.Kuga.Paired Q (p j) (q j)
+  Nilsson.Kuga.OrthogonalInput.target : ∀ (g : T ≃ₗ[K] T),
+      Nilsson.Kuga.Blocks Q N S p q g ↔ Nilsson.MatrixClosure.Locus (↑(Subgroup.closure (Nilsson.Kuga.ordinary Q B))) g
+constructor:
+  Nilsson.Kuga.OrthogonalInput.mk.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T]
+    [Module K T] {Q : QuadraticForm K T} {D : CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)}
+    {B : Set (Nilsson.Kuga.Plane Q)} {I : Type u_3} {J : Type u_4} {N : Submodule K T} {S : I → Submodule K T}
+    {p q : J → Module.End K T} (nonempty : B.Nonempty) (polarized : ∀ E ∈ B, Nilsson.Kuga.Polarized Q E ↑D)
+    (adj : ∀ (j : J), Nilsson.Kuga.Paired Q (p j) (q j))
+    (target :
+      ∀ (g : T ≃ₗ[K] T),
+        Nilsson.Kuga.Blocks Q N S p q g ↔
+          Nilsson.MatrixClosure.Locus (↑(Subgroup.closure (Nilsson.Kuga.ordinary Q B))) g) :
+    Nilsson.Kuga.OrthogonalInput Q D B N S p q
+def Nilsson.Kuga.matrices.{u_1, u_2, u_6} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            Set (Nilsson.Kuga.Plane Q) →
+              {α : Type u_6} →
+                [Fintype α] → [DecidableEq α] → Module.Basis α K (CliffordAlgebra Q) → Set (Matrix α α K) :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q B {α} [Fintype α] [DecidableEq α] b =>
+  {g | ∃ R ∈ B, ∃ t, Nilsson.Recognition.mat b (Nilsson.Kuga.spin Q R t) = g}
+def Nilsson.Kuga.CircleTensor.{u_1, u_2, u_5, u_6} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            Set (Nilsson.Kuga.Plane Q) →
+              {k : Type u_5} →
+                {α : Type u_6} →
+                  [inst_3 : Field k] →
+                    [Algebra k K] →
+                      [Fintype α] →
+                        [DecidableEq α] →
+                          Module.Basis α K (CliffordAlgebra Q) → {n : ℕ} → Nilsson.Recognition.Tensor k α n → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q B {k} {α} [Field k] [Algebra k K] [Fintype α] [DecidableEq α] b
+    {n} x =>
+  ∀ R ∈ B,
+    ∀ (t : Nilsson.Kuga.Circle K),
+      (Nilsson.Recognition.power (Nilsson.Recognition.mat b (Nilsson.Kuga.spin Q R t)) n).mulVec
+          (Nilsson.Recognition.base K x) =
+        Nilsson.Recognition.base K x
+def Nilsson.Kuga.ProjectorCoordinates.{u_1, u_2, u_5, u_6} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [CharZero K] →
+        [inst_2 : AddCommGroup T] →
+          [inst_3 : Module K T] →
+            [FiniteDimensional K T] →
+              (Q : QuadraticForm K T) →
+                Nilsson.Kuga.Regular Q →
+                  (CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)) →
+                    {k : Type u_5} →
+                      {α : Type u_6} →
+                        [inst_5 : Field k] →
+                          [Algebra k K] →
+                            [Fintype α] →
+                              Module.Basis α K (CliffordAlgebra Q) → Nilsson.Recognition.Tensor k α 4 → Prop :=
+fun {K} {T} [Field K] [CharZero K] [AddCommGroup T] [Module K T] [FiniteDimensional K T] Q hn D {k} {α} [Field k]
+    [Algebra k K] [Fintype α] b π =>
+  Nilsson.Recognition.base K π = (Nilsson.Recognition.fourBasis b).equivFun (Nilsson.Kuga.fourth Q hn D)
+inductive Nilsson.Kuga.Source.{u_1, u_2, u_5, u_6} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            Set (Nilsson.Kuga.Plane Q) →
+              {k : Type u_5} →
+                {α : Type u_6} →
+                  [inst_3 : Field k] →
+                    [Algebra k K] →
+                      [Fintype α] →
+                        [DecidableEq α] →
+                          Module.Basis α K (CliffordAlgebra Q) →
+                            Nilsson.Recognition.Tensor k α 4 → (n : ℕ) → Nilsson.Recognition.Tensor k α n → Prop
+number of parameters: 15
+constructors:
+Nilsson.Kuga.Source.pair : ∀ {K : Type u_1} {T : Type u_2} [inst : Field K] [inst_1 : AddCommGroup T]
+  [inst_2 : Module K T] {Q : QuadraticForm K T} {B : Set (Nilsson.Kuga.Plane Q)} {k : Type u_5} {α : Type u_6}
+  [inst_3 : Field k] [inst_4 : Algebra k K] [inst_5 : Fintype α] [inst_6 : DecidableEq α]
+  {b : Module.Basis α K (CliffordAlgebra Q)} {π : Nilsson.Recognition.Tensor k α 4}
+  (x : Nilsson.Recognition.Tensor k α 2), Nilsson.Kuga.CircleTensor Q B b x → Nilsson.Kuga.Source Q B b π 2 x
+Nilsson.Kuga.Source.four : ∀ {K : Type u_1} {T : Type u_2} [inst : Field K] [inst_1 : AddCommGroup T]
+  [inst_2 : Module K T] {Q : QuadraticForm K T} {B : Set (Nilsson.Kuga.Plane Q)} {k : Type u_5} {α : Type u_6}
+  [inst_3 : Field k] [inst_4 : Algebra k K] [inst_5 : Fintype α] [inst_6 : DecidableEq α]
+  {b : Module.Basis α K (CliffordAlgebra Q)} {π : Nilsson.Recognition.Tensor k α 4}, Nilsson.Kuga.Source Q B b π 4 π
+def Nilsson.Kuga.collection.{u_1, u_2, u_5, u_6} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            Set (Nilsson.Kuga.Plane Q) →
+              {k : Type u_5} →
+                {α : Type u_6} →
+                  [inst_3 : Field k] →
+                    [Algebra k K] →
+                      [Fintype α] →
+                        [DecidableEq α] →
+                          Module.Basis α K (CliffordAlgebra Q) →
+                            Nilsson.Recognition.Tensor k α 4 → Nilsson.Recognition.Family k α :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q B {k} {α} [Field k] [Algebra k K] [Fintype α] [DecidableEq α] b π
+    n =>
+  {x | Nilsson.Kuga.Source Q B b π n x}
+def Nilsson.Kuga.fourth.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [CharZero K] →
+        [inst_2 : AddCommGroup T] →
+          [inst_3 : Module K T] →
+            [FiniteDimensional K T] →
+              (Q : QuadraticForm K T) →
+                Nilsson.Kuga.Regular Q →
+                  (CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)) →
+                    TensorProduct K (TensorProduct K (CliffordAlgebra Q) (CliffordAlgebra Q))
+                      (TensorProduct K (CliffordAlgebra Q) (CliffordAlgebra Q)) :=
+fun {K} {T} [Field K] [CharZero K] [AddCommGroup T] [Module K T] [FiniteDimensional K T] Q hn D =>
+  (Nilsson.Kuga.four D).symm (Nilsson.Kuga.tensor Q hn)
+@[reducible] def Nilsson.Recognition.Word.{u_5} : Type u_5 → ℕ → Type u_5 :=
+fun I n => Fin n → I
+@[reducible] def Nilsson.Recognition.Tensor.{u_5, u_6} : Type u_5 → Type u_6 → ℕ → Type (max u_5 u_6) :=
+fun K I n => Nilsson.Recognition.Word I n → K
+def Nilsson.Recognition.power.{u_1, u_3} : {I : Type u_1} →
+  {A : Type u_3} →
+    [CommRing A] → Matrix I I A → (n : ℕ) → Matrix (Nilsson.Recognition.Word I n) (Nilsson.Recognition.Word I n) A :=
+fun {I} {A} [CommRing A] g n => Matrix.of fun i j => ∏ k, g (i k) (j k)
+def Nilsson.Recognition.base.{u_1, u_4, u_5} : {K : Type u_1} →
+  {J : Type u_4} → [inst : Field K] → (A : Type u_5) → [inst_1 : CommRing A] → [Algebra K A] → (J → K) → J → A :=
+fun {K} {J} [Field K] A [CommRing A] [Algebra K A] x => ⇑(algebraMap K A) ∘ x
+def Nilsson.Recognition.Conjugates.{u_2, u_3, u_4} : {K : Type u_2} →
+  {I : Type u_3} → [inst : Field K] → Set (Matrix I I K) → (k : Type u_4) → [inst_1 : Field k] → [Algebra k K] → Prop :=
+fun {K} {I} [Field K] S k [Field k] [Algebra k K] => ∀ (σ : Gal(K/k)), ∀ g ∈ S, g.map ⇑σ ∈ S
+def Nilsson.Recognition.FixedField.{u_4, u_5} : (k : Type u_4) →
+  (K : Type u_5) → [inst : Field k] → [inst_1 : Field K] → [Algebra k K] → Prop :=
+fun k K [Field k] [Field K] [Algebra k K] => ∀ (c : K), (∀ (σ : Gal(K/k)), σ c = c) → ∃ a, (algebraMap k K) a = c
+@[reducible] def Nilsson.Recognition.Family.{u_5, u_6} : Type u_5 → Type u_6 → Type (max u_6 u_5) :=
+fun K I => (n : ℕ) → Set (Nilsson.Recognition.Tensor K I n)
+def Nilsson.Recognition.Fix.{u_1, u_2, u_3} : {I : Type u_1} →
+  {K : Type u_2} →
+    {A : Type u_3} →
+      [inst : Field K] →
+        [inst_1 : CommRing A] → [Algebra K A] → [Fintype I] → Nilsson.Recognition.Family K I → Matrix I I A → Prop :=
+fun {I} {K} {A} [Field K] [CommRing A] [Algebra K A] [Fintype I] D g =>
+  ∀ (n : ℕ),
+    ∀ v ∈ D n, (Nilsson.Recognition.power g n).mulVec (Nilsson.Recognition.base A v) = Nilsson.Recognition.base A v
+def Nilsson.Recognition.Coform.{u_1, u_2} : {I : Type u_1} →
+  {K : Type u_2} → [Field K] → [Fintype I] → [DecidableEq I] → Nilsson.Recognition.Family K I → Matrix I I K → Prop :=
+fun {I} {K} [Field K] [Fintype I] [DecidableEq I] D G => ∃ c ∈ D 2, Nilsson.Recognition.unpack c * G = 1
+structure Nilsson.Recognition.Metric.{u_1, u_2, u_5} {I : Type u_1} {K : Type u_2} [Field K] [Fintype I] [DecidableEq I]
+  (D : Nilsson.Recognition.Family K I) (G : Matrix I I K) (E : Type u_5) [Field E] [Algebra K E] : Prop
+number of parameters: 10
+fields:
+  Nilsson.Recognition.Metric.gram : ∃ J C L,
+      Nilsson.Recognition.Fix D J ∧ G.map ⇑(algebraMap K E) * J = C.transpose * C ∧ L * C = 1
+constructor:
+  Nilsson.Recognition.Metric.mk.{u_1, u_2, u_5} {I : Type u_1} {K : Type u_2} [Field K] [Fintype I] [DecidableEq I]
+    {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {E : Type u_5} [Field E] [Algebra K E]
+    (gram : ∃ J C L, Nilsson.Recognition.Fix D J ∧ G.map ⇑(algebraMap K E) * J = C.transpose * C ∧ L * C = 1) :
+    Nilsson.Recognition.Metric D G E
+inductive Nilsson.Recognition.Expression.{u_1, u_2} : {I : Type u_1} →
+  {K : Type u_2} →
+    [Field K] →
+      [Fintype I] → Nilsson.Recognition.Family K I → Matrix I I K → {k : ℕ} → Nilsson.Recognition.Tensor K I k → Prop
+number of parameters: 6
+constructors:
+Nilsson.Recognition.Expression.unit : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K}, Nilsson.Recognition.Expression D G 1
+Nilsson.Recognition.Expression.zero : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} (k : ℕ), Nilsson.Recognition.Expression D G 0
+Nilsson.Recognition.Expression.add : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {k : ℕ} {x y : Nilsson.Recognition.Tensor K I k},
+  Nilsson.Recognition.Expression D G x →
+    Nilsson.Recognition.Expression D G y → Nilsson.Recognition.Expression D G (x + y)
+Nilsson.Recognition.Expression.scale : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {k : ℕ} (c : K) {x : Nilsson.Recognition.Tensor K I k},
+  Nilsson.Recognition.Expression D G x → Nilsson.Recognition.Expression D G (c • x)
+Nilsson.Recognition.Expression.shuffle : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {k : ℕ} (e : Equiv.Perm (Fin k))
+  {x : Nilsson.Recognition.Tensor K I k},
+  Nilsson.Recognition.Expression D G x → Nilsson.Recognition.Expression D G (Nilsson.Recognition.perm e x)
+Nilsson.Recognition.Expression.insert : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {k l : ℕ} {x : Nilsson.Recognition.Tensor K I k}
+  {v : Nilsson.Recognition.Tensor K I l},
+  Nilsson.Recognition.Expression D G x → v ∈ D l → Nilsson.Recognition.Expression D G (Nilsson.Recognition.join x v)
+Nilsson.Recognition.Expression.contract : ∀ {I : Type u_1} {K : Type u_2} [inst : Field K] [inst_1 : Fintype I]
+  {D : Nilsson.Recognition.Family K I} {G : Matrix I I K} {k l : ℕ} {x : Nilsson.Recognition.Tensor K I (k + l)}
+  {v : Nilsson.Recognition.Tensor K I l},
+  Nilsson.Recognition.Expression D G x → v ∈ D l → Nilsson.Recognition.Expression D G (Nilsson.Recognition.cap G v x)
+def Nilsson.Recognition.join.{u_1, u_2} : {I : Type u_1} →
+  {K : Type u_2} →
+    [Field K] →
+      {m n : ℕ} →
+        Nilsson.Recognition.Tensor K I m → Nilsson.Recognition.Tensor K I n → Nilsson.Recognition.Tensor K I (m + n) :=
+fun {I} {K} [Field K] {m n} x y u => (x fun i => u (Fin.castAdd n i)) * y fun i => u (Fin.natAdd m i)
+def Nilsson.Recognition.cap.{u_1, u_2} : {I : Type u_1} →
+  {K : Type u_2} →
+    [Field K] →
+      [Fintype I] →
+        {m n : ℕ} →
+          Matrix I I K →
+            Nilsson.Recognition.Tensor K I n →
+              Nilsson.Recognition.Tensor K I (m + n) → Nilsson.Recognition.Tensor K I m :=
+fun {I} {K} [Field K] [Fintype I] {m n} G v y i => ∑ a, y (Fin.append i a) * (Nilsson.Recognition.power G n).mulVec v a
+def Nilsson.Recognition.GeometricFix.{u_1, u_2, u_5} : {I : Type u_1} →
+  {K : Type u_2} →
+    [inst : Field K] →
+      [Fintype I] →
+        Nilsson.Recognition.Family K I →
+          {n : ℕ} → Nilsson.Recognition.Tensor K I n → (L : Type u_5) → [inst_2 : Field L] → [Algebra K L] → Prop :=
+fun {I} {K} [Field K] [Fintype I] D {n} v L [Field L] [Algebra K L] =>
+  ∀ (g : Matrix I I L),
+    Nilsson.Recognition.Fix D g →
+      (Nilsson.Recognition.power g n).mulVec (Nilsson.Recognition.base L v) = Nilsson.Recognition.base L v
+def Nilsson.MatrixClosure.poly.{u_4, u_5} : (K : Type u_4) →
+  (V : Type u_5) →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup V] → [inst_2 : Module K V] → Subalgebra K (Nilsson.MatrixClosure.GL K V → K) :=
+fun K V [Field K] [AddCommGroup V] [Module K V] => Algebra.adjoin K (Nilsson.MatrixClosure.entries K V)
+def Nilsson.MatrixClosure.Locus.{u_1, u_2} : {K : Type u_1} →
+  {V : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup V] →
+        [inst_2 : Module K V] → Set (Nilsson.MatrixClosure.GL K V) → Nilsson.MatrixClosure.GL K V → Prop :=
+fun {K} {V} [Field K] [AddCommGroup V] [Module K V] S u =>
+  ∀ f ∈ Nilsson.MatrixClosure.poly K V, (∀ v ∈ S, f v = 0) → f u = 0
+Nilsson.Kuga.one_conjugate.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {K : Type u_1} {T : Type u_2} [Field K] [CharZero K]
+  [AddCommGroup T] [Module K T] [FiniteDimensional K T] (Q : QuadraticForm K T) (hn : Nilsson.Kuga.Regular Q)
+  (D : CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)) (B : Set (Nilsson.Kuga.Plane Q)) {I : Type u_3}
+  {J : Type u_4} (N : Submodule K T) (S : I → Submodule K T) (p q : J → Module.End K T) {k : Type u_5} {α : Type u_6}
+  [Field k] [CharZero k] [Algebra k K] [Fintype α] [DecidableEq α] (b : Module.Basis α K (CliffordAlgebra Q))
+  (G : Matrix α α k) (π : Nilsson.Recognition.Tensor k α 4) (E : Type u_7) [Field E] [LinearOrder E]
+  [IsStrictOrderedRing E] [Algebra k E] [IsAlgClosed K] {n : ℕ} (h : Nilsson.Kuga.OrthogonalInput Q D B N S p q)
+  (hf : Nilsson.Recognition.FixedField k K) (hg : Nilsson.Recognition.Conjugates (Nilsson.Kuga.matrices Q B b) k)
+  (hπ : Nilsson.Kuga.ProjectorCoordinates Q hn D b π)
+  (hc : Nilsson.Recognition.Coform (Nilsson.Kuga.collection Q B b π) G)
+  (hp : Nilsson.Recognition.Metric (Nilsson.Kuga.collection Q B b π) G E) (x : Nilsson.Recognition.Tensor k α n) :
+  Nilsson.Kuga.CircleTensor Q B b x ↔ Nilsson.Recognition.Expression (Nilsson.Kuga.collection Q B b π) G x
+'Nilsson.Kuga.one_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Kuga.one.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {K : Type u_1} {T : Type u_2} [Field K] [CharZero K]
+  [AddCommGroup T] [Module K T] [FiniteDimensional K T] (Q : QuadraticForm K T) (hn : Nilsson.Kuga.Regular Q)
+  (D : CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)) (B : Set (Nilsson.Kuga.Plane Q)) {I : Type u_3}
+  {J : Type u_4} (N : Submodule K T) (S : I → Submodule K T) (p q : J → Module.End K T) {k : Type u_5} {α : Type u_6}
+  [Field k] [CharZero k] [Algebra k K] [Fintype α] [DecidableEq α] (b : Module.Basis α K (CliffordAlgebra Q))
+  (G : Matrix α α k) (π : Nilsson.Recognition.Tensor k α 4) (E : Type u_7) [Field E] [LinearOrder E]
+  [IsStrictOrderedRing E] [Algebra k E] [IsAlgClosed K] {n : ℕ} (h : Nilsson.Kuga.OrthogonalInput Q D B N S p q)
+  (ht : Nilsson.Kuga.PairsDefined Q B b) (hf : Nilsson.Kuga.ProjectorCoordinates Q hn D b π)
+  (hc : Nilsson.Recognition.Coform (Nilsson.Kuga.collection Q B b π) G)
+  (hp : Nilsson.Recognition.Metric (Nilsson.Kuga.collection Q B b π) G E) (x : Nilsson.Recognition.Tensor k α n) :
+  Nilsson.Kuga.CircleTensor Q B b x ↔ Nilsson.Recognition.Expression (Nilsson.Kuga.collection Q B b π) G x
+'Nilsson.Kuga.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Recognition.tensor_recognition.{u_1, u_2, u_5, u_6} {I : Type u_1} {K : Type u_2} [Field K] [Fintype I]
+  [DecidableEq I] {n : ℕ} (D : Nilsson.Recognition.Family K I) (G : Matrix I I K) (E : Type u_5) [Field E] [Algebra K E]
+  [LinearOrder E] [IsStrictOrderedRing E] (L : Type u_6) [Field L] [Algebra K L] [IsAlgClosed L] [CharZero K]
+  (hc : Nilsson.Recognition.Coform D G) (hp : Nilsson.Recognition.Metric D G E) (v : Nilsson.Recognition.Tensor K I n) :
+  Nilsson.Recognition.GeometricFix D v L ↔ Nilsson.Recognition.Expression D G v
+'Nilsson.Recognition.tensor_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Recognition.factor_recognition.{u_1, u_2, u_5, u_6, u_8, u_9} {I : Type u_1} {K : Type u_2} [Field K]
+  [Fintype I] [DecidableEq I] {n : ℕ} (D : Nilsson.Recognition.Family K I) (G : Matrix I I K) (E : Type u_5) [Field E]
+  [Algebra K E] {J : Type u_6} [Fintype J] [LinearOrder E] [IsStrictOrderedRing E] (L : Type u_8) [Field L]
+  [Algebra K L] [IsAlgClosed L] [CharZero K] {Γ : Type u_9} (ρ : Γ → Matrix J J L) (u : Matrix I J K)
+  (hc : Nilsson.Recognition.Coform D G) (hp : Nilsson.Recognition.Metric D G E)
+  (himage :
+    ∀ (g : Matrix I I L),
+      Nilsson.Recognition.Fix D g → ∃ a, g * u.map ⇑(algebraMap K L) = u.map ⇑(algebraMap K L) * ρ a)
+  (v : Nilsson.Recognition.Tensor K J n)
+  (hv :
+    ∀ (a : Γ),
+      (Nilsson.Recognition.power (ρ a) n).mulVec (Nilsson.Recognition.base L v) = Nilsson.Recognition.base L v) :
+  Nilsson.Recognition.Expression D G ((Nilsson.Recognition.tensorMap u n).mulVec v)
+'Nilsson.Recognition.factor_recognition' depends on axioms: [propext, Classical.choice, Quot.sound]

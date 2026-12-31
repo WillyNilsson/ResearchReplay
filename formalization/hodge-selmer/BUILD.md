@@ -25,7 +25,7 @@ leanchecker --from-export .lake/proofs.ndjson
 
 ## Verification record
 
-The recorded run built 511 project modules and audited 1575 selected declarations. The independent checker replayed 62,124 declarations with dependencies. Only `propext`, `Classical.choice` and `Quot.sound` appeared in the audited axiom lists. External mathematical assumptions are parameters in the theorem statements. Kernel validation does not establish that the manuscript's geometric or arithmetic objects satisfy those parameters.
+The recorded run built 730 project modules and audited 2389 selected declarations. The independent checker replayed 80,151 declarations with dependencies. Only `propext`, `Classical.choice` and `Quot.sound` appeared in the audited axiom lists. External mathematical assumptions are parameters in the theorem statements. Kernel validation does not establish that the manuscript's geometric or arithmetic objects satisfy those parameters.
 
 | Check | Evidence |
 |---|---|
