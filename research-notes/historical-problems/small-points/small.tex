@@ -1,0 +1,1096 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\arabic*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Small points, regulators and generators of abelian varieties}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\usepackage{xurl}
+\newcommand{\sH}{\widehat h}
+\newcommand{\Ell}{\mathscr L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\hrel}{h_{\rm rel}}
+\newcommand{\hst}{h_{\rm st}}
+\newcommand{\fg}{\mathfrak f}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NN}{\mathrm N}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\LL}{\mathscr{L}}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\asym}{\asymp}
+\begin{document}
+\drafttitle{DIOPHANTINE GEOMETRY \quad / \quad ABELIAN VARIETIES}
+{Small points, regulators and generators\\of abelian varieties}
+{We give deductions from recent preprints and announced formal results. For bounded dimension and field degree, a bounded list of proper abelian subvarieties accounts for all points whose endomorphism orbits fail to be dense. The degrees and torsion translates satisfy the strong Lang--Silverman alternative of Pazuki. A single subgroup suffices for small points at the stable height scale, even over varying fields of bounded degree. We distinguish two other height scales by examples.
+
+The $i$th successive minimum of the Mordell--Weil lattice, squared, is at least $c\,i\log(2i)$ uniformly in the field and the polarization. The logarithm of the number of sublattice isometry classes of Gram determinant at most $R$ has order $R$, without any rank or density assumption. Finally we give the upper half of the Hindry Brauer--Siegel prediction over arbitrary number fields and bound each member of an ordered basis. We specify the inputs for each part.}
+
+\section{Results and conventions}
+Unless specified otherwise $A$ is a positive-dimensional abelian variety over a number field $K$, $a=\dim A\le g$ and $d_K=[K:\Q]\le d$. We allow $K$ to vary. Constants may depend on $g,d$, and a subscript on an estimate allows dependence on the indicated additional parameters. A polarization will mean one defined over the indicated field. In the statements involving $L$, it is a symmetric ample line bundle over that field, of arbitrary degree. We use absolute heights and write $\sH_L$ for its Néron--Tate height. The norm on $A(K)$ modulo torsion is $\sqrt{\sH_L}$.
+
+Write $\hrel(A/K)$ for the Néron Faltings height over $K$, divided by $d_K$, and $\hst(A)$ for the stable height. For any field of definition $F$ set
+\[
+\begin{gathered}
+ b(A/F)=\sum_{v\ {\rm bad}}\log\NN v,\qquad
+ H_0(A)=1+\max\{0,\hst(A)\},\\
+ H(A/F)=1+b(A/F)+\max\{0,\hrel(A/F)\}.
+\end{gathered}
+\]
+We take $\deg_L B=(c_1(L)^{\dim B}\cdot B)$, in particular $\deg_L 0=1$.
+
+\subsection{How small points can fail to generate}
+The first consequence addresses Conjecture~5.1 of Pazuki \cite{PazukiReg}. The difference from a bound for one dense point lies in the uniform control of the exceptional subvarieties.
+
+\begin{thm}\label{th:ls}
+There are $c,C>0$ and an integer $M>0$ depending only on $g,d$. For a given $(A,L)/K$ there is a list of at most $a$ proper abelian subvarieties $B/K$ of degree $\deg_L B\le C\deg_L A$ such that every $P\in A(K)$ satisfies at least one of the following.
+\begin{enumerate}
+\item $[M]P$ lies in one of the listed $B$.
+\item $\End_K(A)P$ is Zariski dense and $\sH_L(P)\ge c H(A/K)$.
+\end{enumerate}
+Moreover a single proper $B/K$ with that degree bound contains $[M]P$ for every algebraic $P$ of absolute field degree $[K(P):\Q]\le d$ satisfying $\sH_L(P)\le cH_0(A)$.
+\end{thm}
+
+In the last assertion one can use the scale $H(A/K(P))$ with a bounded list of subgroups. The same assertion with $H(A/K)$ fails already for quadratic points on elliptic curves. This distinction concerns the second part of Goel's \cite[Open Question 6.2]{GoelLang}. The first part there concerns a different implication between conjectures and is not addressed here.
+
+\subsection{The lattice of rational points}
+For any nonzero sublattice $\Lambda\subset A(K)/A(K)_{\tor}$ put $s=\rk\Lambda$. Denote its successive minima by $\lambda_i$ and its Gram determinant by $\Reg_L(\Lambda)$. They refer to the height norm above, so the covolume is $\sqrt{\Reg_L(\Lambda)}$. For the full lattice we write $\Reg_L(A/K)$ and put $r=\rk A(K)$. Empty determinants are one.
+
+\begin{thm}\label{th:lattice}
+Uniformly in the field, the rank and the polarization, we have
+\begin{align}
+  \lambda_i^2 &\gg i\log(2i),\qquad
+  \Reg_L(\Lambda)^{1/s}\gg\log(2s),                       \label{eq:lattice}\\
+  \log\#\{P\in A(K):\sH_L(P)\le T\}
+     &\ll 1+\frac{T}{\log(2+T)}\qquad(T\ge0).           \label{eq:count}
+\end{align}
+Let $N_{g,d}(R)$ count the Euclidean isometry classes of these sublattices, ranging over all allowed $(A,L,K)$, with Gram determinant at most $R$. For sufficiently large $R$,
+\[
+       e^{2R}\ll N_{g,d}(R)\le e^{C R}.
+\]
+The lower bound holds already for cyclic sublattices over $\Q$ in one quadratic twist family. If the lifts generate a Zariski dense subgroup, at most $\exp(O(R))$ polarized varieties occur up to geometric isomorphism, and up to $K$-isomorphism for fixed $K$.
+\end{thm}
+
+Write $R_K(A)$ for the absolute determinant of the Poincaré pairing between bases modulo torsion on $A(K)$ and $A^\vee(K)$, summed over $K$ as in \cite[Theorem 1.1]{BSD}. We also obtain finiteness of the \emph{values} of $R_K(A)$ below any bound, with no density condition. With $A(K)$ dense, a bound on $R_K(A)$ gives finiteness of the underlying abelian varieties in the preceding sense. Section~\ref{sec:lattices} gives a stronger estimate using the isotypic factors. Compare \cite[Lemma~5.3, Proposition~5.4 and Theorem~1.5]{PazukiReg}, where a conjectural height input leads to finiteness for dense principally polarized varieties of bounded rank over a fixed field. More recently Goel \cite[Theorem 1.4(3)]{GoelNorth} obtained an explicit finiteness bound for the underlying varieties over a fixed field given a generating tuple of fixed length and bounded regulator. The key to \eqref{eq:lattice} when $K$ varies is to transfer the small points to a new field controlled by the points themselves.
+
+\subsection{The upper estimate and an ordered basis}
+Write $D_K$ for the absolute discriminant, $N_A=\NN\fg(A/K)$ for the conductor norm, $c_v$ for the Tamagawa numbers and
+\begin{gather*}
+ \mathcal Q=D_K^{2a} N_A,\quad L_0=\log(e^e\mathcal Q),\quad
+ \ell=\log L_0,\quad U=L_0/\ell,\\
+ h=d_K\hrel(A/K),\qquad B=D_K^{a/2}e^h,\qquad
+ S=\#\Sha(A/K)\prod_{v\nmid\infty} c_v .
+\end{gather*}
+Let $I_L$ be the index of the image of the polarization $\phi_L$ on rational points modulo torsion.
+
+\begin{thm}\label{th:upper}
+We have
+\begin{equation}\label{eq:BS}
+ r\ll U,\qquad
+ S\,R_K(A)\le B\,\ell^r\exp(O(U)),\qquad
+ S\le B\exp(O(U)).
+\end{equation}
+For $r>0$ the free part of $A(K)$ has a basis $P_1,\ldots,P_r$ in nondecreasing canonical height with
+\begin{equation}\label{eq:basis}
+ \sH_L(P_i)\ll (r+1-i)\,r\log(2r)
+    \left(\frac{B\,I_L}{S}\exp(O(U))\right)^{1/(r+1-i)}.
+\end{equation}
+Without a height upper bound in terms of conductor and field discriminant the same estimates hold on replacing $U$ in exponential error terms by $U+\log(2+\max\{h,0\})$.
+\end{thm}
+
+For fixed $K$ the second inequality gives
+\[
+  \limsup_{h\to\infty}
+     \frac{\log\big(\#\Sha(A/K)\,R_K(A)\prod_v c_v\big)}h\le 1
+\]
+where the product uses finite places. This is the upper direction in Hindry's Brauer--Siegel question \cite{Hindry}. We include the Tamagawa factors. There is no lower asymptotic here. Pham \cite[Theorem 1.4 and Section 5]{Pham} already proves the upper direction under automorphy and polarization hypotheses over totally real or CM fields. The analytic input in this paper uses the completed function for the restriction of scalars to $\Q$. In particular no restriction on the signature or the existence of a bounded-degree polarization is imposed in \eqref{eq:BS}.
+
+For $\deg\phi_L$ bounded, $I_L\le(\deg\phi_L)^r$ can be absorbed in $\exp(O(U))$. Indeed, multiplication by $\deg\phi_L$ factors through the polarization in either direction. For $a=1$, \eqref{eq:BS} gives the Goldfeld--Szpiro bound $S\ll_{K,\eps}N_A^{1/2+\eps}$ over every fixed field after using \cite[Theorem 1.1]{HS}. Equation \eqref{eq:basis} recovers the Lang generator estimate over $\Q$ in the form of \cite[(3)]{Surroca}. See \cite{Euler} for a direct treatment of that case, with more precise model-dependent estimates.
+
+\subsection{Dependence on recent results}
+All the theorems are mathematical implications. We have checked the statement interfaces described below. We have neither audited the full external proofs nor compiled their formal developments. No claim is made that this paper is formally verified.
+\begin{itemize}
+\item We take torsion and canonical height inequalities from \cite{AAC}. For Theorem~\ref{th:ls} and the estimates distinguishing individual isotypic factors, we also use the central-projector bound of Pineda Montoya \cite{Pineda}, via weak Bombieri--Lang as a consequence of \cite{OAIWeak}.
+\item For the analytic bounds we use the completed-function assertion specified by \cite{GLn} and rank equality and nonvanishing from \cite{BSD}. The leading-coefficient formula in \cite{BSD} enters \eqref{eq:BS}, \eqref{eq:basis}. The generalized Szpiro estimate of Goel \cite{HS}, which uses \cite[Theorem B and Theorem 14.1]{OAIWeak}, allows the smaller exponential error there.
+\item The lattice estimates \eqref{eq:lattice}--\eqref{eq:count} and the finiteness conclusions do not require the projector bound. A separate argument in Section~\ref{sec:arithmetic} gives the exponential count, the finiteness conclusions and a slower rate for the minima from the arithmetic inputs of \cite{AAC} without analytic continuation.
+\end{itemize}
+\section{Heights on the abelian subvariety generated by small points}
+\label{sec:support}
+We use the Faltings height with any one fixed archimedean normalization differing from Deligne's by a dimension-dependent additive constant. In particular $h_{\rm st}\le h_{\rm rel}$ in matching normalizations. Faltings heights are bounded below in bounded dimension. The two scales $H_0,H$ above are unchanged up to constants by the choice of normalization.
+
+\subsection{The imported statements}
+We record the exact input from the December 2026 work of
+Alpöge, an anonymous collaborator and Claude \cite{AAC}.
+Our references are to the statements and proof entry points in
+Sutherland's edition, pinned to its cited revision.
+We use the following consequences, without independently verifying
+the formal development.
+
+\begin{enumerate}
+\item Rational torsion is uniformly bounded. More precisely, for
+$\dim A\le g$, $[K:\mathbb Q]\le d$, the bound in
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/statements/TorsionConjecture.lean}{\texttt{TorsionConjecture}}
+is $(a_g d)^{a_g}$, where $a_g=\operatorname{ack}(6,g+9)$ in the
+notation of that file
+(\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/01-torsion-lang-silverman-shafarevich/src/Statements/TorsionConjectureProved.lean}{proof}).
+\item Let $C/K$ have dimension $j\ge1$ and let $\iota$ be any
+projective embedding over $K$. Write
+$q_\iota(P)=\lim_{n\to\infty} n^{-2}h(\iota(nP))$ and
+$B=(2[K:\mathbb Q])^{\operatorname{ack}(32,j)}$.
+According to
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/statements/LangSilvermanConjecture.lean}{\texttt{LangSilvermanConjecture}}
+(\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/01-torsion-lang-silverman-shafarevich/src/Statements/LangSilvermanConjectureProved.lean}{proof}),
+the clauses \texttt{LangSilverman}, \texttt{OverGround} and
+\texttt{HeightGap} give, respectively,
+\begin{align*}
+ \max\{1,b(C/K)\}&\le Bq_\iota(P)
+       &&\text{if $\operatorname{End}_K(C)P$ is Zariski dense},\\
+ h_{\rm rel}(C/K)&\le Bq_\iota(P)+O_j(1)
+       &&\text{under the same hypothesis},\\
+ 1&\le Bq_\iota(P) &&\text{for every non-torsion $P$}.
+\end{align*}
+Here we use the generation condition with multiplier one.
+The first inequality uses the good-reduction clause in
+\texttt{Below}, by Néron--Ogg--Shafarevich.
+For the second, apply the Néron-model clause of
+\texttt{RelativeForm.HeightBelow} to a nonzero invariant top form.
+On a smooth affine chart write it as
+$f\,dx_1\wedge\cdots\wedge dx_j$ with the $x_i$ a separating
+transcendence basis, shrinking the chart to make $f$ regular.
+The integral in \texttt{archSqNorm} is the ordinary change of
+variables formula, summing over the finite fibres off a set of
+measure zero. It gives the squared volume norm up to a factor
+depending on $j$. The multipliers giving regular forms in all
+local rings of the Néron model form exactly the fractional ideal
+of integral invariant top forms, by translation invariance.
+Thus \texttt{DegreeBelow} gives the stated normalized degree bound.
+For a symmetric ample $L$ one may use $|L^3|$, so
+$q_\iota=3\widehat h_L$.
+\end{enumerate}
+
+\begin{lem}\label{lem:support}
+Let $A/K$ have dimension at most $g$ and $[K:\mathbb Q]\le d$.
+Let $P_1,\ldots,P_s\in A(K)$ be independent modulo torsion,
+$s\ge1$, and $\widehat h_L(P_i)\le T$.  Put
+\[
+    B=\overline{\langle P_1,\ldots,P_s\rangle}^{\,0}
+\]
+for the identity component of the Zariski closure. Then
+\begin{equation}\label{eq:support}
+ \max\{1,h_{\rm rel}(B/K),h_{\rm st}(B),
+                      \log {\rm N}\mathfrak f(B/K)\}\ll T .
+\end{equation}
+There is a common positive integer $m\ll1$ with $mP_i\in B(K)$,
+and $\langle mP_1,\ldots,mP_s\rangle$ is Zariski dense in $B$.
+\end{lem}
+
+\begin{proof}
+The subvariety $B$ is defined over $K$. The images of the $P_i$
+in $A/B$ are torsion, so the first imported bound gives $m$.
+Multiplication by $m$ maps the original closure onto $B$.
+
+We recall the selection argument of \cite[Lemma~6.2]{GoelNorth}.
+Decompose $B$ up to $K$-isogeny into $a\le g$ pairwise distinct
+$K$-simple isogeny types, with repetitions grouped. For each type
+choose one $Q_j$ among the $mP_i$ whose projection to that isotypic
+factor is non-torsion. Among the $(a+1)^a$ combinations
+$\sum n_j Q_j$, $0\le n_j\le a$, at most $(a+1)^{a-1}$ per type
+have torsion projection, by fixing the other coefficients.
+Choose a combination $Q$ avoiding them all. The norm inequality gives
+$\widehat h_{L|_B}(Q)\le a^4m^2T$.
+Then $\operatorname{End}_K(B)Q$ is dense. Indeed, after passage to
+the isogenous product and clearing the denominators of the
+quasi-inverse, matrix units put multiples of a non-torsion coordinate
+in every copy of each simple factor. The connected closure of each
+such coordinate is a nonzero $K$-abelian subvariety and hence the
+whole simple factor. Applying the second imported bound proves
+\eqref{eq:support} for $b(B/K)$ and both heights, as
+$h_{\rm st}\le h_{\rm rel}$ in matching normalizations.
+
+For the full conductor, the tame part of each exponent is at most
+$2g$. Wild inertia acts through the bounded-degree field generated
+by $B[12]$. Indeed over that field reduction is semistable by the
+semistable reduction criterion, and on a Tate module away from the
+residue characteristic a unipotent pro-$p$ action of wild inertia
+is trivial. Thus the Swan conductor vanishes except in bounded
+residue characteristic. At those primes there are only finitely many
+local extensions of the resulting bounded absolute degrees, so the
+upper ramification breaks are bounded. This proves the claim.
+\end{proof}
+
+\section{Exceptional subvarieties and their degrees}\label{sec:covers}
+
+\subsection{The central-projector input}
+We need the following consequence of Pineda Montoya's result on congruence levels \cite[\S14]{Pineda}. A central idempotent in $\End^0_K(A)=\End_K(A)\otimes_\Z\Q$ selects a sum of $K$-isotypic factors up to isogeny. We write $eA$ for the image of any positive integral multiple of $e$ that is an endomorphism.
+
+\begin{lem}[Pineda Montoya]\label{lem:central}
+There is a positive integer $b_*=b_*(g,d)$ such that $b_*e\in\End_K(A)$ for every central idempotent $e\in\End^0_K(A)$.
+\end{lem}
+
+\begin{proof}[Deduction from the cited theorems]
+Take weak Bombieri--Lang over $\Q$ from \cite[Theorem C(i)]{OAIWeak}, using a projective variety of general type with empty boundary and the proper closed exceptional locus there. By \cite[Corollary 11.2]{Pineda}, the number of points of the fixed-pairing Siegel moduli variety of dimension parameter $h'$ and full level $N>12h'$ is bounded over each field containing the required roots of unity of bounded absolute degree, uniformly in the field. This is condition (10.1) there. For each $\dim A\le g$, select a fixed sufficiently large level prime as in \cite[Theorem 14.2]{Pineda}. Its estimate bounds the least positive denominator $m_A(e)$ in terms of just $\dim A,d$. Take a common multiple of the bounded integers. See also the stronger order control in \cite[Theorem 5.4]{Luo}. We use no effective numerical bound.
+\end{proof}
+
+The uniformity of the denominator is essential for the degree assertion. For example, a quotient of two nonisogenous elliptic curves by the graph of a torsion anti-isometry can be principally polarized while the restrictions to the two factors have degree equal to the gluing level.
+
+\subsection{Covers at two height scales}
+We consider $P\in A(\overline K)$ with $[K(P):\mathbb Q]\le d$.
+The letter $F$ will usually denote $K(P)$.
+
+\begin{prop}\label{prop:cover}
+There are positive constants $c,C$ and a positive integer $M$,
+depending only on $g,d$, with the following properties.
+\begin{enumerate}
+\item Some single proper abelian subvariety $B_0\subsetneq A$ over
+$K$ satisfies
+\[
+  \widehat h_L(P)\le cH_0(A)\quad\Longrightarrow\quad
+  [M]P\in B_0.
+\]
+\item There is a list of at most $C$ proper abelian subvarieties
+$B_i\subsetneq A$ over $\overline K$ such that
+\[
+  \widehat h_L(P)\le cH(A/K(P))\quad\Longrightarrow\quad
+  [M]P\in B_i\quad\text{for some }B_i\text{ defined over } K(P).
+\]
+For any fixed field $F$, a single such subgroup suffices for
+all $P\in A(F)$ at the scale $cH(A/F)$ when $[F:\mathbb Q]\le d$.
+\item If $P\in A(K)$ and $\operatorname{End}_K(A)P$ is not Zariski
+dense, then $[M]P$ belongs to one of at most $g$ fixed proper
+abelian subvarieties over $K$, irrespective of the height of $P$.
+\end{enumerate}
+All the subvarieties in these conclusions satisfy
+$\deg_L B\le C\deg_L A$. Each condition $[M]P\in B$ defines a
+union of at most $M^{2g}$ torsion translates of $B$.
+\end{prop}
+
+Together, parts 2 and 3 give Theorem~\ref{th:ls} and the strong Lang--Silverman alternative
+of Pazuki \cite[Conjecture 5.1]{PazukiReg}, with bounded field
+degree and a polarization defined over the ground field.
+Part 1 gives the coset cover asked for in the second part of
+Goel's \cite[Open Question 6.2]{GoelLang}.
+
+\begin{proof}
+Over a number field $F\supset K$ of bounded absolute degree,
+write $e_1,\ldots,e_t$ for the primitive central projectors in
+$\operatorname{End}^0_F(A)$ and $X_i=e_iA$.
+By Lemma~\ref{lem:central} we have an integer $b_*\ll1$
+clearing their denominators. The addition map
+$s:\prod_i X_i\to A$ is an isogeny with kernel killed by $b_*$,
+as $(b_*e_i)_i$ gives an inverse up to multiplication by $b_*$.
+In particular $\deg s\le b_*^{2g}$.
+
+Any partition into two nonempty unions of these factors gives
+complementary abelian subvarieties $B,B'$ with addition isogeny
+$a:B\times B'\to A$ satisfying the same bound. They are orthogonal
+for $L$ since $\operatorname{Hom}_F(B,(B')^\vee)=0$. Thus
+\[
+   \frac{\deg_L B}{(\dim B)!}\,
+   \frac{\deg_L B'}{(\dim B')!}
+      =\deg(a)\frac{\deg_L A}{(\dim A)!}.
+\]
+Both factors on the left are positive integers. This proves the
+degree bound, including the trivial case $B=0$ separately.
+Orthogonality on the whole product also gives
+\[
+  \sum_i\widehat h_{L|X_i}(b_*e_iP)
+         =b_*^2\widehat h_L(P).
+\]
+
+A nontorsion point $Q\in X(F)$ on an $F$-isotypic variety $X$ has dense
+$\operatorname{End}_F(X)$-orbit. Indeed the connected component
+of the closure of this additive orbit is a nonzero abelian subvariety
+over $F$ stable under all endomorphisms. A proper such subvariety
+would have a nonzero map into a complementary factor by isotypy.
+Composing with a rational projection and clearing denominators
+contradicts stability. Hence the imported height inequalities in
+\S\ref{sec:support} yield
+\[
+   H_0(X)\le H(X/F)\ll\widehat h_{L|X}(Q)
+\]
+for nontorsion $Q\in X(F)$, up to a dimension-dependent
+normalization constant absorbed by the height gap.
+
+The bounded-degree isogeny $s$ gives
+\[
+  H_0(A)\ll\sum_i H_0(X_i),\qquad
+  H(A/F)\ll\sum_i H(X_i/F).
+\]
+Indeed the sets of bad places are related by union, by
+Néron--Ogg--Shafarevich. Faltings heights add on products.
+Their change under $s$ is bounded even over $F$ itself, since
+pullback on invariant top differential lattices of the Néron
+models has cokernel killed by $b_*^{\dim A}$, using the inverse
+up to multiplication. The archimedean volume factor is controlled
+by $\deg s$. The same argument after semistable base change gives
+the stable comparison.
+
+For part 2 choose $i$ with largest $H(X_i/F)$. At a sufficiently
+small fixed $c$, a point in the stated height range has $b_*e_iP$
+torsion. The uniform torsion bound in \S\ref{sec:support} gives a
+common bounded multiple $[M]P$ lying in $(1-e_i)A$. There are
+boundedly many decompositions as $F$ varies. Indeed,
+$\operatorname{Gal}(\overline K/K)$ acts on the integral geometric
+endomorphism lattice of rank at most $4g^2$ through a finite group
+of order bounded in terms of $g$, since finite integral matrix
+groups inject modulo $3$. Each $\operatorname{End}_F(A)$ is a fixed
+subring for a subgroup of this group.
+
+For part 1 let $E/K$ be the Galois field of definition of all
+geometric endomorphisms. Its degree is bounded by the same argument.
+Choose a factor $X_i$ over $E$ maximizing $H_0(X_i)$. Every
+conjugate of $X_i$ has the same stable height. Apply the argument
+to each conjugate over $E K(P)$, where the factors stay isotypic
+since every geometric endomorphism is already defined. All the
+corresponding projections of $P$ are torsion of bounded order.
+The complement of the sum of these distinct conjugate factors
+in the isotypic decomposition is a single subvariety over $K$,
+as required.
+
+For part 3, if all $b_*e_iP$ over $K$ are nontorsion, the
+endomorphism orbit of $P$ is dense. Indeed, postcomposition of
+each $b_*e_i:A\to X_i$ with arbitrary endomorphisms of $X_i$
+and inclusion in $A$ places dense subsets of each $X_i$ in that
+additive orbit. Otherwise a single torsion projection suffices.
+In particular the complement selected in part 2 for $F=K$ is already among the at most $\dim A$ choices here. Increase $M$ to a common multiple in all three cases. Finally,
+$[M]P\in B$ means precisely that $P\in B+A[M]$ over
+$\overline K$.
+\end{proof}
+
+\subsection{Dependence on the field}
+The scale $H(A/K)$ cannot replace $H(A/K(P))$ for quadratic
+points. Take a fixed elliptic curve over $\mathbb Q$ with a
+nontorsion rational point and twist at arbitrarily large primes
+of good reduction. The bad-prime sum is unbounded, whereas over
+the quadratic splitting field the first arbitrarily many multiples
+of the marked point eventually lie in the prescribed height range.
+Proper connected subgroups of an elliptic curve are trivial.
+
+In part 2 even a cover by a bounded number of translates may
+require at least $g$ different underlying subgroups. Take $g$
+pairwise geometrically nonisogenous elliptic curves $E_i/\mathbb Q$
+with nontorsion rational points $Q_i$. Such curves can be selected
+among $y^2=x^3-x+m^2$, $m\ge3$, with $(0,m)$ nontorsion by
+Nagell--Lutz. Choose successively a new prime $p\ge5$ of
+multiplicative reduction for each curve, using Schur's theorem on
+prime divisors of $4-27m^4$ and the constant $c_4=48$.
+Potential good reduction distinguishes it from all the preceding
+curves. Twist $E_i$ by distinct large positive primes $p_i$ of
+simultaneous good reduction, and let $A$ be their product with
+the product polarization. For each $j$ consider the point $P_j$
+with zero $j$-th coordinate and the marked points on all other
+coordinates, transported to the twists. It is defined over the
+compositum of $\mathbb Q(\sqrt{p_i})$ for $i\ne j$, a field
+unramified at $p_j$. All multiples have the same uniform field
+degree bound $2^{g-1}$, and their fields are unramified at $p_j$,
+so the bad-prime sum of $A$ over each is at least $\log p_j$.
+For any fixed number of initial multiples all these points
+therefore qualify once the primes are large.
+The cyclic subgroup generated by each $P_j$ is dense in its
+coordinate hyperplane, by pairwise geometric nonisogeny.
+If a single translate contains two distinct multiples it must have
+that hyperplane as underlying proper abelian subvariety. Taking
+more multiples than the allowed number of translates proves the
+claim for $g\ge2$.
+
+\subsection{Dependence on the polarization}
+The stable assertion allows a geometric symmetric ample $L$. Indeed a field of bounded degree defines all homomorphisms from $A$ to $A^\vee$ by the same finite matrix group argument. The pullback of the Poincaré bundle along $(1,\phi_L)$ represents $2\phi_L$ over that field. Use the proof with this doubled height, keeping the full $\operatorname{Gal}(\overline K/K)$-orbit of the chosen geometric factor. The degree estimate uses orthogonality for the geometric decomposition and the same bounded denominators. Thus the complement is still defined over $K$.
+
+In the \emph{relative} assertion the field of definition of the polarization matters. Take a fixed elliptic curve $E/\Q$ with a point $Q$ of infinite order and put $A=E\times E^{(p)}$, where the second factor is the twist at a large good prime $p$. Identify $A_{\overline\Q}$ with $E^2$ and pull back the product principal polarization under
+\[
+  (X,Y)\longmapsto (X,Y+[n]X).
+\]
+Its geometric degree on $A$ is $2$, and on $E\times0$ it is $1+n^2$. The point $(Q,0)$ has height $(1+n^2)\sH_{[0]}(Q)$. Yet $\hrel(A/\Q)\gg\log p$ for large $p$ by the minimal discriminant formula for the twist, whose minimal discriminant at $p>3$ has valuation six while its complex invariant is fixed. First take $n$ arbitrarily large, then $p$ much larger. The only proper abelian subvariety that can contain a nonzero multiple of the marked point is $E\times0$. Thus the relative alternative with uniform degree control would be false if read as allowing arbitrary geometric polarizations.
+
+\section{Removing the original field discriminant}\label{sec:descent}
+\subsection{Projective coordinates}
+
+We give details allowing simultaneous descent of an arbitrarily
+long list of marked points. Only the degree of the field they
+jointly generate will matter.
+
+\begin{lem}\label{lem:normalized}
+Let $(C,\lambda)$ be a principally polarized abelian variety of
+dimension $j$ over a number field $K$. Write $\widehat h_\lambda$
+for the quadratic height of its principal polarization.  There is
+a projective embedding $\iota$ over $K(C[24])$ by a symmetric line
+bundle inducing a fixed multiple $a_j\lambda$, of degree and ambient
+dimension bounded in terms of $j$, such that
+\[
+  \left|h(\iota(P))-a_j\widehat h_\lambda(P)\right|
+     \ll_j 1+\max\{0,h_{\rm st}(C)\}
+       \qquad(P\in C(\overline{\mathbb Q})).
+\]
+\end{lem}
+
+\begin{proof}
+Work on the fine moduli scheme of principally polarized abelian
+varieties with full symplectic level $24$ over $\mathbb Q(\zeta_{24})$.
+A symplectic basis over $K(C[24])$ gives a point $t$ there.
+In any fixed quasi-projective coordinates its Weil height satisfies
+\[
+    h(t)\ll_j 1+\max\{0,h_{\rm st}(C)\}.
+\]
+Indeed, forget down to theta level $(4,8)$ and take the fourth-order
+theta-null coordinates. This is a quasi-finite map by the theta-null
+theorem. The change to the half-characteristic coordinates is fixed
+and linear. Apply Pazuki's height comparison
+\cite[Corollary~1.3]{PazukiTheta}. For the theta structure and
+coordinate convention see \cite[proof of Theorem~1.1, Steps~3--4]{GoelNorth}.
+The inverse height inequality for a fixed quasi-finite map used here
+follows by stratifying into finitely many affine pieces finite over
+locally closed pieces of the image. Over a dense open in each component
+one obtains finiteness by clearing denominators in integral equations,
+then uses Noetherian induction. On these pieces the integral equations
+and the polynomial root height bound prove the inequality.
+
+On the universal abelian scheme take the pullback of the normalized
+Poincaré bundle by $(1,\lambda)$, which induces $2\lambda$ and is
+symmetric and rigidified.  A fixed high power gives projective
+embeddings over a finite affine cover of the base by trivializing
+the bundle of sections. We may assume the restriction of quartics to
+each embedded fibre is surjective, by taking a sufficiently high
+Veronese of an initial embedding and using relative Serre vanishing.
+The theorem of the cube identifies the pullback under doubling with
+the fourth power. Thus, refining the affine cover if necessary,
+doubling is given by quartics $F_i$ with coefficients regular on
+the base. They have no common zero on the universal projective
+image. Hence on its affine cone there are identities
+\[
+       X_k^b=\sum_i G_{ki}F_i
+\]
+with each $G_{ki}$ homogeneous of degree $b-4$, after increasing $b$.
+Indeed every common zero on the cone is on the zero section, so the
+identities follow from the radical criterion and homogeneity.
+All coefficients used at $t$ have height $O_j(1+h(t))$, since these
+are fixed regular functions on finitely many charts.
+The quartics give $h(\iota(2P))\le4h(\iota(P))+O_j(1+h(t))$.
+The identities, evaluated place by place, give
+\[
+  b h(\iota(P))\le (b-4)h(\iota(P))+h(\iota(2P))+O_j(1+h(t)).
+\]
+Tate's telescoping argument proves the lemma with no dependence on
+the degree of definition of the marked point.
+\end{proof}
+
+\begin{prop}\label{prop:controlledfield}
+Under the hypotheses of Lemma~\ref{lem:support} there are an integer
+$n\ge1$ bounded in terms of $g,d$, a number field $E$ and an abelian
+variety $C_0/E$ with all its $2$-torsion rational such that
+\begin{gather}
+ [E:\mathbb Q]\ll1,\qquad
+ \dim C_0\le 8g,\qquad
+ \log|D_E|+\log {\rm N}\mathfrak f(C_0/E)\ll T ,
+ \label{eq:controlledfield}\\
+ \operatorname{rank} C_0(E)\ge 8s. \nonumber
+\end{gather}
+Moreover a projective embedding of $C_0$ of bounded degree carries
+points $R_1,\ldots,R_s$ with projective heights $\ll T$, and its
+quadratic height on their span satisfies
+\[
+     q_\iota\left(\sum_i u_i R_i\right)
+           = n\,\widehat h_L\left(\sum_i u_iP_i\right)
+                      \qquad(u_i\in\mathbb Z).
+\]
+\end{prop}
+
+\begin{proof}
+Use Zarhin's trick for the line bundle $L|_B$
+\cite[Lemma~5.1]{GoelLang}.  There is a $K$-isogeny
+$\pi:B^8\longrightarrow C=B^4\times(B^\vee)^4$ and a principal
+polarization $\lambda$ on $C$ whose pullback is the product
+polarization.  In each of the eight slots take the points
+$mP_i$ with zeros in the other slots and let $Q_{ki}$ be their
+images by $\pi$. These $8s$ points are independent modulo torsion,
+generate a dense subgroup and have $\widehat h_\lambda\ll T$.
+By Lemma~\ref{lem:support} on $C$ with its symmetric principal
+line bundle, $h_{\rm st}(C)\ll T$. Use Lemma~\ref{lem:normalized} with $j=\dim C$. Write
+$t$ for the resulting point of the fine level scheme, of height $\ll T$. All the
+$\iota(Q_{ki})$ and images of torsion points have height $\ll T$.
+
+Let $E$ be generated over $\Q(\zeta_{24})$ by the projective coordinate ratios of $t$ and of all the $\iota(Q_{ki})$. Here we use the affine chart and trivialization in the proof of Lemma~\ref{lem:normalized}. The moduli point is $E$-rational. Its fibre $C_0$ in the universal family with its level structure and the chosen projective embedding are therefore defined over $E$, and the marked points belong to $C_0(E)$. The level makes all $2$-torsion rational. After extending to $K(C[24])$ we recover our original marked variety. This last field contains $E$ and has bounded degree since the dimension is bounded. We do not include $K$ among the generators of $E$.
+Every generating coordinate has height $\ll T$. Only boundedly
+many are needed to generate $E$, since each strict field enlargement
+multiplies the degree by at least two. A bounded integer combination
+of these generators separates all embeddings of $E$, by avoiding
+the finitely many equality hyperplanes on a sufficiently large
+bounded grid. This primitive element has height $\ll T$.
+Clearing denominators by the leading coefficient of its primitive
+minimal polynomial gives an integral primitive element still of
+height $\ll T$ by the height formula for the Mahler measure.
+Bounding the discriminant of the resulting power basis gives
+$\log|D_E|\ll T$. In particular no discriminant of $K$ appears.
+
+Apply Lemma~\ref{lem:support} over $E$ to the descended points and
+the symmetric hyperplane bundle of the descended embedding. Their
+quadratic heights are $\ll T$ and their span is dense, so this gives
+the conductor estimate in \eqref{eq:controlledfield}.
+Taking $R_i=Q_{5i}$ in the descended coordinates gives the final
+identity with $n=a_jm^2$.
+\end{proof}
+
+\begin{rem}\label{rem:slot}
+For the finiteness argument it matters that the fifth slot is a closed immersion. Indeed in the construction of \cite[Lemma 5.1]{GoelLang} one has
+$\pi(x,y)=(Jx-y,\phi_{L|_B}^{\times4}(x))$ on $B^4\times B^4$. On the first coordinate of the $y$-block this is just negative inclusion into the first copy of $B$. The induced polarization on that slot is the original polarization of $B$.
+\end{rem}
+
+\section{Rank and the leading coefficient}\label{sec:rank}
+We give the analytic estimate with the dependence on the order of vanishing retained. The rank estimate is of Brumer--Mestre type. For comparison with sharper leading-coefficient estimates and an explicit treatment in the elliptic case see \cite{Pham}.
+
+\subsection{External analytic assertions}
+
+Take the finite-place Euler product $L(A/K,s)$ in \cite[Theorem 1.1]{BSD}, including all finite places in the product and using inverse characteristic factors on inertia invariants of $H^1$ with geometric Frobenius. Write $G=a d_K$. The particular analytic assertions we need are
+\begin{enumerate}
+\item the function
+\[
+  \Lambda(s)=\mathcal Q^{s/2}(2\pi)^{-Gs}\Gamma(s)^G L(A/K,s)
+\]
+is entire of order at most one with $\Lambda(s)=\pm\Lambda(2-s)$,
+\item $L(A/K,s)/(s-1)^r$ has a holomorphic continuation without zeros to the union of $\Re s>1$ and a neighborhood of $1$.
+\end{enumerate}
+The second assertion is part of \cite[Theorem 1.1]{BSD}. The first one is a separate input. For it, apply the abelian-variety instance of \cite{GLn} to $\operatorname{Res}_{K/\Q} A$. We give the statement references in Appendix~\ref{sec:analyticdetails}. Indeed $H^1$ of this restriction is the induced representation, by the product decomposition over $\overline\Q$. Local Artin induction, including at ramified primes, gives the same finite $L$-function. The conductor-discriminant formula gives the conductor $D_K^{2a}N_A$. In detail, at a rational prime $p$ its exponent is
+\[
+  2a v_p(D_K)+\sum_{v\mid p}f_{v/p}v(\fg(A/K))
+\]
+with residue degrees $f_{v/p}$. The formula follows from Artin conductor induction on the Weil part. For the monodromy correction, inertia invariants after induction and their monodromy kernels have dimensions multiplied by $f_{v/p}$, by the decomposition over inertia cosets.
+
+By the identity theorem, the analytic assertions refer to the same continuation. Reflection shows that all zeros of $\Lambda$ are $1+i\gamma$ with $\gamma\in\R$ and exactly $r$ occur at $1$. Write
+\[
+ c_r=\lim_{s\to1}\frac{L(A/K,s)}{(s-1)^r}>0 .
+\]
+Positivity follows from the real Euler product and nonvanishing to the right of $1$.
+
+\begin{lem}\label{lem:leading}
+With the two analytic inputs above,
+\[
+ r\ll U,\qquad c_r\le \ell^r\exp(O(U)).
+\]
+\end{lem}
+
+\begin{proof}
+Use $\widehat f(u)=\int_\R f(x)e^{-iux}\,dx$. The explicit formula for an even test function with compactly supported transform, in this normalization, reads
+\begin{align}
+ \sum_\gamma f(\gamma)
+ &=\frac{\log\mathcal Q}{2\pi}\widehat f(0)
+  +\frac{G}{\pi}\int_\R f(x)\Re\left(\frac{\Gamma'}{\Gamma}(1+ix)-\log(2\pi)\right)\,dx
+   \nonumber\\
+ &\hspace{9mm}-\frac1\pi\sum_{n\ge2}\frac{b_n}{n}\widehat f(\log n).
+ \label{eq:explicit}
+\end{align}
+Here $-L'/L(s)=\sum b_n n^{-s}$ in absolute convergence. The Weil bounds, including the weights at bad primes, give $|b_n|\le 2G\sqrt n\log n$ with support on prime powers, using the variety over $\Q$. For the tests below one may obtain \eqref{eq:explicit} directly by integrating $\Lambda'/\Lambda(s)$ against $f((s-1)/i)$ on $\Re s=2$ and shifting to $\Re s=0$. Reflection doubles the original integral. Move the gamma integral to the central line and use the absolutely convergent prime series at $2$. The tests are entire and $O((1+|x|)^{-2})$ on each fixed horizontal strip, with a constant allowed to depend on the test. To justify the shift, Hadamard factorization paired by reflection gives
+\begin{equation}\label{eq:had}
+ \Lambda(1+w)=\mathcal Q^{1/2}(2\pi)^{-G} c_r w^r
+               \prod_{\gamma>0}(1+w^2/\gamma^2).
+\end{equation}
+The product counts multiplicity. Indeed pairing cancels the elementary exponentials, and parity removes the remaining linear exponent. The real part of its logarithmic derivative on $s=2+iy$ bounds the number of ordinates in $[y-1,y+1]$ by $O(\log(\mathcal Q(2+|y|)^G))$, by the Euler series and Stirling's formula. Choose heights in successive unit intervals at distance $\gg1/\log(\mathcal Q(2+|y|)^G)$ from the zeros. On each horizontal segment the logarithmic derivative is $O(\log^2(\mathcal Q(2+|y|)^G))$ by subtracting its value at $2+iy$ in the partial fraction expansion. The near zeros cost this bound, and the distant differences are summable by the unit-interval estimate. This proves the contour assertion.
+
+Take $T=\ell\ge1$ and for $0<t\le1$ use
+\[
+ P_{t,T}(x)=\frac{t}{t^2+x^2}
+       \frac{\cosh(tT)-\cos(Tx)}{\cosh(tT)+1}.
+\]
+It is entire after removal of two singularities, nonnegative on the real axis and bounded there by $t/(t^2+x^2)$. The transform of the latter is $\pi e^{-t|u|}$. Shifting by $\pm T$ shows that $\widehat P_{t,T}$ vanishes for $|u|\ge T$ and
+\[
+  \widehat P_{t,T}(0)=\pi\tanh(tT/2).
+\]
+Its modulus is bounded by the same value. Thus the gamma term in \eqref{eq:explicit} is $O_G(1)$ uniformly, by comparison with the Poisson kernel against $1+\log(2+|x|)$. The prime term is $O_G((1+T)e^{T/2})$ by summing $n^{-1/2}\log n$ up to $e^T$. Put $V=(1+T)e^{T/2}\ll U$. We get
+\begin{equation}\label{eq:kernel}
+ \sum_\gamma P_{t,T}(\gamma)
+      =\tfrac12\log\mathcal Q\,\tanh(tT/2)+O_G(V).
+\end{equation}
+At $t=1/T$ each central zero contributes $T(\cosh 1-1)/(\cosh 1+1)$. Positivity gives $r\ll L_0/T=U$.
+
+By \eqref{eq:had} the logarithmic derivative of $\Lambda(1+t)$ is $\sum_\gamma t/(t^2+\gamma^2)$. Integrate the lower bound \eqref{eq:kernel} for this quantity from $1/T$ to $1$, using $\int_0^\infty(1-\tanh(u/2))\,du<\infty$. This gives
+\[
+  \log\Lambda(1+1/T)\le \log\Lambda(2)-\tfrac12\log\mathcal Q+O_G(U)
+   \le \tfrac12\log\mathcal Q+O_G(U),
+\]
+the last step by absolute Euler convergence. On the other hand \eqref{eq:had} at $w=1/T$ gives a lower bound $\mathcal Q^{1/2}(2\pi)^{-G}c_r T^{-r}$. Comparison proves the result.
+\end{proof}
+
+\section{Growth and finiteness of the lattices}\label{sec:lattices}
+\subsection{Successive minima and counting}
+Let $s(T)$ denote the rank generated by all the points of height $\sH_L\le T$. If it is positive, take $s(T)$ independent such points. Proposition~\ref{prop:controlledfield} supplies a variety over a field $E$ with the logarithm of its completed conductor bounded by $O(T)$. Its field degree and dimension are bounded, so Lemma~\ref{lem:leading} gives
+\begin{equation}\label{eq:countdim}
+ s(T)\ll 1+T/\log(2+T).
+\end{equation}
+The height gap allows us to absorb the one when $s(T)>0$. For any sublattice as in Theorem~\ref{th:lattice}, put $T=\lambda_i^2$. Then $i\le s(T)$, first giving $T\gg i$ and then $T\gg i\log(2i)$. Minkowski's second theorem, using a cube of side $2/\sqrt{s}$ inside the unit ball, gives
+\[
+ \Reg_L(\Lambda)\ge s^{-s}\prod_{i=1}^s\lambda_i^2
+       \ge (c\log(2s))^s.
+\]
+Indeed $s!\ge(s/e)^s$, and $\log(2i)\ge\tfrac12\log(2s)$ for $i\ge\sqrt s$. The remaining loss of at most $(C\log(2s))^{\sqrt s}$ is absorbed into the exponential constant.
+
+In the full free lattice let $N(T)$ count vectors in the height-$T$ ball. They meet at most $4^{s(T)}$ cosets modulo four since their span is generated by a group of rank $s(T)$. Subtracting a representative within each class and dividing by four lands in the height-$T/4$ ball, by the triangle inequality for the norm. Hence $N(T)\le4^{s(T)}N(T/4)$. Iterate down to the height gap and sum \eqref{eq:countdim}. Terms with $T/4^j\ge\sqrt T$ have logarithmic denominator $\gg\log(2+T)$, and the remaining costs sum to $O(1+\sqrt T)$ for $T\ge1$. Restoring bounded torsion proves \eqref{eq:count}.
+
+\subsection{Exponential counting and Northcott consequences}
+Put $R\ge1$ and suppose $\Reg_L(\Lambda)\le R$. From Minkowski's second theorem and the bounds for the first $s-1$ minima, for every fixed $A_0>0$ we have
+\begin{equation}\label{eq:shrink}
+    s^{A_0}\lambda_s^2\ll_{A_0} R .
+\end{equation}
+Indeed $\lambda_s^2\le s^s R/\prod_{i<s}(c i\log(2i))$. The factor multiplying $R$ is at most $s^2 C^s/\log(2s)^{s-1}$, by the product estimate above, so it decays faster than any power of $s$. Also $s^2\log(2s)\ll R$ by \eqref{eq:lattice}.
+
+Take independent points $P_i$ lifting vectors realizing the minima. Apply Proposition~\ref{prop:controlledfield} with $T=\lambda_s^2$. Both the degree over $\Q$ and the number of coordinates of each of the moduli point $t$ and each of the $8s$ marked points are bounded, and their projective heights are $O(T)$. Here we use the finitely many fixed charts in Lemma~\ref{lem:normalized}. An algebraic number of bounded degree and height at most $H'$ has at most $\exp(O(1+H'))$ possibilities, by the coefficient bound on its primitive minimal polynomial. Counting coordinate ratios thus gives at most $\exp(O((1+s)(1+T)))\le\exp(O(R))$ possibilities for these ordered data, including the choice of $s$.
+
+The universal family determines the group law and the principal polarization. By the last identity of Proposition~\ref{prop:controlledfield} and boundedness of $n$ there, the Gram matrix of the selected vectors is therefore among at most $\exp(O(R))$ possibilities. Their index $l$ in $\Lambda$ is at most $s^{s/2}$ by Hadamard's inequality and Minkowski's second theorem. The overlattices of index $l$ correspond to subgroups of order $l$ in $(\Z/l\Z)^s$, generated by at most $s$ elements. Even the bound $l^{s^2}$ suffices since $s^3\log(2s)\ll R$ by \eqref{eq:lattice}. This proves the claimed upper bound.
+
+If the subgroup is dense, $B=A$ in Lemma~\ref{lem:support}. Passing to a finite-index subgroup and multiplying by $m$ preserves density. The connected closure of the $R_i$ in Remark~\ref{rem:slot} therefore recovers a copy of $A$ with its original polarization. This gives the same exponential upper bound for geometric isomorphism classes of the polarized varieties with the ordered tuple of marked multiples. For fixed $K$ a marked geometric isomorphism preserving the origin is unique by density and therefore descends. This proves the upper bound also up to $K$-isomorphism for fixed $K$.
+
+\subsection{A lower bound from a single twist family}
+This direction needs no recent inputs. For even integers $x\ge4$ put $f=x^3-x$ and $P=(x,\sqrt f)$ on $E:y^2=x^3-x$. Its height equals that of the rational point $(fx,f^2)$ on $y^2=x^3-f^2 x$ by the geometric isomorphism. Use the polarization $[0]$ in both cases. We claim
+\begin{equation}\label{eq:twist}
+ \tfrac12\log x\le \sH_{[0]}(P)\le \tfrac12\log x+\frac{2}{3x}.
+\end{equation}
+Write $x_j=x(2^jP)=a_j/b_j$. Start with $(a_0,b_0)=(x,1)$ and iterate
+\[
+  (a,b)\longmapsto ((a^2+b^2)^2,4ab(a^2-b^2)).
+\]
+Coprimality and opposite parity persist. We have $a_j>b_j>0$, since the difference at the next step is $(a^2-2ab-b^2)^2>0$. Also $x_{j+1}\ge x_j/4$. The duplication limit gives
+\[
+ \sH_{[0]}(P)-\tfrac12\log x
+   =\tfrac14\sum_{j\ge0}4^{-j}\log(1+x_j^{-2})
+   \le\tfrac14\sum_{j\ge0}\min(4^j/x^2,4^{-j})\le\frac{2}{3x},
+\]
+splitting at $\lfloor\log_4 x\rfloor$. These heights are strictly increasing, since $\tfrac12\log(1+2/x)>1/(x+2)\ge 2/(3x)$. All even $x$ up to $e^{2R-1}$ in this range therefore give distinct rank-one sublattices with determinant at most $R$. This proves Theorem~\ref{th:lattice}.
+
+\subsection{The intrinsic determinant}
+For the normalization of the Poincaré pairing, the identity $\langle P,\phi_L(P)\rangle_K=2d_K\sH_L(P)$ gives
+\begin{equation}\label{eq:index}
+ (2d_K)^r\Reg_L(A/K)=I_L R_K(A)
+\end{equation}
+by the lattice index formula. Compare \cite[(1)]{PazukiReg}, with the absolute rather than summed pairing there. Duality transposes the matrix, and the pairing on a product is the orthogonal sum of the two pairings. Therefore for $Z(A)=A^4\times(A^\vee)^4$ with the principal polarization $M$ in Zarhin's trick,
+\begin{equation}\label{eq:intr}
+    (2d_K)^{8r}\Reg_M(Z(A)/K)=R_K(A)^8 .
+\end{equation}
+This holds without a polarization on $A$ being specified. In particular
+\[
+ R_K(A)^{1/r}\gg\log(2r)\qquad (r\ge1)
+\]
+and the set of values of $R_K(A)$ below any given bound is finite by Theorem~\ref{th:lattice}.
+
+If $A(K)$ is dense, so is $Z(A)(K)$, by the existence of an isogeny $A\to A^\vee$ over $K$. Thus bounded $R_K(A)$ gives finitely many possibilities for $Z(A)$ in the sense above. The same holds for $A$ itself. Indeed a fixed abelian variety $Z$ over either $K$ or $\overline\Q$ has only finitely many direct factors up to isomorphism over that field. To see it, write $\mathcal O=\End(Z)$ over the chosen field. A factor is the image of an idempotent $e$, and the right ideals $e\mathcal O$ represent only finitely many isomorphism classes by Jordan--Zassenhaus for the order $\mathcal O$ in the semisimple algebra $\End^0(Z)$. Their ranks are bounded and there are only finitely many rational module types. An isomorphism $e\mathcal O\to f\mathcal O$ and its inverse are multiplication by elements of $f\mathcal Oe$ and $e\mathcal Of$ whose composites are $e,f$. These restrict to inverse isomorphisms of the factors.
+
+\subsection{How individual factors enter the regulator}
+We give a refinement using Lemma~\ref{lem:central}. Let $X_j$ be the distinct isotypic subvarieties as in the proof of Proposition~\ref{prop:cover}, over $K$ itself. Set $r_j=\rk X_j(K)$, $H_j=H(X_j/K)$, and form the ordered list $w_1\le\cdots\le w_r$ by repeating $H_j$ precisely $r_j$ times. Thus a summand of rank zero contributes nothing. Put $D(r)=r\log(2r)$.
+\begin{prop}\label{prop:profile}
+For $r>0$ the full lattice satisfies
+\[
+  \lambda_i^2\gg i\log(2i)+w_i,\qquad
+  \Reg_L(A/K)\ge(c\log(2r))^r
+       \prod_j\max(1,H_j/D(r))^{r_j}.
+\]
+The same determinant bound holds for $R_K(A)$, with possibly a different $c$.
+\end{prop}
+\begin{proof}
+The argument with orthogonal projections in Proposition~\ref{prop:cover} gives $\sH_L(P)\gg H_j$ whenever $b_*e_jP$ is nontorsion. The points with height less than a sufficiently small constant times $w_i$ can therefore span rank at most $\sum_{H_j<w_i}r_j<i$. Combine with \eqref{eq:lattice}. Multiplying the resulting bounds and using $i\log(2i)\le D(r)$ gives the determinant inequality by the same Minkowski argument. Apply this inequality to $Z(A)$ in \eqref{eq:intr}. Its isotypic subvarieties are $X_j^4\times Y_j^4$, where $Y_j\subset A^\vee$ is the image of the dual projector. The dual of the bounded-degree addition isogeny maps $Y_j$ to $X_j^\vee$ by an isogeny of bounded degree. In particular $Y_j$ has rank $r_j$. Thus their ranks in $Z(A)$ are $8r_j$ and their scales are $\gg H_j$ by additivity, the lower bound for heights and the union of bad places. Taking eighth roots proves the claim.
+\end{proof}
+
+For instance, take $A(K)$ dense and let $r_0$ be the largest rank over $K$ of a proper abelian subvariety defined over $K$. Removing a factor of largest $H_j$ leaves rank $r-r_j\le r_0$ and $H_j\gg H(A/K)$. Both regulators are therefore at least
+\[
+ (c'\log(2r))^r\max(1,H(A/K)/D(r))^{r-r_0}.
+\]
+In particular each is $\gg H(A/K)$, uniformly even in $r$, since $r-r_0\ge1$ and $(c'\log(2r))^r/D(r)$ has a positive infimum.
+
+\section{Periods and the upper Brauer--Siegel estimate}\label{sec:upper}
+\subsection{Comparing the period to the height}
+
+Normalize the period as in \cite[Theorem 1.1]{BSD}. For a nonzero invariant top differential $\omega$ over $K$ take a generator $\omega_v$ of the local Néron line at each finite place, and set
+\[
+ \Omega_K(A)=D_K^{-a/2}\prod_{v\mid\infty}
+       \int_{A(K_v)}|\omega|_v
+       \prod_{v\nmid\infty}|\omega/\omega_v|_v .
+\]
+This includes all real components. At complex places use $2\,dx\,dy$ in each coordinate and squared modulus for scalars. Put $H_*=2+\max\{0,\hst(A)\}$.
+
+\begin{lem}\label{lem:period}
+Uniformly for the stated dimensions and field degrees,
+\[
+  \log\Omega_K(A)=-\log B+O(\log H_*).
+\]
+Over a totally imaginary field the error is $O(1)$.
+\end{lem}
+
+\begin{proof}
+The finite product times the product of Hodge norms $\|\omega\|_\sigma$ over all embeddings equals $\exp(-h+O(1))$ by the arithmetic degree of the Néron line. Each complex place contributes two norms and the integral there equals their product up to a dimension constant. It remains to estimate the ratio at each real place. Compare \cite[Section 5]{Pham}.
+
+For this proof choose an auxiliary $K$-polarization of Euler characteristic $q\ll H_*^{O(1)}$, irrespective of the degree of the line bundle in the statement. This is the minimal polarization bound of Gaudron--Rémond \cite[Theorem 1.1]{GR}. A polarization given as a homomorphism can always be doubled to obtain a symmetric ample line bundle by pulling back the Poincaré bundle. Give the complex tangent space the Hermitian metric of the chosen polarization. The full period lattice $\Pi$ has real covolume $q$, by integration of the top exterior power of its Riemann form divided by $a!$. Its shortest nonzero length $\rho$ satisfies $\rho^{-2}\ll H_*$ by the matrix lemma \cite[Theorem 3.1]{PazukiReg}, since $d_K$ is bounded. This version allows arbitrary polarizations.
+
+Complex conjugation acts antiunitarily. Its two real eigenspaces are orthogonal of dimension $a$. They are spanned by the corresponding eigensublattices $\Pi^\pm$, as $2\Pi\subset\Pi^+\oplus\Pi^-$. Write $v_\pm$ for their Euclidean covolumes in those spaces. Then
+\[
+ v_\pm\gg_a\rho^a,\qquad q\le v_+v_-\le 2^{2a}q.
+\]
+The lower bound follows by packing balls of radius $\rho/2$. In a real orthonormal basis of the fixed subspace, which is also a unitary basis of the complex tangent space, the integral on the real identity component is the absolute coefficient of $\omega$ times $v_+$. The Hodge norm equals that absolute coefficient times $\sqrt q$ up to a dimension constant. Every real component contains a real point killed by two, since twice any real point lies in the identity component by the norm map and doubling is onto that component. Thus the number of components is bounded. The ratio is comparable to $v_+/\sqrt q$, bounded above and below by fixed powers of $H_*$ times dimension constants, as desired.
+\end{proof}
+
+\subsection{Cancellation of the rank factor}
+
+From the leading-coefficient identity in \cite[Theorem 1.1]{BSD},
+\[
+ S R_K(A)=
+  \frac{\#A(K)_{\tor}\,\#A^\vee(K)_{\tor}\ c_r}{\Omega_K(A)} .
+\]
+The torsion input, Lemmas~\ref{lem:leading} and~\ref{lem:period} give
+\begin{equation}\label{eq:intermediate}
+   S R_K(A)\le B\,\ell^r\exp(O(U+\log H_*)).
+\end{equation}
+The height bound of Goel \cite[Theorem 1.1]{HS} gives, for each $\eps>0$,
+\begin{equation}\label{eq:hs}
+ h\le (a/2+\eps)(\log D_K+\log N_A)+O_\eps(1).
+\end{equation}
+Thus $\log H_*\ll U$. Neither this use of \eqref{eq:hs} nor the term $\log H_*$ in \eqref{eq:intermediate} is needed over totally imaginary fields.
+
+By \eqref{eq:intr} and Theorem~\ref{th:lattice} one has $R_K(A)\ge(c\log(2r))^r$ for $r\ge1$. The estimate
+\begin{equation}\label{eq:cancel}
+ \left(\frac{C\ell}{\log(2r)}\right)^r\le\exp(O_C(U))
+\end{equation}
+holds for any fixed $C>0$. Indeed for $r\ge\sqrt{L_0}$ the ratio inside parentheses is bounded and $r\ll U$. Otherwise use $\sqrt{L_0}\log(2\ell)\ll U$. This proves \eqref{eq:BS}, including the immediate case of rank zero. In fact the estimate for $S$ can be divided by the product of the $\max(1,H_j/D(r))^{r_j}$ of Proposition~\ref{prop:profile} when using the additional projector input.
+
+For fixed $K$, the bad-prime lower bound for the relative height \cite[Theorem 1.1]{PazukiReg} and the local conductor argument of Lemma~\ref{lem:support} give $\log\mathcal Q\ll_K 1+\max\{h,0\}$. Consequently $U+r\log\ell=o(h)$ as $h\to\infty$, proving the claimed upper asymptotic directly from \eqref{eq:intermediate}. In particular this implication does not need \eqref{eq:hs}.
+
+
+\subsection{Basis lengths and soluble torsors}
+Put $k_i=r+1-i$ and $D(r)=r\log(2r)$ as before. Choose independent vectors $v_i$ realizing the successive minima of the full free lattice. Their squared norms are $\lambda_i^2$. The lower bounds of Theorem~\ref{th:lattice} give
+\[
+  \prod_{j<i}\lambda_j^2
+       \ge c_0^r D(r)^{r-k_i}
+\]
+by multiplying the bounds $c j\log(2j)$, using $\prod_{j=1}^r j\log(2j)\ge (c' D(r))^r$ and omitting the last $k_i$ terms, each at most $D(r)$ before scaling. We may decrease $c_0$ to at most one. By Minkowski's second theorem, \eqref{eq:index} and \eqref{eq:BS},
+\[
+  c_0^r D(r)^{r-k_i}(\lambda_i^2)^{k_i}
+     \le\prod_{j=1}^r\lambda_j^2
+     \le r^r\Reg_L(A/K)
+     \le r^r I_L B\,\ell^r\exp(O(U))/S.
+\]
+Use \eqref{eq:cancel} and define $V=(B I_L/S)\exp(CU)$, choosing $C$ sufficiently large. We get
+\begin{equation}\label{eq:indep}
+   \lambda_i^2\le D(r) V^{1/k_i},\qquad \log V\ge r.
+\end{equation}
+The latter follows by increasing $C$, since $I_L\ge1$, $S\le B\exp(O(U))$ and $r\ll U$.
+
+To pass to a basis let $\Lambda_i$ be the saturation of the first $i$ independent vectors and $\Lambda_0=0$. Lift a generator of $\Lambda_i/\Lambda_{i-1}$, whose projection normal to the preceding span has length at most $\lambda_i$ since the projection of $v_i$ is a nonzero multiple of it. Working backwards, subtract integer multiples of $v_{i-1},\ldots,v_1$ to round the earlier Gram--Schmidt coefficients to $[-1/2,1/2]$. This leaves the projection unchanged and yields a basis vector of squared norm at most
+\[
+  \lambda_i^2+\tfrac14\sum_{j<i}\lambda_j^2
+    \le D(r)\sum_{l=k_i}^r V^{1/l}
+    \ll k_i D(r) V^{1/k_i}.
+\]
+Indeed the terms through $2k_i$ are immediate. The rest, divided by $V^{1/k_i}$, sum to at most $r\exp(-r/(2k_i))\ll k_i$. Taking the lifts for all $i$ gives a basis. Sorting does not spoil the bound, since $k V^{1/k}$ decreases for $1\le k\le r$. Using \eqref{eq:intermediate} throughout gives the version with larger error. This proves Theorem~\ref{th:upper}.
+
+Here is a related intrinsic bound that avoids the cost of summing the heights of a basis. Let $X$ be a torsor under $A$ with an ample line bundle $\mathcal N$, both over $K$. Write $\lambda:A\to A^\vee$ for the associated polarization, $I_\lambda$ for its free index, and $\sH_\lambda$ for its quadratic height. For $P\in X(K)$ let $t_P:A\to X$ send $Q$ to $P+Q$. Define
+\[
+ s(P)=\big[t_P^*\mathcal N\otimes([-1]^*t_P^*\mathcal N)^{-1}\big]\in A^\vee(K),
+ \qquad
+ h_{\mathcal N}^{\rm cen}(P)=\sH_\lambda\big(\tfrac12\lambda^{-1}s(P)\big)
+\]
+where the inverse is over $\Q$ on rational points tensored with $\Q$. This is a height measured from the symmetry center of the polarization data.
+
+\begin{cor}\label{cor:torsor}
+If $X(K)\ne\varnothing$ and $r>0$ then there exists $P\in X(K)$ with
+\[
+ h_{\mathcal N}^{\rm cen}(P)
+ \ll r\log(2r)\,(B I_\lambda/S)\exp(O(U)).
+\]
+For rank zero this height vanishes on $X(K)$.
+\end{cor}
+
+\begin{proof}
+For any $P_0\in X(K)$ we have $s(P_0+Q)=s(P_0)+2\lambda(Q)$, by the definition of the polarization and inversion on $\operatorname{Pic}^0$. In the lattice for $\lambda$ we want to translate $\lambda^{-1}s(P_0)/2$ close to zero. The estimates for $\lambda_i$ hold also for this polarization by using the symmetric bundle $t_{P_0}^*\mathcal N\otimes[-1]^*t_{P_0}^*\mathcal N$ inducing $2\lambda$ and absorbing $2^r$ in $\exp(O(U))$. Round backwards with all the independent vectors above. The squared distance is at most $\sum_{j=1}^r\lambda_j^2/4$, giving the result by the sum estimate at $k_i=1$.
+\end{proof}
+This is an intrinsic existence bound. Turning it into a bound for the coordinates of a specified projective model also requires a comparison of heights for that model.
+
+\section{An arithmetic version without analytic rank input}
+\label{sec:arithmetic}
+
+Here is a separate argument, using no $L$-function of an abelian
+variety, giving the qualitative conclusions with a weaker rate.
+Define $W(t)=(\log^{(4)} t)^{1/6}$ for sufficiently large $t$, with
+$\log^{(4)}$ the fourth iterated natural logarithm, and put $W(t)=1$
+until this expression exceeds one. We have
+\begin{equation}\label{eq:arithmetic}
+ \lambda_i^2\gg i W(i),\qquad
+ \operatorname{Reg}_L(\Lambda)^{1/r}\gg W(r),\qquad
+ \log\#\{P\in A(K):\widehat h_L(P)\le T\}\ll 1+T/W(T)
+\end{equation}
+for any rank-$r$ Mordell--Weil sublattice $\Lambda$, $r\ge1$.
+Here $\lambda_i$ denotes a successive minimum for the norm
+$\widehat h_L^{1/2}$ and the regulator is the Gram determinant.
+The use of torsion of class groups to bound rank is classical.
+For sublogarithmic rank from the same class-group input, with
+dependence on the ground-field discriminant, see
+\cite[Theorem~A]{GoelRank}.
+
+We use the
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/statements/ClassGroupsAndFields.lean}{\texttt{CountsFiveExponentials}}
+clause of \cite{AAC}
+(\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/11-abc-roth-subspace-class-groups/src/Statements/ClassGroupsAndFieldsProved.lean}{proof}).
+For any number field $E$ of degree $D$ and any integer $q\ge0$
+this gives, on setting $\ell=2$,
+\[
+ |\operatorname{Cl}(E)[2]|
+   \le \operatorname{tower}_5\big(2^{7(2D+6)^4}(q+1)^6\big)
+           |D_E|^{1/(q+1)},\qquad
+ \operatorname{tower}_0(u)=u,\quad
+ \operatorname{tower}_{k+1}(u)=2^{\operatorname{tower}_k(u)}.
+\]
+
+Let $s$ be the rank generated by all points of height at most $T$,
+and suppose $s>0$. Apply Proposition~\ref{prop:controlledfield} to
+$s$ independent such points.  On $C_0/E$, take $\Sigma$ to consist
+of the archimedean places and those over $2$ or of bad reduction.
+Since the conductor has logarithmic norm $O(T)$, we have
+$|\Sigma|\ll1+T/\log(2+T)$ by the elementary primorial bound and
+the bounded field degree.  All $2$-torsion is rational over $E$.
+Thus Kummer theory, with $j=\dim C_0$, gives
+\[
+ 8s\le\operatorname{rank} C_0(E)
+ \le 2j\big(D+|\Sigma|+\log_2|\operatorname{Cl}(E)[2]|\big).
+\]
+Indeed the Kummer map is unramified outside $\Sigma$, since over
+each such local ring multiplication by two is finite étale on the
+abelian scheme. Each of its $2j$ components therefore lies in the
+group of squareclasses of even valuation outside $\Sigma$. This
+group is an extension of the $2$-torsion of the $\Sigma$-class
+group by $\Sigma$-units modulo squares. Use the unit theorem and
+the fact that the $2$-rank of a quotient of a finite abelian group
+does not exceed that of the group.
+
+For large $T$ take $q=\lfloor c W(T)\rfloor$ with $c>0$ small
+in terms of the degree bound. Then the logarithm of the tower is
+$\ll\sqrt T$, by applying four logarithms and taking $c$ small.
+Consequently $s\ll T/W(T)$, using $\log|D_E|\ll T$.
+For bounded $T$ use $q=1$ and the uniform height gap.
+Putting $T=\lambda_i^2$ first gives $\lambda_i^2\gg i$, and then
+$\lambda_i^2\gg iW(i)$. Minkowski's second theorem gives
+\[
+ \operatorname{Reg}_L(\Lambda)
+       \ge r^{-r}\prod_{i=1}^r\lambda_i^2
+       \ge c_1^r W(r)^r,
+\]
+by Stirling's bound and $W(i)\gg W(r)$ for $\sqrt r\le i\le r$,
+absorbing the loss $W(r)^{O(\sqrt r)}$ into the exponential constant.
+
+Finally in the torsion-free lattice the height-$T$ ball meets at
+most $4^s$ classes modulo four. Subtracting a representative within
+each class and dividing by four lands in the height-$T/4$ ball.
+Iteration down to the height gap costs
+$O(1+T/W(T))$ in the logarithm, splitting the sum at
+$T/4^j=\sqrt T$. Restoring the bounded torsion proves
+\eqref{eq:arithmetic}.
+
+Since $W(r)$ tends to infinity, a bounded determinant still bounds the rank. In fact \eqref{eq:shrink} still holds by the last product estimate with $W$ in place of the logarithm. Thus the exponential counting result and the argument for the intrinsic determinant in Section~\ref{sec:lattices} still apply.
+
+\appendix
+\section{The completed-function input}\label{sec:analyticdetails}
+We spell out the passage from \cite{GLn} to the analytic input. The
+line references below refer to \texttt{Challenge.lean} at the revision
+in the bibliography. The challenge file specifies statements. The proof
+source for the result declarations is \texttt{Results/Main.lean} and its imports.
+For an interpretation of the statements see also \cite[Section 4.6 and
+Appendix B.16]{Raum}.
+
+Let $A/\mathbb Q$ be an abelian variety of dimension $g$. Its local factors
+in the following argument are
+\[
+  L_p(s)^{-1}=\det(1-p^{-s}\operatorname{Fr}_p
+       \mid H^1_{\mathrm{\acute et}}(A_{\overline{\mathbb Q}},
+                       \mathbb Q_\ell)^{I_p}), \qquad \ell\ne p ,
+\]
+where $\operatorname{Fr}_p$ is geometric Frobenius. Write $N_A$ for its
+Artin conductor, $L(s)=\prod_p L_p(s)$ for $\Re s>3/2$, and
+\[
+  \Lambda(s)=N_A^{s/2}(2\pi)^{-gs}\Gamma(s)^g L(s).
+\]
+The assertions we use are that this function continues to an entire function
+of order at most one with $\Lambda(s)=w_A\Lambda(2-s)$ and $w_A=\pm1$.
+
+Here are the projections giving those assertions.
+\begin{enumerate}
+\item
+\texttt{Results.words} includes \texttt{LocalCorrespondence.LLC}, which
+supplies a choice of the local data, and \texttt{LocalConstantsAreDeligne}
+(lines 8289, 19589 and 37621--37623). In
+\texttt{Results.weights\_zero\_one\_iff\_abelian\_varieties}
+(lines 37686--37690) take the all-number-fields clause for this choice
+and $F=\mathbb Q$. In \texttt{AbelGeometry.Clauses} take
+\texttt{Modularity}, then \texttt{IsEtaleModular.modular}
+(lines 33841--33866 and the definition of \texttt{Clauses} immediately
+following). The input variety is a proper geometrically integral group
+scheme, as required in line 19092.
+\item
+The resulting \texttt{IsModular} has one system $D$ of factors for all
+coefficient primes (lines 24532 ff.). The actual rational Tate module
+in an integral basis is a \texttt{Tate} realization in lines 19170 ff., since
+the quotient map $V_\ell A\to V_\ell A/T_\ell A=A[\ell^\infty]$
+is equivariant with the specified lattice kernel. Extend the matrices
+to $\overline{\mathbb Q}_\ell$. The \texttt{cohomology} and
+\texttt{galois} clauses allow the dual representation itself as its
+semisimplification. This dual is $H^1$ by the usual Tate-module
+identification. In \texttt{IsGaloisSide.factors} take $D'=D$
+(lines 24258 ff.). The resulting \texttt{IsSerreFactors} includes
+\texttt{IsIntrinsic.away}, which gives exactly the polynomial on inertia
+invariants above, including the inverse of an arithmetic Frobenius
+(lines 24138 ff.). The same $D$ applies as we vary $\ell$ away from each
+$p$, so the argument includes the bad primes.
+\item
+For the conductor choose the standard model of $\mathbb Q$ inside the
+algebraic numbers and identify the two algebraic closures over it.
+In \texttt{IsGaloisSide.models} use
+\texttt{IsCompatible.conductor} (lines 24249 ff.).
+The \texttt{HasArtinConductor} formula (lines 19613--19624) has
+discriminant factor $1$ over $\mathbb Q$. Its local exponent is the
+finite-inertia Artin sum in the lower ramification numbering
+(lines 7133--7142), plus
+$\dim V^{I}-\dim(\ker N)^{I}$ for the Weil--Deligne representation
+$(V,N)$. This is the usual conductor formula. For each fixed prime choose
+$\ell\ne p$ to use the ordinary inertia exponential in lines 1257 and 9545.
+The completion parameter is common to all these choices, so its
+$p$-adic exponent is the one just described for every $p$.
+\item
+In \texttt{IsModular.equation} the pole multiset is empty,
+the weight is $1$, and the gamma factor is $\Gamma_{\mathbb C}(s)^g$.
+In lines 9833--9836 and 24158 ff. the shifted variable is $z=s-1/2$.
+The completed function therefore differs from $\Lambda(s)$ by the
+constant $2^g N_A^{-1/4}$, using
+$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)$.
+The predicate \texttt{Completes} includes entireness, and
+\texttt{IsLFunction.analytic} supplies the order bound via
+\texttt{IsAnalytic.complete} (lines 24174 ff., 24240 ff.).
+The equation reflects $s$ about $1$.
+\end{enumerate}
+As $L(s)$ is real on the real axis of absolute convergence and self-dual in the indicated equation, reflection has sign $\pm1$ by applying the equation twice. No computation of that sign is needed here.
+
+\begin{thebibliography}{99}\small
+\setlength\itemsep{2pt}\setlength\parskip{0pt}
+\bibitem{AAC} L.~Alpöge, an anonymous collaborator and Claude,
+\emph{Lean proofs of 41 statements in arithmetic geometry and
+number theory}, December 2026. A.~V.~Sutherland's
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13}{readable edition at revision \texttt{d4095ece07ab}},
+projects 01 and 11. The statement files contain the challenges.
+The separate proof files give the entry points.
+
+\bibitem{PazukiTheta} F.~Pazuki, Theta height and Faltings height,
+\emph{Bull. Soc. Math. France} \textbf{140} (2012), 19--49,
+\href{https://arxiv.org/abs/0907.1458}{arXiv:0907.1458}.
+
+\bibitem{PazukiReg} F.~Pazuki, Heights, ranks and regulators of
+abelian varieties,
+\href{https://arxiv.org/abs/1506.05165}{arXiv:1506.05165}.
+
+\bibitem{GoelNorth} D.~Goel, Effective Shafarevich, isogeny, and
+unfixed-conductor Northcott bounds for abelian varieties,
+\href{https://hexagonmath.org/abs/2612.01092}{hexagon:2612.01092}.
+
+\bibitem{GoelLang} D.~Goel, Higher-dimensional Merel torsion bounds
+and the uniform Lang--Silverman conjecture for abelian varieties
+over number fields,
+\href{https://hexagonmath.org/abs/2612.01616v2}{hexagon:2612.01616v2}.
+
+\bibitem{GoelRank} D.~Goel, Abelian varieties have sublogarithmic
+algebraic rank and bounded-exponent class groups force large
+regulators,
+\href{https://hexagonmath.org/abs/2612.01114v1}{hexagon:2612.01114v1}.
+
+\bibitem{Luo} Z.~Luo, Uniform torsion on abelian varieties in all
+dimensions and Galois-stable cyclic subgroups,
+\href{https://hexagonmath.org/abs/2612.08268v1}{hexagon:2612.08268v1}.
+
+\bibitem{OAIWeak} OpenAI, Vojta's conjecture and strong
+Bombieri--Lang, December 11, 2026,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{preprint}.
+
+\bibitem{Pineda} S.~Pineda Montoya, Torsion maps, congruence levels
+and the Frey--Mazur problem for abelian varieties,
+\href{https://hexagonmath.org/abs/2612.02301v1}{hexagon:2612.02301v1}.
+
+\bibitem{BSD} OpenAI, \emph{The Birch and Swinnerton-Dyer conjecture
+for abelian varieties over number fields}, preprint, 25 December 2026,
+Theorem 1.1. \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf}{OpenAI Math preprint, revision \texttt{0364b3e0}}.
+
+\bibitem{GLn} \texttt{constantterm/gln}, Lean sources, revision
+\url{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}.
+See \texttt{Challenge.lean} for the statements, and
+\texttt{Results/Main.lean} for the result declarations.
+
+\bibitem{Raum} M. Raum, \emph{Langlands reciprocity and related
+conjectures in the Lean repository \texttt{constantterm/gln}},
+\url{https://hexagonmath.org/2612.12112v1}.
+
+\bibitem{GR} É.~Gaudron and G.~Rémond, Polarisations et isogénies,
+\emph{Duke Math. J.} \textbf{163} (2014), 2057--2108.
+
+\bibitem{Hindry} M.~Hindry, Why is it difficult to compute the Mordell--Weil group?, in \emph{Diophantine Geometry}, CRM Series~4, Edizioni della Normale, Pisa, 2007, 197--219.
+
+\bibitem{HS} D.~Goel, Hindry's (2007) generalized Szpiro conjecture holds in all dimensions,
+\href{https://hexagonmath.org/abs/2612.01591v2}{hexagon:2612.01591v2}. The title page also records a v3 release on \href{https://doi.org/10.5281/zenodo.25548845}{Zenodo}.
+
+\bibitem{Pham} M.~K.~Pham, All-rank Goldfeld--Szpiro bounds, uniform regulator positivity, vertical zero repulsion, Hindry Brauer--Siegel fluctuations, and complete Tate--Shafarevich group decidability,
+\href{https://hexagonmath.org/abs/2612.09529v1}{hexagon:2612.09529v1}.
+
+\bibitem{Surroca} A.~Surroca Ortiz, Conjectural estimates on the Mordell--Weil and Tate--Shafarevich groups of an abelian variety,
+\href{https://arxiv.org/abs/0801.1054}{arXiv:0801.1054}.
+
+\bibitem{Euler} W.~Nilsson, Small rational points on genus-one curves and four questions of Euler, \href{https://github.com/WillyNilsson/ResearchReplay/tree/d10c89ee95fbbbda5c07a86d44f2bdf1ad74f92c/research-notes/historical-problems/euler-heights}{research draft and checks}, December 2026.
+\end{thebibliography}
+\end{document}
