@@ -1,0 +1,150 @@
+def Nilsson.Kuga.Regular.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} → [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → QuadraticForm K T → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q => Function.Injective ⇑(QuadraticMap.polarBilin Q)
+def Nilsson.Kuga.Action.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) → (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q u g =>
+  ∀ (x : T), u.conj ((Nilsson.Kuga.left Q) x) = (Nilsson.Kuga.left Q) (g x)
+def Nilsson.Kuga.Fix.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [CharZero K] →
+        [inst_2 : AddCommGroup T] →
+          [inst_3 : Module K T] →
+            [FiniteDimensional K T] →
+              (Q : QuadraticForm K T) → Nilsson.Kuga.Regular Q → (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → Prop :=
+fun {K} {T} [Field K] [CharZero K] [AddCommGroup T] [Module K T] [FiniteDimensional K T] Q hn u =>
+  ∀ (X : Module.End K (CliffordAlgebra Q)),
+    (Nilsson.Kuga.projector Q hn) (u.conj X) = u.conj ((Nilsson.Kuga.projector Q hn) X)
+structure Nilsson.Kuga.Compatible.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) (u : CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q)
+  (P : LinearMap.BilinForm K (CliffordAlgebra Q)) : Prop
+number of parameters: 8
+fields:
+  Nilsson.Kuga.Compatible.right : ∀ (a b : CliffordAlgebra Q), u (a * b) = u a * b
+  Nilsson.Kuga.Compatible.parity : ∀ (a : CliffordAlgebra Q),
+      u (CliffordAlgebra.involute a) = CliffordAlgebra.involute (u a)
+  Nilsson.Kuga.Compatible.polar : ∀ (a b : CliffordAlgebra Q), (P (u a)) (u b) = (P a) b
+constructor:
+  Nilsson.Kuga.Compatible.mk.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} {u : CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q}
+    {P : LinearMap.BilinForm K (CliffordAlgebra Q)} (right : ∀ (a b : CliffordAlgebra Q), u (a * b) = u a * b)
+    (parity : ∀ (a : CliffordAlgebra Q), u (CliffordAlgebra.involute a) = CliffordAlgebra.involute (u a))
+    (polar : ∀ (a b : CliffordAlgebra Q), (P (u a)) (u b) = (P a) b) : Nilsson.Kuga.Compatible Q u P
+def Nilsson.Kuga.Oriented.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → Submodule K T → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] S g => ∃ (h : ∀ x ∈ S, g x ∈ S), LinearMap.det ((↑g).restrict h) = 1
+def Nilsson.Kuga.Stable.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] → [inst_1 : AddCommGroup T] → [inst_2 : Module K T] → Module.End K T → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] p g => ∀ (t : T), p t = t → p (g t) = g t
+def Nilsson.Kuga.Projects.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] → (Q : QuadraticForm K T) → Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q H => ∀ v ∈ H, ∃ g, Nilsson.Kuga.Action Q v g
+def Nilsson.Kuga.Image.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) → Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q H g => ∃ v ∈ H, Nilsson.Kuga.Action Q v g
+structure Nilsson.Kuga.Paired.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) (p q : Module.End K T) : Prop
+number of parameters: 8
+fields:
+  Nilsson.Kuga.Paired.pp : ∀ (t : T), p (p t) = p t
+  Nilsson.Kuga.Paired.qq : ∀ (t : T), q (q t) = q t
+  Nilsson.Kuga.Paired.pq : ∀ (t : T), p (q t) = 0
+  Nilsson.Kuga.Paired.qp : ∀ (t : T), q (p t) = 0
+  Nilsson.Kuga.Paired.adj : ∀ (x y : T), ((QuadraticMap.polarBilin Q) (p x)) y = ((QuadraticMap.polarBilin Q) x) (q y)
+constructor:
+  Nilsson.Kuga.Paired.mk.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} {p q : Module.End K T} (pp : ∀ (t : T), p (p t) = p t) (qq : ∀ (t : T), q (q t) = q t)
+    (pq : ∀ (t : T), p (q t) = 0) (qp : ∀ (t : T), q (p t) = 0)
+    (adj : ∀ (x y : T), ((QuadraticMap.polarBilin Q) (p x)) y = ((QuadraticMap.polarBilin Q) x) (q y)) :
+    Nilsson.Kuga.Paired Q p q
+def Nilsson.Kuga.Blocks.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          QuadraticForm K T →
+            {I : Type u_3} →
+              {J : Type u_4} →
+                Submodule K T →
+                  (I → Submodule K T) → (J → Module.End K T) → (J → Module.End K T) → (T ≃ₗ[K] T) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q {I} {J} N S p q g =>
+  (∀ (t : T), Q (g t) = Q t) ∧
+    (∀ t ∈ N, g t = t) ∧
+      (∀ (i : I), Nilsson.Kuga.Oriented (S i) g) ∧ ∀ (j : J), Nilsson.Kuga.Stable (p j) g ∧ Nilsson.Kuga.Stable (q j) g
+structure Nilsson.Kuga.Data.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+  (Q : QuadraticForm K T) (P : LinearMap.BilinForm K (CliffordAlgebra Q))
+  (H : Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q)) {I : Type u_3} {J : Type u_4} (N : Submodule K T)
+  (S : I → Submodule K T) (p q : J → Module.End K T) : Prop
+number of parameters: 14
+fields:
+  Nilsson.Kuga.Data.nz : P ≠ 0
+  Nilsson.Kuga.Data.neg : LinearEquiv.neg K ∈ H
+  Nilsson.Kuga.Data.sym : ∀ v ∈ H, Nilsson.Kuga.Compatible Q v P
+  Nilsson.Kuga.Data.proj : Nilsson.Kuga.Projects Q H
+  Nilsson.Kuga.Data.adj : ∀ (j : J), Nilsson.Kuga.Paired Q (p j) (q j)
+  Nilsson.Kuga.Data.image : ∀ (g : T ≃ₗ[K] T), Nilsson.Kuga.Image Q H g ↔ Nilsson.Kuga.Blocks Q N S p q g
+constructor:
+  Nilsson.Kuga.Data.mk.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} [Field K] [AddCommGroup T] [Module K T]
+    {Q : QuadraticForm K T} {P : LinearMap.BilinForm K (CliffordAlgebra Q)}
+    {H : Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q)} {I : Type u_3} {J : Type u_4} {N : Submodule K T}
+    {S : I → Submodule K T} {p q : J → Module.End K T} (nz : P ≠ 0) (neg : LinearEquiv.neg K ∈ H)
+    (sym : ∀ v ∈ H, Nilsson.Kuga.Compatible Q v P) (proj : Nilsson.Kuga.Projects Q H)
+    (adj : ∀ (j : J), Nilsson.Kuga.Paired Q (p j) (q j))
+    (image : ∀ (g : T ≃ₗ[K] T), Nilsson.Kuga.Image Q H g ↔ Nilsson.Kuga.Blocks Q N S p q g) :
+    Nilsson.Kuga.Data Q P H N S p q
+def Nilsson.Kuga.FixTwo.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup T] →
+        [inst_2 : Module K T] →
+          (Q : QuadraticForm K T) →
+            (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) → Prop :=
+fun {K} {T} [Field K] [AddCommGroup T] [Module K T] Q u H =>
+  ∀ (Z : TensorProduct K (CliffordAlgebra Q) (CliffordAlgebra Q)),
+    (∀ v ∈ H, (TensorProduct.congr v v) Z = Z) → (TensorProduct.congr u u) Z = Z
+def Nilsson.Kuga.diagonal.{u_1, u_2} : {K : Type u_1} →
+  {W : Type u_2} →
+    [inst : Field K] →
+      [inst_1 : AddCommGroup W] →
+        [inst_2 : Module K W] →
+          (W ≃ₗ[K] W) →
+            TensorProduct K (TensorProduct K W W) (TensorProduct K W W) ≃ₗ[K]
+              TensorProduct K (TensorProduct K W W) (TensorProduct K W W) :=
+fun {K} {W} [Field K] [AddCommGroup W] [Module K W] u =>
+  TensorProduct.congr (TensorProduct.congr u u) (TensorProduct.congr u u)
+def Nilsson.Kuga.fourth.{u_1, u_2} : {K : Type u_1} →
+  {T : Type u_2} →
+    [inst : Field K] →
+      [CharZero K] →
+        [inst_2 : AddCommGroup T] →
+          [inst_3 : Module K T] →
+            [FiniteDimensional K T] →
+              (Q : QuadraticForm K T) →
+                Nilsson.Kuga.Regular Q →
+                  (CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q)) →
+                    TensorProduct K (TensorProduct K (CliffordAlgebra Q) (CliffordAlgebra Q))
+                      (TensorProduct K (CliffordAlgebra Q) (CliffordAlgebra Q)) :=
+fun {K} {T} [Field K] [CharZero K] [AddCommGroup T] [Module K T] [FiniteDimensional K T] Q hn D =>
+  (Nilsson.Kuga.four D).symm (Nilsson.Kuga.tensor Q hn)
+Nilsson.Kuga.four_slots.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} [Field K] [CharZero K] [AddCommGroup T]
+  [Module K T] [FiniteDimensional K T] (Q : QuadraticForm K T) (hn : Nilsson.Kuga.Regular Q)
+  (u : CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q) (D : CliffordAlgebra Q ≃ₗ[K] Module.Dual K (CliffordAlgebra Q))
+  (H : Subgroup (CliffordAlgebra Q ≃ₗ[K] CliffordAlgebra Q)) {I : Type u_3} {J : Type u_4} (N : Submodule K T)
+  (S : I → Submodule K T) (p q : J → Module.End K T) (d : Nilsson.Kuga.Data Q (↑D) H N S p q) :
+  u ∈ H ↔
+    Nilsson.Kuga.FixTwo Q u H ∧ (Nilsson.Kuga.diagonal u) (Nilsson.Kuga.fourth Q hn D) = Nilsson.Kuga.fourth Q hn D
+'Nilsson.Kuga.four_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
