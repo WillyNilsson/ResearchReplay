@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Negative K-theory on smooth projective varieties](negative/) | Sharp decay test on abelian varieties in degrees −1, −2 and −3. Complete image on all powers at a general period in the stated range. Orthogonality under algebraic correspondences | Proposed proofs. General periods omit countably many analytic loci. No claim about the full abstract groups |
 | [Sharp decay thresholds on algebraic tori](decay/) | The negative K-theory comparison in degrees −2, −4 and −6 for arbitrary operator ideals and all mixed weight thresholds in cohomological degrees two and four | Proposed proofs. No kernel classification. The lowest projective weight remains outside the obstruction |
 | [Gaussian matrix lifts of Hodge classes in arbitrary torus rank](gaussian-lifts/) | Transfer from a lattice action with Gaussian coefficients and an equivalence with rapid matrix lifts of residual classes | The ordinary cycle question remains open. The reduction to anisotropic codimension two concerns the coefficient version |
 | [Compact perturbations and algebraic cycles on punctured projective varieties](punctures/) | An analytic test for algebraicity through codimension c − 1 off holes of codimension c, and a closed range test for splitting off an ordinary complex | The support and spectral tests are conditions on representatives. Neither is known for the general rapid matrix lift |
