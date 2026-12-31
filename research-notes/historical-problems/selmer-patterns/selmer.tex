@@ -1,0 +1,3435 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Prescribing two-primary Tate--Shafarevich groups over number fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\renewcommand{\contentsname}{Contents}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sfq}{\operatorname{sf}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\drafttitle{ARITHMETIC STATISTICS \quad / \quad TWO-DESCENT}
+{Prescribing two-primary Tate--Shafarevich groups over number fields}
+{Fix a number field and a finite abelian two-group $G$.
+A positive lower proportion of elliptic curves ordered by
+height have rank zero and entire two-primary Tate--Shafarevich
+group isomorphic to $G\oplus G$. We give the simultaneous
+criterion for any finite list of quadratic twists, and
+determine which Selmer groups at all powers of two occur
+in positive lower proportion. We also obtain every such
+paired group after fixed quadratic base change, counting
+curves over the base field. The proof uses orbit counts,
+changes of local Selmer conditions, a polynomial family of
+lifting obstructions and bounds for the partition rank of
+multilinear forms.}
+
+\section{Scope and earlier work}\label{sec:seltransfer}
+
+Throughout, $K$ is a fixed number field, and curves are
+counted up to $K$-isomorphism. The ordering is by the usual
+weighted naive height of a short equation, specified below.
+A positive lower proportion means that the lower limit of
+the corresponding ratios is positive as the height bound
+tends to infinity. A finite local restriction means a
+condition at finitely many places invariant under changes of
+short model, with boundaries of measure zero in coefficient
+coordinates. We allow intersections and finite unions of
+such conditions. Our assertions concern any prescribed
+restriction of positive density.
+
+Theorem~\ref{thm:allsha} and Corollary~\ref{cor:allpowerssupport}
+give our main results. For a finite list of quadratic twists,
+the group types at all powers of two can be prescribed
+simultaneously subject to the pairing restrictions and the
+local parity test of Theorem~\ref{thm:switches}. In
+particular, for every finite abelian two-group $G$, the full
+two-primary group $G\oplus G$ occurs with rank zero on a
+positive lower proportion of curves, even in the presence
+of prescribed finite local conditions. These results do
+not assume finiteness of Tate--Shafarevich groups. Our
+claim about orderings by height concerns the support of
+the distributions. We do not obtain the limiting frequencies
+in the full ordering.
+
+For example, consider the three curves $E,E_5,E_{13}$ over
+$\Q$. They can all have rank zero with respective two-primary
+Tate--Shafarevich groups
+\[
+  0,\qquad (\Z/8\Z)^2,\qquad
+             (\Z/2\Z)^2\oplus(\Z/32\Z)^2 .
+\]
+Our result gives $\gg X^{5/6}$ distinct choices of $E$ up to
+height $X$, even under any fixed finite local restrictions
+of positive density. This is a lower bound with a constant
+depending on the requested groups and restrictions. There
+is no claim of a practical construction at small height.
+
+\paragraph{Relation to the distribution problem.}
+The distribution proposed by Bhargava, Kane, Lenstra, Poonen
+and Rains \cite{BKLPR} gives positive mass to each paired
+finite two-group at rank zero. Our result proves that
+qualitative consequence in the ordinary height ordering.
+It also gives all the corresponding corank-one statements,
+where only the quotient of the two-primary group by its
+divisible part is specified. Under the finiteness assertion
+of \cite{Finiteness}, each such statement becomes one
+about rank one and the entire group. This last interpretation
+is conditional. The proofs below do not use that preprint,
+the Birch--Swinnerton-Dyer conjecture or a hypothesis
+on $L$-functions.
+
+\paragraph{Earlier work.}
+Mazur and Rubin \cite{MR} proved existence and quantitative
+results on prescribed two-Selmer ranks in families of twists
+of a fixed curve. Klagsbrun, Mazur and Rubin
+\cite{KMR,KMRMarkov} established parity and distribution
+theorems in such families. Smith \cite{Smithdistribution} proves
+distribution results at every power in certain twist
+families. The Markov chain of Klagsbrun, Mazur and Rubin explains
+the rank transition that will reappear here. The curve whose
+twists we consider is allowed to vary through the full family
+of elliptic curves over $K$. We use orbit counting in the
+spirit of Bhargava and Shankar \cite{BS2} and Bhargava,
+Shankar and Wang \cite{BSW}. To go from a first moment
+to a statement on simultaneous support, we will keep track
+of individual Selmer vectors at a large but fixed set of
+places, with other local conditions removed. Controlling
+all relaxed vectors allows us to move an entire global
+Lagrangian, as well as a dimension.
+
+The general statistical setting includes the models
+of Poonen and Rains \cite{PR} and Bhargava, Kane, Lenstra,
+Poonen and Rains \cite{BKLPR}. For the first moment of
+four-Selmer groups over $\mathbf Q$ see Bhargava and
+Shankar \cite{BS4}. For the variation of pairings in
+quadratic twist families compare Smith's governing fields
+\cite{Smithfields} and Tong's analysis of simultaneous
+relations in a family with fixed two-division field
+\cite{Tong}. Here the underlying elliptic curve varies
+through the full family. The limiting statements in our
+randomized auxiliary families do not give a limiting
+distribution in the full height ordering.
+
+Bhargava, Ho, Shnidman, Smith and Swaminathan
+\cite{BHSSS} list a preprint on positive proportions at
+small two-Selmer rank over $\Q$. Their accompanying code
+uses a cube of local changes. We have seen the public
+listing and repository, and have not seen the full preprint.
+We make no claim of priority for the local variation method
+or the conclusions. The very recent preprint \cite{VanRijn}
+prescribes paired cyclic factors on several twists of a fixed
+conductor-$431$ curve by varying one prime. Its density
+is among primes. Here the denominator is the number of
+isomorphism classes of curves up to a height bound.
+
+For quadratic base change we use the local description
+of Kramer \cite{Kramer}. Compare the restriction and
+corestriction analysis of Morgan and Paterson
+\cite[Section~4]{MP} for twists of a fixed curve over
+$\mathbf Q$, and Paterson's estimates \cite{Pat} for base
+change of curves over $\mathbf Q$ to a multiquadratic field.
+Theorem~\ref{thm:quadtate} treats elementary groups and
+Theorem~\ref{thm:towerfour} prescribes the entire two-primary
+group over a fixed quadratic extension on a positive proportion
+of the base curves, with no hypothesis on finiteness of
+Tate--Shafarevich groups. For earlier unboundedness and
+growth results see Matsuno \cite{Matsuno}, Yu \cite{Yu}
+and Kim--Yu \cite{KY}.
+
+\paragraph{Plan of proof.}
+The passage from the first descent to arbitrarily high
+powers has four steps.
+\begin{enumerate}
+\item Section~\ref{sec:switches} removes finitely many local
+conditions in the count of two-Selmer elements. A first-moment
+bound, uniform in a second list of local tests, forces the
+localization maps to include every linear functional. This
+lets us cut to chosen subspaces by twisting.
+\item Sections~\ref{sec:shabase} and \ref{sec:simultaneous}
+count pairs by symmetric quaternary forms. A squareclass at
+a prime with no local two-cohomology reads a change in the
+Cassels--Tate pairing. Detecting each independent pair on a
+large initial space gives all alternating forms after a
+suitable restriction.
+\item Sections~\ref{sec:eight} and \ref{sec:hessian}
+keep the cochain equations for all these twists in one
+matrix. Carrying from the first binary digit to the second
+forces a diagonal identity for a bilinear map. A linear
+algebra argument and the finite Ramsey theorem turn that
+identity into high rank on a small subspace.
+\item Section~\ref{sec:allsha} uses repeated differences
+and the analytic-rank theorem for tensors to prescribe the
+higher digits. Only the entries above the diagonal are needed.
+Section~\ref{sec:towerfour} applies the result after quadratic
+base change.
+\end{enumerate}
+
+\section{Height and a squarefree sieve}\label{sec:small}
+Let $d=[K:\mathbf Q]$. Use ordinary moduli at infinity
+and weights $n_v=1,2$ at real and complex places. For
+$y^2=x^3+Ax+B$ put
+\[
+ F(A,B)=4A^3+27B^2,\qquad
+ M_v=\max(4|A|_v^3,27|B|_v^2),\qquad H_\infty=\prod_v M_v^{n_v},
+\]
+with this product over the infinite places. Write $J$ for the
+fractional ideal with exponents
+$\min(\lfloor v_{\mathfrak p}(A)/4\rfloor,
+       \lfloor v_{\mathfrak p}(B)/6\rfloor)$, and set
+\begin{equation}\label{eq:shortheight}
+             H(E)=H_\infty/(\mathrm N J)^{12}.
+\end{equation}
+Weighted changes $(A,B)\mapsto (u^4A,u^6B)$ carry $J$ to
+$uJ$ and preserve $H$. Choose one integral ideal $J$ in
+each class. Count $A\in J^4,B\in J^6$ with $F\ne0$ that
+are primitive at every prime, meaning that after dividing by
+the appropriate powers of a local generator of $J$, the
+two integral coefficients are not simultaneously divisible
+by $\mathfrak p^4,\mathfrak p^6$ respectively. Mod out by
+the remaining units by placing
+$\log M_v-d^{-1}\log H_\infty$ in a fixed bounded half-open
+fundamental parallelepiped for twelve times the logarithmic
+unit lattice. This leaves constant bounded multiplicity, equal
+to half the number of roots of unity off $AB=0$. In particular
+$|A|_v\ll_K Y^{1/(3d)}$ and $|B|_v\ll_K Y^{1/(2d)}$ for
+$H\le Y$.
+
+For finitely many local tests the lattice Riemann sum in
+this region gives order $Y^{5/6}$ times the local measures
+of the tests, if all other finite conditions are temporarily
+discarded. At finite places these are Haar probabilities on
+the integral coefficient square after dividing as above.
+The archimedean constant is the volume in the rescaled unit
+region times a fixed lattice factor. The region has boundary
+of measure zero, and finite local continuity sets can be
+approximated by compact open sets. In particular the total
+number of curves is $O_K(Y^{5/6})$.
+
+One may impose primitive models with $v_{\mathfrak p}(F)\le1$
+at all remaining primes away from $6J$. There the short
+primitive model is minimal. The omitted local measure is
+$O(q^{-2})$ for $q=\mathrm N\mathfrak p$, by separating units
+from nonunits. It suffices to show
+\[
+ \lim_{P\to\infty}\limsup_{Y\to\infty}Y^{-5/6}
+ \#\{(A,B):\exists\mathfrak p,\ q>P,\ \mathfrak p^2\mid F\}=0
+\]
+in the displayed boxes with $ABF\ne0$.
+In a fractional-ideal lattice the norm lower bound separates
+distinct elements of any integral ideal of norm $q$ by
+$\gg_K q^{1/d}$. If $\mathfrak p\mid A$, also
+$\mathfrak p\mid B$, costing $O_K(Y^{5/6}/q^2)$ per prime
+by this separation and exclusion of zero. Otherwise at most
+two classes of $B$ modulo $\mathfrak p^2$ occur per $A$.
+For $P<q\le Y^{2/5}$ this costs
+$O_K(Y^{1/3}(Y^{2/5}+Y^{1/2}/P))$ in total.
+
+For larger $q$, write $(F)=\mathfrak p^2\mathfrak l$,
+$\mathrm N\mathfrak l\ll_K Y^{1/5}$. Choose $I$ in the
+inverse class of $\mathfrak p$ from a fixed finite set
+of integral ideals and a generator $s$ of $\mathfrak p I$.
+Then $(F/s^2)=\mathfrak l I^{-2}$. Choosing one generator
+when possible, accounting for the finitely many unit square
+classes and clearing fixed denominators, gives
+$m_0^2 F=\lambda t^2$ with $m_0$ fixed and $t,\lambda$
+integral, with $O_K(Y^{1/5})$ possible $\lambda$. Now
+\[
+            (9m_0B)^2-3\lambda t^2=-12m_0^2 A^3 .
+\]
+Over $K(\sqrt{3\lambda})$, possibly just $K$, the factors
+are integral and divide the nonzero right side. There
+are $O_{K,\epsilon}(Y^\epsilon)$ ideal divisors by the
+divisor bound in bounded degree, and both factors have
+polynomially bounded archimedean sizes. Generators of each
+ideal in this box differ by units of logarithmic height
+$O_K(\log Y)$. There are at most a fixed power of $\log(2Y)$
+of these uniformly in fields of degree at most $2d$,
+by packing logarithmic unit vectors using Northcott's
+positive lower bound for heights of nontorsion units in
+bounded degree. Thus this range costs
+$O_{K,\epsilon}(Y^{1/3+1/5+\epsilon})$, as required.
+In particular the total count is also $\gg_K Y^{5/6}$.
+
+\section{Prescribing every two-Selmer dimension in a finite twist family}
+\label{sec:switches}
+
+We begin with
+the support of a joint distribution, including simultaneous events
+of arbitrarily high codimension. Here the number field and the
+list of twists are fixed before the height tends to infinity.
+Write
+\[
+  a(E)=\dim_{\mathbf F_2}\operatorname{Sel}_2(E/K),\qquad
+  c(E)=\operatorname{corank}_{\mathbf Z_2}
+                   \operatorname{Sel}_{2^\infty}(E/K).
+\]
+For a squareclass $\eta$ write $E_\eta$ for the quadratic twist.
+The following criterion includes the case of arbitrarily many
+dependent classes.
+
+\begin{thm}\label{thm:switches}
+Let $\Xi\subset K^\times/K^{\times 2}$ be any finite set
+containing $1$. Prescribe integers $b_\eta\ge0$ for $\eta\in\Xi$.
+One may impose any fixed positive-density finite local
+restrictions on $E$ as in Section~\ref{sec:seltransfer}.
+Let $S$ contain the prescribed places, those at infinity and
+above six, and the places ramified in any listed extension.
+Then
+\[
+                a(E_\eta)=b_\eta\qquad(\eta\in\Xi)
+\]
+holds on a set of positive lower proportion if and only if
+the following condition holds. There are nonsingular local
+curves $E_v$ in the interiors of the prescribed sets for which
+\begin{equation}\label{eq:switchcompat}
+  \eta\longmapsto b_\eta-b_1-
+             \sum_{v\in S}\delta_v(E_v,\eta)\pmod 2
+\end{equation}
+is the restriction of a linear functional on the span of $\Xi$.
+Here $\delta_v$ denotes the $\mathbf F_2$-dimension of
+$E_v(K_v)/N E_v(K_v(\sqrt\eta))$, with value zero in the
+split case. One can in addition require $E(K)[2]=0$.
+
+The ordering is by height~\eqref{eq:shortheight}.
+\end{thm}
+
+\begin{cor}\label{cor:switches}
+Every nonnegative two-Selmer dimension occurs in positive
+lower proportion. For $1$ together with any independent list
+of squareclasses, \emph{every} simultaneous prescription occurs
+in positive lower proportion. These statements persist in every
+family of the theorem.
+In particular for each nonsquare $\xi$ all four possibilities
+in $\{0,1\}^2$ occur for $(c(E),c(E_\xi))$.
+
+Without local restrictions, every prescription with affine
+parity on any list occurs in positive lower proportion.
+Consequently for any multiquadratic $L/K$, there are positive
+proportions of curves with each of
+\[
+ \operatorname{corank}_{\mathbf Z_2}
+                 \operatorname{Sel}_{2^\infty}(E/L)=0
+ \qquad\text{and}\qquad
+ \operatorname{corank}_{\mathbf Z_2}
+                 \operatorname{Sel}_{2^\infty}(E/L)=[L:K].
+\]
+In the second assertion one can require that every character
+occur with multiplicity one. If $[L:K]>1$, one can also prescribe
+multiplicity one on any affine hyperplane of the character
+group and zero elsewhere.
+Zero corank gives Mordell--Weil rank zero. Under finiteness of
+the relevant $2$-primary Tate--Shafarevich groups all the
+corank assertions hold for ranks.
+\end{cor}
+
+\begin{proof}[Deduction of the corollary]
+For an independent list \eqref{eq:switchcompat} is automatic.
+For affine parity with no restrictions choose good reduction
+at the finite places of $S$. The Kramer--Tunnell formula
+\cite[\S1.1]{KT} gives
+$(-1)^{\delta_v(E_v,\eta)}=\chi_{\eta,v}(\Delta(E_v))$
+there, since the base change still has good reduction.
+This is linear in the quadratic character, as is the sign at
+each infinite place, where there are at most two local classes.
+For curves without rational two-torsion one has $c(E)\le a(E)$
+and $a(E)-c(E)$ even by Kummer theory and the perfect alternating
+Cassels--Tate pairing on the finite quotient of the $2$-primary
+Tate--Shafarevich group by its divisible part. Thus $a=0,1$
+forces $c=a$. Two-torsion is unchanged by quadratic twist.
+The decomposition over $L$ now follows by Shapiro and the
+isogeny from the product of the twists to the restriction of
+scalars. This last assertion concerns coranks. Isogenies of
+even degree need not preserve the two-Selmer groups themselves.
+\end{proof}
+
+We give the proof in stages. The quadratic spaces are those
+of Poonen--Rains and Klagsbrun--Mazur--Rubin
+\cite{PR,KMR}. The rank transition at a single prime is related
+to the Markov model for twists of a fixed curve
+\cite{KMRMarkov}. We will average over curves and vary the
+quadratic conditions at many preassigned primes. To obtain
+enough choices, the orbit count must control \emph{all} classes
+satisfying the Selmer conditions away from $S$, including
+those with a local obstruction to representation by a binary
+quartic. We explain this step in detail. A final finite
+orthogonal-space argument handles the linear dependences
+among the prescribed twists.
+
+\subsection{The local space and the relaxed Selmer group}
+
+Identify all the two-torsion modules canonically under twist.
+Let $\alpha_v(\eta)\subset H^1(K_v,E[2])$ be the local Kummer
+image for $E_\eta$. In the quadratic space from the theta
+group of $2[O]$ the $\alpha_v(\eta)$ are maximal totally
+singular spaces. We call such spaces Lagrangians. The
+quadratic form is the same under twist and
+\[
+ \operatorname{codim}_{\alpha_v(1)}
+       (\alpha_v(1)\cap\alpha_v(\eta))=\delta_v(E,\eta)
+\]
+by \cite{Kramer} and \cite[Lemmas~5.2--5.6]{KMR}. For
+Lagrangians $A,B$ in a hyperbolic space of dimension $2n$
+write $\partial(A,B)=n-\dim(A\cap B)$.
+This distance is additive modulo two through any third
+Lagrangian \cite[Corollary~2.5]{KMR}. The parity formula
+\cite[Theorem~3.9]{KMR} gives
+\[
+        a(E_\eta)-a(E)\equiv\sum_v\delta_v(E,\eta)\pmod2 .
+\]
+Outside $S$ the local characters are unramified, so each
+summand there is a linear function of the characters, evaluated
+on Frobenius. This proves necessity in
+Theorem~\ref{thm:switches}, since local boundaries are null.
+
+For a finite set $S$, define
+\[
+  V_S=\bigoplus_{v\in S}H^1(K_v,E[2]),\qquad
+  R_S=\{x\in H^1(K,E[2]): x_v\in\alpha_v(1)\ (v\notin S)\}.
+\]
+Write $W_S$ and $Z_S$ for the kernel and image of
+$R_S\to V_S$. Then $Z_S$ is Lagrangian by Poitou--Tate
+duality and reciprocity, as in the proof of
+\cite[Theorem~3.9]{KMR}. Indeed the orthogonal complement of
+the image is the image with dual conditions outside $S$, which
+are the same, and the sum of the local quadratic forms
+vanishes on the image. Put $n=\frac12\dim V_S$.
+If all listed twists have unchanged local conditions off $S$,
+then
+\begin{equation}\label{eq:contraction}
+    a(E_\eta)=\dim W_S+\dim\left(Z_S\cap
+                          \bigoplus_{v\in S}\alpha_v(\eta)\right).
+\end{equation}
+
+We can fix the spaces and the listed subspaces at $S$
+throughout small open neighborhoods. Here and below a
+trivialization can be made in local isomorphism coordinates
+away from $j=0,1728$, using $j$ and the local squareclass of
+a twist from a continuous reference equation. To justify this,
+the roots of the two-division cubic give a locally constant
+Galois module, by the implicit function theorem in a splitting
+field and Galois equivariance. The theta obstruction of
+each fixed cocycle is locally constant because its projected
+$\operatorname{PGL}_2$-cocycle descends a conic, and the
+class of a nonsingular conic over a local field is locally
+constant. For instance one can choose a continuous descended
+basis in its three-dimensional representation by averaging
+lifts of a basis at one parameter over a fixed finite splitting
+group. Similarly each Kummer class is locally constant along
+a continuous section of local points, by lifting the four
+halves in a finite splitting field. Sections through finitely
+many representatives exist by smoothness, and Kummer images
+have fixed dimension, so this gives all classes locally.
+In particular an interior choice at a special invariant can
+first be moved off it. The ambiguities of a twist isomorphism
+by sign act trivially on two-torsion.
+
+\subsection{An orbit bound with free local conditions}
+\label{sec:freeorbit}
+
+We need a uniform constant for an arbitrary \emph{finite}
+number of auxiliary tests, with the height limit taken first.
+Fix local neighborhoods at $S$ as above. Shrink the finite
+ones so that the primitive short coefficients satisfying
+them form compact open sets away from the discriminant.
+We use positive-measure neighborhoods with null boundaries.
+For this subsection $S$ includes the infinite places and
+those above six.
+
+Let $T$ be a finite set of additional primes outside a fixed
+finite exceptional set. At each $v\in T$ impose a compact
+open test $U_v$ on integral primitive coefficients, invariant
+under unit changes of model and away from the discriminant.
+Write $\mu_v$ for Haar probability on the integral square.
+At $k$ of these primes assume that the local Kummer space
+has dimension one and prescribe one bit at each, meaning
+that the localization of a class is zero or nonzero.
+Let $\mathcal A(Y)$ be the set of curves of height $H\le Y$
+meeting the specified conditions, with minimal discriminant
+valuation at most one away from $S\cup T$.
+The fixed exceptional primes may be left under this last test.
+
+\begin{lem}\label{lem:freeorbit}
+With nonempty tests as above one has
+\[
+ \limsup_{Y\to\infty}
+ \frac{\sum_{E\in\mathcal A(Y)}
+  \#\{0\ne x\in R_S(E): x\text{ has the prescribed bits}\}}
+      {\#\mathcal A(Y)} \ \ll\ 2^{-k}.
+\]
+The implied constant depends on $K$ and the fixed data at $S$,
+not on $T$, the tests on it, or the prescribed bits.
+\end{lem}
+
+\begin{proof}
+For comparison the number of curves has order
+$Y^{5/6}\prod_{v\in T}\mu_v(U_v)$, with asymptotic upper and
+lower constants independent of $T$. This follows from
+Section~\ref{sec:small} by the ordinary lattice count and
+the large-square sieve there. Indeed the remaining local
+tests away from $S\cup T$ omit a set of measure $O(q^{-2})$ by
+separating the cases of unit and nonunit coefficients in
+$\mathfrak p^2\mid F$. Their product is bounded below
+independently of omitted factors. One can first impose a
+finite cutoff and use the large-prime estimate there together
+with the lattice estimate for the intermediate range.
+
+\paragraph{The representations.}
+Let $G=\operatorname{PGL}_2$ act on binary quartics $V$ by
+change of variables divided by the square of the determinant.
+Use invariants normalized so that
+\[
+            f_{A,B}=X^3Z+AXZ^3+BZ^4
+\]
+has invariants $(A,B)$. The nonsingular geometric fiber is
+one orbit with stabilizer $E[2]$ since a root can be taken to
+infinity and the cubic put in this form. Translation by
+two-torsion induces the stabilizer on the quotient by sign.
+The action on the four roots is simply transitive. Indeed a
+stabilizer of the determinant-normalized quartic lifts to an
+automorphism of the double cover preserving its differential, since
+in affine coordinates both $dx$ and the square root of the
+quartic acquire the same factor. Such an automorphism is a
+translation, and commuting with the covering involution
+forces translation by a two-torsion point. This argument
+also works at the special invariants. In the classical
+normalization the quartic invariants are $I=-3A$, $J=-27B$.
+
+We recall the descent argument behind the binary quartic
+parametrization \cite[\S5]{BSW}. A cocycle representing $x$
+in this stabilizer has an image in $H^1(K,G)$, the class of
+a conic. On the twist of the representation by that class
+there is a rational orbit above $(A,B)$ representing $x$.
+Indeed a choice of coboundary between the projected cocycle
+and the chosen representative of the conic class carries
+$f_{A,B}$ to such a vector. Two classes giving the same
+rational orbit are cohomologous, by comparing the two
+coboundaries in the stabilizer. Explicitly, write $c_\sigma=
+g^{-1}\beta_\sigma\sigma(g)$ in $G$ for the stabilizer cocycle
+and a fixed conic cocycle $\beta$. The vector $g f_{A,B}$
+is rational in the twisted space. Wherever $\beta_\sigma=
+h^{-1}\sigma(h)$ locally, the ordinary quartic $hg f_{A,B}$
+represents the original local class, since its stabilizer
+cocycle is $c_\sigma$. The resulting group is the
+projective unit group of a quaternion algebra and the vector
+space still has dimension five. In the split case the class
+is zero exactly when the quartic has a rational root, by the
+description of its roots. A Kummer class has split conic because
+the descended genus-one curve has a point and maps to the
+conic. Thus the conic class for $x\in R_S$ is supported at
+$S$, leaving only finitely many possibilities by
+Brauer--Hasse--Noether. This is the reason for including
+inner forms.
+
+For each of these finitely many representations choose fixed
+integral lattices and compact open subgroups preserving them.
+Outside finitely many places use the standard split integral
+models, possible by taking a maximal order and spreading out
+the representation. Require $T$ to avoid the finitely many
+exceptions and the supports of the fixed representatives
+$J$ of ideal classes. They can all be determined before
+choosing $T$. At every finite place outside $S$ a local
+soluble class with integral short invariants has a bounded
+representative, integral in the standard model away from
+two and three. For clarity, for a point $(x,y)$ with
+integral coordinates the quartic
+\[
+  \tfrac14\left(X^4-6xX^2Z^2+8yXZ^3-(3x^2+4A)Z^4\right)
+\]
+is the projection by the divisor $[O]+[(x,y)]$, as follows
+by using the pencil of lines through $-(x,y)$ with slope $-X/Z$ and taking
+the quadratic discriminant after removing that point.
+The ramification points of the pencil are precisely the
+halves of $(x,y)$ under the group law.
+It has the indicated invariants and represents the Kummer
+class of the point. A nonintegral point lies in the formal
+group and is divisible by two at these places.
+At the finitely many exceptional split places a fixed lattice
+enlargement is enough. At finite places in $S$ bounded
+representatives follow by compactness of the chosen invariant
+sets, since locally there are finitely many orbits over a fiber,
+with continuous representatives nearby by the cocycle
+description and smoothness. Enlarge the fixed lattices there
+as well.
+
+At infinity every orbit needed has a representative in a box
+of radius $O(Y^{1/(6d)})$ in each coordinate for balanced
+short models. One can choose the prescribed archimedean
+neighborhoods in compact ranges of $j$ away from the special
+invariants. After normalizing the maximum of
+$|A_v|^3,|B_v|^2$ to one by positive scaling, the invariants
+then range over a compact nonsingular set. This gives
+bounded sections as at the finite places. Undo the scaling
+using invariant degrees two and three and
+$M_v\ll_K Y^{1/d}$. This argument works for each fixed $J$.
+
+
+\paragraph{Finite orbital integrals.}
+For a given inner form use $G',V'$ for the group and vector
+space. Normalize local Haar measure $dg_v$ to give the fixed
+compact subgroup volume one at finite places. On $V'$ use
+additive Haar giving the fixed lattice volume one there.
+For $v\in T$ write $\Lambda_v$ for the standard integral
+lattice. On integral locally soluble quartics with invariants
+in $U_v$, satisfying the bit if one is imposed, use the
+weight
+\[
+  \phi_v(f)=
+    \left(\int_{G'(K_v)}
+                 \mathbf 1_{\Lambda_v}(g f)\,dg_v\right)^{-1}
+\]
+and use zero elsewhere. The denominator is at least one.
+It is finite and locally constant on this locus. Indeed
+the Cartan decomposition has bounded parameter for group
+elements taking an integral quartic with bounded discriminant
+valuation to another integral quartic. Otherwise, up to two
+integral group factors the weights of the diagonal element
+force the first two or last two coefficients to tend to zero.
+A limit would have a multiple root. This also reduces the
+integral locally to a compact group integral. Solubility and
+the triviality of a local class are locally constant here
+by smoothness and properness, or by the local description
+of the orbits. Thus the weight is a finite congruence test
+with values in $[0,1]$.
+
+Write $b_v=1$ at bit places and $0$ at other members of $T$.
+Then
+\begin{equation}\label{eq:localbitmass}
+           \int_{V'(K_v)}\phi_v(f)\,df
+                  \le 2^{-b_v}\mu_v(U_v).
+\end{equation}
+Here are the normalizations. In the split model the orbit
+Jacobian relative to invariant coordinates and an algebraic
+invariant differential on $G$ is a fixed nonzero constant
+\cite[Proposition~3.4]{BSW}. Equivalently, on the section
+$f_{A,B}$ the three Lie algebra directions and the two
+section directions have constant nonzero determinant, and
+translation gives the same formula on local sections of
+all orbits. Translation depending on the invariants only
+adds orbit directions to the other two columns. At the
+places under consideration this constant is a unit and the
+algebraic group measure gives $G(\mathcal O_v)$ volume
+$\#\operatorname{PGL}_2(\mathbf F_q)/q^3=1-q^{-2}$.
+The integral of $\phi_v$ around each selected rational
+orbit against $dg_v$ is one by construction. The orbit
+formula divides by the stabilizer order $\#E[2](K_v)$.
+There are exactly $\#(E(K_v)/2E(K_v))=\#E[2](K_v)$ soluble
+orbits above each invariant, with precisely half selected
+when a bit is imposed. This proves \eqref{eq:localbitmass}.
+
+\paragraph{Global counting.}
+At other finite places use the fixed lattice indicator.
+At infinity use the box above, enlarged by a fixed factor
+to contain a compact identity neighborhood applied to each
+chosen representative. Let $\phi$ be the product function.
+The number of rational orbits to be bounded for this form
+is at most a fixed multiple of
+\begin{equation}\label{eq:freeunfold}
+ \int_{G'(\mathbb A_K)/G'(K)}
+       \sum_{f\in V'(K)^\circ} \phi(g f)\,dg .
+\end{equation}
+Here we retain nonsingular vectors, excluding vectors with a
+rational root in the split case. Indeed unfolding each orbit
+gives its product of orbital integrals divided by the order
+of its rational stabilizer, at most four. Each finite orbital
+integral is at least one, by the existence of a representative
+and the normalization at $T$. Almost all are exactly one, since
+for an integral quartic of unit discriminant a nontrivial
+Cartan parameter would force a multiple root after reduction. The archimedean contribution
+is bounded below by a positive constant. All functions are
+nonnegative, so unfolding first on compact sets or using
+monotone convergence suffices.
+
+On any fixed compact part of the adelic quotient the lattice
+count in the integrand, divided by $Y^{5/6}$, has upper limit
+at most a fixed constant times
+$\prod_{v\in T}\int\phi_v$. Indeed ignore the exclusions and
+apply the ordinary lattice Riemann sum in dimension $5d$ to
+the archimedean box, with finitely many residue classes.
+The covolume and local factors transform by the determinants
+of the representation, which are one. This convergence for
+the unrestricted sum is uniform on the compact part because only
+finitely many finite-lattice data occur there, and the real
+linear maps and their inverses stay bounded. The leading
+constant is independent of the compact part, so integration
+costs at most the fixed volume of the quotient.
+
+For precision about the noncompact part, the nonsplit
+groups have compact adelic quotient by anisotropy. In the
+split case apply reduction theory as in
+\cite[\S4.1]{BSW}, taking inverses for the right quotient.
+There are finitely many fixed lattices up to rational
+translation. The preimage of the archimedean box in a
+Siegel set has coordinate bounds
+\[
+     O\!\left((Y^{1/6}e^{js})^{1/d}\right),
+          \qquad j=-2,-1,0,1,2,\qquad s\ge0
+\]
+at every place, with Haar density $O(e^{-s})\,ds$ after
+the bounded variables. Indeed $s$ is the sum of the local
+logarithms of the positive root with weights $n_v$, up to
+a bounded shift. Unit reduction places each logarithm within
+$O(1)$ of $s/d$. The compact group and the conjugated bounded
+unipotent preserve the box up to fixed factors. These are
+the five weights of the determinant-normalized quartic.
+The coefficient of smallest weight is an extreme coefficient,
+nonzero since the quartic has no rational root.
+In a fixed fractional ideal this forces
+$Y^{1/6}e^{-2s}\gg1$ by taking the norm. Each coordinate then
+has $O(Y^{1/6}e^{js})$ choices. Discarding all the finite
+weights, the part with $s>D$ contributes $O(Y^{5/6}e^{-D})$.
+First let $Y$ tend to infinity for the fixed tests, then let
+$D$ tend to infinity. This proves the claimed integrated
+bound, with no error term depending on a growing list of
+conditions needed. Sum over the finitely many forms and use
+\eqref{eq:localbitmass} and the initial lower bound for
+$\#\mathcal A(Y)$. This proves the lemma.
+\end{proof}
+
+\subsection{Realizing an arbitrary global Lagrangian}
+\label{sec:control}
+
+\begin{prop}\label{prop:allL}
+Fix local neighborhoods at $S$ as above. For any Lagrangian
+$Z\subset V_S$ and integer $r\ge0$, there is a positive lower
+proportion of curves in the naive ordering with
+\[
+              Z_S=Z,\qquad \dim W_S=r,\qquad E(K)[2]=0 .
+\]
+In addition one may require $\alpha_v(\eta)=\alpha_v(1)$ at
+all $v\notin S$ for every $\eta$ on a given finite list
+unramified outside $S$.
+\end{prop}
+
+\begin{proof}
+Choose $k$ new primes of residue characteristic greater than
+three, avoiding the finite exceptional set of
+Lemma~\ref{lem:freeorbit}, split in the listed extensions.
+At these primes prescribe good reduction with exactly one
+nonzero rational two-torsion point, by a cubic with one linear
+and one irreducible quadratic factor in the residue field.
+For each $i$ choose a global quadratic character $d_i$ ramified
+at the $i$-th prime and trivial at the other $k-1$ and at
+$S$, using weak approximation. Require it also to be trivial at
+the exceptional primes. At any additional primes of ramification
+and one further new prime impose good reduction with irreducible
+two-division cubic modulo the prime. There $H^1(K_v,E[2])=0$
+by local duality and the Euler characteristic formula. These
+conditions also exclude global two-torsion. In either
+factorization condition one can translate the cubic to remove
+its quadratic coefficient.
+
+Take $T$ to consist of the $k$ primes and the additional
+primes just specified. At all remaining primes outside $S$
+require minimal discriminant valuation at most one. Every
+unramified twist has the same Kummer image there. Indeed
+the reduction is good or of type $I_1$. The norm from an
+unramified quadratic extension surjects on the connected
+special fiber by Lang's theorem over finite fields (cyclic
+first cohomology and the norm quotient have the same size
+on a finite module). The formal subgroup is covered by
+multiplication by two. Thus the norm index vanishes.
+
+For $u\in\mathbf F_2^k$ write $E(u)$ for the twist by
+$\prod_i d_i^{u_i}$. Its local conditions at $S$ are
+unchanged. At the $i$-th prime the two local Kummer images
+are the two distinct singular lines in a hyperbolic plane, since
+the norm index is one. Indeed in the ramified extension of a
+good curve the norms reduce to doubles and the formal group
+is covered. Switching $u_i$ changes exactly this one local
+condition. Moreover the listed $\eta$ preserve all the
+conditions off $S$, including at these primes by the splitting
+requirement.
+
+For each fixed $u$, twisting is a bijection of the original
+family onto a family as in Lemma~\ref{lem:freeorbit} with
+the tests at $T$ twisted and the height bound rescaled by
+a constant. Indeed outside $T\cup S$ unramified twisting
+preserves the primitive discriminant valuations. At $T$
+one starts with good reduction and residue characteristic
+greater than three, so the change in primitive model under
+a given twist is fixed. The height ratio follows by scaling
+the numerator by $|\mathrm N_{K/\mathbf Q}\eta'|^6$ for
+twisting parameter $\eta'$ and accounting for the changed
+primitive ideal in \eqref{eq:shortheight}. At a place of
+valuation $2j$ on $\eta'$ the ideal exponent increases by
+$j$. At a place of valuation $2j+1$ it also increases by
+$j$, since at least one of the original primitive coefficients
+is a unit there. Thus the height multiplier is the sixth
+power of the norm of the ramification ideal away from two.
+
+For each $u$ let $R,W,Z'$ denote the current $R_S,W_S,Z_S$.
+The $k$ localizations on $R$ are linear forms $\lambda_i$
+with values in $\mathbf F_2$, identifying the selected
+singular lines with $\mathbf F_2$. By
+Lemma~\ref{lem:freeorbit}, for every fixed $\epsilon>0$
+the upper limiting probability that some $0\ne x\in R$
+has
+\begin{equation}\label{eq:badbits}
+          \left|k^{-1}\#\{i:\lambda_i(x)=1\}-1/2\right|
+                                        >\epsilon
+\end{equation}
+is $O(\exp(-2\epsilon^2 k))$, by summing the bit bound and
+the binomial tail inequality. The constant is independent
+of $k,u$. The same lemma summed over all bit strings bounds
+the upper limiting mean of $2^{\dim R}$ by a fixed constant.
+
+We record the exact effect of a change at $i$. Relax also
+the $i$-th local condition. The new image in
+$V_S\oplus P_i$, with $P_i$ the added hyperbolic plane,
+is Lagrangian. Its projection to $P_i$ is either one of
+the singular lines or the full plane. In fact the orthogonal
+complement of this projection in $P_i$ is the intersection
+of the image with $P_i$ and is totally singular.
+\begin{itemize}
+\item If $\lambda_i$ is nonzero on $W$, the image contains
+the selected line in $P_i$, so it splits as $Z'$ plus that
+line. Switching leaves $Z'$ unchanged and lowers $\dim W$
+by one.
+\item If $\lambda_i$ vanishes on $R$, the projection is the
+other singular line. Switching fixes $Z'$ and raises
+$\dim W$ by one.
+\item Otherwise $\lambda_i$ is induced by a nonzero form
+$\ell$ on $Z'$. The projection is the full plane. Switching
+fixes $\dim W$ and replaces $Z'$ by the unique other
+Lagrangian containing $\ker\ell$. Indeed the common image
+from zero localization at $i$ is $\ker\ell$. The two
+extensions are different, since lifts of the same extra
+vector with different nonzero localizations would give a
+nonsingular vector in $P_i$ by subtraction. There are exactly
+two extensions since $(\ker\ell)^\perp/\ker\ell$ is a
+hyperbolic plane.
+\end{itemize}
+
+Choose $R_0$ so that at the initial tuple $u=0$ the lower
+limiting probability of $\dim W\le R_0$ exceeds $3/4$.
+Set $D=R_0+n+r$ and choose $\epsilon>0$ with
+$2\epsilon<2^{-(n+R_0+D)}$. For sufficiently large fixed $k$
+a positive lower proportion of initial curves have this
+dimension bound and avoid \eqref{eq:badbits} for all
+nonzero vectors at every tuple of weight at most $D$. Indeed there are only $O_D(k^D)$
+tuples to check against the exponential bound. At each such
+tuple $\dim R\le n+R_0+D$, and \emph{every} linear form on $R$
+occurs among the $\lambda_i$. By Fourier inversion on $R^*$,
+the frequency of each form differs from $2^{-\dim R}$ by
+at most $2\epsilon$.
+
+We may now lower the strict dimension to zero, move the
+image to the desired $Z$, and raise the strict dimension to
+$r$. At most $n$ changes of image are needed. Indeed if
+$z\in Z\setminus Z'$ take the hyperplane $Z'\cap z^\perp$
+and replace $Z'$ by its extension containing $z$, increasing
+the dimension of intersection with $Z$. Thus all tuples used
+have weight at most $D$. There are finitely many possible
+twists, each injective with bounded height ratio. This
+converts positive lower proportion of successful initial
+curves into positive lower proportion of the desired output
+curves.
+\end{proof}
+
+
+\subsection{Orthogonal transformations controlled by Frobenius}
+\label{sec:controllers}
+
+We now exploit the freedom of Proposition~\ref{prop:allL}.
+Let $D$ denote the $\mathbf F_2$-span of the listed
+squareclasses, writing $0$ for the trivial class in additive
+notation. Put $V=V_S$, $q$ its quadratic form, and $B$ its
+polar form. We may enlarge $S$ until
+$n\ge\max(3,\max_\eta b_\eta)$ by adding primes split in the
+listed extensions with good reduction and rational
+two-torsion. They do not change \eqref{eq:switchcompat}.
+Write $A_\eta=\bigoplus_{v\in S}\alpha_v(\eta)$.
+
+For any nonzero linear functional $l$ on $D$ choose a fresh
+prime with Frobenius $l$, by Chebotarev in the corresponding
+multiquadratic extension. There require split Tate reduction
+with parameter of valuation two and nonsquare unit part.
+The local two-torsion has dimension one, by Tate
+uniformization, and the unramified quadratic norm subgroup
+has index two since the parameter has even valuation.
+Thus the local quadratic space is a hyperbolic plane
+$P=\langle e,f\rangle$ with $q(ae+bf)=ab$. Its Kummer
+condition is the $e$-line if $l(\eta)=0$ and the $f$-line
+if $l(\eta)=1$.
+
+For an anisotropic vector $v\in V$ define the isometry
+$T_v(x)=x+B(x,v)v$. A single added prime implements $T_v$
+when $l(\eta)=1$ and the identity otherwise, in the
+following precise sense. Starting with any Lagrangian $Z$
+in $V$ plus previously added planes, replace it by
+\begin{equation}\label{eq:binarycontrol}
+  \left\{(x+bv,z,(B(x,v)+b)e+bf):
+                (x,z)\in Z,\ b\in\mathbf F_2\right\},
+\end{equation}
+where $z$ records all previous plane coordinates. This is
+Lagrangian because the map is injective, the dimension increases by
+one and the change of quadratic value in $V$ is
+$bB(x,v)+b$, canceled by the added plane. Imposing its
+$e$-line forces $b=0$, while imposing its $f$-line forces
+$b=B(x,v)$. In each case the added coordinate is uniquely
+determined. Iteration therefore acts on the initial space
+in $V$ by a product of the selected isometries, with no
+kernel left in the extra planes.
+
+Here is the elementary algebra that allows independent
+choices for many characters despite the linear nature of
+Frobenius. Fix hyperbolic coordinates $e_i,f_i$, $1\le i\le n$,
+on $V$. For coordinate vectors $a,b$ belonging to distinct
+hyperbolic pairs use
+\[
+            U(a,b)x=x+B(x,a)b+B(x,b)a .
+\]
+This is a product of four $T_v$'s, with
+$v=w,w+a,w+b,w+a+b$ and $w=e_j+f_j$ from a third pair.
+The four vectors are anisotropic and mutually orthogonal,
+so the formula follows by adding the four corrections.
+Moreover
+\begin{equation}\label{eq:controlcomm}
+              [\,U(a,e_j),U(f_j,b)\,]=U(a,b).
+\end{equation}
+Indeed, writing the two operators as $I+N,I+M$, one has
+$N^2=M^2=NMN=MNM=0$ and
+$(NM+MN)x=B(x,b)a+B(x,a)b$.
+
+It follows that any $U(a,b)$ can be applied conditionally
+on the value one of \emph{any} Boolean function on $D$
+vanishing at zero. First this holds for a linear functional
+by \eqref{eq:binarycontrol} and the four-term formula.
+Commutators in \eqref{eq:controlcomm} give products of
+conditions, since the commutator is trivial if either
+operation is trivial. Applying the same involution in
+succession gives sums. Induction on monomials and the
+squarefree polynomial representation of functions on
+$\mathbf F_2^{\dim D}$ prove the assertion. Each occurrence
+of a linear control can use a distinct prime.
+
+The $U(a,b)$ act transitively on Lagrangians in each of the
+two parity classes for $\partial$. To see this, let
+$U_0=\langle e_1,\ldots,e_n\rangle$. The $U(e_i,f_j)$
+generate the usual $\operatorname{GL}(U_0)$ acting also
+by the inverse transpose on its dual. Move the intersection
+of a given Lagrangian with $U_0$ to a coordinate subspace.
+On the remaining pairs the Lagrangian, modulo that
+intersection, is the graph over the dual subspace of a
+symmetric matrix with zero diagonal by total singularity.
+The $U(e_i,e_j)$ clear its entries. A pair of remaining
+$f$-coordinates can be exchanged for the two corresponding
+$e$-coordinates by
+$U(e_i,e_j)U(f_i,f_j)U(e_i,e_j)$.
+This leaves just the parity of the number of $f$-coordinates.
+The generators preserve that parity by their four-term
+expression, since each $T_v$ changes a Lagrangian by distance one,
+as $v$ is anisotropic.
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:switches}]
+For each $\eta\in\Xi$ choose a Lagrangian $Z_\eta\subset V$
+with $\dim(Z_\eta\cap A_\eta)=b_\eta$, possible in hyperbolic
+coordinates adapted to $A_\eta$. By additivity modulo two,
+\[
+   \partial(Z_1,Z_\eta)\equiv
+                b_\eta-b_1+\partial(A_1,A_\eta)\pmod2 .
+\]
+By \eqref{eq:switchcompat} this agrees with one linear
+functional of $\eta$. Starting with $Z_1$, implement that
+functional by one conditional $T_v$ if needed. The resulting
+space at each $\eta$ is in the parity class of $Z_\eta$.
+Now move it to $Z_\eta$ with a word in the $U(a,b)$,
+conditioned on the indicator of this single nontrivial
+$\eta$. These indicators vanish at zero. This realizes all
+the choices in one Lagrangian $\widetilde Z$ on the enlarged
+set of places $\widetilde S$.
+
+Apply Proposition~\ref{prop:allL} there with strict dimension
+zero and image $\widetilde Z$. The additional local
+conditions in \eqref{eq:contraction} reduce the image
+bijectively to $Z_\eta$ by \eqref{eq:binarycontrol}.
+Intersecting with $A_\eta$ gives exactly $b_\eta$.
+This proves positive lower proportion in the naive ordering.
+
+\end{proof}
+
+\subsection{A limiting law for the auxiliary finite families}
+
+There is also a probabilistic interpretation of the proof.
+For fixed $S$ take the initial families in
+Proposition~\ref{prop:allL} with $k$ auxiliary primes.
+Choose a curve uniformly up to the naive bound $Y$, then
+choose $u$ uniformly on $\mathbf F_2^k$. In the limit
+$k\to\infty$ after $Y\to\infty$, the image is uniform among
+the Lagrangians in $V_S$ and independent of the strict
+dimension. The latter has probabilities $p_j$ determined by
+\begin{equation}\label{eq:switchdistribution}
+           \frac{p_{j+1}}{p_j}
+                  =\frac{2^{1-n}}{2^{j+1}-1},\qquad j\ge0.
+\end{equation}
+Here the double limit means that upper limiting deviations
+as $Y\to\infty$ go to zero with $k$.
+
+Indeed the mean bound gives tightness. For any fixed bounded
+range of dimensions the concentration against
+\eqref{eq:badbits} and Fourier inversion show that changing
+a uniformly random bit uses an asymptotically uniform
+functional on $R$. At strict dimension $j$ the transition
+therefore goes down with probability $1-2^{-j}$, goes up
+with probability $2^{-j-n}$, and goes to each neighboring
+Lagrangian at the same dimension with probability
+$2^{-j-n}$. Any limit law is stationary since flipping a bit
+preserves the uniform distribution on the tuples.
+The chain is irreducible by the preceding proof. Detailed
+balance gives the indicated probability distribution, unique
+by irreducibility. The same proof with no relaxed places
+uses just the ordinary Selmer group and $n=0$, giving the
+Poonen--Rains probabilities. In this last case one may still
+keep the fixed local neighborhoods used in the count and
+bound the ordinary group by the relaxed one. This limiting
+statement is for the randomized auxiliary families. It
+does not identify the distribution in the full height
+ordering.
+
+\subsection{An exact Tate--Shafarevich group after quadratic base change}
+\label{sec:quadtate}
+
+The freedom to impose local norm indices and global images
+separately determines the entire two-primary group in the
+following situation. The curves are counted over the
+\emph{base} field.
+
+\begin{thm}\label{thm:quadtate}
+Fix a quadratic extension $L=K(\sqrt\xi)$ and any integer
+$m\ge0$. A positive lower proportion
+of curves $E/K$ satisfy
+\begin{align*}
+ \operatorname{Sel}_2(E/K)&=\operatorname{Sel}_2(E_\xi/K)=0,\\
+ \operatorname{rank}E(L)&=0,\qquad
+ \operatorname{Sha}(E/L)[2^\infty]\simeq
+                  (\mathbf Z/2\mathbf Z)^{2m}.
+\end{align*}
+Here $\operatorname{Sha}$ denotes the Tate--Shafarevich
+group. No finiteness hypothesis on such groups is used.
+One can also impose any given finite local conditions of
+positive measure, with the conclusion then holding for all
+sufficiently large $m$.
+\end{thm}
+
+\begin{proof}
+Begin with $S$ containing the infinite places, those above
+six and those ramified in $L$, and any prescribed places.
+Without restrictions the local norm dimensions for $\xi$
+can all be taken zero. At a nonsplit finite place choose
+split Tate reduction with parameter of positive valuation
+outside the local norm group. Such a parameter exists by
+multiplying a nonnorm by a square. Modding out by this
+parameter kills the norm quotient. At a real place choose a
+connected real group, on which doubling is onto.
+With restrictions, instead fix an interior choice at each
+specified place and take the resulting finitely many indices.
+
+Add inert primes with split Tate reduction of type $I_2$
+until $\sum_{v\in S}\delta_v(E,\xi)=2m$. Each added prime
+contributes one. The two local Lagrangians
+$A=\bigoplus_{v\in S}\alpha_v(1)$ and
+$A'=\bigoplus_{v\in S}\alpha_v(\xi)$ now have even
+distance, so there is a Lagrangian transverse to both.
+Indeed take hyperbolic coordinates in which $A$ is spanned
+by the $e_i$ and $A'$ replaces precisely $2m$ of them by
+$f_i$. This form follows by splitting off the common
+intersection and taking dual bases in the transverse
+quotient. For each replaced pair of indices $i,j$ take
+$e_i+f_j,e_j+f_i$, and for each remaining index take $f_i$.
+Apply Proposition~\ref{prop:allL} with this Lagrangian,
+strict dimension zero and the twist $\xi$. Then
+\eqref{eq:contraction} gives the two asserted vanishings.
+All other local indices are zero. This argument also
+covers $m=0$.
+
+Both curves over $K$ have rank zero and vanishing
+two-primary Tate--Shafarevich groups by Kummer theory.
+Consequently $E(L)$ has rank zero. Moreover $E(L)[2]=0$, for
+otherwise the nonzero space of two-torsion over $L$ would
+have a nonzero fixed vector under the involution $\sigma$.
+On $\operatorname{Sha}(E/L)[2^\infty]$ both $1+\sigma$
+and $1-\sigma$ vanish by corestriction to $E$ and to its
+twist, followed by restriction. Thus the group is killed by
+two and fixed by $\sigma$. It identifies with
+$\operatorname{Sel}_2(E/L)^{\langle\sigma\rangle}$ since
+$E(L)/2E(L)=0$.
+
+Inflation--restriction identifies
+$H^1(K,E[2])$ with $H^1(L,E[2])^{\langle\sigma\rangle}$.
+Locally the preimage of the Kummer space over $L_w$ is
+$\alpha_v(1)+\alpha_v(\xi)$. Indeed both summands are
+contained in the preimage. Its quotient by $\alpha_v(1)$
+has dimension $\delta_v(E,\xi)$ by local Tate duality, since
+restriction on $H^1(K_v,E)$ is adjoint to the norm on
+points, and its kernel is killed by two. This gives
+equality of dimensions, including at the infinite places.
+The required invariant group therefore has dimension
+\[
+  \dim\big(Z_S\cap(A+A')\big)
+           =\dim(A+A')-\dim A=2m ,
+\]
+where the first equality in the computation uses
+$V_S=Z_S\oplus A$. This proves the theorem.
+\end{proof}
+
+
+\begin{cor}\label{cor:manysha}
+Let $L/K$ be multiquadratic and let $L_i=K(\sqrt{\xi_i})$
+be the quadratic subextensions corresponding to any basis
+of its character group. For every choice of sufficiently
+large integers $m_i$, independently prescribed, a positive
+lower proportion of curves have $E(L)$ of rank zero and
+\[
+             \operatorname{Sha}(E/L_i)[2^\infty]
+                        \simeq(\mathbf Z/2\mathbf Z)^{2m_i}
+                       \quad\text{for all }i.
+\]
+\end{cor}
+
+\begin{proof}
+Use the construction of Theorem~\ref{thm:switches} for the
+entire character group with all dimensions zero. This is
+possible by the affine-parity case. At the end of the
+construction all norm-index sums for the $\xi_i$ are
+fixed even integers. For each $i$, add two more copies of
+\eqref{eq:binarycontrol} with the same $v$ and the linear
+functional dual to $\xi_i$. Since $T_v$ is an involution,
+the net transformation is trivial for every character, so
+all intersections still vanish. This increases the index
+sum for $\xi_i$ by two and leaves each other basis sum
+unchanged. Repeat until each sum is $2m_i$, then apply
+Proposition~\ref{prop:allL} and the preceding proof.
+\end{proof}
+
+\subsection{Joint profiles over all quadratic subextensions}
+\label{sec:jointprofile}
+
+There is an exact simultaneous criterion for every quadratic
+subextension of a fixed multiquadratic field. In the locally
+cyclic case it becomes a list of linear inequalities and
+congruences. For example, take a biquadratic extension in
+which all decomposition groups have order at most two.
+Then the three half-dimensions of the elementary two-primary
+Tate--Shafarevich groups below are possible exactly when they
+are the sides of a possibly degenerate triangle.
+
+Let $L/K$ be multiquadratic of degree $2^s$, $s\ge1$,
+write $D$ for its character group additively, and put
+$L_\eta=K(\sqrt\eta)$ for $0\ne\eta\in D$. Write $E_0=E$.
+As before, $S$ contains the infinite places, those above six,
+those ramified in $L$, and all prescribed places. For an
+interior choice of the local curves on $S$, write
+\[
+ A_\eta=\bigoplus_{v\in S}\alpha_v(\eta),\qquad
+ d_\eta=\sum_{v\in S}\delta_v(E_v,\eta).
+\]
+For a list of nonnegative integers $b_\eta$ with $b_0=0$ set
+\begin{equation}\label{eq:profileinverse}
+ n_l=-2^{1-s}\sum_{\eta\in D}(-1)^{l(\eta)}(b_\eta-d_\eta),
+                               \qquad 0\ne l\in D^*.
+\end{equation}
+These are the unique rational numbers such that
+\begin{equation}\label{eq:profileforward}
+                  b_\eta-d_\eta=\sum_{l\ne0} n_l l(\eta)
+                           \qquad(\eta\in D),
+\end{equation}
+where $l(\eta)$ is read as zero or one in the integers.
+Indeed the functions $l$ form a basis for rational functions
+on $D$ vanishing at zero, by orthogonality of the signs
+$(-1)^l$.
+
+\begin{thm}\label{thm:jointprofile}
+In the family of Theorem~\ref{thm:switches} the following
+criteria hold.
+\begin{enumerate}
+\item A positive lower proportion of curves have $a(E)=0$ and
+\[
+             \dim_{\mathbf F_2}\operatorname{Sel}_2(E/L_\eta)
+                     =b_\eta\qquad(\eta\ne0)
+\]
+if and only if for some interior choice on $S$ all the $n_l$
+in \eqref{eq:profileinverse} are nonnegative integers.
+
+\item Suppose all $b_\eta$ are even. A positive lower proportion
+of curves have $a(E_\eta)=0$ for every $\eta\in D$ and
+\begin{equation}\label{eq:jointsha}
+     \operatorname{Sha}(E/L_\eta)[2^\infty]
+             \simeq(\mathbf Z/2\mathbf Z)^{b_\eta}
+                          \qquad(\eta\ne0)
+\end{equation}
+if and only if some interior choice passes the preceding test
+and the following additional finite test. Adjoin $n_l$
+hyperbolic planes for each $l\ne0$ to $V_S$. Enlarge
+$A_\eta$ by taking the $e$-line in each plane of type $l$
+if $l(\eta)=0$, and the $f$-line otherwise. The enlarged
+Lagrangians must admit a common transverse Lagrangian.
+In this conclusion $E(L)$ has rank zero.
+
+For any fixed local data the additional test is automatic
+if all $n_l$ are sufficiently large. It is also automatic
+for all $n_l\ge0$ if each decomposition group in $L/K$
+has order at most two.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+First suppose $a(E)=0$. This implies $E(K)[2]=0$ and
+$E(L_\eta)[2]=0$ as in Theorem~\ref{thm:quadtate}. The
+two-Selmer group over $L_\eta$ is fixed by the involution, since
+corestriction sends it to the zero two-Selmer group over
+$K$ by compatibility of Kummer maps with norms, so
+$1+\sigma$ is zero. Enlarge $S$ temporarily by the finitely
+many places at which any index is nonzero. On this enlarged
+set $W$ vanishes and $Z$ is transverse to the untwisted
+local condition. The local preimage and direct-sum calculation
+of Theorem~\ref{thm:quadtate} now gives
+\[
+          \dim_{\mathbf F_2}\operatorname{Sel}_2(E/L_\eta)
+                  =\sum_v\delta_v(E,\eta).
+\]
+If also $a(E_\eta)=0$, that proof identifies this group
+with the entire two-primary Tate--Shafarevich group. If this
+holds for all twists, the isogeny decomposition over $L$
+gives rank zero.
+
+At each added place the characters are unramified. If the
+Frobenius functional is $l$, the contribution to the last
+sum is $t_v l(\eta)$ for a fixed integer $t_v\ge0$, namely
+the distance between the local untwisted and unramified-twist
+Lagrangians. Thus \eqref{eq:profileforward} holds with
+$n_l=\sum_{v:\,\mathrm{Frob}_v=l}t_v$ over the added places.
+This proves necessity in (i). For sufficiency choose exactly
+$n_l$ new primes of each nonzero Frobenius type and impose
+the split Tate conditions of Section~\ref{sec:controllers}.
+These realize the required planes and each contributes one
+when the character is nontrivial there. Use
+Proposition~\ref{prop:allL} with strict dimension zero,
+image transverse to the untwisted condition, and unchanged
+twist conditions outside the enlarged set. The dimension
+formula proves (i).
+
+For (ii), the same construction proves sufficiency using
+the required common transverse Lagrangian. For necessity
+use the temporary enlargement above. At each added place
+the two possible local Lagrangians can be put in coordinates
+where they differ in exactly $t_v$ hyperbolic planes, with
+identical lines on the other planes. This is the simultaneous
+basis construction of Theorem~\ref{thm:quadtate}. Let $J$
+be the sum of those identical lines in the added coordinates.
+The global image $Z$ is transverse to every local choice.
+It descends to a common transverse Lagrangian
+\[
+                    ((Z\cap J^\perp)+J)/J
+                       \quad\text{in }J^\perp/J .
+\]
+Indeed $Z\cap J=0$, so $Z\cap J^\perp$ has codimension
+$\dim J$ in $Z$ by nondegeneracy and $Z^\perp=Z$. Any
+intersection in the quotient would lift to an intersection
+before reduction since each local choice contains $J$.
+This leaves precisely the stated finite test.
+The local spaces have bounded dimensions over $\mathbf F_2$
+at each fixed place, so only finitely many configurations
+arise up to isometry.
+
+For the assertion about large $n_l$, enlarge $S$ if needed
+by primes splitting in $L$ to obtain $n\ge3$ in the
+construction of Section~\ref{sec:controllers}.
+Such additions have no effect on the test by the same
+reduction by common lines. The parity condition for prescribing
+all dimensions over $K$ equal to zero follows from
+\eqref{eq:profileforward} since the $b_\eta$ are even.
+Use the proof of Theorem~\ref{thm:switches} for this
+prescription and write $h_l$ for the number of auxiliary
+planes of type $l$ it uses. The resulting Lagrangian is
+transverse to all choices, so
+$\sum_l h_l l(\eta)\equiv d_\eta\pmod2$ by the parity of
+distances. For $n_l\ge h_l$ append $n_l-h_l$ copies of
+\eqref{eq:binarycontrol} of each type $l$, always using
+one and the same anisotropic vector $v$. Their combined
+action is trivial since $\sum_l(n_l-h_l)l(\eta)$ is even
+for every $\eta$. This realizes precisely the required
+numbers of planes.
+
+Finally, if every decomposition group has order at most
+two, at every place there are at most two distinct local
+conditions. Put the pair simultaneously in coordinates as
+before, taking the untwisted choice to consist of all $e$-lines.
+Thus every enlarged Lagrangian in the test is a coordinate
+choice with exactly $b_\eta$ of the $e$-lines replaced by
+$f$-lines. In the decomposition into $e$- and $f$-coordinates
+take the graph $\{(Mx,x)\}$, where $M$ has all diagonal
+entries zero and every off-diagonal entry one. This graph
+is totally singular. Its intersection with a given choice is
+the kernel of the principal submatrix on the replaced indices.
+Every such submatrix is invertible because in even size it is the
+identity plus an all-ones matrix of square zero. This proves
+the last assertion.
+\end{proof}
+
+
+\begin{cor}\label{cor:triangle}
+Suppose every decomposition group in $L/K$ has order at
+most two, and impose no further local conditions. Then the
+criterion in both parts of Theorem~\ref{thm:jointprofile}
+reduces to nonnegative integrality in \eqref{eq:profileinverse}
+with all $d_\eta=0$.
+
+In particular, for a biquadratic extension with this property
+let $m_1,m_2,m_3$ be nonnegative integers. A positive lower
+proportion of curves have all four two-Selmer groups over $K$
+trivial and satisfy \eqref{eq:jointsha} for the three quadratic
+subextensions with $b_i=2m_i$ exactly when
+\[
+            m_1\le m_2+m_3,\quad
+            m_2\le m_1+m_3,\quad
+            m_3\le m_1+m_2 .
+\]
+For example this applies to
+$\mathbf Q(\sqrt{13},\sqrt{17})/\mathbf Q$, since each
+ramified prime splits in the other quadratic field.
+\end{cor}
+
+\begin{proof}
+Every local index on $S$ is already an integral nonnegative
+multiple of a linear bit, so the criterion with zero local
+indices is necessary. It is sufficient because at each
+place the at most one nontrivial local character can be
+given norm index zero as in Theorem~\ref{thm:quadtate}.
+In the biquadratic case \eqref{eq:profileinverse} yields
+$m_i+m_j-m_k$ for the three permutations.
+\end{proof}
+
+
+\section{Prescribing the full elementary two-primary group over the base field}
+\label{sec:shabase}
+
+A second orbit count allows us to vary the Cassels--Tate
+pairing while keeping the two-Selmer group fixed.
+
+\begin{thm}\label{thm:shabase}
+Let $K$ be any number field. For every integer $m\ge0$, a
+positive lower proportion of elliptic curves over $K$ satisfy
+\[
+  \operatorname{rank} E(K)=0,\qquad
+  \operatorname{Sha}(E/K)[2^\infty]
+                     \simeq(\mathbf Z/2\mathbf Z)^{2m}.
+\]
+One may require $E(K)[2]=0$ and impose any positive-density
+finite local restrictions. No finiteness hypothesis on the
+Tate--Shafarevich group is needed.
+
+There is also a positive lower proportion with
+$c(E)=1$ and the same elementary group as the quotient of
+$\operatorname{Sha}(E/K)[2^\infty]$ by its divisible part.
+Under finiteness of the two-primary group these curves have
+rank one with the prescribed entire group.
+\end{thm}
+
+Our argument builds on Bhargava, Shankar and Swaminathan
+\cite{BSS}. Their study of the second moment over $\mathbf Q$
+uses pairs of quaternary forms with a rank restriction at
+primes dividing the leading coefficient of a binary quartic.
+We use this method with an additional local squareclass test.
+We give the count over $K$ in the restricted range needed
+here. For related results on producing large elementary
+summands by varying twists of a fixed curve, see Kim and
+Yu \cite{KY}. Here we count among all elliptic curves over
+the base field.
+
+We use two different lists of primes. The first list,
+already used in Proposition~\ref{prop:allL}, sets the dimension.
+At the second list there is no local two-cohomology. For an
+independent pair of two-Selmer elements we will read a bit
+of the change in the pairing at such a prime from the
+integral orbit representing this pair. We will need only that
+some bit is nonzero for each pair.
+
+\subsection{Arranging the dimension without losing the later tests}
+
+Put $r=2m$ or $2m+1$. The cases $r=0,1$ follow already
+from Corollary~\ref{cor:switches} and the alternating
+pairing, so assume $r\ge2$.
+Choose neighborhoods inside the prescribed conditions, with
+the infinite invariants in compact sets away from $0,1728$.
+There are a fixed finite set $S$ containing the specified
+places, those above six, the infinite places and the supports
+of the ideal representatives $J$, fixed bounds for the
+discriminant valuations there and a constant $c_0>0$ with
+the following property. We may prescribe good reduction with
+irreducible two-division cubic at any further finite list
+$\mathcal P$ of sufficiently large primes split in a fixed
+number field over $K$. With $p=\mathrm N\mathfrak p$ put
+\[
+   \rho_p=\frac{1-p^{-2}}{3},\qquad
+   \rho(\mathcal P)=\prod_{\mathfrak p\in\mathcal P}\rho_p .
+\]
+Then, for all sufficiently large $X$ depending on $\mathcal P$,
+at least $c_0X^5\rho(\mathcal P)$ curves of height at most $X^6$
+satisfy all three requirements below.
+\begin{enumerate}
+\item the prescribed local conditions and the further tests
+at $\mathcal P$,
+\item $E(K)[2]=0$ and $a(E)=r$,
+\item $v_{\mathfrak p}(\Delta(E))\le1$ at every finite
+$\mathfrak p\notin S$, where $\Delta(E)$ is for the balanced
+integral short model, and the fixed bounds at $S$.
+\end{enumerate}
+Here $\rho_p$ is the additive density on short coefficients
+of the additional test, since there are $(p^3-p)/3$ monic irreducible
+cubics, and their quadratic coefficients are equidistributed
+by translation.
+
+To see the uniformity, first perform the existence construction
+in Theorem~\ref{thm:switches} for the single dimension $r$.
+Include all the finitely many places it uses in the final $S$,
+including all ramification of its finite list of auxiliary
+twists. Require $\mathcal P$ to split in those twists.
+In Proposition~\ref{prop:allL} insert these tests as additional
+members of $T$, without bits. The constant in
+Lemma~\ref{lem:freeorbit} is unchanged, so the same number
+of switches and the same positive lower proportion of
+successful inputs work. The initial count acquires the factor
+$\rho(\mathcal P)$ up to a uniform constant. The finitely
+many rescalings and twist multiplicities in passing to the
+output are unchanged. At the fixed finite places choose the
+original and switched primitive models in compact nonsingular
+ranges. Thus the discriminant bounds can also be fixed.
+
+Further require that every prime $\mathfrak p\in\mathcal P$
+be principal with generator $\pi_{\mathfrak p}$ a square
+at $S$. We can impose these conditions by splitting in a
+fixed ray class field and may enlarge the finite splitting
+requirements below. There are arbitrarily many such primes
+by Chebotarev, and their reciprocal norm sum can be taken
+as small as desired.
+
+Write $M=E[2]$, $W=\operatorname{Sel}_2(E/K)$.
+At $\mathfrak p\in\mathcal P$ Frobenius acts on $M$ by a
+three-cycle and $H^1(K_{\mathfrak p},M)=0$.
+Every twist by a product of the $\pi_{\mathfrak p}$ therefore
+has exactly the same $W$. Indeed at $S$ the twist is locally trivial,
+and at other places we use the norm and reduction argument in
+Proposition~\ref{prop:allL}.
+
+\subsection{Reading the change of pairing}
+
+Use additive notation over $\mathbf F_2$ for the Weil
+pairing $e$ and for the two-torsion in local Brauer groups.
+Write $B_\chi$ for the Cassels--Tate pairing on $W$ for
+the twist by $\chi$, and $B_0$ for the original pairing.
+These forms are alternating because we are using elliptic
+curves. Write $\chi_{\mathfrak p}$ for the
+character of $K(\sqrt{\pi_{\mathfrak p}})$.
+
+Fix independent $x,y\in W$. Use the same letters for
+cocycles representing them. Let $f$ be a locally soluble
+binary quartic representing $x$, and $\mathcal X$ its
+four-element root torsor. Write $F$ for the quartic
+\'etale algebra of those roots. In fact $F$ is a field, since
+there is no rational root, and a rational pair of roots
+would have a nonzero rational difference in $M$.
+Over the algebraic closure identify $\mathcal X$ with
+$M$ so Galois acts by $t\mapsto\sigma t+x_\sigma$,
+using the cocycle of a chosen origin.
+The even-sum functions on $\mathcal X$ are precisely the
+affine functions $t\mapsto b+e(t,z)$ with
+$b\in\mathbf F_2$, $z\in M$.
+
+Since $x,y$ are locally Kummer, their Weil cup product
+is locally zero in cohomology. By Brauer--Hasse--Noether
+choose a global one-cochain $\gamma$ with
+\[
+                         d\gamma=x\cup y .
+\]
+Then $(\gamma,y)$ is a cocycle of affine functions. Its
+image in the cohomology of all functions on $\mathcal X$
+is, by Shapiro and Kummer theory, an element
+$\alpha\in F^\times/F^{\times 2}$ of square norm.
+Modulo $K$-scalars this is precisely the image of
+$y$ used in \cite[(19)]{BSS}. Indeed the inclusion of
+the even-sum functions modulo constants into all functions
+modulo constants is the usual two-descent map on modules.
+For the four branch points the class of an even pair
+corresponds to their difference in $M$, which is also the
+linear part under $e$. In the exact sequence
+\[
+  0\longrightarrow M\longrightarrow
+     \operatorname{Map}(\mathcal X,\mathbf F_2)/
+                        \{\text{constants}\}
+       \xrightarrow{\ \sum\ }\mathbf F_2\longrightarrow0
+\]
+the connecting homomorphism sends $1$ to $x$ by taking a
+function supported at one root. It follows that $\alpha$
+is nontrivial modulo $K$-scalars since $y$ is
+independent of $x$.
+
+At finite $v\notin S$ the cocycles $x,y$ can locally be
+chosen unramified. Indeed the reduction is good or $I_1$,
+and a point is divisible by four over the maximal unramified
+extension, by connected reduction and Hensel lifting.
+When replacing $x$ by $x+da$ locally replace $\gamma$ by
+$\gamma+a\cup y$, and on replacing $y$ by $y+db$ replace
+$\gamma$ by $\gamma+x\cup b$, using the current cocycles.
+These are the change of origin and change of representative
+for the affine cocycle. After these changes the restriction
+of $\gamma$ to inertia is a character. We may assume it
+is zero at every finite $v\notin S$ because only finitely many
+corrections are necessary, and we can add a global
+quadratic character ramifying outside $S$ precisely at the
+primes requiring a correction. Indeed multiply their product
+as an ideal by an ideal supported on $S$ to make it principal,
+then take the squareclass of a generator. At each odd prime
+there is just one nontrivial quadratic character of inertia. In particular $\alpha$ has even valuations
+everywhere above those places. This normalization allows
+arbitrary remaining quadratic characters supported on $S$,
+which are trivial at the chosen primes by Hilbert reciprocity applied
+to their defining squareclass and $\pi_{\mathfrak p}$.
+The Hilbert symbols at $S$ are trivial by the square
+conditions, and at the other primes different from
+$\mathfrak p$ both local characters are unramified.
+
+We claim that
+\begin{equation}\label{eq:ctbits}
+  B_{\sum u_{\mathfrak p}\chi_{\mathfrak p}}(x,y)= B_0(x,y)
+                +\sum_{\mathfrak p\in\mathcal P}u_{\mathfrak p}\,\epsilon_{\mathfrak p}(\alpha),
+\end{equation}
+where $\epsilon_{\mathfrak p}$ is zero for a square and one otherwise
+in the unique degree-one factor of $F\otimes K_{\mathfrak p}$.
+That factor exists since a three-cycle on the linear
+two-torsion has a unique fixed point in the affine action.
+
+Here is the cochain verification. Use
+\cite[Definition~3.2 and \S6.1]{MS} for the sequence
+$0\to M\to E[4]\to M\to0$, with local Kummer conditions.
+Lift $x$ to a global one-cochain with values in $E[4]$,
+using the same underlying cochain for the twist
+$\chi=\sum u_{\mathfrak p}\chi_{\mathfrak p}$. Its differential, viewed in $M$,
+changes by $\chi\cup x$ because the action changes by the
+twisting sign. Thus the global two-cochain correcting the
+cup with $y$ may be changed by $\chi\cup\gamma$. At $v$
+let $z_v$ be the difference of the two local four-Kummer
+cocycle lifts projecting to $x$, viewed in $M$.
+It satisfies $dz_v=\chi_v\cup x_v$. Subtraction of the
+two pairing formulas gives the sum of local invariants of
+\begin{equation}\label{eq:ctlocal}
+                 z_v\cup y_v-\chi_v\cup\gamma_v .
+\end{equation}
+The changes of local representatives just used are valid
+in this formula. For $x\mapsto x+da$ lift $a$ to four-torsion
+and use the corresponding coboundaries. Then $z_v$ changes
+by $\chi_v\cup a$, canceling the correction. For
+$y\mapsto y+db$ the change is the coboundary of $z_v\cup b$.
+At $S$ use identical lifts. Elsewhere away from ramification
+of $\chi$ the local lifts can be chosen unramified, by the
+same connected reduction argument, also for the unramified
+twist. They may project to the specified cocycle rather
+than just its class by taking the halves and quarters of a
+local point, adjusting the half by the desired two-torsion
+coboundary. More explicitly, if the required adjustment is
+by an inertia-fixed two-torsion point, that point has an
+inertia-fixed half by the same divisibility over the maximal
+unramified extension. The unramified local terms vanish by
+cohomological dimension one. At a ramified $\mathfrak p\in\mathcal P$
+choose $x_{\mathfrak p}=y_{\mathfrak p}=0$ and both lifts zero. The remaining
+$\gamma_{\mathfrak p}$ is evaluation of the affine cocycle at the
+rational root, hence the class of $\alpha$ in the
+degree-one factor. Its cup with the ramified character
+has invariant $\epsilon_{\mathfrak p}(\alpha)$, proving
+\eqref{eq:ctbits}.
+
+\subsection{Restricting the leading coefficient}
+
+All estimates take the height limit first with $\mathcal P$
+fixed. We need their leading constants to be independent of
+$\mathcal P$.
+
+Discarding at most $c_0X^5\rho(\mathcal P)/2$ curves in the
+chosen family, one can ensure that every nonzero $x\in W$
+has an integral representative
+\[
+        f=aU^4+bU^3V+c_2U^2V^2+c_3UV^3+c_4V^4,
+\]
+with a fixed scaling of the short invariants, such that
+\begin{equation}\label{eq:goodleading}
+     \|f\|_v\ll X^{1/d},\qquad |a|_v\gg X^{1/d}
+       \quad(v\mid\infty),\qquad
+       (a)=\mathfrak a_0\mathfrak q,\quad
+                       \mathrm N\mathfrak a_0\ll1 .
+\end{equation}
+Here $\mathfrak a_0$ is supported on a fixed set $S'$
+containing $S$, the ideal $\mathfrak q$ is squarefree,
+prime to $b$ and supported off $S'$, and no prime in
+$\mathcal P$ divides $a$. The constants and $S'$ can all be
+fixed independently of $\mathcal P$. We avoid $S'$ when
+choosing the latter primes.
+
+To justify this use the split count of
+Lemma~\ref{lem:freeorbit} with no relaxation and the integral
+short invariants. After taking the finitely many lattice
+classes, multiply quartics by a single fixed square clearing
+the denominators of those lattices. This is equivalent to a
+fixed change of short model. The resulting discriminant is a
+fixed multiple of the balanced short discriminant. Enlarge
+$S'$ to include any exceptional primes. Every integral
+representative at $\mathfrak p\in\mathcal P$ reduces to a
+separable form of root type $(1,3)$, an additive condition
+of density
+\[
+             \frac{(p-1)(p+1)(p^3-p)}{3p^5}\le\rho_p .
+\]
+This follows by choosing a scalar, a linear root on the
+projective line and a cubic orbit.
+
+An orbit lacking a representative with
+$\|f\|_v\le C X^{1/d}$ can contribute to
+\eqref{eq:freeunfold} only in a Siegel tail $s>D$, where
+$D$ can be made arbitrarily large by increasing $C$.
+Retain the local root-type tests. For $D<s<D'$ the same
+compact lattice estimate after division by $X^5$ gives
+upper limit $O(e^{-D}\rho(\mathcal P))$. For $s>D'$
+discard the tests and use the $O(e^{-D'})$ bound there.
+First let $D'$ tend to infinity. This gives the required
+small cost independently of $\mathcal P$.
+
+For the other exclusions count all integral quartics in
+the resulting fixed box. The condition $|a|_v\le\delta X^{1/d}$
+at any fixed infinite place has upper limiting cost
+$O(\delta \rho(\mathcal P))$ after division by $X^5$.
+At each $\mathfrak p\in\mathcal P$ the proportion of type
+$(1,3)$ forms vanishing at infinity is $1/(p+1)$.
+At primes outside $\mathcal P$ of norm larger than a fixed
+$P_0$, the conditions $\mathfrak p^2\mid a$ or
+$\mathfrak p\mid a,b$ have combined upper limiting cost
+$O(\rho(\mathcal P)/P_0)$. Indeed use congruence densities
+up to a second cutoff and bound the further tail by summing
+$O(X^5/p^2)$ directly for nonzero $a,b$ by lattice spacing.
+Then send the second cutoff to infinity. The case $b=0$ is
+negligible. Finally bound the exponents in $a$ at the
+remaining fixed primes by excluding finitely many residue
+sets of arbitrarily small measure. This proves
+\eqref{eq:goodleading}. We may later discard further fixed
+prime factors of $\mathfrak q$ since it is squarefree,
+keeping $\mathrm N\mathfrak q\asymp X$.
+
+\subsection{The square bit as a congruence on a quaternary form}
+\label{sec:quaternary}
+
+Let
+\[
+       g(T)=a^{-1}f(T,a),\qquad \theta=T\bmod g,\qquad
+       F=K[T]/g .
+\]
+This is the monicization of \cite[\S2.4]{BSS}, and
+$\theta$ is $a$ times a root of $f(U,1)$. Choose the
+normalized lift $\alpha$ above for the pair $x,y$. On $F$
+take the symmetric forms
+\[
+       A(u,v)=\operatorname{Tr}_{F/K}
+             \left(\frac{\alpha uv}{g'(\theta)}\right),
+       \qquad B(u,v)=-A(\theta u,v).
+\]
+In the power basis $A$ has determinant
+$N_{F/K}(\alpha)$, a square, by the discriminant formula.
+We use only this determinant condition, allowing both split
+and anisotropic forms. This trace construction is the one
+underlying the parametrization in \cite[\S2.4]{BSS}.
+
+At each finite $\mathfrak l\notin S'$ write
+$\mathfrak D_{\mathfrak l}$ for the different of the
+maximal order of $F\otimes K_{\mathfrak l}$. If
+$\mathfrak l\nmid a$, the order generated by $\theta$ is
+maximal since its discriminant valuation is at most one.
+Thus $g'(\theta)$ generates $\mathfrak D_{\mathfrak l}$.
+If $\mathfrak l\mid a$, reduction gives $T^3(T+b)$ with
+$b$ a unit. There is one unit root $\lambda$, and for a
+uniformizer $\varpi$ we have
+\[
+             g(T)=(T-\lambda)\varpi^3 h(T/\varpi)
+\]
+for a monic integral cubic $h$. Indeed division by
+$T-\lambda$ gives the indicated divisibility of the last
+three coefficients starting with the constant term.
+Since $\operatorname{disc}g=a^6\operatorname{disc}f$
+and the unit root is separated, the discriminant valuation
+of $h$ is at most one. Its order is therefore maximal,
+and on the cubic factor $g'(\theta)$ generates
+$\varpi^2\mathfrak D_{\mathfrak l}$. On the linear factor
+the derivative is a unit.
+
+In either case $\alpha$ has even valuations, so there is
+a fractional ideal $I_{\mathfrak l}$ of the local maximal
+order with
+\[
+       I_{\mathfrak l}^2=(g'(\theta)/\alpha)
+                              \mathfrak D_{\mathfrak l}^{-1}.
+\]
+It is self-dual for $A$ by the trace definition of the
+different. It is stable under $\theta$, giving integral
+$B$. In the second case $\theta$ acts by a multiple of
+$\varpi$ on the cubic summand. Consequently $B$ has rank
+at most one on reduction at every prime of $\mathfrak q$.
+
+We record why these lattices fit into fixed global counting
+problems. Outside $S'$ they are unimodular of square
+determinant at odd primes, hence split, by reduction to
+finite fields and lifting. At $S'$ there are only finitely
+many local isometry classes of $A$. Thus Hasse--Minkowski
+leaves finitely many fixed models $A$ over $K$. At each
+finite place in $S'$ the coefficients of $g$ vary in a
+compact set away from zero discriminant, since $v(a)$ and
+the valuation of the short discriminant are bounded.
+Locally the \'etale algebra is fixed and its squareclasses
+are finite. Multiplying $\alpha$ by a square changes the
+basis only. Local isometries to fixed models can be chosen
+continuously near each such choice by smoothness of the
+characteristic-zero isometry map. Thus the finite
+coordinates of $B$ at $S'$ can be kept in fixed bounded
+sets on fixed lattices there.
+
+At almost all finite places the lattices for the fixed
+model are standard. To put the above local choices together
+use the finiteness of the adelic class set for the orthogonal
+group \cite{Borelad}. For a compact open lattice stabilizer $U$, the set
+$O(A)(K)\backslash O(A)(\mathbb A_{K,f})/U$ is finite.
+Equivalently the global lattices with these prescribed local
+isometry types have finitely many classes. Indeed the chosen
+local lattices agree with the standard ones almost everywhere
+for each rational input, and isometries between the prescribed
+local types give the required finite adelic element. It follows
+that after a rational isometry we can count $B$ in a finite
+list of fixed fractional lattices of symmetric matrices,
+preserved by fixed arithmetic groups. All constants here
+are independent of $\mathcal P$. At any fixed exceptions
+to the standard integral descriptions we omit the
+corresponding prime from $\mathfrak q$ and avoid it in
+$\mathcal P$.
+
+The operator $T'=-A^{-1}B$ has characteristic polynomial
+$g$, so its orbit determines $f$ given $a$. At
+$\mathfrak p\in\mathcal P$ the polynomial $g$ has type
+$(1,3)$ modulo $\mathfrak p$. Write $t$ for the simple
+linear root and $z$ for a nonzero vector in its eigenline
+over $\mathbf F_p$. Then
+\begin{equation}\label{eq:evaleigen}
+       \epsilon_{\mathfrak p}(\alpha)=0\quad\Longleftrightarrow\quad
+            g'(t) A(z,z)\text{ is a square in }\mathbf F_p^\times .
+\end{equation}
+Indeed on the linear summand the trace formula gives
+$\alpha/g'(t)$ up to a basis square. The integral lattice
+is the orthogonal sum at $\mathfrak p$ since the characteristic
+polynomial is separable on reduction. Thus the bit can be
+read after reduction to $\mathbf F_p$.
+
+The two requirements on $B$ there, namely root type $(1,3)$
+and the square test \eqref{eq:evaleigen}, have combined
+additive density
+\begin{equation}\label{eq:bitdensity}
+                      \tau_p=(1-p^{-2})^3/6
+\end{equation}
+on the ten entries. For each of the $p(p^3-p)/3$ possible
+monic characteristic polynomials, identify the space
+as a module over $\mathbf F_p\times\mathbf F_{p^3}$.
+Self-adjointness means the bilinear form is trace against
+a scalar in this algebra, since the trace pairing is
+nondegenerate. Modulo basis changes there are two choices
+of squareclasses giving the prescribed determinant, one
+for each squareclass on the linear factor, as the norm on
+squareclasses from the cubic field is an isomorphism.
+Both forms are split by the classification of quadratic
+forms over a finite field. Exactly one passes the square
+test, and its orbit has size
+$\#O_4^+(\mathbf F_p)/4=p^2(p^2-1)^2/2$ since the commuting
+isometries act by the two independent signs. This proves
+\eqref{eq:bitdensity}.
+
+\subsection{An orbit estimate over a number field}
+\label{sec:rankonecount}
+
+Here we prove the needed upper bound. This is a restricted
+analogue of the count in \cite[\S6]{BSS}, with the norm of
+the squarefree modulus comparable to the main scale.
+The proof of the cusp estimate follows their use of a
+binary minor.
+
+Fix one of the models and arithmetic groups just obtained.
+Write $Q=\mathrm N\mathfrak q\asymp X$. For fixed $a$, the
+number of orbits from Section~\ref{sec:quaternary} passing
+the square tests at all $\mathfrak p\in\mathcal P$ is at
+most
+\begin{equation}\label{eq:rankonecount}
+       O\left(\frac{X^{10}}{Q^6}
+                    \prod_{\mathfrak p\in\mathcal P}\tau_p\right)
+                           +o_{\mathcal P}(X^4),
+\end{equation}
+where the first constant is independent of $\mathcal P$
+and the little-oh is uniform in the indicated $a,\mathfrak q$.
+
+At each infinite place the roots of $g$ have modulus
+$O(X^{1/d})$, by the coefficient bounds. The corresponding
+real or complex orbit of $B$ has a representative in a box
+of the same order. Indeed $T'$ is self-adjoint with distinct
+eigenvalues, so over $\mathbf C$ we can use an orthogonal
+eigenbasis. At a real place, real eigenlines can be normalized
+to norm $1$ or $-1$. Each complex conjugate pair gives a
+real plane of signature $(1,1)$, with the usual real block
+for the two conjugate eigenvalues, by normalizing the
+complex eigenvector and taking its real and imaginary parts.
+There are only finitely many block types and components of
+the orthogonal group. As in \eqref{eq:freeunfold}, or by
+unfolding the archimedean fundamental domain for the
+arithmetic group alone, the orbit count is bounded by the
+integral of the lattice count in translates of this box
+enlarged by a fixed factor. More explicitly, on
+$\Gamma\backslash G_\infty$ integrate the count in $h\mathcal B_X$
+where $\mathcal B_X$ contains the translates of each bounded
+representative by a fixed compact identity neighborhood.
+Each orbit contributes at least the volume of that neighborhood
+divided by the stabilizer order, uniformly bounded since
+an isometry commuting with $T'$ acts by signs on the four
+eigenlines. The arithmetic group $\Gamma$ is taken to
+preserve the chosen lattices. We may pass to connected
+components at a bounded cost.
+
+Because $A$ has dimension four and square determinant, it
+is either anisotropic or split over $K$, since splitting off a
+hyperbolic plane would leave a split binary form. In the
+anisotropic case the quotient is compact \cite{BHC}. In the split case
+take $A$ antidiagonal and use the double cover by
+$\operatorname{SL}_2\times\operatorname{SL}_2$, acting on
+two by two matrices by the two factors, with quadratic form
+given by the determinant. Fixed arithmetic subgroups pull
+back to groups commensurable with the product of the
+integral groups. Use reduction theory in each factor as
+in Lemma~\ref{lem:freeorbit}. After finitely many fixed
+rational isometries, the archimedean count is bounded by
+counts in coordinate boxes as follows. There are parameters
+$u,v\ge1$ with measure bounded by a fixed multiple of
+$d^\times u\,d^\times v/(uv)$, and after interchanging
+the factors we may take $u\ge v$. At each infinite place,
+writing $B=(b_{ij})$, we have
+\begin{equation}\label{eq:matrixweights}
+ |b_{ij}|_\infty\ll (Xw_{ij})^{1/d},\qquad
+ (w_{ij})_{i\le j}=
+ \begin{pmatrix}
+  1/(uv)&1/u&1/v&1\\
+        &v/u&1&v\\
+        &   &u/v&u\\
+        &   &   &uv
+ \end{pmatrix}.
+\end{equation}
+Indeed $u,v$ are exponentials of the two summed simple
+roots. Before taking symmetric squares the four multiplicative
+weights are $(uv)^{-1/2},(v/u)^{1/2},(u/v)^{1/2},(uv)^{1/2}$.
+Unit reduction balances each weight across the infinite
+places. The compact factors and bounded conjugated
+unipotents cost fixed constants. In the compact case
+use $u=v=1$. The fixed translates can be absorbed in
+the lattice, which for an upper bound may be enlarged
+to a fixed product of fractional ideals. This affects
+only finitely many exceptional primes, already allowed
+for above. All rank tests and bit tests at other primes
+are invariant under these isometries.
+
+\paragraph{The region $u\le X^\delta$.}
+Take for example $\delta=1/200$. On this region use
+Poisson summation on the ten entries with smooth product
+majorants for the boxes of \eqref{eq:matrixweights}.
+Their total volume is $O(X^{10})$ since the weights have
+product one. Modulo a prime of norm $l$ dividing
+$\mathfrak q$, the symmetric rank-at-most-one locus has
+$l^4$ points. At any nontrivial additive frequency the
+absolute normalized Fourier coefficient, divided by the
+zero coefficient, is at most $l^{-1/2}$. Indeed represent
+the matrices by $tzz^t$, $t\in\mathbf F_l^\times$,
+$z\in\mathbf F_l^4$, with multiplicity $l-1$ including
+zero. A nonzero frequency gives a nonzero quadratic form
+in $z$ in odd characteristic, so diagonalization and the
+quadratic Gauss sum give the bound for every $t$.
+At the fixed primes of $\mathcal P$ use the trivial Fourier
+bound by the density \eqref{eq:bitdensity}. Thus the
+zero term is
+\[
+          O\left(X^{10}Q^{-6}
+                    \prod_{\mathfrak p\in\mathcal P}\tau_p\right).
+\]
+
+Here are details on uniformity of the remaining terms.
+By the Chinese remainder theorem the coefficient at a
+frequency with conductor $\mathfrak d\mid\mathfrak q$
+on the squarefree factor gains $(\mathrm N\mathfrak d)^{-1/2}$
+relative to the bound for the zero frequency. Each scalar
+component of this frequency lies in
+$\mathfrak d^{-1}$ times a fixed fractional ideal
+depending on $\mathcal P$ and the lattice, by trace
+duality. In particular at nonzero frequencies some
+component has Euclidean norm
+$\gg_{\mathcal P}(\mathrm N\mathfrak d)^{-1/d}$. All
+frequencies in the Poisson sum have mutual separation
+$\gg_{\mathcal P} X^{-1/d}$. Those of norm at most
+$X^{(-1+3\delta)/d}$ number
+$O_{\mathcal P}(X^{30\delta})$ by packing in dimension
+$10d$, and if nonzero have
+$\mathrm N\mathfrak d\gg_{\mathcal P}X^{1-3\delta}$.
+Their combined relative error tends to zero since
+$30\delta<(1-3\delta)/2$. For the remaining frequencies
+the rapid decay of the smooth Fourier transform suffices, since
+the smallest side scale is at least a constant times
+$X^{(1-2\delta)/d}$, so the scaled norm is
+$\gg X^{\delta/d}$. Summing over dyadic shells with
+the same packing bound gives arbitrarily large power
+savings. These bounds are uniform on the region and its
+Haar volume is bounded.
+
+\paragraph{The region $u>X^\delta$.}
+This is needed only in the split case.
+Discard the tests at $\mathcal P$ but keep the restriction
+that $\alpha$ is nontrivial modulo $K^\times$. It implies
+\[
+                         D=b_{12}^2-b_{11}b_{22}\ne0.
+\]
+Indeed otherwise the restriction of $B$ to the first
+coordinate plane has a nonzero radical vector $z$.
+Since that plane is maximal totally isotropic for $A$,
+it contains $T'z$. In the trace description this gives
+\[
+           \operatorname{Tr}_{F/K}
+          \left(\frac{\alpha z^2\theta^i}{g'(\theta)}\right)=0
+                            \quad (i=0,1,2).
+\]
+The three trace tests are independent and vanish on
+constants as tests on $\alpha z^2$, by interpolation in
+the four roots. Thus $\alpha z^2\in K^\times$, impossible
+since $F$ is a field.
+
+Clear any fixed denominators in $B$. This only changes
+fixed constants and we still write $D$ for the resulting
+minor. We have $\mathfrak q\mid D$, so the bound
+$|\mathrm N_{K/\mathbf Q}D|\ll X^2/u^2$ implies
+$u\ll X^{1/2}$. If $b_{11}b_{22}=0$, squarefreeness forces
+$\mathfrak q\mid b_{12}$, hence $b_{12}=0$ since
+$|\mathrm N_{K/\mathbf Q} b_{12}|\ll X/u=o(Q)$.
+This would contradict $D\ne0$.
+
+Stratify by $\mathfrak q'=\gcd((b_{11}),\mathfrak q)$,
+writing $Q'=\mathrm N\mathfrak q'$. Then $Q'\ll X/(uv)$,
+and all entries of the first row vanish modulo $\mathfrak q'$
+by the rank condition. Using ideal lattice spacing as in
+Section~\ref{sec:small}, the numbers of possibilities for
+$b_{12}$ and $D$ are respectively
+\[
+                   O(X/(uQ')),\qquad O(X^2/(u^2 Q)).
+\]
+These fix $b_{11}b_{22}\ne0$, giving
+$O_\epsilon(X^\epsilon)$ choices for the two factors by
+the ideal divisor and unit bounds. The number of choices
+for $b_{13},b_{14}$ is $O(X^2/(v(Q')^2))$.
+Given the first row, at primes of $\mathfrak q/\mathfrak q'$
+the entire reduction of $B$ is determined. At primes of
+$\mathfrak q'$ the remaining symmetric three by three
+block can have rank at most one, giving at most $(Q')^3$
+choices in total. The five still unchosen entries all have
+weights at least one, with product $u^3v$, so there are at
+most
+\[
+                 O\left((Q')^3X^5u^3v/Q^5\right)
+\]
+completions. Multiplying and summing over the
+$O_\epsilon(X^\epsilon)$ divisors $\mathfrak q'$ gives
+$O_\epsilon(X^{10+\epsilon}/Q^6)$, on changing $\epsilon$.
+The measure of this region is $O(X^{-\delta})$, giving
+$o(X^4)$ after integration. This proves \eqref{eq:rankonecount}.
+
+\subsection{Excluding simultaneous vanishing}
+
+Consider curves for which some independent $x,y$ has
+$\epsilon_{\mathfrak p}(\alpha)=0$ at every chosen prime.
+Select a representative satisfying \eqref{eq:goodleading}.
+For each possible $a$ the bound \eqref{eq:rankonecount}
+applies, and each orbit determines the original curve since
+it gives the quartic and hence the scaled short invariants.
+There are $O(X)$ choices of $a$ by lattice spacing and
+$Q\asymp X$. Thus the upper limiting count, divided by
+$X^5\rho(\mathcal P)$, is at most
+\[
+             C_1\prod_{\mathfrak p\in\mathcal P}\frac{\tau_p}{\rho_p}
+                          \le C_1\,2^{-\#\mathcal P}
+\]
+with $C_1$ fixed. We can now choose sufficiently many
+sufficiently large primes for this to be less than $c_0/4$.
+All the prime exclusions, splitting conditions and lower
+bounds on the prime norms used to choose this list depend
+only on the initial fixed data and the desired box
+exclusions. The subsequent height threshold can depend
+on the entire list.
+We obtain a positive lower proportion of curves with
+$a(E)=r$ and the property that every independent pair
+is detected by at least one of the bits.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:shabase}]
+Fix one such curve. Choose the coefficients
+$u_{\mathfrak p}$ in \eqref{eq:ctbits} uniformly and
+independently. For a fixed $0\ne x\in W$ the linear forms
+$(B_{\chi_{\mathfrak p}}-B_0)(x,\cdot)$ span the dual of
+$W/\langle x\rangle$, since they separate all its nonzero
+elements. Consequently the probability that $x$ belongs to
+the radical of the random pairing is $2^{1-r}$. The
+expected cardinality of the radical is
+\[
+                         1+(2^r-1)2^{1-r}<3 .
+\]
+An alternating form in even dimension with nonzero radical
+has radical of cardinality at least four. In odd dimension
+a radical of dimension greater than one has cardinality
+at least eight. Some choice therefore gives radical of
+the minimum possible dimension $r\bmod2$.
+
+For this twist, let $G$ be the finite quotient of the
+two-primary Tate--Shafarevich group by its divisible part.
+The Kummer exact sequence gives
+$\dim W=c(E_{\chi})+\dim G[2]$, since rational two-torsion
+is absent. The kernel of $W\to G[2]$ lies in the radical.
+As $\dim G[2]$ is even by the perfect alternating pairing,
+equality of this kernel with the minimal radical follows,
+and $c(E_\chi)=r\bmod2$. The restriction of the pairing
+to $G[2]$ is therefore nondegenerate. In particular $G[2]$
+contains no nonzero double in $G$, so $G=G[2]$. In even
+dimension the corank zero forces both rank zero and absence
+of a divisible part, proving the assertion on the entire
+two-primary group.
+
+There are only finitely many twists in use and their height
+ratios are bounded. Each preserves the prescribed local
+conditions. Counting the outputs proves positive lower
+proportion.
+\end{proof}
+
+\section{Simultaneous two- and four-Selmer groups}
+\label{sec:simultaneous}
+
+We strengthen Theorem~\ref{thm:shabase} in two directions.
+We can prescribe the pairing up to isometry, and we can
+do so independently on all the specified twists.
+
+\begin{thm}\label{thm:simultaneous}
+Let $K,\Xi$, the finite local restrictions and the desired
+dimensions $b_\eta$ be as in Theorem~\ref{thm:switches}.
+Choose arbitrary integers $t_\eta$ satisfying
+\[
+                 0\le t_\eta\le b_\eta,\qquad
+                  t_\eta\equiv b_\eta\pmod2 .
+\]
+Then the following hold simultaneously on a positive lower
+proportion of curves exactly when
+\eqref{eq:switchcompat} holds.
+\begin{align*}
+ E(K)[2]&=0,\\
+ \operatorname{Sel}_2(E_\eta/K)&\simeq
+          (\mathbf Z/2\mathbf Z)^{b_\eta} &&(\eta\in\Xi),\\
+ \operatorname{Sel}_4(E_\eta/K)&\simeq
+          (\mathbf Z/4\mathbf Z)^{t_\eta}\oplus
+          (\mathbf Z/2\mathbf Z)^{b_\eta-t_\eta} &&(\eta\in\Xi).
+\end{align*}
+These are all the possible four-Selmer groups for
+two-Selmer dimension $b_\eta$ and trivial rational two-torsion.
+In particular, on all twists with even $b_\eta$ we may
+simultaneously prescribe rank zero and entire two-primary
+Tate--Shafarevich group $(\mathbf Z/2\mathbf Z)^{b_\eta}$.
+On the other twists we may require corank one and elementary
+quotient by the divisible part as in Theorem~\ref{thm:shabase}.
+\end{thm}
+
+For a single curve with trivial rational two-torsion,
+the four-Selmer condition is equivalent to radical dimension
+$t_\eta$ for the alternating pairing on the two-Selmer group.
+Indeed multiplication by two gives an exact sequence
+\[
+  0\longrightarrow\operatorname{Sel}_2
+   \longrightarrow\operatorname{Sel}_4
+   \longrightarrow\rad B\longrightarrow0
+\]
+where the composite of the last arrow with the inclusion
+back into $\operatorname{Sel}_4$ is multiplication by two.
+This is the kernel property of the Cassels--Tate pairing
+\cite{MS}, or follows directly by Kummer theory. In the
+finite quotient $G$ used above, $(G[2])^\perp=2G$ by
+perfectness. Thus the radical consists of precisely the
+classes whose Tate--Shafarevich image lifts under doubling
+to a four-torsion class, since the discarded part is
+divisible. Such a lift can be lifted further to the
+four-Selmer group and adjusted by a point modulo four
+to give the specified two-Selmer class. The injection on
+the left follows from absence of rational two-torsion.
+This proves the asserted equivalence and the necessity
+of the conditions.
+
+\subsection{Translation of the pairings on a prescribed relaxed space}
+\label{sec:structure}
+
+We will keep the local data, the full relaxed image and
+the strict dimension fixed, while changing the pairings.
+When the two-Selmer groups have intersections, changing
+the pairings by restrictions of a common alternating form
+respects those intersections. In fact for the auxiliary
+twists below this describes exactly the available translations.
+
+Use the notation $V_S,R_S,W_S,Z_S$ from
+Section~\ref{sec:switches}. Include in $S$ the infinite
+places, those above six, the supports of the fixed ideal-class
+representatives and the places of ramification of all
+$\eta\in\Xi$. Use fixed local neighborhoods there. When
+the local Kummer spaces of all twists agree outside $S$,
+put
+\[
+ R=R_S,\qquad
+ W_\eta=\operatorname{Sel}_2(E_\eta/K)\subset R,\qquad
+ D=\sum_{\eta\in\Xi}\bigwedge\nolimits^2 W_\eta
+                             \ \subset\ \bigwedge\nolimits^2 R .
+\]
+Thus $D^*$ embeds into
+$\bigoplus_\eta(\bigwedge^2W_\eta)^*$, with image the
+restrictions of all alternating forms on $R$.
+
+\begin{prop}\label{prop:translate}
+Fix any Lagrangian $Z$ in $V_S$ and integer $r\ge0$.
+There is a finite list of auxiliary squareclasses, trivial
+at $S$, such that the following hold on a positive lower
+proportion of curves in the given neighborhoods.
+\begin{enumerate}
+\item $E(K)[2]=0$, $Z_S=Z$, $\dim W_S=r$, and the listed
+$\eta$ have unchanged local conditions off $S$.
+\item The auxiliary twists preserve these properties and
+the spaces $R$ and $W_\eta$. As the auxiliary twist varies,
+the tuple of Cassels--Tate pairings on the $W_\eta$ runs
+over precisely a translate of $D^*$, with constant multiplicity.
+\end{enumerate}
+\end{prop}
+
+We first give the two observations used in the proof.
+
+\paragraph{Compatibility of the variation.}
+Suppose primes $\mathcal P$ and their generators are as in
+Section~\ref{sec:shabase}, with the following fixed set
+$S_+$ in place of its $S$. This larger set includes $S$ and
+all earlier switching primes. At all finite places away
+from $S_+$ the curves have good or $I_1$ reduction.
+The auxiliary primes have good irreducible two-division
+cubic and split in the listed twists. All the generators
+are squares at $S_+$. Write
+\[
+          \Delta_{\mathfrak p,\eta}=
+                 B_{\chi_{\mathfrak p},\eta}-B_{0,\eta}
+\]
+for the change of pairing on $W_\eta$. We claim that
+$(\Delta_{\mathfrak p,\eta})_\eta$ belongs to $D^*$.
+Moreover if we first make any earlier switches and then
+compute the variation, it agrees on retained classes
+provided the prime splits in those switches and the
+same hypotheses hold.
+
+Here are details. Choose a linear lift of $R$ to global
+one-cocycles, and, locally off $S_+$, linear adjustments
+by coboundaries making all these representatives unramified.
+This is possible since the conditions are Kummer there.
+Use zero representatives at $\mathcal P$. Choose zero
+adjustments at almost all places. Work first with ordered
+tensors in
+\[
+             D'=\sum_\eta W_\eta\otimes W_\eta
+                                      \subset R\otimes R .
+\]
+The cup of a tensor in $D'$ is globally a coboundary,
+by local isotropy and Brauer--Hasse--Noether.
+The cochains $\gamma$ with differential that cup, and
+the local changes of $\gamma$ in Section~\ref{sec:shabase},
+may be chosen linearly on $D'$ by working on a basis.
+Indeed the local correction for each $x\otimes y$ is
+bilinear in the cocycles and their linear adjustments.
+As before we can normalize the changed cochains to be
+unramified off $S_+$, and any ambiguity by a character
+supported at $S_+$ evaluates to zero at $\mathcal P$.
+The resulting functional given by the local cup with
+$\chi_{\mathfrak p}$ is exactly \eqref{eq:ctlocal} on
+every $W_\eta\otimes W_\eta$.
+
+It vanishes on the kernel of $D'\to D$. In fact on all
+symmetric tensors in $R\otimes R$, spanned by the
+$x\otimes x$, the same normalized evaluation is zero.
+Take the invariant quadratic form $q_M$ on $M$ which
+is one on all three nonzero vectors. Its polar form is
+$e$, so $d(q_M\circ x)=x\cup x$. Replacing $x$ by
+$x+da$ changes this cochain by $a\cup x+(x+da)\cup a$,
+exactly the local correction used for the two factors.
+Thus the cochain is already unramified after the local
+changes and zero at $\mathcal P$. Linearity and uniqueness
+of the evaluation now prove the claim, even for symmetric
+tensors written as sums of squares from different subspaces
+of $R$. The same calculation shows compatibility on
+retained classes under the earlier switches, since the cocycles,
+the normalized cochain and the local adjustments off $S_+$
+for a retained pair can all be reused. All terms at $S_+$
+are zero and \eqref{eq:ctlocal} uses only the common
+two-torsion module and those choices at the auxiliary primes.
+
+\begin{lem}\label{lem:graphs}
+Let $R=R_0\oplus U$ be a vector space over $\mathbf F_2$
+with $\dim U=h$, and suppose $W_i=W_i^0\oplus U$ with
+$W_i^0\subset R_0$. Let
+\[
+ \Delta:\sum_i\bigwedge\nolimits^2 W_i\longrightarrow H
+\]
+be linear, with $\Delta(x\wedge y)\ne0$ whenever
+$x,y\in U$ are independent. If $L:R_0\to U$ is a uniform
+linear map, the probability that $\Delta$ is not injective on
+$\sum_i\bigwedge^2\operatorname{graph}(L|_{W_i^0})$ is at
+most $3\cdot 2^{\binom{\dim R_0}{2}-h}$.
+\end{lem}
+\begin{proof}
+Fix $0\ne\omega\in\sum_i\bigwedge^2W_i^0$ and choose a
+basis of $R_0$ in which the first two vectors have exterior
+coefficient one in $\omega$. Fix the values of $L$ except
+on these two vectors, with remaining values $z,u\in U$.
+The image under $\Delta$ of the lift of $\omega$ to the
+graph is
+\[
+           \Delta(z\wedge u)+Tz+Su+c
+\]
+for fixed linear maps $T,S$ and a constant $c$. Indeed the
+display follows by expansion, or by taking differences in
+the two arguments, so no individual basis wedge needs to
+be in the domain of $\Delta$. For fixed $z\ne0$ the map
+$u\mapsto\Delta(z\wedge u)$ has kernel $\langle z\rangle$.
+Hence the expected kernel size of
+$z\mapsto\Delta(z\wedge u)+Tz$ for random $u$ is less
+than three. For each $u$ the number of $z$ giving zero
+is at most that kernel size. The union bound over $\omega$
+gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:translate}]
+Put $n=\dim Z$. Take $h$ large enough that
+$3\cdot 2^{\binom{n+r}{2}-h}<1$. In
+Proposition~\ref{prop:allL} start by prescribing image $Z$
+and strict dimension $r+h$.
+Among the unused switching primes every linear functional
+on $R$ can still be required to occur as a localization.
+Indeed the proof by Fourier inversion gives a fixed positive
+lower bound on each frequency, whereas only a bounded
+number of switches were used. Take $k$ so large that these
+can be discarded.
+
+Now take $S_+$ to include all places used in this
+construction, including all auxiliary ramification.
+Choose $\mathcal P$ after these choices, as in
+Section~\ref{sec:shabase}, also requiring splitting in the
+first switching characters and in the $\eta$. The lower
+bound with factor $\rho(\mathcal P)$ there applies with
+our requirements by exactly the same uniformity of
+Lemma~\ref{lem:freeorbit}. The fixed discriminant bounds at
+$S_+$ and the reduction conditions off it also hold. Take
+the second list large enough for the pair detection of
+Section~\ref{sec:shabase} to hold on the entire ordinary
+two-Selmer group of a positive lower proportion of these
+curves. In this application we need no particular value
+of $a(E)$ in advance. The count of failures was an upper
+bound for all curves meeting the indicated reduction,
+height and compactness conditions. Use here the count excluding failures of detection
+before making any twists at $\mathcal P$.
+
+Choose $U$ of dimension $h$ in the strict group and any
+complement $R_0$ in $R$. Every $W_\eta$ contains $U$.
+The joint map $\Delta:D\to\mathbf F_2^{\mathcal P}$ just
+constructed detects all independent pairs in $U$, since
+$U\subset W_1$. Lemma~\ref{lem:graphs} gives a graph on
+which the indicated restriction is injective.
+
+Choose $h$ unused switching primes whose functionals on
+$R$ form a basis for the annihilator of that graph.
+Their restrictions to $U$ are independent, so each
+successive switch cuts the relaxed group down to the
+kernel of its functional, keeping image $Z$, as in
+Proposition~\ref{prop:allL}. The final group is the graph
+and the listed Selmer spaces are its intersections with
+the old ones. The strict dimension is $r$.
+By compatibility the restricted map $\Delta$ has not
+changed. Its injectivity says exactly that the dual map
+from the bits at $\mathcal P$ onto the dual of the new
+$D$ is surjective. Equation~\eqref{eq:ctbits} makes the
+variations additive, giving all translations with constant
+multiplicity. The finitely many first switches have bounded
+height ratios and bounded total multiplicity, proving the
+positive lower proportion.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:simultaneous}]
+In Section~\ref{sec:controllers} take $n\ge\sum_\eta b_\eta$
+as well as the earlier lower bound. Include the fixed
+ideal-class supports in $S$ before starting, which only
+changes the linear functional in \eqref{eq:switchcompat}
+by the linear contributions at these unramified places.
+We may choose the Lagrangian on the enlarged set
+$\widetilde S$ so that the resulting spaces $W_\eta$ of
+dimensions $b_\eta$ form a direct sum.
+
+Indeed let $Z_1$ be the initial Lagrangian in $V$ and
+$P_\eta$ the implemented isometry at $\eta$, so $P_1=1$.
+Construction \eqref{eq:binarycontrol} retains the initial
+coordinate $x\in Z_1$ as a linear function of the final
+vector because each step can be reversed by reading its new
+$f$-coordinate. On the subspace for $\eta$ this projection
+is injective with image $Z_1\cap P_\eta^{-1}A_\eta$, since
+all added coordinates are determined by $x$. For each
+nontrivial $\eta$ precompose $P_\eta$ by an arbitrary
+element of $\operatorname{GL}(Z_1)$ acting by inverse
+transpose on a complementary Lagrangian. These changes
+can be implemented independently, using the conditional
+$U(e_i,f_j)$ in coordinates adapted to $Z_1$. They preserve
+the final Lagrangian for each $\eta$ and allow us to place
+the projected intersections in direct sum, leaving the
+one for $1$ fixed. The strict dimension zero on
+$\widetilde S$ then gives the assertion.
+
+Apply Proposition~\ref{prop:translate} on $\widetilde S$
+with that global image and strict dimension zero.
+The exterior squares of the $W_\eta$ now form a direct
+sum too. Thus the pairings can be prescribed independently
+on every twist. Choose alternating forms of the desired
+radical dimensions. The finite list of auxiliary twists
+has bounded height ratios and bounded total multiplicity.
+This proves the theorem.
+\end{proof}
+
+\subsection{The four-Selmer law in the randomized auxiliary families}
+\label{sec:lawfour}
+
+There is an analogue of \eqref{eq:switchdistribution}
+at the next level. In the randomized auxiliary families,
+the ordinary two-Selmer dimension has the same limiting
+law as before. Conditional on dimension $j$, the limiting
+four-Selmer group is obtained by taking a uniform alternating
+matrix of size $j$ over $\mathbf F_2$ and using its radical
+dimension in Theorem~\ref{thm:simultaneous}. This statement
+concerns these randomized families only.
+
+Here is the sampling procedure. Use the $k$ switching primes
+of Proposition~\ref{prop:allL}, with any fixed initial local
+restrictions, and add a finite list $\mathcal P_k$ of good
+irreducible primes as in Proposition~\ref{prop:translate}.
+Choose an initial curve uniformly by height under all those
+tests, then make both sets of switches independently and
+uniformly. Take the height limit first, then $k\to\infty$,
+using upper limiting errors in the first limit. For each
+fixed $k$ choose $\mathcal P_k$ sufficiently large and
+sufficiently far out that the upper limiting probability
+of any failure of pair detection, at any first-switch tuple,
+is at most $1/k$. This is possible by the argument of
+Section~\ref{sec:shabase} with the first primes fixed, since
+there are only $2^k$ first tuples, each with fixed height
+ratio and fixed local data, and the same additional
+density factor applies to them all. The primes are chosen
+before the height bound tends to infinity.
+
+Before the second switches, the dimension law follows as
+in \eqref{eq:switchdistribution} with $n=0$, since the
+concentration of localization frequencies is uniform in
+the extra local tests. We claim that conditional on dimension
+$j$ the joint variation map $\Delta$ is injective on the
+exterior square of the ordinary two-Selmer group with
+probability tending to one. This proves the assertion by
+uniformity of the second switches.
+
+To prove the claim, fix $h>0$ and, after sampling the first
+tuple uniformly, take $h$ further independent random steps,
+flipping a uniformly chosen first bit at each step. The path
+law is invariant under reversal. Consider the event of starting
+at dimension $j$ and increasing the dimension at every step.
+Its limiting probability is
+\[
+             p_j\prod_{a=j}^{j+h-1}2^{-a}>0.
+\]
+Indeed except on a set of probability tending to zero,
+at every tuple within distance $h$ of the start, every
+localization functional has its uniform frequency up to
+$o(1)$ in the bounded range of dimensions considered.
+This follows from \eqref{eq:badbits}, for example taking
+$\epsilon=k^{-1/4}$, a union bound over $O_h(k^h)$
+tuples, and Fourier inversion. One may use the ordinary
+group directly in this argument since its vectors are
+included in the relaxed count. Thus among starts of
+dimension $j$, conditioning on this path event changes
+probabilities by $o(1)$, since the probability of the
+event from each typical such start tends uniformly to the
+same positive constant.
+
+In reverse, the event consists of $h$ successive decreases
+from dimension $j+h$. Each step retains the kernel of its
+nonzero localization functional. From any typical start
+of dimension $j+h$, the sequence, conditional on decreasing,
+therefore chooses successive hyperplanes uniformly up to
+$o(1)$ in total variation. Indeed the unconditional
+probabilities of any one such sequence are products of
+the corresponding frequencies, each uniformly
+$2^{-a}+o(1)$ at dimension $a$. The number of subspaces at
+these fixed dimensions is bounded. The resulting subspace
+of dimension $j$ is consequently uniform up to $o(1)$.
+A uniform subspace of dimension $j$ can be sampled by
+choosing a uniform decomposition into dimensions $j,h$
+and then a uniform graph as in Lemma~\ref{lem:graphs},
+by invariance under the full linear group. Pair detection
+holds at the reversed starting tuple except with negligible
+probability. The maps $\Delta$ restrict compatibly at
+every decrease. Thus by that lemma the conditional upper
+limiting failure probability at the original start is at most
+$3\cdot2^{\binom j2-h}$. Let $h$ tend to infinity. This
+proves the claim.
+
+\section{The obstruction matrix for lifting to eight}
+\label{sec:eight}
+
+Write $W=\operatorname{Sel}_2(E/K)$, with $E(K)[2]=0$.
+Let $C$ denote the alternating pairing on $W$. On its
+radical the next pairing $C_2$ is given by
+\[
+       C_2(x,y)=\langle X,y\rangle_{\rm CT}
+               =\langle X,2Y\rangle_{\rm CT},
+\]
+where $X,Y$ are four-Selmer lifts of $x,y$ and we pair
+their images in the Tate--Shafarevich group. This formula
+is independent of the lifts by the radical condition, and
+is alternating. If $C_2$ is nondegenerate, then the
+two-primary Selmer corank is zero, since every class coming
+from a point or the divisible subgroup lies in both
+radicals. Indeed its four-Selmer lift can be chosen with
+divisible Tate--Shafarevich image. Moreover in the finite
+two-primary group $G$ one has $4G=0$, since any nonzero
+element in $G[2]\cap4G$ would have a four-torsion lift
+in $2G$, pairing trivially with $G[2]$. It follows that
+$\dim \rad C$ counts the cyclic factors of order four,
+and $\operatorname{rank}C$ counts the factors of order two.
+
+\subsection{Polynomial dependence of the next pairing}
+
+Take a positive lower proportion of curves with prescribed
+ordinary two-Selmer dimension $m$ and a fixed list of
+auxiliary primes $\mathcal P$ as in
+Proposition~\ref{prop:translate}, on which the induced
+variations of the ordinary pairing span every alternating
+form on $W$. This is possible by taking $\Xi=\{1\}$,
+choosing the relaxed image transverse to the local Kummer
+space and strict dimension $m$. In this case $W$ is the
+strict group. Varying the auxiliary bits preserves $W$.
+Take an affine section of the surjection from the bits to
+alternating matrices in a basis of $W$. Thus $C$ itself
+is our parameter.
+
+For a vector or matrix over $\mathbf F_2$ write a hat for
+the entrywise $0,1$ lift. We claim that for a matrix $Q(C)$
+whose entries are Boolean polynomials of degree at most two,
+on $x,y\in\ker C$ we have
+\begin{equation}\label{eq:witt}
+    C_2(x,y)=\frac{\widehat x^{\,t}\widehat C\,\widehat y}{2}
+                    +x^tQ(C)y\pmod2 .
+\end{equation}
+We use the convention that the first argument indexes rows.
+The same $Q$ works for the entire parameter family, even
+as the radical varies.
+
+Here is a cochain proof. Set $T=E[8]$, regarded as a fixed
+free $\mathbf Z/8$-module, with Galois action multiplied by
+the twisting sign. Use the fixed set
+$S_+$ of Proposition~\ref{prop:translate}, including
+the infinite and dyadic places and all fixed earlier
+auxiliary places. The twists are locally trivial there.
+Write $T_1$ for the remaining places of bad reduction
+of the starting curve, all of type $I_1$. Use the Galois
+group $G_*$ of the maximal extension unramified outside
+$S_+\cup T_1\cup\mathcal P$. Off this set the local
+conditions are unramified and these torsion modules are
+unramified. At $\mathcal P$ no local equation is needed, since
+$H^1(K_v,M)=0$, $M=E[2]$, and then $H^1(K_v,E[2^i])=0$
+for all $i$ and all these twists by the exact sequences.
+Thus cocycles on $G_*$ with the local Kummer conditions at
+$S_+\cup T_1$ suffice. Indeed an unramified class on inertia with
+trivial inertia action has every representative zero there.
+
+Use continuous inhomogeneous cochains. At $v\in S_+$ let
+$D_v(T)$ be the module of actual local one-cocycles whose
+classes are Kummer. It is free over $\mathbf Z/8$, reducing
+to the corresponding modules at four and two. To see this,
+reduction from level $2^i$ to $2^{i-1}$ is onto by lifting the
+local point, and correcting by lifting a coboundary. Its kernel
+is exactly $D_v(M)$ under inclusion. Indeed if a cocycle
+takes values in $M$, being Kummer at either level means
+precisely that its class in $H^1(K_v,E)$ vanishes. Hence a
+lift of a basis at two freely generates at eight, by
+successive reduction. All these modules are fixed since the
+twists are locally trivial.
+
+At $v\in T_1$ use restriction to inertia $I_v$ only
+and take $D_v(T)=B^1(I_v,T)$, the coboundaries.
+Indeed the Kummer conditions are exactly the unramified
+ones at every level. Containment follows from connected
+reduction, and the orders coincide, since for $M_i=E[2^i]$
+with the current twisting action, both are
+$\#M_i^{G_v}$, by the local index formula and the
+cyclic Frobenius calculation on $M_i^{I_v}$. The inertia
+action does not vary. Tate uniformization with parameter
+of valuation one gives primitive transvection on inertia,
+so $M_i^{I_v}$ is a free rank-one summand and these
+invariants reduce surjectively between levels. Thus
+$B^1(I_v,T)$ is free and reduces to the corresponding
+coboundaries at all levels.
+
+Take the linear operator over $\mathbf Z/8$
+\[
+ \mathcal D_C:(f,(z_v))\longmapsto
+      \big(d_C f,\ (\operatorname{res}_v f-z_v)_{v\in S_+\cup T_1}\big),
+\]
+from global one-cochains and $\bigoplus_v D_v(T)$ into
+global two-cochains and the indicated local one-cochains.
+Use fixed restriction maps,
+to inertia at $T_1$. Remove global coboundaries by
+imposing on $f$ two fixed scalar equations evaluating
+components at group elements, chosen to be independent on
+the mod-two coboundaries. This is possible since
+$M^{G_*}=0$, and the conditions remain independent on
+coboundaries at all levels by reduction. The domain and
+codomain are free, also for the possibly infinite cochain
+spaces because lifts of a basis of continuous functions modulo
+two give a basis modulo eight by successive division by
+two, with continuous lifts by finite set sections.
+The operator modulo two is fixed and its kernel is $W$.
+Over $\mathbf Z/8$ its parameter dependence has the form
+\[
+       D_0+2D_1(C)+4D_2(C)
+\]
+where $D_i$ have degree at most $i$ in the $0,1$ parameters.
+Indeed the only varying part is the Galois action, and a
+sign character at a given group element is a constant sign
+times a product of factors $1-2C_{ij}$. Terms of degree
+three vanish modulo eight. This also defines continuous
+coefficient maps on the cochain spaces, by the finite
+expansion of the twisting signs.
+
+Choose bases lifting a decomposition of the domain modulo
+two into kernel and complement, and of the target into image
+and complement. Eliminate the invertible block between the
+two complementary-to-kernel and image coordinates. Its
+inverse has the same degree bounds, by the finite geometric
+series in twice an operator, which terminates after the
+quadratic term. This argument applies to free modules of
+any rank by using the lifted bases to identify the two
+blocks. The residual operator on the lifted kernel is
+therefore
+\[
+       \mathcal A_C=2A_1(C)+4A_2(C)
+\]
+with the same degree bounds. The kernel at each level
+computes the corresponding Selmer group, since the
+eliminated coordinates are uniquely determined. In
+particular, $\mathcal A_C\widehat x$ is divisible by four
+when $x\in\ker C$, by the four-Selmer lifting property, since
+adding twice another kernel-coordinate vector does not
+affect this divisibility or the residual operator modulo four.
+
+We explain why one fixed linear map from the residual
+target modulo two to $W^*$ computes both pairings. A
+mod-two obstruction is a pair $(c,(e_v))$ consisting of
+a global two-cocycle and one-cochains satisfying
+$d e_v=\operatorname{res}_v c$. For $v\in T_1$ complete
+the inertia primitive to a primitive on the decomposition
+group, on the subspace where this is possible. Its ambiguity
+is unramified and hence Kummer. Such completion is possible
+on all actual residual obstructions used below. Indeed
+the lifted inertia coboundary extends to a local coboundary.
+Adjust this extension to lift the given lower-level local
+cocycle by adding an unramified cocycle. This is possible
+since the difference below vanishes on inertia, and its
+Frobenius value lifts on inertia invariants. Subtracting
+the resulting local Kummer lift gives the desired primitive.
+At $\mathcal P$ complete
+it by local primitives, possible by $H^2(K_v,M)=0$
+and unique modulo coboundaries by $H^1(K_v,M)=0$.
+Off $S_+\cup T_1\cup\mathcal P$ use unramified primitives, by
+cohomological dimension one, and their ambiguity is Kummer.
+For $y\in W$ choose a global two-cochain $\kappa$ with
+$d\kappa=c\cup y$ on the absolute Galois group, as in
+\cite[Definition~3.2]{MS}. The corresponding functional is
+\[
+       y\longmapsto
+       \sum_v\operatorname{inv}_v(e_v\cup y_v-\kappa_v).
+\]
+Here the correction takes values in the multiplicative
+group of the separable closure, and the cup uses the Weil
+pairing. The sum takes values in the two-torsion, since
+doubling the expression leaves a global cocycle $-2\kappa$,
+with zero invariant sum by reciprocity. It is linear on the
+subspace of obstructions by adding choices and using global
+reciprocity and local isotropy. It vanishes on the image of
+the original mod-two operator, by taking the cup of the
+global one-cochain with $y$ as the correction and using
+local isotropy. Fix representatives of
+$y$ linearly. Extend this map arbitrarily to a linear map
+on the residual target modulo two and lift its matrix to
+$\mathbf Z/8$.
+
+Apply the formula to $\mathcal A_C\widehat x/2$ modulo
+two. The elimination supplies a global lift and local
+Kummer lifts at four of the original cocycle at two.
+The residual entries divided by two are exactly their
+differential and local differences in $M$. Hence
+\cite[Definition~3.2 and \S6.1]{MS} gives $C(x,y)$.
+For $x\in\ker C$ the same assertion for
+$\mathcal A_C\widehat x/4$ modulo two uses the lift at
+eight of the resulting four-Selmer cocycle, now for
+$0\to M\to E[8]\to E[4]\to0$. Its pairing with
+$y\in\ker C$ gives $C_2(x,y)$. At the omitted places
+the primitives chosen above give the same values as those
+from the actual lifts by their stated ambiguities. In
+particular both evaluations use the same mod-two map.
+
+Compose the residual operator with the lifted map, arranging
+the two arguments in row and column order. The resulting
+matrix has form $2\widehat C+4Q(C)$ modulo eight. Indeed
+its half reduces modulo two to $C$, and the affine-linear
+integer part of that half differs from $\widehat C$ by
+an affine-linear expression with even coefficients, as
+is seen by evaluating at zero and the coordinate vectors.
+The remaining term has degree at most two. Dividing by four
+on radical pairs proves \eqref{eq:witt}.
+
+\section{Preserving higher obstructions on small subspaces}\label{sec:hessian}
+\subsection{The second difference survives restriction}
+Start as in Section~\ref{sec:eight} with a two-Selmer space $W$
+of dimension $m$ and the auxiliary primes $\mathcal P$ varying
+the pairing through \emph{all} alternating forms on $W$. We also
+retain unused first switching primes for every functional on $W$.
+Indeed the proof of Proposition~\ref{prop:translate} starts with
+each functional on the larger relaxed group occurring a positive
+fraction of the time. It uses only boundedly many first switches
+including the final graph restriction. At that restriction the
+retained group is a subspace, and each functional extends.
+The same is true on passing to the ordinary group. Take the first
+list sufficiently large.
+
+Use an affine section as above so that the ordinary pairing is
+the parameter $C\in\operatorname{Alt}(W)$, with the origin giving
+the zero pairing on $W$. For directions $A,B\in\operatorname{Alt}(W)$
+write $A\circ B$ for entrywise product in the chosen coordinates.
+For $x,y$ killed by both $A$ and $B$, the mixed difference of the
+second pairing at the four points $0,A,B,A+B$ is
+\begin{equation}\label{eq:hessian}
+        x^t(A\circ B)y+x^t\mathcal Q(A,B)y ,
+\end{equation}
+where $\mathcal Q$ is a matrix of alternating bilinear forms on
+$\operatorname{Alt}(W)$. Indeed apply \eqref{eq:witt}, using
+$\widehat{A+B}=\widehat A+\widehat B-2\widehat A\circ\widehat B$.
+The remaining term is the polarization of a Boolean quadratic.
+
+Choose any subspace $W'\subset W$ and perform first switches
+at unused primes representing a basis of its annihilator.
+The ordinary two-Selmer space becomes exactly $W'$, since each
+step cuts by one nonzero functional. The variations from
+$\mathcal P$ restrict to $W'$ by Section~\ref{sec:structure}.
+In particular we can prescribe the pairing on $W'$ by taking an
+appropriate starting parameter $C_*$.
+We claim that whenever $A$ and $B$ kill all of $W'$ and
+$x,y$ lie in the radical of the prescribed pairing, the mixed
+difference of the new second pairing at
+$C_*,C_*+A,C_*+B,C_*+A+B$ is still \eqref{eq:hessian}, with
+the very same $\mathcal Q$ from before the first switches.
+Here and below the second pairing on such fixed vectors is a
+Boolean polynomial of degree at most two along the allowed
+directions. This follows by the same elimination proof as
+\eqref{eq:witt} with the starting parameter shifted, since
+a fixed lift of the vector is unobstructed modulo four
+throughout this affine subspace.
+
+We verify the claim at the cochain level. Use the same global
+group $G_*$ throughout by including all primes in both lists
+and all bad primes of the initial curve. Put all local equations
+in the fixed domain and target coordinates of Section~\ref{sec:eight}.
+At the variable places of type $I_1$ use the same
+inertia equations for all twists, which are unramified
+there. Include the fixed additional ramification places
+of the first switches, where the full local cohomology
+at two is zero, in $S_+$. At those places the mod-two
+local equations use the same space of coboundaries.
+At the places changed by first switches the
+characters from $\mathcal P$ are locally trivial.
+
+In the two direction bits $s,t$ write the operator as
+\[
+        D+2sL_A+2tL_B+4stL_{AB}\pmod8 .
+\]
+The three $L$'s modulo two are independent of the starting
+parameter and the subsequent first switches. Indeed the
+coefficients of the varying signs are given by products of
+$1-2s$ and $1-2t$ up to a constant sign.  At the first
+switching primes all three local rows vanish. The operator
+$D$ modulo two can change only in the local equations at the
+primes switched. Use the same normalization on global
+coboundaries throughout.
+
+Let $x_0$ denote the domain vector modulo two representing $x$,
+including its auxiliary local coordinates. It is the same before
+and after switching except possibly at the switched primes.
+From elimination, the mixed coefficient of the obstruction at
+eight, reduced into the mod-two target and paired with $y$, is
+the functional of Section~\ref{sec:eight} on
+\begin{equation}\label{eq:obshess}
+              L_{AB}x_0+L_A u_B+L_B u_A ,
+\qquad     \overline D u_A=\overline L_A x_0,\quad
+           \overline D u_B=\overline L_B x_0 .
+\end{equation}
+Bars denote reduction modulo two. For detail, the eliminated lift
+of the fixed kernel coordinates has form
+$f_0+2s f_A+2t f_B+4st f_{AB}$ modulo eight. Its residual is
+divisible by four at all four parameters. The linear coefficients
+modulo four therefore give the two displayed equations with
+$u_A,u_B$ the reductions of $f_A,f_B$. The mixed coefficient divided
+by four gives the displayed expression plus $\overline D f_{AB}$,
+which pairs to zero. Indeed adding the differential of a global
+cochain with its local differences changes the functional by
+reciprocity and local isotropy. Solutions of either displayed
+equation can be changed by any kernel vector $w$ because the change
+after evaluation is $A(w,y)$ or $B(w,y)$ by the first
+pairing formula. This is zero both before and after the cuts
+because $y$ is killed by the original forms on $W$.
+
+Compute the solutions before the cuts. At each prime to be
+switched, the local class of $u_A$ belongs to the old Kummer
+line since the corresponding row of $L_A$ vanishes and the
+local character is trivial. The selected localization functionals
+are independent on $W$, so we may add one vector of $W$ to
+make these local classes simultaneously zero. Do the same for
+$u_B$. The resulting vectors solve the two equations after
+switching too, after changing their local coordinates at the switched
+primes to represent the same coboundaries in the new Kummer
+spaces. No row of any $L$ sees these changes. Thus
+\eqref{eq:obshess} is identical before and after switching,
+and the pairing functional on it uses the same $y$, local
+cochains and global reciprocity correction. This proves the claim.
+
+\subsection{High rank on a random subspace}\label{sec:ramsey}
+The following elementary argument uses only the diagonal of
+a symmetric bilinear map in characteristic two.
+
+\begin{lem}\label{lem:ramsey}
+Work over $\F_2$. Let $W_i$, $1\le i\le s$, be vector spaces,
+$\mathcal D=\bigoplus_i\operatorname{Alt}(W_i)$, and
+\[
+ b:\mathcal D\times\mathcal D\longrightarrow
+       \bigoplus_i\operatorname{Bil}(W_i)
+\]
+be symmetric bilinear, with $b(A,A)=A$ for all $A$.
+Fix $s,d_1,\ldots,d_s$. Independently choose uniform ordered
+independent tuples $u_{i1},\ldots,u_{id_i}$ in $W_i$. Put
+$U_i=\langle u_{ia}\rangle_a$ and
+\[
+ \mathcal D_U=\{A\in\mathcal D:A_i(U_i,W_i)=0\text{ for all }i\}.
+\]
+As $\min_i\dim W_i\to\infty$, with probability tending to one
+every nonzero linear combination of the entries
+\[
+ b_i(A,B)(u_{ia},u_{ic}),\qquad a<c ,
+\]
+has arbitrarily large rank as a bilinear form of
+$A,B\in\mathcal D_U$. More precisely the probability of any
+such rank below a fixed bound tends to zero uniformly in $b$.
+\end{lem}
+\begin{proof}
+We first prove a three-dimensional assertion. For
+$V=Z=\F_2^3$ regard $V\otimes Z$ as matrices. If
+$T:(V\otimes Z)^2\to V\otimes Z$ is symmetric bilinear with
+$T(A,A)=A$, there are vectors $x,y$ and matrices $A,B$ with
+\begin{equation}\label{eq:matrixobstruction}
+ x^tA=x^tB=0,\qquad Ay=By=0,\qquad x^tT(A,B)y=1.
+\end{equation}
+To see this write $E(V)=\operatorname{Hom}(V\otimes V,V)$.
+The common kernel in $E(V)$ of the tests
+$S\mapsto x^tS(a,c)$ for $x$ annihilating both $a,c$ is
+\[
+ I(V)=\{S(a,c)=\ell(a)c+\ell'(c)a:\ell,\ell'\in V^*\}.
+\]
+Indeed $S(a,c)$ lies in the span of $a,c$. On distinct basis
+vectors $e_i,e_j$, the coefficient of $e_j$ in $S(e_i,e_j)$
+depends only on $i$, by replacing $e_j$ by $e_j+e_k$ with
+$k$ distinct. The analogous statement holds for $e_i$.
+Subtract the indicated member of $I(V)$. The remaining map
+is diagonal with $S(e_i,e_i)$ a multiple of $e_i$. Testing
+$e_i+e_j,e_i+e_k$ shows this multiple is zero.
+
+If \eqref{eq:matrixobstruction} were impossible, testing on
+$A=a\otimes p,B=c\otimes q$ would put $T$ in
+\[
+ I(V)\otimes E(Z)+E(V)\otimes I(Z)\subset E(V)\otimes E(Z).
+\]
+Indeed the tests on each factor span the annihilator of its
+$I$, so their products detect the tensor product of the
+quotients. Let $\tau$ exchange the two inputs in each factor.
+The two displayed summands and their intersection
+$I(V)\otimes I(Z)$ all have fixed subspace equal to the
+image of $1+\tau$ since in $I$ the two direct summands given by
+$\ell,\ell'$ are exchanged by the involution, and tensoring
+with any other space with involution preserves such a splitting.
+Writing $T=T_1+T_2$ in the indicated sum, we have
+$(1+\tau)T_1=(1+\tau)T_2$ fixed in the intersection. Add a
+common preimage there to both $T_i$ to make them fixed.
+Each then lies in the image of $1+\tau$, so $T(A,A)=0$
+identically. This contradiction proves the assertion.
+
+Suppose now that some rank bound $R$ holds with probability
+bounded below along a sequence. By a union bound we can
+fix the coefficients of the offending combination and one
+term with nonzero coefficient. Sample all vectors independently,
+ignoring dependence at a cost tending to zero. Fix all
+except the two vectors in this term, say $u,v$ in $W_i=W$,
+so there remains a set of pairs of density at least a constant
+$\delta>0$ with full independence and the asserted rank bound.
+For any fixed $L$ and sufficiently large $\dim W$ it contains
+a product
+\[
+                   (u_0+X)\times(v_0+Y),
+            \qquad \dim X=\dim Y=L,
+\]
+where $X,Y$, the two anchors and all the fixed vectors in
+$W$ are jointly independent, meaning their spans form a direct
+sum. In fact for a uniform starting pair and $L$ independent
+random shifts in each coordinate, the probability of all
+$2^{2L}$ resulting pairs belonging to the set is at least
+$\delta^{2^{2L}}$. At each step intersect a set with its
+translate by a random shift in one coordinate. Then the expected
+density is at least the square of the old density by
+Cauchy--Schwarz on the fibers. Iterate and use Jensen's
+inequality. Linear dependence of the vectors costs $o(1)$.
+
+Choose bases of $X,Y$ and complete these and the other
+vectors just specified to a basis of $W$. Use only controls
+in $\mathcal D$ given by a cross block between $X$ and
+$Y$ and its transpose, with all other entries zero.
+Identify these controls with $L$-by-$L$ matrices.
+Let $T(A,B)$ be the $X,Y$ block of the output $b_i$.
+It is symmetric bilinear in the controls, with $T(A,A)=A$.
+For any $x\in X$, $y\in Y$ the form
+\[
+       (A,B)\mapsto x^t T(A,B)y
+    \quad\text{on}\quad \{A:x^tA=0,\ Ay=0\}
+\]
+has rank at most $4R$. Indeed sum the four offending forms
+from $u=u_0,u_0+x$ and $v=v_0,v_0+y$ on this common
+subspace. All other terms cancel.
+
+Fix $t>4R$. For $L$ large enough we may restrict to
+$5t$ row and $5t$ column indices so that
+\[
+              T(E_{ab},E_{cd})_{ij}
+\]
+depends only on the order and equality patterns of $i,a,c$
+and of $j,b,d$ separately. This is the finite Ramsey theorem
+with a bounded number of colors. For example take a common
+ordered index set, recording on each subset of at most six
+indices the list of all these coefficients using precisely
+that subset. Homogenize successively for sizes one through
+six, then take all row indices before all column indices.
+
+Divide each list into $t$ consecutive blocks of five. On
+one matching block pair there are witnesses to
+\eqref{eq:matrixobstruction} with $x,y$ of even weight
+and $A,B$ having every row and column sum zero. Indeed
+the dot product on the even subspace in dimension five
+is nonsingular. Choose matrices $P,P',Q,Q'$ of three
+even columns with $P^t P'=Q^t Q'=I_3$. Apply the
+three-dimensional assertion to
+\[
+  (A,B)\longmapsto
+     P^t T(P'A(Q')^t,P'B(Q')^t)Q,
+\]
+viewing all matrices as supported on this pair. Lift
+the witness vectors by $P,Q$ and the witness matrices
+by the indicated input maps. Copy the witnesses to all
+blocks by homogeneity, writing them as $x_l,y_l,A_l,B_l$.
+
+Take $x=\sum_l x_l$, $y=\sum_l y_l$.
+All the input witnesses kill $x,y$ on the indicated sides.
+We have $x^t T(A_l,B_m)y=\delta_{lm}$. For $l=m$ any
+outside component of $x$ or $y$ cancels by even weight,
+since the corresponding index moves within a block disjoint
+from the inputs and hence leaves the coefficient unchanged.
+For $l\ne m$, fix a testing row $i$. One input then has
+row block disjoint from $i$ and from the other input's row
+block. Holding all other indices fixed, its row index has
+constant coefficient on that block, hence cancels by the
+zero column sum. This proves rank at least $t$, the
+required contradiction.
+\end{proof}
+
+We detail how to use the lemma here. For fixed target
+dimensions $d_\eta$ satisfying \eqref{eq:switchcompat},
+start with dimensions $m_\eta=d_\eta+h$ for a common large
+even $h$. Arrange the ordinary spaces $W_\eta$ in direct
+sum in the relaxed space as in the proof of
+Theorem~\ref{thm:simultaneous}, keeping unused first switches
+for every functional on this sum. Use a joint affine
+section for all the pairing variations. For each twist
+the first term of \eqref{eq:witt} depends only on its
+own first pairing. The Boolean quadratic remainder may
+depend on all parameters. Thus \eqref{eq:hessian} defines
+a map $b$ as in Lemma~\ref{lem:ramsey} on the joint
+parameter space. Namely its value on an ordered pair of
+vectors $y,x$ is the displayed right hand side, defined
+on all vectors whether or not they are killed, with
+$x$ the input to be lifted.
+
+Choose the $d_\eta$-dimensional subspaces $U_\eta$ and
+their ordered bases with the property of the lemma for
+any desired fixed rank bound. These spaces can be realized
+simultaneously with $h$ first switches by taking bases of their
+annihilators in $W_\eta^*$ and combining them index by index
+to give $h$ functionals on the direct sum. This cuts each
+space to $U_\eta$ by successive nonzero functionals as above.
+The first pairings on these subspaces can be prescribed by
+choosing the new starting parameter. We may then vary all
+directions in $\mathcal D_U$, which leave those pairings
+unchanged. For each twist \eqref{eq:obshess} applies,
+taking the fixed local places to include all ramification
+of the listed twists. This proves that every nontrivial
+combination of strict upper triangular entries of the
+second pairings in radical coordinates has the desired
+polar rank. Below we explain the extension to rows outside
+the radical as well.
+
+\section{All finite two-primary groups compatible with the pairing}
+\label{sec:allsha}
+
+We now exploit the large ranks obtained in
+Section~\ref{sec:hessian}. The property used there for
+quadratic maps propagates to all powers of two.
+
+\begin{thm}\label{thm:allsha}
+Let $K$ be a number field and let $\Xi$ and the finite local
+conditions be as in Theorem~\ref{thm:switches}. For every
+$\eta\in\Xi$ prescribe a finite abelian two-group $G_\eta$.
+There is a positive lower proportion of curves, ordered by
+height, with $E(K)[2]=0$ and simultaneously
+\[
+  \operatorname{rank} E_\eta(K)=0,\qquad
+  \operatorname{Sha}(E_\eta/K)[2^\infty]\simeq G_\eta\oplus G_\eta
+                       \qquad(\eta\in\Xi)
+\]
+if and only if \eqref{eq:switchcompat} holds for the all-zero
+parity vector. In particular with no local restrictions this
+always holds. These are precisely the possible isomorphism
+types of finite two-primary groups with perfect alternating
+pairings.
+\end{thm}
+
+\subsection{High rank modulo two controls every digit}
+We use the bounded-analytic-rank theorem for tensors
+\cite{Janzer,Milicevic}. Over $\mathbf F_2$, a multilinear form
+of fixed order and bounded analytic rank has bounded partition
+rank, independently of the dimensions. Here analytic rank is
+the negative base-two logarithm of its sign average, and
+partition rank is the least number of terms expressing the
+form as a sum of products on nonempty complementary sets of
+variables.
+
+\begin{lem}\label{lem:digits}
+Let $d,L$ be fixed. Suppose $P_i(s)$, $1\le i\le d$, are integer
+polynomials modulo $2^L$ in any number of bits $s$, of the form
+\[
+             P_i(s)=\sum_{j=0}^{L-1}2^j P_{ij}(s),
+             \qquad \deg P_{ij}\le j+2.
+\]
+If every nonzero linear combination modulo two of the polar
+forms of $P_{i0}$ has sufficiently large rank depending only
+on $d,L$, then $(P_i(s))_i$ takes every value modulo $2^L$.
+\end{lem}
+\begin{proof}
+It suffices by Fourier inversion to show that all nontrivial
+character averages are arbitrarily small as the minimum rank
+increases. Such a character is the exponential of
+$F(s)=\sum_i c_iP_i(s)/2^\ell$ modulo one with $1\le\ell\le L$
+and at least one $c_i$ odd. This function on the binary vector
+space has additive degree at most $\ell+1$. Indeed the first
+difference of a monomial of ordinary degree $a$ divided by
+$2^b$ has terms either of degree at most $a-1$ with the
+same denominator or of degree at most $a$ with denominator
+$2^{b-1}$, by substituting $s_j\mapsto1-s_j$ in flipped
+coordinates. Its additive degree is at most $a+b-1$.
+
+Consequently the $(\ell+1)$-fold additive difference of $F$
+is independent of the base point and is multilinear in the
+increments, by the difference identity for a sum of increments.
+Its values are in $\{0,1/2\}$, identified with $\mathbf F_2$,
+and we denote the resulting tensor by $T$. Since
+$\Delta_x^2=-2\Delta_x$ on a binary group,
+\[
+                     T(x,\ldots,x,y)=B(x,y),
+\]
+where $B$ is the polar form of $\sum_i c_iP_{i0}$ modulo two.
+Indeed repeated differences contribute $(-2)^{\ell-1}$,
+leaving just the denominator two.
+
+If the absolute exponential average of $F$ is at least
+$\epsilon>0$, repeated Cauchy--Schwarz gives sign average
+of $T$ at least $\epsilon^{2^{\ell+1}}$. The cited tensor
+theorem then bounds its partition rank by some $r$ depending
+only on $\epsilon,L$. In each of the $r$ terms of a partition
+decomposition take the factor omitting the final variable $y$
+and set all its variables equal to $x$. This gives a polynomial
+$f_j(x)$ of degree at most $\ell$ vanishing at zero. The
+polynomial $\prod_j(1+f_j(x))$ is nonzero at zero and supported
+in the kernel of $B$. A nonzero binary polynomial function of
+degree at most $D$ has support of density at least $2^{-D}$, as one sees by
+restricting to the variables of a maximal multilinear monomial
+after fixing all other variables arbitrarily. We obtain
+$\operatorname{rank} B\le \ell r$, a contradiction for large
+minimum rank. This proves the lemma.
+\end{proof}
+
+\subsection{One obstruction matrix at every level}
+
+We record explicitly the use of Section~\ref{sec:eight} at higher
+levels. Fix a positive integer $q$, work over
+$\mathbf Z/2^{q+1}\mathbf Z$, and suppose that the ordinary
+two-Selmer space $W$ stays fixed while an affine-linear family
+of auxiliary bits is varied. Use the same normalized cochain
+operator with $E[2^{q+1}]$. The proof of freeness of the local
+modules by successive reduction applies verbatim at this
+level. The equations on inertia at the variable bad places
+remain fixed, and the Galois action expands as a product
+of the twisting signs. The resulting operator has the form
+$\sum_{j=0}^q 2^jD_j(s)$, where $\deg D_j\le j$.
+Products of operators preserve these bounds, as does inversion
+of a block invertible modulo two by the finite geometric
+series. All auxiliary parameters here are precisely the
+directions at the primes $\mathcal P$, after fixing the
+first switches.
+
+Eliminate the complementary block as before and denote the
+residual operator by $\mathcal A(s)$. Compose it with a fixed
+integral lift of the same mod-two obstruction functional
+into $W^*$, writing the resulting square matrix with the
+\emph{input in the column}. Since the residual is zero modulo
+two this matrix has the form $2M(s)$ with
+\[
+          M(s)=\sum_{j=0}^{q-1}2^j M_j(s),\qquad
+                  \deg M_j\le j+1 .
+\]
+The following column test is useful. For a basis vector $e_i$
+let a bar on a Selmer class denote projection to two-Selmer.
+If column $i$ of $M$ is zero modulo $2^{j-1}$, $1\le j\le q$,
+then the fixed kernel coordinates $e_i$ in the elimination
+lift to a $2^j$-Selmer class $X_i$ with $\overline X_i=e_i$.
+The column divided by $2^{j-1}$ modulo two is the functional
+\[
+                   y\longmapsto\langle X_i,y\rangle_{\rm CT}
+                         \quad (y\in W).
+\]
+Here local and global classes are paired via their images
+in the Tate--Shafarevich group. In particular its restriction
+to reductions of $2^j$-Selmer classes is alternating as a
+pairing on those reductions.
+
+To prove this by induction, if the residual is zero modulo
+$2^j$, the cochain formula of Section~\ref{sec:eight} for
+\[
+        0\longrightarrow E[2]\longrightarrow E[2^{j+1}]
+                      \longrightarrow E[2^j]\longrightarrow0
+\]
+pairs its next obstruction with the very same $W$, using
+the same correction and local differences after division
+by $2^j$. This gives the asserted column. If that column
+is zero the $2^j$-Selmer class lifts to level $2^{j+1}$.
+Indeed its image is orthogonal to all two-torsion in the
+Tate--Shafarevich group, hence divisible by two by the perfect
+pairing modulo divisible elements. A half has order dividing
+$2^{j+1}$ and can be lifted by Kummer theory, with adjustment
+by a rational point as required. The lifted kernel coordinates
+differ from $e_i$ by a multiple of $2^j$. Since $\mathcal A$
+itself is divisible by two, the residual at $e_i$ already
+vanishes modulo $2^{j+1}$. This proves the induction starting
+from the mod-two kernel.
+
+More generally if $W_j$ denotes the image of $2^j$-Selmer
+in $W$, the pairing on $W_j$ obtained by lifting the first
+argument has radical $W_{j+1}$. Indeed it is well-defined
+and alternating by writing the second argument as $2^{j-1}$
+times its own lift. In the finite two-primary quotient $G$
+of the Tate--Shafarevich group by divisible elements the
+image of $W_j$ is $G[2]\cap 2^{j-1}G$. Its orthogonal is
+$2G+G[2^{j-1}]$. Multiplying this orthogonal by $2^{j-1}$
+on classes of order dividing $2^j$ gives precisely
+$G[2]\cap 2^jG$, proving the radical assertion by Kummer
+theory. In particular $\dim W_j$ is the two-primary Selmer
+corank plus the number of cyclic factors of $G$ of order
+at least $2^j$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:allsha}]
+Necessity follows from parity. Let $q$ bound the exponents
+in the sense that all the prescribed groups are killed by
+$2^q$. The case $q=1$ follows from the elementary result,
+so take $q\ge2$. On each target two-Selmer space prescribe
+the first pairing of rank the number of cyclic factors of
+order exactly two, with radical $U_\eta$ spanned by the
+basis vectors corresponding to the remaining factors.
+List those vectors in adjacent equal-order pairs, in
+increasing order of their orders $2^{j_i}$.
+
+Place the elementary coordinates first. Consider all strict
+upper-triangle entries of $M$ in the radical columns, including
+the rows of the elementary coordinates. The construction of
+Section~\ref{sec:hessian} gives arbitrarily large minimum
+polar rank for the reductions modulo two of these entries
+divided by two. We justify the extra rows explicitly.
+In \eqref{eq:obshess} only the input $x$ must belong to the
+radical of the starting pairing on $W'$. The output test
+vector $y$ need only be in $W'$ and killed by both directions
+on the original $W$. Indeed the proof uses the existence of
+the lifts for $x$ alone, and changes of lifts by $w$ pair
+to $A(w,y)$ or $B(w,y)$, still zero. We use precisely the
+lifts from the fixed elimination above for the output test.
+Thus the same mixed difference applies to the selected
+entries by the column test at $j=2$. Use Lemma~\ref{lem:ramsey} with the
+chosen ordering of basis vectors on each target subspace.
+The lower bound on rank holds for every nonzero combination
+of the indicated entries.
+
+All selected entries of $M$ are even. Divided by two,
+they satisfy Lemma~\ref{lem:digits} with $L=q-1$, for
+all twists together. Indeed their constant and linear
+leading term is even, hence its coefficients are even
+by evaluating at zero and the coordinate vectors. If
+there are no selected entries no variation is necessary.
+Otherwise the lemma lets us prescribe these entries of
+$M$ modulo $2^q$ to be zero except for $2^{j_i-1}$ in
+the entry of each adjacent pair.
+
+We verify that this triangular prescription suffices.
+At level $j=2$ the surviving vectors are precisely the
+basis vectors with $j_i\ge2$, and their full columns are
+divisible by two. Inductively suppose the surviving vectors
+at level $j$ are spanned by the $e_i$ with $j_i\ge j$ and
+their columns are divisible by $2^{j-1}$. On these vectors
+the next pairing is read after division by $2^{j-1}$.
+Its upper triangle and alternation show that it pairs
+precisely the adjacent pairs of order $2^j$ nondegenerately,
+and its radical consists of the later vectors. The columns
+of those later vectors already vanish modulo $2^j$ on
+\emph{all} rows, on the surviving rows by the radical
+condition and on all earlier rows by our upper-triangle
+prescription. Thus the induction continues. At the end
+$W_{q+1}=0$, giving zero corank, rank zero and exactly
+the desired entire groups. All lists are fixed before
+taking the height limit, proving the positive proportion.
+The last classification follows from the usual symplectic
+decomposition of a finite group with a perfect alternating
+pairing, splitting off pairs of maximal order in turn.
+\end{proof}
+
+\begin{cor}\label{cor:allpowerssupport}
+For each twist one may instead prescribe $c_\eta\in\{0,1\}$
+as the two-primary Selmer corank and $G_\eta\oplus G_\eta$
+as the quotient of the two-primary Tate--Shafarevich group
+by its divisible part. The same positive-proportion assertion
+holds precisely under \eqref{eq:switchcompat} with parities
+$c_\eta$.
+
+In particular fix an arbitrary integer $L\ge1$. With trivial
+rational two-torsion the joint support in positive lower
+proportion of the groups $\operatorname{Sel}_{2^L}(E_\eta/K)$
+consists of exactly the following tuples. The groups are finite
+abelian of exponent dividing $2^L$. For each $1\le j<L$ the
+multiplicity of $\mathbf Z/2^j\mathbf Z$ is even, and the total
+numbers of cyclic factors satisfy \eqref{eq:switchcompat}.
+All the groups at smaller powers are then determined as well.
+\end{cor}
+\begin{proof}
+For $c_\eta=1$ add one final basis vector after all the
+paired coordinates, putting zero in its prescribed entries.
+Start with dimensions increased accordingly on these twists.
+The auxiliary codimensions in Lemma~\ref{lem:ramsey} are
+still the same even number for every twist, so the parity
+criterion is as stated. After the last step $W_{q+1}$ now
+has dimension one on such a twist. The finite quotient with
+its perfect alternating pairing contributes an even number
+of cyclic factors of order at least $2^{q+1}$, so contributes
+none and the corank is one. This proves the first assertion.
+
+In the absence of rational two-torsion the finite-level
+Selmer group identifies with the subgroup killed by $2^L$
+in the two-primary Selmer group by the Kummer sequences.
+The latter is abstractly a sum of copies of
+$\mathbf Q_2/\mathbf Z_2$ and the paired finite quotient.
+This proves necessity and the assertion about smaller powers.
+Conversely take $c_\eta$ equal to the parity of the number
+of factors of order $2^L$, realizing all other factors in
+pairs in the finite quotient. The first assertion applies.
+\end{proof}
+
+\section{Entire groups after quadratic base change}
+\label{sec:towerfour}
+
+Write $\mathrm{Sh}(E/F)$ for
+$\operatorname{Sha}(E/F)[2^\infty]$. In this section the
+curves are still counted over the base field $K$.
+
+\begin{thm}\label{thm:towerfour}
+Let $L=K(\sqrt\xi)$ be a quadratic extension. For every
+finite abelian two-group $G$, a positive lower proportion
+of elliptic curves $E/K$ satisfy
+\begin{align*}
+ \operatorname{rank} E(L)&=0,\qquad
+       \mathrm{Sh}(E/L)\simeq G\oplus G,\\
+ \mathrm{Sh}(E/K)&\simeq 2G\oplus 2G,\qquad
+       \mathrm{Sh}(E_\xi/K)=0 .
+\end{align*}
+One may add any fixed positive-density finite local
+restrictions provided $\dim G[2]$ is sufficiently large in
+terms of those restrictions.
+\end{thm}
+
+\begin{proof}
+Put $\delta=2\dim G[2]$ and $a=2\dim(2G)[2]\le\delta$.
+Use the local choices of Theorem~\ref{thm:quadtate} to
+arrange total norm dimension $\delta$ on $S$. We may
+include all fixed ideal-class supports in $S$. In the
+notation of that proof take $Z_S$ transverse to $A'$ and
+with intersection of dimension $a$ with $A$. On $a$ of
+the replaced coordinates take the $e_i$-lines, and on
+the remaining $\delta-a$ use the same two-coordinate
+construction as there. Take the $f_i$-lines on the common
+coordinates.
+
+Here is why the construction of
+Theorem~\ref{thm:allsha} can be performed preserving this
+index sum. Use Proposition~\ref{prop:translate} with the
+listed twist $\xi$, this fixed $Z_S$ and a large strict
+dimension $h$. Then the ordinary two-Selmer space $W$
+has dimension $a+h$ and that of the twist equals the
+entire strict subspace of dimension $h$. In particular
+the pairing variations surject onto all alternating forms
+on $W$, as required in the single-curve construction.
+In Lemma~\ref{lem:ramsey} require the retained
+subspace of dimension $a$ to be transverse to the strict
+subspace. This costs a bounded factor since a uniform ordered
+$a$-tuple in $W$ projects to a basis of the quotient
+with probability at least $\prod_{i=1}^{a}(1-2^{-i})$.
+Thus the high rank conclusion and this condition can
+be achieved together. The $h$ cuts now kill the strict
+group, since the cutting functionals form a basis on
+that group. All first switches are at primes split in
+$L$, with additional ramification only at places of
+zero local cohomology. The later auxiliary primes are
+also split in $L$. Thus the index sum and the image
+$Z_S$ stay unchanged. The resulting curves have rank
+zero over $K$, trivial rational two-torsion,
+$\mathrm{Sh}(E/K)\simeq 2G\oplus 2G$ and vanishing
+two-Selmer group on the twist.
+
+It follows that $E(L)$ is finite of odd order, and
+$1-\sigma$ vanishes on $B=\mathrm{Sh}(E/L)$ for the
+nontrivial automorphism $\sigma$, by corestriction to
+the twist. Therefore $2B$ is contained in the restriction
+of $\mathrm{Sh}(E/K)$. In particular $B$ has finite
+exponent and is finite by finiteness of the Selmer group
+of that level. By inflation--restriction the base
+restriction on the two-primary group is injective.
+Corestriction is its adjoint under the perfect
+Cassels--Tate pairings, hence is surjective. See
+Fisher \cite{Fisher} or \cite[Corollary~4.9]{MS2}
+applied at a sufficiently large power of two, since
+norms and restrictions preserve the Kummer conditions.
+Consequently $2B\simeq 2G\oplus 2G$. Finally
+$B[2]=B[2]^{\langle\sigma\rangle}$ has dimension
+$\dim(Z_S\cap(A+A'))=\delta$ by the same calculation
+as in Theorem~\ref{thm:quadtate}, using transversality
+to $A'$. These two invariants give $B\simeq G\oplus G$.
+\end{proof}
+
+\begin{cor}
+For any multiquadratic $L/K$ of degree $2^n$ and any finite
+abelian two-group $G$, a positive lower proportion of curves
+have rank zero over $L$, finite $\mathrm{Sh}(E/L)$ and
+\[
+                        2^n\mathrm{Sh}(E/L)\simeq G\oplus G .
+\]
+\end{cor}
+\begin{proof}
+Prescribe $\mathrm{Sh}(E/K)\simeq G\oplus G$ and trivial
+groups on all nontrivial character twists, with all ranks
+zero and $E(K)[2]=0$, by Theorem~\ref{thm:allsha}.
+The character decomposition gives rank zero over $L$,
+and a nonzero two-torsion space would have a nonzero
+invariant vector under the two-group. For every nontrivial
+character $\chi$ the operator $\sum_\sigma\chi(\sigma)\sigma$
+vanishes on $\mathrm{Sh}(E/L)$ by corestriction to
+that twist followed by restriction. Summing over the
+characters gives multiplication by $2^n$ as restriction
+after corestriction to $K$. Finiteness and equality of
+the image with the restricted base group follow just as
+above.
+\end{proof}
+
+\small\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{BS2} M.~Bhargava and A.~Shankar,
+Binary quartic forms having bounded invariants, and the boundedness
+of the average rank of elliptic curves, \emph{Ann. of Math.}
+\textbf{181} (2015), 191--242.
+\bibitem{MR} B.~Mazur and K.~Rubin, Ranks of twists of elliptic
+curves and Hilbert's tenth problem, \href{https://arxiv.org/abs/0904.3709}{arXiv:0904.3709}.
+\bibitem{MP} A.~Morgan and R.~Paterson, On 2-Selmer groups
+of twists after quadratic extension, \href{https://arxiv.org/abs/2011.04374}{arXiv:2011.04374}.
+\bibitem{Pat} R.~Paterson, 2-Selmer groups over multiquadratic
+extensions, \href{https://arxiv.org/abs/2401.08828}{arXiv:2401.08828}.
+
+\bibitem{BSW}
+M.~Bhargava, A.~Shankar and X.~Wang,
+\emph{Geometry-of-numbers methods over global fields II:
+Coregular representations}, \href{https://arxiv.org/abs/2604.16978v1}{arXiv:2604.16978v1},
+Section~3 and Theorem~5.1.
+\bibitem{Kramer} K.~Kramer, Arithmetic of elliptic curves upon
+quadratic extension, \emph{Trans. Amer. Math. Soc.}
+\textbf{264} (1981), 121--135.
+\bibitem{KMR} Z.~Klagsbrun, B.~Mazur and K.~Rubin,
+Disparity in Selmer ranks of quadratic twists of elliptic curves,
+\href{https://arxiv.org/abs/1111.2321v4}{arXiv:1111.2321v4}, Theorem~3.9 and Lemmas~5.2, 5.5.
+
+\bibitem{KT} K.~\v Cesnavi\v cius and N.~Imai,
+The remaining cases of the Kramer--Tunnell conjecture,
+\href{https://arxiv.org/abs/1504.02546}{arXiv:1504.02546}.
+\bibitem{PR} B.~Poonen and E.~Rains,
+Random maximal isotropic subspaces and Selmer groups,
+\emph{J. Amer. Math. Soc.} \textbf{25} (2012), 245--269.
+\bibitem{KMRMarkov} Z.~Klagsbrun, B.~Mazur and K.~Rubin,
+A Markov model for Selmer ranks in families of twists,
+\href{https://arxiv.org/abs/1303.6507}{arXiv:1303.6507}.
+
+\bibitem{BSS} M.~Bhargava, A.~Shankar and A.~A.~Swaminathan,
+The second moment of the size of the 2-Selmer group of
+elliptic curves, \href{https://arxiv.org/abs/2110.09063v1}{arXiv:2110.09063v1}.
+\bibitem{MS} A.~Morgan and A.~Smith, The Cassels--Tate
+pairing for finite Galois modules, \href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530}.
+\bibitem{KY} M.~Kim and M.~Yu, Growth of Tate--Shafarevich
+groups under quadratic twists, \href{https://arxiv.org/abs/2612.30264}{arXiv:2612.30264}.
+
+\bibitem{Borelad} A.~Borel, Some finiteness properties of
+adele groups over number fields, \emph{Publ. Math. IHES}
+\textbf{16} (1963), 5--30.
+\bibitem{BHC} A.~Borel and Harish-Chandra, Arithmetic
+subgroups of algebraic groups, \emph{Ann. of Math.}
+\textbf{75} (1962), 485--535.
+\bibitem{BKLPR} M.~Bhargava, D.~M.~Kane, H.~W.~Lenstra, Jr.,
+B.~Poonen and E.~Rains, Modeling the distribution of ranks,
+Selmer groups, and Shafarevich--Tate groups of elliptic curves,
+\emph{Camb. J. Math.} \textbf{3} (2015), 275--321.
+\bibitem{BS4} M.~Bhargava and A.~Shankar, The average
+number of elements in the 4-Selmer groups of elliptic
+curves is 7, \href{https://arxiv.org/abs/1312.7333}{arXiv:1312.7333}.
+\bibitem{Fisher} T.~A.~Fisher, The Cassels--Tate pairing
+and the Platonic solids, \emph{J. Number Theory}
+\textbf{98} (2003), 105--155.
+\bibitem{MS2} A.~Morgan and A.~Smith, Field change for the
+Cassels--Tate pairing and applications to class groups,
+\href{https://arxiv.org/abs/2206.13403}{arXiv:2206.13403}.
+\bibitem{Smithfields} A.~Smith, Governing fields and
+statistics for 4-Selmer groups and 8-class groups,
+\href{https://arxiv.org/abs/1607.07860}{arXiv:1607.07860}.
+\bibitem{Tong} M.~Tong, Universal relations among
+Cassels--Tate pairings of simultaneous quadratic twists,
+\href{https://hexagonmath.org/abs/2612.04853v1}{Hexagon 2612.04853v1}.
+
+\bibitem{Janzer} O.~Janzer, Polynomial bound for the partition rank vs the analytic rank of tensors,
+\href{https://doi.org/10.19086/da.12935}{Discrete Analysis}, \href{https://arxiv.org/abs/1902.11207}{arXiv:1902.11207}.
+\bibitem{Milicevic} L.~Mili\'cevi\'c, Polynomial bound for partition rank in terms of analytic rank,
+\href{https://arxiv.org/abs/1902.09830}{arXiv:1902.09830}.
+
+
+\bibitem{Smithdistribution} A.~Smith, The distribution of
+$\ell^\infty$-Selmer groups in degree $\ell$ twist families,
+I and II, \emph{J. Amer. Math. Soc.} (2026).
+
+\bibitem{Matsuno} K.~Matsuno,
+Elliptic curves with large Tate--Shafarevich groups over a number field,
+\href{https://doi.org/10.4310/MRL.2009.v16.n3.a6}{Math. Res. Lett.}
+\textbf{16} (2009), 449--461.
+\bibitem{Yu} M.~Yu,
+Large Shafarevich--Tate groups over quadratic number fields,
+\emph{J. Number Theory} \textbf{199} (2019), 98--109,
+\href{https://arxiv.org/abs/1801.10536}{arXiv:1801.10536}.
+\bibitem{VanRijn} R.~van Rijn, Prescribing two-primary
+Tate--Shafarevich groups with one varying prime,
+\href{https://hexagonmath.org/abs/2612.12593v1}{Hexagon 2612.12593v1}, 2026.
+\bibitem{BHSSS} M.~Bhargava, W.~Ho, A.~Shnidman, A.~Smith
+and A.~Swaminathan, Positive proportion results for elliptic
+curves over $\Q$ with small $2$-Selmer rank,
+\href{https://github.com/ashvin-swaminathan/home/blob/188d7f3b0eb08dffdf2f8e33de7af60c95bf3ddb/data/papers.json}{author's preprint listing} and
+\href{https://github.com/ashvin-swaminathan/2-Selmer-statistics/tree/f450f4a2ebc959f37e9bc7bb98d6802ff9785224}{associated calculations}, 2026.
+\bibitem{Finiteness} OpenAI Math, Finiteness of Tate--Shafarevich
+groups of abelian varieties over number fields,
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf}{19 December 2026 preprint}.
+Only used to describe a conditional interpretation.
+\end{thebibliography}
+\end{document}
