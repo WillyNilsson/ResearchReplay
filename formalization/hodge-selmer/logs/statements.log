@@ -1801,3 +1801,1492 @@ Nilsson.Wave.two_lefschetz.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] 
                 Nilsson.Wave.Compatible W φ ∧
                   Nilsson.Wave.Separates φ ∧ Function.Bijective ⇑φ ∧ Nilsson.Wave.Polarized Z W φ
 'Nilsson.Wave.two_lefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.centered_second_moment.{u_1} {I : Type u_1} [DecidableEq I] {s : Finset I} {k : ℕ} (g : I → ℝ)
+  (hk : 2 ≤ k) (hg : ∑ i ∈ s, g i = 0) :
+  ∑ J ∈ Finset.powersetCard k s, (∑ i ∈ J, g i) ^ 2 =
+    (↑((s.card - 1).choose (k - 1)) - ↑((s.card - 2).choose (k - 2))) * ∑ i ∈ s, g i ^ 2
+'Nilsson.Goldfeld.Sample.centered_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.short_bound.{u_1, u_2} {I : Type u_1} [DecidableEq I] {s : Finset I} {k n : ℕ} {C : Type u_2}
+  [DecidableEq C] (f : I → C) {b : C} (hk : 2 ≤ k) (hm : k ≤ s.card)
+  (hc : 2 * n * s.card ≤ k * Nilsson.Goldfeld.Sample.count f b s) :
+  (Nilsson.Goldfeld.Sample.short f b s k n).card * n ^ 2 ≤ s.card.choose k * k
+'Nilsson.Goldfeld.Sample.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.balanced_half.{u_1, u_2} {I : Type u_1} [DecidableEq I] {s : Finset I} {k n : ℕ} {C : Type u_2}
+  [DecidableEq C] (f : I → C) [Fintype C] (hk : 2 ≤ k) (hm : k ≤ s.card) (hn : 0 < n)
+  (hc : ∀ (b : C), 2 * n * s.card ≤ k * Nilsson.Goldfeld.Sample.count f b s) (ht : 2 * Fintype.card C * k ≤ n ^ 2) :
+  s.card.choose k ≤ 2 * (Finset.filter (Nilsson.Goldfeld.Sample.balanced f n) (Finset.powersetCard k s)).card
+'Nilsson.Goldfeld.Sample.balanced_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.weighted_half.{u_1, u_2} {I : Type u_1} [DecidableEq I] {s : Finset I} {k n : ℕ} {C : Type u_2}
+  [DecidableEq C] (f : I → C) [Fintype C] {z : Finset I} (hz : z ⊆ s) (hk : 2 ≤ k) (hm : k ≤ z.card) (hn : 0 < n)
+  (hc : ∀ (b : C), 2 * n * z.card ≤ k * Nilsson.Goldfeld.Sample.count f b z) (ht : 2 * Fintype.card C * k ≤ n ^ 2) :
+  1 / 2 ≤
+    ∑ J ∈ Finset.powersetCard k s,
+      (↑(s.card.choose k))⁻¹ * Nilsson.Goldfeld.weight k s z J * if Nilsson.Goldfeld.Sample.balanced f n J then 1 else 0
+'Nilsson.Goldfeld.Sample.weighted_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.Frequent.initial_bounds.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq I] [DecidableEq C]
+  [Fintype C] {s z : Finset I} {f : I → C} {r k n : ℕ} (h : Nilsson.Goldfeld.Sample.Frequent s z f r k n) :
+  1 / (2 * ↑r) ≤ Nilsson.Goldfeld.Sample.initialMass s z f k n ∧ Nilsson.Goldfeld.Sample.initialMass s z f k n ≤ 1
+'Nilsson.Goldfeld.Sample.Frequent.initial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Sample.Frequent.weight_bound.{u_1, u_2} {I : Type u_1} {C : Type u_2} [DecidableEq I] [DecidableEq C]
+  [Fintype C] {s z : Finset I} {f : I → C} {r k n : ℕ} (h : Nilsson.Goldfeld.Sample.Frequent s z f r k n) (a : I)
+  (J : Finset I) : Nilsson.Goldfeld.weight k (s.erase a) (z.erase a) J ≤ ↑(2 * r) ^ k
+'Nilsson.Goldfeld.Sample.Frequent.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Comparison.mass_lower.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {K : Type u_1} [Field K] [CharZero K]
+  {O : Subring K} {ρ : ↥O →+* ZMod 2} {Γ : Type u_2} {G : Type u_3} [Mul Γ] [Fintype G]
+  {hρ : Nilsson.Goldfeld.Residue ρ} {A : Type u_4} {Ω : Type u_5} {I : Type u_6} {U : Ω → Type u_7} {D : Ω → Type u_8}
+  [Fintype A] [Fintype Ω] [DecidableEq I] [(o : Ω) → Fintype (U o)] [(o : Ω) → Fintype (D o)] {r k n : ℕ}
+  {T : Nilsson.Goldfeld.Sample.Pool A I Nilsson.Goldfeld.Bit r k n} {W : Nilsson.Goldfeld.Window I U}
+  {P : (o : Ω) → Finset I → Nilsson.Goldfeld.Draw I (U o) (D o)} {R : Ω → Nilsson.Goldfeld.Reference O Γ G}
+  (C : Nilsson.Goldfeld.Comparison T W P R hρ) [∀ (o : Ω), Finite ↑(R o).space] :
+  C.saving / ↑(2 * r) ^ k ≤ W.raw k (Nilsson.Goldfeld.Window.twoDraws P)
+'Nilsson.Goldfeld.Comparison.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Comparison.square_test.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {K : Type u_1} [Field K] [CharZero K]
+  {O : Subring K} {ρ : ↥O →+* ZMod 2} {Γ : Type u_2} {G : Type u_3} [Mul Γ] [Fintype G]
+  {hρ : Nilsson.Goldfeld.Residue ρ} {u : K} {A : Type u_4} {Ω : Type u_5} {I : Type u_6} {U : Ω → Type u_7}
+  {D : Ω → Type u_8} [Fintype A] [Fintype Ω] [DecidableEq I] [(o : Ω) → Fintype (U o)] [(o : Ω) → Fintype (D o)]
+  {r k n : ℕ} {T : Nilsson.Goldfeld.Sample.Pool A I Nilsson.Goldfeld.Bit r k n} {W : Nilsson.Goldfeld.Window I U}
+  {P : (o : Ω) → Finset I → Nilsson.Goldfeld.Draw I (U o) (D o)} {R : Ω → Nilsson.Goldfeld.Reference O Γ G}
+  (C : Nilsson.Goldfeld.Comparison T W P R hρ) [∀ (o : Ω), Finite ↑(R o).space] (hs : 0 < C.saving)
+  (hu : Nilsson.Goldfeld.Ramified O u) (p : (o : Ω) → Finset I → D o → Γ → Nilsson.Goldfeld.Row ρ G)
+  (windows : (o : Ω) → Finset I → D o → D o → Fin 4 → Set Γ)
+  (tags : ∀ (o : Ω), ∀ J ∈ Finset.powersetCard k (W.slots o), Nilsson.Goldfeld.Tagged (P o J) (p o J) (R o) (C.tag o))
+  (arith :
+    ∀ (o : Ω),
+      ∀ J ∈ Finset.powersetCard k (W.slots o),
+        ∀ (t : U o) (x y : D o),
+          (P o J).Hit J t x y → ∃ S, Nilsson.Goldfeld.Transfer (P o J) (p o J) J x y S (windows o J x y)) :
+  ∃ o J t x y,
+    J ∈ Finset.powersetCard k (W.slots o) ∧
+      0 < W.μ o ∧
+        (P o J).Hit J t x y ∧
+          ∃ γ,
+            (∀ (i : Fin 4), γ i ∈ windows o J x y i) ∧
+              have a := fun i => (p o J x (γ i)).stack (p o J y (γ i));
+              (∀ (i : Fin 4),
+                  a i ∈ Nilsson.Goldfeld.regularLattice O G ∧
+                    ∀ b ∈ Nilsson.Goldfeld.regularLattice O G,
+                      Nilsson.Goldfeld.sumWeil b (Nilsson.Goldfeld.regularC u (a i)) ∈ O) ∧
+                ∃ z,
+                  ↑z =
+                      Nilsson.Goldfeld.sumWeil (a 0 + a 1) (Nilsson.Goldfeld.regularC u (a 2 + a 3)) +
+                        Nilsson.Goldfeld.sumWeil (Nilsson.Goldfeld.regularC u (a 0 + a 1)) (a 2 + a 3) ∧
+                    ρ z = 1
+'Nilsson.Goldfeld.Comparison.square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Boundary.inert_rows.{u_1, u_3} {K : Type u_1} [Field K] [CharZero K] {O : Subring K}
+  {ρ : ↥O →+* ZMod 2} {G : Type u_3} {p F : Nilsson.Goldfeld.Row ρ G} [Fintype G] [Nonempty G] {u α v ε : ↥O}
+  (h : Nilsson.Goldfeld.Boundary u α v ε p F) (hu : ρ u = 1) (hv : ρ v = 1) (ht : Subsingleton G)
+  (hρ : Nilsson.Goldfeld.Residue ρ) : p.f = 0 ∧ p.V hρ = 0 ∧ p.H = F.χ
+'Nilsson.Goldfeld.Boundary.inert_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.CMAction.differential.{u_1, u_2, u_3} {K : Type u_1} [Field K] {O : Subring K} {ρ : ↥O →+* ZMod 2}
+  {Γ : Type u_2} {G : Type u_3} [Fintype G] [Nonempty G] [Mul Γ] {u : ↥O} {σ : Nilsson.Goldfeld.PermAction Γ G}
+  {η c v : Γ → ↥O} {p : Γ → Nilsson.Goldfeld.Row ρ G} (h : Nilsson.Goldfeld.CMAction u σ η c v p) :
+  Nilsson.Goldfeld.Horizontal.Second (⇑ρ ∘ v) p
+'Nilsson.Goldfeld.CMAction.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.IntegralCandidate.candidate.{u_1, u_2, u_3} {K : Type u_1} [Field K] [CharZero K] {O : Subring K}
+  {ρ : ↥O →+* ZMod 2} {Γ : Type u_2} {G : Type u_3} [Mul Γ] [Fintype G] [Nonempty G] {hρ : Nilsson.Goldfeld.Residue ρ}
+  {u : ↥O} {R : Nilsson.Goldfeld.Reference O Γ G} {p : Γ → Nilsson.Goldfeld.Row ρ G}
+  (h : Nilsson.Goldfeld.IntegralCandidate u R hρ p) (hu : ρ u = 1) : R.Candidate hρ p
+'Nilsson.Goldfeld.IntegralCandidate.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Geometry.rows.{u_1, u_2, u_3} {K : Type u_1} [Field K] [CharZero K] {O : Subring K} {ρ : ↥O →+* ZMod 2}
+  {Γ : Type u_2} {G : Type u_3} [Fintype G] [Nonempty G] {u : ↥O} {p q : Γ → Nilsson.Goldfeld.Row ρ G}
+  {S : Nilsson.Goldfeld.Sites Γ} (h : Nilsson.Goldfeld.Geometry u S p q) (hr : Nilsson.Goldfeld.Residue ρ)
+  (hu : ρ u = 1) (hf : ∀ (γ : Γ), (p γ).f = (q γ).f) :
+  S.LocalRows (fun γ => (p γ).χ) (fun γ => (p γ).H) fun γ => (q γ).H
+'Nilsson.Goldfeld.Geometry.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Comparison.integral_test.{u_1, u_2, u_3, u_4, u_7, u_8, u_9, u_10} {K : Type u_1} [Field K]
+  [CharZero K] {O : Subring K} {ρ : ↥O →+* ZMod 2} {Γ : Type u_2} {G : Type u_3} [Mul Γ] [Fintype G] [Nonempty G]
+  {hρ : Nilsson.Goldfeld.Residue ρ} {u : ↥O} {I : Type u_4} {A : Type u_7} {Ω : Type u_8} {Tags : Ω → Type u_9}
+  {Samples : Ω → Type u_10} [Fintype A] [Fintype Ω] [DecidableEq I] [(o : Ω) → Fintype (Tags o)]
+  [(o : Ω) → Fintype (Samples o)] {r k n : ℕ} {T : Nilsson.Goldfeld.Sample.Pool A I Nilsson.Goldfeld.Bit r k n}
+  {W : Nilsson.Goldfeld.Window I Tags} {draw : (o : Ω) → Finset I → Nilsson.Goldfeld.Draw I (Tags o) (Samples o)}
+  {ref : Ω → Nilsson.Goldfeld.Reference O Γ G} [∀ (o : Ω), Finite ↑(ref o).space]
+  (C : Nilsson.Goldfeld.Comparison T W draw ref hρ) (hs : 0 < C.saving) (hu : Nilsson.Goldfeld.Ramified O ↑u)
+  (rows : (o : Ω) → Finset I → Samples o → Γ → Nilsson.Goldfeld.Row ρ G)
+  (windows : (o : Ω) → Finset I → Samples o → Samples o → Fin 4 → Set Γ)
+  (tags :
+    ∀ (o : Ω),
+      ∀ J ∈ Finset.powersetCard k (W.slots o), Nilsson.Goldfeld.IntegralTags u (draw o J) (rows o J) (ref o) (C.tag o))
+  (arith :
+    ∀ (o : Ω),
+      ∀ J ∈ Finset.powersetCard k (W.slots o),
+        ∀ (t : Tags o) (x y : Samples o),
+          (draw o J).Hit J t x y →
+            ∃ S, Nilsson.Goldfeld.IntegralTransfer u (draw o J) (rows o J) J x y S (windows o J x y)) :
+  ∃ o J t x y,
+    J ∈ Finset.powersetCard k (W.slots o) ∧
+      0 < W.μ o ∧
+        (draw o J).Hit J t x y ∧
+          ∃ γ,
+            (∀ (i : Fin 4), γ i ∈ windows o J x y i) ∧
+              have a := fun i => (rows o J x (γ i)).stack (rows o J y (γ i));
+              (∀ (i : Fin 4),
+                  a i ∈ Nilsson.Goldfeld.regularLattice O G ∧
+                    ∀ b ∈ Nilsson.Goldfeld.regularLattice O G,
+                      Nilsson.Goldfeld.sumWeil b (Nilsson.Goldfeld.regularC (↑u) (a i)) ∈ O) ∧
+                ∃ z,
+                  ↑z =
+                      Nilsson.Goldfeld.sumWeil (a 0 + a 1) (Nilsson.Goldfeld.regularC (↑u) (a 2 + a 3)) +
+                        Nilsson.Goldfeld.sumWeil (Nilsson.Goldfeld.regularC (↑u) (a 0 + a 1)) (a 2 + a 3) ∧
+                    ρ z = 1
+'Nilsson.Goldfeld.Comparison.integral_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.exists_cutoff {r : ℕ} {τ M B : ℝ} (hr : 0 < r) (ht : 0 < τ) (hm : 0 ≤ M) (hb : 0 < B) :
+  ∃ N, ∀ n ≥ N, Nilsson.Goldfeld.Cutoff r n τ M B
+'Nilsson.Goldfeld.exists_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Cutoff.positive_mass.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {r n : ℕ} {τ M B : ℝ}
+  (h : Nilsson.Goldfeld.Cutoff r n τ M B) {K : Type u_1} [Field K] [CharZero K] {O : Subring K} {ρ : ↥O →+* ZMod 2}
+  {Γ : Type u_2} {G : Type u_3} [Mul Γ] [Fintype G] {hρ : Nilsson.Goldfeld.Residue ρ} {A : Type u_4} {Ω : Type u_5}
+  {I : Type u_6} {U : Ω → Type u_7} {D : Ω → Type u_8} [Fintype A] [Fintype Ω] [DecidableEq I] [(o : Ω) → Fintype (U o)]
+  [(o : Ω) → Fintype (D o)] {T : Nilsson.Goldfeld.Sample.Pool A I Nilsson.Goldfeld.Bit r (4 * r * n) n}
+  {W : Nilsson.Goldfeld.Window I U} {P : (o : Ω) → Finset I → Nilsson.Goldfeld.Draw I (U o) (D o)}
+  {R : Ω → Nilsson.Goldfeld.Reference O Γ G} (C : Nilsson.Goldfeld.Comparison T W P R hρ)
+  [∀ (o : Ω), Finite ↑(R o).space] (hl : τ ≤ T.total) (hu : T.total ≤ M) (hb : C.B ≤ B) (hd : C.δ ≤ τ / (4 * ↑r))
+  (he : C.e ≤ (τ / (4 * ↑r)) ^ 2 / (8 * B * (M + τ / (4 * ↑r)))) :
+  0 < (τ / (4 * ↑r)) ^ 2 / (2 * B) / ↑(2 * r) ^ (4 * r * n) ∧
+    (τ / (4 * ↑r)) ^ 2 / (2 * B) / ↑(2 * r) ^ (4 * r * n) ≤ W.raw (4 * r * n) (Nilsson.Goldfeld.Window.twoDraws P)
+'Nilsson.Goldfeld.Cutoff.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.Dyadic.vertical_test_mass.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {Γ : Type u_1} {G : Type u_2} [Mul Γ]
+  [Fintype G] [Nonempty G] {A : Type u_3} {Ω : Type u_4} {I : Type u_5} {U : Ω → Type u_6} {D : Ω → Type u_7}
+  [Fintype A] [Fintype Ω] [DecidableEq I] [(o : Ω) → Fintype (U o)] [(o : Ω) → Fintype (D o)] {r n : ℕ} {τ M B ε : ℝ}
+  {T : Nilsson.Goldfeld.Sample.Pool A I Nilsson.Goldfeld.Bit r (4 * r * n) n} {W : Nilsson.Goldfeld.Window I U}
+  {P : (o : Ω) → Finset I → Nilsson.Goldfeld.Draw I (U o) (D o)}
+  {R : Ω → Nilsson.Goldfeld.Reference Nilsson.Goldfeld.Dyadic.integers Γ G} [∀ (o : Ω), Finite ↑(R o).space]
+  (u : ℤ_[2]ˣ) (h : Nilsson.Goldfeld.Cutoff r n τ M B)
+  (C : Nilsson.Goldfeld.Comparison T W P R Nilsson.Goldfeld.Dyadic.residue) (hl : τ ≤ T.total) (hu : T.total ≤ M)
+  (hb : C.B ≤ B) (hd : C.δ ≤ τ / (4 * ↑r)) (he : C.e ≤ (τ / (4 * ↑r)) ^ 2 / (8 * B * (M + τ / (4 * ↑r))))
+  (p : (o : Ω) → Finset I → D o → Γ → Nilsson.Goldfeld.Row Nilsson.Goldfeld.Dyadic.red G)
+  (windows : (o : Ω) → Finset I → D o → D o → Fin 4 → Set Γ) (good : (o : Ω) → Finset I → D o → D o → Prop)
+  (loss : W.raw (4 * r * n) (Nilsson.Goldfeld.Window.tested P fun o J x y => ¬good o J x y) ≤ ε)
+  (tags :
+    ∀ (o : Ω),
+      ∀ J ∈ Finset.powersetCard (4 * r * n) (W.slots o),
+        Nilsson.Goldfeld.IntegralTags (↑u) (P o J) (p o J) (R o) (C.tag o))
+  (arith :
+    ∀ (o : Ω),
+      ∀ J ∈ Finset.powersetCard (4 * r * n) (W.slots o),
+        ∀ (t : U o) (x y : D o),
+          (P o J).Hit J t x y →
+            good o J x y → ∃ S, Nilsson.Goldfeld.IntegralTransfer (↑u) (P o J) (p o J) J x y S (windows o J x y)) :
+  have L := (τ / (4 * ↑r)) ^ 2 / (2 * B) / ↑(2 * r) ^ (4 * r * n);
+  0 < L ∧
+    L - ε ≤
+      W.raw (4 * r * n)
+        (Nilsson.Goldfeld.Window.tested P fun o J => Nilsson.Goldfeld.Dyadic.passes u (p o J) (windows o J))
+'Nilsson.Goldfeld.Dyadic.vertical_test_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.displayed_basis.{u_1} {K : Type u_1} [Field K] [CharZero K] {O : Subring K} {u : K}
+  (hu : Nilsson.Goldfeld.Ramified O u) (x : Nilsson.Goldfeld.Square K) :
+  Nilsson.Goldfeld.S1 O x ↔ ∃! z, Nilsson.Goldfeld.standard O z ∧ Nilsson.Goldfeld.expansion u z = x
+'Nilsson.Goldfeld.displayed_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.four_mem.{u_1} {K : Type u_1} [Field K] [CharZero K] {O : Subring K} {x : Nilsson.Goldfeld.Square K}
+  (hx : Nilsson.Goldfeld.standard O x) : Nilsson.Goldfeld.S1 O (4 • x)
+'Nilsson.Goldfeld.four_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Goldfeld.two_fails.{u_1} {K : Type u_1} [Field K] [CharZero K] {O : Subring K} (ρ : ↥O →+* ZMod 2) :
+  ∃ x, Nilsson.Goldfeld.standard O x ∧ ¬Nilsson.Goldfeld.S1 O (2 • x)
+'Nilsson.Goldfeld.two_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.quotient_rows {h : ℕ} {D V : Type} [Fintype D] [AddCommGroup V] [Module Nilsson.Obstruction.F V]
+  [FiniteDimensional Nilsson.Obstruction.F V] (v : D → V) (hv : LinearIndependent Nilsson.Obstruction.F v)
+  (hd : Module.finrank Nilsson.Obstruction.F V = Fintype.card D + h) :
+  ∃ L, Function.Surjective ⇑L ∧ ∀ (x : V), L x = 0 ↔ x ∈ Submodule.span Nilsson.Obstruction.F (Set.range v)
+'Nilsson.Hessian.quotient_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.common_rows {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {R : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R] {h : ℕ}
+  [Fintype J] [(t : J) → Fintype (I t)] [∀ (t : J), FiniteDimensional Nilsson.Obstruction.F (W t)]
+  (ω : Nilsson.Obstruction.Sample I W) (e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R) (he : Function.Injective ⇑e)
+  (dim : ∀ (t : J), Module.finrank Nilsson.Obstruction.F (W t) = Fintype.card (I t) + h) :
+  ∃ g, Nilsson.Hessian.Across ω e g
+'Nilsson.Hessian.common_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Across.independent {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {R : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R] {h : ℕ}
+  {ω : Nilsson.Obstruction.Sample I W} {e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R}
+  {g : Fin h → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F} (H : Nilsson.Hessian.Across ω e g) (t : J) :
+  LinearIndependent Nilsson.Obstruction.F fun i => Nilsson.Hessian.onTwist e t (g i)
+'Nilsson.Hessian.Across.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Across.nonzero_after_others {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {R : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R] {h : ℕ}
+  {ω : Nilsson.Obstruction.Sample I W} {e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R}
+  {g : Fin h → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F} (H : Nilsson.Hessian.Across ω e g) (t : J)
+  (i : Fin h) :
+  ∃ x, (Nilsson.Hessian.onTwist e t (g i)) x = 1 ∧ ∀ (j : Fin h), j ≠ i → (Nilsson.Hessian.onTwist e t (g j)) x = 0
+'Nilsson.Hessian.Across.nonzero_after_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Across.partial_dimension {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {R : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R] {h : ℕ}
+  {ω : Nilsson.Obstruction.Sample I W} {e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R}
+  {g : Fin h → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F} (H : Nilsson.Hessian.Across ω e g) (t : J)
+  [FiniteDimensional Nilsson.Obstruction.F (W t)] (s : Finset (Fin h)) :
+  Module.finrank Nilsson.Obstruction.F ↥(Nilsson.Hessian.Across.partialRows e g t s).ker + s.card =
+    Module.finrank Nilsson.Obstruction.F (W t)
+'Nilsson.Hessian.Across.partial_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Across.primes {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {R S : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R] {h : ℕ}
+  {ω : Nilsson.Obstruction.Sample I W} {e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R}
+  {g : Fin h → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F} (H : Nilsson.Hessian.Across ω e g) [Nonempty J]
+  (eval : S → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F)
+  (available : ∀ (a : R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F), a ≠ 0 → ∃ p, eval p = a) :
+  ∃ p, ∀ (i : Fin h), eval (p i) = g i
+'Nilsson.Hessian.Across.primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.orthogonal {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h) (v : P.U)
+  (hv : S.differential v = 0) (x : W) : (S.β (S.res v)) (S.classes x) = 0
+'Nilsson.Hessian.Sites.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.replace_new {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h) (u : P.U)
+  (hu : S.row (P.D u) = 0) (h0 : S.α (S.res u) = 0) : ∃ z ∈ S.aux, S.differential (u + z) = P.D u
+'Nilsson.Hessian.Sites.replace_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.replace_old {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h) (v : P.U)
+  (hv : S.differential v = 0) (h0 : S.β (S.res v) = 0) : ∃ z ∈ S.aux, P.D (v + z) = 0
+'Nilsson.Hessian.Sites.replace_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.comparison {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h)
+  (hs : Function.Surjective ⇑S.classes) : Nilsson.Hessian.Switch P
+'Nilsson.Hessian.Sites.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.correspond {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h)
+  (hs : Function.Surjective ⇑S.classes) :
+  (∀ (v : ↥S.differential.ker), ∃ x, ↑v - P.w ↑x ∈ S.aux) ∧ ∀ (x : ↥S.classes.ker), ∃ v, ↑v - P.w ↑x ∈ S.aux
+'Nilsson.Hessian.Sites.correspond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Sites.kernel_equiv {C W : Type} [AddCommGroup C] [Module Nilsson.Obstruction.F C] [AddCommGroup W]
+  [Module Nilsson.Obstruction.F W] {P : Nilsson.Hessian.Frame C W} {h : ℕ} (S : Nilsson.Hessian.Sites P h)
+  (hs : Function.Surjective ⇑S.classes) (hw : Function.Injective ⇑P.w) :
+  ∃ e, ∀ (v : ↥S.differential.ker), ↑v - P.w ↑(e v) ∈ S.aux
+'Nilsson.Hessian.Sites.kernel_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.Across.basis {J : Type} [DecidableEq J] {I W : J → Type} [(t : J) → AddCommGroup (W t)]
+  [(t : J) → Module Nilsson.Obstruction.F (W t)] {h : ℕ} {R : Type} [AddCommGroup R] [Module Nilsson.Obstruction.F R]
+  {ω : Nilsson.Obstruction.Sample I W} {e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R}
+  {g : Fin h → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F} (a : Nilsson.Hessian.Across ω e g)
+  (Q : (t : J) → Nilsson.Hessian.Source (Nilsson.Obstruction.Controls W) (W t))
+  (hw : ∀ (t : J), Function.Injective ⇑(Q t).frame.w) (S : (t : J) → Nilsson.Hessian.Sites (Q t).frame h)
+  (matchRows : ∀ (t : J) (x : W t) (i : Fin h), (S t).classes x i = (Nilsson.Hessian.onTwist e t (g i)) x) (t : J) :
+  Function.Surjective ⇑(S t).classes ∧ ∃ b, ∀ (i : I t), ↑(b i) - (Q t).frame.w (↑(ω t) i) ∈ (S t).aux
+'Nilsson.Hessian.Across.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hessian.joint_switches {J : Type} [DecidableEq J] {I : J → Type} [Fintype J] [Nonempty J]
+  [(t : J) → LinearOrder (I t)] [(t : J) → Fintype (I t)] {L : ℕ} (inverse : Nilsson.Digits.TensorInverse)
+  (P : (t : J) → Nilsson.Selmer.Plan (I t) (L + 2)) :
+  ∃ n,
+    ∀ h ≥ n,
+      ∀ (W : J → Type) [inst : (t : J) → AddCommGroup (W t)] [inst_1 : (t : J) → Module Nilsson.Obstruction.F (W t)]
+        [(t : J) → Fintype (W t)],
+        (∀ (t : J), Module.finrank Nilsson.Obstruction.F (W t) = Fintype.card (I t) + h) →
+          ∀ (Q : (t : J) → Nilsson.Hessian.Source (Nilsson.Obstruction.Controls W) (W t)),
+            Nilsson.Hessian.First Q →
+              (∀ (t : J), Function.Injective ⇑(Q t).frame.w) →
+                ∀ (R : Type) [inst_3 : AddCommGroup R] [inst_4 : Module Nilsson.Obstruction.F R]
+                  (e : ((t : J) → W t) →ₗ[Nilsson.Obstruction.F] R),
+                  Function.Injective ⇑e →
+                    ∀ (Places : Type) (eval : Places → R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F),
+                      (∀ (a : R →ₗ[Nilsson.Obstruction.F] Nilsson.Obstruction.F), a ≠ 0 → ∃ p, eval p = a) →
+                        ∃ ω p,
+                          (Nilsson.Hessian.Across ω e fun i => eval (p i)) ∧
+                            ∀ (S : (t : J) → Nilsson.Hessian.Sites (Q t).frame h),
+                              (∀ (t : J) (x : W t) (i : Fin h),
+                                  (S t).classes x i = (Nilsson.Hessian.onTwist e t (eval (p i))) x) →
+                                ∃ (hs : ∀ (t : J), Function.Surjective ⇑(S t).classes),
+                                  ∃ b,
+                                    (∀ (t : J) (i : I t), ↑((b t) i) - (Q t).frame.w (↑(ω t) i) ∈ (S t).aux) ∧
+                                      ∀ (B : Type) [Fintype B] [DecidableEq B]
+                                        (Y : Nilsson.Weighted.Bits B → (t : J) → Nilsson.Selmer.Fiber (I t) (L + 2))
+                                        (f :
+                                          Nilsson.Obstruction.Controls W →ₗ[Nilsson.Obstruction.F]
+                                            Nilsson.Weighted.Bits B)
+                                        (E :
+                                          (t : J) →
+                                            (i k : I t) →
+                                              k < i →
+                                                Nilsson.Hessian.EntryData (Q t) ((S t).comparison ⋯) L B (↑(ω t) k)
+                                                  (↑(ω t) i) fun s => (Y s t).S.M k i),
+                                        (∀ (t : J) (i k : I t) (hki : k < i), (E t i k hki).Bounded) →
+                                          (∀ (t : J) (i k : I t) (hki : k < i) (A : Nilsson.Obstruction.Controls W)
+                                              (j : (Q t).rows.J), ((E t i k hki).σ j) (f A) = ((Q t).rows.χ j) A) →
+                                            (∀ (A : Nilsson.Obstruction.Controls W) (t : J) (i k : I t) (hki : k < i),
+                                                0 < (P t).d i →
+                                                  ∃ ι,
+                                                    ι ((Y (f A) t).S.A (Nilsson.Selmer.Data.e i)) =
+                                                      (E t i k hki).residual (f A)) →
+                                              ∃ A, ∀ (t : J), (P t).success (Y (f A) t)
+'Nilsson.Hessian.joint_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.descend.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ} {L Ω Θ x : R}
+  {t : ℚ} {s : ℕ} (B : Nilsson.Hodge.Mixed.Bundle tr L Ω Θ x t s) (h : B.Projection) :
+  Nilsson.Hodge.Mixed.Bundle (Nilsson.Hodge.Mixed.degreeOnClasses tr) ((Nilsson.Hodge.Mixed.classOf tr) L)
+    ((Nilsson.Hodge.Mixed.classOf tr) Ω) ((Nilsson.Hodge.Mixed.classOf tr) Θ) ((Nilsson.Hodge.Mixed.classOf tr) x) t s
+'Nilsson.Hodge.Mixed.Bundle.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.middle_from_bundles.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {S : Type u_2}
+  {T : Type u_3} {U : Type u_4} {V : Type u_5} {K : Type u_6} [CommRing R] [CommRing S] [CommRing T] [CommRing U]
+  [CommRing V] [Algebra ℚ R] [Field K] [CharZero K] [Algebra K R] [FiniteDimensional K R]
+  {P : Nilsson.Hodge.Square S T K} {u : R} {l : ℕ} (X : Nilsson.Hodge.ProjectiveData R P u 0 l)
+  (d : Nilsson.Hodge.Layer X.trace u 0) (i s : ℕ) (hs : 0 < s) (hA : ↑d.A = X.cycles) (hC : ↑d.C = X.complements)
+  (ht : ∀ (c : K) (x : R), X.trace (c • x) = c * X.trace x) (roots : ∀ r < 0, ∃ t, t * t = ↑r)
+  (base : Nilsson.Hodge.SignProductData R V K X.cycles ⊤ X.trace u (i + s) 0) (hbase : base.Realized)
+  (double :
+    Nilsson.Hodge.SignProductData T U K (↑P.low₂) P.alg₂ P.tr₂ (P.total X.ample) (i + s + (i + s)) (0 + l + (0 + l)))
+  (hdouble : double.Realized) (middle : AddSubgroup R) (integral : R →+ ℚ) (hmid : ∀ y ∈ middle, y ∈ d.A)
+  (htr : ∀ y ∈ middle, integral (y * y) = (Nilsson.Hodge.rationalPart K) (X.trace (y * y))) (y : R) :
+  y ∈ middle → u * y = 0 → 0 ≤ (-1) ^ (i + s) * integral (y * y)
+'Nilsson.Hodge.Mixed.Bundle.middle_from_bundles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.middle_from_span.{u_1, u_2, u_3, u_5, u_6, u_7} {R : Type u_1} {S : Type u_2} {T : Type u_3}
+  {V : Type u_5} {K : Type u_6} [CommRing R] [CommRing S] [CommRing T] [CommRing V] [Algebra ℚ R] [Field K] [CharZero K]
+  [Algebra K R] [FiniteDimensional K R] {P : Nilsson.Hodge.Square S T K} {u : R} {l : ℕ} [Algebra K S]
+  [FiniteDimensional K S] {N : Type u_7} [CommRing N] [Algebra ℚ N] (X : Nilsson.Hodge.ProjectiveData R P u 0 l)
+  (d : Nilsson.Hodge.Layer X.trace u 0) (i s : ℕ) (hs : 0 < s) (H : X.SpanData d (i + s)) (f : ℕ → ℕ)
+  (htop : ∀ (k : ℕ), 2 * i + s < k → f k = 0) (heq : ∀ j ≤ 2 * i + s, f j = f (2 * i + s - j))
+  (hlo : ∀ j ≤ i + s, Module.finrank K ↥(Submodule.span K ↑(H.low j)) = Nilsson.Hodge.Mixed.projectiveRank f s j)
+  (hhi :
+    ∀ j ≤ i + s,
+      Module.finrank K ↥(Submodule.span K ↑(H.upper j)) = Nilsson.Hodge.Mixed.projectiveRank f s (2 * (i + s) - j))
+  (ht : ∀ (c : K) (x : R), X.trace (c • x) = c * X.trace x) (hA : ↑d.A = X.cycles) (hC : ↑d.C = X.complements)
+  (hr : Nilsson.Hodge.RationalTests X.trace d.Z d.D) (roots : ∀ r < 0, ∃ t, t * t = ↑r)
+  (base : Nilsson.Hodge.SignProductData S V K P.low P.alg P.tr X.ample (i + s) (0 + l)) (hbase : base.Realized)
+  (m : d.NumericalModel N) (hh : Function.Injective ⇑m.high) (middle : AddSubgroup N) (integral : N →+ ℚ)
+  (hmid : ∀ y ∈ middle, y ∈ Set.range ⇑m.low)
+  (htr : ∀ y ∈ middle, integral (y * y) = (Nilsson.Hodge.rationalPart K) (m.degree (y * y))) (y : N) :
+  y ∈ middle → m.H * y = 0 → 0 ≤ (-1) ^ (i + s) * integral (y * y)
+'Nilsson.Hodge.Mixed.Bundle.middle_from_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.of_main.{u_2, u_3} {s : ℕ} {S : Type u_2} [CommRing S] [Algebra ℚ S] {K : Type u_3} [Field K]
+  [CharZero K] {i : ℕ} (middle : AddSubgroup S) (u₀ : S) (integral : S →+ ℚ) {τ : S →+ K}
+  (d : Nilsson.Hodge.Layer τ u₀ 0) (h : d.Main (i + s)) (hmid : ∀ y ∈ middle, y ∈ d.A)
+  (htr : ∀ y ∈ middle, integral (y * y) = (Nilsson.Hodge.rationalPart K) (τ (y * y))) (y : S) :
+  y ∈ middle → u₀ * y = 0 → 0 ≤ (-1) ^ (i + s) * integral (y * y)
+'Nilsson.Hodge.Mixed.Bundle.of_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.of_numerical.{u_2, u_3, u_4} {s : ℕ} {S : Type u_2} [CommRing S] [Algebra ℚ S] {K : Type u_3}
+  [Field K] [CharZero K] {i : ℕ} (middle : AddSubgroup S) (u₀ : S) (integral : S →+ ℚ) {C : Type u_4} [CommRing C]
+  [Algebra ℚ C] {τ : C →+ K} {u : C} {d : Nilsson.Hodge.Layer τ u 0} (m : d.NumericalModel S)
+  (h : Nilsson.Hodge.Positive (d.M.primitiveForm (d.B (i + s)))) (hu : m.H = u₀) (hh : Function.Injective ⇑m.high)
+  (hmid : ∀ y ∈ middle, y ∈ Set.range ⇑m.low)
+  (htr : ∀ y ∈ middle, integral (y * y) = (Nilsson.Hodge.rationalPart K) (m.degree (y * y))) (y : S) :
+  y ∈ middle → u₀ * y = 0 → 0 ≤ (-1) ^ (i + s) * integral (y * y)
+'Nilsson.Hodge.Mixed.Bundle.of_numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.primitive.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ} {L Ω Θ x : R}
+  {t : ℚ} {s : ℕ} (B : Nilsson.Hodge.Mixed.Bundle tr L Ω Θ x t s) (h : L * Ω * x = 0) : B.u * B.z = 0
+'Nilsson.Hodge.Mixed.Bundle.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.projectiveEquiv_mk.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ}
+  {L Ω Θ x : R} {t : ℚ} {s : ℕ} (B : Nilsson.Hodge.Mixed.Bundle tr L Ω Θ x t s) [Algebra ℚ B.S] (h : B.Projection)
+  (hs : Function.Surjective ⇑(B.pairing h).expansion) (a : Fin (s + 1) → R) :
+  ((B.projectiveEquiv h hs) fun j => (Nilsson.Hodge.Mixed.classOf tr) (a j)) =
+    (Nilsson.Hodge.Mixed.classOf B.integral) (∑ j, B.u ^ ↑j * B.pull (a j))
+'Nilsson.Hodge.Mixed.Bundle.projectiveEquiv_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Bundle.signed_square.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ}
+  {L Ω Θ x : R} {t : ℚ} {s : ℕ} (B : Nilsson.Hodge.Mixed.Bundle tr L Ω Θ x t s) (i : ℕ) (h : L * Ω * x = 0) :
+  (-1) ^ (i + s) * B.integral (B.z * B.z) = B.degree * ((-1) ^ i * (tr (x * (Ω * x)) + t * tr (x * (Θ * x))))
+'Nilsson.Hodge.Mixed.Bundle.signed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.ProjectivePairing.quotientEquiv_classes.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R]
+  [Algebra ℚ R] [CommRing S] [Algebra ℚ S] {tr : R →+ ℚ} {τ : S →+ ℚ} {s : ℕ}
+  (p : Nilsson.Hodge.Mixed.ProjectivePairing tr τ s) (h : Function.Surjective ⇑p.expansion) (x : Fin (s + 1) → R) :
+  (p.quotientEquiv h) ((Nilsson.Hodge.Mixed.ProjectivePairing.classes tr s) x) =
+    (Nilsson.Hodge.Mixed.radical τ).mkQ (p.expansion x)
+'Nilsson.Hodge.Mixed.ProjectivePairing.quotientEquiv_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.ProjectivePairing.radical_iff.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [Algebra ℚ R]
+  [CommRing S] [Algebra ℚ S] {tr : R →+ ℚ} {τ : S →+ ℚ} {s : ℕ} (p : Nilsson.Hodge.Mixed.ProjectivePairing tr τ s)
+  (x : Fin (s + 1) → R) :
+  p.expansion x ∈ Nilsson.Hodge.Mixed.radical τ ↔ ∀ (j : Fin (s + 1)), x j ∈ Nilsson.Hodge.Mixed.radical tr
+'Nilsson.Hodge.Mixed.ProjectivePairing.radical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Reduction.injective.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] [Algebra ℚ R] {K : Type u_2}
+  {V : Type u_3} [Field K] [CharZero K] [CommRing V] [Algebra ℚ V] [Algebra K V] [FiniteDimensional K V] {τ : V →+ K}
+  {A C : Submodule ℚ R} {ω : R} {D r : ℕ} (H : Nilsson.Hodge.Mixed.Reduction τ A C ω D r) (hr : 0 < r) (a : R) :
+  a ∈ A → ω * a = 0 → a = 0
+'Nilsson.Hodge.Mixed.Reduction.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Reduction.surjective.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] [Algebra ℚ R] {K : Type u_2}
+  {V : Type u_3} [Field K] [CharZero K] [CommRing V] [Algebra ℚ V] [Algebra K V] [FiniteDimensional K V] {τ : V →+ K}
+  {A C : Submodule ℚ R} {ω : R} {D r : ℕ} (H : Nilsson.Hodge.Mixed.Reduction τ A C ω D r) (hr : 0 < r) (b : R) :
+  b ∈ C → ∃ a ∈ A, ω * a = b
+'Nilsson.Hodge.Mixed.Reduction.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Slice.nondegenerate.{u_1} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ} {L Ω : R}
+  (d : Nilsson.Hodge.Mixed.Slice tr L Ω) (i : ℕ) (hi : d.Injective) (hs : d.Previous) (x : ↥d.primitive)
+  (hx : ∀ (y : ↥d.primitive), ((d.form i) x) y = 0) : x = 0
+'Nilsson.Hodge.Mixed.Slice.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Slice.positive.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ} {L Ω : R}
+  (d : Nilsson.Hodge.Mixed.Slice tr L Ω) [FiniteDimensional ℚ ↥d.A] (Θ : R) (i s p : ℕ) (hp : 0 < p) (hi : d.Injective)
+  (hs : d.Previous) (covers : ∀ (x : ↥d.primitive) (q : ℕ), 0 < q → p.Coprime q → ∃ B, B.MiddleSign i) :
+  Nilsson.Hodge.Positive (d.form i)
+'Nilsson.Hodge.Mixed.Slice.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Slice.positive_of_reductions.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [Algebra ℚ R]
+  {tr : R →+ ℚ} {L Ω : R} {K : Type u_2} {V : Type u_3} [Field K] [CharZero K] [CommRing V] [Algebra ℚ V] [Algebra K V]
+  [FiniteDimensional K V] {τ : V →+ K} (d : Nilsson.Hodge.Mixed.Slice tr L Ω) (Θ : R) (i s p : ℕ) (hp : 0 < p)
+  (hs : 0 < s) (cur : Nilsson.Hodge.Mixed.Reduction τ d.A d.C Ω (2 * i + s) s)
+  (prev : Nilsson.Hodge.Mixed.Reduction τ d.Z d.D (L ^ 2 * Ω) (2 * i + s) (s + 2))
+  (covers : ∀ (x : ↥d.primitive) (q : ℕ), 0 < q → p.Coprime q → ∃ B, B.MiddleSign i) : Nilsson.Hodge.Positive (d.form i)
+'Nilsson.Hodge.Mixed.Slice.positive_of_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.Slice.positive_zero.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [Algebra ℚ R] {tr : R →+ ℚ}
+  {L Ω : R} {K : Type u_2} {V : Type u_3} [Field K] [CharZero K] [CommRing V] [Algebra ℚ V] [Algebra K V]
+  [FiniteDimensional K V] {τ : V →+ K} (d : Nilsson.Hodge.Mixed.Slice tr L Ω) (Θ : R) (s p : ℕ) (hp : 0 < p)
+  (hs : 0 < s) (hD : d.D = ⊥) (cur : Nilsson.Hodge.Mixed.Reduction τ d.A d.C Ω s s)
+  (covers : ∀ (x : ↥d.primitive) (q : ℕ), 0 < q → p.Coprime q → ∃ B, B.MiddleSign 0) : Nilsson.Hodge.Positive (d.form 0)
+'Nilsson.Hodge.Mixed.Slice.positive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.nonnegative.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] (tr : R →+ ℚ) (L Ω Θ x : R)
+  (i s p : ℕ) (hp : 0 < p) (h : L * Ω * x = 0) (covers : ∀ (q : ℕ), 0 < q → p.Coprime q → ∃ B, B.MiddleSign i) :
+  0 ≤ (-1) ^ i * tr (x * (Ω * x))
+'Nilsson.Hodge.Mixed.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.nonnegative_of_projection.{u_1, u_2} {R : Type u_1} [CommRing R] [Algebra ℚ R] (tr : R →+ ℚ)
+  (L Ω Θ x : R) (i s p : ℕ) (hp : 0 < p) (h : L * Ω * x ∈ Nilsson.Hodge.Mixed.vanishingIdeal tr)
+  (covers : ∀ (q : ℕ), 0 < q → p.Coprime q → ∃ B, ∃ (hB : B.Projection), (B.descend hB).MiddleSign i) :
+  0 ≤ (-1) ^ i * tr (x * (Ω * x))
+'Nilsson.Hodge.Mixed.nonnegative_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.perturbation_limit (p : ℕ) (hp : 0 < p) (a b : ℚ)
+  (h : ∀ (q : ℕ), 0 < q → p.Coprime q → 0 ≤ a + (↑q)⁻¹ * b) : 0 ≤ a
+'Nilsson.Hodge.Mixed.perturbation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.positive_of_projection.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [Algebra ℚ R] {K : Type u_2}
+  {V : Type u_3} [Field K] [CharZero K] [CommRing V] [Algebra ℚ V] [Algebra K V] [FiniteDimensional K V] {τ : V →+ K}
+  (tr : R →+ ℚ) (L Ω Θ : R)
+  (d :
+    Nilsson.Hodge.Mixed.Slice (Nilsson.Hodge.Mixed.degreeOnClasses tr) ((Nilsson.Hodge.Mixed.classOf tr) L)
+      ((Nilsson.Hodge.Mixed.classOf tr) Ω))
+  (i s p : ℕ) (hp : 0 < p) (hs : 0 < s)
+  (cur : Nilsson.Hodge.Mixed.Reduction τ d.A d.C ((Nilsson.Hodge.Mixed.classOf tr) Ω) (2 * i + s) s)
+  (prev :
+    d.D = ⊥ ∨
+      Nonempty
+        (Nilsson.Hodge.Mixed.Reduction τ d.Z d.D
+          ((Nilsson.Hodge.Mixed.classOf tr) L ^ 2 * (Nilsson.Hodge.Mixed.classOf tr) Ω) (2 * i + s) (s + 2)))
+  (low : Submodule ℚ R) (represent : ∀ y ∈ d.A, ∃ a ∈ low, (Nilsson.Hodge.Mixed.classOf tr) a = y)
+  (covers :
+    ∀ a ∈ low,
+      L * Ω * a ∈ Nilsson.Hodge.Mixed.vanishingIdeal tr →
+        ∀ (q : ℕ), 0 < q → p.Coprime q → ∃ B, ∃ (hB : B.Projection), (B.descend hB).MiddleSign i) :
+  Nilsson.Hodge.Positive (d.form i)
+'Nilsson.Hodge.Mixed.positive_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Hodge.Mixed.projectiveRank_symmetric (f : ℕ → ℕ) (n s j : ℕ) (hj : j ≤ n) (htop : ∀ (k : ℕ), n < k → f k = 0)
+  (hs : ∀ k ≤ n, f k = f (n - k)) :
+  Nilsson.Hodge.Mixed.projectiveRank f s j = Nilsson.Hodge.Mixed.projectiveRank f s (n + s - j)
+'Nilsson.Hodge.Mixed.projectiveRank_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.greatest_powerful {n d : ℕ} (hn : n ≠ 0) (hd : d ∣ n) (hp : Nilsson.Moment.Powerful d) :
+  d ∣ Nilsson.Moment.r n
+'Nilsson.Moment.greatest_powerful' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.nu_decompose (n : ℕ) :
+  Nilsson.Moment.nu (Nilsson.Moment.r n) * Nilsson.Moment.nu (Nilsson.Moment.s n) = Nilsson.Moment.nu n
+'Nilsson.Moment.nu_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.weight_factor {n : ℕ} (hn : n ≠ 0) :
+  Nilsson.Moment.weight n =
+    Nilsson.Moment.coeff (Nilsson.Moment.r n) * ↑(Nilsson.Moment.r n) ^ (1 / 4) * ↑(Nilsson.Moment.s n) ^ (-3 / 4)
+'Nilsson.Moment.weight_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.factor_bound {p : ℕ} (hp : 2 ≤ p) (j : ℕ) :
+  Nilsson.Moment.factor p (j + 2) ≤ ↑p ^ (-6 / 5) * Nilsson.Moment.ratio ^ j
+'Nilsson.Moment.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.euler_product (P : Finset ℕ) (hP : ∀ p ∈ P, 2 ≤ p) (N : ℕ) :
+  ∏ p ∈ P, ∑ e ∈ Finset.range (N + 2), Nilsson.Moment.factor p e ≤ Nilsson.Moment.eulerBound
+'Nilsson.Moment.euler_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.powerful_sum (N : ℕ) :
+  ∑ n ∈ Nilsson.Moment.powerfulUpTo N, Nilsson.Moment.coeff n ≤ Nilsson.Moment.eulerBound
+'Nilsson.Moment.powerful_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.powerful_series :
+  Summable fun n => if Nilsson.Moment.Powerful n ∧ n ≠ 0 then Nilsson.Moment.coeff n else 0
+'Nilsson.Moment.powerful_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.quarter_sum (N : ℕ) : ∑ i ∈ Finset.Icc 1 N, ↑i ^ (-3 / 4) ≤ 4 * ↑N ^ (1 / 4)
+'Nilsson.Moment.quarter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.weighted_sum (N : ℕ) :
+  ∑ n ∈ Finset.Icc 1 N, Nilsson.Moment.weight n ≤ 4 * Nilsson.Moment.eulerBound * ↑N ^ (1 / 4)
+'Nilsson.Moment.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.weighted_sum_real {L : ℝ} (h : 0 ≤ L) :
+  ∑ n ∈ Finset.Icc 1 ⌊L⌋₊, Nilsson.Moment.weight n ≤ 4 * Nilsson.Moment.eulerBound * L ^ (1 / 4)
+'Nilsson.Moment.weighted_sum_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.orbit_factor {X t : ℝ} (hX : 0 < X) (ht : 0 < t) (ε : ℝ) {n : ℕ} (hn : 0 < n) :
+  Nilsson.Moment.orbitBound X t ε n / t ^ 2 = X ^ (19 / 4) * (↑n * X) ^ ε * (Nilsson.Moment.base n / t)
+'Nilsson.Moment.orbit_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.exceptional_base {X Y D t : ℝ} (hX : 0 < X) (hY : X ≤ Y) (hD : 1 ≤ D) (ht : 1 ≤ t) {S : Finset ℕ}
+  (hS : ∀ n ∈ S, 0 < n ∧ ↑n ≤ Y ∧ Nilsson.Moment.Exceptional X D t n) :
+  ∑ n ∈ S, D ^ (1 / 10) * (Nilsson.Moment.base n / t) ≤ t ^ (-9 / 10) * (8 * Nilsson.Moment.eulerBound * Y ^ (1 / 4))
+'Nilsson.Moment.exceptional_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.exceptional_scale {X Y D t ε : ℝ} (hX : 0 < X) (hY : X ≤ Y) (hD : 1 ≤ D) (ht : 1 ≤ t) (hε : 0 ≤ ε)
+  {S : Finset ℕ} (hS : ∀ n ∈ S, 0 < n ∧ ↑n ≤ Y ∧ Nilsson.Moment.Exceptional X D t n) :
+  D ^ (1 / 10) * ∑ n ∈ S, Nilsson.Moment.orbitBound X t ε n / t ^ 2 ≤ t ^ (-9 / 10) * Nilsson.Moment.budget X Y ε
+'Nilsson.Moment.exceptional_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.dyadic_bound {X Y D ε : ℝ} (hX : 0 < X) (hY : X ≤ Y) (hD : 1 ≤ D) (hε : 0 ≤ ε) (J : Finset ℕ)
+  (S : ℕ → Finset ℕ) (hS : ∀ j ∈ J, ∀ n ∈ S j, 0 < n ∧ ↑n ≤ Y ∧ Nilsson.Moment.Exceptional X D (2 ^ j) n) :
+  D ^ (1 / 10) * ∑ j ∈ J, ∑ n ∈ S j, Nilsson.Moment.orbitBound X (2 ^ j) ε n / (2 ^ j) ^ 2 ≤
+    (1 - Nilsson.Moment.scaleRatio)⁻¹ * Nilsson.Moment.budget X Y ε
+'Nilsson.Moment.dyadic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.dyadic_saving {X C η : ℝ} (hX : 1 ≤ X) (hC : 1 ≤ C) (hη : 0 < η) (J : Finset ℕ) (S : ℕ → Finset ℕ)
+  (hS : ∀ j ∈ J, ∀ n ∈ S j, 0 < n ∧ ↑n ≤ C * X ∧ Nilsson.Moment.Exceptional X (X ^ η) (2 ^ j) n) :
+  ∑ j ∈ J, ∑ n ∈ S j, Nilsson.Moment.orbitBound X (2 ^ j) (η / 40) n / (2 ^ j) ^ 2 ≤
+    Nilsson.Moment.savingConstant C η * X ^ (5 - η / 20)
+'Nilsson.Moment.dyadic_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.OrbitWitness.bound.{u_1} {Ω : Type u_1} {P : Finset Ω} {X B η : ℝ} {j n : ℕ}
+  (h : Nilsson.Moment.OrbitWitness P X B η j n) :
+  ↑P.card ≤ B * (Nilsson.Moment.orbitBound X (2 ^ j) (η / 40) n / (2 ^ j) ^ 2)
+'Nilsson.Moment.OrbitWitness.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.orbit_saving.{u_1} {X C B η : ℝ} (hX : 1 ≤ X) (hC : 1 ≤ C) (hB : 0 ≤ B) (hη : 0 < η) {Ω : Type u_1}
+  (P : Finset Ω) (j n : Ω → ℕ)
+  (hP : ∀ x ∈ P, 0 < n x ∧ ↑(n x) ≤ C * X ∧ Nilsson.Moment.Exceptional X (X ^ η) (2 ^ j x) (n x))
+  (hW :
+    ∀ (a b : ℕ), (∃ x ∈ P, j x = a ∧ n x = b) → Nilsson.Moment.OrbitWitness ({x ∈ P | j x = a ∧ n x = b}) X B η a b) :
+  ↑P.card ≤ B * (Nilsson.Moment.savingConstant C η * X ^ (5 - η / 20))
+'Nilsson.Moment.orbit_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.mem_primes {p n : ℕ} : p ∈ Nilsson.Moment.primes n ↔ 3 < p ∧ n.factorization p = 1
+'Nilsson.Moment.mem_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.squarefree_q {n : ℕ} (hn : 0 < n) : Squarefree (Nilsson.Moment.q n)
+'Nilsson.Moment.squarefree_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.large_prime_dvd {p n : ℕ} (hn : 0 < n) (hp : Nat.Prime p) (hd : p ∣ n) (hp3 : 3 < p)
+  (hpr : Nilsson.Moment.r n < p) : p ∣ Nilsson.Moment.q n
+'Nilsson.Moment.large_prime_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.regular_of_not_exceptional {X η t : ℝ} (hX : 0 < X) {n : ℕ} (hn : 0 < n)
+  (h : ¬Nilsson.Moment.Exceptional X (X ^ η) t n) : Nilsson.Moment.Regular X η t n
+'Nilsson.Moment.regular_of_not_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.pair_count.{u_1, u_2} {K : Type u_1} {L : Type u_2} [AddCommGroup K] [AddCommGroup L] [Module (ZMod 2) K]
+  [Module (ZMod 2) L] [Finite K] (φ : K →ₗ[ZMod 2] L) :
+  Nat.card (Nilsson.Moment.Pair φ) = (Nat.card ↥φ.ker - 1) * (Nat.card K - 2)
+'Nilsson.Moment.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.many_pairs.{u_1, u_2} {K : Type u_1} {L : Type u_2} [AddCommGroup K] [AddCommGroup L] [Module (ZMod 2) K]
+  [Module (ZMod 2) L] [Finite K] (φ : K →ₗ[ZMod 2] L) [Finite L] (hK : 8 ≤ Nat.card K) (hL : Nat.card L ≤ 4) :
+  Nat.card K ^ 2 ≤ 16 * Nat.card (Nilsson.Moment.Pair φ)
+'Nilsson.Moment.many_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.many_strong_pairs.{u_1, u_2, u_3} {K : Type u_1} {L : Type u_2} [AddCommGroup K] [AddCommGroup L]
+  [Module (ZMod 2) K] [Module (ZMod 2) L] [Finite K] {V : Type u_3} [AddCommGroup V] [Module (ZMod 2) V]
+  (φ : K →ₗ[ZMod 2] L) (ι : K →ₗ[ZMod 2] V) (hi : Function.Injective ⇑ι) (A : Finset V) (hA : Nat.card K ≤ 2 * A.card)
+  [Finite L] (hK : 8 ≤ Nat.card K) (hL : Nat.card L ≤ 4) :
+  Nat.card K ^ 2 ≤ 32 * Nat.card (Nilsson.Moment.StrongPair φ ι A)
+'Nilsson.Moment.many_strong_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.regular_reduction.{u_1} {Ω : Type u_1} [Finite Ω] {X C B η : ℝ} (hX : 1 ≤ X) (hC : 1 ≤ C) (hB : 0 ≤ B)
+  (hη : 0 < η) (j n : Ω → ℕ) (hn : ∀ (x : Ω), 0 < n x ∧ ↑(n x) ≤ C * X)
+  (hW : Nilsson.Moment.ExceptionalOrbits X B η j n) :
+  ↑(Nat.card Ω) ≤ B * (Nilsson.Moment.savingConstant C η * X ^ (5 - η / 20)) + ↑(Nilsson.Moment.regularCount X η j n)
+'Nilsson.Moment.regular_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.second_moment_reduction.{u_2, u_3, u_4, u_5} {E : Type u_2} [Fintype E] {K : E → Type u_3}
+  {L : E → Type u_4} [(e : E) → AddCommGroup (K e)] [(e : E) → AddCommGroup (L e)] [(e : E) → Module (ZMod 2) (K e)]
+  [(e : E) → Module (ZMod 2) (L e)] [∀ (e : E), Finite (K e)] [∀ (e : E), Finite (L e)] {V : E → Type u_5}
+  [(e : E) → AddCommGroup (V e)] [(e : E) → Module (ZMod 2) (V e)] {X C B η : ℝ} (hX : 1 ≤ X) (hC : 1 ≤ C) (hB : 0 ≤ B)
+  (hη : 0 < η) (φ : (e : E) → K e →ₗ[ZMod 2] L e) (ι : (e : E) → K e →ₗ[ZMod 2] V e)
+  (hi : ∀ (e : E), Function.Injective ⇑(ι e)) (A : (e : E) → Finset (V e))
+  (hA : ∀ (e : E), Nat.card (K e) ≤ 2 * (A e).card) (hK : ∀ (e : E), 8 ≤ Nat.card (K e))
+  (hL : ∀ (e : E), Nat.card (L e) ≤ 4) (j n : Nilsson.Moment.Samples φ ι A → ℕ)
+  (hn : ∀ (x : Nilsson.Moment.Samples φ ι A), 0 < n x ∧ ↑(n x) ≤ C * X)
+  (hW : Nilsson.Moment.ExceptionalOrbits X B η j n) :
+  ∑ e, ↑(Nat.card (K e)) ^ 2 ≤
+    32 * (B * (Nilsson.Moment.savingConstant C η * X ^ (5 - η / 20)) + ↑(Nilsson.Moment.regularCount X η j n))
+'Nilsson.Moment.second_moment_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.top_dual.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F]
+  [FiniteDimensional K F] [Algebra.IsSeparable K F] (b : PowerBasis K F) (i : Fin b.dim) (hi : ↑i + 1 = b.dim) :
+  b.basis.traceDual i = 1 / Nilsson.Moment.slope b
+'Nilsson.Moment.top_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.trace_interpolation.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F]
+  [FiniteDimensional K F] [Algebra.IsSeparable K F] (b : PowerBasis K F) (x : F) :
+  (∀ (i : ℕ), i + 1 < b.dim → (Algebra.trace K F) (x / Nilsson.Moment.slope b * b.gen ^ i) = 0) ↔
+    ∃ c, x = (algebraMap K F) c
+'Nilsson.Moment.trace_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Frame.orthogonal.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F] {β : F}
+  {e : Module.Basis (Fin 4) K F} (he : Nilsson.Moment.Frame β e) {x y : F} (hx : Nilsson.Moment.Null β e x)
+  (hy : Nilsson.Moment.Null β e y) : Nilsson.Moment.form K β x y = 0
+'Nilsson.Moment.Frame.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Frame.radical.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F] {β : F}
+  {e : Module.Basis (Fin 4) K F} (he : Nilsson.Moment.Frame β e) (θ : F)
+  (h :
+    Nilsson.Moment.form K (β * θ) (e 0) (e 1) ^ 2 -
+        Nilsson.Moment.form K (β * θ) (e 0) (e 0) * Nilsson.Moment.form K (β * θ) (e 1) (e 1) =
+      0) :
+  ∃ z, z ≠ 0 ∧ Nilsson.Moment.Null β e z ∧ Nilsson.Moment.Null β e (θ * z)
+'Nilsson.Moment.Frame.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.cusp_scalar.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F]
+  {e : Module.Basis (Fin 4) K F} [FiniteDimensional K F] [Algebra.IsSeparable K F] (b : PowerBasis K F) (hb : b.dim = 4)
+  (α : F) (he : Nilsson.Moment.Frame (α / Nilsson.Moment.slope b) e)
+  (h : Nilsson.Moment.entry b α e 0 1 ^ 2 - Nilsson.Moment.entry b α e 0 0 * Nilsson.Moment.entry b α e 1 1 = 0) :
+  ∃ c w, α = (algebraMap K F) c * w ^ 2
+'Nilsson.Moment.cusp_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.cusp_minor_ne_zero.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field K] [Field F] [Algebra K F]
+  {e : Module.Basis (Fin 4) K F} [FiniteDimensional K F] [Algebra.IsSeparable K F] (b : PowerBasis K F) (hb : b.dim = 4)
+  (α : F) (he : Nilsson.Moment.Frame (α / Nilsson.Moment.slope b) e)
+  (ha : ∀ (c : K) (w : F), α ≠ (algebraMap K F) c * w ^ 2) :
+  Nilsson.Moment.entry b α e 0 1 ^ 2 - Nilsson.Moment.entry b α e 0 0 * Nilsson.Moment.entry b α e 1 1 ≠ 0
+'Nilsson.Moment.cusp_minor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.corner_nonzero.{u_1} {F : Type u_1} [Field F] [Algebra ℚ F] [FiniteDimensional ℚ F]
+  [Algebra.IsSeparable ℚ F] (b : PowerBasis ℚ F) (hb : b.dim = 4) (α : F) (e : Module.Basis (Fin 4) ℚ F)
+  (he : Nilsson.Moment.Frame (α / Nilsson.Moment.slope b) e) (ha : ∀ (c : ℚ) (w : F), α ≠ (algebraMap ℚ F) c * w ^ 2)
+  (B : Nilsson.Moment.Mat) (hB : ∀ (i j : Fin 4), ↑(B i j) = Nilsson.Moment.entry b α e i j) :
+  Nilsson.Moment.corner B ≠ 0
+'Nilsson.Moment.corner_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Congruences.first_row {q : ℕ} {B : Nilsson.Moment.Mat} (h : Nilsson.Moment.Congruences q B)
+  (hq : Squarefree q) (i : Fin 4) : ↑(Nilsson.Moment.firstDivisor q B) ∣ B 0 i
+'Nilsson.Moment.Congruences.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Congruences.completion {q : ℕ} {B : Nilsson.Moment.Mat} (h : Nilsson.Moment.Congruences q B)
+  (hq : Squarefree q) {A : Nilsson.Moment.Mat} (hA : Nilsson.Moment.Congruences q A) (hr : ∀ (i : Fin 4), A 0 i = B 0 i)
+  (i j : Fin 4) : ↑(q / Nilsson.Moment.firstDivisor q B) ∣ A i j - B i j
+'Nilsson.Moment.Congruences.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Congruences.diagonal_nonzero {q : ℕ} {B : Nilsson.Moment.Mat} (h : Nilsson.Moment.Congruences q B)
+  (hq : Squarefree q) (hc : Nilsson.Moment.corner B ≠ 0) (h₁ : |↑(B 0 1)| < ↑q) : B 0 0 * B 1 1 ≠ 0
+'Nilsson.Moment.Congruences.diagonal_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Congruences.scale_bound {q : ℕ} {B : Nilsson.Moment.Mat} (h : Nilsson.Moment.Congruences q B)
+  (hc : Nilsson.Moment.corner B ≠ 0) {H u v : ℝ} (hu : 0 < u) (hbox : Nilsson.Moment.CornerBox B H u v) :
+  ↑q * u ^ 2 ≤ 2 * H ^ 2
+'Nilsson.Moment.Congruences.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Moment.Congruences.row_bound {q : ℕ} {B : Nilsson.Moment.Mat} (h : Nilsson.Moment.Congruences q B)
+  (hq : Squarefree q) (hc : Nilsson.Moment.corner B ≠ 0) {H u v : ℝ} (hu : 0 < u) (hv : 0 < v)
+  (hbox : Nilsson.Moment.CornerBox B H u v) (hr : H < ↑q * u) :
+  B 0 0 * B 1 1 ≠ 0 ∧
+    ↑(Nilsson.Moment.firstDivisor q B) * u * v ≤ H ∧ ∀ (i : Fin 4), ↑(Nilsson.Moment.firstDivisor q B) ∣ B 0 i
+'Nilsson.Moment.Congruences.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Graph.graph_action.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} {S : Type u_3} {R : Type u_4}
+  [Field K] [CharZero K] [CommRing T] [Algebra K T] [CommRing S] [Algebra K S] [CommRing R] [Algebra K R] {a α : ℚ}
+  {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y} {Q : Nilsson.RealBounds.Projective P}
+  {M : Nilsson.RealBounds.Lines S Q} (G : Nilsson.RealBounds.Graph R M) :
+  G.Z * G.left M.v = G.left G.pointS * G.right (Q.W P.u)
+'Nilsson.RealBounds.Graph.graph_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Graph.transpose_action.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} {S : Type u_3}
+  {R : Type u_4} [Field K] [CharZero K] [CommRing T] [Algebra K T] [CommRing S] [Algebra K S] [CommRing R] [Algebra K R]
+  {a α : ℚ} {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y} {Q : Nilsson.RealBounds.Projective P}
+  {M : Nilsson.RealBounds.Lines S Q} (G : Nilsson.RealBounds.Graph R M) :
+  G.Z * G.right (Q.W P.u) =
+    (algebraMap K R) (Nilsson.RealBounds.boundValue a α d l y / 2 ^ (d + l)) *
+      (G.left (M.h ^ d * M.v) * G.right G.pointT)
+'Nilsson.RealBounds.Graph.transpose_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.High.eigenvalue.{u_1} {K : Type u_1} [Field K] [CharZero K] {G : Nilsson.Tests.System K} {R : Type}
+  [CommRing R] [Algebra K R] {i e : ℕ} {q : K} (P : Nilsson.RealBounds.High G R i e q) (hi : 0 < i) (hq : q ≠ 0)
+  (roots : ∀ (r : K), ∃ t, t * t = r) :
+  ∃ r₀ ∈ Set.range ⇑(Nilsson.RealBounds.includeTests G),
+    r₀ * r₀ * (↑(Nilsson.RealBounds.High.D₁ i e) * ↑P.D₂) = q * (-2) ^ i
+'Nilsson.RealBounds.High.eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.High.square_sum.{u_1} {K : Type u_1} [Field K] [CharZero K] {G : Nilsson.Tests.System K} {R : Type}
+  [CommRing R] [Algebra K R] {i e : ℕ} {q : K} (hi : 0 < i) (roots : ∀ (r : K), ∃ t, t * t = r)
+  (P : Nilsson.RealBounds.High G R i e q) : Nilsson.RealBounds.SquareSum G ((-1) ^ i * q)
+'Nilsson.RealBounds.High.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Lines.F_v.{u_1, u_2, u_3} {K : Type u_1} {T : Type u_2} {S : Type u_3} [Field K] [CharZero K]
+  [CommRing T] [Algebra K T] [CommRing S] [Algebra K S] {a α : ℚ} {d l : ℕ} {y : K}
+  {P : Nilsson.RealBounds.Twist T a α d l y} {Q : Nilsson.RealBounds.Projective P} (M : Nilsson.RealBounds.Lines S Q) :
+  M.F M.v = Q.W P.u
+'Nilsson.RealBounds.Lines.F_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Lines.transpose_pair.{u_1, u_2, u_3} {K : Type u_1} {T : Type u_2} {S : Type u_3} [Field K]
+  [CharZero K] [CommRing T] [Algebra K T] [CommRing S] [Algebra K S] {a α : ℚ} {d l : ℕ} {y : K}
+  {P : Nilsson.RealBounds.Twist T a α d l y} {Q : Nilsson.RealBounds.Projective P} (M : Nilsson.RealBounds.Lines S Q)
+  (f : S) :
+  (Q.pairT (M.F f)) (Q.W P.u) = (M.pairS f) ((Nilsson.RealBounds.boundValue a α d l y / 2 ^ (d + l)) • (M.h ^ d * M.v))
+'Nilsson.RealBounds.Lines.transpose_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Product.boundData.{u_1, u_2, u_3, u_4} {K : Type u_1} {T : Type u_2} {S : Type u_3} {R : Type u_4}
+  [Field K] [CharZero K] [CommRing T] [Algebra K T] [CommRing S] [Algebra K S] [CommRing R] [Algebra K R] {a α : ℚ}
+  {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y} {Q : Nilsson.RealBounds.Projective P}
+  {M : Nilsson.RealBounds.Lines S Q} {G : Nilsson.RealBounds.Graph R M} {t : ℕ} (B : Nilsson.RealBounds.Product G t)
+  (tests : Set K)
+  (test :
+    d + 2 * t < 2 * (d + t) →
+      d + t < d + 2 * t →
+        ∀ w ∈ B.low,
+          w ≠ 0 →
+            (G.left M.h + G.right Q.ξ) ^ (d + t + 1) * w = 0 →
+              ∀ (c : K), G.Z * w = (algebraMap K R) c * ((G.left M.h + G.right Q.ξ) ^ (d + t) * w) → c ∈ tests) :
+  Nilsson.Exchange.BoundData R (Nilsson.RealBounds.boundValue a α d l y) (d + l) tests
+'Nilsson.RealBounds.Product.boundData' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Projective.detect.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [CommRing T] [Algebra K T]
+  {a α : ℚ} {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y} (Q : Nilsson.RealBounds.Projective P) :
+  Q.W P.u ≠ 0
+'Nilsson.RealBounds.Projective.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Projective.pair_W.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [CharZero K] [CommRing T]
+  [Algebra K T] {a α : ℚ} {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y}
+  (Q : Nilsson.RealBounds.Projective P) (f : T) (hf : f ∈ Q.base) :
+  (Q.pairT (Q.W f)) (Q.W P.u) =
+    (-1) ^ (d + l) * Nilsson.RealBounds.boundValue a α d l y * (Q.pairBase f) (P.z ^ l * (P.H ^ d * P.u))
+'Nilsson.RealBounds.Projective.pair_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Projective.primitive.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [CommRing T] [Algebra K T]
+  {a α : ℚ} {d l : ℕ} {y : K} {P : Nilsson.RealBounds.Twist T a α d l y} (Q : Nilsson.RealBounds.Projective P) :
+  Q.ξ * Q.W P.u = 0
+'Nilsson.RealBounds.Projective.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Twist.action.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [CharZero K] [CommRing T]
+  [Algebra K T] {a α : ℚ} {d l : ℕ} {y : K} (P : Nilsson.RealBounds.Twist T a α d l y) :
+  P.c (d + l) * P.u = (algebraMap K T) (Nilsson.RealBounds.boundValue a α d l y) * (P.z ^ l * (P.H ^ d * P.u))
+'Nilsson.RealBounds.Twist.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.Twist.kill.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Field K] [CommRing T] [Algebra K T] {a α : ℚ}
+  {d l : ℕ} {y : K} (P : Nilsson.RealBounds.Twist T a α d l y) : P.c (d + l + 1) * P.u = 0
+'Nilsson.RealBounds.Twist.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.adjoin_values.{u_1} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K) :
+  Algebra.adjoin ℚ (Nilsson.RealBounds.values G) = Nilsson.RealBounds.testAlgebra G
+'Nilsson.RealBounds.adjoin_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.bounds.{u_1} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K)
+  (roots : ∀ (r : K), ∃ t, t * t = r) (x : ↥(Nilsson.RealBounds.testAlgebra G)) (a α : ℚ) (d l : ℕ)
+  (pos : Nilsson.RealBounds.Case G a α d l ↑x) (neg : Nilsson.RealBounds.Case G a (-α) d l ↑x) :
+  IsSumSq
+      ((algebraMap ℚ ↥(Nilsson.RealBounds.testAlgebra G)) (Nilsson.RealBounds.constant a d l) +
+        (algebraMap ℚ ↥(Nilsson.RealBounds.testAlgebra G)) (Nilsson.RealBounds.slope α l) * x) ∧
+    IsSumSq
+      ((algebraMap ℚ ↥(Nilsson.RealBounds.testAlgebra G)) (Nilsson.RealBounds.constant a d l) -
+        (algebraMap ℚ ↥(Nilsson.RealBounds.testAlgebra G)) (Nilsson.RealBounds.slope α l) * x)
+'Nilsson.RealBounds.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.character.{u_1, u_2} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K)
+  (roots : ∀ (r : K), ∃ t, t * t = r)
+  (build :
+    ∀ (n : ℕ),
+      0 < n →
+        ∀ (X : Nilsson.Tests.Space K),
+          G.obj X →
+            Nilsson.Tests.Ready X →
+              ∀ (y : Fin n → K),
+                (∀ (j : Fin n), Nilsson.Tests.HasTest X (y j)) → Nonempty (Nilsson.Proper.RealizedJoint y))
+  (bundles :
+    ∀ y ∈ Nilsson.RealBounds.values G,
+      ∃ a α d l,
+        0 < α ∧ Nonempty (Nilsson.RealBounds.Case G a α d l y) ∧ Nonempty (Nilsson.RealBounds.Case G a (-α) d l y)) :
+  Nonempty (↥(Nilsson.RealBounds.testAlgebra G) →+* ℝ)
+'Nilsson.RealBounds.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealBounds.high_zero.{u_1, u_2} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K)
+  {V : Type u_2} [CommRing V] [Algebra K V] (tr : V →ₗ[K] K) (h x : V) (e : ℕ) (u : K) (hx : x = (algebraMap K V) u)
+  (v : ℚ) (hv : 0 < v) (vol : tr (h ^ e) = ↑v) (q : ℚ) (hq : tr (h ^ e * x) = ↑q) :
+  Nilsson.RealBounds.SquareSum G (tr (x * (h ^ e * x)))
+'Nilsson.RealBounds.high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.Lifts.strings.{u_1, u_2, u_3} {K : Type u_1} {J : Type u_2} [Field K] [CharZero K] {I : J → Type u_3}
+  [(j : J) → Fintype (I j)] [(j : J) → DecidableEq (I j)] {M g : Nilsson.RealDet.Matrices I K}
+  (D : Nilsson.RealDet.Lifts M g) : Nilsson.RealDet.StringBases M g
+'Nilsson.RealDet.Lifts.strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.String.coefficient_zero.{u_1} {K : Type u_1} [Field K] [CharZero K] {a l : ℕ} {u : Fin 1 → K}
+  (hu : Nilsson.RealDet.String.Primitive a l 0 u) : Nilsson.RealDet.String.coefficient a l 0 u = ↑((a + l).choose l)
+'Nilsson.RealDet.String.coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.String.coordinates.{u_1} {K : Type u_1} [Field K] [CharZero K] {a l j : ℕ} {u : Fin (j + 1) → K}
+  (hu : Nilsson.RealDet.String.Primitive a l j u)
+  (uniq : ∀ (v : Fin (j + 1) → K), Nilsson.RealDet.String.Primitive a l j v → v = u) :
+  (fun i => ↑((Nilsson.Hodge.rationalPart K) (u i))) = u
+'Nilsson.RealDet.String.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.StringBases.positive.{u_1, u_3, u_4} {K : Type u_1} {J : Type u_3} [Field K] [CharZero K] [Fintype J]
+  {I : J → Type u_4} [(j : J) → Fintype (I j)] [(j : J) → DecidableEq (I j)] {M g : Nilsson.RealDet.Matrices I K}
+  (data : Nilsson.RealDet.StringBases M g) : ∃ c, 0 < c ∧ ∏ j, Nilsson.RealDet.square (M j) (g j) = ↑c
+'Nilsson.RealDet.StringBases.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.augmented_square.{u_1} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K)
+  (roots : ∀ (r : K), ∃ t, t * t = r) {q : K} (P : Nilsson.RealDet.AugmentedNorm G q) : Nilsson.RealBounds.SquareSum G q
+'Nilsson.RealDet.augmented_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.character_norm.{u_1, u_2} {K : Type u_1} [Field K] [CharZero K] (G : Nilsson.Tests.System K)
+  (roots : ∀ (r : K), ∃ t, t * t = r)
+  (build :
+    ∀ (n : ℕ),
+      0 < n →
+        ∀ (X : Nilsson.Tests.Space K),
+          G.obj X →
+            Nilsson.Tests.Ready X →
+              ∀ (y : Fin n → K),
+                (∀ (j : Fin n), Nilsson.Tests.HasTest X (y j)) → Nonempty (Nilsson.Proper.RealizedJoint y))
+  (bundles :
+    ∀ y ∈ Nilsson.RealBounds.values G,
+      ∃ a α d l,
+        0 < α ∧ Nonempty (Nilsson.RealBounds.Case G a α d l y) ∧ Nonempty (Nilsson.RealBounds.Case G a (-α) d l y)) :
+  ∃ χ, ∀ (q : K) (a : Nilsson.RealDet.AugmentedNorm G q), ∃ x, ↑x = q ∧ IsSumSq x ∧ 0 ≤ χ x
+'Nilsson.RealDet.character_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.cleared_eq.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [DecidableEq I] [Field K] [CharZero K]
+  (M : Matrix I I K) (h : IsUnit M.det) (u w : I → K) (a b : Nilsson.RealDet.Word I) :
+  Nilsson.RealDet.cleared M u w a b = w ⬝ᵥ M⁻¹.mulVec u * Nilsson.RealDet.determinantTensor M a b
+'Nilsson.RealDet.cleared_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.cleared_single.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [DecidableEq I] [Field K]
+  [CharZero K] (M : Matrix I I K) (h : IsUnit M.det) (i j : I) (a b : Nilsson.RealDet.Word I) :
+  Nilsson.RealDet.cleared M (Pi.single i 1) (Pi.single j 1) a b = M⁻¹ j i * Nilsson.RealDet.determinantTensor M a b
+'Nilsson.RealDet.cleared_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.clearing.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {U : Type u_2} {J : Type u_3} {R : Type u_4} [Field K]
+  [CharZero K] [AddCommGroup U] [Module K U] [CommRing R] [Algebra K R] [Fintype J] [DecidableEq J] {I : J → Type u_5}
+  [(j : J) → Fintype (I j)] [(j : J) → DecidableEq (I j)] {G : Nilsson.Tests.System K}
+  {M g : Nilsson.RealDet.Matrices I K} (roots : ∀ (r : K), ∃ t, t * t = r) (D : Nilsson.RealDet.StringBases M g)
+  {b : LinearMap.BilinForm K U} (W : Nilsson.RealDet.WordData G g b R) (raw : Nilsson.RealDet.Legs I → U)
+  (h : Nilsson.RealDet.polynomial M raw ∈ W.A) :
+  Nilsson.RealBounds.SquareSum G ((b (Nilsson.RealDet.contract M raw)) (Nilsson.RealDet.contract M raw))
+'Nilsson.RealDet.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.determinantTensor_apply.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [DecidableEq I] [Field K]
+  [CharZero K] (M : Matrix I I K) (a b : Nilsson.RealDet.Word I) :
+  Nilsson.RealDet.determinantTensor M a b = M.det * (Nilsson.RealDet.orient K a * Nilsson.RealDet.orient K b)
+'Nilsson.RealDet.determinantTensor_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.enlarged_polynomial.{u_1, u_2, u_3, u_4} {K : Type u_1} {U : Type u_2} {J : Type u_3} [Field K]
+  [CharZero K] [AddCommGroup U] [Module K U] [Fintype J] [DecidableEq J] {I : J → Type u_4} [(j : J) → Fintype (I j)]
+  [(j : J) → DecidableEq (I j)] (M g : Nilsson.RealDet.Matrices I K) (h : ∀ (j : J), IsUnit (M j).det)
+  (b : LinearMap.BilinForm K U) (raw : Nilsson.RealDet.Legs I → U) :
+  Nilsson.RealDet.enlarged g b (Nilsson.RealDet.polynomial M raw) (Nilsson.RealDet.polynomial M raw) =
+    (∏ j, Nilsson.RealDet.square (M j) (g j)) * (b (Nilsson.RealDet.contract M raw)) (Nilsson.RealDet.contract M raw)
+'Nilsson.RealDet.enlarged_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.norm.{u_1, u_2, u_3, u_4, u_5} {K : Type u_1} {U : Type u_2} {J : Type u_3} {R : Type u_4} [Field K]
+  [CharZero K] [AddCommGroup U] [Module K U] [CommRing R] [Algebra K R] [Fintype J] [DecidableEq J] {I : J → Type u_5}
+  [(j : J) → Fintype (I j)] [(j : J) → DecidableEq (I j)] {G : Nilsson.Tests.System K}
+  {M g : Nilsson.RealDet.Matrices I K} (roots : ∀ (r : K), ∃ t, t * t = r) (D : Nilsson.RealDet.StringBases M g)
+  {b : LinearMap.BilinForm K U} (W : Nilsson.RealDet.WordData G g b R) (raw : Nilsson.RealDet.Legs I → U)
+  (h : Nilsson.RealDet.polynomial M raw ∈ W.A) (χ : ↥(Nilsson.RealBounds.testAlgebra G) →+* ℝ) :
+  0 ≤ χ ⟨(b (Nilsson.RealDet.contract M raw)) (Nilsson.RealDet.contract M raw), ⋯⟩
+'Nilsson.RealDet.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.polynomial_eq.{u_1, u_2, u_3, u_4} {K : Type u_1} {U : Type u_2} {J : Type u_3} [Field K] [CharZero K]
+  [AddCommGroup U] [Module K U] [Fintype J] [DecidableEq J] {I : J → Type u_4} [(j : J) → Fintype (I j)]
+  [(j : J) → DecidableEq (I j)] (M : Nilsson.RealDet.Matrices I K) (h : ∀ (j : J), IsUnit (M j).det)
+  (raw : Nilsson.RealDet.Legs I → U) (a : Nilsson.RealDet.Slots I) :
+  Nilsson.RealDet.polynomial M raw a = Nilsson.RealDet.Delta M a • Nilsson.RealDet.contract M raw
+'Nilsson.RealDet.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.scalar_mem.{u_1, u_3, u_4, u_5} {K : Type u_1} {J : Type u_3} {R : Type u_4} [Field K] [CharZero K]
+  [CommRing R] [Algebra K R] [Fintype J] [DecidableEq J] {I : J → Type u_5} [(j : J) → Fintype (I j)]
+  [(j : J) → DecidableEq (I j)] {G : Nilsson.Tests.System K} {M g : Nilsson.RealDet.Matrices I K}
+  (roots : ∀ (r : K), ∃ t, t * t = r) (D : Nilsson.RealDet.StringBases M g)
+  (W : Nilsson.RealDet.WordData G g (LinearMap.mul K K) R) (raw : Nilsson.RealDet.Legs I → K)
+  (h : Nilsson.RealDet.polynomial M raw ∈ W.A) (hδ : Nilsson.RealDet.Delta M ∈ W.A) :
+  Nilsson.RealDet.contract M raw ∈ Nilsson.RealBounds.testAlgebra G
+'Nilsson.RealDet.scalar_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.square_eq.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [DecidableEq I] [Field K] [CharZero K]
+  (M g : Matrix I I K) : Nilsson.RealDet.square M g = (↑(Fintype.card I).factorial * g.det * M.det) ^ 2
+'Nilsson.RealDet.square_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealDet.volume_positive.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [DecidableEq I] [Field K]
+  [CharZero K] (M₀ M P : Matrix I I K) (i : ℕ) (h₀ : IsUnit M₀.det) (hP : IsUnit P.det) (c : I → ℚ)
+  (hc : ∀ (j : I), c j ≠ 0) (he : M * P = M₀ * P * Matrix.diagonal fun j => ↑(c j)) :
+  ∃ r, 0 < r ∧ Nilsson.RealDet.square M₀ (Nilsson.RealDet.slotForm M i) = ↑r
+'Nilsson.RealDet.volume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealTensor.Block.algebraic_square.{u_1, u_2, u_5} {K : Type u_1} {R : Type u_2} {U : Type u_5} [Field K]
+  [CharZero K] [CommRing R] [Algebra K R] [AddCommGroup U] [Module K U] (B : Nilsson.RealTensor.Block K U R)
+  (G : Nilsson.Tests.System K) (roots : ∀ (r : K), ∃ t, t * t = r) (x : U) (data : B.Algebraic G x) :
+  Nilsson.RealBounds.SquareSum G ((B.g x) x)
+'Nilsson.RealTensor.Block.algebraic_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.RealTensor.Pair.tensor.{u_1, u_2, u_3, u_4, u_5, u_6} {K : Type u_1} {R : Type u_2} {S : Type u_3}
+  {T : Type u_4} {U : Type u_5} {V : Type u_6} [Field K] [CommRing R] [Algebra K R] [CommRing S] [Algebra K S]
+  [CommRing T] [Algebra K T] [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V]
+  {A : Nilsson.RealTensor.Block K U R} {B : Nilsson.RealTensor.Block K V S} (p : Nilsson.RealTensor.Pair A B T) :
+  Nilsson.RealTensor.Block K (TensorProduct K U V) T
+'Nilsson.RealTensor.Pair.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.detect {m : ℕ} {w : Nilsson.Affine.Word m} {r : ℕ} (hw : Nilsson.Affine.count w ≤ r)
+  {x : ↥(Nilsson.Affine.D m)} (hx : x ∈ Nilsson.Affine.filtration m r) : (Nilsson.Affine.coeff w) x = 0
+'Nilsson.Affine.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.reconstruct {m : ℕ} (x : ↥(Nilsson.Affine.D m)) :
+  x - Nilsson.Affine.leadingPart x ∈ Nilsson.Affine.filtration m 1
+'Nilsson.Affine.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.recurrence {m : ℕ} (A : Nilsson.Affine.Chain m) (i j k : Fin m) (hij : i ≤ j) :
+  (Nilsson.Affine.coeff (Nilsson.Affine.target i j k)) (Nilsson.Affine.boundary A) =
+    Nilsson.Affine.z A i j k + ∑ a, if ↑a + 1 = ↑i then Nilsson.Affine.z A a j k else 0
+'Nilsson.Affine.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.obstruction {m : ℕ} (A : Nilsson.Affine.Chain m) (j k : Fin m) {r : ℕ}
+  (hr : Nilsson.Affine.depth j k < r) (hA : Nilsson.Affine.boundary A ∈ Nilsson.Affine.filtration m r) :
+  Nilsson.Affine.J A j k = 0
+'Nilsson.Affine.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.ordered_support {m : ℕ} (A : Nilsson.Affine.Chain m) (j k : Fin m) {r : ℕ}
+  (hA : Nilsson.Affine.boundary A ∈ Nilsson.Affine.filtration m r) (hjk : j < k) (hj : Nilsson.Affine.J A j k ≠ 0)
+  (hk : Nilsson.Affine.J A k j ≠ 0) : r ≤ ↑j + 1 ∧ ↑j + r ≤ ↑k
+'Nilsson.Affine.ordered_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.descend {m : ℕ} (j k : Fin m) (ok : j ≠ k ∨ ↑j + 1 = m) (i : Fin m) (hi : Nilsson.Affine.bottom j k ≤ ↑i)
+  (hij : i ≤ j) :
+  ∃ X c,
+    X ∈ Nilsson.Affine.higher m ∧
+      Nilsson.Affine.boundary (Nilsson.Affine.single j k + X) =
+        Nilsson.Affine.term (Nilsson.Affine.full (Nilsson.Affine.Letter.f j) (Nilsson.Affine.Letter.f k)) +
+          c • Nilsson.Affine.term (Nilsson.Affine.target i j k)
+'Nilsson.Affine.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.arbitrary_late {m : ℕ} (j : Fin m) (hj : ↑j + 1 = m) (r : ℕ) (c : ℚ) (hc : c ≠ 0) :
+  Nilsson.Affine.Survives r (c • Nilsson.Affine.single j j) ↔ r ≤ m
+'Nilsson.Affine.arbitrary_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.pair_survival {m : ℕ} (j k : Fin m) (hjk : j < k) (r : ℕ) (c : ℚ) (hc : c ≠ 0) :
+  Nilsson.Affine.Survives r (c • (Nilsson.Affine.single j k + Nilsson.Affine.single k j)) ↔ r ≤ ↑j + 1 ∧ ↑j + r ≤ ↑k
+'Nilsson.Affine.pair_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.vertical_lifts {m : ℕ} (i j : Fin m) :
+  Nilsson.Affine.Lifts (Nilsson.Affine.vertical i (Nilsson.Affine.Letter.h j))
+'Nilsson.Affine.vertical_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.mixed_lifts {m : ℕ} (i j : Fin m) : Nilsson.Affine.Lifts (Nilsson.Affine.mixed i j)
+'Nilsson.Affine.mixed_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.unused {m : ℕ} (j s : Fin m) (hs : ¬(↑s = 0 ∨ ↑s = ↑j + 1)) :
+  (Nilsson.Affine.dg j)
+      (Nilsson.Affine.term (Nilsson.Affine.full Nilsson.Affine.Letter.o (Nilsson.Affine.Letter.h s))) ∈
+    Nilsson.Affine.nulls m
+'Nilsson.Affine.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.diagonal_test {m : ℕ} (A : Nilsson.Affine.Chain m) (j i : Fin m) (hj : ↑j + 1 = ↑i) :
+  (Nilsson.Affine.coeff (Nilsson.Affine.full Nilsson.Affine.Letter.o (Nilsson.Affine.Letter.h i)))
+      (Nilsson.Affine.boundary A) =
+    Nilsson.Affine.J A j j
+'Nilsson.Affine.diagonal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.symmetry_test {m : ℕ} (A : Nilsson.Affine.Chain m) (j k : Fin m) (hjk : j ≠ k) :
+  (Nilsson.Affine.coeff (Nilsson.Affine.full (Nilsson.Affine.Letter.f j) (Nilsson.Affine.Letter.f k)))
+      (Nilsson.Affine.boundary A) =
+    Nilsson.Affine.J A j k - Nilsson.Affine.J A k j
+'Nilsson.Affine.symmetry_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.mixed_test {m : ℕ} (A : Nilsson.Affine.Chain m) (j i : Fin m) (hi : ↑i = 0 ∨ ↑i = ↑j + 1) :
+  (Nilsson.Affine.coeff (Nilsson.Affine.full (Nilsson.Affine.Letter.f j) (Nilsson.Affine.Letter.h i)))
+      (Nilsson.Affine.boundary A) =
+    (Nilsson.Affine.d A j i + if ↑j + 1 = ↑i then Nilsson.Affine.J A j j else 0) - Nilsson.Affine.b A i j
+'Nilsson.Affine.mixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.decomposition {m : ℕ} (A : Nilsson.Affine.Chain m)
+  (hmix : ∀ (j i : Fin m), ↑i = 0 ∨ ↑i = ↑j + 1 → Nilsson.Affine.d A j i = Nilsson.Affine.b A i j) :
+  Nilsson.Affine.boundary A - Nilsson.Affine.boundary (Nilsson.Affine.entries (Nilsson.Affine.J A)) ∈
+    Nilsson.Affine.nulls m
+'Nilsson.Affine.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.page_iff {m r : ℕ} (hr : 2 ≤ r) (A : Nilsson.Affine.Chain m) :
+  Nilsson.Affine.Survives r A ↔ Nilsson.Affine.Tests r A
+'Nilsson.Affine.page_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.full_iff {m : ℕ} (A : Nilsson.Affine.Chain m) :
+  Nilsson.Affine.Lifts A ↔
+    (∀ (j k : Fin m), Nilsson.Affine.J A j k = 0) ∧
+      ∀ (j i : Fin m), ↑i = 0 ∨ ↑i = ↑j + 1 → Nilsson.Affine.d A j i = Nilsson.Affine.b A i j
+'Nilsson.Affine.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.stable {m r : ℕ} (hr : 2 ≤ r) (hm : m < r) (A : Nilsson.Affine.Chain m) :
+  Nilsson.Affine.Survives r A ↔ Nilsson.Affine.Lifts A
+'Nilsson.Affine.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.cycle_iff.{u_1} {m : ℕ} {R : Type u_1} [CommRing R] (A : Nilsson.Affine.Cells R m) :
+  A ∈ Nilsson.Affine.cycles R m ↔ Nilsson.Affine.tangentBoundary A = 0
+'Nilsson.Affine.cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.faces_eq_ker.{u_2} (R : Type u_2) [CommRing R] (m : ℕ) :
+  Nilsson.Affine.faces R m = (Nilsson.Affine.normalize R m).ker
+'Nilsson.Affine.faces_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.normalEquiv_mk.{u_1} {m : ℕ} {R : Type u_1} [CommRing R] (A : ↥(Nilsson.Affine.cycles R m)) :
+  (Nilsson.Affine.normalEquiv R m) (Submodule.Quotient.mk A) = (Nilsson.Affine.normalize R m) A
+'Nilsson.Affine.normalEquiv_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.tangent_free.{u_2} (R : Type u_2) [CommRing R] (m : ℕ) : Module.Free R (Nilsson.Affine.TangentH1 R m)
+'Nilsson.Affine.tangent_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.tangent_rank.{u_2} (R : Type u_2) [CommRing R] [StrongRankCondition R] (m : ℕ) :
+  Module.finrank R (Nilsson.Affine.TangentH1 R m) = 2 * m ^ 2 + 2 * m
+'Nilsson.Affine.tangent_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.project_surjective {m : ℕ} : Function.Surjective Nilsson.Affine.project
+'Nilsson.Affine.project_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.class_page_iff {m r : ℕ} (hr : 2 ≤ r) (q : Nilsson.Affine.TangentH1 ℚ m) :
+  Nilsson.Affine.ClassLift (fun x => x ∈ Nilsson.Affine.filtration m r) q ↔
+    Nilsson.Affine.OnPage r ((Nilsson.Affine.normalEquiv ℚ m) q)
+'Nilsson.Affine.class_page_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.class_full_iff {m : ℕ} (q : Nilsson.Affine.TangentH1 ℚ m) :
+  Nilsson.Affine.ClassLift (fun x => x = 0) q ↔ Nilsson.Affine.Whole ((Nilsson.Affine.normalEquiv ℚ m) q)
+'Nilsson.Affine.class_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.wave_test_iff {m : ℕ} (τ : Fin m → ℝ) (hτ : Nilsson.Affine.IrrationalParams τ)
+  (X : Nilsson.Affine.Normal ℚ m) : Nilsson.Affine.WaveTest τ X ↔ Nilsson.Affine.OnPage 2 X
+'Nilsson.Affine.wave_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.wave_class_iff {m : ℕ} (τ : Fin m → ℝ) (hτ : Nilsson.Affine.IrrationalParams τ)
+  (q : Nilsson.Affine.TangentH1 ℚ m) :
+  Nilsson.Affine.ClassLift (fun x => x ∈ Nilsson.Affine.filtration m 2) q ↔
+    Nilsson.Affine.WaveTest τ ((Nilsson.Affine.normalEquiv ℚ m) q)
+'Nilsson.Affine.wave_class_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.whole_wave_iff {m : ℕ} (τ : Fin m → ℝ) (q : Nilsson.Affine.TangentH1 ℚ m) :
+  Nilsson.Affine.ClassLift (fun x => x = 0) q ↔
+    Nilsson.Affine.WaveTest τ ((Nilsson.Affine.normalEquiv ℚ m) q) ∧
+      ∀ (j t : Fin m), Nilsson.Affine.Jn ((Nilsson.Affine.normalEquiv ℚ m) q) j t = 0
+'Nilsson.Affine.whole_wave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.lift_final {m : ℕ} (j : Fin m) (hj : ↑j + 1 = m) (hm : 2 ≤ m) (c : ℚ) (hc : c ≠ 0) :
+  ∃ (h : Nilsson.Affine.project (c • Nilsson.Affine.single j j) ∈ Nilsson.Affine.cycles ℚ m),
+    ∀ r ≥ 2,
+      Nilsson.Affine.ClassLift (fun x => x ∈ Nilsson.Affine.filtration m r)
+          (Nilsson.Affine.tangentClass (c • Nilsson.Affine.single j j) h) ↔
+        r ≤ m
+'Nilsson.Affine.lift_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Affine.strict_drop {m r : ℕ} (hr : 2 ≤ r) (h : 2 * r ≤ m ∨ r = m) :
+  ∃ q,
+    Nilsson.Affine.ClassLift (fun x => x ∈ Nilsson.Affine.filtration m r) q ∧
+      ¬Nilsson.Affine.ClassLift (fun x => x ∈ Nilsson.Affine.filtration m (r + 1)) q
+'Nilsson.Affine.strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.stable_kernel.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) (n : ℕ) : X.Stable (P.G ↑n ⊓ LinearMap.ker (P.L ^ n))
+'Nilsson.Wave.Panel.stable_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.cell_inj.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) (hp : P.PrimInjective) (a : ℤ) (n : ℕ) (x : V)
+  (hx : x ∈ P.cell a ↑n) (h0 : (P.L ^ n) x = 0) : x = 0
+'Nilsson.Wave.Panel.cell_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.dual.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) (hx : Nilsson.Wave.Compatible X ψ)
+  (hs : Nilsson.Wave.Separates ψ) (a b : ℤ) : Nilsson.Wave.TestsAll ψ (P.cell a b) (P.cell (-a) (-b))
+'Nilsson.Wave.Panel.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.wave_dim.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) (a b : ℤ) :
+  Module.finrank ℝ ↥(P.cell (-a) b) = Module.finrank ℝ ↥(P.cell a b)
+'Nilsson.Wave.Panel.wave_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.cell_bij.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hs : Nilsson.Wave.Separates ψ) (hp : P.PrimInjective) (a : ℤ) (n : ℕ) :
+  Set.BijOn ⇑(P.L ^ n) ↑(P.cell a ↑n) ↑(P.cell a (-↑n))
+'Nilsson.Wave.Panel.cell_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.hard.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hs : Nilsson.Wave.Separates ψ) (hp : P.PrimInjective) (n : ℕ) : Set.BijOn ⇑(P.L ^ n) ↑(P.G ↑n) ↑(P.G (-↑n))
+'Nilsson.Wave.Panel.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Panel.complete.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (P : Nilsson.Wave.Panel X ψ) [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hs : Nilsson.Wave.Separates ψ) (hp : P.PrimInjective) :
+  ∃ Y, Y.G = P.G ∧ Y.E = P.L ∧ Nilsson.Wave.Compatible Y ψ ∧ Nilsson.Wave.Along X Y ∧ Nilsson.Wave.Along Y X
+'Nilsson.Wave.Panel.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Detection.detect.{u_1, u_2} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {null : V → Prop} {U : Type u_2} [AddCommGroup U]
+  [Module ℝ U] (c : Nilsson.Wave.Detection P null U) (n : ℕ) {x : V} (hx : x ∈ P.G ↑(n + 1)) (hz : null x) : x = 0
+'Nilsson.Wave.Detection.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Ray.primitive.{u_1, u_2} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {U : Type u_2} [AddCommGroup U] [Module ℝ U]
+  (r : Nilsson.Wave.Ray P U) (m n : ℕ) {x : V} (hx : x ∈ X.prim m) (hg : x ∈ P.G ↑(n + 1))
+  (he : (P.L ^ (n + 1)) x = 0) : r.R x ∈ r.A.prim m ⊓ r.B.prim n
+'Nilsson.Wave.Ray.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.boundary_sum.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {I : Type u_2} [Fintype I] {U : I → Type u_3}
+  [(i : I) → AddCommGroup (U i)] [(i : I) → Module ℝ (U i)] (r : (i : I) → Nilsson.Wave.Ray P (U i)) (c : I → ℝ)
+  (hs : Nilsson.Wave.Supported r c) (m n : ℕ) (x : V) :
+  (ψ x) ((X.E ^ m) ((P.L ^ (n + 1)) x)) = ∑ i, c i * (r i).value m n x
+'Nilsson.Wave.boundary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.primitive_detect.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {I : Type u_2} [Fintype I] {U : I → Type u_3}
+  [(i : I) → AddCommGroup (U i)] [(i : I) → Module ℝ (U i)] (r : (i : I) → Nilsson.Wave.Ray P (U i)) (c : I → ℝ)
+  (hs : Nilsson.Wave.Supported r c) (hc : ∀ (i : I), 0 < c i) (m n : ℕ) {x : V} (hx : x ∈ X.prim m)
+  (hg : x ∈ P.G ↑(n + 1)) (he : (P.L ^ (n + 1)) x = 0) (i : I) : (r i).R x = 0
+'Nilsson.Wave.primitive_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.local_lefschetz.{u_1, u_2, u_3, u_4} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {I : Type u_2} [Fintype I] {U : I → Type u_3}
+  [(i : I) → AddCommGroup (U i)] [(i : I) → Module ℝ (U i)] (r : (i : I) → Nilsson.Wave.Ray P (U i)) (c : I → ℝ)
+  {T : Type u_4} [AddCommGroup T] [Module ℝ T] [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hp : Nilsson.Wave.Separates ψ) (hs : Nilsson.Wave.Supported r c) (hc : ∀ (i : I), 0 < c i)
+  (d : Nilsson.Wave.Detection P (fun x => ∀ (i : I), (r i).R x = 0) T) :
+  ∃ Y, Y.G = P.G ∧ Y.E = P.L ∧ Nilsson.Wave.Compatible Y ψ ∧ Nilsson.Wave.Along X Y ∧ Nilsson.Wave.Along Y X
+'Nilsson.Wave.local_lefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Rotation.isometry.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (R : Nilsson.Wave.Rotation X) (h : Nilsson.Wave.Compatible X ψ) (x y : V) :
+  (ψ (R.w x)) (R.w y) = (ψ x) y
+'Nilsson.Wave.Rotation.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Along.graded_sign.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X Y : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (h : Nilsson.Wave.Along X Y) (g : Nilsson.Wave.Along Y X) [FiniteDimensional ℝ V]
+  (hx : Nilsson.Wave.Compatible X ψ) (hy : Nilsson.Wave.Compatible Y ψ) (hs : Nilsson.Wave.Separates ψ)
+  (hp : Nilsson.Wave.Polarized X Y ψ) : Nilsson.Wave.GradedSign X Y.G ψ
+'Nilsson.Wave.Along.graded_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Along.primitive_dual.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {X Y : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} (h : Nilsson.Wave.Along X Y) (g : Nilsson.Wave.Along Y X)
+  (hx : Nilsson.Wave.Compatible X ψ) (hy : Nilsson.Wave.Compatible Y ψ) (hs : Nilsson.Wave.Separates ψ) (m n : ℕ) :
+  Nilsson.Wave.TestsAll (Nilsson.Wave.twist X Y ψ m n) (X.prim m ⊓ Y.prim n) (X.prim m ⊓ Y.prim n)
+'Nilsson.Wave.Along.primitive_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.tendsto_solution.{u_1, u_2} {T : Type u_1} {V : Type u_2} [TopologicalSpace T] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] (U : Submodule ℝ V) (L : T → Module.End ℝ V)
+  (hc : Continuous fun p => (L p.1) p.2) (s : T) (hi : ∀ x ∈ U, (L s) x = 0 → x = 0) (v : T → V)
+  (hv : ∀ (t : T), v t ∈ U) (h0 : Filter.Tendsto (fun t => (L t) (v t)) (nhds s) (nhds 0)) :
+  Filter.Tendsto v (nhds s) (nhds 0)
+'Nilsson.Wave.tendsto_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.propagate.{u_1, u_2} {T : Type u_1} {V : Type u_2} [TopologicalSpace T] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] (U : Submodule ℝ V) (L : T → Module.End ℝ V)
+  (q : T → Nilsson.Wave.Pairing V) [PreconnectedSpace T] (hc : Continuous fun p => (L p.1) p.2)
+  (hq : Continuous fun p => ((q p.1) p.2) p.2)
+  (sym : ∀ (t : T), ∀ x ∈ U ⊓ LinearMap.ker (L t), ∀ y ∈ U ⊓ LinearMap.ker (L t), ((q t) x) y = ((q t) y) x)
+  (sep : ∀ (t : T), Nilsson.Wave.TestsAll (q t) (U ⊓ LinearMap.ker (L t)) (U ⊓ LinearMap.ker (L t)))
+  (approx :
+    ∀ (t : T),
+      ∀ x ∈ U ⊓ LinearMap.ker (L t),
+        ∃ v, (∀ (s : T), v s ∈ U ⊓ LinearMap.ker (L s)) ∧ Filter.Tendsto v (nhds t) (nhds x))
+  (s : T) (hs : Nilsson.Wave.Positive (q s) (U ⊓ LinearMap.ker (L s))) (t : T) :
+  Nilsson.Wave.Positive (q t) (U ⊓ LinearMap.ker (L t))
+'Nilsson.Wave.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Cone.approximate.{u_1, u_2} {T : Type u_1} {V : Type u_2} [TopologicalSpace T] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {X : Nilsson.Wave.Axis V} {ψ : Nilsson.Wave.Pairing V} (c : Nilsson.Wave.Cone T X ψ)
+  [FiniteDimensional ℝ V] (m n : ℕ) (t : T) (x : V) (hx : x ∈ c.base m n ⊓ LinearMap.ker (c.cut n t)) :
+  ∃ v, (∀ (s : T), v s ∈ c.base m n ⊓ LinearMap.ker (c.cut n s)) ∧ Filter.Tendsto v (nhds t) (nhds x)
+'Nilsson.Wave.Cone.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Cone.propagate.{u_1, u_2} {T : Type u_1} {V : Type u_2} [TopologicalSpace T] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {X : Nilsson.Wave.Axis V} {ψ : Nilsson.Wave.Pairing V} (c : Nilsson.Wave.Cone T X ψ)
+  [FiniteDimensional ℝ V] [PreconnectedSpace T] (hx : Nilsson.Wave.Compatible X ψ) (hs : Nilsson.Wave.Separates ψ)
+  (s : T) (hp : Nilsson.Wave.Polarized X (c.Y s) ψ) (t : T) : Nilsson.Wave.Polarized X (c.Y t) ψ
+'Nilsson.Wave.Cone.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Axis.retract.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U] [AddCommGroup V]
+  [Module ℝ V] (Y : Nilsson.Wave.Axis V) (G : ℤ → Submodule ℝ U) (N : Module.End ℝ U) (f : U →ₗ[ℝ] V) (p : V →ₗ[ℝ] U)
+  (left : ∀ (x : U), p (f x) = x) (fin : ∀ (a : ℤ), ∀ x ∈ G a, f x ∈ Y.G a) (pin : ∀ (a : ℤ), ∀ y ∈ Y.G a, p y ∈ G a)
+  (fn : ∀ (x : U), f (N x) = Y.E (f x)) (pn : ∀ (y : V), p (Y.E y) = N (p y)) : Nilsson.Wave.Axis U
+'Nilsson.Wave.Axis.retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Detection.precompose.{u_1, u_2, u_3} {U : Type u_1} {V : Type u_2} {W : Type u_3} [AddCommGroup U]
+  [Module ℝ U] [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {X' : Nilsson.Wave.Axis W} {ψ' : Nilsson.Wave.Pairing W}
+  {Q : Nilsson.Wave.Panel X' ψ'} {null : V → Prop} {null' : W → Prop} (d : Nilsson.Wave.Detection Q null' U)
+  (f : V →ₗ[ℝ] W) (hi : Function.Injective ⇑f) (hg : ∀ (b : ℤ), ∀ x ∈ P.G b, f x ∈ Q.G b)
+  (hf : ∀ (x : V), null x → null' (f x)) : Nilsson.Wave.Detection P null U
+'Nilsson.Wave.Detection.precompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Detection.terminal.{u_2, u_4, u_5} {V : Type u_2} [AddCommGroup V] [Module ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {I : Type u_4} [Fintype I] {F : I → Type u_5}
+  [(i : I) → AddCommGroup (F i)] [(i : I) → Module ℝ (F i)] (r : (i : I) → Nilsson.Wave.Ray P (F i)) (c : I → ℝ)
+  (hs : Nilsson.Wave.Supported r c) (Y : Nilsson.Wave.Axis V) (hg : Y.G = P.G) (he : Y.E = P.L) :
+  Nilsson.Wave.Detection P (fun x => ∀ (i : I), (r i).R x = 0) V
+'Nilsson.Wave.Detection.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Splitting.at_zero.{u_1, u_2, u_3} {U : Type u_1} {V : Type u_2} {W : Type u_3} [AddCommGroup U]
+  [Module ℝ U] [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} {X' : Nilsson.Wave.Axis W} {ψ' : Nilsson.Wave.Pairing W}
+  {Q : Nilsson.Wave.Panel X' ψ'} [FiniteDimensional ℝ V] {j : Nilsson.Wave.Inclusion P Q} {Z : Nilsson.Wave.Axis U}
+  (sp : Nilsson.Wave.Splitting j Z) (hx : Nilsson.Wave.Compatible X ψ) (hs : Nilsson.Wave.Separates ψ)
+  (hp : P.PrimInjective) : Q.PrimInjective
+'Nilsson.Wave.Splitting.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Inclusion.restrict.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup V] [Module ℝ V] [AddCommGroup W]
+  [Module ℝ W] {X : Nilsson.Wave.Axis V} {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ}
+  {X' : Nilsson.Wave.Axis W} {ψ' : Nilsson.Wave.Pairing W} {Q : Nilsson.Wave.Panel X' ψ'}
+  (j : Nilsson.Wave.Inclusion P Q) (hr : Q.HR) : P.HR
+'Nilsson.Wave.Inclusion.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.panel_propagate.{u_1, u_2} {T : Type u_1} {W : Type u_2} [TopologicalSpace T] [PreconnectedSpace T]
+  [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] {X' : Nilsson.Wave.Axis W}
+  {ψ' : Nilsson.Wave.Pairing W} (Q : T → Nilsson.Wave.Panel X' ψ') (hx : Nilsson.Wave.Compatible X' ψ')
+  (hs : Nilsson.Wave.Separates ψ') (fixed : ∀ (t u : T), (Q t).G = (Q u).G) (cont : Continuous fun p => (Q p.1).L p.2)
+  (inj : ∀ (t : T), (Q t).PrimInjective) (s : T) (good : (Q s).HR) (t : T) : (Q t).HR
+'Nilsson.Wave.panel_propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.descend_subdivision.{u_1, u_2, u_3, u_4} {T : Type u_1} {W : Type u_2} [TopologicalSpace T]
+  [PreconnectedSpace T] [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] {X' : Nilsson.Wave.Axis W}
+  {ψ' : Nilsson.Wave.Pairing W} (Q : T → Nilsson.Wave.Panel X' ψ') {U : Type u_3} {V : Type u_4} [AddCommGroup U]
+  [Module ℝ U] [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] {X : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {P : Nilsson.Wave.Panel X ψ} (hx : Nilsson.Wave.Compatible X ψ)
+  (hs : Nilsson.Wave.Separates ψ) (hx' : Nilsson.Wave.Compatible X' ψ') (hs' : Nilsson.Wave.Separates ψ')
+  (fixed : ∀ (t u : T), (Q t).G = (Q u).G) (cont : Continuous fun p => (Q p.1).L p.2) (hp : P.PrimInjective) (z : T)
+  (j : Nilsson.Wave.Inclusion P (Q z)) (Z : Nilsson.Wave.Axis U) (sp : Nilsson.Wave.Splitting j Z)
+  (away : ∀ (t : T), t ≠ z → (Q t).PrimInjective) (s : T) (good : (Q s).HR) :
+  ∃ Y,
+    Y.G = P.G ∧
+      Y.E = P.L ∧
+        Nilsson.Wave.Compatible Y ψ ∧ Nilsson.Wave.Along X Y ∧ Nilsson.Wave.Along Y X ∧ Nilsson.Wave.Polarized X Y ψ
+'Nilsson.Wave.descend_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Coordinates.wave_iso.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U]
+  [AddCommGroup V] [Module ℝ V] {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N : Module.End ℝ U} {X : Nilsson.Wave.Axis V}
+  {G : ℤ → Submodule ℝ V} (c : Nilsson.Wave.Coordinates d H N X G) (stable : ∀ (b : ℤ), X.Stable (G b)) (p q : ℕ)
+  (hp : q ≤ p) : Set.BijOn ⇑(N ^ (p - q)) ↑(H p q) ↑(H q p)
+'Nilsson.Wave.Coordinates.wave_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Coordinates.cup_iso.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U] [AddCommGroup V]
+  [Module ℝ V] {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N L : Module.End ℝ U} {X Y : Nilsson.Wave.Axis V}
+  (c : Nilsson.Wave.Coordinates d H N X Y.G) (g : Nilsson.Wave.Along Y X) (cup : ∀ (x : U), c.f (L x) = Y.E (c.f x))
+  (p q : ℕ) (hp : p + q ≤ d) : Set.BijOn ⇑(L ^ (d - p - q)) ↑(H p q) ↑(H (d - q) (d - p))
+'Nilsson.Wave.Coordinates.cup_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Comparison.signed.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U] [AddCommGroup V]
+  [Module ℝ V] {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N L : Module.End ℝ U} {X Y : Nilsson.Wave.Axis V}
+  {τ : Nilsson.Wave.Pairing U} {ψ : Nilsson.Wave.Pairing V} (c : Nilsson.Wave.Comparison d H N L τ X Y ψ)
+  (a : Nilsson.Wave.Along X Y) (b : Nilsson.Wave.Along Y X) (p q : ℕ) (hp : q ≤ p) (hd : p + q ≤ d) (x : U)
+  (hx : x ∈ H p q) (y : U) (hy : y ∈ H p q) :
+  ((Nilsson.Wave.signedForm d p q τ N L) x) y = ((Nilsson.Wave.twist X Y ψ (p - q) (d - p - q)) (c.f x)) (c.f y)
+'Nilsson.Wave.Comparison.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Comparison.hr.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U] [AddCommGroup V]
+  [Module ℝ V] {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N L : Module.End ℝ U} {X Y : Nilsson.Wave.Axis V}
+  {τ : Nilsson.Wave.Pairing U} {ψ : Nilsson.Wave.Pairing V} (c : Nilsson.Wave.Comparison d H N L τ X Y ψ)
+  (a : Nilsson.Wave.Along X Y) (b : Nilsson.Wave.Along Y X) (pos : Nilsson.Wave.Polarized X Y ψ) (p q : ℕ) (hp : q ≤ p)
+  (hd : p + q ≤ d) : Nilsson.Wave.Positive (Nilsson.Wave.signedForm d p q τ N L) (Nilsson.Wave.primitiveAt d p q H N L)
+'Nilsson.Wave.Comparison.hr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Comparison.conclusions.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U]
+  [AddCommGroup V] [Module ℝ V] {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N L : Module.End ℝ U} {X Y : Nilsson.Wave.Axis V}
+  {τ : Nilsson.Wave.Pairing U} {ψ : Nilsson.Wave.Pairing V} (c : Nilsson.Wave.Comparison d H N L τ X Y ψ)
+  (a : Nilsson.Wave.Along X Y) (b : Nilsson.Wave.Along Y X) (pos : Nilsson.Wave.Polarized X Y ψ) :
+  Nilsson.Wave.Conclusions d H N L τ
+'Nilsson.Wave.Comparison.conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.kahler.{u_1, u_2} {U : Type u_1} {V : Type u_2} [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+  {d : ℕ} {H : ℕ → ℕ → Submodule ℝ U} {N L : Module.End ℝ U} {τ : Nilsson.Wave.Pairing U} {X Y : Nilsson.Wave.Axis V}
+  {ψ : Nilsson.Wave.Pairing V} {D : Module.End ℝ V} [FiniteDimensional ℝ V] (a : Nilsson.Wave.Along X Y)
+  (b : Nilsson.Wave.Along Y X) (hx : Nilsson.Wave.Compatible X ψ) (hy : Nilsson.Wave.Compatible Y ψ)
+  (hs : Nilsson.Wave.Separates ψ) (hp : Nilsson.Wave.Polarized X Y ψ) (dx : Nilsson.Wave.Step X D)
+  (dy : Nilsson.Wave.Step Y D) (sq : D * D = 0) (skew : ∀ (x y : V), (ψ (D x)) y = -(ψ x) (D y))
+  (c : Nilsson.Wave.StarComparison d H N L τ X Y ψ D) : Nilsson.Wave.Conclusions d H N L τ
+'Nilsson.Wave.kahler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.RationalCup.lift.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V] [IsScalarTower ℚ ℝ V]
+  {X Y : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} (h : Nilsson.Wave.RationalCup D Y) (n : ℕ) {x : V}
+  (hx : x ∈ D.G (-↑n)) : ∃ z ∈ D.G ↑n, (Y.E ^ n) z = x
+'Nilsson.Wave.RationalCup.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.RationalCup.strings.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V] [IsScalarTower ℚ ℝ V]
+  {X Y : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} (h : Nilsson.Wave.RationalCup D Y) (P : ℤ → V → Prop)
+  (zero : ∀ (k : ℤ), P k 0) (add : ∀ (k : ℤ) (x y : V), P k x → P k y → P k (x + y))
+  (base : ∀ (m i : ℕ), i ≤ m → ∀ x ∈ D.G ↑m, x ∈ Y.prim m → P (↑m - 2 * ↑i) ((Y.E ^ i) x)) {k : ℤ} {x : V}
+  (hx : x ∈ D.G k) : P k x
+'Nilsson.Wave.RationalCup.strings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.RationalCup.turn.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V] [IsScalarTower ℚ ℝ V]
+  {X Y : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} (h : Nilsson.Wave.RationalCup D Y)
+  (S : Nilsson.Wave.Rotation Y) {k : ℤ} {x : V} (hx : x ∈ D.G k) : S.w x ∈ D.G (-k)
+'Nilsson.Wave.RationalCup.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.RationalCup.detects.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X Y : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} [FiniteDimensional ℝ V]
+  [IsScalarTower ℚ ℝ V] (h : Nilsson.Wave.RationalCup D Y) (a : Nilsson.Wave.Along X Y) (b : Nilsson.Wave.Along Y X)
+  (hx : Nilsson.Wave.Compatible X ψ) (hy : Nilsson.Wave.Compatible Y ψ) (hs : Nilsson.Wave.Separates ψ)
+  (hp : Nilsson.Wave.Polarized X Y ψ) : Nilsson.Wave.Detects D ψ
+'Nilsson.Wave.RationalCup.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.Detects.trace_positive.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} [IsScalarTower ℚ ℝ V]
+  (h : Nilsson.Wave.Detects D ψ) (d p : ℕ) (τ : Nilsson.Wave.Pairing V)
+  (sign : ∀ x ∈ D.G (↑d - 2 * ↑p), ∀ y ∈ D.G (-(↑d - 2 * ↑p)), (ψ x) y = (-1) ^ p * (τ x) y) (x : V)
+  (hx : x ∈ D.closed (↑d - 2 * ↑p)) (ne : x ≠ 0) : ∃ y ∈ D.closed (-(↑d - 2 * ↑p)), 0 < (τ x) y
+'Nilsson.Wave.Detects.trace_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.DegreeOne.commutes.{u_1, u_2} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} {W : Type u_2} [AddCommGroup W]
+  [Module ℝ W] [Module ℚ W] {X' : Nilsson.Wave.Axis W} {D' : Nilsson.Wave.Diagonal X'} {ψ' : Nilsson.Wave.Pairing W}
+  (f : Nilsson.Wave.DegreeOne D D' ψ ψ') [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hx' : Nilsson.Wave.Compatible X' ψ') (hs : Nilsson.Wave.Separates ψ) (y : W) : X.E (f.push y) = f.push (X'.E y)
+'Nilsson.Wave.DegreeOne.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.DegreeOne.descend.{u_1, u_2} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} {W : Type u_2} [AddCommGroup W]
+  [Module ℝ W] [Module ℚ W] {X' : Nilsson.Wave.Axis W} {D' : Nilsson.Wave.Diagonal X'} {ψ' : Nilsson.Wave.Pairing W}
+  (f : Nilsson.Wave.DegreeOne D D' ψ ψ') [FiniteDimensional ℝ V] (hx : Nilsson.Wave.Compatible X ψ)
+  (hx' : Nilsson.Wave.Compatible X' ψ') (hs : Nilsson.Wave.Separates ψ) (hd : Nilsson.Wave.Detects D' ψ') :
+  Nilsson.Wave.Detects D ψ
+'Nilsson.Wave.DegreeOne.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.RationalTrace.perfect.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V}
+  (t : Nilsson.Wave.RationalTrace D ψ) (h : Nilsson.Wave.Detects D ψ) (k : ℤ) : Function.Bijective ⇑(t.B k)
+'Nilsson.Wave.RationalTrace.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.CycleModel.clear.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {A : ℤ → Type u_2} {C : ℤ → Type u_3}
+  [(k : ℤ) → AddCommGroup (A k)] (M : Nilsson.Wave.CycleModel D A C) (k : ℤ) {x : V} (hx : x ∈ D.closed k) :
+  ∃ n, n ≠ 0 ∧ ∃ z, M.value k z = n • x
+'Nilsson.Wave.CycleModel.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.CycleModel.numerical.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} {A : ℤ → Type u_2}
+  {C : ℤ → Type u_3} [(k : ℤ) → AddCommGroup (A k)] (M : Nilsson.Wave.CycleModel D A C) (h : Nilsson.Wave.Detects D ψ)
+  (k : ℤ) {x : V} (hx : x ∈ D.closed k) : (∀ (z : C (-k)), (ψ x) (M.value (-k) z) = 0) ↔ x = 0
+'Nilsson.Wave.CycleModel.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.CycleModel.integral.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] [Module ℚ V]
+  {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} {A : ℤ → Type u_2}
+  {C : ℤ → Type u_3} [(k : ℤ) → AddCommGroup (A k)] (M : Nilsson.Wave.CycleModel D A C) (h : Nilsson.Wave.Detects D ψ)
+  (k : ℤ) (a b : C k) :
+  (∀ (z : C (-k)), (ψ (M.value k a)) (M.value (-k) z) = (ψ (M.value k b)) (M.value (-k) z)) ↔
+    ∃ n, n ≠ 0 ∧ n • (M.cl k a - M.cl k b) = 0
+'Nilsson.Wave.CycleModel.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Wave.CycleModel.numerical_from_resolution.{u_1, u_2, u_3, u_4} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [Module ℚ V] {X : Nilsson.Wave.Axis V} {D : Nilsson.Wave.Diagonal X} {ψ : Nilsson.Wave.Pairing V} {A : ℤ → Type u_2}
+  {C : ℤ → Type u_3} [(k : ℤ) → AddCommGroup (A k)] (M : Nilsson.Wave.CycleModel D A C) {W : Type u_4} [AddCommGroup W]
+  [Module ℝ W] [Module ℚ W] [IsScalarTower ℚ ℝ W] [IsScalarTower ℚ ℝ V] [FiniteDimensional ℝ W] [FiniteDimensional ℝ V]
+  {X' Y' : Nilsson.Wave.Axis W} {D' : Nilsson.Wave.Diagonal X'} {ψ' : Nilsson.Wave.Pairing W}
+  (f : Nilsson.Wave.DegreeOne D D' ψ ψ') (hx : Nilsson.Wave.Compatible X ψ) (hs : Nilsson.Wave.Separates ψ)
+  (r : Nilsson.Wave.RationalCup D' Y') (a : Nilsson.Wave.Along X' Y') (b : Nilsson.Wave.Along Y' X')
+  (hx' : Nilsson.Wave.Compatible X' ψ') (hy' : Nilsson.Wave.Compatible Y' ψ') (hs' : Nilsson.Wave.Separates ψ')
+  (hp : Nilsson.Wave.Polarized X' Y' ψ') (rat : Nilsson.Wave.RationalValues D ψ) :
+  (∀ (k : ℤ), Function.Bijective ⇑(rat.trace.B k)) ∧
+    (∀ (k : ℤ), ∀ x ∈ D.closed k, (∀ (z : C (-k)), (ψ x) (M.value (-k) z) = 0) ↔ x = 0) ∧
+      ∀ (k : ℤ) (u v : C k),
+        (∀ (z : C (-k)), (ψ (M.value k u)) (M.value (-k) z) = (ψ (M.value k v)) (M.value (-k) z)) ↔
+          ∃ n, n ≠ 0 ∧ n • (M.cl k u - M.cl k v) = 0
+'Nilsson.Wave.CycleModel.numerical_from_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.ker_difference.{u_1, u_2} (k : Type u_1) (I : Type u_2) [Field k] :
+  (Nilsson.Inert.difference k I).ker = Nilsson.Inert.diagonal k I
+'Nilsson.Inert.ker_difference' depends on axioms: [propext, Quot.sound]
+Nilsson.Inert.anchor.{u_1, u_2} (k : Type u_1) (I : Type u_2) [Field k] : Nilsson.Inert.Gauge k I ≃ₗ[k] I → k
+'Nilsson.Inert.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.readout_apply.{u_1, u_2, u_3, u_4, u_5} (k : Type u_1) {I : Type u_2} [Field k] {ρ : Type u_3}
+  {σ : Type u_4} {W : Type u_5} [Fintype I] [DecidableEq I] [AddCommGroup W] [Module k W] (e : ρ × I ≃ σ)
+  (w : (ρ → k) ≃ₗ[k] W) (a : σ → k) (x : Option I → k) :
+  ((Nilsson.Inert.readout k e w) a) ((Nilsson.Inert.diagonal k I).mkQ x) =
+    w fun r => ∑ i, a (e (r, i)) * (x (some i) - x none)
+'Nilsson.Inert.readout_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.raw_fiber.{u_1, u_2, u_3, u_4, u_5, u_6} {k : Type u_1} {ι : Type u_2} {κ : Type u_3} {I : Type u_4}
+  {ρ : Type u_5} {W : Type u_6} [Field k] [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype I] [DecidableEq I]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  [Finite k] (h : Nilsson.Inert.SupportBound M D) (u : Nilsson.Inert.Gauge k I →ₗ[k] W) :
+  Nat.card { x // Nilsson.Inert.rawMap M b D e w x = u } = Nat.card k ^ (Fintype.card κ - (Fintype.card ι + D.card))
+'Nilsson.Inert.raw_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.raw_event.{u_1, u_2, u_3, u_4, u_5, u_6} {k : Type u_1} {ι : Type u_2} {κ : Type u_3} {I : Type u_4}
+  {ρ : Type u_5} {W : Type u_6} [Field k] [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype I] [DecidableEq I]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  [Finite k] [Finite W] (h : Nilsson.Inert.SupportBound M D) (P : (Nilsson.Inert.Gauge k I →ₗ[k] W) → Prop) :
+  Nat.card { x // P (Nilsson.Inert.rawMap M b D e w x) } =
+    Nat.card { u // P u } * Nat.card k ^ (Fintype.card κ - (Fintype.card ι + D.card))
+'Nilsson.Inert.raw_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.System.rigid_iff.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {I : Type u_2} {V : Type u_3} {B : Type u_4}
+  {W : Type u_5} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W] [Module k W]
+  (s : Nilsson.Inert.System k I V B W) : s.Rigid ↔ Set.InjOn ⇑s.T ↑s.p.ker
+'Nilsson.Inert.System.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.System.afterFixed.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {I : Type u_2} {V : Type u_3} {B : Type u_4}
+  {W : Type u_5} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W] [Module k W]
+  (s : Nilsson.Inert.System k I V B W) (u : Nilsson.Inert.Gauge k I →ₗ[k] W) :
+  ↥(s.stacked u).ker ≃ₗ[k] ↥(s.T + u ∘ₗ s.p).ker
+'Nilsson.Inert.System.afterFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.System.quotientKernel.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {I : Type u_2} {V : Type u_3}
+  {B : Type u_4} {W : Type u_5} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W]
+  [Module k W] (s : Nilsson.Inert.System k I V B W) (u : Nilsson.Inert.Gauge k I →ₗ[k] W) (h : s.Rigid) :
+  ↥(s.stacked u).ker ≃ₗ[k] ↥(Nilsson.induced s.p s.T u).ker
+'Nilsson.Inert.System.quotientKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.System.quotientKernel_apply.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {I : Type u_2} {V : Type u_3}
+  {B : Type u_4} {W : Type u_5} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W]
+  [Module k W] (s : Nilsson.Inert.System k I V B W) (u : Nilsson.Inert.Gauge k I →ₗ[k] W) (h : s.Rigid)
+  (x : ↥(s.stacked u).ker) : ↑((s.quotientKernel u h) x) = s.p.ker.mkQ ⟨↑x, ⋯⟩
+'Nilsson.Inert.System.quotientKernel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.System.rank_stacked.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {I : Type u_2} {V : Type u_3} {B : Type u_4}
+  {W : Type u_5} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W] [Module k W]
+  (s : Nilsson.Inert.System k I V B W) (u : Nilsson.Inert.Gauge k I →ₗ[k] W) [FiniteDimensional k V] :
+  Module.finrank k ↥(s.stacked u).range = Module.finrank k ↥s.fixed.range + Module.finrank k ↥(s.T + u ∘ₗ s.p).range
+'Nilsson.Inert.System.rank_stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.test_apply.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {k : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  {I : Type u_4} {ρ : Type u_5} {V : Type u_6} {B : Type u_7} {W : Type u_8} [Field k] [Fintype κ] [Fintype I]
+  [DecidableEq I] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B] [AddCommGroup W] [Module k W]
+  (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  (s : Nilsson.Inert.System k I V B W) (x : Nilsson.Inert.Solutions M b) (v : V) :
+  (Nilsson.Inert.test M b D e w s x) v =
+    (s.fixed v, s.terms v + w fun r => ∑ i, ↑x ↑(e (r, i)) * (s.inert v (some i) - s.inert v none))
+'Nilsson.Inert.test_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.quotient_event.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {k : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  {I : Type u_4} {ρ : Type u_5} {V : Type u_6} {B : Type u_7} {W : Type u_8} [Field k] [Fintype ι] [Fintype κ]
+  [DecidableEq κ] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  (s : Nilsson.Inert.System k I V B W) [Finite k] [Finite W] (h : Nilsson.Inert.SupportBound M D)
+  (P : (↥s.fixed.ker ⧸ s.p.ker →ₗ[k] W ⧸ Nilsson.forced s.p s.T) → Prop) :
+  Nat.card { x // P (Nilsson.induced s.p s.T (Nilsson.Inert.rawMap M b D e w x)) } =
+    Nat.card { f // P f } * Nat.card ↥(Nilsson.noise s.p s.T).ker *
+      Nat.card k ^ (Fintype.card κ - (Fintype.card ι + D.card))
+'Nilsson.Inert.quotient_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.maximal_exact.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {k : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  {I : Type u_4} {ρ : Type u_5} {V : Type u_6} {B : Type u_7} {W : Type u_8} [Field k] [Fintype ι] [Fintype κ]
+  [DecidableEq κ] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  (s : Nilsson.Inert.System k I V B W) [Finite k] [Finite W] [Finite V] (h : Nilsson.Inert.SupportBound M D)
+  (rigid : s.Rigid) :
+  have m := Module.finrank k (↥s.fixed.ker ⧸ s.p.ker);
+  have n := Module.finrank k (W ⧸ Nilsson.forced s.p s.T);
+  Nat.card { x // Nilsson.Inert.successful M b D e w s x } =
+    (∏ i, (Nat.card k ^ max m n - Nat.card k ^ ↑i)) * Nat.card k ^ (Fintype.card I * Module.finrank k W - m * n) *
+      Nat.card k ^ (Fintype.card κ - (Fintype.card ι + D.card))
+'Nilsson.Inert.maximal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.failure_bound.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {k : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  {I : Type u_4} {ρ : Type u_5} {V : Type u_6} {B : Type u_7} {W : Type u_8} [Field k] [Fintype ι] [Fintype κ]
+  [DecidableEq κ] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  (s : Nilsson.Inert.System k I V B W) [Finite k] [Finite W] [Finite V] (h : Nilsson.Inert.SupportBound M D)
+  (rigid : s.Rigid) :
+  Nat.card { x // Nilsson.Inert.failed M b D e w s x } *
+      Nat.card k ^ (Module.finrank k ↥s.fixed.ker).dist (Module.finrank k W) ≤
+    Nat.card (Nilsson.Inert.Solutions M b)
+'Nilsson.Inert.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.failure_probability.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8} {k : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  {I : Type u_4} {ρ : Type u_5} {V : Type u_6} {B : Type u_7} {W : Type u_8} [Field k] [Fintype ι] [Fintype κ]
+  [DecidableEq κ] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module k V] [AddCommGroup B] [Module k B]
+  [AddCommGroup W] [Module k W] (M : Matrix ι κ k) (b : ι → k) (D : Finset κ) (e : ρ × I ≃ ↥D) (w : (ρ → k) ≃ₗ[k] W)
+  (s : Nilsson.Inert.System k I V B W) [Finite k] [Finite W] [Finite V] (h : Nilsson.Inert.SupportBound M D)
+  (rigid : s.Rigid) :
+  ↑(Nat.card { x // Nilsson.Inert.failed M b D e w s x }) / ↑(Nat.card (Nilsson.Inert.Solutions M b)) ≤
+    1 / ↑(Nat.card k) ^ (Module.finrank k ↥s.fixed.ker).dist (Module.finrank k W)
+'Nilsson.Inert.failure_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.orthogonal.{u_1} {B : Type u_1} [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [Fintype B] [Fintype (Module.Dual Nilsson.Sampling.Binary.F B)] (x : B) :
+  ∑ l, Nilsson.Sampling.Binary.sign (l x) = if x = 0 then ↑(Fintype.card B) else 0
+'Nilsson.Sampling.Binary.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.parseval.{u_1} {B : Type u_1} [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B] [Fintype B]
+  [Fintype (Module.Dual Nilsson.Sampling.Binary.F B)] (w : B → ℝ) :
+  ∑ l, Nilsson.Sampling.Binary.bias w l ^ 2 = ↑(Fintype.card B) * ∑ x, w x ^ 2
+'Nilsson.Sampling.Binary.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.energy_formula.{u_1} {B : Type u_1} [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [Fintype B] [Fintype (Module.Dual Nilsson.Sampling.Binary.F B)] (w : B → ℝ) :
+  Nilsson.Sampling.Binary.energy w = ↑(Fintype.card B) * ∑ x, Nilsson.Sampling.Binary.center w x ^ 2
+'Nilsson.Sampling.Binary.energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.mass_square.{u_1} {B : Type u_1} [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [Fintype B] [Fintype (Module.Dual Nilsson.Sampling.Binary.F B)] (w : B → ℝ) (P : B → Prop) :
+  Nilsson.Sampling.mass (Nilsson.Sampling.Binary.center w) P ^ 2 ≤
+    ↑(Nat.card { x // P x }) / ↑(Fintype.card B) * Nilsson.Sampling.Binary.energy w
+'Nilsson.Sampling.Binary.mass_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.weighted_event.{u_1, u_2} {B : Type u_1} [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [Fintype B] [Fintype (Module.Dual Nilsson.Sampling.Binary.F B)] {Ω : Type u_2} [Fintype Ω] (f : Ω → B) (w : Ω → ℝ)
+  (pos : ∀ (x : Ω), 0 ≤ w x) (P : B → Prop) (d : ℕ) (hb : Nat.card { x // P x } * 2 ^ d ≤ Nat.card B) :
+  (Nilsson.Sampling.mass w fun x => P (f x)) ≤ (1 / 2) ^ d * ∑ x, w x + Nilsson.Sampling.Binary.cost f w d
+'Nilsson.Sampling.Binary.weighted_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Binary.deviation_contract.{u_2, u_3} {U : Type u_2} {V : Type u_3} [Fintype U] [Nonempty U] [Fintype V]
+  (f : U → V) (w : U → ℝ) (n : ℕ) (h : ∀ (v : V), Nat.card { u // f u = v } = n) :
+  Nilsson.Sampling.deviation (Nilsson.Sampling.Binary.push f w) ≤ Nilsson.Sampling.deviation w
+'Nilsson.Sampling.Binary.deviation_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Draw.by_spectrum.{u_1} {X : Type u_1} (C : Nilsson.Sampling.Draw X) (d : ℕ) (h : C.regular d) :
+  C.failed ≤ (1 / 2) ^ d * C.total + C.spectral d
+'Nilsson.Sampling.Draw.by_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Draw.by_variation.{u_1} {X : Type u_1} (C : Nilsson.Sampling.Draw X) (d : ℕ) (h : C.regular d) :
+  C.failed ≤ (1 / 2) ^ d * C.total + C.tv
+'Nilsson.Sampling.Draw.by_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Draw.estimate.{u_1} {X : Type u_1} (C : Nilsson.Sampling.Draw X) (d : ℕ) :
+  C.failed ≤ (1 / 2) ^ d * C.total + C.loss d
+'Nilsson.Sampling.Draw.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Mixture.bound.{u_1} {X : Type u_1} (M : Nilsson.Sampling.Mixture X) (d : ℕ) :
+  M.failure ≤ (1 / 2) ^ d + M.loss d
+'Nilsson.Sampling.Mixture.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Mixture.many.{u_1} {X : Type u_1} (M : Nilsson.Sampling.Mixture X) (d : ℕ) (s : Set X)
+  (transfer :
+    ∀ (i : Fin M.n) (x : (M.cell i).Ω),
+      0 < (M.cell i).weight x → ¬(M.cell i).bad ((M.cell i).perturb x) → (M.cell i).label x ∈ s) :
+  1 - ((1 / 2) ^ d + M.loss d) ≤ M.inside s
+'Nilsson.Sampling.Mixture.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Mixture.failure_tends_to_zero.{u_1} {X : Type u_1} (b : ℕ → Nilsson.Sampling.Mixture X) (d : ℕ → ℕ)
+  (hd : Filter.Tendsto d Filter.atTop Filter.atTop)
+  (hl : Filter.Tendsto (fun n => (b n).loss (d n)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => (b n).failure) Filter.atTop (nhds 0)
+'Nilsson.Sampling.Mixture.failure_tends_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Sampling.Mixture.infinitely_many.{u_1} {X : Type u_1} (b : ℕ → Nilsson.Sampling.Mixture X) (d : ℕ → ℕ)
+  (hd : Filter.Tendsto d Filter.atTop Filter.atTop)
+  (hl : Filter.Tendsto (fun n => (b n).loss (d n)) Filter.atTop (nhds 0))
+  (esc : ∀ (s : Set X), s.Finite → Filter.Tendsto (fun n => (b n).inside s) Filter.atTop (nhds 0)) (P : X → Prop)
+  (transfer :
+    ∀ (n : ℕ) (i : Fin (b n).n) (x : ((b n).cell i).Ω),
+      0 < ((b n).cell i).weight x → ¬((b n).cell i).bad (((b n).cell i).perturb x) → P (((b n).cell i).label x)) :
+  {x | P x}.Infinite
+'Nilsson.Sampling.Mixture.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.regular_iff.{u_1} {ι κ I ρ V B W Ω : Type} {X : Type u_1} [Fintype κ] [Fintype I] [DecidableEq I]
+  [AddCommGroup V] [Module Nilsson.Sampling.Binary.F V] [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [AddCommGroup W] [Module Nilsson.Sampling.Binary.F W] [Finite V] [Finite W] [Fintype Ω]
+  (M : Matrix ι κ Nilsson.Sampling.Binary.F) (b : ι → Nilsson.Sampling.Binary.F) (D : Finset κ) (e : ρ × I ≃ ↥D)
+  (w : (ρ → Nilsson.Sampling.Binary.F) ≃ₗ[Nilsson.Sampling.Binary.F] W)
+  (s : Nilsson.Inert.System Nilsson.Sampling.Binary.F I V B W) (a : Ω → Nilsson.Inert.Solutions M b) (mass : Ω → ℝ)
+  (pos : ∀ (x : Ω), 0 ≤ mass x) (label : Ω → X) (d : ℕ) :
+  (Nilsson.Inert.draw M b D e w s a mass pos label).regular d ↔
+    s.Rigid ∧
+      d ≤ (Module.finrank Nilsson.Sampling.Binary.F ↥s.fixed.ker).dist (Module.finrank Nilsson.Sampling.Binary.F W)
+'Nilsson.Inert.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.rank_test.{u_1} {ι κ I ρ V B W Ω : Type} {X : Type u_1} [Fintype κ] [Fintype I] [DecidableEq I]
+  [AddCommGroup V] [Module Nilsson.Sampling.Binary.F V] [AddCommGroup B] [Module Nilsson.Sampling.Binary.F B]
+  [AddCommGroup W] [Module Nilsson.Sampling.Binary.F W] [Finite V] [Finite W] [Fintype Ω]
+  (M : Matrix ι κ Nilsson.Sampling.Binary.F) (b : ι → Nilsson.Sampling.Binary.F) (D : Finset κ) (e : ρ × I ≃ ↥D)
+  (w : (ρ → Nilsson.Sampling.Binary.F) ≃ₗ[Nilsson.Sampling.Binary.F] W)
+  (s : Nilsson.Inert.System Nilsson.Sampling.Binary.F I V B W) (a : Ω → Nilsson.Inert.Solutions M b) (mass : Ω → ℝ)
+  (pos : ∀ (x : Ω), 0 ≤ mass x) (label : Ω → X) (x : Ω) :
+  ¬(Nilsson.Inert.draw M b D e w s a mass pos label).bad (Nilsson.Inert.rawMap M b D e w (a x)) ↔
+    Nilsson.Inert.successful M b D e w s (a x)
+'Nilsson.Inert.rank_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.raw_tv.{u_1} {ι κ I ρ V B W Ω : Type} {X : Type u_1} [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype I]
+  [DecidableEq I] [AddCommGroup V] [Module Nilsson.Sampling.Binary.F V] [AddCommGroup B]
+  [Module Nilsson.Sampling.Binary.F B] [AddCommGroup W] [Module Nilsson.Sampling.Binary.F W] [Finite V] [Finite W]
+  [Fintype Ω] (M : Matrix ι κ Nilsson.Sampling.Binary.F) (b : ι → Nilsson.Sampling.Binary.F) (D : Finset κ)
+  (e : ρ × I ≃ ↥D) (w : (ρ → Nilsson.Sampling.Binary.F) ≃ₗ[Nilsson.Sampling.Binary.F] W)
+  (s : Nilsson.Inert.System Nilsson.Sampling.Binary.F I V B W) (a : Ω → Nilsson.Inert.Solutions M b) (mass : Ω → ℝ)
+  (pos : ∀ (x : Ω), 0 ≤ mass x) (label : Ω → X) [Fintype (Nilsson.Inert.Solutions M b)]
+  (h : Nilsson.Inert.SupportBound M D) :
+  (Nilsson.Inert.draw M b D e w s a mass pos label).tv ≤
+    Nilsson.Sampling.deviation (Nilsson.Sampling.Binary.push a mass)
+'Nilsson.Inert.raw_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Inert.flat_loss.{u_1} {ι κ I ρ V B W Ω : Type} {X : Type u_1} [Fintype ι] [Fintype κ] [DecidableEq κ]
+  [Fintype I] [DecidableEq I] [AddCommGroup V] [Module Nilsson.Sampling.Binary.F V] [AddCommGroup B]
+  [Module Nilsson.Sampling.Binary.F B] [AddCommGroup W] [Module Nilsson.Sampling.Binary.F W] [Finite V] [Finite W]
+  [Fintype Ω] (M : Matrix ι κ Nilsson.Sampling.Binary.F) (b : ι → Nilsson.Sampling.Binary.F) (D : Finset κ)
+  (e : ρ × I ≃ ↥D) (w : (ρ → Nilsson.Sampling.Binary.F) ≃ₗ[Nilsson.Sampling.Binary.F] W)
+  (s : Nilsson.Inert.System Nilsson.Sampling.Binary.F I V B W) (a : Ω → Nilsson.Inert.Solutions M b) (mass : Ω → ℝ)
+  (pos : ∀ (x : Ω), 0 ≤ mass x) (label : Ω → X) (h : Nilsson.Inert.SupportBound M D) (c : ℝ)
+  (flat : Nilsson.Sampling.Binary.push a mass = fun x => c) (d : ℕ) (rigid : s.Rigid)
+  (gap :
+    d ≤ (Module.finrank Nilsson.Sampling.Binary.F ↥s.fixed.ker).dist (Module.finrank Nilsson.Sampling.Binary.F W)) :
+  (Nilsson.Inert.draw M b D e w s a mass pos label).loss d = 0
+'Nilsson.Inert.flat_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.projectionKernel.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4}
+  [Field k] [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) (U : A →ₗ[k] W) : ↥(Nilsson.kernelProjection p T U).ker ≃ₗ[k] ↥(Nilsson.Defect.common p T)
+'Nilsson.Defect.projectionKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.kernelSplit.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) (U : A →ₗ[k] W) : ↥(T + U ∘ₗ p).ker ≃ₗ[k] ↥(Nilsson.induced p T U).ker × ↥(Nilsson.Defect.common p T)
+'Nilsson.Defect.kernelSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.kernelSplit_fst.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4}
+  [Field k] [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) (U : A →ₗ[k] W) (x : ↥(T + U ∘ₗ p).ker) :
+  ((Nilsson.Defect.kernelSplit p T U) x).1 = (Nilsson.kernelProjection p T U) x
+'Nilsson.Defect.kernelSplit_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.forced_dim.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] :
+  Module.finrank k ↥(Nilsson.forced p T) + Module.finrank k ↥(Nilsson.Defect.common p T) = Module.finrank k ↥p.ker
+'Nilsson.Defect.forced_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.rank_formula.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) (U : A →ₗ[k] W) [FiniteDimensional k V] :
+  Module.finrank k ↥(T + U ∘ₗ p).range =
+    Module.finrank k ↥(Nilsson.induced p T U).range + Module.finrank k ↥(Nilsson.forced p T)
+'Nilsson.Defect.rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.capacity_eq.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] [FiniteDimensional k W] :
+  Nilsson.Defect.capacity p T =
+    min (Module.finrank k (V ⧸ p.ker)) (Module.finrank k (W ⧸ Nilsson.forced p T)) +
+      Module.finrank k ↥(Nilsson.forced p T)
+'Nilsson.Defect.capacity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.gap_eq.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] [FiniteDimensional k W] :
+  (Module.finrank k V - Module.finrank k ↥(Nilsson.Defect.common p T)).dist (Module.finrank k W) =
+    (Module.finrank k (V ⧸ p.ker)).dist (Module.finrank k (W ⧸ Nilsson.forced p T))
+'Nilsson.Defect.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.rank_le.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) (U : A →ₗ[k] W) [FiniteDimensional k V] [FiniteDimensional k W] :
+  Module.finrank k ↥(T + U ∘ₗ p).range ≤ Nilsson.Defect.capacity p T
+'Nilsson.Defect.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.full_iff.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] :
+  Nilsson.Defect.capacity p T = min (Module.finrank k V) (Module.finrank k W) ↔
+    Module.finrank k ↥(Nilsson.Defect.common p T) ≤ Module.finrank k V - Module.finrank k W
+'Nilsson.Defect.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.exists_rank.{u_1, u_2, u_4} {k : Type u_1} {V : Type u_2} {W : Type u_4} [Field k] [AddCommGroup V]
+  [Module k V] [AddCommGroup W] [Module k W] [FiniteDimensional k V] [FiniteDimensional k W] (r : ℕ)
+  (h : r ≤ min (Module.finrank k V) (Module.finrank k W)) : ∃ f, Module.finrank k ↥f.range = r
+'Nilsson.Defect.exists_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.attainable.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] [FiniteDimensional k W] (r : ℕ) :
+  (∃ u, Module.finrank k ↥(T + u ∘ₗ p).range = r) ↔
+    Module.finrank k ↥(Nilsson.forced p T) ≤ r ∧ r ≤ Nilsson.Defect.capacity p T
+'Nilsson.Defect.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.exists_full.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [FiniteDimensional k V] [FiniteDimensional k W] :
+  (∃ u, Module.finrank k ↥(T + u ∘ₗ p).range = min (Module.finrank k V) (Module.finrank k W)) ↔
+    Module.finrank k ↥(Nilsson.Defect.common p T) ≤ Module.finrank k V - Module.finrank k W
+'Nilsson.Defect.exists_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.rank_law.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [Finite V] (P : ℕ → Prop) :
+  Nat.card { u // P (Module.finrank k ↥(T + u ∘ₗ p).range) } =
+    Nat.card { f // P (Module.finrank k ↥f.range + Module.finrank k ↥(Nilsson.forced p T)) } *
+      Nat.card ↥(Nilsson.noise p T).ker
+'Nilsson.Defect.rank_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.maximal_exact.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [Finite V] [Finite W] [Finite k] [Finite A] :
+  have m := Module.finrank k (V ⧸ p.ker);
+  have n := Module.finrank k (W ⧸ Nilsson.forced p T);
+  Nat.card { u // Module.finrank k ↥(T + u ∘ₗ p).range = Nilsson.Defect.capacity p T } =
+    (∏ i, (Nat.card k ^ max m n - Nat.card k ^ ↑i)) * Nat.card k ^ (Module.finrank k A * Module.finrank k W - m * n)
+'Nilsson.Defect.maximal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.failure_bound.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4} [Field k]
+  [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [Finite V] [Finite W] [Finite k] :
+  Nat.card { u // Module.finrank k ↥(T + u ∘ₗ p).range < Nilsson.Defect.capacity p T } *
+      Nat.card k ^ (Module.finrank k V - Module.finrank k ↥(Nilsson.Defect.common p T)).dist (Module.finrank k W) ≤
+    Nat.card (A →ₗ[k] W)
+'Nilsson.Defect.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nilsson.Defect.failure_probability.{u_1, u_2, u_3, u_4} {k : Type u_1} {V : Type u_2} {A : Type u_3} {W : Type u_4}
+  [Field k] [AddCommGroup V] [Module k V] [AddCommGroup A] [Module k A] [AddCommGroup W] [Module k W] (p : V →ₗ[k] A)
+  (T : V →ₗ[k] W) [Finite V] [Finite W] [Finite k] [Finite A] :
+  ↑(Nat.card { u // Module.finrank k ↥(T + u ∘ₗ p).range < Nilsson.Defect.capacity p T }) / ↑(Nat.card (A →ₗ[k] W)) ≤
+    1 / ↑(Nat.card k) ^ (Module.finrank k V - Module.finrank k ↥(Nilsson.Defect.common p T)).dist (Module.finrank k W)
+'Nilsson.Defect.failure_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
