@@ -1,0 +1,1192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={The second moments of two-Selmer groups and of two-class groups of monogenized cubic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\meas}{\operatorname{meas}}
+\begin{document}
+\drafttitle{ARITHMETIC STATISTICS \quad / \quad SECOND MOMENTS}
+{The second moments of two-Selmer groups and of two-class groups of monogenized cubic fields}
+{For elliptic curves over $\Q$ ordered by naive height we obtain
+the lower bound $15$ for the second moment of the size of the
+two-Selmer group. Together with the upper bound of Bhargava,
+Shankar and Swaminathan this gives the exact limit predicted
+by Poonen and Rains. The key step changes a local condition
+at a prime of multiplicative reduction, turning a large
+square divisor of the discriminant into a condition of
+codimension two. We obtain a joint local law for pairs of
+Selmer elements and use it to prove the three predicted
+second moments $3,6,9$ for ordinary and narrow two-class
+groups of monogenized cubic fields. The ordinary values $3,6$
+were obtained by Bhargava, Shankar and Swaminathan in
+December 2026 in greater generality.}
+
+\paragraph{Scope.}
+We take the orbit bounds in \cite{BSS} as external theorems.
+We do not assume the additional tail estimates discussed
+in \cite{BSS,Cubic}. There is no analytic rank hypothesis
+or use of recent conjectural inputs on heights. The result
+concerns an average over all curves in the given ordering.
+It does not determine the full distribution of Selmer ranks.
+
+\paragraph{Related work and the difference in the sieve.}
+In \cite[\S\S8--9]{NMono} Bhargava, Shankar and Swaminathan
+give a closely related lower count, including a geometric sieve
+with a projective rank-one condition and the same two-stage
+mass calculation, for a problem about cubic fields. In particular
+their Lemma~8.4 uses recent estimates on fields and class groups
+to bound the number of remaining pairs for fixed invariants by
+a subpower. Such estimates would also be useful for the present
+problem. Instead our Lemma~\ref{change} and Proposition~\ref{tail}
+control the weighted exceptional set in aggregate, using
+the older orbit bound \cite[Theorem~6.1]{BSS}. This is why we
+supply an argument for the sieve here. We make no priority
+claim for consequences of the methods of \cite{NMono}.
+
+\begin{thm}
+Order the curves $E:y^2=x^3+Ax+B_0$ with integral coefficients and no
+simultaneous $p^4\mid A,\ p^6\mid B_0$ by $\max(4|A|^3,27B_0^2)$.
+The limiting average of $k(E)^2$, where $k(E)=|\Sel_2(E)|$, is $15$.
+\end{thm}
+
+This is the numerical prediction of
+\cite[Conjecture~1.1(c)]{PR} for $p=m=2$ in the usual naive
+height ordering of \cite{BS,BSS}. Use height cutoff $X^6$. The number of curves is
+$(V/\zeta(10)+o(1))X^5$, where $V$ is the area of the unit region.
+Write $\Delta=-16(4A^3+27B_0^2)$. The upper bound is
+\cite[Theorem 1.1]{BSS}. Since the first moment is $3$ \cite{BS},
+it suffices to show
+\begin{equation}\label{lower}
+ \liminf X^{-5}\sum_E(k(E)-1)(k(E)-2)\ \ge\ 8V/\zeta(10).
+\end{equation}
+The summand counts ordered independent pairs $x,y$. We first bound a
+weighted multiplicative tail using auxiliary pairs, which need not be
+Selmer pairs. This is the point where the local condition must be allowed
+to change.
+
+\section{Representations}
+We recall conventions from \cite[\S\S2--4]{BSS}. Choose a fixed
+positive integer $c_0$ supported at $2,3$ such that every everywhere
+soluble $2$-covering has an integral binary quartic model
+\[
+ f=aU^4+bU^3V+cU^2V^2+dUV^3+eV^4,
+ \quad I(f)=-3c_0^4 A,\quad J(f)=-27c_0^6 B_0 .
+\]
+Here $I,J$ have the classical normalization of \cite{BSS}. One may
+take $c_0=2$ by \cite[Theorem 4.1]{BSS}, also locally for each
+Kummer class. Indeed \cite[Theorem 3.4]{CFS} gives an integral
+generalized quartic of minimal level. Scale its invariants to those
+of the given integral equation by an integral factor, then complete
+the square, multiplying the right side by four to clear denominators.
+We use the ordinary determinant-twisted $\PGL_2$ action. The fiber with
+nonzero discriminant is a single geometric orbit with stabilizer $E[2]$.
+Its rational orbits correspond to classes in $H^1(\Q,E[2])$ with
+trivial degree-two theta obstruction, equivalently split conic.
+The roots are the corresponding $E[2]$-torsor. These assertions follow
+also by twisting the model with one root at infinity. Local solubility
+corresponds to the Kummer image. An integral representative at every
+finite place gives a global one by class number one of $\PGL_2$.
+
+Let $D$ be the four by four antidiagonal matrix of ones. For $a\ne0$
+and a fixed integer $\kappa$ supported at $2,3$ put
+\[
+ g(Z)=a^{-1}f(Z,\kappa a)
+ =Z^4+\kappa bZ^3+\kappa^2 acZ^2+\kappa^3 a^2dZ+\kappa^4 a^3e .
+\]
+Write $T=-D^{-1}B$ for a symmetric matrix $B$ and impose
+$\det(Z-T)=g(Z)$. The action on $T$ by conjugation is that of
+$G=\PSO_D\simeq\PGL_2\times\PGL_2$, i.e.\ proper similitudes up to
+scalars. Its distinguished base point is multiplication by
+$\theta=Z\bmod g$ in the split trace form
+$\tr(uv/g'(\theta))$ on $F=\Q[Z]/g$. Use the orientation of
+the ordered power basis when identifying this form with $D$.
+The Gram matrix has determinant one with ones on its
+antidiagonal and zeros above that antidiagonal. The stabilizer is even signs on
+the four roots modulo simultaneous sign, canonically $E[2]$ via the
+three partitions into pairs. Thus rational orbits are parametrized by
+the kernel of $H^1(\Q,E[2])\to H^1(\Q,G)$, and similarly locally.
+For such orbits, under the further projection to $F^\times/\Q^\times F^{\times2}$ the
+class is represented by $\alpha$ in the trace form
+$\tr(\alpha uv/g'(\theta))$. The kernel of the projection from
+$H^1(\Q,E[2])$ to $H^1(\Q,(\operatorname{Res}_{F/\Q}\mu_2)/\mu_2)$
+consists of $0,x$, by the sign-product exact sequence, in which the odd signs
+modulo simultaneous sign are the four roots. In particular
+$y\notin\{0,x\}$ implies non-distinguished in the sense of \cite{BSS}.
+Reversing the orientation translates $y$ by $x$. Indeed, an
+odd sign at a chosen root $i$ has coboundary the pair
+$\{i,\sigma i\}$ modulo complements, with cancellation if fixed.
+This is the root torsor cocycle, as in \cite[\S9.2]{NMono}.
+We use the same choice at all places. The choice is locally
+continuous and respects positive real scalings of $f$.
+
+If $x_v,y_v$ are both Kummer classes the local $G$-orbit exists by
+\cite[\S3.1]{BSS}. At finite places one can take $B$ integral and
+special at $a$, meaning $a^{i-1}\mid\bigwedge^i B$ for $i=2,3,4$,
+using \cite[proof of Theorem~3.2 and Theorem~4.2]{BSS} with a
+fixed sufficiently divisible $\kappa$. In particular use the
+construction through the end of \cite[\S3.2.3]{BSS}, which gives
+the arising pair needed in Theorem~4.2. An orientation change
+preserves the set of Kummer classes since $x_v$ is Kummer. At odd primes a split unimodular lattice is
+isometric to $D$. At $2$ there are only finitely many unimodular
+lattice types and a fixed additional power of two in $\kappa$ absorbs
+denominators of the changes of basis and their minors. Orientation can
+be chosen in either direction by an integral reflection of $D$.
+Increasing $\kappa$ multiplies $T$ by the same factor.
+
+We also need the case $y_p=0$ without assuming $x_p$ soluble, at a
+prime $p>3$. In the displayed trace form take the lattice with basis
+\[
+ a,\quad \theta,\quad \theta^2+\kappa b\theta,\quad
+ (\theta^3+\kappa b\theta^2+\kappa^2ac\theta)/a .
+\]
+The trace functional extracts the coefficient of $\theta^3$. Direct
+multiplication shows this lattice is integral unimodular and split.
+Multiplication by $\theta$ has all columns except the second divisible by
+$a$, giving specialness. Choose the orientation for class zero here,
+also when $x_p$ is outside the Kummer space. For pairs satisfying these local alternatives
+the global $G$-orbit exists by the Brauer local-global theorem for both
+$\PGL_2$ factors. The integral representatives patch by class number one,
+using the standard determinant realization on two by two matrices.
+The action of the product of the two integral $\PGL_2$ groups preserves
+integrality and specialness.
+
+\section{Forcing a strong representative}
+Fix $p>3$ with $p\nmid A$ and $h=\ord_p\Delta\ge2$.
+Call a quartic strong here if its reduction has two distinct double
+roots over the algebraic closure. Everywhere in the tail bound we
+assume $E(\Q)[2]=0$.
+\begin{lem}\label{change}
+There are at least $k(E)/2$ global classes $x$ admitting an integral
+quartic strong at $p$ with the indicated invariants and with $x_v$
+Kummer at all places $v\ne p$.
+\end{lem}
+\begin{proof}
+Since $I$ is a unit the only reductions with repeated roots are a
+unique double root with the other roots simple, or two double roots.
+If $h\ge3$, begin with any Selmer class. In the first case move
+the double root to zero and the other roots away from infinity, then
+translate to the unique $p$-adic critical point near zero. In
+$f(U,1)$ the linear term now vanishes, the quadratic term is a unit,
+and the constant term has valuation $h$ by the discriminant formula
+(or the simple discriminant zero obtained on varying the constant).
+The twisted translate $p^{-2}f(pU,V)$ is integral with reduction
+a unit times $U^2V^2$. Patch as above.
+
+Suppose $h=2$. In $W=H^1(\Q_p,E[2])$ write $L$ for the Kummer
+condition and $U_0$ for the unramified condition. The module $E[2]$
+is unramified by the Tate curve description, as the Tate parameter
+has even valuation and the splitting twist is unramified.
+Both subspaces are Lagrangian for the local Tate pairing, for the
+latter by unramified cup products and the dimension formula.
+$L_0=L\cap U_0$ has codimension one in $L$. Indeed the geometric component
+group is cyclic of order two and both components are rational.
+The reduction map onto components is surjective by Lang's theorem
+and smooth lifting. The identity component is $2$-divisible over the
+maximal unramified extension by Hensel's lemma, while the other
+component cannot be doubled into from either component.
+
+Use now the degree-two theta obstruction as quadratic refinement
+\cite{PR,KMR}. It vanishes on $L$, and the image $Z$ at $p$ of
+global classes satisfying ordinary Kummer conditions off $p$ is also
+a maximal totally singular subspace, by reciprocity and Poitou--Tate
+duality. In the hyperbolic plane $L_0^\perp/L_0$ the space
+$(Z\cap L_0^\perp+L_0)/L_0$ is a singular line by dimension.
+If it is $L/L_0$, take the ordinary condition. Otherwise take the
+preimage $L'$ of this other singular line. In either case restrict
+to global classes with image outside $L_0$ in the chosen condition.
+Their number equals the size of the global group with condition
+$L_0$, hence is at least $k(E)/2$. The theta obstruction vanishes
+everywhere, so each has a rational binary quartic. Moreover
+$L_0^\perp=L+U_0$, so at $p$ the covering is soluble over the
+maximal unramified field. Strong minimization \cite[Theorem 3.5(i)]{CFS} gives an
+integral level-zero quartic at $p$, with the prescribed invariants
+by unit scaling since the elliptic equation is minimal and $p>3$.
+The usual soluble models work at the other primes.
+If the reduction at $p$ had a unique double root, the curve would
+have a smooth residue point since its normalization is a smooth conic
+with at most two points above the node. Thus $x_p\in L$.
+The simple roots lift over the maximal unramified field, so the
+root torsor is unramified, giving $x_p\in L_0$, a contradiction.
+\end{proof}
+
+
+\section{Sieve on the rank-one lattices}
+Fix $0<\delta<10^{-4}$. We give the estimates for integer symmetric
+$4$ by $4$ matrices in ten coordinates. Take squarefree $q$ coprime
+to $6$, with $X^{1-\lambda}\ll q\ll X$, and $X\le R\ll X^{1+\lambda}$
+for $0\le\lambda<1/10$. Suppose
+\begin{equation}\label{latticecondition}
+ |B_{ij}|\ll R,\qquad \operatorname{rank}(B\bmod l)\le1
+                          \quad(l\mid q,\ l\text{ prime}).
+\end{equation}
+Constants implicit in size bounds can be arbitrary fixed constants.
+The following kinds of defects can be summed over all $p>X^\delta$.
+\begin{enumerate}
+\item $p\nmid q$ and modulo $p$ either $T$ is not cyclic or its
+characteristic polynomial has at most two distinct geometric roots.
+\item $p\mid q$ and $\tr T=0\bmod p$.
+\item For $p\parallel a$, $p\mid q$, the quartic $f$ obtained by
+inverting the monicization of $\det(Z-T)=a^{-1}f(Z,\kappa a)$ has zero discriminant
+modulo $p$. Here we fix $a$ and count only the matrices giving
+$p$-integral coefficients, which in fact all do by the rank condition.
+\end{enumerate}
+\begin{lem}\label{geo}
+The number with any one of these defects is
+$\ll_\delta X^{-\delta/2}R^{10}/q^6$.
+\end{lem}
+\begin{proof}
+Over an algebraically closed field of odd characteristic the first
+defect has codimension at least two. For a fixed characteristic
+polynomial there are finitely many orthogonal orbits, by Jordan form.
+Indeed if two self-adjoint operators are conjugate, the discrepancy
+between the two pairings is an invertible self-adjoint commuting
+operator. It has a polynomial square root by interpolation in the
+local Jordan algebras, giving an isometric conjugacy. Orbits have
+dimension at most six. For three distinct roots with one double root
+and a noncyclic operator the double eigenspace carries a positive
+dimensional orthogonal stabilizer. This proves the assertion, including
+the dimension bound modulo all odd primes.
+
+Write the rank locus as the union over projective lines
+$w\in\PP^3(\Z/q)$ of lattices
+\[
+ \Lambda_w=\{B\bmod q\in\langle ww^{\mathsf t}\rangle\}
+                   \ \subset\ \Z^{10},
+ \qquad [\Z^{10}:\Lambda_w]=q^9 .
+\]
+There are $q^{3+o(1)}$ lines. Each lattice contains at most
+$O(q(1+R/q)^{10})=O(R^{10}/q^9)$ matrices in the box. Take
+$\rho=1/40$. Except on $\ll q^{2+11\rho+o(1)}$ lines the shortest
+nonzero dual vector has length at least $q^{-1+\rho}$.
+Indeed a counterexample gives a nonzero integral quadratic polynomial
+$S$ on four coordinates of height at most $q^\rho$ vanishing on
+$w\bmod q$. For each of $O(q^{10\rho})$ choices there are at most
+$q^{2+o(1)}\gcd(q,\operatorname{content} S)$ solutions by the
+projective polynomial bound at each prime. Discard these exceptional
+lines. We may also discard lines isotropic for $D^{-1}$ at any
+$p\mid q,\ p>X^\delta$, costing a fraction
+$O(X^{-\delta+o(1)})$ of the total by the same root bound.
+
+By transference and basis reduction in fixed dimension each remaining
+lattice has a basis of lengths $h_i\ll q^{1-\rho}$ with
+$\prod h_i\asymp q^9$. Lattice coordinates in the box then lie
+in intervals of length $O(R/h_i)$ by Cramer's rule, each available
+side $\gg X^{\rho/2}$. The volume of this enclosing coordinate box is
+$O(R^{10}/q^9)$.
+
+For the first defect the substitution by the basis is invertible
+modulo $p\nmid q$ and has polynomially bounded coefficients. We recall
+the elementary uniform geometric sieve. Tile the enclosing box by
+cubes of side $\asymp X^{\rho/4}$, allowing enlargement by a bounded
+factor. Use two fixed coprime nonconstant integral polynomials vanishing
+on the defect locus before substitution, which exist by codimension.
+After substitution on each cube take a bounded unimodular change of
+coordinates so that both polynomials have nonzero constant leading
+coefficients as polynomials in the last variable, of their full total
+degrees. Such a direction exists among bounded integer vectors with
+first coordinate one by the polynomial grid bound on the leading forms.
+The resultant is nonzero and of polynomially bounded height, as are
+the leading coefficients. For the $O_\delta(1)$ primes in range
+dividing these constants, use a defining equation of the original
+defect nonzero modulo $p$ after substitution, giving a proportion
+$O(1/p+X^{-\rho/4})$ by the grid bound. Off the integral zero set of
+the resultant in nine variables (itself costing $O(X^{-\rho/4})$)
+only $O_\delta(1)$ primes can divide its value at a fixed tuple.
+Each leaves boundedly many residues for the last coordinate. This gives
+the same estimate summed over these primes.
+
+For $p\mid q$ the local coordinates describe a free scalar times
+$ww^{\mathsf t}$ plus $p$ times nine complementary symmetric
+directions. The trace is a nonzero polynomial modulo $p$ by
+nonisotropy. All degree $i$ characteristic coefficients are
+polynomially divisible by $p^{i-1}$ in these coordinates, by
+multilinearity. When $p\parallel a$ the resulting quartic
+discriminant is a nonzero polynomial modulo $p$. In a basis splitting
+off the nonisotropic line of $D^{-1}w$ one may take $T$ block
+diagonal, with a unit eigenvalue and $p$ times a self-adjoint ternary
+operator with three distinct eigenvalues. The resulting reduction of
+$f$ has a simple root at infinity and three distinct finite roots.
+The chosen lattice basis is a basis also over $\Z_p$ in this argument.
+The grid bound applies to each of $O_\delta(1)$ such primes.
+All savings survive summation over the $q^{3+o(1)}$ lines.
+\end{proof}
+
+\section{The weighted multiplicative tail}
+\begin{prop}\label{tail}
+For each fixed $c_1>0$, among the curves of height at most $X^6$
+with $|\Delta|\ge c_1 X^6$ and $E(\Q)[2]=0$, one has
+\[
+ \sum_{\substack{E:\ \exists\,p>X^\delta\\ p^2\mid\Delta,\ p\nmid A}}
+                    k(E)^2 \ll X^{5-\eta_0}
+\]
+for some $\eta_0>0$.
+\end{prop}
+\begin{proof}
+For bounded $k(E)$ the sum has a power saving by an elementary count.
+For $p\le X^2$ in range, fix $A$ and count the at most two residues
+of $B_0\bmod p^2$, costing $O(X^{5-\delta}+X^4)$ in total.
+For $p>X^2$ write $4A^3+27B_0^2=mp^2$ with $0<|m|\ll X^2$.
+For each nonzero $A,m$ the equation
+$(27B_0)^2-27mp^2=-108A^3$ has $O_\epsilon(X^\epsilon)$ possibilities. To see this,
+use divisors if $27m$ is square, and otherwise divisors of the
+principal ideal of $108A^3$ in the quadratic field with generators in
+the box, differing by units. The number of such units is $O(\log X)$
+uniformly since the two conjugate sizes are polynomially bounded and
+the real quadratic regulator is bounded below. This gives
+$O_\epsilon(X^{4+\epsilon})$.
+
+For each remaining $E$ choose one such prime and use
+Lemma~\ref{change}. Exclude $x=0$. Choose $y\in\Sel_2(E)$ locally
+zero there and independent of $x$. This gives $\gg k(E)^2$ pairs
+for $k(E)$ sufficiently large, since the local Kummer space has size
+at most four. The quartic is irreducible since a linear factor would give
+$x=0$ and a quadratic factor would give rational two-torsion.
+Thus $a\ne0$. At the real place reduced integral models have, on
+dyadic scales $1\ll t\ll X^{1/4}$, the bounds
+\[
+ |a|\ll X/t^4,\quad |b|\ll X/t^2,\quad |c|\ll X,\quad
+ |d|\ll Xt^2,\quad |e|\ll Xt^4.
+\]
+Indeed normalized invariants are in a compact nonsingular set with
+bounded representatives in each real orbit. Apply ordinary
+$\PGL_2$ reduction to the translating element, using upper triangular
+translations on the variables. Each chosen model then supplies
+$\gg t^2$ distinct integral translates of the same sizes and leading
+coefficient by $U\mapsto U+jV$, $|j|\le t^2$. They remain strong
+at the chosen prime. At fixed $a$, different resulting quartics and
+different $y$ give disjoint $G(\Z)$-orbits of special $B$, since the
+characteristic polynomial recovers $f$ and the rational orbit over that
+$f$ recovers $y$.
+
+By \cite[Theorem 6.1]{BSS} the number of such non-distinguished orbits
+for each $a,t$ is bounded by
+\begin{equation}\label{BSSbound}
+ \ll_\epsilon \nu(|a|)(|a| X)^{19/4+\epsilon}
+                                      (|a|t^2)^{1/2},
+\end{equation}
+where $\nu$ is multiplicative with
+$\nu(l)=l^{-6},\nu(l^2)=l^{-12},\nu(l^3)=l^{-17}$ and
+$\nu(l^j)=l^{-11j/2}$ for $j\ge4$.
+Indeed in their notation the two scales are $|a|X$ and
+$|a|t^2$, and the transformed monic coefficients are in a fixed
+box, so a fixed smooth majorant suffices. In detail the
+coefficients of degrees $1,2,3,4$ in the eigenvalues have
+sizes $O(X/t^2),O(|a|X),O(|a|^2Xt^2),O(|a|^3Xt^4)$.
+The requirements $Y'\ll (X')^{1/2}$ and
+$|a|\ll (X')^{1/4}(Y')^{1/2}$ for
+$X'=|a|X$, $Y'=|a|t^2$ both follow from $|a|t^4\ll X$.
+For $r(n)$ the largest
+powerful divisor, one has
+\[
+ \sum_{n\le L} n^{21/4}\nu(n)r(n)^{1/10}\ll L^{1/4}.
+\]
+Writing $n=rs$ with $s$ squarefree gives this by summing $s^{-3/4}$
+and observing convergence of $\sum_{r\ {\rm powerful}}r^{51/10}\nu(r)$.
+Divide \eqref{BSSbound} by $t^2$ and sum. There is a power saving
+if $t>X^\eta$, $|a|<X^{1-\eta}$ or $r(|a|)>X^\eta$, for any fixed
+$\eta>0$. Henceforth take $q$ the product of primes $l>3$ exactly
+dividing $a$ so $q\gg X^{1-2\eta}$.
+
+
+For clarity we include the cusp calculation in this range, adapting
+\cite[\S6.3]{BSS}. Every relevant $G(\R)$-orbit has a representative
+of size $O(X)$ since the eigenvalues have this bound. One can normalize the
+real eigenlines and take real and imaginary parts of normalized
+eigenvectors for complex pairs. On an arithmetic fundamental set the
+integrated number of lattice points in translates of a fixed enlarged
+box of this size bounds the number of orbits up to a constant. This
+follows by unfolding each orbit against a fixed compact identity
+neighborhood, since stabilizers have uniformly bounded order.
+Reduction in the two $\PGL_2$ factors gives $u\ge v\ge1$ with measure
+$\ll d^\times u\,d^\times v/(uv)$, and box bounds $|b_{ij}|\ll Xw_{ij}$
+for the entries of $B$, with
+\[
+ (w_{ij})=
+ \begin{pmatrix}
+ 1/(uv)&1/u&1/v&1\\
+ &v/u&1&v\\
+ &&u/v&u\\
+ &&&uv
+ \end{pmatrix}.
+\]
+These are the symmetric squares of the four diagonal weights of the
+determinant realization. The factors may be exchanged for this bound.
+
+Take $\delta'= \delta/1000$ and $\eta=\delta'/1000$.
+When $u>X^{\delta'}$ the binary minor
+$M=b_{12}^2-b_{11}b_{22}$ is nonzero. Indeed a radical vector $z$
+for the restriction to the first coordinate plane would have $Tz$
+in that same totally isotropic plane for $D$, forcing
+$\tr(\alpha z^2\theta^i/g'(\theta))=0$ for $i=0,1,2$.
+Thus $\alpha z^2$ is constant by interpolation, contradicting
+non-distinguishedness since $F$ is a field.
+As $q\mid M$ we have $u\ll X/\sqrt q$. If $b_{11}b_{22}=0$ then
+$q\mid b_{12}$, impossible since $|b_{12}|\ll X/u=o(q)$.
+For $q'=\gcd(b_{11},q)$ the first row is divisible by $q'$ and
+$q'\ll X/(uv)$. There are $O(X/(u q'))$ choices for $b_{12}$
+and $O(X^2/(u^2 q))$ for $M$. The two diagonal entries then have
+$O_\epsilon(X^\epsilon)$ possibilities. The other first row entries
+have $O(X^2/(v(q')^2))$ choices. Modulo $q/q'$ the first row
+determines the whole matrix. Modulo $q'$ there are at most $(q')^3$
+rank-at-most-one ternary blocks. The last five weights are at least
+one with product $u^3v$, so there are at most
+$O((q')^3 X^5u^3v/q^5)$ completions. Multiplying and summing over $q'$
+gives $O_\epsilon(X^{10+\epsilon}/q^6)$, and integration saves
+$X^{-\delta'}$.
+
+For $u\le X^{\delta'}$ apply Lemma~\ref{geo} with $R=X^{1+2\delta'}$.
+If the chosen $p$ divides $a$, it divides $q$ because
+$r(|a|)\le X^\eta$. The strong quartic then has $p\mid b$, since
+infinity must be a double root. Thus $\tr T=0\bmod p$. Otherwise
+$g$ has two distinct double roots modulo $p$. Both cases are covered.
+Summing the two bounds over $O(X)$ leading coefficients and
+$O(\log X)$ scales gives the asserted saving.
+\end{proof}
+
+\section{Adelic weights for a lower bound}
+Here we give details to separate the mass computation from the
+large-prime issue. Write $G_1=\PGL_2$, $G_2=G$. Use algebraic Haar
+measures at the real place and Haar measures giving maximal integral
+subgroups volume one at finite places. Let $\tau_{ip}$ denote the
+volume of that subgroup for the corresponding algebraic Haar measure,
+choosing the split product normalizations so that
+$\tau_{ip}=(1-p^{-2})^i$. For $\mathcal F_i$ a real arithmetic
+fundamental domain,
+\begin{equation}\label{tama}
+ \operatorname{vol}(\mathcal F_i)\prod_p \tau_{ip}=2^i
+\end{equation}
+by the Tamagawa number of $\PGL_2$ and class number one.
+The change of variables from $f$ to $(A,B_0)$ and orbital measure,
+and from $B$ to the four monic coefficients and orbital measure,
+has constant Jacobians $|J_1|_v, |J_2|_v$ for nonzero rational
+$J_1,J_2$, using algebraic measures, and a divisor equal to the
+local stabilizer order on each orbit. See \cite[\S5]{BSS}. Equivalently
+these follow by contracting coordinate volume with an invariant
+basis of orbit directions. The ratio to the wedge of invariant
+differentials is regular off the discriminant and invariant, so descends to the nonsingular invariant base.
+It is an invertible regular function there and homogeneous of degree
+zero, hence constant by irreducibility of the discriminant.
+Both stabilizer orders are $|E[2](\Q_v)|$.
+Write
+\[
+ \beta_v=|E(\Q_v)/2E(\Q_v)|/|E[2](\Q_v)|=|2|_v^{-1}.
+\]
+This follows by the Jacobian of doubling on the compact local group.
+
+Fix a large cutoff $P$. For $p\le P$ take the following local
+functions $w_{1p}(f)$ and $w_{2p}(B;f)$.
+\begin{itemize}
+\item In the first space impose integral primitive short coefficients
+$(A,B_0)$, integral $f$ and local solubility.
+\item In the second space impose integral $B$ over $g$ and a Kummer
+class $y_p$. There is no need to impose specialness here.
+\end{itemize}
+In each case divide the characteristic function by its integral over
+the entire local group acting on the given point. These integrals
+are positive on the desired orbits by the integral representations
+above and at least one by invariance under the compact subgroup.
+They are finite on the nonsingular locus. Indeed the orbit actions
+there are proper on compact sets. Indeed three distinct roots determine a
+projectivity, and for $T$ one normalizes the four orthogonal
+eigenvectors, with only finitely many signs. The same argument over
+splitting fields proves compactness locally uniformly away from the
+discriminant, using local continuous choices of roots. We may
+truncate the valuations of $a$ and $\Delta$ at the fixed primes,
+losing arbitrarily little by monotone convergence. On these compact
+sets the functions are locally constant, by local sections of the
+smooth orbit maps and compactness of the relevant translates.
+
+There are four additional finite tests. Require $E[2](\F_p)=0$
+at some good $p\le P$ with $p>3$, and require $x_p\ne0$, $y_p\ne0$,
+$x_p\ne y_p$ each at some such good prime (not necessarily the
+same prime, and the last three tests do not require trivial local
+two-torsion). They guarantee trivial rational stabilizers and global
+independence. Denote the product indicator by $\chi$.
+At the real place use compactly supported nonnegative versions of
+the same two weights on the soluble locus over the unit height
+region, normalized by orbital integrals. First truncate $(A,B_0)$
+to compact subsets of the interior away from the discriminant and
+choose a compact bump positive on representatives of all required
+orbits. Write $w_{1\infty}$ for this first normalized bump.
+Now fix compact subsets of the real fundamental domains.
+For $h_i$ in these compact sets the scaled first weights have
+the form $w_{1\infty}(h_1^{-1}f/X)$. Insert an additional smooth
+cutoff $0\le \xi_\varepsilon(a/X)\le1$ supported on
+$|a|\ge\varepsilon X$, increasing to one off zero as
+$\varepsilon\to0$. This cutoff concerns the \emph{original}
+leading coefficient, before the real translation.
+Over the resulting compact set of untransformed $f/X$ and monic
+polynomials choose the second normalized bump. Explicitly the
+real integrand is
+\[
+  w_{1\infty}(h_1^{-1}f/X)\,\xi_\varepsilon(a/X)\,
+     w_{2\infty}(h_2^{-1}B/X;f/X),
+\]
+where the second orbital integral is normalized for the original
+quartic. Compact subsets of the two fundamental domains can have
+volumes arbitrarily close to their full volumes.
+
+For $p>P$ impose instead
+\begin{equation}\label{simple}
+ p^2\nmid a,\quad p^2\nmid\Delta,\qquad
+ p\mid a\ \Longrightarrow\
+   \operatorname{rank}(B\bmod p)\le1,\quad p\nmid b\Delta ,
+\end{equation}
+with integral $B,f$. We show the orbital integrals of these
+unweighted restrictions are at most one, in the order $B$ first
+and then $f$. In particular both local classes are Kummer.
+
+For quartics of unit discriminant or valuation one, smooth residue
+points exist by the finite-field genus-one bound or the conic argument
+above. Any other integral representative would, by the Cartan
+decomposition, have after integral changes of basis the form
+$p^{-2j} f(p^j U,V)$ for $j>0$. This forces a double root modulo $p$
+and discriminant divisible by $p^2$. Thus the allowed translating
+set is included in one compact coset.
+
+For the second representation first take $p\nmid a$.
+The order $\Z_p[\theta]$ is maximal since the discriminant has
+valuation at most one. For $p\mid a$, $g$ has one unit root and
+a complementary cubic factor with roots divisible by $p$, since
+$T$ splits integrally by the two coprime residual factors and its
+rank is one modulo $p$. Dividing the cubic operator by $p$ gives
+an unramified maximal order on that block since the three rescaled
+roots are distinct modulo $p$ by $p\nmid b\Delta$. In both cases the
+admissible lattice is stable under the full integer ring $\mathcal O_F$
+of the local algebra. Any two such lattices related by a projective
+similitude are homothetic. To see this write them as $I,tI$ for fractional ideals,
+where $t^2$ times a scalar is a unit in every component by duality.
+There is an unramified factor, so the scalar has even valuation,
+giving homothety. Thus again translations are confined to one compact
+coset. To see the Kummer assertion, write the trace form as above.
+The ideal of $g'(\theta)$ is the different in the first case, and
+in the second case the different times $p^2$ on the cubic factor
+and a unit on the linear factor. Unimodularity therefore forces even
+valuations of $\alpha$ in all components. Over the maximal unramified
+extension $\alpha$ becomes a square, and either orientation can be
+obtained by changing sign at a simple unramified factor. The class
+is unramified, which equals Kummer here. For good reduction or type
+$I_1$ the component group is trivial and the dimensions agree.
+
+Integrate the weighted sum of integral pairs over the two compact
+fundamental sets, translating the real weights by the inverse of the
+integration variables. The result is a lower bound for the sum in
+\eqref{lower} before normalization. Explicitly for each fixed $f$
+and rational $y$-orbit, unfold first in $G_2$, enlarging the domain
+to the full fundamental domain. The product of finite orbital
+integrals equals the sum over integral arithmetic orbits of their
+finite weights, by the compact-coset decomposition and class number
+one. The rational stabilizer is trivial. The real orbital integral
+is at most one, so each $y$ costs at most one. For a fixed $x$, the rational $y$ classes being counted
+are always among the $k(E)-2$ allowed elements, independently of
+the chosen representative of $x$. After using this bound drop
+the caps on the valuations of $a$ at the fixed primes and
+all restrictions on the leading coefficient and direction
+at $p>P$ before unfolding for $f$. These restrictions can fail
+to be invariant under integral projectivities. The enlarged
+finite weights are invariant, and for $p>P$ we retain integrality,
+solubility, primitive coefficients and $\ord_p\Delta\le1$,
+of orbital integral at most one. The compact-coset argument
+therefore applies also to the first unfolding. This proves the claimed inequality.
+
+
+\section{Sifting the compact count}
+We explain how to evaluate the preceding lower bound. Keep $P$,
+all valuation truncations, and both compact archimedean domains fixed
+as $X$ tends to infinity. In the compact count $|a|\asymp X$ and
+$|B_{ij}|\ll X$. For each $a$ squarefree away from primes $\le P$
+put $q=\prod_{p>P,\ p\mid a}p\asymp X$. Keep the rank restriction
+at $q$. It ensures integral quartic coefficients at all primes
+above $P$, since each $i$-minor is divisible by $q^{i-1}$.
+
+\paragraph{Finite conditions and small primes.}
+For each such $a$, smooth weights in $B/X$ with bounded support and
+a fixed number of bounded derivatives have lattice count equal to
+their integral times $X^{10}q^{-6}$ with prescribed finite-prime
+densities at $p\le P$, up to $O(X^{-1/5}X^{10}/q^6)$.
+The same is true with an extra test at one prime $P<p\le X^\delta$
+of modulus $p^6$, with the local rank density replaced when $p\mid q$.
+Here and below the real translations range in fixed compact sets.
+For the proof use Poisson summation with modulus
+$m\ll_P q p^6$ (omit the last factor if absent). At $l\mid q$
+other than the extra prime the rank locus has $l^4$ points and the
+nontrivial Fourier coefficients are at most $l^{-1/2}$ times the
+constant one. Indeed $tzz^{\mathsf t}$ for $t\ne0$, $z\in\F_l^4$
+parametrizes every point $l-1$ times including zero, and diagonalization
+gives the quadratic Gauss sum bound. At the other primes bound
+absolutely by the rank density or by one as appropriate. For nonzero
+frequencies of length $\le X^{1/50}$ in the integer indexing of
+the Fourier series, the product of primes giving nontrivial rank
+frequencies is $\gg_P q/(pX^{1/50})$. Their combined relative cost
+is $O_P(X^{10/50}(q/(p X^{1/50}))^{-1/2})$. The larger frequencies
+are negligible by sufficiently rapid decay since $m/X\ll_P X^{6\delta}$.
+Compact continuous weights, including composition with $f=f(a,B)$,
+can equally be treated by upper and lower smooth approximation,
+using $|a|/X$ bounded away from zero.
+
+For $p\nmid q$ in this extra range the bad event $p^2\mid\Delta$
+has local density $O(p^{-2})$. Off the codimension-two locus of
+Lemma~\ref{geo} the discriminant hypersurface is smooth since the
+coefficient map is submersive at cyclic self-adjoint operators by
+independence of the trace derivatives $1,T,T^2,T^3$, and a polynomial
+with just one double root is a smooth discriminant point.
+For $p\mid q$ the conditional failure probability for $p\nmid b\Delta$
+is $O(1/p)$, by the line computation in Lemma~\ref{geo}. Indeed the
+zero matrix has relative proportion $p^{-4}$, isotropic lines cost
+$O(1/p)$, and each other line admits all local lifts with nonzero
+scalar. The conditions are determined modulo $p^6$.
+After summing over $a$, the second error also costs $O(p^{-2})$
+in the main volume, as $p\mid a$ has frequency $O(1/p)$.
+For precision about constants depending on $P$, one may first
+evaluate the tests up to a second fixed cutoff $P'>P$ exactly,
+then sum the errors above $P'$ with a constant allowed to depend
+on $P$ and its truncations. The weights and tests at primes above
+$P$ are bounded by one, so this constant is independent of $P'$.
+Let $P'$ tend to infinity after $X$.
+
+\paragraph{Large primes.}
+For $p>X^\delta$ all failures with $p\mid q$ and all failures
+with $p\nmid q$ of the first kind in Lemma~\ref{geo} are negligible
+by that lemma after summation over $a$. We are left with primes
+$p\nmid a$ at which $p^2\mid\Delta$, $T$ cyclic modulo $p$ and $f$
+having exactly one double root, the other roots simple. In particular
+$p\nmid A$. We must bound the number of surviving candidate pairs
+over one $E$ before imposing these last conditions.
+
+The set of these primes for each $E$ has bounded size depending only
+on $\delta$. At other places the classes are Kummer, as proved above.
+At the indicated primes relax both local conditions to full cohomology.
+Its order is at most $16$ by the local Euler characteristic formula,
+so there are $O_\delta(k(E)^2)$ possible ordered class pairs.
+For each $x$ the number of quartic representatives in the compact
+region is bounded independently of $X$. Indeed at one relaxed prime
+any integral translate is reached by the Cartan decomposition above
+with $2j\le \ord_p\Delta$. For given $j>0$ its direction is a point
+of $\PP^1(\Z/p^j)$ reducing to the unique double root. In an affine
+coordinate it must satisfy $f'(t,1)=0\bmod p^j$ by integrality of
+the linear term, giving at most one direction by Hensel's lemma.
+The bound on $j$ follows by factoring $p^{2j}$ from the discriminant
+with constant term divisible by $p^{2j}$ and linear term by $p^j$.
+Other large primes cost one local coset. Fixed primes cost a bounded
+number by compactness, and at infinity the normalized forms are in
+a compact nonsingular set with proper orbit action.
+
+For $B$ at a relaxed prime, $T$ cyclic modulo $p$ implies by
+Nakayama's lemma that the lattice is free of rank one over
+$\mathcal R=\Z_p[\theta]$. Any two allowed lattices are $I,tI$
+with $t\in F^\times$ and $t^2\mu\in\mathcal R^\times$ for some
+scalar $\mu$, by self-duality up to scale. Up to homothety we may
+choose $\mu$ from at most four scalar squareclasses. The group
+$\mathcal R^\times/\mathcal R^{\times2}$ has order at most $16$
+by reduction modulo the radical and Hensel lifting. Square roots
+in $F^\times$ have multiplicity at most $16$. Thus there are
+boundedly many lattices up to homothety, and therefore boundedly
+many compact cosets. The same compactness argument as for $f$ works
+elsewhere, since $|a|/X$ is bounded below. Products of local coset
+counts bound the number of arithmetic orbits, and a compact region
+meets each in boundedly many points by discreteness and properness.
+Consequently the weighted cost of the last failures is negligible by
+Proposition~\ref{tail}. Primitivity at $p>P$ is automatic outside
+the failures. In this argument, before removing them, every remaining
+failure at a large prime has $p\nmid A$, so the curves used in the
+proposition are primitive as well.
+
+\paragraph{Summing the leading coefficient.}
+For a fixed set of tests through $P'$ the Poisson main term followed
+by the one-dimensional Riemann sum in $a$ yields $X^5$ times the
+corresponding product integral. More explicitly take the measure
+\begin{equation}\label{weightedvol}
+ |a|_v^{-6}\, da\, dB
+\end{equation}
+at all places, with additive measures of integral volume one at
+finite places. Include the two local weights, $\chi$, and the local
+conditions in this integral. At $p>P'$ keep only $p^2\nmid a$ and
+rank at most one if $p\mid a$. The local integral there is exactly
+$1-p^{-2}$ since $p^6$ cancels the rank density $p^{-6}$. To check
+the formula, the factor $q^{-6}$ in the main term is
+$|a|^{-6}\prod_{p\le P}|a|_p^{-6}$ for integral $a$ squarefree
+outside $P$. The real power contributes $X^{-6}|a/X|^{-6}$, leaving
+$X^{10+1-6}$. At any $P<p\le P'$ dividing $a$ the additional
+$p^6$ in \eqref{weightedvol} precisely implements conditioning on
+the rank test. The squarefree sieve for the remaining leading
+coefficients follows by the elementary bound
+$\sum_{p>M}\lfloor C X/p^2\rfloor\ll X/M$ and the ordinary
+Riemann sum in fixed progressions. This proves the product formula
+first with $P'$ fixed, then with $P'\to\infty$ as justified above.
+The full local factors for $p>P$ are $1+O(p^{-2})$ by the local
+computations, so their product tends to one as $P\to\infty$.
+
+\paragraph{Mass.}
+At real and fixed finite places first substitute the four monic
+coefficients and then $b,c,d,e$ in \eqref{weightedvol}. The latter
+Jacobian is $|\kappa^{10}a^6|_v$, cancelling the factor in
+\eqref{weightedvol}. The $G_2$ orbital integral yields
+$|J_2|_v \beta_v$ with a further factor $\tau_{2p}$ at a finite
+place. The remaining measure is $df$, and the first orbit
+integration gives $|J_1|_v\beta_v$ and $\tau_{1p}$ likewise.
+We may let valuation truncations tend to infinity for fixed $P$
+by monotone convergence. Without $\chi$, the local integrals at
+$p\le P$ are thus
+\[
+ |J_1J_2\kappa^{10}|_p\, \tau_{1p}\tau_{2p}\beta_p^2(1-p^{-10}).
+\]
+The condition $\chi$ costs $o(1)$ as $P\to\infty$ in relative
+volume. In these local integrals the short coefficients have uniform
+primitive measure, and the two Kummer classes are independent uniform
+choices. At good primes a positive proportion of the short cubics are
+irreducible and a positive proportion split completely, uniformly
+for all large $p$ by counting triples of roots of sum zero and
+irreducibles by translation of the trace. Thus each required event
+has positive probability bounded below independently of $p$ and
+the local choices are independent.
+
+At infinity first integrate the second orbital factor over $B$.
+For the remaining $df$ integral let $\varepsilon\to0$ for fixed
+compact fundamental sets. Monotone convergence removes the extra
+cutoff since $a=0$ has zero additive measure. Real translations
+preserve the resulting orbital integrals. After enlarging the real
+compact regions, their total factor tends to
+\[
+ |J_1J_2\kappa^{10}|_\infty\,\beta_\infty^2
+       V\,\operatorname{vol}(\mathcal F_1)
+         \operatorname{vol}(\mathcal F_2).
+\]
+The product formula, $\prod_v\beta_v=1$, and \eqref{tama} now give
+\eqref{lower} and complete the proof.
+
+\section{A local law for pairs}
+
+Let $\mathcal E(X)$ denote all the curves in Theorem~1 of height at
+most $X^6$. At infinity take normalized area measure in the unit
+region for $(A/X^2,B_0/X^3)$. At a finite prime take Haar probability
+on the primitive short coefficients. These choices at different
+places are independent. Singular parameters have measure zero.
+Over a local parameter $E_v$ put
+\[
+  L_v=L_v(E_v)=E_v(\Q_v)/2E_v(\Q_v)
+                  \ \subset\ H^1(\Q_v,E_v[2])
+\]
+via Kummer, and sample $x_v,y_v$ independently and uniformly from
+this same $L_v$. At infinity transport the classes by the positive
+scaling isomorphism. Use the resulting probability measure $\mu$
+on coefficients and local classes. We use tests with boundary of
+measure zero, locally in the usual finite trivializations over
+nonsingular coefficients. These exist since the two-torsion, the
+halves of finitely many local points, and the Kummer conditions
+can be continued locally by smoothness and the implicit function
+theorem in fixed finite extensions.
+
+\begin{thm}\label{localpairs}
+For any such finite local test $\mathcal T$ the limit
+\[
+ \lim_{X\to\infty}
+ \frac{1}{\#\mathcal E(X)}
+ \sum_{E\in\mathcal E(X)}
+ \#\{(x,y)\in\Sel_2(E)^2:
+       x,y\text{ independent},\ (E,x,y)\in\mathcal T\}
+            =8\mu(\mathcal T)
+\]
+holds. For a single nonzero class with a test on $(E,x)$ only,
+the limit is $2\mu(\mathcal T)$. Both statements and the ordinary
+coefficient law extend to infinitely many local restrictions that
+away from a finite set are automatic at $p^2\nmid\Delta$.
+\end{thm}
+
+\begin{proof}
+For a finite test the lower bound follows by inserting the test
+at the corresponding places in Sections 5 and 6. The four
+auxiliary tests can use primes away from these places. For fixed
+local coefficients, each soluble local class has the same
+stabilizer size in the first integral. For each fixed first
+class the second integral also has the same stabilizer size on
+every soluble class. Thus the product of the masses gives the
+stated conditional independence, including at the real place.
+Approximation from within by compact continuity regions suffices.
+Applying this lower bound to the complement and using the total
+limit $8$ proves the equality.
+
+For single classes the same argument uses just the first
+orbital integral. To spell out the limiting step, use the same
+local weights through $P$ and require a nonzero localization at
+some good prime as well as a prime of good irreducible reduction,
+so the stabilizer over $\Q$ is trivial. On a compact part of the
+real quotient the integral quartics lie in a fixed box scaled
+by $X$. At primes $p>P$ we may require $p^2\nmid\Delta$.
+The discarded quartics have upper density tending to zero by
+the binary quartic uniformity estimate of \cite[Theorem~2.13]{BS}, applied to
+irreducible orbits. Indeed the two auxiliary prime tests exclude
+rational roots and rational two-torsion, hence reducible quartics.
+The real compact nonsingular ranges meet each integral orbit
+in boundedly many points by properness. Equivalently one may
+use the weighted first-moment theorem of \cite{BS} with local
+class restrictions at the finitely many places. The single
+integral has Tamagawa factor two. Its lower bound and the
+known total first moment give the claim.
+
+For infinite restrictions the lower-bound proof for pairs already
+counts only curves with $p^2\nmid\Delta$ for $p>P$. Consequently
+\[
+ \lim_{P\to\infty}\limsup_{X\to\infty}
+ \frac{1}{\#\mathcal E(X)}
+ \sum_{\substack{E\in\mathcal E(X)\\
+            \exists\,p>P:\ p^2\mid\Delta}}
+                (k(E)-1)(k(E)-2)=0 .
+\]
+For the coefficient measure the analogous statement follows from
+the elementary estimate at the start of Proposition~\ref{tail}
+together with summation of $O(p^{-2})$ for bounded primes.
+In the case $p\mid A,B_0$ one may count multiples directly,
+omitting the axes at negligible cost. Cauchy--Schwarz and
+Theorem~1 give the corresponding single-class assertion.
+Truncate the tests at $P$ and use these bounds.
+\end{proof}
+
+\begin{cor}\label{covariance}
+Condition the coefficient family by any of the preceding products
+of local sets of positive measure. Suppose $S_v,T_v\subseteq L_v$
+are local subgroups, with the same continuity convention and
+equal to $L_v$ away from a fixed set whenever $p^2\nmid\Delta$.
+Let $S,T$ denote the corresponding subgroups of $\Sel_2(E)$.
+Write $s_v=|S_v|/|L_v|$, $t_v=|T_v|/|L_v|$ and
+$h_v=|S_v\cap T_v|/|L_v|$. With expectations taken on the
+conditioned local coefficient spaces one has
+\begin{align*}
+ \lim\mathbf E|S| &=1+2\prod_v\mathbf E s_v ,\\
+ \lim\mathbf E(|S|\,|T|) &=
+ 1+2\left(\prod_v\mathbf E s_v+
+             \prod_v\mathbf E t_v+
+             \prod_v\mathbf E h_v\right)
+               +8\prod_v\mathbf E(s_v t_v).
+\end{align*}
+\end{cor}
+\begin{proof}
+Over $\F_2$ a dependent pair is $(0,0)$ or has the form
+$(x,0),(0,x),(x,x)$ with $x\ne0$. Use Theorem~\ref{localpairs}
+for those three cases and for the independent pairs.
+\end{proof}
+
+\paragraph{The distinction between two local averages.}
+For $T=S$ the final product is $\prod_v\mathbf E(s_v^2)$.
+This matters in reading the last formula in
+\cite[Theorem~2.1]{Cubic}. With the local masses as defined by
+equation (3) there, the displayed square of the mass would
+give $(\prod_v\mathbf E s_v)^2$, since $\prod_v\beta_v=1$.
+These agree for constant local fractions, including the
+applications in \cite[Theorem~1.2]{Cubic}.
+
+Here is a test where they differ. Require good reduction at five
+with two-division cubic either irreducible or completely split,
+and impose the strict condition $S_5=0$, keeping all other
+Kummer conditions. Among the short cubics modulo five there are
+eight of the first type and two of the second, by translation
+of the trace. The fractions are $1$ and $1/4$. Thus
+\[
+ \mathbf E s_5=17/20,\qquad
+ \mathbf E(s_5^2)=13/16,\qquad
+ \lim\mathbf E|S|^2=1+6(17/20)+8(13/16)=63/5.
+\]
+Using the square of the first local average would give
+$297/25$, strictly smaller. This also follows by treating
+the two factorization types as separate families, then
+combining their second moments with weights $4/5,1/5$.
+
+\paragraph{A check using only first moments.}
+The discrepancy in the general upper bound can also be detected
+independently of the second-moment arguments of this paper.
+At each of $5,7,11,13$ take a union of three short coefficient
+residue classes of good reduction, one irreducible cubic and
+two completely split cubics. There are $(p^2-1)/3$ and
+$(p-1)(p-2)/6$ choices respectively. Impose the strict condition
+at all four primes and ordinary Kummer conditions elsewhere.
+This is an acceptable sub-soluble structure. The first-moment
+formula of \cite[Theorem~2.1]{Cubic}, applied to each pattern
+separately, gives mean $1+2s$ for $z=|S|$, where $s=4^{-j}$
+if $j$ of the four cubics split. Equivalently one can use
+the single-class count above, which needs only \cite{BS}.
+
+Because $z$ is a power of two,
+$(z-1)(z-2)\ge0$ and $(z-2)(z-4)\ge0$.
+The first inequality gives lower limiting second moment at
+least $1+6s$. For $j=0$ the second gives at least $10$,
+an improvement of three. The four choices are independent
+under coefficient measure, with irreducible probability $1/3$
+at each prime. Thus $\mathbf E s=(1/3+(2/3)/4)^4=1/16$.
+Consequently
+\[
+  \liminf\mathbf E z^2\ \ge\
+   1+\frac6{16}+\frac3{81}
+     \ >\ 1+\frac6{16}+\frac8{16^2} .
+\]
+The rightmost expression is the upper bound obtained using
+the square of the mass in the last line of the cited theorem.
+This test uses no unproved tail estimate.
+
+\section{Ordinary and narrow class groups of monogenized cubics}
+
+A monogenized cubic field is a cubic field $F$ with a choice
+of $\theta$ generating its full ring of integers, up to translation
+by integers and a change of sign. Write
+\[
+  f(t)=t^3+a t^2+b t+c,\qquad
+  I=a^2-3b,\qquad J=-2a^3+9ab-27c,\qquad
+  H(f)=\max(|I|^3,J^2/4)
+\]
+for the polynomial of $\theta$, its two invariants and its
+height. These conventions are those of
+\cite{BHS,Cubic}. Each field is counted with its monogenization.
+
+\begin{thm}\label{classes}
+Order monogenized cubic fields with normal closure of group $S_3$
+by $H(f)$. Put $u=|\Cl(F)[2]|$ and $w=|\Cl^+(F)[2]|$.
+The limiting moments are
+\[
+\begin{array}{c|rrrrr}
+ & u & w & u^2 & uw & w^2\\ \hline
+ \text{totally real} & 3/2 & 5/2 & 3 & 5 & 9\\
+ \text{one real place} & 2 & 2 & 6 & 6 & 6 .
+\end{array}
+\]
+The same values hold with fixed local splitting conditions
+of positive density at finitely many primes.
+\end{thm}
+
+The first moments are due to Bhargava, Hanke and Shankar
+\cite{BHS}. Bhargava, Shankar and Swaminathan
+\cite[Theorem~1.2]{Cubic} give the three upper bounds
+for the pure second moments and identify the expected
+equalities subject to a tail estimate. More recently their
+\cite[Theorems~1 and 2]{NMono} gives $3,6$ for ordinary
+groups and treats general index and discriminant ordering.
+Their convention keeps opposite generators separate, which
+does not affect these moments. Their \cite{AllCub} also
+computes mixed and narrow moments over cubic fields counted
+once each, a different sampling rule. Here we give a derivation
+for the monogenized family directly from Theorem~\ref{localpairs}. We include the local
+argument, in particular at two.
+
+\begin{proof}
+Use first the translation convention alone, choosing $a=0,1,-1$.
+The reflection $f(t)\mapsto-f(-t)$ exchanges two translation
+classes for each monogenization. It has no fixed class for
+an irreducible cubic, since reflection of an odd set of roots
+has a fixed root at its rational center. It preserves height,
+signature and the underlying field. The splitting conditions
+are likewise invariant.
+
+\paragraph{Coefficient families.}
+The curve $E:y^2=f(t)$ has the short form
+$y^2=x^3-(I/3)x-J/27$. For $a=0$ this is integral and
+primitive. For $a=\pm1$ scale by $3$, giving
+$A=-27I,\ B_0=-27J$. At three these coefficients are
+primitive because $3\nmid I$. Whenever $a/3$ is integral
+locally, the unscaled short form is primitive by maximality.
+Indeed simultaneous divisibilities by $p^4,p^6$ would make
+$(\theta+a/3)/p^2$ integral, contrary to the power basis.
+Consequently the height of the primitive short equation is
+$4H(f)/27$ for $a=0$, and $3^{12}$ times this for $a=\pm1$.
+For fixed $a$ the map from $b,c$ to the two short coefficients
+is injective and affine with image a lattice specified at
+three. The two possible exponents in this height conversion
+pose no problem, as we take limits for each $a$ separately.
+
+Local maximality is a continuity test off the discriminant.
+For example one may use the index criterion modulo $p^2$.
+Outside two and three it is automatic for $p^2\nmid\Delta$.
+Thus these coefficient families and the specified splitting
+conditions are covered by Theorem~\ref{localpairs}.
+One can require group $S_3$ at no cost in the limiting
+measures, including for independent pairs. Indeed the
+presence of both an irreducible and a transposition type at
+good primes suffices. At unrestricted large primes both
+have probabilities bounded below, so the probability of
+missing either through a finite cutoff tends to zero.
+Translation classes with zero density after finite tests
+can be omitted by the same upper bounds.
+
+\paragraph{Unramified classes.}
+Write $M=E[2]$. In the permutation module on the three roots
+it is the kernel of the sum, with Weil pairing the dot product
+in additive notation. The constants split off because three
+is odd. Shapiro's lemma gives
+\[
+ H^1(\Q,M)=\ker\left(F^\times/F^{\times2}
+             \xrightarrow{N}\Q^\times/\Q^{\times2}\right)
+\]
+and similarly at each place. The same splitting over inertia
+identifies the unramified condition with unramified quadratic
+characters over each factor of the cubic algebra. A quadratic
+character over $F$ unramified at every finite prime already
+has trivial corestriction, since $\Q$ has no nontrivial
+quadratic extension unramified at all finite places. By
+class field theory, the sizes of the two spaces unramified
+at all finite places, respectively with and without requiring
+the zero real class, are $u$ and $w$. These are cardinalities
+of character groups, so no choice of isomorphism with the
+two-torsion subgroups is needed.
+
+At a finite prime $p$ let $U_p$ denote the unramified
+subspace of $H^1(\Q_p,M)$. We claim $U_p\subseteq L_p$.
+The Kummer map at a point $(t,y)$ away from the branch
+points is the class of $t-\theta$. This is the usual
+two-descent map, obtained from the functions with divisors
+$2[(\theta,0)]-2[O]$. Points in this open set suffice by
+continuity. For integral $t$ at most one prime of the
+cubic algebra can divide $t-\theta$, and its residue degree
+is one, since the quotient of $\Z_p[\theta]$ by $t-\theta$
+is $\Z_p/(f(t))$ and the order is maximal. The valuation
+there is even by the square norm. For nonintegral $t$ the
+valuation of $t$ is even since $2v_p(y)=3v_p(t)$, so again
+all valuations in the cubic algebra are even. The local
+pairing is the sum of the Hilbert pairings in these factors
+by the dot product and corestriction. An unramified quadratic
+character pairs trivially with every element of even
+valuation, including over a dyadic field. Hence
+$U_p\subseteq L_p^\perp=L_p$ by local duality. This gives
+another proof of the required inclusion in
+\cite[Proposition~3.4]{Cubic}.
+
+The procyclic Frobenius calculation on $M^{I_p}$ gives
+$|U_p|=|M^{G_p}|$. Thus the fraction of $L_p$ retained by
+$U_p$ is one at odd primes and $1/2$ at two. At infinity
+the zero class retains $1/2$ when $F$ is totally real
+and one otherwise. For $u$ the product of the fractions
+is therefore $1/4$ or $1/2$. As the fractions are constant,
+Corollary~\ref{covariance} gives first moments $3/2,2$ and
+second moments $3,6$, respectively.
+
+\paragraph{The real image.}
+If there is just one real place of $F$, the real cohomology
+of $M$ vanishes. For totally real $F$, it is a hyperbolic
+plane for the two-descent quadratic form. A global class
+unramified at all finite primes has singular image in that
+plane by the finite inclusions and reciprocity. The two
+singular lines are precisely the real Kummer images of
+$E$ and its twist by $-1$. Indeed the quadratic refinement
+is unchanged by twist \cite{KMR}. In increasing root order
+the bounded real interval for $y^2=f(t)$ gives the sign
+pattern $(+,-,-)$ and the reflected model gives $(-,-,+)$
+in the original order. Thus the image of the whole space,
+being linear, lies on one of the two lines.
+
+Let $v,v'$ be the sizes obtained by using these respective
+real Kummer conditions and $U_p$ at every finite prime.
+One is $u$ and the other is $w$, allowing equality.
+By reflection the same calculation with fraction product
+$1/2$ applies to both, giving first moment two and second
+moment six. Hence $w=v+v'-u$ and $w^2=v^2+(v')^2-u^2$
+give the narrow assertions. Finally $w/u$ is one or two,
+so that $3uw=2u^2+w^2$. This gives the mixed moment.
+\end{proof}
+
+\begin{cor}
+In the totally real family of Theorem~\ref{classes}, the
+lower and upper limiting proportions of $w=2u$ lie between
+$1/2$ and $3/4$.
+\end{cor}
+\begin{proof}
+For $D=\{w=2u\}$, the limiting means of $u\mathbf1_D$
+and $u^2\mathbf1_D$ are $1$ and $2$. Their counterparts
+on the complement are $1/2$ and $1$. Apply Cauchy--Schwarz
+on each of the two events.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BSS} M. Bhargava, A. Shankar and A. A. Swaminathan,
+The second moment of the size of the 2-Selmer group of elliptic curves,
+\href{https://arxiv.org/abs/2110.09063v1}{arXiv:2110.09063v1}.
+\bibitem{BS} M. Bhargava and A. Shankar, Binary quartic forms having
+bounded invariants, and the boundedness of the average rank of
+elliptic curves, Ann. of Math. 181 (2015), 191--242,
+\href{https://arxiv.org/abs/1006.1002}{arXiv:1006.1002}.
+\bibitem{CFS} J. E. Cremona, T. A. Fisher and M. Stoll,
+Minimisation and reduction of 2-, 3- and 4-coverings of elliptic curves,
+Algebra \& Number Theory 4 (2010), 763--820,
+\href{https://arxiv.org/abs/0908.1741}{arXiv:0908.1741}.
+\bibitem{PR} B. Poonen and E. Rains, Random maximal isotropic subspaces
+and Selmer groups, J. Amer. Math. Soc. 25 (2012), 245--269,
+\href{https://arxiv.org/abs/1009.0287}{arXiv:1009.0287}.
+\bibitem{KMR} Z. Klagsbrun, B. Mazur and K. Rubin,
+Disparity in Selmer ranks of quadratic twists of elliptic curves,
+Ann. of Math. 178 (2013), 287--320.
+\bibitem{BHS} M.~Bhargava, J.~Hanke and A.~Shankar,
+The mean number of $2$-torsion elements in the class groups of
+$n$-monogenized cubic fields,
+\href{https://arxiv.org/abs/2010.15744}{arXiv:2010.15744}.
+\bibitem{Cubic} M.~Bhargava, A.~Shankar and A.~A.~Swaminathan,
+The second moment of the size of the $2$-class group of
+monogenized cubic fields,
+\href{https://arxiv.org/abs/2506.05539v1}{arXiv:2506.05539v1}.
+\bibitem{AllCub} M.~Bhargava, A.~Shankar and A.~A.~Swaminathan,
+The second moment of 2-torsion in class groups of cubic fields,
+\href{https://hexagonmath.org/2612.07055v1}{Hexagon 2612.07055v1}.
+\bibitem{NMono} M.~Bhargava, A.~Shankar and A.~A.~Swaminathan,
+The second moment of $2$-torsion in class groups of $n$-monogenized
+cubic fields, \href{https://hexagonmath.org/2612.08564v1}{Hexagon 2612.08564v1}.
+\end{thebibliography}
+\end{document}
