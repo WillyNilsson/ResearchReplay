@@ -77,6 +77,38 @@ def cutoff_signs():
     print("Pairs of cancelling restriction paths:", tests)
 
 
+def root_interpolation():
+    """Evaluate an algebraic line projector in the cyclic shift quotient."""
+    # P = [1,t]^T [1-t^3,t^2]. Use exact rational complex roots.
+    k = 4
+    for a, b in [(Rational(1, 2), Rational(1, 4)), (Rational(1, 3), Rational(1, 5))]:
+        images = []
+        evaluations = []
+        for g in (a, b):
+            S = zeros(k)
+            for i in range(k - 1):
+                S[i+1, i] = 1
+            S[0, -1] = g**k
+            T = eye(k) - S**3
+            P = T.row_join(S**2).col_join((S*T).row_join(S**3))
+            assert P*P == P and P.rank() == k
+            V = Matrix(k, k, lambda r, l: (g*I**r)**l / 2)
+            D = Matrix.diag(*(g*I**r for r in range(k)))
+            assert V*S == D*V
+            assert V.H*V == Matrix.diag(*(g**(2*r) for r in range(k)))
+            images.append(P)
+            evaluations.append(Matrix.diag(V, V))
+        A, B = images
+        C, D = evaluations
+        T = B*A + (eye(2*k)-B)*(eye(2*k)-A)
+        assert T*A == B*T and T.det() != 0
+        L = D*T*C.inv()
+        assert (L*(C*A*C.inv()) - (D*B*D.inv())*L).expand() == zeros(2*k)
+    print("Cyclic interpolation for two pairs of four-node evaluations: passed")
+
+
+
 if __name__ == "__main__":
     metric_jet()
     cutoff_signs()
+    root_interpolation()
