@@ -1,0 +1,556 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Euler's product and failures of the Hasse principle}}
+\pagestyle{plain}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathcal G}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\begin{document}
+\drafttitle{DIOPHANTINE EQUATIONS \quad / \quad EULER E702, QUESTION I}
+{Euler's product and failures\\of the Hasse principle}
+{Euler asked which integers equal $(1+x^2)(1+y^2)$ with $x,y$ rational.
+Among integers up to $X$, about $cX/\sqrt{\log X}$ admit solutions over
+all completions of $\Q$. We find that all but at most
+$X/(\log X)^{2-\sqrt2-o(1)}$ of these are ruled out by a single quaternion
+algebra chosen for the integer. This exponent is sharp for the
+squareclass test. The first failure is $89$, and $194$ is the first
+failure surviving the test. We prove an
+analogous result for products of any two fixed positive quadratic
+polynomials in $\Z[T]$ and for families of unbounded genus. The proof uses
+a squareclass condition, quadratic reciprocity and an upper bound sieve.
+It is unconditional.}
+
+\section{Euler's question and the first exception}
+
+On the last two pages of a paper written in 1777 and published in
+1798, Euler \cite[\S34, pp.~92--93]{Euler} asks for all integers
+\begin{equation}\label{eq:Euler}
+                 N=(1+x^2)(1+y^2),\qquad x,y\in\Q.
+\end{equation}
+He explicitly allows zero. After examples with integer coordinates he asks
+for a method that gives all admissible values of $N$ up to any prescribed
+limit. His next question changes both plus signs to minus signs.
+We study the frequency of local and global solubility of
+\eqref{eq:Euler}. Throughout, \emph{locally soluble} means soluble over
+$\R$ and every $\Q_p$.
+
+Consider $N=89$. If \eqref{eq:Euler} holds, the positive squarefree
+representative of $[1+x^2]\in\Q^\times/\Q^{\times2}$ divides $89$.
+In fact, a negative valuation of $1+x^2$ is always even. An odd valuation
+at a prime not dividing $89$ would have to be cancelled by an opposite
+odd valuation of $1+y^2$. Thus the representative $d$ is $1$ or $89$.
+But
+\[
+  88=x^2+(1+x^2)y^2=x^2+d z^2,\qquad z\in\Q.
+\]
+Both possible $d$ are $1$ modulo $11$, and $-1$ is a nonsquare there.
+The right side therefore has even $11$-adic valuation, while the left
+side has valuation one. The local criterion below shows that $89$
+nevertheless passes every local test.
+
+\begin{thm}\label{thm:Euler}
+For $N>1$, equation \eqref{eq:Euler} is locally soluble precisely when
+\begin{enumerate}
+\item no prime congruent to $3$ modulo $4$ divides $N$ and $8\nmid N$,
+\item if $N$ is odd, the odd part of $N-1$ is $1$ modulo $4$, with the
+single change to $3$ modulo $4$ when $v_2(N-1)=3$.
+\end{enumerate}
+The least locally soluble $N>1$ without a rational solution is $89$.
+The number of locally soluble $1<N\le X$ is asymptotic to
+\begin{equation}\label{eq:eulerlocal}
+ \frac54\left(\frac18 \prod_{p\equiv3\bmod4}(1-p^{-2})\right)^{1/2}
+ \frac{X}{\sqrt{\log X}} .
+\end{equation}
+The number with a rational solution is
+$\ll X(\log X)^{-2+\sqrt 2+o(1)}$.
+\end{thm}
+
+For instance, Euler's examples with integral coordinates miss $53$,
+which has the representation $x=12/5$, $y=34/13$.
+The value $N=1$ comes from $x=y=0$ and there are no smaller values.
+The projective curve for $N>1$ has no rational points at infinity.
+
+\subsection{The larger family}
+Let $F,G\in\Z[T]$ be fixed nonconstant squarefree polynomials of the form
+\begin{equation}\label{eq:poly}
+ F(X)=f_0(1+a U(X)^2),\qquad G(Y)=g_0(1+b V(Y)^2),
+\end{equation}
+where $f_0,g_0\in\Q_{>0}$, $a,b$ are positive squarefree integers,
+and $U,V\in\Q[T]$. Here squarefree means no repeated geometric root.
+Every pair of quadratic polynomials with positive leading coefficients
+and negative discriminants has this form by completing the square.
+Write $u/v=1/(f_0g_0)$ in lowest terms with $u,v>0$. Consider
+the curve $C_N$ in $\PP^1\times\PP^1$ given in affine coordinates by
+\begin{equation}\label{eq:general}
+ F(x)G(y)=N,\qquad
+ (1+a U(x)^2)(1+b V(y)^2)=uN/v .
+\end{equation}
+In all counts $1\le N\le X$ is an integer. Omit the finitely many
+singular fibres and $uN=v$. A rational point is necessarily affine.
+At any completion, existence of a point on a smooth fibre is equivalent
+to existence of an affine point by local smoothness and finiteness of
+the boundary.
+
+For all sufficiently large primes, let $A,B$ be the sets of primes
+where $F,G$, respectively, have a root modulo the prime. Let
+$\alpha,\beta,\gamma$ be the densities of $A,B,A\cap B$ and set
+\[
+ \rho=\alpha+\beta-\gamma,\qquad
+ \eta(\gamma)=\begin{cases}
+ 1/2-\gamma&\gamma\le 1/4,\\
+ (1-\sqrt{\gamma})^2&\gamma\ge 1/4 .
+ \end{cases}
+\]
+The densities are the corresponding proportions of elements with a fixed
+point in the actions of the joint Galois group. The identity belongs
+to both fixed-point sets. Complex conjugation belongs to neither, and
+$A$ lies in the splitting set of $\Q(\sqrt{-a})$, with the analogous
+statement for $B$. In particular
+$0<\gamma\le 1/2$ and $0<\rho<1$.
+
+\begin{thm}\label{thm:main}
+For every such fixed pair there is a constant $c(F,G)>0$ with
+\[
+ \#\{N\le X:C_N\text{ is locally soluble}\}
+     \sim c(F,G) X(\log X)^{\rho-1}.
+\]
+Apart from $\ll X(\log X)^{\rho-1-\eta(\gamma)+o(1)}$ exceptions,
+each locally soluble $C_N$ admits a single quaternion algebra of the form
+\begin{equation}\label{eq:class}
+                 (1+aU(x)^2,c_N)\in\Br C_N,\qquad c_N\in\Q^\times ,
+\end{equation}
+which obstructs every adelic point. For the conclusion that $C_N$ has no
+point over any odd-degree extension of $\Q$, an exceptional set of size
+$\ll X(\log X)^{\rho-1-\eta(\gamma_*)+o(1)}$ suffices. Here $\gamma_*$
+is the density of primes in $A\cup B$ at which \emph{both} polynomials
+have an irreducible factor of odd degree.
+These conclusions hold also in each fixed arithmetic progression
+containing a locally soluble smooth parameter under consideration,
+with a possibly different positive leading constant.
+\end{thm}
+
+We have $\gamma\le\gamma_*\le1/2$. Indeed an odd-degree factor of
+$F$ gives a square root of $-a$ in an odd-degree residue extension and
+thus also in the base field. When the splitting fields have degree a
+power of two, $\gamma_*=\gamma$. For quadratic $F,G$ with the same splitting field,
+$(\rho,\gamma)=(1/2,1/2)$. With different fields,
+$(\rho,\gamma)=(3/4,1/4)$, so the local count has order
+$X/(\log X)^{1/4}$ and the exceptions are
+$\ll X/(\log X)^{1/2-o(1)}$. In the quadratic case the locally soluble
+curves without a rational point have period and index exactly two.
+Indeed they have genus one and a rational divisor of degree two from
+a projection. Period one would give a rational point, as would index one.
+
+The family $F(X)=1+X^{2m}$, $G(Y)=1+Y^{2n}$, for fixed $m,n\ge1$,
+has genus $(2m-1)(2n-1)$. Here $A$ consists, away from finitely many
+primes, of $p\equiv1\bmod 2^{2+v_2(m)}$, and similarly for $B$.
+This follows from cyclicity of $\F_p^\times$. For example, when
+$m=n=2$ the local count has order $X/(\log X)^{3/4}$ and the exceptions
+are $\ll X/(\log X)^{1-o(1)}$.
+
+\subsection{Relation to other work}
+Eliminating $y$ in \eqref{eq:Euler} gives
+\[
+       ((1+x^2)y)^2=-x^4+(N-2)x^2+N-1 .
+\]
+Bhargava and Ho \cite[Theorem~1.6]{BH} proved that $100\%$ of everywhere
+locally soluble even quartics $w^2=A_4 x^4+B_2 x^2+C_0$ ordered by
+$\max\{|B_2|^2,|A_4 C_0|\}$ have no rational point.
+A density statement in those parameters does not control the fixed
+line $(-1,N-2,N-1)$. Ishitsuka and Kanamura \cite{IK} illustrate how
+different the answer can be on subfamilies. For general binary quartics
+see Bhargava \cite{Bha}. For results on twists see Bartel and Morgan
+\cite{BM}, and for constructed families where every member violates
+the Hasse principle see Huang and Liang \cite{HL}.
+The Jacobian in Euler's problem varies even up to geometric isomorphism.
+Indeed the curve maps with degree two to the elliptic curve
+$w^2=t(t-1)(t+N-1)$ by $t=-x^2$, $w=x(1+x^2)y$, whose $j$-invariant is
+nonconstant. A fixed elliptic curve has only finitely many degree-two
+isogeny quotients up to isomorphism.
+
+Hua's historical survey \cite[Problem~18]{Hua} discusses the principal
+question of E702 concerning simultaneous squares. We study Euler's
+separately labelled \emph{Quaestio I} at the end. Our estimates concern
+the distribution of parameters. The sieve need not decide whether a
+particular survivor has a rational point. Theorem~\ref{thm:matching}
+proves the exact logarithmic exponent for passing a first descent in
+every quadratic family considered here. Proposition~\ref{prop:194}
+gives an elementary example where that descent is insufficient.
+
+\section{The local population}\label{sec:local}
+\subsection{Good primes}
+Let $m=\deg F$, $n=\deg G$. At infinity the closure of $FG=N$ has
+points $(\infty,y_0)$ and $(x_0,\infty)$ where $G(y_0)=0$ and
+$F(x_0)=0$. These are smooth by squarefreeness. The two infinite
+coordinates never occur together. For $N\ne0$, singularities in the
+affine part require $F'(x)=G'(y)=0$, giving just finitely many exceptional
+parameters. The genus of a smooth fibre is $(m-1)(n-1)$ by adjunction.
+
+Take a finite set $P$ of primes including all divisors of $2abuv$, of
+the progression modulus, and the primes of bad reduction of the data
+in \eqref{eq:poly}. Enlarge it to include the ramified primes of the
+joint splitting field and all sufficiently small primes as specified
+below. Write $A,B$ only for the good primes, outside $P$.
+For any $p\notin P$,
+\begin{equation}\label{eq:good}
+ C_N(\Q_p)\ne\varnothing
+       \quad\Longleftrightarrow\quad p\nmid N
+                       \text{ or }p\in A\cup B .
+\end{equation}
+Indeed, for $p\mid N$ a positive valuation of one of the factors
+requires an integral argument reducing to a root. Conversely, a
+simple root of $F$ lifts to solve $F(x)=N/G(y)$ with $G(y)$ a unit,
+and likewise with the variables exchanged.
+
+For $p\nmid N$ the reduced fibre is geometrically integral, even if
+singular. Over $\overline{\F}_p(x)$ the equation
+\[
+       Z^n F(x)G(1/Z)-\overline{N} Z^n=0
+\]
+is Eisenstein at any simple zero of $F$. It has no vertical component,
+and there is no component on the boundary. The normalization has genus
+at most $(m-1)(n-1)$, so the Hasse--Weil lower bound is
+$p+1-2(m-1)(n-1)\sqrt p$. The number of points over the boundary
+and singularities is bounded in terms of the two degrees alone.
+For instance there are $m+n$ boundary points, at most $(m-1)(n-1)$
+singularities and at most $m+n$ branches above each singularity.
+For all sufficiently large $p$ there is therefore a smooth affine point
+which lifts. The same irreducibility argument works in characteristic
+zero.
+
+\subsection{A constant for each pair and progression}
+Let $S$ be the multiplicative semigroup generated by $A\cup B$, including
+$1$. The prime sets in this proof are unions of Frobenius conjugacy
+classes outside $P$. The usual mean-value theorem for Frobenian
+multiplicative functions gives
+\begin{equation}\label{eq:semi}
+ S(T):=\#\{s\in S:s\le T\}\sim c_S T(\log T)^{\rho-1},\qquad
+ c_S=\frac1{\Gamma(\rho)}\lim_{\sigma\downarrow1}
+ (\sigma-1)^\rho\prod_{p\in A\cup B}(1-p^{-\sigma})^{-1}>0.
+\end{equation}
+We use the Selberg--Delange normalization, including $1/\Gamma(\rho)$.
+Specifically apply \cite[Theorem~1.2 and (1.10)]{SD}, using
+\cite[Lemma~2.4]{LM} for prime sums. The functions below have modulus
+at most one, so the absolute prime-power conditions hold for any fixed
+$1/2<\sigma<1$, and the Chebotarev errors give arbitrary logarithmic
+saving. For a mean-zero prime function one may add and subtract the
+constant one in the prime sums. For every fixed modulus supported on $P$, members of
+$S$ are equidistributed in the subgroup of the units generated by
+$A\cup B$. Indeed twist the indicator of $S$ by each Dirichlet character
+of that modulus. The mean over the primes has real part strictly smaller
+than $\rho$ unless the character is one on the generators. This follows
+by Chebotarev in the compositum with the cyclotomic field. The same
+mean-value theorem gives $o(S(T))$ for each such nontrivial restriction.
+Character orthogonality proves the assertion.
+
+Let $H$ be the closure of the subgroup generated by these primes in
+$\prod_{p\in P}\Z_p^\times$, with Haar probability $\nu$. For each positive
+integer $h$ supported on $P$, let $B_h\subset H$ consist of the units
+$w$ for which $hw$ belongs to the prescribed progression and
+$F(x)G(y)=hw_p$ has a projective point over $\Q_p$ for every $p\in P$.
+The progression condition on $hw$ means the required residues at each
+prime power of the modulus. Without a progression that condition is
+vacuous. The boundary of $B_h$ has measure zero. Indeed local solubility
+is closed by compactness of the product of projective lines and is open
+at every smooth soluble parameter by the implicit function theorem.
+The exceptional parameter values form a finite set at each place, and
+each projection of $H$ is infinite, since even the powers of one of
+the generating primes are distinct. Hence equidistribution applies to
+$B_h$ by approximation with finite unions of congruence classes.
+
+By \eqref{eq:good}, write $N=hs$ with $s\in S$. The real condition
+holds for all large $N$ since the continuous product takes every value
+above its minimum. Thus the leading constant for the count is
+\begin{equation}\label{eq:c}
+                    c_S\sum_h \frac{\nu(B_h)}h .
+\end{equation}
+For $h\le\sqrt X$, \eqref{eq:semi} gives a summable majorant
+$O(1/h)$ after normalization, since $h$ has prime support in $P$.
+For larger $h$ the total count is $O(\sqrt X(1+\log X)^{|P|})$.
+A smooth locally soluble example gives a nonempty open subset of
+some $B_h$, proving positivity. Without a progression take integral
+$x,y$ with product outside the finite exceptional list. This proves
+the local assertion of Theorem~\ref{thm:main}.
+
+\subsection{The complete local calculation in Euler's case}
+We prove the first two assertions and \eqref{eq:eulerlocal} of
+Theorem~\ref{thm:Euler}. For odd $p\equiv1\bmod4$, set $x=1/p$ and
+take a square root of $N/(1+x^2)-1$, a unit reducing to $-1$.
+For $p\equiv3\bmod4$, neither factor can have positive valuation.
+If $p\nmid N(N-1)$ the smooth genus-one reduction has a point by the
+Hasse bound, and it lifts. If $p\mid N-1$ there are nonzero $r,s$
+modulo $p$ with $r^2+s^2=-1$, by surjectivity of the finite-field norm
+and nonsquareness of $-1$. Then $(1/r,1/s)$ is a smooth affine point
+modulo $p$, and again lifts.
+
+Over $\Q_2$, a nonintegral argument contributes valuation at most $-2$,
+and an integral argument contributes zero or one. Both arguments must
+be integral. For $v_2(N)=1$ or $2$ the odd part is $1\bmod4$ by
+the odd-prime condition, so take $y=0$ or $y=1$ respectively and
+solve for $x$ by the criterion for odd $2$-adic squares. For odd $N$
+both arguments are even. Put $x=2^h r$, $y=2^h s$ with $h\ge1$ and
+at least one of $r,s$ odd. Then
+\[
+           (N-1)/4^h=r^2+s^2+4^h r^2s^2 .
+\]
+If exactly one is odd, this is $1\bmod4$. Conversely, for the two
+possible unit residues $1,5\bmod8$ take $s=0,2$ respectively and
+solve for $r$. If both are odd, the right side is $6\bmod8$ for
+$h=1$ and $2\bmod8$ for $h\ge2$. Conversely in each case take
+$s=1$ and solve for the odd square $r^2$. This gives exactly the
+stated criterion since odd $N$ under consideration satisfy $N\equiv1\bmod4$.
+
+Through $100$ the locally soluble values greater than one are
+\[
+2,4,5,10,17,20,25,26,34,37,50,52,53,58,65,68,74,82,85,89,100.
+\]
+Direct multiplication for $0\le x,y\le9$ integral accounts for all
+but $53,58,68,89$. The first three have witnesses
+$(12/5,34/13)$, $(7,2/5)$, $(7,3/5)$. The argument in Section~1
+excludes $89$. In particular the least failure is determined without
+relying on a numerical rank calculation.
+
+Finally the odd integers supported on primes $1\bmod4$ have Dirichlet
+series $D(s)$ satisfying
+\[
+ D(s)^2=\zeta(s)L(s,\chi_{-4})(1-2^{-s})
+                   \prod_{p\equiv3\bmod4}(1-p^{-2s}).
+\]
+Using $L(1,\chi_{-4})=\pi/4$ and $\Gamma(1/2)=\sqrt\pi$ in
+\eqref{eq:semi} gives the square root in \eqref{eq:eulerlocal}.
+The odd integers in this semigroup are equidistributed in $1+4\Z_2$,
+by the fixed-modulus argument above. Conditional on $v_2(N-1)=j$
+for each $j\ge2$, exactly half satisfy the odd-part condition.
+The point $N=1$ has Haar measure zero. Adding $v_2(N)=1,2$ contributes
+another $1/2+1/4$, giving the factor $5/4$.
+
+\section{One obstruction from an inconsistent system}\label{sec:obstruction}
+Put $M=uN-v$ and $D(x)=1+a U(x)^2$. Assume $C_N$ is locally soluble.
+Outside $P$ a negative valuation of $D(x)$ is even and a positive one
+requires $p\in A$. The analogous statement holds for $1+b V(y)^2$
+and $B$. Therefore for a rational point the positive squarefree
+representative $d$ of $[D(x)]$ would satisfy
+\begin{align}
+ &p\mid d\quad\Longrightarrow\quad
+     p\in P\ \text{or}\ (p\mid N\text{ and }p\in A),\label{eq:support}\\
+ &v_p(d)\equiv v_p(N)\pmod2\qquad (p\in A\setminus B).\label{eq:forced}
+\end{align}
+Indeed an odd valuation forces positive valuation, and the other
+valuation cannot cancel it exactly. At a prime of $A\setminus B$ the
+second valuation is even.
+
+There is a further restriction at $q\notin P$ with $q\parallel M$.
+Here $D(x)$ has even valuation at every local point in the affine chart.
+Write $D(x)=d_q Z^2$ with $d_q$ a unit. The identity
+\begin{equation}\label{eq:norm}
+          M/v=a U(x)^2+b d_q (ZV(y))^2
+\end{equation}
+forces $\leg{-ab d_q}{q}=1$. Otherwise the sum has even valuation,
+by dividing out the smaller of the two squared valuations.
+Consequently a rational point requires
+\begin{equation}\label{eq:rows}
+                 \leg{-ab d}{q}=1
+         \quad(q\notin P,\ q\parallel M).
+\end{equation}
+One could impose this condition at every odd valuation of $M$ outside
+$P$. We use only the displayed rows.
+
+\begin{prop}\label{prop:quaternion}
+If \eqref{eq:support}--\eqref{eq:rows} are inconsistent, one can choose
+$c_N$ in \eqref{eq:class} to be a product of signed primes
+$q^*=(-1)^{(q-1)/2}q$ from the rows. The resulting algebra has constant
+evaluation at each completion, with invariant sum $1/2$.
+\end{prop}
+\begin{proof}
+Set
+\[
+ d_0=\prod_{\substack{p\in A\setminus B\\v_p(N)\ {\rm odd}}}p,\qquad
+ I=P\ \cup\ \{p\in A\cap B:p\mid N\}.
+\]
+The possible $d$ are precisely $d_0$ times products of primes in $I$.
+The rows are linear equations over $\F_2$, identifying signs with
+$\F_2$ by $(-1)^e\leftrightarrow e$. Inconsistency means there is a
+subset $T$ of rows with
+\[
+       \prod_{q\in T}\leg pq=1\quad(p\in I),\qquad
+       \prod_{q\in T}\leg{-ab d_0}q=-1.
+\]
+Let $c_N=\prod_{q\in T}q^*$. Quadratic reciprocity gives
+$\leg{c_N}p=\prod_{q\in T}\leg pq$ at odd $p\notin T$.
+At $2$ the supplementary law gives $c_N\equiv1\bmod8$ since
+$2\in I$ and $c_N\equiv1\bmod4$. Thus $c_N$ is a local square at every
+prime in $I$.
+
+The divisor of $D(x)$ is even. At a point $(x_0,\infty)$ its zero has
+order $n=\deg G$, since $F$ has a simple zero and $1/y$ is a local
+parameter. At $(\infty,y_0)$ the pole has order $m=\deg F$.
+Both degrees are even. The quaternion is unramified and defines a
+Brauer class on the smooth curve by the residue criterion
+\cite{CTS}. Equivalently, locally one may remove the square of a
+power of a uniformizer before evaluating it.
+
+At a row $q\in T$ the Hilbert symbol $(D(x),c_N)_q$ is
+$\leg{-ab}q$ by \eqref{eq:norm}, since $v_q(c_N)=1$. At an odd prime
+outside $T\cup I$ the symbol is $\leg{c_N}p^{v_p(D(x))}$, where the
+exponent modulo two is $v_p(d_0)$ by the local valuation argument.
+At infinity $D(x)>0$. The calculation extends over the boundary
+by continuity and local density of the affine chart. The product is
+therefore
+\[
+       \prod_{q\in T}\leg{-ab}q
+       \prod_{p\mid d_0}\leg{c_N}p
+       =\prod_{q\in T}\leg{-ab d_0}q=-1.
+\]
+This is the asserted Brauer--Manin obstruction.
+\end{proof}
+
+\subsection{Odd-degree fields}
+Restrict to locally soluble $C_N$ over $\Q$. Define $A_*,B_*$ inside
+$A\cup B$ by requiring $F,G$ respectively to have an irreducible
+factor of odd degree modulo the prime. These are again Frobenius sets.
+Their union is $A\cup B$ and their intersection has density $\gamma_*$.
+
+Suppose a point exists over a field $K$ of odd degree over $\Q$.
+It is affine since $K$ has a real embedding. Let $d$ represent the class
+of the positive rational number $\mathrm{N}_{K/\Q}(D(x))$.
+Conditions \eqref{eq:support} and \eqref{eq:forced} hold with $A_*,B_*$
+in place of $A,B$. In fact, a place $w$ over $p\notin P$ contributes
+$f_w v_w(D(x))$ to the valuation of the norm, where $f_w$ is the residue
+degree and $v_w$ is normalized to have value group $\Z$. An odd
+contribution requires odd residue degree and a root of $F$ in that
+residue field. When $p\nmid N$, every $v_w(D(x))$ is even by the same
+noncancellation argument as above. The product of the two norms
+is $(uN/v)^{[K:\Q]}$, which proves the forced parities.
+
+At a row $q$ we still have $D(x)=d_w Z_w^2$ with $d_w$ a local unit at
+each $w\mid q$. If the ramification index $e_w$ is odd, \eqref{eq:norm}
+has left side of odd valuation at $w$, so the quadratic character of
+$d_w$ in the residue field is $\leg{-ab}q^{f_w}$. The residue of a local
+unit norm is the residue-field norm raised to the $e_w$-th power.
+Thus places with $e_w$ even contribute sign $+1$ and the remaining
+places together give
+\[
+           \leg dq=\leg{-ab}q^{\sum_{w\mid q} e_w f_w}=\leg{-ab}q.
+\]
+We have proved the row conditions for the enlarged prime sets. This
+argument avoids any assumption that evaluation on an arbitrary local
+extension is determined by evaluation on $\Q_p$.
+
+\input{sieve}
+\input{matching}
+\input{localtest}
+\input{second}
+\paragraph{Scope and reproducibility.}
+The accompanying program verifies the finite lists, the witnesses and
+the residue calculations in the two examples. For $1<N\le10^6$ it
+finds $112\,189$ locally soluble parameters and $65\,195$ admitting
+a squareclass as in Proposition~\ref{prop:test}. These counts were
+cross-checked separately by enumerating squarefree divisors.
+They illustrate that the limiting statement can converge slowly.
+They do not count rationally soluble curves. The distribution results concern limits with the
+polynomials and any progression fixed. No conjecture on ranks, zeros
+of $L$-functions, or the sizes of Tate--Shafarevich groups is used.
+The historical search was selective. This research draft was prepared
+with substantial AI assistance in developing, testing and writing the
+arguments. It makes no claim of priority.
+
+\small
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\bibitem{BM} A.~Bartel and A.~Morgan,
+\emph{Hasse principle in twist families and distributions of $2$-Selmer groups},
+\arx{2508.14026v2}.
+\bibitem{Bha} M.~Bhargava,
+\emph{A positive proportion of plane cubics fail the Hasse principle},
+\arx{1402.1131}.
+\bibitem{BH} M.~Bhargava and W.~Ho,
+\emph{On average sizes of Selmer groups and ranks in families of elliptic
+curves having marked points}, \arx{2207.03309v2}, Theorem 1.6.
+\bibitem{CTS} J.-L.~Colliot-Th\'el\`ene and A.~N.~Skorobogatov,
+\emph{The Brauer--Grothendieck Group}, Springer, 2021.
+\bibitem{SD} R.~de la Bret\`eche and G.~Tenenbaum,
+\emph{Remarks on the Selberg--Delange method}, Acta Arith. 200 (2021),
+349--369, \arx{2010.12929}.
+\bibitem{Euler} L.~Euler, \emph{De novo genere quaestionum arithmeticarum
+pro quibus solvendis certa methodus adhuc desideratur},
+Nova Acta Academiae Scientiarum Imperialis Petropolitanae 11 (1798),
+78--93. \href{https://scholarlycommons.pacific.edu/euler-works/702/}
+{Euler Archive, E702}, written 1777.
+\bibitem{Hua} M.~Hua,
+\emph{The open problems and conjectures in Euler's works, and what became of them},
+\href{https://hexagonmath.org/abs/2612.07130v3}{hexagon:2612.07130v3},
+27 December 2026.
+\bibitem{HL} K.~Huang and Y.~Liang,
+\emph{Hasse principle violation for algebraic families of del Pezzo surfaces
+of degree 4 and hyperelliptic curves of genus congruent to 1 modulo 4},
+\arx{2312.11204v2}.
+\bibitem{IK} Y.~Ishitsuka and Y.~Kanamura,
+\emph{On the proportions of soluble forms in some families of locally
+soluble binary quartic forms}, \arx{2306.15233}.
+\bibitem{IKNT} H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
+\bibitem{LM} D.~Loughran and L.~Matthiesen,
+\emph{Frobenian multiplicative functions and rational points in fibrations},
+\arx{1904.12845v2}, \S2.
+\end{thebibliography}
+\end{document}
