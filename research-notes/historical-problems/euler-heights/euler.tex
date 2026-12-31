@@ -1,0 +1,871 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\arabic*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\hypersetup{pdftitle={Small rational points on genus-one curves and four questions of Euler}}
+\pagestyle{plain}
+\usepackage{xurl}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\sq}[1]{[#1]}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hex}[1]{\href{https://hexagonmath.org/abs/#1}{hexagon:#1}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/#1/#2.pdf}{pinned manuscript}}
+\begin{document}
+\drafttitle{ELLIPTIC CURVES \quad / \quad EULER E696 AND E702}
+{Small rational points on genus-one curves\\and four questions of Euler}
+{Assuming the recent preprint theorems specified below, we bound the cost in logarithmic height of imposing a prescribed Mordell--Weil class on an elliptic curve over $\Q$. In the short integral model $y^2=x^3+Ax+B$, write $M=\max(2,|A|^{1/4},|B|^{1/6})$. Every class modulo $d$ has a representative of height $O_\eps(d^2M^{1+\eps})$, and a basis modulo torsion satisfies the corresponding bound with $d=1$. We also give a numerical polynomial cutoff and deduce Lang's conjectured basis-height bound in its ground-field Faltings-height formulation. For soluble genus-one models of degrees two through five this yields coefficient bounds for a first point and a counting asymptotic uniform in both the coefficients and rank. In particular, two diagonal quadrics in four variables admit a bound in terms of the primitive minors of their coefficient matrix.
+
+We apply the bounds to Euler's symmetric quartic, simultaneous squares and two rational product questions. We give finite criteria, account for torsion, and prove that the two product problems have equal leading counts whenever both have infinitely many solutions. For each of the first two problems, at least half the parameters in every fixed progression are soluble in lower density. We also obtain a joint parity law, arbitrary runs of soluble parameters, results along prime parameters and exact densities for fixed quadratic-twist families. Our deductions use recent preprints on the Birch--Swinnerton-Dyer formula, the Riemann hypothesis for elliptic curves, $abc$, Liouville correlations and ranks of twists. We specify these inputs separately.
+}
+
+\section{Questions and results}
+
+In a memoir submitted in 1777, Euler asked which integers $N$ allow
+\begin{equation}\label{eq:conc}
+ A^2+B^2,\quad A^2+NB^2\qquad\text{both squares},\qquad AB\ne0.
+\end{equation}
+The same memoir ends with two questions about rational products
+\begin{equation}\label{eq:prod}
+ \mathrm{I}\quad N=(x^2+1)(y^2+1),\qquad
+ \mathrm{II}\quad N=(x^2-1)(y^2-1).
+\end{equation}
+See \cite[\S\S1--2,32,34--35]{E702}. His closely related question in
+\cite[\S\S17--19]{E696} asks for a method to find all integers $k$ for which
+\begin{equation}\label{eq:quartic}
+ x^4+kx^2y^2+y^4\quad\text{is a square},\qquad xy\ne0.
+\end{equation}
+We use rational variables, including zero in \eqref{eq:prod}. In the homogeneous questions \eqref{eq:conc} and \eqref{eq:quartic} one may equivalently use integers, by clearing denominators. A square may be zero. We count a diagonal $x=\pm y$ in \eqref{eq:quartic} and give the answer without diagonals too. In Euler's final expression $k=(n^2-4)z^2\pm n$ one must retain $z\ne0$ from the substitution $x/y=2z$. Indeed
+\[
+ 1+4kz^2+16z^4=(1+2nz^2)^2
+ \quad\Longleftrightarrow\quad k=(n^2-4)z^2+n
+\]
+for $z\ne0$, and one may replace $n$ by $-n$.
+
+The connection with elliptic curves is classical. Relevant work includes Brown \cite{Brown}, Bremner--Jones \cite{BJ}, Ono \cite{Ono}, Selder--Spindler \cite{SS} and the notes to Ehlers's translations \cite{Ehlers}. Hua \cite[Problems 17 and 18]{Hua} explicitly explains how the recent rank theorem gives a terminating algorithm in principle for \eqref{eq:quartic} and \eqref{eq:conc}. Pham \cite[Theorem 1.4]{PhamA} treats decidability of rational points on abelian torsors in much greater generality. We make no priority claim. Our question is quantitative. How large a witness can the equation require, even when it prescribes a specific descent class?
+
+Use the absolute logarithmic height $h([u_0:\dots:u_l])=\log\max|u_i|$ in relatively prime integral coordinates, and $h(x)=h([x:1])$. Below are some consequences of the bounds.
+\begin{itemize}
+\item Every soluble problem above has a witness of logarithmic height
+$\ll_\eps (2+|m|)^{1/2+\eps}$, with $m=N$ or $k$. We measure the height of the ratios $A/B,x/y$ in the homogeneous problems, and the maximum of $h(x),h(y)$ for products. An entirely numerical, much larger cutoff is given as well. For \eqref{eq:conc} and \eqref{eq:quartic} the yes/no question needs only $O((2+|m|)\log(2+|m|))$ terms of a central-value series on the nonsingular locus.
+\item For soluble smooth genus-one models over $\Q$ given by a binary quartic, a ternary cubic, two quadrics in four variables, or a quintic Pfaffian model, we obtain logarithmic point bounds $\ll_\eps B^{\alpha+\eps}$ in the coefficient bound $B$, respectively for
+$\alpha=\frac12,1,2,5$. We give a separate, explicit treatment of diagonal pairs. Knaf--Selder--Spindler \cite[pp.~16--17]{KSS} point out the absence of an upper bound for the smallest solution in the setting of their equation (17).
+\item In every fixed arithmetic progression, on either half-line, the associated elliptic curves in \eqref{eq:conc} and \eqref{eq:quartic} have odd rank half the time. This gives a lower density of $1/2$ for solubility. For every fixed $l$ we obtain density $2^{-l}$ for each prescribed rank-parity pattern on $l$ consecutive parameters. Thus soluble runs of length $l$ occur in lower density at least $2^{-l}$. We give a prime version of the single-parameter assertion and an exact density calculation on the distinct families $A^2+adB^2,A^2+bdB^2$ with $a,b$ fixed and $d$ variable. We do not infer a density-one rank-$\le1$ result for varying $j$-invariant.
+\end{itemize}
+
+\paragraph{Recent inputs.}
+The numerical height bounds use the strong Birch--Swinnerton-Dyer formula of \cite[Theorem 1.1]{BSD} and the Riemann hypothesis of \cite[Theorem 1.1]{RH} for elliptic curves over $\Q$. For the short central-value decision test we only use the former. The model-size estimates use neither an $abc$ estimate nor a uniform Szpiro bound. Section~\ref{sec:Lang} separately adds \cite[Theorem A]{ABC} for a bound in terms of conductor and Faltings height. For related and stronger estimates on leading coefficients see Pham \cite[Theorems 1.1--1.2]{PhamB}. The density assertions use equality of ranks with orders of vanishing, together with the separate inputs indicated in Sections~\ref{sec:dens}--\ref{sec:twist}. We take the cited preprint theorems as inputs. We have not independently verified their proofs or any formalization.
+
+\section{Short representatives in prescribed classes}\label{sec:height}
+
+We consider two integral models for an elliptic curve $E/\Q$, with the following size parameter.
+\begin{align}
+ y^2=x^3+Ax+B,\qquad & M=\max(2,|A|^{1/4},|B|^{1/6}), \label{eq:short}\\
+ E_{a,b}:\ y^2=x(x+a)(x+b),\qquad &
+ M=\max(2,|a|^{1/2},|b|^{1/2},|a-b|^{1/2}). \label{eq:split}
+\end{align}
+In particular $ab(a-b)\ne0$ in \eqref{eq:split}. Write $r$ for the rank, $T$ for $E(\Q)_{\rm tors}$, and
+\[
+ H(P)=\lim_{j\to\infty}4^{-j}h(x(2^jP)),\qquad x(O)=\infty .
+\]
+This is the canonical height for $2[O]$. We write $R$ for the determinant of its Gram matrix on a basis modulo torsion, so the covolume in the Euclidean norm $\sqrt H$ is $\sqrt R$. In rank zero, $R=1$.
+
+\begin{theorem}\label{th:small}
+Let $d\ge1$ be an integer. Every coset of $dE(\Q)$ in $E(\Q)$ contains a point $P$ with
+\begin{equation}\label{eq:small}
+ H(P)\le d^2(2M)^{4096},\qquad H(P)\ll_\eps d^2 M^{1+\eps}.
+\end{equation}
+In positive rank one can require $P$ to have infinite order. There is a basis modulo torsion whose members satisfy both bounds with $d=1$. If $r>0$ and no class is prescribed, there is a point of infinite order with $H(P)\ll_\eps M^{1/r+\eps}$. The constants depend only on $\eps$. For either model,
+\begin{equation}\label{eq:naive}
+ \big|H(P)-h(x(P))\big|\le 25\log(2M).
+\end{equation}
+\end{theorem}
+
+\subsection{Uniform estimates on the leading coefficient}
+
+Write $D=|\Delta_{\min}|$, $\N$ for the conductor, $\Omega$ for the integral of the absolute minimal invariant differential over all of $E(\R)$, and $Q=\sqrt{\N}/(2\pi)$. We have
+\begin{equation}\label{eq:N}
+ 2\le\N\le D\le(2M)^{12},\qquad \Omega\ge(10M)^{-1}.
+\end{equation}
+Indeed, conductor one is impossible by modularity, the conductor divides the minimal discriminant by Ogg's formula, and the given model has discriminant $-16(4A^3+27B^2)$ or $16a^2b^2(a-b)^2$. The minimal differential is an integral multiple up to sign of $dx/(2y)$ on the given model. Over $2M^2\le x\le3M^2$ the cubic lies in $(0,48M^6]$, so the two real branches suffice for the period bound.
+
+Let $L(E,s)=\sum_{n\ge1}a_n n^{-s}$ in arithmetic normalization and $c_r=L^{(r)}(E,1)/r!$. With this choice of $H$, \cite[Theorem 1.1]{BSD} gives
+\begin{equation}\label{eq:bsd}
+ \ord_{s=1}L(E,s)=r,\qquad
+ c_r=\frac{\Omega R\,\#\Sha(E/\Q)\prod_p c_p}{(\#T)^2}>0,
+\end{equation}
+where $\Sha$ denotes the Tate--Shafarevich group and $c_p$ are the Tamagawa numbers. In particular by Mazur's torsion theorem, $\#T\le16$, and
+\begin{equation}\label{eq:reg}
+ R\le 2560M c_r .
+\end{equation}
+
+\begin{lemma}\label{lem:leading}
+For all curves under consideration,
+\[
+ c_r\le4Q<\sqrt{\N},\qquad r\le 8\log\N.
+\]
+As $\N\to\infty$ we have $r=o(\log\N)$ and $c_r\ll_\eps\N^\eps$, uniformly.
+\end{lemma}
+\begin{proof}
+By modularity, $F(t)=\sum a_n e^{-nt/Q}$ gives the split Mellin integral
+\begin{equation}\label{eq:mellin}
+ \Lambda(s)=Q^s\Gamma(s)L(E,s)=
+ \int_1^\infty F(t)(t^s+w t^{2-s})\,\frac{dt}{t},
+\end{equation}
+where $w=\pm1$ is the sign. By Hasse and the Euler factors,
+$|a_n|\le \tau(n)\sqrt n\le2n$, with $\tau$ the divisor function. Thus $|F(t)|\le 2Q^2/t^2$ by summing a differentiated geometric series. The leading coefficient of $\Lambda(1+s)$ is $Qc_r$, so
+\[
+ Qc_r\le4Q^2\int_1^\infty\frac{(\log t)^r}{r!}\,\frac{dt}{t^2}=4Q^2 .
+\]
+
+By \cite[Theorem 1.1]{RH} the zeros of $\Lambda(1+s)$ are on the imaginary axis. The Hadamard product of this entire function of order one, paired by the functional equation, is
+\begin{equation}\label{eq:had}
+ \Lambda(1+s)=Qc_r s^r\prod_{\gamma>0}(1+s^2/\gamma^2),
+\end{equation}
+counting positive ordinates with multiplicities. Pairing cancels the elementary exponential factors, and parity removes the remaining linear exponent. Comparing $s=2$ with $s=1$, using
+$\zeta(\sigma-1/2)^{-2}\le L(E,\sigma)\le\zeta(\sigma-1/2)^2$ for real $\sigma>3/2$, gives
+\[
+ r\log2\le\tfrac12\log\N-\log\pi+
+ 2\log\big(\zeta(3/2)\zeta(5/2)\big)
+ \le\tfrac12\log\N+3.
+\]
+This implies the stated numerical rank estimate.
+
+Fix $0<\eta<1/2$. In $|s-2|<1$ choose the holomorphic logarithm of $L(E,s)$ real at $2$. On $|s-2|\le1-\eta/4$ we have $\log|L(E,s)|\le C_\eta\log\N$ by \eqref{eq:mellin}. The logarithm is bounded absolutely on $|s-2|\le1/4$ by its Euler series. Borel--Carath\'eodory on the disk of radius $1-\eta/4$ now bounds the modulus of the logarithm by $O_\eta(\log\N)$ on the disk of radius $1-\eta/2$. Applying Hadamard's three-circles theorem to the logarithm at radii $1/4,1-\eta,1-\eta/2$ gives
+\[
+ |\log L(E,1+\eta)|\ll_\eta(\log\N)^{\theta_\eta}=o_\eta(\log\N)
+ \quad\text{for some }0<\theta_\eta<1.
+\]
+Compare $s=1$ with $s=\eta$ in \eqref{eq:had}. This gives
+$r\log(1/\eta)\le\frac12\log\N+o_\eta(\log\N)$. Taking $\eta$ arbitrarily small proves $r=o(\log\N)$. Finally
+\[
+ c_r\le Q^\eta \Gamma(1+\eta)L(E,1+\eta)\eta^{-r}
+\]
+by \eqref{eq:had}. This gives the asserted subpower estimate by first fixing $\eta$ sufficiently small.
+\end{proof}
+
+\subsection{The largest successive minimum}
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+For $r>0$ let $\lambda_1\le\cdots\le\lambda_r$ be the successive minima of $E(\Q)/T$ for $\sqrt H$. Set $\sigma=\log D/\log\N\ge1$. By Petsche \cite[Theorem 2]{Petsche}, with $H$ twice the usual half-normalized height,
+\begin{equation}\label{eq:petsche}
+ \lambda_1^2\ge
+ \frac{2\log D}{10^{15}\sigma^6\log^2(104613\,\sigma^2)}
+ \ge 10^{-17}\frac{\log\N}{\sigma^7},
+\end{equation}
+where $\log(104613\,\sigma^2)\le12\sigma$. The unit ball contains the cube of side $2/\sqrt r$. Minkowski's second theorem thus gives
+\[
+ \prod_{i=1}^r\lambda_i^2\le r^r R,\qquad
+ \lambda_1^2\le r R^{1/r},\qquad
+ \lambda_r^2\le rR(8\cdot10^{17}\sigma^7)^{r-1}.
+\]
+The last step uses \eqref{eq:petsche} and Lemma~\ref{lem:leading}. In particular the factor from potentially very small points is controlled by the following estimate, which allows $\sigma$ to vary.
+\begin{equation}\label{eq:cost}
+ r(42+7\log\sigma)\le 336\log D\le4032\log(2M).
+\end{equation}
+Here $\log(8\cdot10^{17})<42$ and $42+7\log\sigma\le42\sigma$.
+In fact the left side is $o(\log M)$ as $M\to\infty$. For large $\N$ this follows from $r=o(\log\N)$ and the same comparison with $\sigma$. For bounded $\N$ use $r=O(1)$ and $\sigma=O(\log(2M))$. Since \eqref{eq:reg} gives $R\ll_\eps M^{1+\eps}$, we obtain
+\[
+ \lambda_r^2\ll_\eps M^{1+\eps},\qquad
+ \lambda_1^2\ll_\eps M^{1/r+\eps}.
+\]
+
+Pick independent lattice vectors $P_i$ of lengths at most $\lambda_i$, and choose any lifts in $E(\Q)$. Given a point in the prescribed class, subtract integral multiples of $dP_i$ by rounding each coefficient in this real basis. The new norm is at most $dr\lambda_r/2$. If this point is torsion add $dP_1$. Thus a representative of infinite order can be chosen with $H\le d^2(r+1)^2\lambda_r^2$. The numerical bound follows from \eqref{eq:cost},
+$R\le2560M(2M)^6$ and $r\le96\log(2M)$, since $2560Mr(r+1)^2(2M)^6\le(2M)^{64}$ for $M\ge2$.
+
+For a basis, intersect the lattice with the successive spans of the $P_i$. At step $i$ the quotient by the preceding lattice is infinite cyclic. Choose a generator lifted with $P_i$-coefficient in $(0,1]$ and subtract integer multiples of $P_j$ for $j<i$ so the remaining coefficients have absolute values at most $1/2$. These lifts form a basis, each of norm at most $(r+1)\lambda_r$. In rank zero all the canonical heights vanish.
+
+It remains to check the uniform comparison with the naive height. In coprime coordinates $[u:v]$ for $x$, duplication on the line has homogeneous quartics
+\begin{align*}
+ F&=u^4-2A u^2v^2-8Buv^3+A^2v^4,&
+ G&=4v(u^3+Auv^2+Bv^3)\\
+ \intertext{in \eqref{eq:short}, and}
+ F&=(u^2-abv^2)^2,&
+ G&=4uv(u+av)(u+bv)
+\end{align*}
+in \eqref{eq:split}. Their coefficients are at most $C=(2M)^8$ in absolute value. They have nonzero resultant $J$ by nonsingularity. The adjugate of the Sylvester matrix expresses each of $Ju^7,Jv^7$ as a sum of the eight degree-seven monomial multiples of $F,G$ with integer coefficients bounded by $7!C^7$. Hence $\gcd(F(u,v),G(u,v))$ divides $J$, and with $U=\max(|u|,|v|)$,
+\[
+ |J|U^7\le 8!C^7U^3\max(|F(u,v)|,|G(u,v)|).
+\]
+The upper bound for the maximum is $5CU^4$. Thus
+$|h(x(2P))-4h(x(P))|\le\log(8!C^7)$, including at the point at infinity. Summing the geometric series gives \eqref{eq:naive}.
+\end{proof}
+
+\begin{corollary}\label{cor:cutoff}
+For either model it suffices to search $O$ and reduced $x=u/v$ with
+\[
+ \max(|u|,|v|)\le 2^{\,2d^2\lceil2M\rceil^{4100}}
+\]
+in order to meet every class modulo $d$, even with a point of infinite order if $r>0$. With $d=1$ the points in this search generate $E(\Q)$.
+\end{corollary}
+\begin{proof}
+Combine \eqref{eq:small} and \eqref{eq:naive}. For generation also include all torsion points, which already satisfy \eqref{eq:naive} with $H=0$.
+\end{proof}
+
+\subsection{A shorter test for positive rank}
+
+\begin{proposition}\label{prop:test}
+For either model it is enough to evaluate
+\[
+ S_K=(1+w)\sum_{n\le K}\frac{a_n}{n}\exp(-n/Q),
+ \qquad K=\left\lceil\sqrt{\N}\log(10^6 M\sqrt{\N})\right\rceil
+\]
+within absolute error $10^{-5}/M$. The rank is positive exactly when the resulting real number is less than $1/(5120M)$.
+\end{proposition}
+\begin{proof}
+Putting $s=1$ in \eqref{eq:mellin} gives $L(E,1)=S_\infty$. Since $|a_n|\le2n$,
+\[
+ |S_\infty-S_K|\le4Qe^{-K/Q}<10^{-5}/M.
+\]
+At positive rank the value is zero. At rank zero it is at least $1/(2560M)$ by \eqref{eq:N} and \eqref{eq:bsd}, using the empty regulator. The total error is smaller than the separation on either side of the threshold.
+\end{proof}
+
+Conductor, local factors and sign are calculable by the usual local algorithms, and the finite exponential sum admits certified intervals of arbitrarily small width. One may round the cut length upwards by one in an interval computation. The number of terms is no assertion about the total bit complexity.
+
+
+\subsection{Lang's bound for a Mordell--Weil basis}\label{sec:Lang}
+
+We record separately what happens on adding the recent $abc$ theorem. Lang \cite{Lang} conjectured upper bounds for the heights of a suitable basis. In the formulation of Surroca Ortiz \cite[(3), Remark 5.2]{Surroca}, Lang's Conjecture~3 asks for an upper bound on the maximum of the form
+\[
+ C^{r^2}\N^{o(1)}(\log\N)^r\exp(h_{\rm Fal}(E/\Q))
+\]
+with absolute $C$ and the $o(1)$ independent of rank. Here the Faltings height is the one over the ground field. The next consequence dispenses with the displayed rank factors and also bounds every place in an ordered basis. The main external ingredients beyond classical geometry of numbers are exactly those in recent regulator and Tate--Shafarevich estimates, especially \cite[Theorem 1.2]{PhamB}. We give the deduction to specify the uniformity and the treatment of generators.
+
+\begin{theorem}\label{th:lang}
+Write $H_E=\max(|c_4|^3,|c_6|^2)$ for the invariants of a global minimal equation and $S_E=\#\Sha(E/\Q)\prod_p c_p$. Every $E/\Q$ of rank $r\ge1$ has a basis modulo torsion $P_1,\ldots,P_r$ in nondecreasing canonical height such that, uniformly for $1\le i\le r$,
+\begin{equation}\label{eq:lang}
+ H(P_i)\ll_\eps\N^\eps
+       \left(\frac{H_E^{1/12}}{S_E}\right)^{1/(r+1-i)}.
+\end{equation}
+One can replace $H_E^{1/12}$ here by $\exp(h_{\rm Fal}(E/\Q))$ or by $\N^{1/2}$. In particular the maximum is $\ll_\eps \exp(h_{\rm Fal}(E/\Q))\N^\eps$, as required by the cited conjecture.
+\end{theorem}
+
+\begin{proof}
+Use the classical modified Szpiro implication from $abc$, now with \cite[Theorem A]{ABC}. It gives $H_E\ll_\eps\N^{6+\eps}$. We recall the argument as in \cite[\S1.1]{PhamB}. In $c_4^3-c_6^2=1728\Delta_{\min}$ suppose first $c_4 c_6\ne0$, and divide by $g=\gcd(c_4^3,c_6^2)$. Up to signs and rearrangement this gives a primitive positive triple with radical $\mathfrak r$. Then
+\[
+ g\mathfrak r\ll |c_4c_6|\N\le H_E^{5/6}\N .
+\]
+Indeed away from $2,3$ the only point to check is $p\mid g$, where the reduction is additive. If $u=v_p(c_4)$, $v=v_p(c_6)$, minimality gives $u\le3$ or $v\le5$, so $\min(3u,2v)+1\le u+v+2$. At $2,3$ the common valuation is absolutely bounded. Indeed, the integral equation with coefficients $-27c_4,-54c_6$ has discriminant $6^{12}\Delta_{\min}$, so one cannot scale it down at $p$ more than $v_p(6)$ times. If one invariant vanishes, the same minimality test at $p\ge5$ bounds the valuation of the nonzero invariant by $3$ or $5$ at each divisor, which is an additive prime, so $H_E\ll\N^5$. Otherwise
+$H_E\ll_\eta g\mathfrak r^{1+\eta}\ll_\eta (H_E^{5/6}\N)^{1+\eta}$
+for every $\eta>0$. This gives the claimed exponent by taking $\eta$ sufficiently small.
+
+In particular $\sigma$ is bounded absolutely. By \eqref{eq:petsche}, $\lambda_1^2\ge c\log\N$ for an absolute $c>0$. Thus $r/\lambda_1^2\le1$ for sufficiently large $\N$ by Lemma~\ref{lem:leading}. For $k=r+1-i$ the successive-minima argument now gives
+\[
+ \lambda_i^{2k}\lambda_1^{2(i-1)}\le r^r R,\qquad
+ \lambda_i^2\le r R^{1/k}(r/\lambda_1^2)^{(i-1)/k}
+            \ll r R^{1/k}.
+\]
+The bounded range of $\N$ is absorbed by the same rank and minimum estimates. The triangular basis construction in Theorem~\ref{th:small} gives $H(P_i)\le (r+1)^2\lambda_i^2$, which persists after sorting. By \eqref{eq:N} on the integral short equation just used, \eqref{eq:bsd}, and Lemma~\ref{lem:leading},
+$R\ll_\eps H_E^{1/12}\N^\eps/S_E$. This proves \eqref{eq:lang} and its conductor version since $(r+1)^3\ll_\eps\N^\eps$.
+
+Finally take periods $\omega,\omega\tau$ of the minimal differential with $\tau$ in the standard fundamental domain. The lattice formulas for $c_4,c_6$ and boundedness of the normalized weight-four and weight-six Eisenstein series there give $H_E^{1/12}\ll|\omega|^{-1}$. Also $|j(E)|=|c_4^3/\Delta_{\min}|\le H_E$, so the Fourier expansion of $j$ gives $\Im\tau\ll1+\log H_E$. The definition of Faltings height over $\Q$ gives
+$\exp(h_{\rm Fal}(E/\Q))\asymp(|\omega|^2\Im\tau)^{-1/2}$
+up to an absolute normalization. Hence
+$H_E^{1/12}\ll\exp(h_{\rm Fal}(E/\Q))\sqrt{1+\log\N}$.
+This proves the remaining assertion.
+\end{proof}
+
+\section{Genus-one models}
+
+\subsection{Height transfer through a covering}
+We record the elementary uniformity needed when the coefficients vary.
+
+\begin{lemma}\label{lem:finite}
+Let homogeneous integral equations of degrees at most $D$ define a set $C\subset\mathbb P^{m-1}$, and let $F,G$ be integral forms of degree $D\ge1$ with no common geometric zero on $C$. Suppose all coefficients in these data are bounded by $L\ge2$ in absolute value. Put $J=m(D-1)+1$ and $U=\binom{J+m-1}{m-1}$. Then every $P\in C(\Q)$ satisfies
+\[
+ |h([F(P):G(P)])-D h(P)|\le \log(U!L^U).
+\]
+\end{lemma}
+\begin{proof}
+Raise the forms, including the defining equations, to common degree $D$ by taking all monomial multiples in that degree. This linear system on projective space is base-point free. Over an infinite algebraically closed field, $m$ general members have empty common zero set, by choosing each member not to contain any component of the preceding intersection. They form a homogeneous system of parameters in a polynomial ring, hence a regular sequence. The quotient has Hilbert series $(1+t+\cdots+t^{D-1})^m$. Thus in degree $J$ the monomial multiples of the original forms span all $U$ monomials. Choose a nonsingular $U$-by-$U$ integer coefficient matrix from that list, of determinant $K$.
+
+In primitive coordinates of maximum absolute value $R$ for $P$, the adjugate identities express $K$ times every degree-$J$ monomial at $P$ using just multiples of $F(P),G(P)$, since the defining equations vanish. Thus their common divisor divides $K$, and
+\[
+ |K|R^J\le U!L^{U-1} R^{J-D}\max(|F(P)|,|G(P)|).
+\]
+The reverse height bound follows from the immediate upper bound $UL R^D$ for that maximum.
+\end{proof}
+
+\begin{theorem}\label{th:models}
+Let $C$ be a smooth genus-one model in the following table, over $\Q$ with integral coefficients bounded by $B\ge2$ in absolute value. In degree five the entries are the coefficients of a $5$-by-$5$ alternating matrix of linear forms whose submaximal Pfaffians define $C$.
+\[
+ \begin{array}{c|l|c}
+ n&\text{model}&\alpha\\ \hline
+ 2& W^2=f_4(U,V)\ \text{in }\mathbb P(1,1,2)&1/2\\
+ 3&\text{plane cubic}&1\\
+ 4&\text{intersection of two quadrics in }\mathbb P^3&2\\
+ 5&\text{Pfaffian quintic in }\mathbb P^4&5
+ \end{array}
+\]
+If $C(\Q)\ne\varnothing$ there is $P\in C(\Q)$ with
+\[
+ h_C(P)\ll_\eps B^{\alpha+\eps},\qquad h_C(P)\le C_n B^{4096\alpha}
+\]
+for an effectively computable absolute $C_n$. Here $h_C$ is projective logarithmic height, using $[U^2:UV:V^2:W]$ in degree two.
+\end{theorem}
+\begin{proof}
+Let $\mathcal L$ be the degree-$n$ hyperplane bundle, or the pullback of $\mathcal O(1)$ from the binary line in degree two. Over $\Q$ the Jacobian $E$ has model
+\[
+ y^2=x^3-27c_4 x-54c_6.
+\]
+By Fisher \cite[Lemma 4.3, Theorem 4.4 and \S7.1]{Fisher}, $c_4,c_6$ are fixed polynomials in the model coefficients of degrees $4\alpha,6\alpha$. In degree two we use the ordinary binary quartic with no term linear in $W$. Clearing any fixed denominators by a fixed scaling gives an integral model \eqref{eq:short} with $M\ll B^\alpha$.
+
+The canonical covering $\pi:C\to E$ sends $P$ to the class of $\mathcal O(nP)\otimes\mathcal L^{-1}$. If $P_0\in C(\Q)$, translation using $P_0$ identifies $C$ with $E$ and gives
+\[
+ \pi(C(\Q))=\pi(P_0)+nE(\Q).
+\]
+In particular every rational point of this class has a rational lift. Theorem~\ref{th:small} with $d=n$ bounds the height of the $x$-coordinate of some point of the class.
+
+We check the height comparison uniformly, including points above infinity. The map $x\circ\pi$ on the displayed projective models is given by two forms of degree $D_n=2,6,8,10$ for $n=2,3,4,5$, respectively, with coefficients polynomial in the data after clearing fixed denominators. For degrees two through four this follows from the expressions $[X:Z^2]$ in \cite[Lemmas 3.1, 3.3 and 3.5]{FS} and the affine change of $x$ to short Weierstrass form. In degree two a weighted quartic becomes quadratic in the displayed projective coordinates, and in degree four the map is composed with the quadratic substitution into the binary variables. For degree five use \cite[Theorem 8.6]{Fisher5}. In each case $D_n\deg C=2n^2$, precisely the degree of $x\circ\pi$, so the two sections have no common zero. Indeed any common zero would decrease the degree of the map on the smooth curve.
+
+The defining equations in those coordinates have degree at most $D_n$ (in degree two use the conic relation and the quartic rewritten as a quadric). All coefficients are bounded by a fixed computable polynomial in $B$. Therefore Lemma~\ref{lem:finite} and \eqref{eq:naive} give
+\[
+ D_n h_C(P)=H(\pi(P))+O_n(\log B).
+\]
+This proves both bounds after decreasing the exponent $\eps$ in Theorem~\ref{th:small} when needed.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+For every $\eps>0$, uniformly over the soluble models in Theorem~\ref{th:models} of coefficient size at most $B$, and for $L\ge B^{\alpha+\eps}$, one has as $B\to\infty$
+\[
+ \#\{P\in C(\Q):h_C(P)\le L\}
+ =
+ \frac{\#T\,v_r(D_nL)^{r/2}}{n^r\sqrt R}
+ \big(1+O_\eps(B^{-\eps/4})\big).
+\]
+Here $r,T,R$ are taken on the Jacobian, and $v_r$ is the Euclidean unit ball volume, with $v_0=1$. The rank is allowed to vary.
+\end{corollary}
+\begin{proof}
+Parametrize $P$ by $Q\in E(\Q)$ using any $P_0\in C(\Q)$. Then
+$H(\pi(P))$ is the squared norm of $\pi(P_0)+nQ$ modulo torsion. Each point of this translated lattice corresponds to $\#T$ choices of $Q$. The lattice has covolume $n^r\sqrt R$. A centered fundamental parallelepiped using the basis in Theorem~\ref{th:small} lies in a ball of radius
+$\rho\ll_\eps r B^{\alpha/2+\eps/8}$, and $r\ll\log B$ by Lemma~\ref{lem:leading} and \eqref{eq:N}.
+The height comparison bounds the count after division by $\#T$ between ball volumes divided by the covolume, with radii
+\[
+ (D_nL\pm C_n'\log B)^{1/2}\ \pm\rho.
+\]
+Indeed translate a fundamental cell to each lattice point and compare the union with the two balls. The relative change of radius multiplied by $r$ is
+$O_\eps(B^{-\eps/4})$ in the stated range. This also bounds the relative change of volume. For $r=0$ every point lies below the cutoff for large $B$ by the same height comparison.
+\end{proof}
+
+\subsection{Diagonal pairs and explicit descent}
+
+For $y^2=\prod_{i=1}^3(x-e_i)$ with distinct rational $e_i$, use the map
+\[
+ \kappa:E(\Q)\longrightarrow (\Q^\times/\Q^{\times2})^3,\qquad
+ (x,y)\longmapsto(\sq{x-e_i})_{i=1}^3.
+\]
+At $x=e_i$ replace the zero entry before taking classes by $\prod_{j\ne i}(e_i-e_j)$, and set $\kappa(O)=1$. This homomorphism has kernel $2E(\Q)$. For clarity, the line through three points summing to zero gives a square product in each coordinate by substituting $x=e_i$ in the cubic minus the square of the line. When the line goes through $(e_i,0)$, divide by $x-e_i$ before substituting. A vertical line gives reciprocal classes. Thus doubles map to the identity. Conversely, for $P=(u,v)$ in the kernel choose rational $s_i$ with $s_i^2=u-e_i$ and $s_1s_2s_3=-v$. Put $A=\sum_{i<j}s_i s_j$ and $B=\sum_i s_i$. The identity
+\[
+ \prod_i(x-e_i)-(-v-B(x-u))^2=(x-u)(x-u-A)^2
+\]
+shows that the point at $x=u+A$ on this line doubles to $P$. The class of $O$ is immediate.
+
+\begin{theorem}\label{th:diag}
+Let $v_0,\dots,v_3\in\Z^2$ be the columns of a rank-two matrix. Divide its minors by their common positive gcd, obtaining $D_{ij}$, and write $P=\max |D_{ij}|$. A soluble pair
+\begin{equation}\label{eq:diag}
+ \sum_{i=0}^3 v_i X_i^2=0
+\end{equation}
+has a nonzero primitive integral solution of logarithmic height $\ll_\eps P^{1+\eps}$. If all minors are nonzero and a solution with all coordinates nonzero exists, one can retain this property. In this case it is enough to test three specified square classes in the search of Corollary~\ref{cor:cutoff} with $d=2$, $M\le\max(2,P)$, omitting $O$ and points of order two.
+\end{theorem}
+
+\begin{proof}
+Suppose first all minors and all coordinates are nonzero. Put
+\[
+ u=(X_1/X_0)^2,\quad v=(X_2/X_0)^2,\quad w=(X_3/X_0)^2,\quad D=D_{23}.
+\]
+Solving the two linear equations gives
+\[
+ Dv=-D_{03}-D_{13}u,\qquad Dw=D_{02}+D_{12}u .
+\]
+Set $a=-D_{03}D_{12}$, $b=-D_{02}D_{13}$. Then $a-b=D_{01}D_{23}$, and for $t=-D_{13}D_{12}u$ we have
+\[
+ t+a=DD_{12}v,\qquad t+b=-DD_{13}w.
+\]
+The three factors multiply to a square. Thus the exact condition on $E_{a,b}$ is a finite point off the roots with
+\[
+ \kappa(t,y)=
+ \big(\sq{-D_{13}D_{12}},\sq{DD_{12}},\sq{-DD_{13}}\big)
+\]
+in the order $t,t+a,t+b$. Indeed division by the displayed representatives recovers $u,v,w$ as nonzero squares. Theorem~\ref{th:small} applies to this class. At positive rank choose a point of infinite order, and at rank zero keep any admissible torsion point, of canonical height zero. Now
+\[
+ h([X_0:X_1:X_2:X_3])\le
+ \tfrac12\big(h(u)+h(v)+h(w)\big)\ll 1+h(t)+\log P.
+\]
+If one coordinate vanishes, the remaining three squared coordinates are proportional to signed minors, so direct square tests suffice and the height is $O(\log(2P))$.
+
+For completeness suppose a minor vanishes. A zero column gives a coordinate solution. Otherwise relabel so that $v_0,v_1$ are proportional. Eliminating them yields $D_{02}X_2^2+D_{03}X_3^2=0$, with at least one nonzero coefficient. When both $X_2,X_3$ vanish one has a binary problem. Otherwise the allowed pairs are on rational lines with primitive direction $(s,t)$ of size at most $P$, by taking a square root of the ratio or using a coordinate axis. Substitute $(X_2,X_3)=(sZ,tZ)$ in the remaining equation, formed by taking a determinant against some column independent of $v_0$. This gives one ternary quadratic with coefficients $O(P^3)$. Cassels's small-zero theorem \cite{Cassels} gives an integral zero of size polynomial in $P$ whenever the form is isotropic over $\Q$. Substitution gives logarithmic height $O(\log(2P))$ as needed.
+\end{proof}
+
+If the two rows are dependent, one can use the same small-zero theorem on a single quaternary form. Applied to \cite[(17)]{KSS}, the rank-two bound is $\ll_\eps B^{2+\eps}$ in the coefficient bound $B$. The projective point of a homogeneous system is converted to a primitive integral solution by clearing denominators.
+
+\section{Euler's equations and their witnesses}
+
+\begin{theorem}\label{th:main}
+For an integer $b\ne0,4$ let $r_b$ be the rank of $E_{4,b}$.
+\begin{enumerate}
+\item For $k\ne\pm2$, the quartic \eqref{eq:quartic} has a nondiagonal solution exactly when $r_{k+2}>0$. Diagonal solutions exist exactly when $k+2$ is a square. At $k=\pm2$ every ratio $x/y\ne0$ works.
+\item For $N\ne0,1$, the simultaneous squares \eqref{eq:conc} exist exactly when $r_{4N}>0$. At $N=0,1$ there are infinitely many ratios.
+\end{enumerate}
+In each positive-rank case there are infinitely many ratios. One may choose a witness with
+\[
+ h(x/y)\ \text{or}\ h(A/B)\ \ll_\eps (2+|b|)^{1/(2r_b)+\eps}
+\]
+as appropriate. For a finite decision test use Proposition~\ref{prop:test} with $O((2+|b|)\log(2+|b|))$ terms, or use the entirely algebraic search in Corollary~\ref{cor:cutoff}.
+\end{theorem}
+
+\begin{proof}
+Both problems ask for a rational $U>0$ with
+\begin{equation}\label{eq:triple}
+ U,\quad U+4,\quad U+b\qquad\text{squares}.
+\end{equation}
+For the quartic off the diagonal take $s=x/y$, $U=(s-s^{-1})^2$ and $b=k+2$. Then $U+4=(s+s^{-1})^2$ and $U+b$ is the quartic divided by $x^2y^2$. Conversely if $\alpha^2=U,\beta^2=U+4$ take $s=(\beta+\alpha)/2$, with inverse $(\beta-\alpha)/2$. For the simultaneous squares put $U=4(A/B)^2$ and $b=4N$. In either case $U+b$ cannot vanish, because then $U$ is integral and a positive integer square cannot differ from another integer square by four.
+
+Thus \eqref{eq:triple} is equivalent to a point of $2E_{4,b}(\Q)$ off $O$ and the three roots, by the map $\kappa$ above. Such a point cannot be torsion. By Nagell--Lutz a rational torsion point on this integral monic cubic has integral coordinates, leading to the same difference-of-squares contradiction. Every double of a point of infinite order works. Taking twice the point in the last assertion about infinite order in Theorem~\ref{th:small} proves the height bound by \eqref{eq:naive} and elementary height inequalities. Distinct $U$ give distinct ratios. The diagonal and singular cases follow by direct substitution and the rational parametrization of $a^2+1=c^2$.
+
+At odd primes the model $E_{4,b}$ is good off $b(b-4)$ and multiplicative at primes dividing $b(b-4)$, since precisely two roots then coincide modulo the prime and the tangent cone is nondegenerate. The conductor exponent at $2$ is at most eight \cite[Chap.~IV]{SilvermanAdv}, so
+$\N\le256\rad(|b(b-4)|)$. This gives the asserted series length. Alternatively with $d=2$ the cutoff will find a point satisfying \eqref{eq:triple} if it exists.
+\end{proof}
+
+\subsection{The two product questions}
+
+For $N\ne0,1$ put
+\[
+ C_N:\quad V^2=t(t-1)(t+N-1),\qquad
+ \delta:C_N(\Q)\to\Q^\times/\Q^{\times2},\quad (t,V)\longmapsto\sq{t}.
+\]
+This is the first component of $\kappa$, with $\delta(O)=1$ and $\delta((0,0))=\sq{1-N}$. The curve is isomorphic to $E_{4,4N}$ by $(U,Y)=(4(t-1),8V)$, so its rank is $r_{4N}$.
+
+\begin{theorem}\label{th:prod}
+Let $N\ne0,1$ be integral. In the following tests $z$ may be taken integral.
+\begin{enumerate}
+\item Problem I is soluble exactly when $\sq{-1}\in\delta(C_N(\Q))$. If $r_{4N}=0$ this is equivalent to
+\[
+ N=1+z^2\qquad\text{or}\qquad N=(1+z^2)^2.
+\]
+\item Problem II is soluble exactly when $r_{4N}>0$ or
+\[
+ N=1-z^2\qquad\text{or}\qquad N=(z^2-1)^2 .
+\]
+\end{enumerate}
+In either problem a soluble equation has infinitely many ordered pairs precisely at positive rank. In this case there are solutions with $xy\ne0$. At rank zero, to impose $xy\ne0$ keep only the second displayed alternative in each case.
+In every soluble case there is a witness with
+\[
+ \max(h(x),h(y))\ll_\eps (2+|N|)^{1/2+\eps}.
+\]
+For $N=0$, I is impossible and II has infinitely many pairs. For $N=1$, I has just $(0,0)$ and II has infinitely many pairs.
+\end{theorem}
+
+\begin{proof}
+Set $s=-1$ in I and $s=1$ in II. For a solution of $N=(x^2-s)(y^2-s)$ put
+\[
+ t=sx^2,\qquad t'=sy^2,\qquad
+ t'=\frac{t+N-1}{t-1},\qquad V=xy(t-1).
+\]
+Since $N\ne0$, $t\ne1$, and $(t,V)$ is a point on $C_N$. Conversely a point off the roots and $O$ with $\delta=\sq{s}$ gives precisely two ordered pairs via
+\begin{equation}\label{eq:recover}
+ x=\pm\sqrt{st},\qquad y=\frac{V}{x(t-1)} .
+\end{equation}
+The roots $0,1-N$ give pairs with one coordinate zero exactly when $s(1-N)$ is a square. Both roots have $\delta=\sq{1-N}$. The missing points $O,(1,0)$ both have trivial class. This proves the criterion for I, including its boundary. In positive rank each realized class contains infinitely many points, since it contains a translate of $2C_N(\Q)$. In particular II is then soluble.
+
+For rank zero we determine the remaining torsion. For a torsion point $P$, if $2P$ were off the roots and $O$, its $t,t-1$ would be nonzero integer squares by $\kappa$ and Nagell--Lutz, which is impossible. A nonidentity root in $2C_N(\Q)$ must have all three factors nonnegative, with each nonzero one square. The root $0$ has $t-1=-1$, and the root $1-N$ would give two nonzero integer squares differing by one. Thus $2P\ne O$ forces $2P=(1,0)$ and $N=d^2$ for a positive integer $d$. For $P$ off the roots the duplication formula gives
+\[
+ t(2P)-1=\frac{((t(P)-1)^2-N)^2}{4t(P)(t(P)-1)(t(P)+N-1)}.
+\]
+It follows that $t=1\pm d$ and $t'=t$. Hence precisely the nonzero pairs arising here have $x^2=y^2=z^2$ with $N=(z^2-s)^2$. Conversely these pairs certainly work. Integrality of $z^2$, hence of $z$, follows both here and at the roots from integrality of $N$.
+
+For the height bound apply Theorem~\ref{th:small} on $C_N=E_{-1,N-1}$ with $d=2$ to the class of any admissible point, requiring infinite order at positive rank. At rank zero retain the original point. Use \eqref{eq:naive} and
+\[
+ 2h(x)=h(t),\qquad 2h(y)=h(t')\le h(t)+\log(2+|N|).
+\]
+At either admissible root one can instead directly use a pair with a zero. This also proves that the finite search of Corollary~\ref{cor:cutoff} decides the square-class condition in I. At $N=0,1$ the assertions are elementary. In II at $N=1$ take $x=(v+v^{-1})/2$, $y=(v+v^{-1})/(v-v^{-1})$ for $v\in\Q\setminus\{0,\pm1\}$.
+\end{proof}
+
+\begin{remark}
+For $N=7$ one has II at $(11/3,5/4)$, hence positive rank by the torsion test. Yet I is impossible, since $7$ is not a rational sum of two squares. For $N=53$ there is no integral pair in I, as $53$ is prime and $52$ is not a square. Nevertheless
+\[
+ \left(1+\left(\frac{34}{13}\right)^2\right)
+ \left(1+\left(\frac{12}{5}\right)^2\right)
+ =\frac{1325}{169}\cdot\frac{169}{25}=53 .
+\]
+Thus I has a rational pair and the rank is positive. Both product problems then have infinitely many solutions.
+\end{remark}
+
+\subsection{Counting witnesses}
+
+Let $v_r$ be the volume of the Euclidean unit ball in $\R^r$. For $N\ne0,1$, let $P_s(L)$ count signed ordered rational solutions of $N=(x^2-s)(y^2-s)$ with $\max(h(x),h(y))\le L$.
+
+\begin{theorem}\label{th:count}
+Suppose $r=r_{4N}>0$ and use $T,R$ for $C_N$. In each soluble case
+\[
+ P_s(L)=\frac{2\#T\,v_r(2L)^{r/2}}{\#\delta(C_N(\Q))\sqrt R}
+        +O_N(L^{(r-1)/2})\qquad (L\to\infty).
+\]
+Thus if I is soluble the two counts have the same leading term.
+\end{theorem}
+\begin{proof}
+In any fixed class of a finite-index subgroup of $C_N(\Q)$ of index $m$, the count up to height $H\le W$ is
+\[
+ \frac{\#T\,v_r W^{r/2}}{m\sqrt R}
+   +O_{N,m}(W^{(r-1)/2})
+\]
+by counting lattice points in translates of a ball, with the error bounded by the volume of a fixed-width boundary layer. Indeed the free lattice index times the torsion index is $m$. Take the subgroup $\ker\delta$. Since $t\mapsto t'$ is a fixed fractional linear involution,
+$2\max(h(x),h(y))=H(P)+O_N(1)$. Cutting at $2L\pm O_N(1)$ does not change the stated error. Finally \eqref{eq:recover} gives two pairs per point off a finite set.
+\end{proof}
+
+For completeness, in \eqref{eq:quartic} and \eqref{eq:conc} count signed ratios with height at most $L$, writing $r,T,R$ for the respective $E_{4,b}$ and assuming $r>0$. The two main terms, in that order, are
+\[
+ \frac{\#T\,v_r L^{r/2}}{2\sqrt R},\qquad
+ \frac{\#T\,v_r(2L)^{r/2}}{2^{r+2}\sqrt R}
+\]
+with error $O_b(L^{(r-1)/2})$. Indeed $2E_{4,b}(\Q)$ has index $2^{r+2}$. The first rational function $s\mapsto U$ has degree four and gives four ratios per $U$ off a finite set. The second has degree two and gives two. Each $U$ is counted twice on the elliptic curve, and for a fixed degree-$j$ morphism of the projective line the logarithmic height changes from $h$ to $jh+O(1)$.
+
+\section{Varying one coefficient}\label{sec:dens}
+
+A sign statement gives a density lower bound here. It cannot by itself rule out positive even rank on a set of positive density. We use natural densities relative to the indicated progression, with finitely many singular parameters omitted.
+
+\begin{theorem}\label{th:parity}
+Fix a nonzero integer $a$. The curves $E_{a,b}$ have odd rank with density $1/2$ as $b$ runs through any fixed arithmetic progression of integers, on either half-line. The same holds for
+\[
+ b=cp\quad\text{or}\quad b=a+cp
+\]
+with $c$ a fixed nonzero integer and $p$ running through the primes in any fixed reduced residue class.
+\end{theorem}
+
+Consequently \eqref{eq:conc}, \eqref{eq:quartic} even off the diagonal, and II in \eqref{eq:prod} each have infinitely many witnesses in lower density at least $1/2$ on every progression of their respective parameters. The prime version includes $N=cp,1+cp$ for \eqref{eq:conc} and II, and $k=cp-2,cp+2$ for the quartic. The parameters in I have density zero among the positive integers. Indeed, the product of two rational sums of two squares is a rational sum of two squares. Every prime $q\equiv3\bmod4$ therefore has even valuation. Avoiding valuation one at a finite list of such primes gives density at most $\prod_q(1-1/q+1/q^2)$, tending to zero. This last assertion concerns all integer parameters, without conditioning on local solubility. For the stronger conclusion relative to the locally soluble parameters of I, see the independent argument of \cite{Prod}.
+
+\subsection{Local signs}
+
+Here is the elementary specialization of the root-number method of Helfgott \cite{Helfgott} needed in both parts. Write $w(b)$ for the global sign and $\lambda(n)=(-1)^{\Omega(n)}$ for Liouville's function on positive integers, with $\Omega(n)$ counting prime factors with multiplicity. For a prime $q\nmid 2a$ we have
+\begin{equation}\label{eq:local}
+ w_q(b)=
+ \begin{cases}
+ -\left(\frac{a}{q}\right), & q\mid b,\\
+ -\left(\frac{-a}{q}\right),&q\mid b-a,\\
+ 1,& q\nmid b(b-a).
+ \end{cases}
+\end{equation}
+Indeed, the tangent cone at the node has slopes $\pm\sqrt a$ at $x=0$ in the first case and $\pm\sqrt{-a}$ at $x=-a$ in the second. Split multiplicative reduction has sign $-1$.
+
+\begin{lemma}\label{lem:mask}
+Fix a choice of parameters as in Theorem~\ref{th:parity}. For every $\eta>0$ there is a bounded periodic function $\rho$ of $b$, with $|\rho|\le1$, such that
+\begin{equation}\label{eq:mask}
+ w(b)=\rho(b)\lambda(|b|)\lambda(|b-a|)
+\end{equation}
+except on a set of relative upper density at most $\eta$.
+\end{lemma}
+
+\begin{proof}
+Include all primes dividing $2a$ and all primes up to a large constant $Y$ in a finite set $S$, also including those dividing $c$ for the prime version. Off $S$ discard parameters with $q^2\mid b(b-a)$ for some $q\notin S$. Among all integers of size at most $X$ these cost $O_a(X/Y+\sqrt X)$, by summing $O(X/q^2+1)$ for $q\ll_a\sqrt X$. For the prime parameters only one factor needs attention since $\pm cp$ has valuation at most one away from $S$. The other, up to sign, is $|c|p+\nu$ with fixed $\nu\ne0$, $|\nu|=|a|$. For $Y<q\le X^{1/4}$ the offending $p\le X$ lie in a reduced class modulo $q^2$, costing $O(X/(q^2\log X))$ by Brun--Titchmarsh. For larger $q$ the ordinary integer bound totals $O_{a,c}(X^{3/4}+\sqrt X)$. After normalizing within the fixed progressions, these costs have arbitrarily small upper density as $Y$ increases.
+
+For the other parameters write $n_S=n/\prod_{q\in S} q^{v_q(n)}$ for $n>0$. By \eqref{eq:local}, the product outside $S$ is
+\[
+ \lambda(|b|_S)\lambda(|b-a|_S)
+ \left(\frac{a}{|b|_S}\right)
+ \left(\frac{-a}{|b-a|_S}\right).
+\]
+The two Jacobi symbols depend only on their denominators modulo $4|a|$. For $q\in S$ discard high valuations of $b,b-a$, at arbitrarily small further cost by ordinary progression densities or the prime number theorem in fixed progressions. Here the prime parameter $cp$ has bounded valuations at $S$ except at finitely many $p$. Once these valuations are bounded, the correction from stripping $S$, including both symbols, is periodic on the chosen half-line up to finitely many terms. Indeed the signs of $b,b-a$ are eventually fixed and division by each of finitely many possible factors can be handled by enlarging the modulus. The local sign at each $q\in S$ is locally constant on the nonsingular $q$-adic locus \cite[Lemma 4.4]{Helfgott}. By compactness on the retained $q$-adic set it depends there only on a fixed residue class. Absorb those signs and the archimedean sign into $\rho$.
+\end{proof}
+
+\subsection{All integer parameters}
+
+In an ordinary progression insert \eqref{eq:mask} and split again according to the fixed period. On each resulting ray the two absolute values are eventually nonproportional affine forms with positive integral leading coefficients. Shift the initial index to make both constant terms nonnegative. The ordinary two-point Liouville estimate \cite[Theorem 1.1]{Chowla} gives average zero for their product. Letting $\eta\to0$ shows that the limiting sign average is zero. By the functional equation and \eqref{eq:bsd}, $w(b)=(-1)^{\operatorname{rank}E_{a,b}(\Q)}$. This proves the integer assertion of Theorem~\ref{th:parity}.
+
+\subsection{Prime parameters}
+
+For use with the periodic factor we spell out a progression version of a shifted-prime estimate. This subsection uses Hughes \cite[Theorem 3]{Hughes} independently of the two-point estimate above.
+
+\begin{lemma}\label{lem:prime}
+For fixed integers $A>0,\ \nu\ne0$ and any fixed bounded periodic weight $g$,
+\[
+ \sum_{p\le X}g(p)\lambda(Ap+\nu)=o(\pi(X)).
+\]
+Nonpositive arguments are omitted.
+\end{lemma}
+
+\begin{proof}
+For a period $m$ of $g$, the value $g(n)$ can be written as a fixed function of $(An+\nu)\bmod Am$. Every residue indicator on positive integers modulo an integer $M$ is a linear combination of bounded multiplicative functions. To see this for $l\equiv t\bmod M$, let $d=(t,M)$. By character orthogonality the indicator is a linear combination of $\mathbf1_{d\mid l}\chi(l/d)$ for characters modulo $M/d$. These are products of local functions of the exponents in $l$. At any prime dividing $d$ the local function vanishes at exponent zero, so write it as the difference of the function obtained by setting this value to one and the indicator of exponent zero. Expansion gives the required finite combination with each multiplicative function bounded by one. This remains true after multiplying by $\lambda(l)$.
+
+Put $w=(\log X)^{B_0}$ for the absolute exponent in \cite[Theorem 3]{Hughes}, increasing the exponent if necessary. Write $P(w)=\prod_{q\le w}q$, $V(w)=\prod_{q\le w}(1-1/q)$. By that theorem applied to this finite combination,
+\[
+ \sum_{p\le X}(\log p)g(p)\lambda(Ap+\nu)
+ =\frac{1}{V(w)}\sum_{\substack{n\le X\\(n,P(w))=1}}g(n)\lambda(An+\nu)+o(X).
+\]
+We give the sieve step so that the use of nonunit progressions is explicit. Fix a large $s$ and use the dimension-one fundamental lemma \cite[Chap.~6]{IK} at level $D=w^s$. There are upper and lower divisor weights $\xi^\pm_d$, supported on $d\mid P(w), d\le D$, of modulus at most one, with
+\[
+ \sum_{d\mid n}\xi_d^-\ \le\ \mathbf1_{(n,P(w))=1}\
+ \le\ \sum_{d\mid n}\xi_d^+,\qquad
+ \sum_d\frac{\xi_d^+-\xi_d^-}{d}\ll V(w)e^{-s}
+\]
+for fixed sufficiently large $s$ as $X\to\infty$ (any bound $o_{s\to\infty}(1)V(w)$ suffices). Replacing the indicator by the upper weight costs
+$O_g(Xe^{-s}+D/V(w))$ after normalization, by summing the difference of the bounds on all integers.
+
+For each $d\le D$, sum first over $d\mid n$ in each class modulo $m$. The argument $An+\nu$ runs, if the class is compatible, in a progression of modulus $A\,\mathrm{lcm}(m,d)$, at most a fixed power of $\log X$. For every fixed $J$ the sum of $\lambda$ along each such progression is $O_{s,A,m,\nu,J}(X(\log X)^{-J})$. This is the Siegel--Walfisz estimate for Liouville. For example, use
+$\lambda(k)=\sum_{b^2\mid k}\mu(k/b^2)$, truncate at $b\le(\log X)^{J+2}$ by absolute values, and apply Siegel--Walfisz for $\mu$ with an increased log saving after solving the resulting linear congruence. For nonunit classes of $\mu$, dividing by the common gcd gives zero if that gcd is not squarefree. Otherwise impose coprimality to that gcd on the remaining variable by splitting into reduced classes modulo the original modulus. This uses at most another fixed power of $\log X$. Taking $J$ large enough for fixed $s$ and using $V(w)^{-1}\ll\log w$ shows that the normalized upper-weight sum is $o_s(X)$. Let $s\to\infty$ and apply partial summation.
+\end{proof}
+
+For $b=cp$ or $b=a+cp$ the product of the two Liouville functions in \eqref{eq:mask} is eventually $-\lambda(|c|)\lambda(|c|p+\nu)$ with $\nu=\pm a$. Lemma~\ref{lem:prime} absorbs both the periodic correction and the progression restriction. Letting $\eta\to0$ and using the prime number theorem in fixed progressions completes Theorem~\ref{th:parity}.
+
+\section{A joint parity law for three related curves}\label{sec:joint}
+
+The two-point estimate can in fact give an exact joint law for three ranks. In this example pairwise independence coexists with an arbitrarily strong three-way bias on suitable progressions.
+
+Fix distinct integers $d_1,d_2,d_3$. For $n\notin\{d_1,d_2,d_3\}$ put
+\[
+ E_{ij}(n)=E_{d_j-d_i,\,n-d_i},\qquad
+ s_{ij}(n)=(-1)^{\operatorname{rank}E_{ij}(n)(\Q)},\qquad i<j.
+\]
+
+\begin{theorem}\label{th:joint}
+On any fixed arithmetic progression of $n$ and either half-line, each of the three signs is balanced, and each pair is independent in the limit. There is a computable real $B$ with $|B|<1$ such that the density of every prescribed triple $\varepsilon_{ij}\in\{\pm1\}$ is
+\begin{equation}\label{eq:jlaw}
+ \frac18(1+B\varepsilon_{12}\varepsilon_{13}\varepsilon_{23}).
+\end{equation}
+For each prescribed triple, these densities have infimum zero and supremum $1/4$ over the subprogressions of any given progression.
+\end{theorem}
+
+For example, the positive density for the all-odd pattern implies simultaneous solubility, with infinitely many ratios for \emph{each} parameter, of Euler's simultaneous squares \eqref{eq:conc} at
+\begin{equation}\label{eq:three}
+ N=225+400m,\qquad 81+144m,\qquad 126+225m .
+\end{equation}
+This holds in positive lower density on every progression of $m$, and in lower density at least $1/4-\eps$ on a suitable subprogression for every $\eps>0$. Indeed take $(d_1,d_2,d_3)=(0,9,25)$ and $n=225(9+16m)$. The three differences $9,25,16$ are squares, so each curve scales to $E_{1,N}$ for the corresponding $N$ in \eqref{eq:three}, which in turn scales to $E_{4,4N}$. There is no requirement that the same ratio solve the three equations.
+
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+By Lemma~\ref{lem:mask} each sign is a fixed periodic weight times
+$\lambda(|n-d_i|)\lambda(|n-d_j|)$ up to an arbitrarily small exceptional density. The product of any two such expressions has just two Liouville factors left, with distinct shifts. The same application of \cite[Theorem 1.1]{Chowla} as before shows that each single and pair average vanishes.
+
+For the product of all three signs we compute the correction exactly. Let $S$ contain $2$, the prime divisors of the progression modulus and those of all $d_i-d_j$. Put
+\[
+ C_i=\prod_{j\ne i}(d_j-d_i),\qquad
+ \chi_i(l)=\left(\frac{C_i}{l}\right)\quad (l>0\text{ odd and coprime to } C_i).
+\]
+Outside $S$, a prime $q$ divides at most one $n-d_i$. If it does, \eqref{eq:local} shows that the two incident local signs multiply to $\chi_i(q)$, independently of the valuation. Let $W_i=|n-d_i|_S$ use the stripping convention of Lemma~\ref{lem:mask}. Thus
+\begin{align*}
+ \prod_{i<j}s_{ij}(n)
+ &=\rho_S(n)\prod_{q\notin S}
+    \prod_{\substack{1\le i\le3\\ v_q(n-d_i)>0\ {\rm even}}}\chi_i(q),\\
+ \rho_S(n)&=-\prod_{q\in S}\prod_{i<j} w_q(E_{ij}(n))
+             \prod_{i=1}^3\chi_i(W_i).
+\end{align*}
+The initial minus is the product of the three archimedean signs. On the chosen ray the signs of $n-d_i$ are eventually fixed. The value $\rho_S$ is determined by the $S$-adic data off the points $n=d_i$ in any of those completions, since each stripped character depends on residues modulo $4|C_i|$ after division by the powers at $S$.
+
+Write $\overline\rho_S$ for its average on the product of the normalized local classes defining the progression. It can be approximated arbitrarily closely by truncating high valuations. Local signs can be evaluated on the remaining compact set using a finite residue partition, by the local root number formulas or the proof of \cite[Lemma 4.4]{Helfgott}. In particular this is a computable average. For $q\notin S$ the probability of a positive even valuation at a specified $n-d_i$ is
+$(1-1/q)\sum_{j\ge1}q^{-2j}=1/(q(q+1))$. The events for different $i$ are disjoint at this prime. Hence the average of the triple product is
+\begin{equation}\label{eq:jointconstant}
+ B=\overline\rho_S\prod_{q\notin S}\left(1-\frac{2k_q}{q(q+1)}\right),
+ \qquad k_q=\#\{i:\chi_i(q)=-1\}.
+\end{equation}
+To justify the limit, use the Chinese remainder theorem for any fixed finite list of primes and bounded valuations. The tail for $q>Y$ costs $O(1/Y)$ in upper density for the fixed progression by the square-divisor estimate in Lemma~\ref{lem:mask}. The product converges absolutely and all its factors are positive. Since $C_1C_2C_3$ is the negative of a square, $k_q\ge1$ at every $q\equiv3\bmod4$ outside $S$, so $|B|<1$. Expanding $\prod_{i<j}(1+\varepsilon_{ij}s_{ij})/8$ gives \eqref{eq:jlaw}.
+
+For the extremal statement, pass to a subprogression fixing the $S$-adic factor $\rho_S$ by local constancy, starting at any nonsingular integer far enough along the progression. Choose a prime $q_0\equiv3\bmod4$ outside $S$. At this prime one can either avoid every $d_i$ modulo $q_0^2$ or arrange valuation exactly two at an $i$ with $\chi_i(q_0)=-1$, by working modulo $q_0^3$. Hence one can choose either sign for the resulting finite product. At all remaining primes $q\notin S$ up to $Y>q_0$ avoid the three residues modulo $q^2$. The Chinese remainder theorem permits all these choices. On each resulting progression the remaining factors of \eqref{eq:jointconstant} are precisely the tail beyond $Y$, which tends to one. This proves both asserted extrema.
+\end{proof}
+
+\subsection{The full joint law and arbitrary runs}\label{sec:graph}
+
+One can go much further by using a separate recent result. This subsection invokes Vojdanovski's all-orders affine Chowla theorem \cite[Theorem 1]{Voj}. Its statement with a periodic weight is precisely what is needed. A formalization is listed at Palomar under the identifier in \cite{Voj}. We use the written theorem as an input. The earlier numbered theorems, including Theorem~\ref{th:joint}, are independent of this all-orders result. For related work on the local correction to Liouville signs in a different elliptic family see Pouly \cite{Pouly}.
+
+Take a finite list of curves of the form
+\[
+ E_e(n)=E_{a_e,b_e(n)},\qquad 0\ne a_e\in\Z,\qquad
+ b_e(n)=u_e n+v_e\in\Z[n],\quad u_e\ne0.
+\]
+Use as vertices the distinct rational roots of the polynomials $b_e,b_e-a_e$. Draw one edge $e$ from the root of $b_e$ to the root of $b_e-a_e$. Parallel edges are allowed. Write $s_e(n)=(-1)^{\operatorname{rank}E_e(n)(\Q)}$. Discard the finitely many singular specializations.
+
+\begin{theorem}\label{th:graph}
+On every fixed arithmetic progression and either half-line, the joint natural distribution of all the $s_e$ exists and is computable. Given a nonempty sublist $F$ of edges, the mean of $\prod_{e\in F}s_e$ is zero if any vertex has odd degree in $F$. Otherwise it is the product of a finite-place average and an absolutely convergent Euler product as in \eqref{eq:graphmean}. In particular, if the graph is a forest the signs are independent fair signs in the limit.
+\end{theorem}
+
+\begin{corollary}\label{cor:runs}
+For fixed nonzero $a$, distinct integer shifts $h_1,\ldots,h_l$ and any prescribed rank parities, the density with those parities on
+\[
+ E_{a,n+h_1},\dots,E_{a,n+h_l}
+\]
+is $2^{-l}$ on every fixed progression and either half-line. In particular for every fixed $l$ the starting integers of runs of $l$ consecutive parameters all admitting infinitely many ratios have lower density at least $2^{-l}$ in each of \eqref{eq:conc} and \eqref{eq:quartic}. The same holds for infinitely many pairs in II.
+\end{corollary}
+
+\begin{proof}[Proof of the corollary]
+The graph on the integers with edges joining $-h_i$ to $a-h_i$ is contained in the disjoint union of the paths of step $|a|$ and has no repeated edge. Apply Theorem~\ref{th:graph}. For the quartic take $a=4$ and shifts beginning at $2$. For the other two questions use $E_{1,N}\simeq E_{4,4N}$. Odd rank suffices in each case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:graph}]
+For each vertex $i$ let $L_i(n)$ be the primitive integral affine form having that root and positive slope. Each endpoint polynomial is an integer multiple of its corresponding $L_i$. In the product of the approximations \eqref{eq:mask} for $e\in F$, these multipliers contribute constant Liouville signs. The remaining factors are $\lambda(|L_i(n)|)$ exactly at vertices of odd degree. If there are any, their forms are pairwise nonproportional. On the chosen ray the absolute values eventually become affine forms of positive slope in the progression index. The all-orders theorem with the fixed periodic factor gives mean zero. The exceptional upper density can be made arbitrarily small, proving the first case.
+
+Suppose all degrees are even. Include in $S$ the primes dividing $2$, the progression modulus, the $a_e$, the endpoint multipliers, the slopes of the $L_i$, and their pairwise resultants. For the incident edges at $i$ let $\alpha_{e,i}$ be $a_e$ at the initial endpoint and $-a_e$ at the final endpoint. Put
+\[
+ \chi_i(l)=\left(\frac{\prod_{e\in F:\,e\ni i}\alpha_{e,i}}{l}\right),
+ \qquad
+ k_q=\#\{i:\chi_i(q)=-1\}\quad(q\notin S).
+\]
+Outside $S$ only one $L_i(n)$ can vanish modulo $q$, and the minus signs in \eqref{eq:local} occur an even number of times at that vertex. Hence the product of the local signs over $F$ equals $\chi_i(q)$ when $q\mid L_i(n)$, and equals $1$ if no such $i$ occurs. The computation of \eqref{eq:jointconstant} gives the mean
+\begin{equation}\label{eq:graphmean}
+ \mathbb E_S\left[(-1)^{|F|}
+   \prod_{q\in S}\prod_{e\in F} w_q(E_e(n))
+   \prod_i \chi_i(|L_i(n)|_S)\right]
+   \prod_{q\notin S}\left(1-\frac{2k_q}{q(q+1)}\right).
+\end{equation}
+Here $\mathbb E_S$ uses the normalized local classes and the eventual signs of the forms. The same proof works because each primitive affine form has just one root modulo every $q^j$ with $q\notin S$. In particular the square-divisor tail and the errors of local truncation tend to zero with computable bounds. The empty product has mean one. For each sign pattern the indicator is the product of $(1+\varepsilon_e s_e)/2$ over all edges. Expansion proves existence and computability. In a forest every nonempty edge set has a vertex of degree one, so only the empty product contributes.
+\end{proof}
+
+\section{Exact densities on quadratic-twist families}\label{sec:twist}
+
+Fix $a,b\in\Z$ with $ab(a-b)\ne0$. Let $\mathcal A(d)$ be the assertion that for some $AB\ne0$
+\[
+ A^2+adB^2,\qquad A^2+bdB^2
+\]
+are both squares. Let $w_d,r_d$ denote the sign and rank of $E_{ad,bd}$, the quadratic twist by $d$ of $E=E_{a,b}$. Here $d$ runs through nonzero integers.
+
+\begin{theorem}\label{th:ray}
+For each fixed progression of $d$ and either choice of sign of $d$, the following relative limits exist and coincide.
+\begin{enumerate}
+\item the density of $d$ satisfying $\mathcal A(d)$,
+\item the density with infinitely many ratios $A/B$,
+\item the density with $w_d=-1$,
+\item the density with $r_d=1$,
+\item the mean of $r_d$.
+\end{enumerate}
+Their common value is a computable rational number given by \eqref{eq:localmean} below. With both signs together, unrestricted and ordered by absolute value, it is $1/2$. The same half holds when restricted to signed squarefree parameters ordered by absolute value.
+\end{theorem}
+
+\begin{proof}
+A point of infinite order can be doubled to give nonzero squares $U,U+ad,U+bd$. Thus positive rank suffices for infinitely many ratios. Conversely a solution gives such a triple with $U=(A/B)^2>0$, allowing a zero among the last two entries. If one vanishes, $d$ lies in one of at most two rational square classes. Otherwise at rank zero the point above $U$ is torsion of order greater than two. There are only finitely many square classes of $d$ for which this is possible. Indeed over $\Q(\sqrt d)$ the map
+\[
+ (U,Y)\longmapsto (U/d,Y/(d\sqrt d))
+\]
+takes the point to torsion of degree at most two on the fixed $E$. There are finitely many such points by bounded naive height of torsion and Northcott's theorem. For $Y\ne0$ the square class of the square of the second coordinate determines $\sq{d}$. A finite union of square classes contributes $O_{a,b}(\sqrt X)$ integers of absolute value at most $X$.
+
+On signed squarefree $t$, Goldfeld's density theorem \cite[Theorem 1.2]{Gold} and the mean theorem \cite[Theorem 1.1]{Mean} apply to the analytic rank, which is $r_t$ by \eqref{eq:bsd}. The rank-one density is $1/2$, the mean rank is $1/2$, and the nonnegative difference implies
+\[
+ F(X)=\sum_{\substack{0<|t|\le X\\t\ {\rm squarefree}\\r_t\ge2}}r_t=o(X).
+\]
+For arbitrary $d=e^2t$, $e>0$, we have $r_d=r_t$, so the analogous sum is
+$\sum_{e\le\sqrt X} F(X/e^2)=o(X)$ by the summable majorant $O(X/e^2)$. The same argument transfers the unrestricted signed density $1/2$ by decomposing the counts over $e$. On any fixed progression and chosen half-line the exceptional rank sum remains negligible. Since parity equals the root-number parity, the first, second, fourth and fifth limits thus reduce to the third.
+
+We compute that limit. Let $S$ contain $2$ and all primes of bad reduction of $E$, and take it finite. For $p\in S$, put $v_p=v_p(d)$, $u_p=d/p^{v_p}$ and let $W_p(d)$ be the local sign of the twist at $p$. This depends only on the local square class, determined by $v_p\bmod2$ and $u_p\bmod p$ for odd $p$, or $u_2\bmod8$ for $p=2$. Write $\chi_4$ for the nontrivial character modulo four. At $p\notin S$ the sign is $1$ for even $v_p$, and $\chi_4(p)$ for odd $v_p$. Indeed a ramified quadratic twist of a good curve at an odd prime has sign the quadratic character evaluated at $-1$. The unramified two-dimensional representation after unitary normalization has determinant one, so the two character root numbers multiply to the square of the quadratic Gauss sum divided by $p$. This is $\left(\frac{-1}p\right)$. Hence, including the archimedean sign,
+\[
+ w_d=-\chi_4(|u_2|)\prod_{\substack{p\in S\\p\ne2}}\chi_4(p)^{v_p}
+                    \prod_{p\in S}W_p(d).
+\]
+The absolute value in $\chi_4(|u_2|)$ uses the fixed sign of $d$.
+
+For $d\equiv j\bmod m$, independently sample $d_p$ from normalized Haar measure on $j+m\Z_p$ for each $p\in S$. In the preceding expression replace $d$ locally by $d_p$ and $|u_2|$ by the prescribed sign times the $2$-adic unit part of $d_2$. With this convention the common limit is
+\begin{equation}\label{eq:localmean}
+ \frac12\left(1+
+ \mathbb E\left[\chi_4(|u_2|)
+       \prod_{\substack{p\in S\\p\ne2}}\chi_4(p)^{v_p}
+       \prod_{p\in S}W_p(d_p)\right]\right).
+\end{equation}
+Indeed, truncated valuations and the required unit classes are equidistributed with these laws by the Chinese remainder theorem. The remaining tails have arbitrarily small measure and upper density. Each local expectation is rational and computable. If $v_p(j)<v_p(m)$ the valuation is fixed and one counts a finite set of unit residues. Otherwise the excess valuation over $v_p(m)$ has probabilities $(1-1/p)p^{-k}$ for $k\ge0$, with uniform unit part. Summing by parity is geometric. Computing the signs on these finitely many local square classes finishes the calculation.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BJ}
+A.~Bremner and J.~W.~Jones, On the equation $x^4+mx^2y^2+y^4=z^2$, \emph{J. Number Theory} \textbf{50} (1995), 286--298. \href{https://doi.org/10.1006/jnth.1995.1021}{DOI}.
+\bibitem{Brown}
+E.~Brown, $x^4+dx^2y^2+y^4=z^2$: some cases with only trivial solutions, and a solution Euler missed, \emph{Glasgow Math. J.} \textbf{31} (1989), 297--307. \href{https://doi.org/10.1017/S0017089500007862}{DOI}.
+\bibitem{Cassels}
+J.~W.~S.~Cassels, Bounds for the least solutions of homogeneous quadratic equations, \emph{Proc. Cambridge Philos. Soc.} \textbf{51} (1955), 262--264.
+\bibitem{Ehlers}
+G.~Ehlers, Annotated translations of E696 and E755, \emph{Euleriana} \textbf{4} (2024), no.~1, 43--62, and no.~2, 108--133. \href{https://doi.org/10.56031/2693-9908.1069}{E696}, \href{https://doi.org/10.56031/2693-9908.1070}{E755}.
+\bibitem{E696}
+L.~Euler, De casibus quibus hanc formulam $x^4+kxxyy+y^4$ ad quadratum reducere licet, \emph{Nova Acta Acad. Sci. Imper. Petropolitanae} \textbf{10} (1797), 27--40. \href{https://scholarlycommons.pacific.edu/euler-works/696/}{Euler Archive E696}.
+\bibitem{E702}
+L.~Euler, De novo genere quaestionum arithmeticarum pro quibus solvendis certa methodus adhuc desideratur, \emph{Nova Acta Acad. Sci. Imper. Petropolitanae} \textbf{11} (1798), 78--93. \href{https://scholarlycommons.pacific.edu/euler-works/702/}{Euler Archive E702}.
+\bibitem{Fisher}
+T.~Fisher, The invariants of a genus one curve. \arx{math/0610318}.
+\bibitem{Fisher5}
+T.~Fisher, Invariant theory for the elliptic normal quintic, II. The covering map. \arx{1303.2550}.
+\bibitem{FS}
+T.~A.~Fisher and G.~F.~Sills, Local solubility and height bounds for coverings of elliptic curves. \arx{1103.4944}.
+\bibitem{Helfgott}
+H.~A.~Helfgott, On the behaviour of root numbers in families of elliptic curves. \arx{math/0408141}.
+\bibitem{Hua}
+M.~Hua, The open problems and conjectures in Euler's works, and what became of them. \hex{2612.07130}.
+\bibitem{Hughes}
+S.~D.~Hughes, Two-point Chowla and multiplicative functions at shifted primes. \arx{2612.15815}.
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer. Math. Soc., 2004.
+\bibitem{KSS}
+H.~Knaf, E.~Selder and K.~Spindler, An algorithm to find rational points on elliptic curves related to the concordant form problem. \arx{1907.02148}.
+\bibitem{Lang}
+S.~Lang, Conjectured Diophantine estimates on elliptic curves, \emph{Arithmetic and Geometry}, Vol.~I, Progr. Math. \textbf{35}, Birkh\"auser, 1983, 155--171. \href{https://doi.org/10.1007/978-1-4757-9284-3_7}{DOI}.
+\bibitem{Prod}
+W.~Nilsson, Euler's product and failures of the Hasse principle (2026). \href{https://github.com/WillyNilsson/ResearchReplay/tree/23261e7d74b19c5f5dabfe91a97e9d9147361b08/research-notes/historical-problems/euler-products}{Companion paper and code}.
+\bibitem{Ono}
+K.~Ono, Euler's concordant forms, \emph{Acta Arith.} \textbf{78} (1996), 101--123. \href{https://doi.org/10.4064/aa-78-2-101-123}{DOI}.
+\bibitem{Chowla}
+OpenAI, Ordinary two-point correlations of multiplicative functions, September 24, 2026. \oai{Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026}{final}.
+\bibitem{Mean}
+OpenAI, The mean analytic rank of quadratic twists of elliptic curves, October 6, 2026. \oai{The-mean-analytic-rank-of-quadratic-twists-of-elliptic-curves-October-6-2026}{paper}.
+\bibitem{Gold}
+OpenAI, Goldfeld's analytic density conjecture and the 2-converse for elliptic curves, October 7, 2026. \oai{Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026}{paper}.
+\bibitem{ABC}
+OpenAI, The $abc$ conjecture, December 11, 2026. \oai{The-abc-conjecture-December-11-2026}{paper}.
+\bibitem{RH}
+OpenAI, The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers, December 19, 2026. \oai{The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{paper}.
+\bibitem{BSD}
+OpenAI, The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$, December 25, 2026. \oai{The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026}{paper}.
+\bibitem{Petsche}
+C.~Petsche, Small rational points on elliptic curves over number fields. \arx{math/0508160}.
+\bibitem{PhamA}
+M.~K.~Pham, Decidability of rational points on abelian torsors and Kummer surfaces, and terminating algorithms for Mordell--Weil and Tate--Shafarevich groups. \hex{2612.04924}.
+\bibitem{PhamB}
+M.~K.~Pham, All-rank Goldfeld--Szpiro bounds, uniform regulator positivity, vertical zero repulsion, Hindry Brauer--Siegel fluctuations, and complete Tate--Shafarevich group decidability. \hex{2612.09529}.
+\bibitem{SS}
+E.~Selder and K.~Spindler, On $\theta$-congruent numbers, rational squares in arithmetic progressions, concordant forms and elliptic curves. \arx{1408.1522}.
+\bibitem{Pouly}
+B.~Pouly, Elliptic root numbers and a signed squarefree variance for a quartic Liouville correlation. \hex{2611.01201}.
+\bibitem{SilvermanAdv}
+J.~H.~Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Springer, 1994.
+\bibitem{Surroca}
+A.~Surroca Ortiz, Conjectural estimates on the Mordell--Weil and Tate--Shafarevich groups of an abelian variety. \arx{0801.1054}.
+\bibitem{Voj}
+V.~Vojdanovski, Ordinary Chowla correlations of all orders. \hex{2612.02033v2}. See also \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000089&version=2}{Palomar 2026-12-18-000089, version 2}, affine statement.
+\end{thebibliography}
+\end{document}
