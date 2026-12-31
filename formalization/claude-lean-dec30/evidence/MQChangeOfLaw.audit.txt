@@ -1,0 +1,31 @@
+Verified theorem MQChangeOfLaw.change_of_law : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (π v : ι → ℝ)
+  (b x : ι → ι → ℝ),
+  (∀ (i : ι), 0 < π i) →
+    (∀ (i j : ι), 0 ≤ b i j) →
+      (∀ (i : ι), b i i = 0) →
+        (∀ (i j : ι), π i * b i j = π j * b j i) →
+          (∀ (i : ι), 0 < v i) →
+            (∀ (i j : ι), 0 ≤ x i j) →
+              (∀ (i j : ι), x i j = x j i) →
+                ∃ m q,
+                  (∀ (i : ι), 0 < m i) ∧
+                    (∀ (i j : ι), 0 ≤ q i j) ∧
+                      (∀ (i : ι), q i i = 0) ∧
+                        (∀ (i j : ι), m i * q i j = m j * q j i) ∧
+                          (∀ (i : ι) (l : List ι),
+                              MQBalance.mass m q i l =
+                                MQBalance.mass π b i l * v i * v (MQBalance.lastState i l) *
+                                  MQBalance.pen (fun a c => Real.exp (-x a c)) i l) ∧
+                            (∀ (i : ι) (l : List ι),
+                                MQBalance.pen (fun a c => Real.exp (-x a c)) i l =
+                                  Real.exp (-MQChangeOfLaw.pathCost x i l)) ∧
+                              ∑ i, ∑ j, m i * q i j * x i j ≤ ∑ i, m i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQChangeOfLaw.pathCost.eq_2 : ∀ {ι : Type u_1} (x : ι → ι → ℝ) (x_1 j : ι) (l : List ι),
+  MQChangeOfLaw.pathCost x x_1 (j :: l) =
+    x x_1 j + MQChangeOfLaw.pathCost x j l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQChangeOfLaw.pathCost.eq_1 : ∀ {ι : Type u_1} (x : ι → ι → ℝ) (x_1 : ι),
+  MQChangeOfLaw.pathCost x x_1 [] = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQChangeOfLaw.pen_exp : ∀ {ι : Type u_1} [Fintype ι] (x : ι → ι → ℝ) (i : ι) (l : List ι),
+  MQBalance.pen (fun a c => Real.exp (-x a c)) i l =
+    Real.exp (-MQChangeOfLaw.pathCost x i l) | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 4

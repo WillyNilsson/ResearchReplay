@@ -1,0 +1,108 @@
+Verified theorem QTypeRounding.offSum_cast_le : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 → ↑(QTypeRounding.offSum k W p) ≤ ↑k * (1 - W p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.pivot_ent : ∀ (w v : ℝ),
+  0 ≤ w → w ≤ v → v ≤ 1 → v * Real.log v - w * Real.log w ≤ v - w | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.offSum_le : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 → QTypeRounding.offSum k W p ≤ k | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cross_entropy_increase_max_pivot : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 →
+      0 < k →
+        ∀ (P : Fin K → ℝ) (n : ℕ),
+          (∀ (y : Fin K), 0 ≤ P y) →
+            ∑ y, P y = 1 →
+              (∀ (y : Fin K), P y ≤ P p) →
+                ↑k * (QTypeRounding.crossEnt (QTypeRounding.V k W p) P - QTypeRounding.crossEnt W P) ≤
+                  (↑K - 1) * Real.log (↑K * (↑n + 1)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.sum_erase_mul : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  ∑ y, W y = 1 → ∑ z ∈ Finset.univ.erase p, ↑k * W z = ↑k * (1 - W p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.one_le_K : ∀ {K : ℕ} (p : Fin K), 1 ≤ ↑K | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.pivot_ge_of_max : ∀ {K : ℕ} (P : Fin K → ℝ) (p : Fin K) (n : ℕ),
+  ∑ y, P y = 1 → (∀ (y : Fin K), P y ≤ P p) → 1 / (↑K * (↑n + 1)) ≤ P p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.pivot_increase : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 →
+      0 ≤ ↑(QTypeRounding.cnt k W p p) - ↑k * W p ∧
+        ↑(QTypeRounding.cnt k W p p) - ↑k * W p ≤ ↑K - 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.neg_mul_log_le : ∀ (b : ℝ),
+  0 ≤ b → -(b * Real.log b) ≤ Real.exp (-1) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.mul_div_self' : ∀ (a c : ℝ),
+  c ≠ 0 → c * a / c = a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cnt_pivot : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  QTypeRounding.cnt k W p p = k - QTypeRounding.offSum k W p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.smoothed_ge : ∀ {K : ℕ} (q q' : Fin K → ℝ) (n : ℕ),
+  (∀ (y : Fin K), 0 ≤ q' y) →
+    (∀ (y : Fin K), q y = (1 - 1 / (↑n + 1)) * q' y + 1 / (↑n + 1) / ↑K) →
+      ∀ (y : Fin K), 1 / (↑K * (↑n + 1)) ≤ q y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.sum_erase_eq : ∀ {K : ℕ} (f : Fin K → ℝ) (p : Fin K),
+  f p + ∑ z ∈ Finset.univ.erase p, f z = ∑ z, f z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.rounding_properties : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 →
+      ∑ y, QTypeRounding.cnt k W p y = k ∧
+        (∀ (y : Fin K),
+            y ≠ p → 0 ≤ ↑k * W y - ↑(QTypeRounding.cnt k W p y) ∧ ↑k * W y - ↑(QTypeRounding.cnt k W p y) < 1) ∧
+          (0 ≤ ↑(QTypeRounding.cnt k W p p) - ↑k * W p ∧ ↑(QTypeRounding.cnt k W p p) - ↑k * W p ≤ ↑K - 1) ∧
+            ∀ (y : Fin K),
+              y ≠ p → W y = 0 → QTypeRounding.cnt k W p y = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.support_preserved : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K) (S : Fin K → ℝ),
+  0 < S p →
+    (∀ (y : Fin K), W y ≠ 0 → S y ≠ 0) →
+      ∀ (y : Fin K), QTypeRounding.V k W p y ≠ 0 → S y ≠ 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.log_le_mul_exp : ∀ (y : ℝ),
+  0 < y → Real.log y ≤ y * Real.exp (-1) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.mul_log_le_mul_log_add : ∀ (a b : ℝ),
+  0 ≤ a → 0 ≤ b → a * Real.log a ≤ a * Real.log (a + b) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.erase_sum_le_const : ∀ {K : ℕ} (f : Fin K → ℝ) (p : Fin K) (c : ℝ),
+  (∀ z ∈ Finset.univ.erase p, f z ≤ c) →
+    ∑ z ∈ Finset.univ.erase p, f z ≤ (↑K - 1) * c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.no_new_support : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p y : Fin K),
+  y ≠ p → W y = 0 → QTypeRounding.cnt k W p y = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.h_subadd : ∀ (a b : ℝ),
+  0 ≤ a →
+    0 ≤ b →
+      -((a + b) * Real.log (a + b)) ≤
+        -(a * Real.log a) + -(b * Real.log b) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.mul_div_self'' : ∀ (a c : ℝ),
+  c ≠ 0 → c * (a / c) = a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cnt.eq_1 : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p y : Fin K),
+  QTypeRounding.cnt k W p y =
+    if y = p then k - QTypeRounding.offSum k W p else ⌊↑k * W y⌋₊ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cnt_off : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p y : Fin K),
+  y ≠ p → QTypeRounding.cnt k W p y = ⌊↑k * W y⌋₊ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.scaled_h : ∀ (k b : ℝ),
+  1 ≤ k →
+    0 ≤ b →
+      b ≤ 1 →
+        k * -(b / k * Real.log (b / k)) ≤ Real.log k + Real.exp (-1) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cnt_sum : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 → ∑ y, QTypeRounding.cnt k W p y = k | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.entropy_loss : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 →
+      0 < k →
+        ↑k * (QTypeRounding.ent W - QTypeRounding.ent (QTypeRounding.V k W p)) ≤
+          (↑K - 1) * (Real.log ↑k + Real.exp (-1)) + (↑K - 1) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.off_decrement : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∀ (y : Fin K),
+      y ≠ p →
+        0 ≤ ↑k * W y - ↑(QTypeRounding.cnt k W p y) ∧
+          ↑k * W y - ↑(QTypeRounding.cnt k W p y) < 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.cross_entropy_increase : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  (∀ (y : Fin K), 0 ≤ W y) →
+    ∑ y, W y = 1 →
+      0 < k →
+        ∀ (S : Fin K → ℝ) (n : ℕ),
+          (∀ (y : Fin K), 0 ≤ S y) →
+            (∀ (y : Fin K), S y ≤ 1) →
+              1 / (↑K * (↑n + 1)) ≤ S p →
+                ↑k * (QTypeRounding.crossEnt (QTypeRounding.V k W p) S - QTypeRounding.crossEnt W S) ≤
+                  (↑K - 1) * Real.log (↑K * (↑n + 1)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.offSum.eq_1 : ∀ {K : ℕ} (k : ℕ) (W : Fin K → ℝ) (p : Fin K),
+  QTypeRounding.offSum k W p = ∑ z ∈ Finset.univ.erase p, ⌊↑k * W z⌋₊ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QTypeRounding.K_pos : ∀ {K : ℕ} (p : Fin K), 0 < ↑K | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 30

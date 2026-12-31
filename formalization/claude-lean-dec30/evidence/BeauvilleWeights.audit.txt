@@ -1,0 +1,62 @@
+Verified theorem BeauvilleWeights.NoTwoZeros._sparseCasesOn_1.else_eq : ∀ {α : Type u} {motive : List α → Sort u_1}
+  (t : List α) (cons : (head : α) → (tail : List α) → motive (head :: tail))
+  («else» : Nat.hasNotBit 2 t.ctorIdx → motive t) (h : Nat.hasNotBit 2 t.ctorIdx),
+  BeauvilleWeights.NoTwoZeros._sparseCasesOn_1 t cons «else» = «else» h | axioms [propext]
+Verified theorem BeauvilleWeights.block_sum : ∀ (b : List ℕ),
+  2 ≤ b.length → BeauvilleWeights.NoTwoZeros b → 1 ≤ b.sum | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem BeauvilleWeights.flatten_sum : ∀ (blocks : List (List ℕ)),
+  blocks.flatten.sum = (List.map List.sum blocks).sum | axioms [propext]
+Verified theorem BeauvilleWeights.block_ge._proof_1_1 : ∀ (x : ℕ) (s : List ℕ),
+  ¬2 ≤ s.length + 1 + 1 → False | axioms [propext, Quot.sound]
+Verified theorem BeauvilleWeights.block_ge : ∀ x ≤ 1,
+  ∀ (b : List ℕ), BeauvilleWeights.BlockOK x b → x ≤ b.sum | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem BeauvilleWeights.NoTwoZeros.eq_1 : ∀ (a b : ℕ) (t : List ℕ),
+  BeauvilleWeights.NoTwoZeros (a :: b :: t) =
+    ((a ≠ 0 ∨ b ≠ 0) ∧ BeauvilleWeights.NoTwoZeros (b :: t)) | axioms [propext]
+Verified theorem _private.BeauvilleWeights.0.BeauvilleWeights.NoTwoZeros.match_1.eq_2 : ∀ (motive : List ℕ → Sort u_1)
+  (x : List ℕ) (h_1 : (a b : ℕ) → (t : List ℕ) → motive (a :: b :: t)) (h_2 : (x : List ℕ) → motive x),
+  (∀ (a b : ℕ) (t : List ℕ), x = a :: b :: t → False) →
+    (match x with
+      | a :: b :: t => h_1 a b t
+      | x => h_2 x) =
+      h_2 x | axioms [propext]
+Verified theorem _private.BeauvilleWeights.0.BeauvilleWeights.NoTwoZeros.match_1.eq_1 : ∀ (motive : List ℕ → Sort u_1)
+  (a b : ℕ) (t : List ℕ) (h_1 : (a b : ℕ) → (t : List ℕ) → motive (a :: b :: t)) (h_2 : (x : List ℕ) → motive x),
+  (match a :: b :: t with
+    | a :: b :: t => h_1 a b t
+    | x => h_2 x) =
+    h_1 a b t | axioms [propext]
+Verified theorem BeauvilleWeights.block_sum._proof_1_3 : ∀ (x y : ℕ) (s : List ℕ),
+  x ≠ 0 ∨ y ≠ 0 → ¬1 ≤ x + (y + s.sum) → False | axioms [propext, Quot.sound]
+Verified theorem BeauvilleWeights.downward_closure_weight : ∀ {α : Type u_1} [inst : PartialOrder α] (nz : α → Prop)
+  (w : α → ℤ) (e : α) (q : ℤ),
+  (∀ (J : α), e ≤ J) →
+    (nz e → w e ≤ q) →
+      (∀ (J J' : α), J ≤ J' → nz J → nz J' → w J ≤ w J') →
+        ∀ (J : α), (∃ K, J ≤ K ∧ (K = e ∨ nz K ∧ w K ≤ q)) → nz J → w J ≤ q | axioms [propext]
+Verified theorem BeauvilleWeights.block_ge._proof_1_2 : ∀ x ≤ 1,
+  ∀ (y z : ℕ) (s : List ℕ), 1 ≤ (y :: z :: s).sum → ¬x ≤ (y :: z :: s).sum → False | axioms [propext, Quot.sound]
+Verified theorem BeauvilleWeights.sum_le._proof_1_1 : ∀ {a : ℕ} {b l₁ : List ℕ} {l₂ : List (List ℕ)},
+  a ≤ b.sum →
+    l₁.sum ≤ (List.map List.sum l₂).sum →
+      ¬a + l₁.sum ≤ b.sum + (List.map List.sum l₂).sum → False | axioms [propext, Quot.sound]
+Verified theorem BeauvilleWeights.sum_le : ∀ (old : List ℕ) (blocks : List (List ℕ)),
+  List.Forall₂ BeauvilleWeights.BlockOK old blocks →
+    (∀ x ∈ old, x ≤ 1) → old.sum ≤ (List.map List.sum blocks).sum | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem BeauvilleWeights.NoTwoZeros.eq_def : ∀ (x : List ℕ),
+  BeauvilleWeights.NoTwoZeros x =
+    match x with
+    | a :: b :: t => (a ≠ 0 ∨ b ≠ 0) ∧ BeauvilleWeights.NoTwoZeros (b :: t)
+    | x => True | axioms [propext]
+Verified theorem BeauvilleWeights.NoTwoZeros.eq_2 : ∀ (x : List ℕ),
+  (∀ (a b : ℕ) (t : List ℕ), x = a :: b :: t → False) → BeauvilleWeights.NoTwoZeros x = True | axioms [propext]
+Verified theorem BeauvilleWeights.weight_mono._proof_1_1 : ∀ (old pre suf : List ℕ) (blocks : List (List ℕ)),
+  old.sum ≤ (List.map List.sum blocks).sum →
+    blocks.flatten.sum = (List.map List.sum blocks).sum →
+      ¬old.sum ≤ pre.sum + blocks.flatten.sum + suf.sum → False | axioms [propext, Quot.sound]
+Verified theorem BeauvilleWeights.weight_mono : ∀ (old pre suf : List ℕ) (blocks : List (List ℕ)),
+  old ≠ [] →
+    (∀ x ∈ old, x ≤ 1) →
+      List.Forall₂ BeauvilleWeights.BlockOK old blocks →
+        -1 + ↑old.sum ≤ -1 + ↑(pre ++ blocks.flatten ++ suf).sum | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 17

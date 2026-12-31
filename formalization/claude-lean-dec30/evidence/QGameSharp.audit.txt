@@ -1,0 +1,72 @@
+Verified theorem QGameSharp.sharp_attained : ∀ (a : ℝ),
+  0 < a →
+    a < 1 →
+      ∃ P Q H,
+        QGameCore.Law 0 P Q H ∧
+          (∀ (P' Q' H' : Fin 3 → ℝ),
+              QGameCore.Law a P' Q' H' →
+                QGameCore.score (QGameTriplesUpper.fw (QGuessComplete.hstar a))
+                    (QGameTriplesUpper.gw (QGuessComplete.hstar a)) P' Q' ≤
+                  (1 - a ^ 2) *
+                        QGameCore.score (QGameTriplesUpper.fw (QGuessComplete.hstar a))
+                          (QGameTriplesUpper.gw (QGuessComplete.hstar a)) P Q +
+                      (1 - (1 - a ^ 2)) *
+                        (QGameTriplesUpper.fw (QGuessComplete.hstar a) 2 +
+                          QGameTriplesUpper.gw (QGuessComplete.hstar a) 2) -
+                    QGuessFixed.Delta a) ∧
+            QGameCore.play a (QGameTriplesUpper.fw (QGuessComplete.hstar a))
+              (QGameTriplesUpper.gw (QGuessComplete.hstar a))
+              ((1 - a ^ 2) *
+                    QGameCore.score (QGameTriplesUpper.fw (QGuessComplete.hstar a))
+                      (QGameTriplesUpper.gw (QGuessComplete.hstar a)) P Q +
+                  (1 - (1 - a ^ 2)) *
+                    (QGameTriplesUpper.fw (QGuessComplete.hstar a) 2 +
+                      QGameTriplesUpper.gw (QGuessComplete.hstar a) 2) -
+                QGuessFixed.Delta a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameSharp.main_upper : ∀ {I : Type} [inst : Fintype I] (f g : I → ℝ),
+  (∀ (i : I), 0 ≤ f i) →
+    (∀ (i : I), 0 ≤ g i) →
+      ∑ i, (f i + g i) = 1 →
+        ∀ (k : I),
+          (∀ (i : I), f i + g i ≤ f k + g k) →
+            ∀ {a s u v : ℝ},
+              0 < a →
+                a < 1 →
+                  s = 1 - a ^ 2 →
+                    0 ≤ u →
+                      u ≤ 1 →
+                        0 ≤ v →
+                          v ≤ 1 →
+                            u ≤ √(1 - s + s * v ^ 2) →
+                              ∀ {P Q H : I → ℝ},
+                                QGameCore.Law v P Q H →
+                                  QGameCore.play u f g
+                                    (s * QGameCore.score f g P Q + (1 - s) * (f k + g k) -
+                                      QGuessFixed.Delta a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameSharp.erasure_gap : ∀ {I : Type} [inst : Fintype I] (f g : I → ℝ),
+  (∀ (i : I), 0 ≤ f i) →
+    (∀ (i : I), 0 ≤ g i) →
+      ∑ i, (f i + g i) = 1 →
+        ∀ (k : I),
+          (∀ (i : I), f i + g i ≤ f k + g k) →
+            ∀ {a s u v r₁ r₂ : ℝ},
+              0 < a →
+                a < 1 →
+                  s = 1 - a ^ 2 →
+                    0 < r₁ →
+                      r₂ = r₁ * s →
+                        0 ≤ u →
+                          u ≤ 1 →
+                            0 ≤ v →
+                              v ≤ 1 →
+                                u ≤ √(1 - s + s * v ^ 2) →
+                                  ∀ {P Q H : I → ℝ},
+                                    QGameCore.Law v P Q H →
+                                      ∃ P' Q' H',
+                                        QGameCore.Law u P' Q' H' ∧
+                                          r₂ * QGameCore.score f g P Q + (1 - r₂) * (f k + g k) -
+                                                (r₁ * QGameCore.score f g P' Q' + (1 - r₁) * (f k + g k)) ≤
+                                              r₁ * QGuessFixed.Delta a ∧
+                                            r₁ * QGuessFixed.Delta a ≤
+                                              r₁ * QGuessGlobal.z | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 3

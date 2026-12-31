@@ -1,0 +1,161 @@
+Verified theorem MQPath.pathCost_append : ∀ {X : Type u_1} (f : X → X → ℝ) (x : X) (l₁ l₂ : List X),
+  MQPath.pathCost f x (l₁ ++ l₂) =
+    MQPath.pathCost f x l₁ + MQPath.pathCost f (MQPath.pathEnd x l₁) l₂ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathCost_revPath : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), f x y = f y x) →
+    ∀ (x : X) (l : List X),
+      MQPath.pathCost f (MQPath.pathEnd x l) (MQPath.revPath x l) =
+        MQPath.pathCost f x l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.le_rho : ∀ {X : Type u_1} (f : X → X → ℝ) (x y : X) (b : ℝ),
+  (∀ (l : List X), MQPath.pathEnd x l = y → b ≤ MQPath.pathCost f x l) →
+    b ≤ MQPath.rho f x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_le_cost : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    ∀ (x y : X) (l : List X),
+      MQPath.pathEnd x l = y → MQPath.rho f x y ≤ MQPath.pathCost f x l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_le_edge : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) → ∀ (x y : X), MQPath.rho f x y ≤ f x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_metric_bounds : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      0 ≤ W →
+        (∀ (x : X), MQPath.rho (MQPath.dpow (p / 2)) x x = 0) ∧
+          (∀ (x y : X), MQPath.rho (MQPath.dpow (p / 2)) x y = MQPath.rho (MQPath.dpow (p / 2)) y x) ∧
+            (∀ (x y z : X),
+                MQPath.rho (MQPath.dpow (p / 2)) x z ≤
+                  MQPath.rho (MQPath.dpow (p / 2)) x y + MQPath.rho (MQPath.dpow (p / 2)) y z) ∧
+              (∀ (x y : X), x ≠ y → 0 < MQPath.rho (MQPath.dpow (p / 2)) x y) ∧
+                (∀ (x y : X), MQPath.rho (MQPath.dpow (p / 2)) x y ≤ MQPath.dpow (p / 2) x y) ∧
+                  ∀ (x y : X),
+                    MQPath.dpow (p / 2) x y ≤
+                      √6 * W ^ (p / 2) *
+                        MQPath.rho (MQPath.dpow (p / 2)) x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathCost_cons : ∀ {X : Type u_1} (f : X → X → ℝ) (x y : X) (l : List X),
+  MQPath.pathCost f x (y :: l) = f x y + MQPath.pathCost f y l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.series_current : ∀ (r : ℕ → ℝ) (S : ℝ),
+  0 < S →
+    ∀ (k : ℕ),
+      0 < r k →
+        MQPath.seriesCond r S k * (MQPath.seriesPot r S (k + 1) - MQPath.seriesPot r S k) =
+          1 / 3 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.costSet_bdd : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    ∀ (x y : X), BddBelow (MQPath.costSet f x y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.vtx_cons_succ : ∀ {X : Type u_1} (x y : X) (l : List X) (n : ℕ),
+  MQPath.vtx x (y :: l) (n + 1) = MQPath.vtx y l n | axioms []
+Verified theorem MQPath.vtx_zero : ∀ {X : Type u_1} (x : X) (l : List X), MQPath.vtx x l 0 = x | axioms []
+Verified theorem MQPath.rho_self : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) → ∀ (x : X), MQPath.rho f x x = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathCost_nil : ∀ {X : Type u_1} (f : X → X → ℝ) (x : X),
+  MQPath.pathCost f x [] = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_nonneg : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) → ∀ (x y : X), 0 ≤ MQPath.rho f x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.series_bound._proof_1_1 : ∀ (m : ℕ), ¬0 < m + 1 → False | axioms [propext, Quot.sound]
+Verified theorem MQPath.noncollapse_path : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      ∀ (x y : X),
+        x ≠ y →
+          ∀ (l : List X),
+            MQPath.pathEnd x l = y →
+              dist x y ^ p ≤
+                6 * W ^ p *
+                  MQPath.pathCost (MQPath.dpow (p / 2)) x l ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_symm_le : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    (∀ (x y : X), f x y = f y x) →
+      ∀ (x y : X), MQPath.rho f y x ≤ MQPath.rho f x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.noncollapse_rho : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      ∀ (x y : X),
+        x ≠ y →
+          dist x y ^ p ≤
+            6 * W ^ p * MQPath.rho (MQPath.dpow (p / 2)) x y ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.series_harmonic._proof_1_1 : ∀ (m k : ℕ),
+  k + 1 < m + 1 → ¬k < m + 1 → False | axioms [propext, Quot.sound]
+Verified theorem MQPath.EndpointEnergyTest._proof_1 : (1 + 1).AtLeastTwo | axioms [propext]
+Verified theorem MQPath.costSet.eq_1 : ∀ {X : Type u_1} (f : X → X → ℝ) (x y : X),
+  MQPath.costSet f x y =
+    {s | ∃ l, MQPath.pathEnd x l = y ∧ MQPath.pathCost f x l = s} | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.mem_costSet : ∀ {X : Type u_1} (f : X → X → ℝ) (x y : X) (l : List X),
+  MQPath.pathEnd x l = y → MQPath.pathCost f x l ∈ MQPath.costSet f x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.costSet_nonempty : ∀ {X : Type u_1} (f : X → X → ℝ) (x y : X),
+  (MQPath.costSet f x y).Nonempty | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.series_bound._proof_1_2 : ∀ (m : ℕ), ¬m < m + 1 → False | axioms [propext, Quot.sound]
+Verified theorem MQPath.seriesPot.eq_1 : ∀ (r : ℕ → ℝ) (S : ℝ) (k : ℕ),
+  MQPath.seriesPot r S k = (1 + ∑ i ∈ Finset.range k, r i / S) / 3 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rpow_sq_half : ∀ (p z : ℝ),
+  0 ≤ z → z ^ p = (z ^ (p / 2)) ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_pos : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      ∀ (x y : X), x ≠ y → 0 < MQPath.rho (MQPath.dpow (p / 2)) x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.noncollapse_path._proof_1_1 : ∀ {X : Type u_1} (l' : List X) (m : ℕ),
+  l'.length = m + 1 → ∀ i < m + 1, ¬i < l'.length → False | axioms [propext, Quot.sound]
+Verified theorem MQPath.series_bound : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      ∀ (m : ℕ) (v : ℕ → X) (r : ℕ → ℝ),
+        (∀ i < m + 1, 0 < r i) →
+          (∀ i < m + 1, dist (v i) (v (i + 1)) ^ p = r i ^ 2) →
+            0 < dist (v 0) (v (m + 1)) →
+              dist (v 0) (v (m + 1)) ^ p ≤
+                6 * W ^ p * (∑ i ∈ Finset.range (m + 1), r i) ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.seriesPot_zero : ∀ (r : ℕ → ℝ) (S : ℝ),
+  MQPath.seriesPot r S 0 = 1 / 3 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathCost_eq_sum : ∀ {X : Type u_1} (f : X → X → ℝ) (x : X) (l : List X),
+  MQPath.pathCost f x l =
+    ∑ i ∈ Finset.range l.length,
+      f (MQPath.vtx x l i) (MQPath.vtx x l (i + 1)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.noStutter_compress : ∀ {X : Type u_1} [inst : DecidableEq X] (x : X) (l : List X),
+  MQPath.NoStutter x (MQPath.compress x l) | axioms []
+Verified theorem MQPath.pathCost_compress : ∀ {X : Type u_1} [inst : DecidableEq X] (f : X → X → ℝ),
+  (∀ (z : X), f z z = 0) →
+    ∀ (x : X) (l : List X),
+      MQPath.pathCost f x (MQPath.compress x l) = MQPath.pathCost f x l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rho_triangle : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    ∀ (x y z : X),
+      MQPath.rho f x z ≤ MQPath.rho f x y + MQPath.rho f y z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathEnd_compress : ∀ {X : Type u_1} [inst : DecidableEq X] (x : X) (l : List X),
+  MQPath.pathEnd x (MQPath.compress x l) = MQPath.pathEnd x l | axioms []
+Verified theorem MQPath.dpow_sq : ∀ {X : Type u_1} [inst : MetricSpace X] (p : ℝ) (x y : X),
+  dist x y ^ p = MQPath.dpow (p / 2) x y ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.dpow_le_sqrt6_rho : ∀ {X : Type u_1} [inst : MetricSpace X] {p W : ℝ},
+  MQPath.EndpointEnergyTest X p W →
+    0 < p →
+      0 ≤ W →
+        ∀ (x y : X),
+          MQPath.dpow (p / 2) x y ≤
+            √6 * W ^ (p / 2) * MQPath.rho (MQPath.dpow (p / 2)) x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.rpow_le_of_forall_lt : ∀ {p D B : ℝ},
+  0 < p → 0 < D → (∀ (t : ℝ), 0 ≤ t → t < D → t ^ p ≤ B) → D ^ p ≤ B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathCost_nonneg : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    ∀ (x : X) (l : List X), 0 ≤ MQPath.pathCost f x l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.vtx_length : ∀ {X : Type u_1} (x : X) (l : List X),
+  MQPath.vtx x l l.length = MQPath.pathEnd x l | axioms []
+Verified theorem MQPath.pathEnd_revPath : ∀ {X : Type u_1} (x : X) (l : List X),
+  MQPath.pathEnd (MQPath.pathEnd x l) (MQPath.revPath x l) = x | axioms []
+Verified theorem MQPath.series_harmonic : ∀ (m : ℕ) (r : ℕ → ℝ) (S : ℝ),
+  0 < S →
+    (∀ i < m + 1, 0 < r i) →
+      MQPath.HarmonicInterior (m + 1) (MQPath.seriesCond r S)
+        (MQPath.seriesPot r S) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.dpow_symm : ∀ {X : Type u_1} [inst : MetricSpace X] (a : ℝ) (x y : X),
+  MQPath.dpow a x y = MQPath.dpow a y x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.vtx_ne : ∀ {X : Type u_1} (x : X) (l : List X),
+  MQPath.NoStutter x l → ∀ i < l.length, MQPath.vtx x l i ≠ MQPath.vtx x l (i + 1) | axioms []
+Verified theorem MQPath.seriesPot_succ_sub : ∀ (r : ℕ → ℝ) (S : ℝ) (k : ℕ),
+  MQPath.seriesPot r S (k + 1) - MQPath.seriesPot r S k = r k / S / 3 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.seriesPot._proof_1 : (2 + 1).AtLeastTwo | axioms [propext]
+Verified theorem MQPath.rho_symm : ∀ {X : Type u_1} (f : X → X → ℝ),
+  (∀ (x y : X), 0 ≤ f x y) →
+    (∀ (x y : X), f x y = f y x) →
+      ∀ (x y : X), MQPath.rho f x y = MQPath.rho f y x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.dpow_nonneg : ∀ {X : Type u_1} [inst : MetricSpace X] (a : ℝ) (x y : X),
+  0 ≤ MQPath.dpow a x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPath.pathEnd_append : ∀ {X : Type u_1} (x : X) (l₁ l₂ : List X),
+  MQPath.pathEnd x (l₁ ++ l₂) = MQPath.pathEnd (MQPath.pathEnd x l₁) l₂ | axioms []
+AUDIT COMPLETE 49

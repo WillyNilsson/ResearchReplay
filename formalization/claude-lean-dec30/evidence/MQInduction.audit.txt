@@ -1,0 +1,245 @@
+Verified theorem MQInduction.succ_point : ∀ (K l pe qL qM qR d dM jo : ℝ),
+  1 ≤ K →
+    0 < l →
+      1 ≤ pe →
+        0 ≤ jo →
+          (jo / l) ^ pe ≤ qL + qR →
+            d ≤ 4 * (16 * K * l) + 2 * jo + dM →
+              Real.exp (-(qL + qM + qR) / 2) ^ 2 * Real.exp (1 / 256 * d / (K * l)) ≤
+                2 * (Real.exp (-qL / 2) * Real.exp (-qR / 2)) *
+                  (Real.exp (-qM / 2) ^ 2 *
+                    Real.exp (1 / 256 * dM / (K * l))) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hJo : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), 0 ≤ self.Jo p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.B_pos : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (p : Path), 0 < M.B p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hJQ : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), (self.J p / self.l) ^ self.pe ≤ self.Q p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hp : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path),
+  1 ≤ self.pe | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.wt_nonneg : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) →
+    ∀ (p : Path), 0 ≤ M.μ p * v (M.st p) * v (M.en p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.T_le._proof_1_1 : ∀ (m : ℕ),
+  2 ≤ m → ¬m - 2 < m → False | axioms [propext, Quot.sound]
+Verified theorem MQInduction.TwoCut.fail_point' : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (p : Path), M.succ p = false → M.G p ≤ 2 * M.B p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hK : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path),
+  1 ≤ self.K | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hJoQ : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path),
+  self.succ p = true →
+    (self.Jo p / self.l) ^ self.pe ≤
+      self.Q (self.left p) + self.Q (self.right p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hl : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path),
+  0 < self.l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.succCost_le._proof_1_1 : ∀ {S : Type u_1} {Path : Type u_2}
+  (M : MQInduction.TwoCut S Path) (m : ℕ) (p : Path),
+  M.nj p ≤ m →
+    M.nj (M.mid p) + 2 ≤ M.nj p → ¬M.nj (M.mid p) ≤ m - 2 → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.succCost_le : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (m : ℕ) (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) → M.succCost m v ≤ 2 * M.T (m - 2) (M.w v) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hsuccDiam : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path),
+  self.succ p = true →
+    self.Δ p ≤
+      4 * (16 * self.K * self.l) + 2 * self.Jo p + self.Δ (self.mid p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.mk.injEq : ∀ {S : Type u_1} {Path : Type u_2} (Ω : Finset Path) (st en : Path → S)
+  (μ : Path → ℝ) (nj : Path → ℕ) (Q Δ J Jo : Path → ℝ) (succ : Path → Bool) (left mid right : Path → Path) (K l pe : ℝ)
+  (w : (S → ℝ) → S → ℝ) (hμ : ∀ (p : Path), 0 ≤ μ p) (hK : 1 ≤ K) (hl : 0 < l) (hp : 1 ≤ pe)
+  (hJ : ∀ (p : Path), 0 ≤ J p) (hJQ : ∀ (p : Path), (J p / l) ^ pe ≤ Q p) (hJo : ∀ (p : Path), 0 ≤ Jo p)
+  (hJoQ : ∀ (p : Path), succ p = true → (Jo p / l) ^ pe ≤ Q (left p) + Q (right p))
+  (hQadd : ∀ (p : Path), succ p = true → Q p = Q (left p) + Q (mid p) + Q (right p))
+  (hnj : ∀ (p : Path), succ p = true → nj (mid p) + 2 ≤ nj p)
+  (hfail : ∀ (p : Path), succ p = false → Δ p ≤ 4 * (16 * K * l) + 2 * J p)
+  (hsuccDiam : ∀ (p : Path), succ p = true → Δ p ≤ 4 * (16 * K * l) + 2 * Jo p + Δ (mid p))
+  (hcut : ∀ (p : Path), succ p = true → 16 * K * l ≤ Δ p)
+  (hw : ∀ (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ w v i)
+  (hsplit :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        ∀ (F : Path → ℝ),
+          (∀ (q : Path), 0 ≤ F q) →
+            (∑ p ∈ Ω,
+                if succ p = true then
+                  μ p * v (st p) * v (en p) * (Real.exp (-Q (left p) / 2) * Real.exp (-Q (right p) / 2)) * F (mid p)
+                else 0) =
+              ∑ q ∈ Ω, μ q * w v (st q) * w v (en q) * F q)
+  (hone :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        (∑ p ∈ Ω, if 16 * K * l ≤ Δ p then μ p * v (st p) * v (en p) * Real.exp (-Q p / 2) else 0) ≤
+          2 * (1 / 64) * ∑ p ∈ Ω, μ p * v (st p) * v (en p) * Real.exp (-Q p / 2))
+  (Ω_1 : Finset Path) (st_1 en_1 : Path → S) (μ_1 : Path → ℝ) (nj_1 : Path → ℕ) (Q_1 Δ_1 J_1 Jo_1 : Path → ℝ)
+  (succ_1 : Path → Bool) (left_1 mid_1 right_1 : Path → Path) (K_1 l_1 pe_1 : ℝ) (w_1 : (S → ℝ) → S → ℝ)
+  (hμ_1 : ∀ (p : Path), 0 ≤ μ_1 p) (hK_1 : 1 ≤ K_1) (hl_1 : 0 < l_1) (hp_1 : 1 ≤ pe_1) (hJ_1 : ∀ (p : Path), 0 ≤ J_1 p)
+  (hJQ_1 : ∀ (p : Path), (J_1 p / l_1) ^ pe_1 ≤ Q_1 p) (hJo_1 : ∀ (p : Path), 0 ≤ Jo_1 p)
+  (hJoQ_1 : ∀ (p : Path), succ_1 p = true → (Jo_1 p / l_1) ^ pe_1 ≤ Q_1 (left_1 p) + Q_1 (right_1 p))
+  (hQadd_1 : ∀ (p : Path), succ_1 p = true → Q_1 p = Q_1 (left_1 p) + Q_1 (mid_1 p) + Q_1 (right_1 p))
+  (hnj_1 : ∀ (p : Path), succ_1 p = true → nj_1 (mid_1 p) + 2 ≤ nj_1 p)
+  (hfail_1 : ∀ (p : Path), succ_1 p = false → Δ_1 p ≤ ⋯ + 2 * J_1 p)
+  (hsuccDiam_1 : ∀ (p : Path), succ_1 p = true → Δ_1 p ≤ ⋯) (hcut_1 : ∀ (p : Path), succ_1 p = true → ⋯)
+  (hw_1 : ∀ (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ w_1 v i) (hsplit_1 : ⋯),
+  ⋯ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hnj : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), self.succ p = true → self.nj (self.mid p) + 2 ≤ self.nj p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.Ew_le : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) → M.E (M.w v) M.B ≤ 2 * (1 / 64) * M.E v M.B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hone : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) →
+    (∑ p ∈ self.Ω,
+        if 16 * self.K * self.l ≤ self.Δ p then self.μ p * v (self.st p) * v (self.en p) * Real.exp (-self.Q p / 2)
+        else 0) ≤
+      2 * (1 / 64) *
+        ∑ p ∈ self.Ω,
+          self.μ p * v (self.st p) * v (self.en p) *
+            Real.exp (-self.Q p / 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hsplit : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) →
+    ∀ (F : Path → ℝ),
+      (∀ (q : Path), 0 ≤ F q) →
+        (∑ p ∈ self.Ω,
+            if self.succ p = true then
+              self.μ p * v (self.st p) * v (self.en p) *
+                  (Real.exp (-self.Q (self.left p) / 2) * Real.exp (-self.Q (self.right p) / 2)) *
+                F (self.mid p)
+            else 0) =
+          ∑ q ∈ self.Ω,
+            self.μ q * self.w v (self.st q) * self.w v (self.en q) *
+              F q | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.full_bound : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → M.E v M.G ≤ 3 * M.E v M.B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.succ_point._simp_1_1 : ∀ (x y : ℝ),
+  Real.exp x * Real.exp y = Real.exp (x + y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.mk.inj : ∀ {S : Type u_1} {Path : Type u_2} {Ω : Finset Path} {st en : Path → S}
+  {μ : Path → ℝ} {nj : Path → ℕ} {Q Δ J Jo : Path → ℝ} {succ : Path → Bool} {left mid right : Path → Path} {K l pe : ℝ}
+  {w : (S → ℝ) → S → ℝ} {hμ : ∀ (p : Path), 0 ≤ μ p} {hK : 1 ≤ K} {hl : 0 < l} {hp : 1 ≤ pe}
+  {hJ : ∀ (p : Path), 0 ≤ J p} {hJQ : ∀ (p : Path), (J p / l) ^ pe ≤ Q p} {hJo : ∀ (p : Path), 0 ≤ Jo p}
+  {hJoQ : ∀ (p : Path), succ p = true → (Jo p / l) ^ pe ≤ Q (left p) + Q (right p)}
+  {hQadd : ∀ (p : Path), succ p = true → Q p = Q (left p) + Q (mid p) + Q (right p)}
+  {hnj : ∀ (p : Path), succ p = true → nj (mid p) + 2 ≤ nj p}
+  {hfail : ∀ (p : Path), succ p = false → Δ p ≤ 4 * (16 * K * l) + 2 * J p}
+  {hsuccDiam : ∀ (p : Path), succ p = true → Δ p ≤ 4 * (16 * K * l) + 2 * Jo p + Δ (mid p)}
+  {hcut : ∀ (p : Path), succ p = true → 16 * K * l ≤ Δ p}
+  {hw : ∀ (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ w v i}
+  {hsplit :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        ∀ (F : Path → ℝ),
+          (∀ (q : Path), 0 ≤ F q) →
+            (∑ p ∈ Ω,
+                if succ p = true then
+                  μ p * v (st p) * v (en p) * (Real.exp (-Q (left p) / 2) * Real.exp (-Q (right p) / 2)) * F (mid p)
+                else 0) =
+              ∑ q ∈ Ω, μ q * w v (st q) * w v (en q) * F q}
+  {hone :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        (∑ p ∈ Ω, if 16 * K * l ≤ Δ p then μ p * v (st p) * v (en p) * Real.exp (-Q p / 2) else 0) ≤
+          2 * (1 / 64) * ∑ p ∈ Ω, μ p * v (st p) * v (en p) * Real.exp (-Q p / 2)}
+  {Ω_1 : Finset Path} {st_1 en_1 : Path → S} {μ_1 : Path → ℝ} {nj_1 : Path → ℕ} {Q_1 Δ_1 J_1 Jo_1 : Path → ℝ}
+  {succ_1 : Path → Bool} {left_1 mid_1 right_1 : Path → Path} {K_1 l_1 pe_1 : ℝ} {w_1 : (S → ℝ) → S → ℝ}
+  {hμ_1 : ∀ (p : Path), 0 ≤ μ_1 p} {hK_1 : 1 ≤ K_1} {hl_1 : 0 < l_1} {hp_1 : 1 ≤ pe_1} {hJ_1 : ∀ (p : Path), 0 ≤ J_1 p}
+  {hJQ_1 : ∀ (p : Path), (J_1 p / l_1) ^ pe_1 ≤ Q_1 p} {hJo_1 : ∀ (p : Path), 0 ≤ Jo_1 p}
+  {hJoQ_1 : ∀ (p : Path), succ_1 p = true → (Jo_1 p / l_1) ^ pe_1 ≤ Q_1 (left_1 p) + Q_1 (right_1 p)}
+  {hQadd_1 : ∀ (p : Path), succ_1 p = true → Q_1 p = Q_1 (left_1 p) + Q_1 (mid_1 p) + Q_1 (right_1 p)}
+  {hnj_1 : ∀ (p : Path), succ_1 p = true → nj_1 (mid_1 p) + 2 ≤ nj_1 p}
+  {hfail_1 : ∀ (p : Path), succ_1 p = false → Δ_1 p ≤ ⋯ + 2 * J_1 p}
+  {hsuccDiam_1 : ∀ (p : Path), succ_1 p = true → Δ_1 p ≤ ⋯} {hcut_1 : ∀ (p : Path), succ_1 p = true → ⋯}
+  {hw_1 : ∀ (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ w_1 v i} {hsplit_1 : ⋯},
+  ⋯ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hw : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ self.w v i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.G_nonneg : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (p : Path), 0 ≤ M.G p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.exp_33_le_two : Real.exp (33 / 128) ≤ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hQadd : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path),
+  self.succ p = true →
+    self.Q p =
+      self.Q (self.left p) + self.Q (self.mid p) +
+        self.Q (self.right p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hJ : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), 0 ≤ self.J p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.log_two_gt : 1 / 4 + 1 / 128 < Real.log 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hcut : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), self.succ p = true → 16 * self.K * self.l ≤ self.Δ p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.T_le._proof_1_2 : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (m : ℕ),
+  ¬2 ≤ m →
+    ∀ (p : Path), M.nj p ≤ m → M.nj (M.mid p) + 2 ≤ M.nj p → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.T_eq : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path) (m : ℕ)
+  (v : S → ℝ), M.T m v = M.failCost m v + M.succCost m v | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.exp_33_le : Real.exp (33 / 128) ≤ 128 / 95 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.hμ : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path), 0 ≤ self.μ p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.G._proof_1 : (255 + 1).AtLeastTwo | axioms [propext]
+Verified theorem MQInduction.fail_point : ∀ (K l pe q d j : ℝ),
+  1 ≤ K →
+    0 < l →
+      1 ≤ pe →
+        0 ≤ j →
+          (j / l) ^ pe ≤ q →
+            d ≤ 4 * (16 * K * l) + 2 * j →
+              Real.exp (-q / 2) ^ 2 * Real.exp (1 / 256 * d / (K * l)) ≤
+                2 * Real.exp (-q / 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.B._proof_1 : (1 + 1).AtLeastTwo | axioms [propext]
+Verified theorem MQInduction.TwoCut.hfail : ∀ {S : Type u_1} {Path : Type u_2} (self : MQInduction.TwoCut S Path)
+  (p : Path),
+  self.succ p = false →
+    self.Δ p ≤ 4 * (16 * self.K * self.l) + 2 * self.J p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.mk.sizeOf_spec : ∀ {S : Type u_1} {Path : Type u_2} [inst : SizeOf S]
+  [inst_1 : SizeOf Path] (Ω : Finset Path) (st en : Path → S) (μ : Path → ℝ) (nj : Path → ℕ) (Q Δ J Jo : Path → ℝ)
+  (succ : Path → Bool) (left mid right : Path → Path) (K l pe : ℝ) (w : (S → ℝ) → S → ℝ) (hμ : ∀ (p : Path), 0 ≤ μ p)
+  (hK : 1 ≤ K) (hl : 0 < l) (hp : 1 ≤ pe) (hJ : ∀ (p : Path), 0 ≤ J p) (hJQ : ∀ (p : Path), (J p / l) ^ pe ≤ Q p)
+  (hJo : ∀ (p : Path), 0 ≤ Jo p) (hJoQ : ∀ (p : Path), succ p = true → (Jo p / l) ^ pe ≤ Q (left p) + Q (right p))
+  (hQadd : ∀ (p : Path), succ p = true → Q p = Q (left p) + Q (mid p) + Q (right p))
+  (hnj : ∀ (p : Path), succ p = true → nj (mid p) + 2 ≤ nj p)
+  (hfail : ∀ (p : Path), succ p = false → Δ p ≤ 4 * (16 * K * l) + 2 * J p)
+  (hsuccDiam : ∀ (p : Path), succ p = true → Δ p ≤ 4 * (16 * K * l) + 2 * Jo p + Δ (mid p))
+  (hcut : ∀ (p : Path), succ p = true → 16 * K * l ≤ Δ p)
+  (hw : ∀ (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → ∀ (i : S), 0 ≤ w v i)
+  (hsplit :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        ∀ (F : Path → ℝ),
+          (∀ (q : Path), 0 ≤ F q) →
+            (∑ p ∈ Ω,
+                if succ p = true then
+                  μ p * v (st p) * v (en p) * (Real.exp (-Q (left p) / 2) * Real.exp (-Q (right p) / 2)) * F (mid p)
+                else 0) =
+              ∑ q ∈ Ω, μ q * w v (st q) * w v (en q) * F q)
+  (hone :
+    ∀ (v : S → ℝ),
+      (∀ (i : S), 0 ≤ v i) →
+        (∑ p ∈ Ω, if 16 * K * l ≤ Δ p then μ p * v (st p) * v (en p) * Real.exp (-Q p / 2) else 0) ≤
+          2 * (1 / 64) * ∑ p ∈ Ω, μ p * v (st p) * v (en p) * Real.exp (-Q p / 2)),
+  sizeOf
+      { Ω := Ω, st := st, en := en, μ := μ, nj := nj, Q := Q, Δ := Δ, J := J, Jo := Jo, succ := succ, left := left,
+        mid := mid, right := right, K := K, l := l, pe := pe, w := w, hμ := hμ, hK := hK, hl := hl, hp := hp, hJ := hJ,
+        hJQ := hJQ, hJo := hJo, hJoQ := hJoQ, hQadd := hQadd, hnj := hnj, hfail := hfail, hsuccDiam := hsuccDiam,
+        hcut := hcut, hw := hw, hsplit := hsplit, hone := hone } =
+    1 + sizeOf Ω + sizeOf K + sizeOf l + sizeOf pe + sizeOf hK + sizeOf hl +
+      sizeOf hp | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.T_le : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path) (m : ℕ)
+  (v : S → ℝ), (∀ (i : S), 0 ≤ v i) → M.T m v ≤ 3 * M.E v M.B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.succ_point' : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (p : Path),
+  M.succ p = true →
+    M.G p ≤ 2 * (M.B (M.left p) * M.B (M.right p)) * M.G (M.mid p) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.TwoCut.failCost_le : ∀ {S : Type u_1} {Path : Type u_2} (M : MQInduction.TwoCut S Path)
+  (m : ℕ) (v : S → ℝ),
+  (∀ (i : S), 0 ≤ v i) → M.failCost m v ≤ 2 * M.E v M.B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQInduction.exp_estimate : ∀ (K l pe x : ℝ),
+  1 ≤ K →
+    0 < l →
+      1 ≤ pe →
+        0 ≤ x →
+          4 * (1 / 256) * (16 * K * l) / (K * l) + 2 * (1 / 256) * x / K - x ^ pe / 2 ≤
+            1 / 4 + 1 / 128 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 42

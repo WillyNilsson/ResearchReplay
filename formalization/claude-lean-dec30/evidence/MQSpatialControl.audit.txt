@@ -1,0 +1,57 @@
+Verified theorem MQSpatialControl.spatialTest_le_of_spatial_estimate : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [inst_2 : SeminormedAddCommGroup H] [inst_3 : NormedSpace ℝ H]
+  (feature : V →ₗ[ℝ] H) (restrict : K → H →ₗ[ℝ] H) (allowed : Finset K) {α η ρ s : ℝ},
+  0 < α →
+    ρ ≤ α * η / 2 →
+      √(2 * s) ≤ α * η / 2 →
+        ∀ (v : V),
+          (∀ mask ∈ allowed, ‖(restrict mask) (feature v)‖ ≤ ρ + √(2 * s)) →
+            (Maurey.spatialTest feature restrict allowed α) v ≤ η | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.spatialTest_apply : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [inst_2 : SeminormedAddCommGroup H] [inst_3 : NormedSpace ℝ H]
+  (feature : V →ₗ[ℝ] H) (restrict : K → H →ₗ[ℝ] H) (allowed : Finset K) {α : ℝ},
+  0 < α →
+    ∀ (v : V),
+      (Maurey.spatialTest feature restrict allowed α) v =
+        α⁻¹ *
+          (allowed.sup (MQSpatialControl.maskSeminorm feature restrict))
+            v | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.maskSeminorm_apply : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [inst_2 : SeminormedAddCommGroup H] [inst_3 : NormedSpace ℝ H]
+  (feature : V →ₗ[ℝ] H) (restrict : K → H →ₗ[ℝ] H) (mask : K) (v : V),
+  (MQSpatialControl.maskSeminorm feature restrict mask) v =
+    ‖(restrict mask) (feature v)‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.spatialTest_le_iff : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [inst_2 : SeminormedAddCommGroup H] [inst_3 : NormedSpace ℝ H]
+  (feature : V →ₗ[ℝ] H) (restrict : K → H →ₗ[ℝ] H) (allowed : Finset K) {α c : ℝ},
+  0 < α →
+    0 ≤ c →
+      ∀ (v : V),
+        (Maurey.spatialTest feature restrict allowed α) v ≤ c ↔
+          ∀ mask ∈ allowed, ‖(restrict mask) (feature v)‖ ≤ α * c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.maskSeminorm._proof_2 : RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ)
+  (RingHom.id ℝ) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.inv_mul_le_iff_of_pos : ∀ {α : ℝ},
+  0 < α → ∀ (X c : ℝ), α⁻¹ * X ≤ c ↔ X ≤ α * c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.seminorm_nonneg : ∀ {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : _root_.Module ℝ V] (p : Seminorm ℝ V) (x : V), 0 ≤ p x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.maskSeminorm._proof_1 : RingHomIsometric
+  (RingHom.id ℝ) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.spatialTest_empty_le : ∀ {V : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : AddCommGroup V] [inst_1 : _root_.Module ℝ V] [inst_2 : SeminormedAddCommGroup H] [inst_3 : NormedSpace ℝ H]
+  (feature : V →ₗ[ℝ] H) (restrict : K → H →ₗ[ℝ] H) {α c : ℝ},
+  0 < α →
+    0 ≤ c → ∀ (v : V), (Maurey.spatialTest feature restrict ∅ α) v ≤ c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpatialControl.spatial_component_second_le : ∀ {Ω : Type u_1} {E : Type u_2} {H : Type u_3}
+  [inst : Fintype Ω] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup H]
+  [inst_4 : NormedSpace ℝ H] {j : ℕ} (S : Maurey.SignList Ω E H j) (A : ℝ) (h : Fin (j + 1)) {K : Type u_4}
+  (restrict : K → H →ₗ[ℝ] H) (allowed : Finset K) {α η ρ s : ℝ},
+  0 < α →
+    ρ ≤ α * η / 2 →
+      √(2 * s) ≤ α * η / 2 →
+        S.spatial h = Maurey.spatialTest S.feature restrict allowed α →
+          (∀ (t : Fin S.dimension → Bool),
+              ∀ mask ∈ allowed, ‖(restrict mask) (S.feature (Maurey.fairSign t))‖ ≤ ρ + √(2 * s)) →
+            (S.signs.mean fun t => (S.components A (Sum.inr (Sum.inr h))) (Maurey.fairSign t) ^ 2) ≤
+              η ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 10

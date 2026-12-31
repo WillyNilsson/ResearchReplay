@@ -1,0 +1,117 @@
+Verified theorem CutDecomposition.edges._proof_1 : NeZero (4 + 1) | axioms [propext]
+Verified theorem CutDecomposition.tau.eq_1 : ∀ (c : CutDecomposition.Table),
+  CutDecomposition.tau c =
+    -CutDecomposition.Lf c CutDecomposition.m / 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.single.eq_1 : ∀ (i x : Fin 5),
+  CutDecomposition.single i x = decide (x = i) | axioms []
+Verified theorem CutDecomposition.nonneg_of_slacks : ∀ (c d : CutDecomposition.Table),
+  (∀ (u : Fin 5 → Bool), 0 ≤ CutDecomposition.Lf c (CutDecomposition.cut u)) →
+    CutDecomposition.Lf c CutDecomposition.m ≤ 0 →
+      0 ≤ CutDecomposition.P d →
+        (∀ (i : Fin 5), 0 ≤ CutDecomposition.E d i) →
+          (∀ (j k : Fin 5), 0 ≤ CutDecomposition.A d j k) →
+            (∀ (j k : Fin 5), 0 ≤ CutDecomposition.B d j k) →
+              0 ≤ CutDecomposition.Lf c d | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.cut.eq_1 : ∀ (u : Fin 5 → Bool) (x y : Fin 5),
+  CutDecomposition.cut u x y = if u x = u y then 0 else 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.m_neg_of_violation : ∀ (c d : CutDecomposition.Table),
+  (∀ (u : Fin 5 → Bool), 0 ≤ CutDecomposition.Lf c (CutDecomposition.cut u)) →
+    CutDecomposition.P d ≤ 0 →
+      (∀ (i : Fin 5), 0 ≤ CutDecomposition.E d i) →
+        (∀ (j k : Fin 5), 0 ≤ CutDecomposition.A d j k) →
+          (∀ (j k : Fin 5), 0 ≤ CutDecomposition.B d j k) →
+            CutDecomposition.Lf c d < 0 →
+              CutDecomposition.Lf c CutDecomposition.m < 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.A.eq_1 : ∀ (d : CutDecomposition.Table) (j k : Fin 5),
+  CutDecomposition.A d j k = d 0 j + d 0 k - d j k | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.coord_identity : ∀ (d : CutDecomposition.Table),
+  (∀ (x y : Fin 5), d x y = d y x) →
+    ∀ (x y : Fin 5), x ≠ y → 2 * d x y = CutDecomposition.rhs d x y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.f.eq_1 : ∀ (c : CutDecomposition.Table) (i : Fin 5),
+  CutDecomposition.f c i =
+    CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.single i)) /
+      2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.edges.eq_1 : CutDecomposition.edges =
+  [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)] | axioms [propext]
+Verified theorem CutDecomposition.coeffs_nonneg : ∀ (c : CutDecomposition.Table),
+  (∀ (u : Fin 5 → Bool), 0 ≤ CutDecomposition.Lf c (CutDecomposition.cut u)) →
+    ∀ (i : Fin 5),
+      0 ≤ CutDecomposition.f c i ∧
+        0 ≤ CutDecomposition.g c i ∧ 0 ≤ CutDecomposition.h c i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.dual_two : ∀ (c d : CutDecomposition.Table),
+  2 * CutDecomposition.Lf c d =
+    -CutDecomposition.P d * CutDecomposition.Lf c CutDecomposition.m +
+            (CutDecomposition.E d 2 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.single 2)) +
+                CutDecomposition.E d 3 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.single 3)) +
+              CutDecomposition.E d 4 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.single 4))) +
+          (CutDecomposition.A d 2 3 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 0 4)) +
+            CutDecomposition.B d 2 3 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 1 4))) +
+        (CutDecomposition.A d 2 4 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 0 3)) +
+          CutDecomposition.B d 2 4 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 1 3))) +
+      (CutDecomposition.A d 3 4 * CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 0 2)) +
+        CutDecomposition.B d 3 4 *
+          CutDecomposition.Lf c
+            (CutDecomposition.cut (CutDecomposition.withHub 1 2))) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.rhs.eq_1 : ∀ (d : CutDecomposition.Table) (x y : Fin 5),
+  CutDecomposition.rhs d x y =
+    -CutDecomposition.P d * CutDecomposition.m x y +
+            (CutDecomposition.E d 2 * CutDecomposition.cut (CutDecomposition.single 2) x y +
+                CutDecomposition.E d 3 * CutDecomposition.cut (CutDecomposition.single 3) x y +
+              CutDecomposition.E d 4 * CutDecomposition.cut (CutDecomposition.single 4) x y) +
+          (CutDecomposition.A d 2 3 * CutDecomposition.cut (CutDecomposition.withHub 0 4) x y +
+            CutDecomposition.B d 2 3 * CutDecomposition.cut (CutDecomposition.withHub 1 4) x y) +
+        (CutDecomposition.A d 2 4 * CutDecomposition.cut (CutDecomposition.withHub 0 3) x y +
+          CutDecomposition.B d 2 4 * CutDecomposition.cut (CutDecomposition.withHub 1 3) x y) +
+      (CutDecomposition.A d 3 4 * CutDecomposition.cut (CutDecomposition.withHub 0 2) x y +
+        CutDecomposition.B d 3 4 *
+          CutDecomposition.cut (CutDecomposition.withHub 1 2) x y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.Lf.eq_1 : ∀ (c d : CutDecomposition.Table),
+  CutDecomposition.Lf c d =
+    (List.map (fun e => c e.1 e.2 * d e.1 e.2)
+        CutDecomposition.edges).sum | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.B.eq_1 : ∀ (d : CutDecomposition.Table) (j k : Fin 5),
+  CutDecomposition.B d j k = d 1 j + d 1 k - d j k | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.h.eq_1 : ∀ (c : CutDecomposition.Table) (i : Fin 5),
+  CutDecomposition.h c i =
+    CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 1 i)) /
+      2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.withHub.eq_1 : ∀ (h i x : Fin 5),
+  CutDecomposition.withHub h i x = decide (x = h ∨ x = i) | axioms []
+Verified theorem CutDecomposition.E.eq_1 : ∀ (d : CutDecomposition.Table) (i : Fin 5),
+  CutDecomposition.E d i = d 0 i + d 1 i - d 0 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.g.eq_1 : ∀ (c : CutDecomposition.Table) (i : Fin 5),
+  CutDecomposition.g c i =
+    CutDecomposition.Lf c (CutDecomposition.cut (CutDecomposition.withHub 0 i)) /
+      2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.dual : ∀ (c d : CutDecomposition.Table),
+  CutDecomposition.Lf c d =
+    CutDecomposition.tau c * CutDecomposition.P d +
+            (CutDecomposition.f c 2 * CutDecomposition.E d 2 + CutDecomposition.f c 3 * CutDecomposition.E d 3 +
+              CutDecomposition.f c 4 * CutDecomposition.E d 4) +
+          (CutDecomposition.g c 4 * CutDecomposition.A d 2 3 + CutDecomposition.h c 4 * CutDecomposition.B d 2 3) +
+        (CutDecomposition.g c 3 * CutDecomposition.A d 2 4 + CutDecomposition.h c 3 * CutDecomposition.B d 2 4) +
+      (CutDecomposition.g c 2 * CutDecomposition.A d 3 4 +
+        CutDecomposition.h c 2 * CutDecomposition.B d 3 4) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.cut_P_nonneg : ∀ (u : Fin 5 → Bool),
+  0 ≤ CutDecomposition.P (CutDecomposition.cut u) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.tauP_neg_of_violation : ∀ (c d : CutDecomposition.Table),
+  (∀ (u : Fin 5 → Bool), 0 ≤ CutDecomposition.Lf c (CutDecomposition.cut u)) →
+    (∀ (i : Fin 5), 0 ≤ CutDecomposition.E d i) →
+      (∀ (j k : Fin 5), 0 ≤ CutDecomposition.A d j k) →
+        (∀ (j k : Fin 5), 0 ≤ CutDecomposition.B d j k) →
+          CutDecomposition.Lf c d < 0 →
+            CutDecomposition.tau c * CutDecomposition.P d < 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.hubs.eq_1 : ∀ (x : Fin 5),
+  CutDecomposition.hubs x = decide (x = 0 ∨ x = 1) | axioms [propext]
+Verified theorem CutDecomposition.m.eq_1 : ∀ (x y : Fin 5),
+  CutDecomposition.m x y =
+    if x = y then 0
+    else
+      if CutDecomposition.hubs x = CutDecomposition.hubs y then 2
+      else 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem CutDecomposition.m._proof_1 : (1 + 1).AtLeastTwo | axioms [propext]
+Verified theorem CutDecomposition.P.eq_1 : ∀ (d : CutDecomposition.Table),
+  CutDecomposition.P d =
+    d 0 2 + d 1 2 + (d 0 3 + d 1 3) + (d 0 4 + d 1 4) - d 0 1 -
+      (d 2 3 + d 2 4 + d 3 4) | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 26

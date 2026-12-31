@@ -1,0 +1,139 @@
+Verified theorem MQLift.prod_le_prod_aux : ∀ {ι : Type u_1} [DecidableEq ι] (s : Finset ι) (f g : ι → ℝ),
+  (∀ i ∈ s, 0 ≤ f i) →
+    (∀ i ∈ s, f i ≤ g i) → ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.bessel : ∀ {n : ℕ} (F : (Fin n → Bool) → ℝ),
+  ∑ j, (∑ σ, MQLift.sgn (σ j) * F σ) ^ 2 ≤ 2 ^ n * ∑ σ, F σ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.pairing : ∀ {n : ℕ} (F : (Fin n → Bool) → ℝ) (c : Fin n → ℝ),
+  ∑ σ, F σ * ∑ j, c j * MQLift.sgn (σ j) =
+    ∑ j, c j * ∑ σ, MQLift.sgn (σ j) * F σ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sum_sign_prodC : ∀ {n : ℕ} (t : Fin n → ℝ) (j : Fin n),
+  ∑ σ, ↑(MQLift.sgn (σ j)) * MQLift.prodC t σ =
+    ↑(2 ^ n * t j) * Complex.I | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.product_device : ∀ {n : ℕ} (b : Fin n → ℝ),
+  (∀ (j : Fin n), (MQLift.E fun σ => MQLift.sgn (σ j) * MQLift.P b σ) = b j) ∧
+    ∀ (σ : Fin n → Bool), MQLift.P b σ ^ 2 ≤ Real.exp 1 * ∑ i, b i ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.tree_lift._simp_1_3 : ∀ {α : Type u_1} [inst : DecidableEq α] {a : α} {s₁ s₂ : Finset α},
+  (a ∈ s₁ ∩ s₂) = (a ∈ s₁ ∧ a ∈ s₂) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.gfun.eq_1 : ∀ {n : ℕ} (t : Fin n → ℝ) (j i : Fin n) (b : Bool),
+  MQLift.gfun t j i b =
+    (if i = j then ↑(MQLift.sgn b) else 1) *
+      (1 + Complex.I * ↑(MQLift.sgn b * t i)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.orth_expand : ∀ {n : ℕ} (c : Fin n → ℝ),
+  ∑ σ, (∑ j, c j * MQLift.sgn (σ j)) ^ 2 = 2 ^ n * ∑ j, c j ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sum_gfun : ∀ {n : ℕ} (t : Fin n → ℝ) (j i : Fin n),
+  ∑ b, MQLift.gfun t j i b =
+    2 * if i = j then Complex.I * ↑(t j) else 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.prod_ite_single : ∀ {n : ℕ} {β : Type u_1} [inst : CommMonoid β] (j : Fin n) (a : Fin n → β),
+  (∏ i, if i = j then a i else 1) = a j | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.level_comparison : ∀ {m : ℕ} (d mx my : Fin m → ℝ),
+  (∀ (k : Fin m), 0 ≤ d k) →
+    (∀ (k : Fin m), 0 ≤ mx k) →
+      (∀ (k : Fin m), 0 ≤ my k) →
+        ∑ k, d k * √(mx k + my k) ≤ ∑ k, d k * (√(mx k) + √(my k)) ∧
+          ∑ k, d k * (√(mx k) + √(my k)) ≤
+            √2 * ∑ k, d k * √(mx k + my k) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.factor : ∀ {n : ℕ} {β : Type u_1} [inst : CommSemiring β] (f : Fin n → Bool → β),
+  ∑ σ, ∏ i, f i (σ i) = ∏ i, ∑ b, f i b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.E.eq_1 : ∀ {n : ℕ} (F : (Fin n → Bool) → ℝ),
+  MQLift.E F = (1 / 2) ^ n * ∑ σ, F σ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.tree_lift : ∀ {n : ℕ} {T : Type u_1} {Ed : Type u_2} [inst : DecidableEq Ed]
+  (Δ : Ed → Fin n → ℝ) (len : Ed → ℝ) (K : ℝ) (path : T → Finset Ed),
+  (∀ (e : Ed), MQLift.nrm (Δ e) ≤ K * len e) →
+    (∀ (x : T) (j : Fin n),
+        (MQLift.E fun σ => MQLift.sgn (σ j) * ∑ e ∈ path x, MQLift.P (Δ e) σ) = ∑ e ∈ path x, Δ e j) ∧
+      ∀ (σ : Fin n → Bool) (x y : T),
+        |∑ e ∈ path x, MQLift.P (Δ e) σ - ∑ e ∈ path y, MQLift.P (Δ e) σ| ≤
+          √(Real.exp 1) * K *
+            (∑ e ∈ path x \ path y, len e +
+              ∑ e ∈ path y \ path x, len e) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.nrm_sq : ∀ {n : ℕ} (b : Fin n → ℝ),
+  MQLift.nrm b ^ 2 = ∑ i, b i ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sum_sign_im : ∀ {n : ℕ} (t : Fin n → ℝ) (j : Fin n),
+  ∑ σ, MQLift.sgn (σ j) * (MQLift.prodC t σ).im = 2 ^ n * t j | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sqrt_add_bounds : ∀ (a b : ℝ),
+  0 ≤ a → 0 ≤ b → √(a + b) ≤ √a + √b ∧ √a + √b ≤ √2 * √(a + b) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.nrm_nonneg : ∀ {n : ℕ} (b : Fin n → ℝ),
+  0 ≤ MQLift.nrm b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.tree_lift._simp_1_2 : ∀ {α : Type u_1} [inst : DecidableEq α] {s t : Finset α} {a : α},
+  (a ∈ s \ t) = (a ∈ s ∧ a ∉ t) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.normSq_one_add : ∀ (x : ℝ),
+  Complex.normSq (1 + Complex.I * ↑x) = 1 + x ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.bessel_aux : ∀ {n : ℕ} (F : (Fin n → Bool) → ℝ) (c : Fin n → ℝ),
+  (∀ (j : Fin n), c j = ∑ σ, MQLift.sgn (σ j) * F σ) →
+    ∑ j, c j ^ 2 ≤ 2 ^ n * ∑ σ, F σ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sup_weights : ∀ {n : ℕ} (a : Fin n → ℝ) (M : ℝ),
+  0 ≤ M →
+    (∀ (i : Fin n), 0 ≤ a i) →
+      (∀ (θ : Fin n → ℝ), (∀ (i : Fin n), 0 ≤ θ i) → ∑ i, θ i ^ 2 = 1 → ∑ i, θ i * a i ≤ M) →
+        MQLift.nrm a ≤ M | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.cauchy_schwarz : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  |∑ i, a i * b i| ≤ MQLift.nrm a * MQLift.nrm b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.cotype_pairing : ∀ {n : ℕ} {X : Type u_1} [inst : Fintype X] (V : X → Fin n → ℝ)
+  (lam : Fin n → X → ℝ) (G : (Fin n → Bool) → X → ℝ) (C : ℝ),
+  (∀ (x : X), (MQLift.nrm fun i => V x i - MQLift.E fun σ => MQLift.sgn (σ i) * G σ x) ≤ C) →
+    ∑ x, ∑ i, V x i * lam i x ≤
+      (MQLift.E fun σ => ∑ x, G σ x * ∑ i, MQLift.sgn (σ i) * lam i x) +
+        C * ∑ x, MQLift.nrm fun i => lam i x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.half_pow_mul : ∀ (n : ℕ),
+  (1 / 2) ^ n * 2 ^ n = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.hfun.eq_1 : ∀ {n : ℕ} (k j i : Fin n) (b : Bool),
+  MQLift.hfun k j i b =
+    (if i = k then MQLift.sgn b else 1) *
+      if i = j then MQLift.sgn b else 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.abs_P_le : ∀ {n : ℕ} (b : Fin n → ℝ) (σ : Fin n → Bool),
+  |MQLift.P b σ| ≤ √(Real.exp 1) * MQLift.nrm b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sgn_sq : ∀ (b : Bool), MQLift.sgn b ^ 2 = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.orth : ∀ {n : ℕ} (k j : Fin n),
+  ∑ σ, MQLift.sgn (σ k) * MQLift.sgn (σ j) = if k = j then 2 ^ n else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.nrm.eq_1 : ∀ {n : ℕ} (b : Fin n → ℝ),
+  MQLift.nrm b = √(∑ i, b i ^ 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sgn_true : MQLift.sgn true = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.E._proof_1 : (1 + 1).AtLeastTwo | axioms [propext]
+Verified theorem MQLift.card_sum : ∀ (n : ℕ), ∑ σ, 1 = 2 ^ n | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sgn.eq_1 : ∀ (b : Bool),
+  MQLift.sgn b = if b = true then 1 else -1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.prodC.eq_1 : ∀ {n : ℕ} (t : Fin n → ℝ) (σ : Fin n → Bool),
+  MQLift.prodC t σ = ∏ i, (1 + Complex.I * ↑(MQLift.sgn (σ i) * t i)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.lift_bound : ∀ {n : ℕ} {T : Type u_1} (V Vt : T → Fin n → ℝ) (H G : (Fin n → Bool) → T → ℝ)
+  (C1 C2 : ℝ),
+  (∀ (x : T), (MQLift.nrm fun j => V x j - Vt x j) ≤ C1) →
+    (∀ (x : T) (j : Fin n), (MQLift.E fun σ => MQLift.sgn (σ j) * H σ x) = Vt x j) →
+      (∀ (σ : Fin n → Bool) (x : T), |G σ x - H σ x| ≤ C2) →
+        ∀ (x : T),
+          (MQLift.nrm fun j => V x j - MQLift.E fun σ => MQLift.sgn (σ j) * G σ x) ≤
+            C1 + C2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.bessel_E : ∀ {n : ℕ} (F : (Fin n → Bool) → ℝ),
+  (MQLift.nrm fun j => MQLift.E fun σ => MQLift.sgn (σ j) * F σ) ^ 2 ≤
+    MQLift.E fun σ => F σ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.sgn_false : MQLift.sgn false = -1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.im_sq_le : ∀ {n : ℕ} (t : Fin n → ℝ) (σ : Fin n → Bool),
+  (MQLift.prodC t σ).im ^ 2 ≤ Real.exp (∑ i, t i ^ 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.P.eq_1 : ∀ {n : ℕ} (b : Fin n → ℝ) (σ : Fin n → Bool),
+  MQLift.P b σ =
+    if MQLift.nrm b = 0 then 0
+    else
+      MQLift.nrm b * (MQLift.prodC (fun i => b i / MQLift.nrm b) σ).im | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.hfun_diag : ∀ {n : ℕ} (k i : Fin n),
+  ∑ b, MQLift.hfun k k i b = 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.unit_sum : ∀ {n : ℕ} (b : Fin n → ℝ),
+  MQLift.nrm b ≠ 0 → ∑ i, (b i / MQLift.nrm b) ^ 2 = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.cotype_bound : ∀ {n : ℕ} {X : Type u_1} [inst : Fintype X] (f lam : Fin n → X → ℝ)
+  (EN C CL K : ℝ),
+  0 ≤ C →
+    0 ≤ CL →
+      0 ≤ K →
+        0 ≤ EN →
+          (∀ (i : Fin n), 0 ≤ ∑ x, f i x * lam i x) →
+            (∑ x, MQLift.nrm fun i => lam i x) ≤ K * EN →
+              (∀ (θ : Fin n → ℝ),
+                  (∀ (i : Fin n), 0 ≤ θ i) →
+                    ∑ i, θ i ^ 2 = 1 →
+                      ∃ G,
+                        (∀ (x : X),
+                            (MQLift.nrm fun i => θ i * f i x - MQLift.E fun σ => MQLift.sgn (σ i) * G σ x) ≤ C) ∧
+                          (MQLift.E fun σ => ∑ x, G σ x * ∑ i, MQLift.sgn (σ i) * lam i x) ≤ CL * EN) →
+                (MQLift.nrm fun i => ∑ x, f i x * lam i x) ≤
+                  (CL + C * K) * EN | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQLift.nrm_sub_le : ∀ {n : ℕ} (a b : Fin n → ℝ),
+  (MQLift.nrm fun j => a j - b j) ≤ MQLift.nrm a + MQLift.nrm b | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 44

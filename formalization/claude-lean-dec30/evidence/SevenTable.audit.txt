@@ -1,0 +1,35 @@
+Verified theorem SevenTable.entries_bounds : ∀ r < 6,
+  (SevenTable.U1 r).length = 4 ∧
+    (SevenTable.U2 r).length = 4 ∧
+      (SevenTable.U3 r).length = 4 ∧
+        (∀ x ∈ SevenTable.U1 r, 0 < x ∧ x < 84) ∧
+          (∀ x ∈ SevenTable.U2 r, 0 < x ∧ x < 84) ∧ ∀ x ∈ SevenTable.U3 r, 0 < x ∧ x < 84 | axioms [propext]
+Verified theorem SevenTable.cyclic_eq : ∀ (r : ℕ),
+  SevenTable.L2 r = SevenTable.U1 r ∧ SevenTable.L3 r = SevenTable.U2 r ∧ SevenTable.L1 r = SevenTable.U3 r | axioms []
+Verified theorem SevenTable.no_triplet._simp_1_2 : ∀ {α : Type u_1} {p : α → Bool} {l : List α},
+  (l.all p = true) = ∀ x ∈ l, p x = true | axioms [propext, Quot.sound]
+Verified theorem SevenTable.instDecStrict._proof_1 : ∀ (r k1 k2 k3 : ℕ),
+  (decide ((SevenTable.U1h r).getD k1 0 > (SevenTable.L2h r).getD k2 0) &&
+        decide
+          ((SevenTable.U2h r).getD k2 0 > (SevenTable.L3h r).getD k3 0 ∧
+            (SevenTable.U3h r).getD k3 0 > (SevenTable.L1h r).getD k1 0)).Reflects
+    (SevenTable.Strict r k1 k2 k3) | axioms [propext]
+Verified theorem SevenTable.d_sum : ∀ r < 6, SevenTable.d1 r + SevenTable.d2 r + SevenTable.d3 r = 3 | axioms [propext]
+Verified theorem SevenTable.check.eq_1 : ∀ (r : ℕ),
+  SevenTable.check r =
+    (List.range (4 + SevenTable.d1 r)).all fun k1 =>
+      (List.range (4 + SevenTable.d2 r)).all fun k2 =>
+        (List.range (4 + SevenTable.d3 r)).all fun k3 => !decide (SevenTable.Strict r k1 k2 k3) | axioms [propext]
+Verified theorem SevenTable.hat_lengths : ∀ r < 6,
+  (SevenTable.U1h r).length = 4 + SevenTable.d1 r ∧
+    (SevenTable.U2h r).length = 4 + SevenTable.d2 r ∧
+      (SevenTable.U3h r).length = 4 + SevenTable.d3 r ∧
+        (SevenTable.L1h r).length = 4 + SevenTable.d1 r ∧
+          (SevenTable.L2h r).length = 4 + SevenTable.d2 r ∧
+            (SevenTable.L3h r).length = 4 + SevenTable.d3 r | axioms [propext]
+Verified theorem SevenTable.check_row : ∀ r < 6, SevenTable.check r = true | axioms [propext]
+Verified theorem SevenTable.no_triplet._simp_1_3 : ∀ {m n : ℕ},
+  (m ∈ List.range n) = (m < n) | axioms [propext, Quot.sound]
+Verified theorem SevenTable.no_triplet : ∀ r < 6,
+  ∀ (k1 k2 k3 : ℕ), SevenTable.InRange r k1 k2 k3 → ¬SevenTable.Strict r k1 k2 k3 | axioms [propext, Quot.sound]
+AUDIT COMPLETE 10

@@ -1,0 +1,109 @@
+Verified theorem QBiasDecomposition.posW_mul_nonneg : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∀ (i : I), 0 ≤ QBiasDecomposition.posW m b i * b i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.rest_mul_b : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ) (i : I),
+  (m i - QBiasDecomposition.posW m b i - QBiasDecomposition.negW m b i) * b i =
+    0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.splitVec.congr_simp : ∀ {I : Type u_1} [inst : Fintype I] {inst_1 : DecidableEq I}
+  [inst_2 : DecidableEq I] (m m_1 : I → ℝ),
+  m = m_1 →
+    ∀ (b b_1 : I → ℝ),
+      b = b_1 →
+        ∀ (k k_1 : I × I),
+          k = k_1 →
+            ∀ (x x_1 : I),
+              x = x_1 →
+                QBiasDecomposition.splitVec m b k x =
+                  QBiasDecomposition.splitVec m_1 b_1 k_1 x_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.negW_mul_nonneg : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∀ (i : I), 0 ≤ QBiasDecomposition.negW m b i * -b i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.splitVec_apply : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (m b : I → ℝ) (i j x : I),
+  QBiasDecomposition.splitVec m b (i, j) x =
+    (if x = i then QBiasDecomposition.posW m b i else 0) *
+          (QBiasDecomposition.negW m b j * -b j / QBiasDecomposition.posTot m b) +
+        (if x = j then QBiasDecomposition.negW m b j else 0) *
+          (QBiasDecomposition.posW m b i * b i / QBiasDecomposition.posTot m b) +
+      if x = i then if j = i then m i - QBiasDecomposition.posW m b i - QBiasDecomposition.negW m b i else 0
+      else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.rest_nonneg : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∀ (i : I),
+      0 ≤
+        m i - QBiasDecomposition.posW m b i -
+          QBiasDecomposition.negW m b i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.sum_ite_eq_left : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (a : I) (f : I → ℝ), (∑ i, if a = i then f i else 0) = f a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.posW.eq_1 : ∀ {I : Type u_1} (m b : I → ℝ) (i : I),
+  QBiasDecomposition.posW m b i = if 0 < b i then m i else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.unnormalized_split : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∑ i, m i * b i = 0 →
+      (∀ (k : I × I) (x : I), 0 ≤ QBiasDecomposition.splitVec m b k x) ∧
+        (∀ (x : I), ∑ k, QBiasDecomposition.splitVec m b k x = m x) ∧
+          (∀ (k : I × I), ∑ x, QBiasDecomposition.splitVec m b k x * b x = 0) ∧
+            ∀ (k : I × I) (x : I),
+              QBiasDecomposition.splitVec m b k x ≠ 0 →
+                x = k.1 ∨ x = k.2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.posW_zero : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    QBiasDecomposition.posTot m b = 0 →
+      ∀ (i : I), QBiasDecomposition.posW m b i = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.unbiased_split : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∑ i, m i = 1 →
+      ∑ i, m i * b i = 0 →
+        ∃ w n,
+          (∀ (k : I × I), 0 ≤ w k) ∧
+            ∑ k, w k = 1 ∧
+              (∀ (k : I × I) (i : I), 0 ≤ n k i) ∧
+                (∀ (k : I × I), w k ≠ 0 → ∑ i, n k i = 1) ∧
+                  (∀ (k : I × I), ∑ i, n k i * b i = 0) ∧
+                    (∀ (k : I × I) (i : I), n k i ≠ 0 → i = k.1 ∨ i = k.2) ∧
+                      (∀ (k : I × I), {i | n k i ≠ 0}.card ≤ 2) ∧
+                        (∀ (i : I), ∑ k, w k * n k i = m i) ∧
+                          ∀ (f : I → ℝ),
+                            ∑ k, w k * ∑ i, n k i * f i =
+                              ∑ i, m i * f i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.sum_ite_mul_right : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]
+  (a : I) (c : ℝ) (f : I → ℝ),
+  (∑ x, if x = a then c * f x else 0) = c * f a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.negW_zero : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) →
+    ∑ i, m i * b i = 0 →
+      QBiasDecomposition.posTot m b = 0 →
+        ∀ (i : I), QBiasDecomposition.negW m b i = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.negW_nonneg : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) → ∀ (i : I), 0 ≤ QBiasDecomposition.negW m b i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.normalize_split : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (m b : I → ℝ),
+  ∑ i, m i = 1 →
+    ∀ (u : I × I → I → ℝ),
+      (∀ (k : I × I) (x : I), 0 ≤ u k x) →
+        (∀ (x : I), ∑ k, u k x = m x) →
+          (∀ (k : I × I), ∑ x, u k x * b x = 0) →
+            (∀ (k : I × I) (x : I), u k x ≠ 0 → x = k.1 ∨ x = k.2) →
+              ∃ w n,
+                (∀ (k : I × I), 0 ≤ w k) ∧
+                  ∑ k, w k = 1 ∧
+                    (∀ (k : I × I) (i : I), 0 ≤ n k i) ∧
+                      (∀ (k : I × I), w k ≠ 0 → ∑ i, n k i = 1) ∧
+                        (∀ (k : I × I), ∑ i, n k i * b i = 0) ∧
+                          (∀ (k : I × I) (i : I), n k i ≠ 0 → i = k.1 ∨ i = k.2) ∧
+                            (∀ (k : I × I), {i | n k i ≠ 0}.card ≤ 2) ∧
+                              (∀ (i : I), ∑ k, w k * n k i = m i) ∧
+                                ∀ (f : I → ℝ),
+                                  ∑ k, w k * ∑ i, n k i * f i =
+                                    ∑ i, m i * f i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.negTot_eq : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (m b : I → ℝ),
+  ∑ i, m i * b i = 0 →
+    ∑ j, QBiasDecomposition.negW m b j * -b j =
+      QBiasDecomposition.posTot m b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.sum_div' : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (s : Finset I) (f : I → ℝ)
+  (c : ℝ), ∑ i ∈ s, f i / c = (∑ i ∈ s, f i) / c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.posW_nonneg : ∀ {I : Type u_1} [Fintype I] [DecidableEq I] (m b : I → ℝ),
+  (∀ (i : I), 0 ≤ m i) → ∀ (i : I), 0 ≤ QBiasDecomposition.posW m b i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QBiasDecomposition.negW.eq_1 : ∀ {I : Type u_1} (m b : I → ℝ) (i : I),
+  QBiasDecomposition.negW m b i = if b i < 0 then m i else 0 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 19

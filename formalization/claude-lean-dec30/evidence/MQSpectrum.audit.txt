@@ -1,0 +1,193 @@
+Verified theorem MQSpectrum.two_level_sum : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ)
+  (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ) (z : ν × ((i : Fin m) → α i)),
+  g z.1 * MQNoise.prodFn (f z.1) z.2 =
+    MQSpectrum.sizeMean q p g f + MQSpectrum.level1 q p g f z +
+      ∑ A ∈ Finset.univ.powerset.erase ∅,
+        MQSpectrum.component p g f A z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_sum : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) {ι : Type u_3} [DecidableEq ι] (s : Finset ι) (F : ι → ν × ((i : Fin m) → α i) → ℝ)
+  (z : ν × ((i : Fin m) → α i)),
+  MQNoise.groupRetain t q p (fun w => ∑ k ∈ s, F k w) z =
+    ∑ k ∈ s, MQNoise.groupRetain t q p (F k) z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.jointInner.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  {ν : Type u_2} [inst_1 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ) (F G : ν × ((i : Fin m) → α i) → ℝ),
+  MQSpectrum.jointInner q p F G =
+    MQSpectrum.jointE q p fun z => F z * G z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.expect.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  (p : (i : Fin m) → α i → ℝ) (F : ((i : Fin m) → α i) → ℝ),
+  MQNoise.expect p F = ∑ y, (∏ i, p i (y i)) * F y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.jointE.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  {ν : Type u_2} [inst_1 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ) (F : ν × ((i : Fin m) → α i) → ℝ),
+  MQSpectrum.jointE q p F =
+    ∑ n, q n * MQNoise.expect (p n) fun y => F (n, y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.level0_orth_component : ∀ {m : ℕ} {α : Fin m → Type u_1}
+  [inst : (i : Fin m) → Fintype (α i)] [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)),
+      A.Nonempty →
+        (MQSpectrum.jointInner q p (MQSpectrum.component p g f A) fun x => MQSpectrum.sizeMean q p g f) =
+          0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_add : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (F G : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQNoise.groupRetain t q p (fun w => F w + G w) z =
+    MQNoise.groupRetain t q p F z + MQNoise.groupRetain t q p G z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.component_orth : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ)
+  (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A B : Finset (Fin m)),
+      A ≠ B →
+        MQSpectrum.jointInner q p (MQSpectrum.component p g f A) (MQSpectrum.component p g f B) =
+          0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.component_eq_coef : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ)
+  (f : ν → (i : Fin m) → α i → ℝ) (A : Finset (Fin m)) (z : ν × ((i : Fin m) → α i)),
+  MQSpectrum.component p g f A z =
+    MQSpectrum.compCoef p g f A z.1 *
+      MQNoise.prodFn (MQSpectrum.cfac p f A z.1) z.2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_component : ∀ {m : ℕ} {α : Fin m → Type u_1}
+  [inst : (i : Fin m) → Fintype (α i)] [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν]
+  (t : ℝ) (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)),
+      A.Nonempty →
+        ∀ (z : ν × ((i : Fin m) → α i)),
+          MQNoise.groupRetain t q p (MQSpectrum.component p g f A) z =
+            t ^ (A.card + 1) * MQSpectrum.component p g f A z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_spectral : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∑ n, q n = 1 →
+      ∀ (z : ν × ((i : Fin m) → α i)),
+        MQNoise.groupRetain t q p (fun w => g w.1 * MQNoise.prodFn (f w.1) w.2) z =
+          MQSpectrum.sizeMean q p g f + t * MQSpectrum.level1 q p g f z +
+            ∑ A ∈ Finset.univ.powerset.erase ∅,
+              t ^ (A.card + 1) * MQSpectrum.component p g f A z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.groupRetain.congr_simp : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  {inst_1 : (i : Fin m) → DecidableEq (α i)} [inst_2 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2}
+  [inst_3 : Fintype ν] (t t_1 : ℝ),
+  t = t_1 →
+    ∀ (q q_1 : ν → ℝ),
+      q = q_1 →
+        ∀ (p p_1 : ν → (i : Fin m) → α i → ℝ),
+          p = p_1 →
+            ∀ (F F_1 : ν × ((i : Fin m) → α i) → ℝ),
+              F = F_1 →
+                ∀ (z z_1 : ν × ((i : Fin m) → α i)),
+                  z = z_1 →
+                    MQNoise.groupRetain t q p F z =
+                      MQNoise.groupRetain t_1 q_1 p_1 F_1 z_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.component_orth_size : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ)
+  (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)),
+      A.Nonempty →
+        ∀ (φ : ν → ℝ),
+          (MQSpectrum.jointInner q p (MQSpectrum.component p g f A) fun z => φ z.1) =
+            0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.level1_orth_component : ∀ {m : ℕ} {α : Fin m → Type u_1}
+  [inst : (i : Fin m) → Fintype (α i)] [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)),
+      A.Nonempty →
+        MQSpectrum.jointInner q p (MQSpectrum.component p g f A) (MQSpectrum.level1 q p g f) =
+          0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.component.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  {ν : Type u_2} (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ) (A : Finset (Fin m))
+  (z : ν × ((i : Fin m) → α i)),
+  MQSpectrum.component p g f A z =
+    g z.1 * MQNoise.prodFn (MQSpectrum.siteFac p f A z.1) z.2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_const : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∑ n, q n = 1 →
+      ∀ (c : ℝ) (z : ν × ((i : Fin m) → α i)),
+        MQNoise.groupRetain t q p (fun x => c) z = c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.component_empty : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ)
+  (f : ν → (i : Fin m) → α i → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQSpectrum.component p g f ∅ z = MQSpectrum.sizeFn p g f z.1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.groupRetain_level1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∑ n, q n = 1 →
+      ∀ (z : ν × ((i : Fin m) → α i)),
+        MQNoise.groupRetain t q p (MQSpectrum.level1 q p g f) z =
+          t * MQSpectrum.level1 q p g f z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.retain.congr_simp : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  {inst_1 : (i : Fin m) → DecidableEq (α i)} [inst_2 : (i : Fin m) → DecidableEq (α i)] (t t_1 : ℝ),
+  t = t_1 →
+    ∀ (p p_1 : (i : Fin m) → α i → ℝ),
+      p = p_1 →
+        ∀ (F F_1 : ((i : Fin m) → α i) → ℝ),
+          F = F_1 →
+            ∀ (x x_1 : (i : Fin m) → α i),
+              x = x_1 →
+                MQNoise.retain t p F x = MQNoise.retain t_1 p_1 F_1 x_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.retain.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (p : (i : Fin m) → α i → ℝ) (F : ((i : Fin m) → α i) → ℝ)
+  (x : (i : Fin m) → α i),
+  MQNoise.retain t p F x =
+    ∑ y, (∏ i, MQNoise.siteKer t (p i) (x i) (y i)) * F y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.siteKer.congr_simp : ∀ {β : Type u_1} {inst : DecidableEq β} [inst_1 : DecidableEq β]
+  (t t_1 : ℝ),
+  t = t_1 →
+    ∀ (p p_1 : β → ℝ),
+      p = p_1 →
+        ∀ (a a_1 : β),
+          a = a_1 →
+            ∀ (b b_1 : β),
+              b = b_1 →
+                MQNoise.siteKer t p a b =
+                  MQNoise.siteKer t_1 p_1 a_1 b_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.level0_orth_level1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (q : ν → ℝ) (p : ν → (i : Fin m) → α i → ℝ)
+  (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∑ n, q n = 1 →
+      MQSpectrum.jointInner q p (fun x => MQSpectrum.sizeMean q p g f) (MQSpectrum.level1 q p g f) =
+        0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.cfac_one : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p f : ν → (i : Fin m) → α i → ℝ) (A : Finset (Fin m))
+  (n : ν), ∀ i ∉ A, ∀ (b : α i), MQSpectrum.cfac p f A n i b = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.exists_mem_diff : ∀ {m : ℕ} (A B : Finset (Fin m)),
+  A ≠ B → ∃ i, i ∈ A ∧ i ∉ B ∨ i ∉ A ∧ i ∈ B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.groupRetain.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (F : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQNoise.groupRetain t q p F z =
+    t * MQNoise.retain t (p z.1) (fun y => F (z.1, y)) z.2 +
+      (1 - t) * ∑ n, q n * MQNoise.expect (p n) fun y => F (n, y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.cross_zero : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A B : Finset (Fin m)) (n : ν),
+      ∀ i ∈ A,
+        i ∉ B →
+          ∑ b, p n i b * (MQSpectrum.siteFac p f A n i b * MQSpectrum.siteFac p f B n i b) =
+            0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.prod_decomp : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ)
+  (f : ν → (i : Fin m) → α i → ℝ) (z : ν × ((i : Fin m) → α i)),
+  g z.1 * MQNoise.prodFn (f z.1) z.2 =
+    ∑ A ∈ Finset.univ.powerset, MQSpectrum.component p g f A z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.cfac_cent : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)) (n : ν),
+      ∀ i ∈ A, ∑ b, p n i b * MQSpectrum.cfac p f A n i b = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSpectrum.siteFac_cent : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p f : ν → (i : Fin m) → α i → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (A : Finset (Fin m)) (n : ν),
+      ∀ i ∈ A, ∑ b, p n i b * MQSpectrum.siteFac p f A n i b = 0 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 29

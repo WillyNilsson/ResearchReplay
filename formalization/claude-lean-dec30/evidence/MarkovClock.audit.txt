@@ -1,0 +1,32 @@
+Verified theorem MarkovClock.sum_div' : ∀ {ι : Type u_1} [inst : Fintype ι] (f : ι → ℝ) (c : ℝ),
+  (∑ i, f i) / c = ∑ i, f i / c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovClock.div_div_same : ∀ (x y c : ℝ),
+  c ≠ 0 → x / c / (y / c) = x / y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovClock.rateCost_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (q w : ι → ι → ℝ),
+  (∀ (i j : ι), 0 ≤ q i j) →
+    (∀ (i j : ι), 0 ≤ w i j) →
+      ∀ (i : ι), 0 ≤ MarkovClock.rateCost q w i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovClock.clock_properties : ∀ {ι : Type u_1} [inst : Fintype ι] (m k : ι → ℝ) (q w : ι → ι → ℝ),
+  0 < ∑ j, m j →
+    (∀ (i j : ι), 0 ≤ q i j) →
+      (∀ (i j : ι), 0 ≤ w i j) →
+        (∀ (i j : ι), MarkovClock.newMass m q w i * MarkovClock.newRate m q w i j = m i * q i j) ∧
+          (∀ (i : ι), MarkovClock.newMass m q w i * MarkovClock.newKill m k q w i = m i * k i) ∧
+            MarkovClock.energy (MarkovClock.newMass m q w) (MarkovClock.newRate m q w) w = MarkovClock.energy m q w ∧
+              (∀ (i j : ι),
+                  MarkovClock.newRate m q w i j / (∑ l, MarkovClock.newRate m q w i l + MarkovClock.newKill m k q w i) =
+                    q i j / (∑ l, q i l + k i)) ∧
+                (∀ (i : ι),
+                    MarkovClock.newKill m k q w i /
+                        (∑ l, MarkovClock.newRate m q w i l + MarkovClock.newKill m k q w i) =
+                      k i / (∑ l, q i l + k i)) ∧
+                  (∀ (i : ι), MarkovClock.rateCost (MarkovClock.newRate m q w) w i ≤ 1) ∧
+                    ∑ i, MarkovClock.newMass m q w i = MarkovClock.energy m q w + 1 ∧
+                      (MarkovClock.energy m q w ≤ 1 →
+                        ∑ i, MarkovClock.newMass m q w i ≤ 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovClock.clock_pos : ∀ {ι : Type u_1} [inst : Fintype ι] (m : ι → ℝ) (q w : ι → ι → ℝ),
+  0 < ∑ j, m j →
+    (∀ (i j : ι), 0 ≤ q i j) →
+      (∀ (i j : ι), 0 ≤ w i j) →
+        ∀ (i : ι), 0 < MarkovClock.clock m q w i | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 5

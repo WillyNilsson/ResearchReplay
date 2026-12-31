@@ -1,0 +1,21 @@
+import Lean
+import Probe
+open Lean
+run_cmd do
+  let env ← getEnv
+  let some i := env.getModuleIdx? `Probe | throwError "Module lookup failed"
+  let names := env.header.moduleData[i.toNat]!.constNames
+  let mut count : Nat := 0
+  for n in names do
+    let some v := env.find? n | throwError "Missing declaration"
+    if v.isUnsafe then throwError "Unsafe declaration"
+    if let .axiomInfo _ := v then throwError "Unexpected axiom"
+    if let .thmInfo _ := v then
+      count := count + 1
+      let ax ← collectAxioms n
+      for a in ax do
+        unless [`propext, `Quot.sound, `Classical.choice].contains a do
+          throwError "Unexpected dependency {a}"
+      logInfo m!"Verified theorem {n} : {v.type} | axioms {ax}"
+  unless count > 0 do throwError "No theorems"
+  logInfo m!"AUDIT COMPLETE {count}"

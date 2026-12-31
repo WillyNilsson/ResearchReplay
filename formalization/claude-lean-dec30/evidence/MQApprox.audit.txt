@@ -1,0 +1,71 @@
+Verified theorem MQApprox.mixture_eq_signed_sum : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E) (S : Finset ℝ) (w : ℝ → ℝ) (t : ℝ),
+  MQApprox.specOp D x (MQApprox.mixEig S w t) =
+    ∑ y ∈ S, w y • MQApprox.specOp D x fun l => (t * y) ^ l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.norm_sq_sum_smul_orth : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E) (a : ℕ → ℝ),
+  (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+    ‖∑ l ∈ D, a l • x l‖ ^ 2 = ∑ l ∈ D, a l ^ 2 * ‖x l‖ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.dyadic_difference : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E),
+  (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+    ∀ (S : Finset ℝ) (w : ℝ → ℝ),
+      (∀ y ∈ S, 0 < y ∧ y ≤ 1) →
+        ∑ y ∈ S, w y = 1 →
+          (∀ (l : ℕ), 1 ≤ l → l < S.card → ∑ y ∈ S, w y * y ^ l = 0) →
+            ∀ {t : ℝ},
+              0 ≤ t →
+                t ≤ 1 →
+                  ‖MQApprox.specOp D x (MQApprox.mixEig S w t) - MQApprox.specOp D x (MQApprox.mixEig S w (t / 2))‖ ≤
+                    (2 * ∑ y ∈ S, |w y|) * t ^ S.card * ‖∑ l ∈ D, x l‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.R0_contraction : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E),
+  (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+    ‖MQApprox.specOp D x fun l => 0 ^ l‖ ≤ 1 * ‖∑ l ∈ D, x l‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.zero_pow_eq_ite : ∀ (l : ℕ),
+  0 ^ l = if l = 0 then 1 else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.mixture_contraction : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E),
+  (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+    ∀ (S : Finset ℝ) (w : ℝ → ℝ),
+      (∀ y ∈ S, 0 < y ∧ y ≤ 1) →
+        ∑ y ∈ S, w y = 1 →
+          (∀ (l : ℕ), 1 ≤ l → l < S.card → ∑ y ∈ S, w y * y ^ l = 0) →
+            ∀ {t : ℝ},
+              0 ≤ t →
+                t ≤ 1 →
+                  ‖MQApprox.specOp D x (MQApprox.mixEig S w t) - MQApprox.specOp D x fun l => 0 ^ l‖ ≤
+                    (∑ y ∈ S, |w y|) * t ^ S.card * ‖∑ l ∈ D, x l‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.herror_reciprocal : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (r : ℕ),
+  1 ≤ r →
+    ∃ w,
+      ∑ y ∈ MQApprox.recipNodes r, w y = 1 ∧
+        ∃ C,
+          0 ≤ C ∧
+            ∀ (t : ℝ),
+              0 ≤ t →
+                t ≤ 1 →
+                  ∀ (D : Finset ℕ) (x : ℕ → E),
+                    (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+                      ‖MQApprox.specOp D x (MQApprox.mixEig (MQApprox.recipNodes r) w t) -
+                            MQApprox.specOp D x fun l => 0 ^ l‖ ≤
+                        C * t ^ r * ‖∑ l ∈ D, x l‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.recip_nodes_mem : ∀ (r : ℕ),
+  ∀ y ∈ MQApprox.recipNodes r, 0 < y ∧ y ≤ 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.recip_nodes_nonempty : ∀ {r : ℕ},
+  1 ≤ r → (MQApprox.recipNodes r).Nonempty | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.specOp_norm_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (D : Finset ℕ) (x : ℕ → E),
+  (∀ k ∈ D, ∀ l ∈ D, k ≠ l → inner ℝ (x k) (x l) = 0) →
+    ∀ (μ : ℕ → ℝ) (K : ℝ),
+      0 ≤ K →
+        (∀ l ∈ D, |μ l| ≤ K) →
+          ‖MQApprox.specOp D x μ‖ ≤ K * ‖∑ l ∈ D, x l‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.recip_nodes_card : ∀ (r : ℕ),
+  (MQApprox.recipNodes r).card = r | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQApprox.specOp_sub : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  (D : Finset ℕ) (x : ℕ → E) (μ ν : ℕ → ℝ),
+  MQApprox.specOp D x μ - MQApprox.specOp D x ν =
+    MQApprox.specOp D x fun l => μ l - ν l | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 12

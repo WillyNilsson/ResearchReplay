@@ -1,0 +1,43 @@
+Verified theorem ForestHeavy.sum_ite_le_of_unique : ∀ {α : Type u_1} [inst : Fintype α] (P : α → Prop)
+  [inst_1 : DecidablePred P] (g : α → ℝ) (B : ℝ),
+  (∀ (a b : α), P a → P b → a = b) →
+    (∀ (a : α), P a → g a ≤ B) →
+      0 ≤ B → (∑ a, if P a then g a else 0) ≤ B | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem ForestHeavy.matching_bound : ∀ {R : Type u_1} {C : Type u_2} [inst : Fintype R] [inst_1 : Fintype C]
+  [DecidableEq R] [DecidableEq C] (f : R → ℝ) (z : C → ℝ),
+  (∀ (i : R), 0 ≤ f i) →
+    (∀ (j : C), 0 ≤ z j) →
+      ∑ i, f i ^ 2 ≤ 1 →
+        ∑ j, z j ^ 2 ≤ 1 →
+          ∀ (P : R → C → Prop) [inst_4 : (i : R) → (j : C) → Decidable (P i j)],
+            (∀ (i : R) (j j' : C), P i j → P i j' → j = j') →
+              (∀ (i i' : R) (j : C), P i j → P i' j → i = i') →
+                (∑ i, ∑ j, if P i j then f i * z j else 0) ≤ 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem ForestHeavy.sum_ite_le_dominated : ∀ {α : Type u_1} [inst : Fintype α] (Q P : α → Prop)
+  [inst_1 : DecidablePred Q] [inst_2 : DecidablePred P] (g h : α → ℝ),
+  (∀ (a : α), 0 ≤ h a) →
+    (∀ (a b : α), Q a → Q b → a = b) →
+      (∀ (a : α), Q a → ∃ b, P b ∧ g a ≤ h b) →
+        (∑ a, if Q a then g a else 0) ≤ ∑ a, if P a then h a else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem ForestHeavy.heavy_edge_bound : ∀ {R : Type u_1} {C : Type u_2} [inst : Fintype R] [inst_1 : Fintype C]
+  [inst_2 : DecidableEq R] [inst_3 : DecidableEq C] (E : R → C → Prop) [inst_4 : (i : R) → (j : C) → Decidable (E i j)]
+  (down : R → C → Prop) [(i : R) → (j : C) → Decidable (down i j)],
+  (∀ (i i' : R) (j : C), E i j → down i j → E i' j → down i' j → i = i') →
+    (∀ (i : R) (j j' : C), E i j → ¬down i j → E i j' → ¬down i j' → j = j') →
+      ∀ (f : R → ℝ) (z : C → ℝ),
+        (∀ (i : R), 0 ≤ f i) →
+          (∀ (j : C), 0 ≤ z j) →
+            ∑ i, f i ^ 2 ≤ 1 →
+              ∑ j, z j ^ 2 ≤ 1 →
+                ∀ (sr : R → Option C) (sc : C → Option R),
+                  (∀ (i : R) (j : C), sr i = some j → E i j ∧ ∀ (j' : C), E i j' → z j' ≤ z j) →
+                    (∀ (j : C) (i : R), sc j = some i → E i j ∧ ∀ (i' : R), E i' j → f i' ≤ f i) →
+                      (∀ (i : R) (j : C), E i j → sr i ≠ none) →
+                        (∀ (i : R) (j : C), E i j → sc j ≠ none) →
+                          (∑ i,
+                              ∑ j,
+                                if E i j ∧ (sr i = some j ∧ sc j = some i ∨ sr i ≠ some j ∧ sc j ≠ some i) then
+                                  f i * z j
+                                else 0) ≤
+                            3 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 4

@@ -1,0 +1,17 @@
+Verified theorem PxRectangle.triangle_split : ∀ (n m : ℕ) (b : Fin n → Fin m),
+  Monotone b →
+    ∀ (s h : Fin n → ℝ),
+      (∑ i, ∑ j, if i ≤ j then s i * h j else 0) =
+        (∑ i, ∑ j, if i ≤ j ∧ b i = b j then s i * h j else 0) +
+          ∑ A,
+            ∑ B,
+              if A < B then (∑ i, if b i = A then s i else 0) * ∑ j, if b j = B then h j else 0
+              else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem PxRectangle.rectangle_bound : ∀ {ι : Type u_1} {κ : Type u_2} (I : Finset ι) (J : Finset κ)
+  (E : ι → κ → Prop) [inst : (i : ι) → (j : κ) → Decidable (E i j)] (D : ℕ),
+  (∀ i ∈ I, {j ∈ J | E i j}.card ≤ D) →
+    (∀ j ∈ J, {i ∈ I | E i j}.card ≤ D) →
+      ∀ (x : ι → ℝ) (y : κ → ℝ),
+        (∑ i ∈ I, ∑ j ∈ J, if E i j then x i * y j else 0) ^ 2 ≤
+          (↑D ^ 2 * ∑ i ∈ I, x i ^ 2) * ∑ j ∈ J, y j ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 2

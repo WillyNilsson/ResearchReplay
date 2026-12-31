@@ -1,0 +1,37 @@
+Verified theorem QGameMix.play_single : ∀ {I : Type} [inst : Fintype I] (w : ℝ) (f g : I → ℝ) (i : I),
+  |w| ≤ 1 → QGameCore.play w f g (f i + g i) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.pos_zero : QGameCore.Pos 0 0 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.law_single_support : ∀ {I : Type} [inst : Fintype I] {w : ℝ} {P Q H : I → ℝ} (f g : I → ℝ)
+  (i : I),
+  QGameCore.Law w P Q H →
+    (∀ (k : I), k ≠ i → P k = 0 ∧ Q k = 0) →
+      P i = 1 ∧
+        Q i = 1 ∧
+          H i = w ∧ |w| ≤ 1 ∧ QGameCore.score f g P Q = f i + g i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.sum_ind : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (k : I) (a : ℝ),
+  (∑ l, if l = k then a else 0) = a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.play_two : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (w : ℝ) (f g : I → ℝ) (i j : I)
+  (x y c : ℝ),
+  QGameCore.Pos x y c →
+    QGameCore.Pos (1 - x) (1 - y) (w - c) →
+      QGameCore.play w f g
+        (f i * x + g i * y + f j * (1 - x) + g j * (1 - y)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.play_mix : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (u : ℝ) (f g : I → ℝ)
+  (w t m : J → ℝ),
+  (∀ (j : J), 0 ≤ m j) →
+    ∑ j, m j = 1 →
+      |u| ≤ ∑ j, m j * w j →
+        (∀ (j : J), 0 < m j → QGameCore.play (w j) f g (t j)) →
+          QGameCore.play u f g (∑ j, m j * t j) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.law_two_support : ∀ {I : Type} [inst : Fintype I] {w : ℝ} {P Q H : I → ℝ} (f g : I → ℝ)
+  (i j : I),
+  i ≠ j →
+    QGameCore.Law w P Q H →
+      (∀ (k : I), k ≠ i → k ≠ j → P k = 0 ∧ Q k = 0) →
+        QGameCore.Pos (P i) (Q i) (H i) ∧
+          QGameCore.Pos (1 - P i) (1 - Q i) (w - H i) ∧
+            QGameCore.score f g P Q =
+              f i * P i + g i * Q i + f j * (1 - P i) + g j * (1 - Q i) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameMix.sum_ind_mul : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (k : I) (a : ℝ)
+  (F : I → ℝ), (∑ l, F l * if l = k then a else 0) = F k * a | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 8

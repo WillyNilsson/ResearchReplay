@@ -1,0 +1,61 @@
+Verified theorem MQConcat.E_append : ∀ {S : Type u_1} (b : S → S → ℝ) (lam : S → ℝ) (i : S) (l1 l2 : List S),
+  MQConcat.E b lam i (l1 ++ l2) =
+    MQConcat.E b lam i l1 * MQConcat.E b lam (MQConcat.lastV i l1) l2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.mass_reverse : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ),
+  (∀ (i j : S), pi i * b i j = pi j * b j i) →
+    ∀ (p : List S),
+      MQConcat.mass pi b lam p.reverse = MQConcat.mass pi b lam p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.lastV.eq_1 : ∀ {S : Type u_1} (x : S), MQConcat.lastV x [] = x | axioms []
+Verified theorem MQConcat.lastV_append : ∀ {S : Type u_1} (i : S) (l1 l2 : List S),
+  MQConcat.lastV i (l1 ++ l2) = MQConcat.lastV (MQConcat.lastV i l1) l2 | axioms [propext]
+Verified theorem MQConcat.E.eq_2 : ∀ {S : Type u_1} (b : S → S → ℝ) (lam : S → ℝ) (x j : S) (l : List S),
+  MQConcat.E b lam x (j :: l) =
+    b x j / (1 + lam x) * MQConcat.E b lam j l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.glue_zero : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ),
+  (∀ (i j : S), pi i * b i j = pi j * b j i) →
+    ∀ (x c y : S) (lp ls : List S),
+      MQConcat.lastV x lp = c →
+        MQConcat.lastV y ls = c →
+          pi c ≠ 0 →
+            MQConcat.mass pi b lam (x :: lp ++ (y :: ls).reverse.tail) =
+              pi c / (1 + lam c) * (MQConcat.prefMass pi b lam x lp / pi c) *
+                (MQConcat.prefMass pi b lam y ls / pi c) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.prefMass.eq_1 : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ) (i : S)
+  (l : List S),
+  MQConcat.prefMass pi b lam i l = pi i * MQConcat.E b lam i l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.mass.eq_2 : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ) (i : S) (l : List S),
+  MQConcat.mass pi b lam (i :: l) =
+    pi i / (1 + lam (MQConcat.lastV i l)) * MQConcat.E b lam i l | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.glue : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ),
+  (∀ (i j : S), pi i * b i j = pi j * b j i) →
+    ∀ (x c y : S) (lp lm ls : List S),
+      MQConcat.lastV x lp = c →
+        MQConcat.lastV y ls = MQConcat.lastV c lm →
+          pi c ≠ 0 →
+            pi (MQConcat.lastV c lm) ≠ 0 →
+              MQConcat.mass pi b lam (x :: lp ++ lm ++ (y :: ls).reverse.tail) =
+                MQConcat.mass pi b lam (c :: lm) * (MQConcat.prefMass pi b lam x lp / pi c) *
+                  (MQConcat.prefMass pi b lam y ls /
+                    pi (MQConcat.lastV c lm)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.E.eq_1 : ∀ {S : Type u_1} (b : S → S → ℝ) (lam : S → ℝ) (x : S),
+  MQConcat.E b lam x [] = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.lastV.eq_2 : ∀ {S : Type u_1} (x j : S) (l : List S),
+  MQConcat.lastV x (j :: l) = MQConcat.lastV j l | axioms []
+Verified theorem MQConcat.mass.eq_1 : ∀ {S : Type u_1} (pi : S → ℝ) (b : S → S → ℝ) (lam : S → ℝ),
+  MQConcat.mass pi b lam [] = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.glue_penalty : ∀ {S : Type u_1} [inst : Fintype S] [inst_1 : DecidableEq S] (pi : S → ℝ)
+  (b : S → S → ℝ),
+  (∀ (i j : S), pi i * b i j = pi j * b j i) →
+    ∀ (x c y : S) (lp lm ls : List S),
+      MQConcat.lastV x lp = c →
+        MQConcat.lastV y ls = MQConcat.lastV c lm →
+          pi c ≠ 0 →
+            pi (MQConcat.lastV c lm) ≠ 0 →
+              MQConcat.mass pi b (MQConcat.penalty b) (x :: lp ++ lm ++ (y :: ls).reverse.tail) =
+                MQConcat.mass pi b (MQConcat.penalty b) (c :: lm) *
+                    (MQConcat.prefMass pi b (MQConcat.penalty b) x lp / pi c) *
+                  (MQConcat.prefMass pi b (MQConcat.penalty b) y ls /
+                    pi (MQConcat.lastV c lm)) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQConcat.reverse_cons_eq : ∀ {S : Type u_1} (y : S) (ls : List S),
+  ∃ r, (y :: ls).reverse = MQConcat.lastV y ls :: r ∧ MQConcat.lastV (MQConcat.lastV y ls) r = y | axioms [propext]
+AUDIT COMPLETE 14

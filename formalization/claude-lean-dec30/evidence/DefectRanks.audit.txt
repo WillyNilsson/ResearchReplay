@@ -1,0 +1,132 @@
+Verified theorem DefectRanks.R_cons : ∀ (a : ℕ) (L : List ℕ) (k : ℕ),
+  DefectRanks.R (a :: L) k = a - k + DefectRanks.R L k | axioms [propext]
+Verified theorem DefectRanks.R_single : ∀ (N k : ℕ), DefectRanks.R [N] k = N - k | axioms [propext]
+Verified theorem DefectRanks.trunc_sum._proof_1_1 : ∀ (a M : ℕ),
+  a ≤ M → ¬M = a + (M - a) → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.weighted : ∀ (L : List ℕ) (M : ℕ),
+  (∀ N ∈ L, N ≤ M) →
+    ∑ k ∈ Finset.range M, k * DefectRanks.R L k = DefectRanks.T L | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_4 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬DefectRanks.C L (k + 1) + List.count (k + 1) L + 1 = DefectRanks.C L (k + 1) + 0 + (List.count (k + 1) L + 1) →
+    False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_9 : ∀ (L L' : List ℕ) (k : ℕ),
+  DefectRanks.C L (k + 1) = DefectRanks.C L' (k + 1) →
+    DefectRanks.C L k = DefectRanks.C L (k + 1) + List.count (k + 1) L →
+      DefectRanks.C L' k = DefectRanks.C L' (k + 1) + List.count (k + 1) L' →
+        List.count (k + 1) L = List.count (k + 1) L' →
+          ¬DefectRanks.C L k = DefectRanks.C L' k → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_10 : ∀ (L L' : List ℕ) (k : ℕ),
+  DefectRanks.R L (k + 1) = DefectRanks.R L' (k + 1) →
+    DefectRanks.R L k = DefectRanks.R L (k + 1) + DefectRanks.C L k →
+      DefectRanks.R L' k = DefectRanks.R L' (k + 1) + DefectRanks.C L' k →
+        DefectRanks.C L k = DefectRanks.C L' k →
+          ¬DefectRanks.R L k = DefectRanks.R L' k → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.T.eq_1 : ∀ (L : List ℕ),
+  DefectRanks.T L =
+    (List.map (fun N => ∑ i ∈ Finset.range N, i * (N - i)) L).sum | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_2 : ∀ (L L' : List ℕ) (M k : ℕ),
+  k > 0 → ↑k = 0 → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_3 : ∀ (L L' : List ℕ) (M k : ℕ),
+  ↑(DefectRanks.R L k) - ↑(DefectRanks.R L' k) = 0 →
+    ¬DefectRanks.R L k = DefectRanks.R L' k → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.R_zero_eq_sum._proof_1_2 : ∀ (a : ℕ) (L : List ℕ),
+  ¬a - 0 + L.sum = a + L.sum → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.C.eq_1 : ∀ (L : List ℕ) (k : ℕ),
+  DefectRanks.C L k = List.countP (fun N => decide (k < N)) L | axioms []
+Verified theorem DefectRanks.down._proof_1_1 : ∀ (M d k : ℕ),
+  M ≤ k + (d + 1) → ¬M ≤ k + 1 + d → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.C_zero._proof_1_2 : ∀ (k a : ℕ), a ≤ k → k < a → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.R_zero_eq_sum : ∀ (L : List ℕ), DefectRanks.R L 0 = L.sum | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_4 : ∀ (L L' : List ℕ) (M k : ℕ),
+  ¬k < M → ¬M ≤ k → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.step1._proof_1_4 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬k < a →
+    ¬a - k + (DefectRanks.R L (k + 1) + DefectRanks.C L k) =
+          a - (k + 1) + DefectRanks.R L (k + 1) + (DefectRanks.C L k + 0) →
+      False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.down : ∀ (f g : ℕ → ℕ) (M : ℕ),
+  (∀ (k : ℕ), M ≤ k → f k = 0) →
+    (∀ (k : ℕ), M ≤ k → g k = 0) →
+      (∀ (k : ℕ), f (k + 1) = g (k + 1) → f k = g k) → ∀ (k : ℕ), f k = g k | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.R_zero._proof_1_2 : ∀ (k a : ℕ),
+  a ≤ k → ¬a - k + 0 = 0 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.R_zero : ∀ (L : List ℕ) (k : ℕ),
+  (∀ N ∈ L, N ≤ k) → DefectRanks.R L k = 0 | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step2 : ∀ (L : List ℕ) (k : ℕ),
+  DefectRanks.C L k = DefectRanks.C L (k + 1) + List.count (k + 1) L | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.down._proof_1_2 : ∀ (M k : ℕ), ¬M ≤ k + M → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.trunc_sum : ∀ (a M : ℕ),
+  a ≤ M →
+    ∑ k ∈ Finset.range M, k * (a - k) =
+      ∑ i ∈ Finset.range a, i * (a - i) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.converse : ∀ (L L' : List ℕ) (M : ℕ),
+  (∀ N ∈ L, N ≤ M) →
+    (∀ N ∈ L', N ≤ M) →
+      (∀ (k : ℕ), DefectRanks.R L' k ≤ DefectRanks.R L k) →
+        L.sum = L'.sum →
+          (∑ k ∈ Finset.range M, ↑k * (↑(DefectRanks.R L k) - ↑(DefectRanks.R L' k)) = 0 ↔
+              ∀ (k : ℕ), DefectRanks.R L k = DefectRanks.R L' k) ∧
+            ((∀ (k : ℕ), DefectRanks.R L k = DefectRanks.R L' k) ↔
+              ∀ (n : ℕ), 0 < n → List.count n L = List.count n L') | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_7 : ∀ (L L' : List ℕ) (k : ℕ),
+  DefectRanks.C L k = DefectRanks.C L (k + 1) + List.count (k + 1) L →
+    DefectRanks.C L' k = DefectRanks.C L' (k + 1) + List.count (k + 1) L' →
+      DefectRanks.C L k = DefectRanks.C L' k →
+        DefectRanks.C L (k + 1) = DefectRanks.C L' (k + 1) →
+          ¬List.count (k + 1) L = List.count (k + 1) L' → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_7 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬k < a → a = k + 1 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step1._proof_1_3 : ∀ (k a : ℕ) (L : List ℕ),
+  k < a →
+    ¬a - k + (DefectRanks.R L (k + 1) + DefectRanks.C L k) =
+          a - (k + 1) + DefectRanks.R L (k + 1) + (DefectRanks.C L k + 1) →
+      False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_1 : ∀ (L L' : List ℕ) (M k : ℕ),
+  DefectRanks.R L' k ≤ DefectRanks.R L k →
+    ¬0 ≤ ↑(DefectRanks.R L k) - ↑(DefectRanks.R L' k) → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_6 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬k < a → k + 1 < a → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_8 : ∀ (L L' : List ℕ) (k : ℕ),
+  ¬0 < k + 1 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_6 : ∀ (L L' : List ℕ) (k j : ℕ),
+  DefectRanks.R L j = DefectRanks.R L (j + 1) + DefectRanks.C L j →
+    DefectRanks.R L' j = DefectRanks.R L' (j + 1) + DefectRanks.C L' j →
+      DefectRanks.R L j = DefectRanks.R L' j →
+        DefectRanks.R L (j + 1) = DefectRanks.R L' (j + 1) →
+          ¬DefectRanks.C L j = DefectRanks.C L' j → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.defect_formula : ∀ (L L' : List ℕ) (M : ℕ),
+  (∀ N ∈ L, N ≤ M) →
+    (∀ N ∈ L', N ≤ M) →
+      ∑ k ∈ Finset.range M, ↑k * (↑(DefectRanks.R L k) - ↑(DefectRanks.R L' k)) =
+        ↑(DefectRanks.T L) - ↑(DefectRanks.T L') | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.C_cons : ∀ (a : ℕ) (L : List ℕ) (k : ℕ),
+  DefectRanks.C (a :: L) k = DefectRanks.C L k + if k < a then 1 else 0 | axioms [propext]
+Verified theorem DefectRanks.step2._proof_1_8 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬DefectRanks.C L (k + 1) + List.count (k + 1) L + 0 = DefectRanks.C L (k + 1) + 0 + (List.count (k + 1) L + 0) →
+    False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.single_string._proof_1_1 : ∀ (n : ℕ), ¬n + 1 - 1 = n → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.single_string : ∀ (N : ℕ),
+  ∑ i ∈ Finset.range N, i * (N - i) =
+    ∑ k ∈ Finset.Ico 1 N, k * DefectRanks.R [N] k | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_2 : ∀ (k a : ℕ) (L : List ℕ),
+  k + 1 < a → a = k + 1 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_3 : ∀ (k a : ℕ) (L : List ℕ),
+  ¬DefectRanks.C L (k + 1) + List.count (k + 1) L + 1 = DefectRanks.C L (k + 1) + 1 + (List.count (k + 1) L + 0) →
+    False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.trunc_sum._proof_1_2 : ∀ (a b x : ℕ),
+  ¬a - (a + x) = 0 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step2._proof_1_5 : ∀ (k a : ℕ) (L : List ℕ),
+  k < a →
+    ¬k + 1 < a →
+      ¬a = k + 1 →
+        ¬DefectRanks.C L (k + 1) + List.count (k + 1) L + 1 = DefectRanks.C L (k + 1) + 0 + (List.count (k + 1) L + 0) →
+          False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.R.eq_1 : ∀ (L : List ℕ) (k : ℕ),
+  DefectRanks.R L k = (List.map (fun N => N - k) L).sum | axioms [propext]
+Verified theorem DefectRanks.C_zero : ∀ (L : List ℕ) (k : ℕ),
+  (∀ N ∈ L, N ≤ k) → DefectRanks.C L k = 0 | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.converse._proof_1_5 : ∀ (L L' : List ℕ) (n : ℕ),
+  0 < n → ¬n = n - 1 + 1 → False | axioms [propext, Quot.sound]
+Verified theorem DefectRanks.step1 : ∀ (L : List ℕ) (k : ℕ),
+  DefectRanks.R L k = DefectRanks.R L (k + 1) + DefectRanks.C L k | axioms [propext, Quot.sound]
+AUDIT COMPLETE 44

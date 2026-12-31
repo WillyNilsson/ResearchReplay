@@ -1,0 +1,165 @@
+Verified theorem MQSite.jointExpect_marked : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (G : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQSite.jointExpect t q p l (MQSite.markObs G) z =
+    t * t * MQSite.copyExpect t p l G z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.copyExpect.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} (t : ℝ) (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m)
+  (F : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQSite.copyExpect t p l F z =
+    ∑ y,
+      (∏ j, MQSite.markKer t (p z.1) l z.2 true j (y j)) * F (z.1, y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.siteKer.congr_simp : ∀ {β : Type u_1} {inst : DecidableEq β} [inst_1 : DecidableEq β]
+  (t t_1 : ℝ),
+  t = t_1 →
+    ∀ (p p_1 : β → ℝ),
+      p = p_1 →
+        ∀ (a a_1 : β),
+          a = a_1 →
+            ∀ (b b_1 : β),
+              b = b_1 →
+                MQSite.siteKer t p a b = MQSite.siteKer t_1 p_1 a_1 b_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.markObs.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} {ν : Type u_2} (G : ν × ((i : Fin m) → α i) → ℝ)
+  (b c : Bool) (T : ν × ((i : Fin m) → α i)),
+  MQSite.markObs G b c T = MQSite.ind b * MQSite.ind c * G T | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.R0_masked_condExp : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (inMask outMask W : ν × ((i : Fin m) → α i) → ℝ) (n : ν) (x : (i : Fin m) → α i),
+      p n l (x l) ≠ 0 →
+        MQSite.R0 p l inMask outMask W (n, x) =
+          outMask (n, x) *
+            ((∑ y, ((∏ j, p n j (y j)) * if y l = x l then 1 else 0) * MQSite.maskIn inMask W (n, y)) /
+              ∑ y, (∏ j, p n j (y j)) * if y l = x l then 1 else 0) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.expect.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  (p : (i : Fin m) → α i → ℝ) (F : ((i : Fin m) → α i) → ℝ),
+  MQSite.expect p F = ∑ y, (∏ i, p i (y i)) * F y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.Rt_outMask_idem : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (inMask outMask W : ν × ((i : Fin m) → α i) → ℝ),
+  (∀ (z : ν × ((i : Fin m) → α i)), outMask z * outMask z = outMask z) →
+    ∀ (z : ν × ((i : Fin m) → α i)),
+      outMask z * MQSite.Rt t q p l inMask outMask W z =
+        MQSite.Rt t q p l inMask outMask W z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.Rt_congr : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (inMask inMask' outMask W W' : ν × ((i : Fin m) → α i) → ℝ),
+  (∀ (T : ν × ((i : Fin m) → α i)), inMask T * W T = inMask' T * W' T) →
+    ∀ (z : ν × ((i : Fin m) → α i)),
+      MQSite.Rt t q p l inMask outMask W z =
+        MQSite.Rt t q p l inMask' outMask W' z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.Rt_inMask_idem : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (inMask outMask W : ν × ((i : Fin m) → α i) → ℝ),
+  (∀ (T : ν × ((i : Fin m) → α i)), inMask T * inMask T = inMask T) →
+    ∀ (z : ν × ((i : Fin m) → α i)),
+      MQSite.Rt t q p l inMask outMask (MQSite.maskIn inMask W) z =
+        MQSite.Rt t q p l inMask outMask W z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.retain.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (p : (i : Fin m) → α i → ℝ) (F : ((i : Fin m) → α i) → ℝ)
+  (x : (i : Fin m) → α i),
+  MQSite.retain t p F x =
+    ∑ y, (∏ i, MQSite.siteKer t (p i) (x i) (y i)) * F y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.bern_false : ∀ (t : ℝ),
+  MQSite.bern t false = 1 - t | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.bern_true : ∀ (t : ℝ), MQSite.bern t true = t | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.markKer_self_false : ∀ {m : ℕ} {α : Fin m → Type u_1} [(i : Fin m) → Fintype (α i)]
+  [inst : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (pn : (i : Fin m) → α i → ℝ) (l : Fin m) (x : (i : Fin m) → α i)
+  (b : α l), MQSite.markKer t pn l x false l b = pn l b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.groupRetain.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (F : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQSite.groupRetain t q p F z =
+    t * MQSite.retain t (p z.1) (fun y => F (z.1, y)) z.2 +
+      (1 - t) * ∑ n, q n * MQSite.expect (p n) fun y => F (n, y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.jointExpect_marginal : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (F : ν × ((i : Fin m) → α i) → ℝ) (z : ν × ((i : Fin m) → α i)),
+  MQSite.jointExpect t q p l (fun x x_1 T => F T) z =
+    MQSite.groupRetain t q p F z | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.prod_law_mark : ∀ {m : ℕ} {α : Fin m → Type u_1} [(i : Fin m) → Fintype (α i)]
+  [inst : (i : Fin m) → DecidableEq (α i)] (pn : (i : Fin m) → α i → ℝ) (l : Fin m) (x y : (i : Fin m) → α i),
+  ((∏ j, pn j (y j)) * if y l = x l then 1 else 0) =
+    pn l (x l) * ∏ j, MQSite.markKer 0 pn l x true j (y j) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.markKer_ne : ∀ {m : ℕ} {α : Fin m → Type u_1} [(i : Fin m) → Fintype (α i)]
+  [inst : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (pn : (i : Fin m) → α i → ℝ) (l : Fin m) (x : (i : Fin m) → α i)
+  (c : Bool) {j : Fin m},
+  j ≠ l →
+    ∀ (b : α j),
+      MQSite.markKer t pn l x c j b = MQSite.siteKer t (pn j) (x j) b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.markKer.congr_simp : ∀ {m : ℕ} {α : Fin m → Type u_1} {inst : (i : Fin m) → DecidableEq (α i)}
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t t_1 : ℝ),
+  t = t_1 →
+    ∀ (p p_1 : (i : Fin m) → α i → ℝ),
+      p = p_1 →
+        ∀ (l l_1 : Fin m),
+          l = l_1 →
+            ∀ (x x_1 : (i : Fin m) → α i),
+              x = x_1 →
+                ∀ (c c_1 : Bool),
+                  c = c_1 →
+                    ∀ (j : Fin m) (b b_1 : α j),
+                      b = b_1 →
+                        MQSite.markKer t p l x c j b =
+                          MQSite.markKer t_1 p_1 l_1 x_1 c_1 j b_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.copyExpect_zero_one : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (n : ν) (x : (i : Fin m) → α i),
+      MQSite.copyExpect 0 p l (fun x => 1) (n, x) = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.siteKer_zero : ∀ {β : Type u_1} [inst : DecidableEq β] (p : β → ℝ) (a b : β),
+  MQSite.siteKer 0 p a b = p b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.copyExpect_zero_tower : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m)
+  (F : ν × ((i : Fin m) → α i) → ℝ) (n : ν) (x : (i : Fin m) → α i),
+  ∑ y, ((∏ j, p n j (y j)) * if y l = x l then 1 else 0) * F (n, y) =
+    p n l (x l) * MQSite.copyExpect 0 p l F (n, x) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.copyExpect_zero_local : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m)
+  (F : ν × ((i : Fin m) → α i) → ℝ) (n : ν) (x x' : (i : Fin m) → α i),
+  x l = x' l →
+    MQSite.copyExpect 0 p l F (n, x) =
+      MQSite.copyExpect 0 p l F (n, x') | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.copyExpect_zero_condExp : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [Fintype ν] (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∀ (F : ν × ((i : Fin m) → α i) → ℝ) (n : ν) (x : (i : Fin m) → α i),
+      p n l (x l) ≠ 0 →
+        MQSite.copyExpect 0 p l F (n, x) =
+          (∑ y, ((∏ j, p n j (y j)) * if y l = x l then 1 else 0) * F (n, y)) /
+            ∑ y, (∏ j, p n j (y j)) * if y l = x l then 1 else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.Rt_inactive : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (inMask outMask W : ν × ((i : Fin m) → α i) → ℝ)
+  (z : ν × ((i : Fin m) → α i)),
+  outMask z = 0 → MQSite.Rt t q p l inMask outMask W z = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.ind_true : MQSite.ind true = 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.ind_false : MQSite.ind false = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.mark_mix : ∀ {m : ℕ} {α : Fin m → Type u_1} [(i : Fin m) → Fintype (α i)]
+  [inst : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (pn : (i : Fin m) → α i → ℝ) (l : Fin m) (x y : (i : Fin m) → α i),
+  ∑ c, MQSite.bern t c * ∏ j, MQSite.markKer t pn l x c j (y j) =
+    ∏ j, MQSite.siteKer t (pn j) (x j) (y j) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.markKer_self_true : ∀ {m : ℕ} {α : Fin m → Type u_1} [(i : Fin m) → Fintype (α i)]
+  [inst : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (pn : (i : Fin m) → α i → ℝ) (l : Fin m) (x : (i : Fin m) → α i)
+  (b : α l),
+  MQSite.markKer t pn l x true l b = if x l = b then 1 else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.jointExpect.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (Φ : Bool → Bool → ν × ((i : Fin m) → α i) → ℝ)
+  (z : ν × ((i : Fin m) → α i)),
+  MQSite.jointExpect t q p l Φ z =
+    t * ∑ c, MQSite.bern t c * ∑ y, (∏ j, MQSite.markKer t (p z.1) l z.2 c j (y j)) * Φ true c (z.1, y) +
+      (1 - t) *
+        ∑ n,
+          q n *
+            ∑ c,
+              MQSite.bern t c *
+                ∑ y, (∏ j, p n j (y j)) * Φ false c (n, y) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQSite.Rt_eq : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (l : Fin m) (inMask outMask W : ν × ((i : Fin m) → α i) → ℝ),
+  t ≠ 0 →
+    ∀ (z : ν × ((i : Fin m) → α i)),
+      MQSite.Rt t q p l inMask outMask W z =
+        outMask z * MQSite.copyExpect t p l (MQSite.maskIn inMask W) z | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 30

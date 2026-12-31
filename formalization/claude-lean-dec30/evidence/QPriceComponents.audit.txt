@@ -1,0 +1,50 @@
+Verified theorem QPriceComponents.component_bound : ∀ (a t q p D : ℝ),
+  0 < a →
+    a < 1 →
+      QPriceComponents.CompBound a t q p D →
+        D * ((1 - a ^ 2) * (1 - (q - p) / D) - QPriceComponents.Ga a ((q - p) / D)) ≤ QGuessFixed.Delta a ∧
+          t ≤ QGuessFixed.Delta a ∧
+            (t = QGuessFixed.Delta a →
+              D = p ∧
+                2 * p + q = 1 ∧ (q - p) / D = QGuessComplete.hstar a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QPriceComponents.component_strict : ∀ (a t q p D : ℝ),
+  0 < a →
+    a < 1 →
+      QPriceComponents.CompBound a t q p D →
+        t < D * ((1 - a ^ 2) * (1 - (q - p) / D) - QPriceComponents.Ga a ((q - p) / D)) ∨
+            D < p ∨ 2 * p + q < 1 ∨ (q - p) / D ≠ QGuessComplete.hstar a →
+          t < QGuessFixed.Delta a | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QPriceComponents.G_identity : ∀ (a h : ℝ),
+  0 < a →
+    a < 1 →
+      0 ≤ h →
+        (1 - a ^ 2) * (1 - h) - QPriceComponents.Ga a h =
+          (3 + h) * QGuessComplete.gain a h | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QPriceComponents.Ga._proof_1 : (1 + 1).AtLeastTwo | axioms [propext]
+Verified theorem QPriceComponents.global_bound : ∀ {ι : Type u_1} (s : Finset ι) (a : ℝ) (w t : ι → ℝ),
+  0 < a →
+    a < 1 →
+      (∀ i ∈ s, 0 ≤ w i) →
+        ∑ i ∈ s, w i = 1 →
+          (∀ i ∈ s, t i ≤ 0 ∨ ∃ q p D, QPriceComponents.CompBound a (t i) q p D) →
+            (∑ i ∈ s, w i * t i ≤ QGuessFixed.Delta a ∧ QGuessFixed.Delta a ≤ QGuessGlobal.z) ∧
+              ((∃ i ∈ s, 0 < w i ∧ t i < QGuessFixed.Delta a) → ∑ i ∈ s, w i * t i < QGuessFixed.Delta a) ∧
+                ((∃ i ∈ s,
+                      0 < w i ∧
+                        ∃ q p D,
+                          QPriceComponents.CompBound a (t i) q p D ∧
+                            (t i < D * ((1 - a ^ 2) * (1 - (q - p) / D) - QPriceComponents.Ga a ((q - p) / D)) ∨
+                              D < p ∨ 2 * p + q < 1 ∨ (q - p) / D ≠ QGuessComplete.hstar a)) →
+                    ∑ i ∈ s, w i * t i < QGuessFixed.Delta a) ∧
+                  (∑ i ∈ s, w i * t i = QGuessFixed.Delta a →
+                    ∀ i ∈ s,
+                      0 < w i →
+                        t i = QGuessFixed.Delta a ∧
+                          (∃ q p D, QPriceComponents.CompBound a (t i) q p D) ∧
+                            ∀ (q p D : ℝ),
+                              QPriceComponents.CompBound a (t i) q p D →
+                                D = p ∧
+                                  2 * p + q = 1 ∧
+                                    (q - p) / D =
+                                      QGuessComplete.hstar a) | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 5

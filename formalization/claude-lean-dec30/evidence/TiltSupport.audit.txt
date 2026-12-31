@@ -1,0 +1,52 @@
+Verified theorem TiltSupport.bordered.eq_1 : ∀ {k : Type u_1} {R : Type u_3} (B : Matrix k k R) (c r : k → R) (d : R),
+  TiltSupport.bordered B c r d =
+    Matrix.fromBlocks B (TiltSupport.colM c) (TiltSupport.rowM r) (Matrix.of fun x x_1 => d) | axioms [Quot.sound]
+Verified theorem TiltSupport.det_borderX : ∀ {k : Type u_1} [inst : Fintype k] [inst_1 : DecidableEq k] {R : Type u_3}
+  [inst_2 : CommRing R] (B : Matrix k k R) (c : k → R),
+  (TiltSupport.borderX B c).det = B.det | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.rowM.eq_1 : ∀ {k : Type u_1} {R : Type u_3} (r : k → R),
+  TiltSupport.rowM r = Matrix.of fun x b => r b | axioms [Quot.sound]
+Verified theorem TiltSupport.bordered_mul_borderX : ∀ {k : Type u_1} [inst : Fintype k] [inst_1 : DecidableEq k]
+  {R : Type u_3} [inst_2 : CommRing R] (B : Matrix k k R) (c r : k → R) (d : R),
+  TiltSupport.bordered B c r d * TiltSupport.borderX B c =
+    Matrix.fromBlocks B 0 (TiltSupport.rowM r)
+      (Matrix.of fun x x_1 =>
+        d * B.det -
+          (TiltSupport.rowM r * B.adjugate * TiltSupport.colM c) () ()) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.colM.eq_1 : ∀ {k : Type u_1} {R : Type u_3} (c : k → R),
+  TiltSupport.colM c = Matrix.of fun a x => c a | axioms [Quot.sound]
+Verified theorem TiltSupport.block_adjugate : ∀ {k : Type u_1} {m : Type u_2} [inst : Fintype k]
+  [inst_1 : DecidableEq k] [inst_2 : Fintype m] {K : Type u_3} [inst_3 : Field K] (A : Matrix m m K) (U : Matrix k m K)
+  (V : Matrix m k K),
+  (∀ (i j : m), (TiltSupport.bordered (U * A * V) (fun a => (U * A) a j) (fun b => (A * V) i b) (A i j)).det = 0) →
+    A * V * (U * A * V).adjugate * U * A = (U * A * V).det • A | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.exists_inner_inverse : ∀ {k : Type u_1} {m : Type u_2} [inst : Fintype k]
+  [inst_1 : DecidableEq k] [inst_2 : Fintype m] [DecidableEq m] {K : Type u_3} {ι : Type u_4} [inst_4 : Field K]
+  (s : Finset ι) (A : Matrix m m K) (U : ι → Matrix k m K) (V : ι → Matrix m k K) (g : ι → K),
+  (∀ t ∈ s,
+      ∀ (i j : m),
+        (TiltSupport.bordered (U t * A * V t) (fun a => (U t * A) a j) (fun b => (A * V t) i b) (A i j)).det = 0) →
+    ∑ t ∈ s, g t * (U t * A * V t).det = 1 →
+      (A * ∑ t ∈ s, g t • (V t * (U t * A * V t).adjugate * U t)) * A =
+        A | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.det_bordered : ∀ {k : Type u_1} [inst : Fintype k] [inst_1 : DecidableEq k] {K : Type u_3}
+  [inst_2 : Field K] (B : Matrix k k K) (c r : k → K) (d : K),
+  (TiltSupport.bordered B c r d).det =
+    d * B.det -
+      (TiltSupport.rowM r * B.adjugate * TiltSupport.colM c) () () | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.det_bordered_mul_det : ∀ {k : Type u_1} [inst : Fintype k] [inst_1 : DecidableEq k]
+  {R : Type u_3} [inst_2 : CommRing R] (B : Matrix k k R) (c r : k → R) (d : R),
+  (TiltSupport.bordered B c r d).det * B.det =
+    B.det *
+      (d * B.det -
+        (TiltSupport.rowM r * B.adjugate * TiltSupport.colM c) () ()) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.borderX.eq_1 : ∀ {k : Type u_1} [inst : Fintype k] [inst_1 : DecidableEq k] {R : Type u_3}
+  [inst_2 : CommRing R] (B : Matrix k k R) (c : k → R),
+  TiltSupport.borderX B c =
+    Matrix.fromBlocks 1 (-(B.adjugate * TiltSupport.colM c)) 0
+      (Matrix.of fun x x_1 => B.det) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem TiltSupport.inner_inverse_of_unit_combination : ∀ {m : Type u_2} [inst : Fintype m] {R : Type u_3}
+  {ι : Type u_4} [inst_1 : CommRing R] (s : Finset ι) (A : Matrix m m R) (M : ι → R) (D : ι → Matrix m m R) (g : ι → R),
+  (∀ t ∈ s, A * D t * A = M t • A) →
+    ∑ t ∈ s, g t * M t = 1 → (A * ∑ t ∈ s, g t • D t) * A = A | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 11

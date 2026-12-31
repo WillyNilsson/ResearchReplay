@@ -1,0 +1,61 @@
+Verified theorem JLMixedCovariance.bessel_double : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {κ : Type u_2} {ι : Type u_3} [inst_2 : Fintype κ] [inst_3 : DecidableEq κ]
+  [inst_4 : DecidableEq ι] (T : κ → Finset ι) (e : κ → ι → E),
+  (∀ (j : κ) (i : ι) (j' : κ) (i' : ι),
+      i ∈ T j → i' ∈ T j' → inner ℝ (e j i) (e j' i') = if j = j' ∧ i = i' then 1 else 0) →
+    ∀ (x : E), ∑ j, ∑ i ∈ T j, inner ℝ (e j i) x ^ 2 ≤ ‖x‖ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.count_large : ∀ {ι : Type u_2} (s : Finset ι) (lam : ι → ℝ) (D τ : ℝ),
+  0 < τ →
+    (∀ i ∈ s, 0 ≤ lam i) →
+      ∑ i ∈ s, lam i ≤ D ^ 2 →
+        ↑{i ∈ s | τ ^ 2 / 4 < lam i}.card ≤ 4 * D ^ 2 / τ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.mixture_le_tau_sq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2} [inst_2 : DecidableEq ι] (m : ℕ),
+  0 < m →
+    ∀ (D τ : ℝ),
+      0 < τ →
+        4 * D ^ 2 / τ ^ 2 ≤ ↑m →
+          ∀ (T : Fin m → Finset ι) (e : Fin m → ι → E) (w : Fin m → ι → ℝ) (low : Fin m → E → ℝ),
+            (∀ (j : Fin m) (i : ι) (j' : Fin m) (i' : ι),
+                i ∈ T j → i' ∈ T j' → inner ℝ (e j i) (e j' i') = if j = j' ∧ i = i' then 1 else 0) →
+              (∀ (j : Fin m), ∀ i ∈ T j, 0 ≤ w j i ∧ w j i ≤ D ^ 2) →
+                (∀ (j : Fin m) (z : E), ‖z‖ = 1 → low j z ≤ τ ^ 2 / 4) →
+                  ∀ (x : E),
+                    ‖x‖ = 1 →
+                      (∑ j, (∑ i ∈ T j, w j i * inner ℝ (e j i) x ^ 2 + low j x)) / ↑m ≤
+                        τ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.mixture_const : ∀ (m : ℕ),
+  0 < m →
+    ∀ (D τ : ℝ),
+      0 < τ → 4 * D ^ 2 / τ ^ 2 ≤ ↑m → τ ^ 2 / 4 + D ^ 2 / ↑m ≤ τ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.mixture_bound : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] {ι : Type u_2} [inst_2 : DecidableEq ι] (m : ℕ),
+  0 < m →
+    ∀ (D τ : ℝ) (T : Fin m → Finset ι) (e : Fin m → ι → E) (w : Fin m → ι → ℝ) (low : Fin m → E → ℝ),
+      (∀ (j : Fin m) (i : ι) (j' : Fin m) (i' : ι),
+          i ∈ T j → i' ∈ T j' → inner ℝ (e j i) (e j' i') = if j = j' ∧ i = i' then 1 else 0) →
+        (∀ (j : Fin m), ∀ i ∈ T j, 0 ≤ w j i ∧ w j i ≤ D ^ 2) →
+          (∀ (j : Fin m) (z : E), ‖z‖ = 1 → low j z ≤ τ ^ 2 / 4) →
+            ∀ (x : E),
+              ‖x‖ = 1 →
+                (∑ j, (∑ i ∈ T j, w j i * inner ℝ (e j i) x ^ 2 + low j x)) / ↑m ≤
+                  τ ^ 2 / 4 + D ^ 2 / ↑m | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.count_two_total : ∀ {ι : Type u_2} {κ : Type u_3} (m : ℕ) (s : Fin m → Finset ι)
+  (t : Fin m → Finset κ) (lam : Fin m → ι → ℝ) (mu : Fin m → κ → ℝ) (D τ : ℝ),
+  0 < τ →
+    (∀ (j : Fin m), ∀ i ∈ s j, 0 ≤ lam j i) →
+      (∀ (j : Fin m), ∑ i ∈ s j, lam j i ≤ D ^ 2) →
+        (∀ (j : Fin m), ∀ i ∈ t j, 0 ≤ mu j i) →
+          (∀ (j : Fin m), ∑ i ∈ t j, mu j i ≤ D ^ 2) →
+            ∑ j, (↑{i ∈ s j | τ ^ 2 / 4 < lam j i}.card + ↑{i ∈ t j | τ ^ 2 / 4 < mu j i}.card) ≤
+              ↑m * (8 * D ^ 2 / τ ^ 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem JLMixedCovariance.count_two : ∀ {ι : Type u_2} {κ : Type u_3} (s : Finset ι) (t : Finset κ)
+  (lam : ι → ℝ) (mu : κ → ℝ) (D τ : ℝ),
+  0 < τ →
+    (∀ i ∈ s, 0 ≤ lam i) →
+      ∑ i ∈ s, lam i ≤ D ^ 2 →
+        (∀ i ∈ t, 0 ≤ mu i) →
+          ∑ i ∈ t, mu i ≤ D ^ 2 →
+            ↑{i ∈ s | τ ^ 2 / 4 < lam i}.card + ↑{i ∈ t | τ ^ 2 / 4 < mu i}.card ≤
+              8 * D ^ 2 / τ ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 7

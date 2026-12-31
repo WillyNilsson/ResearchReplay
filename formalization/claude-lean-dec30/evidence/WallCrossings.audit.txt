@@ -1,0 +1,80 @@
+Verified theorem WallCrossings.floor_upper._proof_1_5 : ∀ (a q : ℚ) (m k : ℕ),
+  ⌊a + ↑m * q⌋ = ↑k → ∀ h < k, ¬↑h + 1 ≤ ⌊a + ↑m * q⌋ → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_upper._proof_1_3 : ∀ (a q : ℚ) (m k : ℕ),
+  ⌊a + ↑m * q⌋ = ↑k → ∀ (h : ℕ), ↑h + 1 ≤ ⌊a + ↑m * q⌋ → ¬h < k → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.upperCount.eq_1 : ∀ (a q : ℚ) (m : ℕ),
+  WallCrossings.upperCount a q m =
+    {h ∈ Finset.range m | 1 - a + ↑h ≤ ↑m * q}.card | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_lower._proof_1_5 : ∀ (a q : ℚ) (m : ℕ),
+  -↑m ≤ ⌊a - ↑m * q⌋ →
+    ∀ (k : ℕ), -⌊a - ↑m * q⌋ = ↑k → ∀ h < k, ¬h < m → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_lower : ∀ (a q : ℚ) (m : ℕ),
+  0 ≤ a →
+    a < 1 →
+      0 < q →
+        q < 1 →
+          0 < m → -⌊a - ↑m * q⌋ = ↑(WallCrossings.lowerCount a q m) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_lower._simp_1_2 : ∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p]
+  {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_1 : ∀ (n : ℤ) (m : ℕ),
+  n < 0 → ¬0 ≤ -n → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.floor_term : ∀ (a q : ℚ) (n : ℤ),
+  0 ≤ a →
+    a < 1 →
+      0 < q →
+        q < 1 →
+          ↑⌊a + ↑n * q⌋ =
+            (if 0 < n then ↑(WallCrossings.upperCount a q n.natAbs) else 0) -
+              if n < 0 then ↑(WallCrossings.lowerCount a q n.natAbs)
+              else 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_lower._proof_1_4 : ∀ (a q : ℚ) (m k : ℕ),
+  -⌊a - ↑m * q⌋ = ↑k → ∀ (h : ℕ), ⌊a - ↑m * q⌋ < -↑h → ¬h < k → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_5 : ∀ (a q : ℚ) (n : ℤ) (m : ℕ),
+  -⌊a - ↑m * q⌋ = ↑(WallCrossings.lowerCount a q m) →
+    ¬⌊a - ↑m * q⌋ = -↑(WallCrossings.lowerCount a q m) → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_upper._simp_1_1 : ∀ {α : Type u_1} {p : α → Prop} [inst : DecidablePred p]
+  {s : Finset α} {a : α}, (a ∈ Finset.filter p s) = (a ∈ s ∧ p a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_6 : ∀ (n : ℤ) (m : ℕ),
+  m = n.natAbs → 0 < n → ↑m = n → ¬0 < m → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.floor_lower._simp_1_3 : ∀ {n m : ℕ},
+  (m ∈ Finset.range n) = (m < n) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_2 : ∀ (n : ℤ) (m : ℕ),
+  m = n.natAbs → n < 0 → ↑m = -n → ¬0 < m → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_3 : ∀ (n : ℤ) (m : ℕ),
+  m = n.natAbs → ↑m = -n → ¬n = -↑m → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.crossing_sum : ∀ {ι : Type u_1} (s : Finset ι) (a : ι → ℚ) (n : ι → ℤ) (q : ℚ),
+  (∀ j ∈ s, 0 ≤ a j) →
+    (∀ j ∈ s, a j < 1) →
+      0 < q →
+        q < 1 →
+          ∑ j ∈ s, n j = 0 →
+            ∑ j ∈ s, Int.fract (a j + ↑(n j) * q) - 1 =
+              ∑ j ∈ s, a j - 1 + ∑ j ∈ s with n j < 0, ↑(WallCrossings.lowerCount (a j) q (n j).natAbs) -
+                ∑ j ∈ s with 0 < n j,
+                  ↑(WallCrossings.upperCount (a j) q (n j).natAbs) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_upper._proof_1_4 : ∀ (a q : ℚ) (m : ℕ),
+  ⌊a + ↑m * q⌋ < ↑m + 1 →
+    ∀ (k : ℕ), ⌊a + ↑m * q⌋ = ↑k → ∀ h < k, ¬h < m → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_7 : ∀ (n : ℤ) (m : ℕ),
+  0 < n → n < 0 → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.floor_lower._proof_1_1 : ∀ (a q : ℚ) (m : ℕ),
+  ⌊a - ↑m * q⌋ < 1 → ¬0 ≤ -⌊a - ↑m * q⌋ → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.lowerCount.eq_1 : ∀ (a q : ℚ) (m : ℕ),
+  WallCrossings.lowerCount a q m =
+    {h ∈ Finset.range m | a + ↑h < ↑m * q}.card | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_term._proof_1_4 : ∀ (n : ℤ) (m : ℕ),
+  n < 0 → 0 < n → False | axioms [propext, Quot.sound]
+Verified theorem WallCrossings.floor_upper._simp_1_2 : ∀ {n m : ℕ},
+  (m ∈ Finset.range n) = (m < n) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_lower._proof_1_6 : ∀ (a q : ℚ) (m k : ℕ),
+  -⌊a - ↑m * q⌋ = ↑k → ∀ h < k, ¬⌊a - ↑m * q⌋ < -↑h → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.floor_upper : ∀ (a q : ℚ) (m : ℕ),
+  0 ≤ a →
+    a < 1 →
+      0 < q →
+        q < 1 →
+          0 < m → ⌊a + ↑m * q⌋ = ↑(WallCrossings.upperCount a q m) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallCrossings.crossing_sum._simp_1_1 : ∀ {ι : Type u_1} {R : Type u_4}
+  [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R),
+  ∑ i ∈ s, f i * a = (∑ i ∈ s, f i) * a | axioms [propext, Quot.sound]
+AUDIT COMPLETE 25

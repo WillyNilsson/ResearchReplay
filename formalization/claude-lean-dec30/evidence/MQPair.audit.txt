@@ -1,0 +1,130 @@
+Verified theorem MQPair.norm_add3_le' : ∀ {V : Type u_1} [inst : SeminormedAddCommGroup V] (x y z : V),
+  ‖x + y + z‖ ≤ ‖x‖ + ‖y‖ + ‖z‖ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.pair_estimate : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] {t ν r a b C : ℝ},
+  0 < t →
+    t ≤ 1 →
+      0 < ν →
+        0 ≤ r →
+          ∀ (M : H →L[ℂ] H),
+            ‖M‖ ≤ t ^ (-a) →
+              ∀ (o o' : MQPair.Outcome X H),
+                ‖o.Qt o'.Pt - (starRingEnd ℂ) (inner ℂ o.Ft (M o'.Ft))‖ ≤ t ^ b * o.q * o'.p →
+                  MQPair.W t ν r o ≤ C →
+                    MQPair.W t ν r o' ≤ C →
+                      ‖o.Q o'.P - (starRingEnd ℂ) (inner ℂ o.F (M o'.F))‖ ≤
+                        C ^ 2 * t ^ (b - 4) + 3 * C ^ 2 * t ^ ν +
+                          3 * C ^ 2 * t ^ (r - a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.Outcome.mk.sizeOf_spec : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : SizeOf X]
+  [inst_5 : SizeOf H] (P Pt : X) (Q Qt : X →L[ℂ] ℂ) (F Ft : H) (p q : ℝ) (p_nonneg : 0 ≤ p) (q_nonneg : 0 ≤ q),
+  sizeOf
+      { P := P, Pt := Pt, Q := Q, Qt := Qt, F := F, Ft := Ft, p := p, q := q, p_nonneg := p_nonneg,
+        q_nonneg := q_nonneg } =
+    1 + sizeOf P + sizeOf Pt + sizeOf Q + sizeOf Qt + sizeOf F + sizeOf Ft + sizeOf p + sizeOf q + sizeOf p_nonneg +
+      sizeOf q_nonneg | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.test_bounds : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] {t ν r C : ℝ},
+  0 < t →
+    ∀ (o : MQPair.Outcome X H),
+      MQPair.W t ν r o ≤ C →
+        ‖o.P‖ ≤ C ∧
+          ‖o.Q‖ ≤ C ∧
+            ‖o.F‖ ≤ C ∧
+              ‖o.P - o.Pt‖ ≤ C * t ^ ν ∧
+                ‖o.Q - o.Qt‖ ≤ C * t ^ ν ∧
+                  ‖o.F - o.Ft‖ ≤ C * t ^ r ∧
+                    t ^ 2 * o.p ≤ C ∧ t ^ 2 * o.q ≤ C | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.Outcome.mk.inj : ∀ {X : Type u_1} {H : Type u_2} {inst : NormedAddCommGroup X}
+  {inst_1 : NormedSpace ℂ X} {inst_2 : NormedAddCommGroup H} {inst_3 : InnerProductSpace ℂ H} {P Pt : X}
+  {Q Qt : X →L[ℂ] ℂ} {F Ft : H} {p q : ℝ} {p_nonneg : 0 ≤ p} {q_nonneg : 0 ≤ q} {P_1 Pt_1 : X} {Q_1 Qt_1 : X →L[ℂ] ℂ}
+  {F_1 Ft_1 : H} {p_1 q_1 : ℝ} {p_nonneg_1 : 0 ≤ p_1} {q_nonneg_1 : 0 ≤ q_1},
+  { P := P, Pt := Pt, Q := Q, Qt := Qt, F := F, Ft := Ft, p := p, q := q, p_nonneg := p_nonneg, q_nonneg := q_nonneg } =
+      { P := P_1, Pt := Pt_1, Q := Q_1, Qt := Qt_1, F := F_1, Ft := Ft_1, p := p_1, q := q_1, p_nonneg := p_nonneg_1,
+        q_nonneg := q_nonneg_1 } →
+    P = P_1 ∧
+      Pt = Pt_1 ∧
+        Q = Q_1 ∧ Qt = Qt_1 ∧ F = F_1 ∧ Ft = Ft_1 ∧ p = p_1 ∧ q = q_1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.Outcome.p_nonneg : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  (self : MQPair.Outcome X H), 0 ≤ self.p | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.rms_rescale : ∀ {ι : Type u_1} (s : Finset ι) (w Wv : ι → ℝ) {K η : ℝ},
+  0 < K →
+    0 < η →
+      ∑ i ∈ s, w i * Wv i ^ 2 ≤ K ^ 2 →
+        ∑ i ∈ s, w i * (Wv i / (K / η)) ^ 2 ≤ η ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.exists_small_t : ∀ {ν r a b C δ : ℝ},
+  0 < ν →
+    a < r →
+      4 < b →
+        0 < δ →
+          ∃ t,
+            0 < t ∧
+              t ≤ 1 ∧
+                C ^ 2 * t ^ (b - 4) + 3 * C ^ 2 * t ^ ν + 3 * C ^ 2 * t ^ (r - a) ≤
+                  δ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.scale_bound : ∀ {t e x C : ℝ},
+  0 < t → t ^ (-e) * x ≤ C → x ≤ C * t ^ e | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.W._proof_1 : IsTopologicalAddGroup ℂ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.Outcome.mk.injEq : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] (P Pt : X)
+  (Q Qt : X →L[ℂ] ℂ) (F Ft : H) (p q : ℝ) (p_nonneg : 0 ≤ p) (q_nonneg : 0 ≤ q) (P_1 Pt_1 : X) (Q_1 Qt_1 : X →L[ℂ] ℂ)
+  (F_1 Ft_1 : H) (p_1 q_1 : ℝ) (p_nonneg_1 : 0 ≤ p_1) (q_nonneg_1 : 0 ≤ q_1),
+  ({ P := P, Pt := Pt, Q := Q, Qt := Qt, F := F, Ft := Ft, p := p, q := q, p_nonneg := p_nonneg,
+        q_nonneg := q_nonneg } =
+      { P := P_1, Pt := Pt_1, Q := Q_1, Qt := Qt_1, F := F_1, Ft := Ft_1, p := p_1, q := q_1, p_nonneg := p_nonneg_1,
+        q_nonneg := q_nonneg_1 }) =
+    (P = P_1 ∧
+      Pt = Pt_1 ∧
+        Q = Q_1 ∧ Qt = Qt_1 ∧ F = F_1 ∧ Ft = Ft_1 ∧ p = p_1 ∧ q = q_1) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.cross_pairing_estimate : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] {ν r a b C δ : ℝ},
+  0 < ν →
+    0 ≤ a →
+      a < r →
+        4 < b →
+          0 < δ →
+            ∀ (Mop : ℝ → H →L[ℂ] H),
+              (∀ (t : ℝ), 0 < t → t ≤ 1 → ‖Mop t‖ ≤ t ^ (-a)) →
+                ∃ t,
+                  0 < t ∧
+                    t ≤ 1 ∧
+                      ∀ (o o' : MQPair.Outcome X H),
+                        ‖o.Qt o'.Pt - (starRingEnd ℂ) (inner ℂ o.Ft ((Mop t) o'.Ft))‖ ≤ t ^ b * o.q * o'.p →
+                          MQPair.W t ν r o ≤ C →
+                            MQPair.W t ν r o' ≤ C →
+                              ‖o.Q o'.P - (starRingEnd ℂ) (inner ℂ o.F ((Mop t) o'.F))‖ ≤
+                                δ | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.Outcome.q_nonneg : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℂ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  (self : MQPair.Outcome X H), 0 ≤ self.q | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.boundary_remainder : ∀ {t b C p q : ℝ},
+  0 < t →
+    0 ≤ p →
+      0 ≤ q →
+        t ^ 2 * p ≤ C →
+          t ^ 2 * q ≤ C → t ^ b * q * p ≤ C ^ 2 * t ^ (b - 4) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.rpow_exp_antitone : ∀ {t ν γ : ℝ},
+  0 < t → t ≤ 1 → ν ≤ γ → t ^ γ ≤ t ^ ν | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.hilbert_comparison : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] (M : H →L[ℂ] H) (F Ft F' Ft' : H) {C ε L : ℝ},
+  0 ≤ C →
+    0 ≤ ε →
+      ε ≤ 1 →
+        ‖M‖ ≤ L →
+          ‖F‖ ≤ C →
+            ‖F'‖ ≤ C →
+              ‖F - Ft‖ ≤ C * ε →
+                ‖F' - Ft'‖ ≤ C * ε →
+                  ‖inner ℂ F (M F') - inner ℂ Ft (M Ft')‖ ≤
+                    3 * C ^ 2 * ε * L | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPair.center_comparison : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  (Q Qt : X →L[ℂ] ℂ) (P Pt : X) {C ε : ℝ},
+  0 ≤ C →
+    0 ≤ ε →
+      ε ≤ 1 →
+        ‖Q‖ ≤ C →
+          ‖P‖ ≤ C →
+            ‖Q - Qt‖ ≤ C * ε →
+              ‖P - Pt‖ ≤ C * ε → ‖Q P - Qt Pt‖ ≤ 3 * C ^ 2 * ε | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 17

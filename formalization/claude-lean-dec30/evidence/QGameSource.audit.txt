@@ -1,0 +1,45 @@
+Verified theorem QGameSource.source_third_message : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (f g : I → ℝ)
+  (i j k : I),
+  i ≠ j →
+    k ≠ i →
+      k ≠ j →
+        ∀ {w a h p d D : ℝ},
+          p = (f i + g i + f j + g j) / 2 →
+            d = |f i - f j + (g i - g j)| / 2 →
+              D = QHelstrom.dd (f i - f j) (g i - g j) w →
+                0 ≤ w →
+                  w ≤ 1 →
+                    0 < a →
+                      a < 1 →
+                        0 ≤ d →
+                          d ≤ D →
+                            0 < D →
+                              0 ≤ h →
+                                h ≤ 1 →
+                                  f k + g k = p + h * D →
+                                    QGameCore.play (√(a ^ 2 + (1 - a ^ 2) * w ^ 2)) f g
+                                      (f k + g k +
+                                        D * QSourceSplit.G a h) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameSource.branch : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (f g : I → ℝ) (i j k : I)
+  {w h D d p t : ℝ},
+  0 ≤ w →
+    w ≤ 1 →
+      p = (f i + g i + f j + g j) / 2 →
+        d = |f i - f j + (g i - g j)| / 2 →
+          D = QHelstrom.dd (f i - f j) (g i - g j) w →
+            f k + g k = p + h * D →
+              0 ≤ t →
+                t ≤ 1 →
+                  QGameCore.play (√(w ^ 2 + (1 - w ^ 2) * t ^ 2)) f g
+                    (f k + g k + QSourceSplit.L D d h t) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameSource.dd_z : ∀ (aa bb w t D d : ℝ),
+  0 ≤ w →
+    w ≤ 1 →
+      0 ≤ t →
+        t ≤ 1 →
+          d = |aa + bb| / 2 →
+            D = QHelstrom.dd aa bb w →
+              QHelstrom.dd aa bb √(w ^ 2 + (1 - w ^ 2) * t ^ 2) ^ 2 = (1 - t ^ 2) * D ^ 2 + t ^ 2 * d ^ 2 ∧
+                QHelstrom.dd aa bb √(w ^ 2 + (1 - w ^ 2) * t ^ 2) =
+                  √((1 - t ^ 2) * D ^ 2 + t ^ 2 * d ^ 2) | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 3

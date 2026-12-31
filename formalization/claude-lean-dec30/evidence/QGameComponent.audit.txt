@@ -1,0 +1,20 @@
+Verified theorem QGameComponent.component_upper : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (f g : I → ℝ),
+  (∀ (m : I), 0 ≤ f m) →
+    (∀ (m : I), 0 ≤ g m) →
+      ∑ m, (f m + g m) = 1 →
+        ∀ (k : I),
+          (∀ (m : I), f m + g m ≤ f k + g k) →
+            ∀ (i j : I) {w a s : ℝ} {P Q H : I → ℝ},
+              QGameCore.Law w P Q H →
+                (∀ (m : I), m ≠ i → m ≠ j → P m = 0 ∧ Q m = 0) →
+                  0 ≤ w →
+                    w ≤ 1 →
+                      0 < a →
+                        a < 1 →
+                          s = 1 - a ^ 2 →
+                            QGameCore.play (√(1 - s + s * w ^ 2)) f g
+                              (s * QGameCore.score f g P Q + (1 - s) * (f k + g k) -
+                                QGuessFixed.Delta a) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QGameComponent.G_eq_Ga : ∀ (a h : ℝ),
+  0 < a → a < 1 → QSourceSplit.G a h = QPriceComponents.Ga a h | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 2

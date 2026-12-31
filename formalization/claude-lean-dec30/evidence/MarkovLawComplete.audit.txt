@@ -1,0 +1,113 @@
+Verified theorem MarkovTilt.qNew.eq_1 : ∀ {ι : Type u_1} (q z : ι → ι → ℝ) (v : ι → ℝ) (i j : ι),
+  MarkovTilt.qNew q z v i j = q i j * z i j * v j / v i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovTilt.lam.eq_1 : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : ι → ι → ℝ)
+  (k : ι → ℝ) (i : ι),
+  MarkovTilt.lam q k i = k i + ∑ j ∈ Finset.univ.erase i, q i j | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovLawComplete.exists_pos_solution : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  (q z : ι → ι → ℝ) (k τ h : ι → ℝ),
+  (∀ (i j : ι), 0 ≤ q i j) →
+    (∀ (i : ι), 0 ≤ k i) →
+      (∀ (i : ι), 0 ≤ τ i) →
+        (∀ (i j : ι), 0 < z i j) →
+          (∀ (i j : ι), z i j ≤ 1) →
+            (∀ (i : ι), 0 ≤ h i) →
+              (∀ (S : Set ι), S.Nonempty → (∀ i ∈ S, ∀ (j : ι), 0 < q i j → j ∈ S) → ∃ i ∈ S, 0 < k i) →
+                (∀ (S : Set ι), S.Nonempty → (∀ i ∈ S, ∀ (j : ι), 0 < q i j → j ∈ S) → ∃ i ∈ S, 0 < h i) →
+                  ∃ v,
+                    (∀ (i : ι), 0 < v i) ∧
+                      (∀ (i : ι), (MarkovResolvent.Lop q z k τ) v i = h i) ∧
+                        ∀ (w : ι → ℝ),
+                          (∀ (i : ι), (MarkovResolvent.Lop q z k τ) w i = h i) →
+                            w = v | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovLawComplete.h_transform_complete_self : ∀ {ι : Type u_1} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] (m k τ : ι → ℝ) (q z : ι → ι → ℝ),
+  (∀ (i : ι), 0 < m i) →
+    (∀ (i j : ι), 0 ≤ q i j) →
+      (∀ (i : ι), q i i = 0) →
+        (∀ (i : ι), 0 ≤ k i) →
+          (∀ (i : ι), 0 ≤ τ i) →
+            (∀ (i j : ι), 0 < z i j) →
+              (∀ (i j : ι), z i j ≤ 1) →
+                (∀ (i j : ι), m i * q i j = m j * q j i) →
+                  (∀ (i j : ι), z i j = z j i) →
+                    (∀ (S : Set ι), S.Nonempty → (∀ i ∈ S, ∀ (j : ι), 0 < q i j → j ∈ S) → ∃ i ∈ S, 0 < k i) →
+                      ∃ v,
+                        (∀ (i : ι), 0 < v i) ∧
+                          (∀ (i : ι),
+                              (MarkovTilt.lam q k i + τ i) * v i - ∑ j ∈ Finset.univ.erase i, q i j * z i j * v j =
+                                k i) ∧
+                            (∀ (i j : ι),
+                                MarkovTilt.mNew m v i * MarkovTilt.qNew q z v i j =
+                                  MarkovTilt.mNew m v j * MarkovTilt.qNew q z v j i) ∧
+                              (∀ (i : ι),
+                                  MarkovTilt.lam (MarkovTilt.qNew q z v) (MarkovTilt.kNew k v) i =
+                                    MarkovTilt.lam q k i + τ i) ∧
+                                (∀ (i₀ : ι) (t₀ : ℝ) (rest : List (ι × ℝ)),
+                                    MarkovTilt.pathWeight (MarkovTilt.mNew m v) (MarkovTilt.kNew k v)
+                                        (MarkovTilt.kNew k v) (MarkovTilt.qNew q z v)
+                                        (MarkovTilt.lam (MarkovTilt.qNew q z v) (MarkovTilt.kNew k v)) i₀ t₀ rest =
+                                      MarkovTilt.pathWeight m k k (fun a b => q a b * z a b)
+                                        (fun a => MarkovTilt.lam q k a + τ a) i₀ t₀ rest) ∧
+                                  ∀ (S : Set ι),
+                                    S.Nonempty →
+                                      (∀ i ∈ S, ∀ (j : ι), 0 < MarkovTilt.qNew q z v i j → j ∈ S) →
+                                        ∃ i ∈ S,
+                                          0 < MarkovTilt.kNew k v i | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovLawComplete.Lop_eq_lam : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (q z : ι → ι → ℝ) (k τ v : ι → ℝ),
+  (∀ (i : ι), q i i = 0) →
+    ∀ (i : ι),
+      (MarkovResolvent.Lop q z k τ) v i =
+        (MarkovTilt.lam q k i + τ i) * v i -
+          ∑ j ∈ Finset.univ.erase i, q i j * z i j * v j | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovLawComplete.h_transform_complete : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (m k h τ : ι → ℝ) (q z : ι → ι → ℝ),
+  (∀ (i : ι), 0 < m i) →
+    (∀ (i j : ι), 0 ≤ q i j) →
+      (∀ (i : ι), q i i = 0) →
+        (∀ (i : ι), 0 ≤ k i) →
+          (∀ (i : ι), 0 ≤ h i) →
+            (∀ (i : ι), 0 ≤ τ i) →
+              (∀ (i j : ι), 0 < z i j) →
+                (∀ (i j : ι), z i j ≤ 1) →
+                  (∀ (i j : ι), m i * q i j = m j * q j i) →
+                    (∀ (i j : ι), z i j = z j i) →
+                      (∀ (S : Set ι), S.Nonempty → (∀ i ∈ S, ∀ (j : ι), 0 < q i j → j ∈ S) → ∃ i ∈ S, 0 < k i) →
+                        (∀ (S : Set ι), S.Nonempty → (∀ i ∈ S, ∀ (j : ι), 0 < q i j → j ∈ S) → ∃ i ∈ S, 0 < h i) →
+                          ∃ v,
+                            (∀ (i : ι), 0 < v i) ∧
+                              (∀ (i : ι),
+                                  (MarkovTilt.lam q k i + τ i) * v i - ∑ j ∈ Finset.univ.erase i, q i j * z i j * v j =
+                                    h i) ∧
+                                (∀ (w : ι → ℝ),
+                                    (∀ (i : ι),
+                                        (MarkovTilt.lam q k i + τ i) * w i -
+                                            ∑ j ∈ Finset.univ.erase i, q i j * z i j * w j =
+                                          h i) →
+                                      w = v) ∧
+                                  (∀ (i j : ι),
+                                      MarkovTilt.mNew m v i * MarkovTilt.qNew q z v i j =
+                                        MarkovTilt.mNew m v j * MarkovTilt.qNew q z v j i) ∧
+                                    (∀ (i : ι),
+                                        MarkovTilt.lam (MarkovTilt.qNew q z v) (MarkovTilt.kNew h v) i =
+                                          MarkovTilt.lam q k i + τ i) ∧
+                                      (∀ (i₀ : ι) (t₀ : ℝ) (rest : List (ι × ℝ)),
+                                          MarkovTilt.pathWeight (MarkovTilt.mNew m v) (MarkovTilt.kNew h v)
+                                              (MarkovTilt.kNew h v) (MarkovTilt.qNew q z v)
+                                              (MarkovTilt.lam (MarkovTilt.qNew q z v) (MarkovTilt.kNew h v)) i₀ t₀
+                                              rest =
+                                            MarkovTilt.pathWeight m h h (fun a b => q a b * z a b)
+                                              (fun a => MarkovTilt.lam q k a + τ a) i₀ t₀ rest) ∧
+                                        (∀ (i j : ι), 0 < MarkovTilt.qNew q z v i j ↔ 0 < q i j) ∧
+                                          (∀ (i j : ι), 0 ≤ MarkovTilt.qNew q z v i j) ∧
+                                            (∀ (i : ι), MarkovTilt.qNew q z v i i = 0) ∧
+                                              (∀ (i : ι), 0 ≤ MarkovTilt.kNew h v i) ∧
+                                                (∀ (i : ι), 0 < MarkovTilt.mNew m v i) ∧
+                                                  ∀ (S : Set ι),
+                                                    S.Nonempty →
+                                                      (∀ i ∈ S, ∀ (j : ι), 0 < MarkovTilt.qNew q z v i j → j ∈ S) →
+                                                        ∃ i ∈ S,
+                                                          0 <
+                                                            MarkovTilt.kNew h v
+                                                              i | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 6

@@ -1,0 +1,70 @@
+Verified theorem MQPermutedHist.permuted_bincompare : ∀ {Γ : Type u_1} [inst : Fintype Γ] (π : Equiv.Perm Γ)
+  (p q : Γ → ℝ),
+  (∀ (γ : Γ), 0 ≤ p γ) →
+    (∀ (γ : Γ), 0 ≤ q γ) →
+      ∑ γ, p γ = 1 →
+        ∑ γ, q γ = 1 →
+          ∀ (f g : Γ → ℤ) (b : ℕ),
+            1 ≤ b →
+              ∀ (δ ρ ρ' : ℝ),
+                (∀ (γ : Γ),
+                    ↑b < |f γ - g ((Equiv.symm π) γ)| →
+                      min (p γ) (q ((Equiv.symm π) γ)) ≤ max (p γ) (q ((Equiv.symm π) γ)) / 2 ^ b) →
+                  (∀ (d : ℤ), -↑b ≤ d → d ≤ ↑b → MQHist.shiftOverlap p q f g d ≤ δ + ρ + ρ') →
+                    ∑ γ, min (p γ) (q ((Equiv.symm π) γ)) ≤
+                      2 / 2 ^ b + (2 * ↑b + 1) * (δ + ρ + ρ') | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPermutedHist.shiftOverlap_perm : ∀ {Γ : Type u_1} [inst : Fintype Γ] (π : Equiv.Perm Γ) (p q : Γ → ℝ)
+  (f g : Γ → ℤ) (d : ℤ),
+  MQHist.shiftOverlap p (fun γ => q ((Equiv.symm π) γ)) f (fun γ => g ((Equiv.symm π) γ)) d =
+    MQHist.shiftOverlap p q f g d | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPermutedHist.permuted_overlap_le : ∀ {Γ : Type u_1} [inst : Fintype Γ] (π : Equiv.Perm Γ)
+  (p q : Γ → ℝ),
+  (∀ (γ : Γ), 0 ≤ p γ) →
+    (∀ (γ : Γ), 0 ≤ q γ) →
+      ∑ γ, p γ = 1 →
+        ∑ γ, q γ = 1 →
+          ∀ (f g : Γ → ℤ) (b : ℕ),
+            1 ≤ b →
+              ∀ (δ ρ ρ' : ℝ),
+                (∀ (γ : Γ),
+                    ↑b < |f γ - g ((Equiv.symm π) γ)| →
+                      min (p γ) (q ((Equiv.symm π) γ)) ≤ max (p γ) (q ((Equiv.symm π) γ)) / 2 ^ b) →
+                  (∀ (d : ℤ), -↑b ≤ d → d ≤ ↑b → MQHist.shiftOverlap p q f g d ≤ δ + ρ + ρ') →
+                    ∀ (s : ℝ),
+                      2 / 2 ^ b ≤ s / 2 →
+                        δ ≤ s / (6 * (2 * ↑b + 1)) →
+                          ρ ≤ δ →
+                            ρ' ≤ δ →
+                              ∑ γ, min (p γ) (q ((Equiv.symm π) γ)) ≤ s | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPermutedHist.permuted_pairing_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι]
+  (π : Equiv.Perm ι) (F F' a p q : ι → ℝ) (A K α s : ℝ),
+  (∀ (γ : ι), 0 ≤ p γ) →
+    (∀ (γ : ι), 0 ≤ q γ) →
+      ∑ γ, p γ = 1 →
+        ∑ γ, q γ = 1 →
+          ∀ (f g : ι → ℤ) (b : ℕ),
+            1 ≤ b →
+              ∀ (δ ρ ρ' : ℝ),
+                (∀ (γ : ι),
+                    ↑b < |f γ - g ((Equiv.symm π) γ)| →
+                      min (p γ) (q ((Equiv.symm π) γ)) ≤ max (p γ) (q ((Equiv.symm π) γ)) / 2 ^ b) →
+                  (∀ (d : ℤ), -↑b ≤ d → d ≤ ↑b → MQHist.shiftOverlap p q f g d ≤ δ + ρ + ρ') →
+                    2 / 2 ^ b ≤ s / 2 →
+                      δ ≤ s / (6 * (2 * ↑b + 1)) →
+                        ρ ≤ δ →
+                          ρ' ≤ δ →
+                            0 ≤ A →
+                              0 ≤ K →
+                                0 ≤ α →
+                                  (∀ (γ : ι), |a γ| ≤ K) →
+                                    ∑ γ, F γ ^ 2 ≤ A ^ 2 →
+                                      ∑ γ, F' γ ^ 2 ≤ A ^ 2 →
+                                        (∀ (B : Finset ι), ∑ γ ∈ B, p γ ≤ s → ∑ γ ∈ B, F γ ^ 2 ≤ α ^ 2) →
+                                          (∀ (B : Finset ι), ∑ γ ∈ B, q γ ≤ s → ∑ γ ∈ B, F' γ ^ 2 ≤ α ^ 2) →
+                                            |∑ x, F x * MQFlat.wperm π a F' x| ≤
+                                              2 * A * α * K | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQPermutedHist.hist_perm : ∀ {Γ : Type u_1} [inst : Fintype Γ] (π : Equiv.Perm Γ) (q : Γ → ℝ)
+  (g : Γ → ℤ) (k : ℤ),
+  MQHist.hist (fun γ => q ((Equiv.symm π) γ)) (fun γ => g ((Equiv.symm π) γ)) k =
+    MQHist.hist q g k | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 5

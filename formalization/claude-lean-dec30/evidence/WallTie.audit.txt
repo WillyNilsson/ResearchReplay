@@ -1,0 +1,42 @@
+Verified theorem WallTie.fract_int_shift : ∀ (x y : ℚ),
+  Int.fract x = 0 → Int.fract (x + y) = Int.fract y | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallTie.wall_tie : ∀ {m : ℕ} (α n : Fin m → ℚ),
+  (∀ (i : Fin m), n i = 0 → Int.fract (α i) ≠ 0) →
+    ∑ i, n i = 0 →
+      ∀ (c : ℚ),
+        WallTie.D α n c = -1 →
+          (∀ (i : Fin m), Int.fract (α i + n i * c) = 0) ∧
+            (∀ (i : Fin m), n i ≠ 0) ∧
+              ∃ δ > 0,
+                ∀ (t : ℚ),
+                  0 < t →
+                    t < δ →
+                      WallTie.D α n (c - t) = ↑(WallTie.posCount n) - 1 ∧
+                        WallTie.D α n (c + t) =
+                          ↑(WallTie.negCount n) - 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallTie.wall_tie_side_positive._proof_1_2 : ∀ {m : ℕ},
+  3 ≤ m →
+    ∀ (n : Fin m → ℚ),
+      WallTie.posCount n + WallTie.negCount n = m →
+        ¬2 ≤ WallTie.posCount n → ¬2 ≤ WallTie.negCount n → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallTie.wall_tie_side_positive._proof_1_1 : ∀ {m : ℕ} (n : Fin m → ℚ),
+  m + 0 = {i | 0 < n i}.card + {i | n i < 0}.card →
+    ¬{i | 0 < n i}.card + {i | n i < 0}.card = m → False | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallTie.wall_tie_side_positive : ∀ {m : ℕ},
+  3 ≤ m →
+    ∀ (α n : Fin m → ℚ),
+      (∀ (i : Fin m), n i = 0 → Int.fract (α i) ≠ 0) →
+        ∑ i, n i = 0 →
+          ∀ (c : ℚ),
+            WallTie.D α n c = -1 →
+              ∃ δ > 0,
+                (∀ (t : ℚ), 0 < t → t < δ → 0 < WallTie.D α n (c - t)) ∨
+                  ∀ (t : ℚ), 0 < t → t < δ → 0 < WallTie.D α n (c + t) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem WallTie.step : ∀ (x a t : ℚ),
+  Int.fract x = 0 →
+    a ≠ 0 →
+      0 < t →
+        |a| * t < 1 →
+          (Int.fract (x + a * t) = a * t + if a < 0 then 1 else 0) ∧
+            Int.fract (x - a * t) = -(a * t) + if 0 < a then 1 else 0 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 6

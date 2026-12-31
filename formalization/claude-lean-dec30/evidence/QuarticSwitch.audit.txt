@@ -1,0 +1,60 @@
+Verified theorem QuarticSwitch.sgn.eq_1 : ∀ {G : Type u_1} [inst : CommGroup G] (ε : G) (s : Bool),
+  QuarticSwitch.sgn ε s = if s = true then ε else 1 | axioms [propext]
+Verified theorem QuarticSwitch.orient_involutive : ∀ (e : Bool),
+  Function.Involutive (QuarticSwitch.orient e) | axioms []
+Verified theorem QuarticSwitch.four_labels : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    QuarticSwitch.lab ε b false false = b ^ 2 ∧
+      QuarticSwitch.lab ε b false true = ε * b ^ 2 ∧
+        QuarticSwitch.lab ε b true false = ε * b ^ 2 ∧
+          QuarticSwitch.lab ε b true true = b ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.lab_one_or_eps : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    b ^ 2 = 1 ∨ b ^ 2 = ε →
+      ∀ (s t : Bool),
+        QuarticSwitch.lab ε b s t = 1 ∨ QuarticSwitch.lab ε b s t = ε | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.orient_bijective : ∀ (e : Bool), Function.Bijective (QuarticSwitch.orient e) | axioms []
+Verified theorem QuarticSwitch.sgn_mul : ∀ {G : Type u_1} [inst : CommGroup G] {ε : G},
+  ε ^ 2 = 1 →
+    ∀ (s t : Bool),
+      QuarticSwitch.sgn ε s * QuarticSwitch.sgn ε t =
+        QuarticSwitch.sgn ε (s ^^ t) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.inverse_index : ∀ {G : Type u_1} [inst : CommGroup G] {ε b γ : G},
+  γ * b = 1 → b ^ 2 = ε → γ⁻¹ * b = ε | axioms [propext]
+Verified theorem QuarticSwitch.lab_sgn : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    ∀ {e : Bool},
+      b ^ 2 = QuarticSwitch.sgn ε e →
+        ∀ (s t : Bool),
+          QuarticSwitch.lab ε b s t =
+            QuarticSwitch.sgn ε (QuarticSwitch.orient e (s, t)).2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.sgn_injective : ∀ {G : Type u_1} [inst : CommGroup G] {ε : G},
+  ε ≠ 1 → Function.Injective (QuarticSwitch.sgn ε) | axioms [propext]
+Verified theorem QuarticSwitch.labels_distinct : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    ε ≠ 1 →
+      b ≠ 1 →
+        b ≠ ε →
+          b ^ 2 ≠ ε * b ^ 2 ∧
+            QuarticSwitch.vlab ε b false ≠ QuarticSwitch.vlab ε b true ∧
+              ∀ (s : Bool), QuarticSwitch.vlab ε b s ≠ 1 ∧ QuarticSwitch.vlab ε b s ≠ ε | axioms [propext]
+Verified theorem QuarticSwitch.vlab_sgn : ∀ {G : Type u_1} [inst : CommGroup G] (ε b : G) (e s t : Bool),
+  QuarticSwitch.vlab ε b s = QuarticSwitch.sgn ε (QuarticSwitch.orient e (s, t)).1 * b | axioms [propext]
+Verified theorem QuarticSwitch.realize_exactly_once : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    ε ≠ 1 →
+      b ^ 2 = 1 ∨ b ^ 2 = ε →
+        ∀ (o1 o2 : Bool),
+          ∃! p,
+            QuarticSwitch.vlab ε b p.1 = QuarticSwitch.sgn ε o1 * b ∧
+              QuarticSwitch.lab ε b p.1 p.2 = QuarticSwitch.sgn ε o2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.lab_eq : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  ε ^ 2 = 1 →
+    ∀ (s t : Bool),
+      QuarticSwitch.lab ε b s t = QuarticSwitch.sgn ε (t ^^ s) * b ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem QuarticSwitch.exists_e : ∀ {G : Type u_1} [inst : CommGroup G] {ε b : G},
+  b ^ 2 = 1 ∨ b ^ 2 = ε → ∃ e, b ^ 2 = QuarticSwitch.sgn ε e | axioms [propext]
+Verified theorem QuarticSwitch.switch_effects : ∀ (e s t : Bool),
+  QuarticSwitch.orient e (!s, t) = (!(QuarticSwitch.orient e (s, t)).1, !(QuarticSwitch.orient e (s, t)).2) ∧
+    QuarticSwitch.orient e (s, !t) = ((QuarticSwitch.orient e (s, t)).1, !(QuarticSwitch.orient e (s, t)).2) | axioms []
+AUDIT COMPLETE 15

@@ -1,0 +1,26 @@
+Verified theorem RankDetZero.idem_det_zero_lift : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]
+  [inst_1 : CommRing B] {n : Type u_3} [inst_2 : Fintype n] [inst_3 : DecidableEq n] (φ : A →+* B),
+  Function.Surjective ⇑φ →
+    (∀ (a b : A), φ a = 0 → φ b = 0 → a * b = 0) →
+      ∀ (M : Matrix n n B),
+        IsIdempotentElem M →
+          M.det = 0 →
+            ∃ N, IsIdempotentElem N ∧ N.det = 0 ∧ N.map ⇑φ = M | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem RankDetZero.det_zero_of_idem : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A]
+  [inst_1 : CommRing B] {n : Type u_3} [inst_2 : Fintype n] [inst_3 : DecidableEq n] (φ : A →+* B),
+  (∀ (a b : A), φ a = 0 → φ b = 0 → a * b = 0) →
+    ∀ (N : Matrix n n A),
+      IsIdempotentElem N → (φ.mapMatrix N).det = 0 → N.det = 0 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem RankDetZero.tower_idem_det_zero : ∀ {R : ℕ → Type u_1} [inst : (k : ℕ) → CommRing (R k)] {ι : Type u_2}
+  [inst_1 : Fintype ι] [inst_2 : DecidableEq ι] (φ : (k : ℕ) → R (k + 1) →+* R k),
+  (∀ (k : ℕ), Function.Surjective ⇑(φ k)) →
+    (∀ (k : ℕ) (a b : R (k + 1)), (φ k) a = 0 → (φ k) b = 0 → a * b = 0) →
+      ∀ (E0 : Matrix ι ι (R 0)),
+        IsIdempotentElem E0 →
+          E0.det = 0 →
+            ∃ E,
+              E 0 = E0 ∧
+                (∀ (k : ℕ), IsIdempotentElem (E k)) ∧
+                  (∀ (k : ℕ), (E k).det = 0) ∧
+                    ∀ (k : ℕ), (E (k + 1)).map ⇑(φ k) = E k | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 3

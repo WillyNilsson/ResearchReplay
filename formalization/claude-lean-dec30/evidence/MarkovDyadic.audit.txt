@@ -1,0 +1,73 @@
+Verified theorem MarkovDyadic.E_sub : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p f g : Ω → ℝ),
+  (MarkovDyadic.E p fun ω => f ω - g ω) =
+    MarkovDyadic.E p f - MarkovDyadic.E p g | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.E_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ),
+  (∀ (ω : Ω), 0 ≤ p ω) →
+    ∀ (f : Ω → ℝ), (∀ (ω : Ω), 0 ≤ f ω) → 0 ≤ MarkovDyadic.E p f | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.dyadic_finite : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ),
+  (∀ (ω : Ω), 0 ≤ p ω) →
+    ∑ ω, p ω = 1 →
+      ∀ (A0 A1 : ℕ → Ω → ℝ) (d : ℕ → ℝ) (ε : ℝ),
+        0 ≤ ε →
+          (∀ (n : ℕ) (ω : Ω), 0 ≤ A0 n ω ∧ A0 n ω ≤ 1) →
+            (∀ (n : ℕ) (ω : Ω), 0 ≤ A1 n ω ∧ A1 n ω ≤ 1) →
+              (∀ (n : ℕ), 0 ≤ d n ∧ d n ≤ 1) →
+                (∀ (n : ℕ) (ω : Ω), (A0 n ω + A1 n ω) / 2 ≤ A0 (n + 1) ω) →
+                  (∀ (n : ℕ),
+                      (MarkovDyadic.E p fun ω => A1 n ω ^ 2) ≤ (MarkovDyadic.E p fun ω => A0 n ω ^ 2) + 2 ^ n * ε) →
+                    (∀ (n : ℕ),
+                        (MarkovDyadic.E p fun ω => A0 (n + 1) ω - (A0 n ω + A1 n ω) / 2) ≤
+                          d (n + 1) - d n + 2 * (2 ^ n * ε)) →
+                      ∀ (h : ℕ),
+                        2 ^ h * ε ≤ 1 →
+                          (∑ n ∈ Finset.range h, MarkovDyadic.E p fun ω => (A0 n ω - A1 n ω) ^ 2) ≤
+                            30 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.det_ineq : ∀ (A B C : ℝ),
+  0 ≤ A →
+    A ≤ 1 →
+      0 ≤ B →
+        B ≤ 1 →
+          (A + B) / 2 ≤ C →
+            C ≤ 1 →
+              (A - B) ^ 2 ≤
+                4 * (A ^ 2 - C ^ 2) + 2 * (B ^ 2 - A ^ 2) +
+                  8 * (C - (A + B) / 2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.level_bound : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ),
+  (∀ (ω : Ω), 0 ≤ p ω) →
+    ∀ (A0 A1 : ℕ → Ω → ℝ),
+      (∀ (n : ℕ) (ω : Ω), 0 ≤ A0 n ω ∧ A0 n ω ≤ 1) →
+        (∀ (n : ℕ) (ω : Ω), 0 ≤ A1 n ω ∧ A1 n ω ≤ 1) →
+          (∀ (n : ℕ) (ω : Ω), (A0 n ω + A1 n ω) / 2 ≤ A0 (n + 1) ω) →
+            ∀ (n : ℕ),
+              (MarkovDyadic.E p fun ω => (A0 n ω - A1 n ω) ^ 2) ≤
+                4 * ((MarkovDyadic.E p fun ω => A0 n ω ^ 2) - MarkovDyadic.E p fun ω => A0 (n + 1) ω ^ 2) +
+                    2 * ((MarkovDyadic.E p fun ω => A1 n ω ^ 2) - MarkovDyadic.E p fun ω => A0 n ω ^ 2) +
+                  8 *
+                    MarkovDyadic.E p fun ω =>
+                      A0 (n + 1) ω - (A0 n ω + A1 n ω) / 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.geom : ∀ (ε : ℝ) (h : ℕ),
+  ∑ n ∈ Finset.range h, 2 ^ n * ε + ε = 2 ^ h * ε | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.telescope : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ),
+  (∀ (ω : Ω), 0 ≤ p ω) →
+    ∀ (A0 A1 : ℕ → Ω → ℝ) (d : ℕ → ℝ) (ε : ℝ),
+      (∀ (n : ℕ) (ω : Ω), 0 ≤ A0 n ω ∧ A0 n ω ≤ 1) →
+        (∀ (n : ℕ) (ω : Ω), 0 ≤ A1 n ω ∧ A1 n ω ≤ 1) →
+          (∀ (n : ℕ) (ω : Ω), (A0 n ω + A1 n ω) / 2 ≤ A0 (n + 1) ω) →
+            (∀ (n : ℕ), (MarkovDyadic.E p fun ω => A1 n ω ^ 2) ≤ (MarkovDyadic.E p fun ω => A0 n ω ^ 2) + 2 ^ n * ε) →
+              (∀ (n : ℕ),
+                  (MarkovDyadic.E p fun ω => A0 (n + 1) ω - (A0 n ω + A1 n ω) / 2) ≤
+                    d (n + 1) - d n + 2 * (2 ^ n * ε)) →
+                ∀ (h : ℕ),
+                  (∑ n ∈ Finset.range h, MarkovDyadic.E p fun ω => (A0 n ω - A1 n ω) ^ 2) ≤
+                    4 * ((MarkovDyadic.E p fun ω => A0 0 ω ^ 2) - MarkovDyadic.E p fun ω => A0 h ω ^ 2) +
+                        8 * (d h - d 0) +
+                      18 * ∑ n ∈ Finset.range h, 2 ^ n * ε | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.E_le_one : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Ω → ℝ),
+  (∀ (ω : Ω), 0 ≤ p ω) →
+    ∑ ω, p ω = 1 →
+      ∀ (f : Ω → ℝ), (∀ (ω : Ω), f ω ≤ 1) → MarkovDyadic.E p f ≤ 1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MarkovDyadic.E_comb : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p f g k : Ω → ℝ) (a b c : ℝ),
+  (MarkovDyadic.E p fun ω => a * f ω + b * g ω + c * k ω) =
+    a * MarkovDyadic.E p f + b * MarkovDyadic.E p g +
+      c * MarkovDyadic.E p k | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 9

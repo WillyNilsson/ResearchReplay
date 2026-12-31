@@ -1,0 +1,34 @@
+Verified theorem MQBudget.budget_base_eta : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup H] [inst_3 : NormedSpace ℝ H] {m j : ℕ}
+  (law : Maurey.FiniteLaw (Fin m)) (lists : Fin m → Maurey.VariableSignList E H j) (A : ℝ) (base : Fin 3 → ℝ)
+  (eta : Fin (j + 1) → ℝ),
+  (∀ (k : Fin 3), 0 ≤ base k) →
+    (∀ (h : Fin (j + 1)), 0 ≤ eta h) →
+      (∀ (k : Fin 3), MQBudget.jointSecond law lists A (Sum.inl k) ≤ base k ^ 2) →
+        (∀ (h : Fin (j + 1)), MQBudget.jointSecond law lists A (Sum.inr (Sum.inl h)) ≤ eta h ^ 2) →
+          (∀ (h : Fin (j + 1)), MQBudget.jointSecond law lists A (Sum.inr (Sum.inr h)) ≤ eta h ^ 2) →
+            ∑ k, base k < 1 / 800 →
+              ∑ h, eta h < 1 / 1600 →
+                (law.mean fun s => (lists s).list.componentSecond A) < (1 / 400) ^ 2 ∧
+                  (law.mean fun s => (lists s).list.componentSecond A) <
+                    1 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQBudget.sum_sq_le_sq_sum : ∀ {ι : Type u_3} [inst : Fintype ι] (b : ι → ℝ),
+  (∀ (c : ι), 0 ≤ b c) → ∑ c, b c ^ 2 ≤ (∑ c, b c) ^ 2 | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQBudget.sum_jointSecond : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup H] [inst_3 : NormedSpace ℝ H] {m j : ℕ}
+  (law : Maurey.FiniteLaw (Fin m)) (lists : Fin m → Maurey.VariableSignList E H j) (A : ℝ),
+  ∑ c, MQBudget.jointSecond law lists A c =
+    law.mean fun s => (lists s).list.componentSecond A | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQBudget.sum_pairBound : ∀ {j : ℕ} (base : Fin 3 → ℝ) (eta : Fin (j + 1) → ℝ),
+  ∑ c, MQBudget.pairBound base eta c =
+    ∑ k, base k + (∑ h, eta h + ∑ h, eta h) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQBudget.budget : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup H] [inst_3 : NormedSpace ℝ H] {m j : ℕ}
+  (law : Maurey.FiniteLaw (Fin m)) (lists : Fin m → Maurey.VariableSignList E H j) (A : ℝ)
+  (b : Maurey.SignList.TestIndex j → ℝ),
+  (∀ (c : Maurey.SignList.TestIndex j), 0 ≤ b c) →
+    (∀ (c : Maurey.SignList.TestIndex j), MQBudget.jointSecond law lists A c ≤ b c ^ 2) →
+      ∑ c, b c < 1 / 400 →
+        (law.mean fun s => (lists s).list.componentSecond A) < (1 / 400) ^ 2 ∧
+          (law.mean fun s => (lists s).list.componentSecond A) < 1 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 5

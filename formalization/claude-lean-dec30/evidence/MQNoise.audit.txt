@@ -1,0 +1,57 @@
+Verified theorem MQNoise.retain_prodFn : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (p f : (i : Fin m) → α i → ℝ) (x : (i : Fin m) → α i),
+  MQNoise.retain t p (MQNoise.prodFn f) x =
+    ∏ i, (t * f i (x i) + (1 - t) * ∑ b, p i b * f i b) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.kernel_prod : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] (K f : (i : Fin m) → α i → ℝ),
+  ∑ y, (∏ i, K i (y i)) * ∏ i, f i (y i) = ∏ i, ∑ b, K i b * f i b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.expect_smul : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] (c : ℝ) (p : (i : Fin m) → α i → ℝ) (G : ((i : Fin m) → α i) → ℝ),
+  (MQNoise.expect p fun y => c * G y) = c * MQNoise.expect p G | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.retain_centered_prod : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (p f : (i : Fin m) → α i → ℝ) (x : (i : Fin m) → α i),
+  (∀ (i : Fin m), ∑ b, p i b = 1) →
+    ∀ (A : Finset (Fin m)),
+      (∀ i ∈ A, ∑ b, p i b * f i b = 0) →
+        (∀ i ∉ A, ∀ (b : α i), f i b = 1) →
+          MQNoise.retain t p (MQNoise.prodFn f) x =
+            t ^ A.card * MQNoise.prodFn f x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.site_apply : ∀ {β : Type u_2} [inst : Fintype β] [inst_1 : DecidableEq β] (t : ℝ) (p : β → ℝ)
+  (a : β) (f : β → ℝ),
+  ∑ b, MQNoise.siteKer t p a b * f b =
+    t * f a + (1 - t) * ∑ b, p b * f b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.expect_const : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] (p : (i : Fin m) → α i → ℝ),
+  (∀ (i : Fin m), ∑ b, p i b = 1) →
+    ∀ (c : ℝ), (MQNoise.expect p fun x => c) = c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.retain_const : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t : ℝ) (p : (i : Fin m) → α i → ℝ) (x : (i : Fin m) → α i),
+  (∀ (i : Fin m), ∑ b, p i b = 1) →
+    ∀ (c : ℝ), MQNoise.retain t p (fun x => c) x = c | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.prodFn.eq_1 : ∀ {m : ℕ} {α : Fin m → Type u_1} (f : (i : Fin m) → α i → ℝ)
+  (y : (i : Fin m) → α i), MQNoise.prodFn f y = ∏ i, f i (y i) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.group_centered_prod : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ) (f : ν → (i : Fin m) → α i → ℝ) (A : Finset (Fin m)),
+  A.Nonempty →
+    (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+      (∀ (n : ν), ∀ i ∈ A, ∑ b, p n i b * f n i b = 0) →
+        (∀ (n : ν), ∀ i ∉ A, ∀ (b : α i), f n i b = 1) →
+          ∀ (z : ν × ((i : Fin m) → α i)),
+            MQNoise.groupRetain t q p (fun w => g w.1 * MQNoise.prodFn (f w.1) w.2) z =
+              t ^ (A.card + 1) * (g z.1 * MQNoise.prodFn (f z.1) z.2) | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.retain_smul : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] (t c : ℝ) (p : (i : Fin m) → α i → ℝ) (G : ((i : Fin m) → α i) → ℝ)
+  (x : (i : Fin m) → α i),
+  MQNoise.retain t p (fun y => c * G y) x = c * MQNoise.retain t p G x | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.expect_prodFn : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [(i : Fin m) → DecidableEq (α i)] (p f : (i : Fin m) → α i → ℝ),
+  MQNoise.expect p (MQNoise.prodFn f) = ∏ i, ∑ b, p i b * f i b | axioms [propext, Classical.choice, Quot.sound]
+Verified theorem MQNoise.group_size_only : ∀ {m : ℕ} {α : Fin m → Type u_1} [inst : (i : Fin m) → Fintype (α i)]
+  [inst_1 : (i : Fin m) → DecidableEq (α i)] {ν : Type u_2} [inst_2 : Fintype ν] (t : ℝ) (q : ν → ℝ)
+  (p : ν → (i : Fin m) → α i → ℝ) (g : ν → ℝ),
+  (∀ (n : ν) (i : Fin m), ∑ b, p n i b = 1) →
+    ∑ n, q n * g n = 0 →
+      ∀ (z : ν × ((i : Fin m) → α i)),
+        MQNoise.groupRetain t q p (fun w => g w.1) z = t * g z.1 | axioms [propext, Classical.choice, Quot.sound]
+AUDIT COMPLETE 12
