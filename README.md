@@ -23,6 +23,8 @@ Willy Nilsson, with AI assistance from ChatGPT and Codex. The [Borel equidecompo
 - [Exact Borel equidecompositions by null-set compression](proofatlas/borel/paper.pdf) addresses ProofAtlas 466 and develops applications to flows and group actions.
 - [Exact Borel equidecompositions over local fields](proofatlas/borel/fields.pdf) uses Hall matchings on finite residue quotients.
 
+[Hodge and Selmer proofs in Lean 4](formalization/hodge-selmer/) include finite rank estimates, the uniform random-subspace lemma, and conditional deductions for Selmer groups, Hodge signs and real characters. See the [proof index](formalization/hodge-selmer/README.md) for precise hypotheses and [verification instructions](formalization/hodge-selmer/BUILD.md) for local replay.
+
 ## Finite checks for seven other manuscripts
 
 The root manifest runs the Python checks below. The Lean project runs separately. No GitHub Actions are needed.
