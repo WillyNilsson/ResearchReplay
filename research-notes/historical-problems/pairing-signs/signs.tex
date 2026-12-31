@@ -1,0 +1,1003 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Cassels--Tate pairings on common Selmer classes of quadratic twists}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\s}{\mathfrak s}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\E}{\mathbf E}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\drafttitle{ARITHMETIC STATISTICS \quad / \quad QUADRATIC TWISTS}
+{Cassels--Tate pairings on common Selmer classes of quadratic twists}
+{Fix a list of quadratic twists over a number field. Mark an
+elliptic curve by two independent classes belonging to every
+two-Selmer group in the list. We give a proof that the values
+of the Cassels--Tate pairings on these classes are jointly
+uniform subject to explicit local relations. In particular
+the pairing values for a curve and a fixed nontrivial twist
+are independent fair bits. We count four-coverings with
+arbitrary prescribed local labels, including those with
+nonzero projective obstruction. We also give a second
+argument for the pairing law requiring only the lower
+count and the known average size of the four-Selmer group.}
+
+\section{The distribution on marked curves}
+Let $K$ be a fixed number field of degree $d$ and absolute
+discriminant $D_K$. Consider $E:y^2=x^3+Ax+B_0$ up to
+$K$-isomorphism, with $\Delta=-16(4A^3+27B_0^2)\ne 0$.
+Use the conventions of \cite[\S1]{Fields}:
+\[
+  H(E)=\frac{\prod_{v\mid\infty}
+    \max(4|A|_v^3,27|B_0|_v^2)^{n_v}}{(\N J)^{12}}\le X^6,\qquad
+  \ord_\p J=\min(\lfloor \ord_\p A/4\rfloor,\lfloor \ord_\p B_0/6\rfloor).
+\]
+Here $n_v=1,2$ at real and complex places. Work in a fixed
+ideal-class chart, with $J$ a fixed integral representative,
+and balance the archimedean scales by units as there. One
+can then average the formulas over the finitely many charts.
+Finite measures use Haar probability on the short coefficients
+primitive relative to $J$. At infinity use normalized volume
+on the balanced unit-height region after scaling down the
+coefficients by $X^{2/d},X^{3/d}$. Write $\|\cdot\|_v$ for
+normalized local modulus. In particular a complex modulus
+is squared. All local tests are taken in identifications on
+continuity charts away from the discriminant, invariant under
+residual units for statements about isomorphism classes.
+We allow positive-measure coefficient restrictions as in
+\cite[Theorem~1]{Fields}. Write $\E$ for the resulting average
+over curves and $\E_{\rm loc}$ for the limiting product integral.
+
+Fix a finite list $\chi_0=0,\chi_1,\ldots,\chi_s\in
+H^1(K,\F_2)$ of quadratic characters written additively.
+Let $E_i=E^{\chi_i}$, $M=E[2]$, and identify $E_i[2]=M$
+canonically. Put
+\[
+  A_c=\bigcap_{i=0}^s\Sel_2(E_i/K)\subset H^1(K,M),\qquad
+  U_v=\bigcap_{i=0}^s L_{i,v},\qquad L_v=L_{0,v},
+  \qquad h_v=\frac{|U_v|}{|L_v|},
+\]
+where $L_{i,v}$ is the image of $E_i(K_v)/2$ in $H^1(K_v,M)$.
+Use the same notation $B_i$ for the alternating Cassels--Tate
+form on $\Sel_2(E_i/K)$ and its restriction to $A_c$, with
+values in $\F_2$. This uses the identification
+$\frac12\Z/\Z\simeq\F_2$. All local Kummer spaces coincide
+at good or $I_1$ places of residue characteristic $>3$
+unramified in all twists, by the unramified criterion.
+In particular $h_v=1$ off a finite set for each curve and
+almost surely for a product sample.
+
+\begin{thm}\label{CTall}
+Given the local coefficients, draw independent uniform
+$t_v,u_v$ from $U_v$ at each place. The limiting mean number
+of ordered linearly independent $x,y\in A_c$ with any prescribed
+local tests and pairing vector $\mathbf B=(B_i(x,y))_{i=0}^s$
+is given by the following rule:
+\begin{enumerate}
+\item Weight the local coefficient sample by $8\prod_v h_v^2$.
+Use $t_v,u_v$ as the localizations in the tests.
+\item Draw $\mathbf B$ uniformly in a coset of the subspace
+\[
+ \left\{(c+\ell(\chi_i))_{i=0}^s:
+    c\in\F_2,\ \ell\in\operatorname{span}(\chi_1,\ldots,\chi_s)^*
+ \right\}.
+\]
+The coset is determined by the local data via \eqref{localrel} below.
+\end{enumerate}
+The assertion holds for the tests and additional weights in
+\cite[Theorem~8]{Fields}. In particular if the nontrivial
+characters in the list are linearly independent and occur once,
+with $0$ listed once, all $s+1$ bits are independent and uniform.
+\end{thm}
+
+For a single nontrivial character, each of the four patterns
+therefore has limiting mean count $2\E_{\rm loc}\prod_v h_v^2$.
+The theorem weights a curve with $a$ common classes by
+$(a-1)(a-2)$ before the tests. It does not assert independence
+conditional on the size of the entire Selmer group.
+
+\paragraph{The local equations.}
+Let $\langle\ ,\ \rangle_v$ be the local Tate pairing on
+$H^1(K_v,M)$ using the Weil pairing. Identify the underlying
+four-torsion groups of the twists via the twisting isomorphisms.
+Given a subset $J_0$ of indices of even size with
+$\sum_{j\in J_0}\chi_j=0$, choose four-Kummer cocycles $h_{jv}$
+on $E_j$ projecting to a common cocycle representing $t_v$,
+by adjusting with coboundaries. Their sum has projection zero
+and is an $M$-cocycle, since the changes of differential by
+$\chi_j\cup t_v$ cancel. The defining equation of the coset is
+\begin{equation}\label{localrel}
+   \sum_{j\in J_0}\mathbf B_j
+    =\sum_v \left\langle \left[\sum_{j\in J_0}h_{jv}\right],u_v\right\rangle_v.
+\end{equation}
+The right side is well defined. A change of lifts contributes
+classes in the sum of the corresponding $L_{j,v}$, orthogonal
+to $U_v$. A common change of representative contributes a
+coboundary or zero by the same character relation. At the good
+and $I_1$ places just described unramified lifts suffice, giving
+zero local terms. These assertions also follow by adding the
+difference formula \cite[(13)]{Fields}, which proves the equation.
+The relations are consistent for product-almost every sample,
+as will also follow by the positive count for every admissible
+finite chart.
+
+\paragraph{Inputs and route.}
+We use the weighted square-divisor estimate, local pair count
+and difference law of the companion draft
+\cite[Proposition~7, Theorem~8 and Lemma~10]{Fields}.
+These dependencies need independent checking. For the absolute
+signs the new step is to count lifts of one class to a twist's
+four-torsion and take a finite Fourier transform in the other
+class. The split orbit representation and the ordinary average
+seven are due to Bhargava and Shankar \cite{BS4} over $\Q$.
+For their number-field counterparts see Bhargava, Shankar and
+Wang \cite{BSW}. Our local count also treats nonzero Brauer
+obstructions. The second proof in Section~\ref{secondproof}
+avoids any upper count on inner forms.
+
+\section{Four-coverings with prescribed local classes}\label{sec:affinefour}
+
+Fix a quadratic character $\eta$ of $K$, possibly trivial, and
+put $E_*=E^\eta$, $M_4=E_*[4]$, with maps
+\[
+  0\longrightarrow M\xrightarrow{i} M_4\xrightarrow{p}M
+       \longrightarrow0.
+\]
+Write $i,p$ also for the induced cohomology maps. Let $P$ be
+a finite set of places including those at infinity, above six,
+ramified in $\eta$, in the support of the fixed model scalings
+and in the support of the chosen twisting parameter.
+For the moment require good or $I_1$ reduction off $P$.
+Use locally constant data in coefficient charts of positive
+limiting measure. Denote the degree-four theta obstruction
+for $E_*$ by $q_4$ and its local version by $q_{4,v}$.
+We work with the projective action of translations on the
+embedding by $|4O|$, taking a consistent sign for the connecting
+map to the Brauer group.
+
+\begin{thm}\label{labels4}
+For each $v\in P$ fix any $\xi_v\in H^1(K_v,M_4)$.
+The limiting mean number of $\lambda\in H^1(K,M_4)$
+with $p\lambda\ne0$, $\lambda|_v=\xi_v$ at $v\in P$,
+and four-Kummer elsewhere is
+\begin{equation}\label{raw4}
+  4\left(\prod_{v\in P}\frac{\|4\|_v}{|M_4(K_v)|}\right)
+   \ind_{\sum_{v\in P}\inv_v q_{4,v}(\xi_v)=0}.
+\end{equation}
+One can instead impose ordinary four-Kummer conditions off
+$P$ without the reduction restriction, and the same formula
+holds. In particular one can prescribe locally soluble or
+insoluble labels. The obstruction in the formula may have
+order four locally.
+\end{thm}
+The nonsingular local labels in this statement are understood
+with the local modules, sizes and obstructions fixed in the
+charts. For later use put
+\[
+  Q=\prod_{v\in P}|L_v|,\qquad
+  P_v=\ker\big(H^1(K_v,M)\xrightarrow{i} H^1(K_v,M_4)\big).
+\]
+Here $|L_v|=\|2\|_v^{-1}|M(K_v)|$, the same on every twist.
+
+\begin{cor}\label{aff4}
+For $\lambda_v$ lifting $t_v$ and $D_v\subset H^1(K_v,M)$
+a subspace containing $P_v$, replace $\xi_v$ by the affine
+condition $\lambda_v+iD_v$. Suppose $q_{4,v}$ is constant
+there, of value $e_v$. The limiting mean becomes
+\[
+  \frac4Q \prod_{v\in P}\frac{|D_v|}{|L_v|}
+           \ind_{\sum_{v\in P}\inv_v e_v=0}.
+\]
+\end{cor}
+\begin{proof}
+Sum \eqref{raw4} over the $|D_v|/|P_v|$ choices at each
+place, using $|P_v|\,|M_4(K_v)|=|M(K_v)|^2$ from the
+connecting sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{labels4}]
+The zero assertion is reciprocity. First require good or
+$I_1$ reduction off $P$. Use the four-Selmer representation
+of Bhargava and Shankar \cite{BS4}, also used over number
+fields in \cite[\S5]{BSW}. We detail the inner forms, the
+sieve and the upper count.
+
+\paragraph{Rational orbits and the group.}
+Consider
+\[
+ \mathcal G=\{(g_2,g_4)\in\GL_2\times\GL_4:
+                \det(g_2)\det(g_4)=1\}/
+                    \{(c^{-2}I_2,cI_4)\}
+\]
+acting on pairs of quaternary symmetric matrices by simultaneous
+congruence and linear recombination. In this section $A,B$
+denote such matrices, using $x^{\mathsf t}Ax$ for the
+first quadratic form. The resolvent is $4\det(UA+VB)$,
+equivariant for the projection to $\PGL_2$ with its
+determinant-normalized action. Use the fixed invariant
+normalization for the Jacobian $E_*$, whose short coefficients
+$A_*,B_*$ are fixed multiples of those of $E$. This choice
+of resolvent gives the invariants of \cite[Definition~2.4]{CFS}:
+the determinant of the Hessian pencil is sixteen times the
+raw determinant, and one scales that binary quartic by $1/4$
+to obtain exactly the normalized $c_4,c_6$. The invariant
+degrees in this representation are eight and twelve. In a
+nonsingular fiber take the split model of $E_*$ embedded by
+$|4O|$, namely
+\[
+           x^2-zt=0,\qquad
+           y^2-xt-A_*xz-B_*z^2=0 .
+\]
+Its resolvent is $-U^3 V-A_*UV^3+B_*V^4$, the cubic section
+after $U\mapsto -U$. Over the algebraic closure there is
+one orbit with stabilizer $M_4$ by
+\cite[Proposition~7]{BS4}. Its projective action in
+dimension four is the theta action on this embedding. On the
+resolvent the map of stabilizers is multiplication by two.
+These standard facts also follow from the genus-one model
+description in \cite{BS4,BSW}: the two rulings of each smooth
+quadric of the pencil give the two degree-two systems whose
+sum is $4O$, so the double cover of the pencil is
+$\operatorname{Pic}^2 E_*$, with translation by $P'$ inducing
+translation by $2P'$. In particular the class of the resolvent
+quartic for a lift $\lambda$ is $p\lambda$.
+
+We explain the rational orbit assertion for the indicated
+Brauer classes. In the central extension defining $\mathcal G$,
+the projection to $\PGL_4$ identifies the connecting class
+with the obstruction in $\operatorname{Br}(K)$ for the
+four-dimensional projective action, up to sign if dual coordinates
+are used. On $H^1(K,M_4)$ this is precisely the theta obstruction,
+by its definition via lifts of the projective translations.
+Fix the sign so the connecting class in these coordinates
+is $q_4$. Put $e_v=q_{4,v}(\xi_v)$ on $P$ and zero elsewhere.
+By the local-global theorem for Brauer groups the $e_v$
+give a unique class $e\in\Br(K)[4]$, and by equality of
+index and period over number fields it is represented by
+a central simple algebra $D_4$ of degree four.
+The class $-2e$ is represented by a degree-two algebra $D_2$.
+
+We justify existence and uniqueness of a torsor of $\mathcal G$
+giving these two projective classes. There is a central sequence
+\[
+  1\longrightarrow\mu_2\longrightarrow\mathcal G
+    \longrightarrow\PGL_2\times\PGL_4\longrightarrow1.
+\]
+The obstruction in $H^2(K,\mu_2)=\Br(K)[2]$ is the sum of
+the first projective class and twice the second. Indeed for
+lifts to the determinant-one-product group, a central pair of
+scalars $(a,b)$ in the cocycle defect contributes $ab^2\in\mu_2$.
+Thus the pair lifts. To check uniqueness, twist the central
+sequence with kernel $\mathbb G_m$ defining $\mathcal G$ by
+one such cocycle. Its middle group becomes the kernel of
+$\operatorname{Nrd}_2\operatorname{Nrd}_4$ on
+$D_2^\times\times D_4^\times$. Its first cohomology is
+trivial by Hilbert~90 for central simple algebras and
+surjectivity of the first reduced norm. Indeed $D_2$ is split
+at every real place, since $2e_v=0$ there. Its norm represents
+every nonzero scalar locally and hence globally by Hasse--Minkowski
+for the quaternion norm form (the split case is immediate).
+The same proof works at each completion. Exactness for the
+twisted central sequence shows that two torsors with the
+same connecting class are isomorphic.
+
+Consequently, twisting the representation and group by this
+torsor gives exactly the desired rational orbits by the
+transporter description. Namely the cocycle of a transporter
+from the split model has image the twisting class in
+$H^1(\mathcal G)$, and each cocycle with that image can
+be compensated by a transporter over the algebraic closure.
+Choices give one orbit under the twisted group of rational
+points. The stabilizer module remains $M_4$ by commutativity.
+The resolvent lies on the conic of $D_2$ and is an ordinary
+binary quartic wherever $D_2$ is split.
+
+There are three cases. For $e=0$ the group is split.
+For $e$ of order four both $D_2$ and $D_4$ are division
+algebras, so the semisimple group is $K$-anisotropic and
+its adelic quotient is compact. It remains to describe the
+case of order two. Here $D_2$ is split and $D_4=M_2(D)$
+for a quaternion division algebra $D$. A cocycle lifting
+the quaternion class is obtained by the map
+\[
+ h\longmapsto ((\det h)^{-1}I_2,\operatorname{diag}(h,h)),
+        \qquad h\in\GL_2,
+\]
+which factors through $\PGL_2$.
+
+In this order-two case the matrix model consists of two skew-Hermitian forms
+on $D^2$ for the quaternion involution. Indeed, after splitting
+$D$ the two-dimensional factor acted on by $h$ has its standard
+alternating form. This identifies its dual with itself up to
+determinant, changing symmetric four by four matrices to
+skew-adjoint endomorphisms for the block alternating form.
+The factor $(\det h)^{-1}$ in the displayed embedding makes
+this identification equivariant for conjugation. Descent gives
+skew-Hermitian matrices, with each diagonal entry in the
+three-dimensional trace-zero space and one quaternion off the
+diagonal. Over a splitting field the two-by-two diagonal blocks
+are symmetric blocks of size two. In particular vanishing of the
+upper left block in both matrices makes the resolvent a square
+over the algebraic closure.
+
+
+\paragraph{The local integral model.}
+After inverting finitely many primes extend the torsor, group
+and representation to integral models with smooth connected
+group and a fixed lattice. At the remaining primes the torsor
+is integrally trivial by Lang's theorem over the residue field
+and Hensel lifting. Thus the split integral matrix condition
+is a common lattice test on the twisted rational space.
+At a prime outside a sufficiently large fixed set, in split
+coordinates, use the integral matrix condition. For
+$\ord_\p\Delta\le1$ it selects exactly four-Kummer classes
+and gives one translating compact coset per such class.
+Existence for soluble classes is minimization of degree-four
+models \cite[Theorem~3.4]{CFS}. Indeed the starting invariants
+have minimal discriminant valuation since the elliptic
+equation is minimal. The change to an integral model of
+level zero has unit determinant product, so an integral
+basis change by a unit restores determinant product one.
+Conversely choose a direction
+with unit determinant in the pencil by an integral basis change.
+For good reduction the intersection is a smooth genus-one
+curve modulo the prime and has a smooth point. In the one-node
+case $T=-A^{-1}B$ is cyclic modulo the prime: otherwise a
+multiple eigenvalue is semisimple on a two-dimensional block
+and the characteristic discriminant vanishes to order at least
+two. Concretely split the coprime factors by Hensel and use the
+two-by-two discriminant on that block, scalar modulo the prime.
+Over an algebraic closure of the residue field the equations
+then have the form
+\[
+        2xz+r^2+s^2=0,\qquad z^2+\alpha r^2+\beta s^2=0
+\]
+after changes of basis and pencil, with $\alpha,\beta$ distinct
+nonzero. This is obtained from the length-two Jordan block and
+the two simple lines. It is an irreducible nodal curve with
+normalization a smooth conic, by projection from the node,
+so has a smooth residue point. Hensel lifting gives solubility.
+
+For uniqueness project first to $\PGL_2$ and use the uniqueness
+for the resolvent in \cite[Lemma~3]{Fields}. An integral change of
+pencil with unit determinant in the first matrix can be made in
+the group, correcting by a matrix of inverse determinant.
+After these choices the first group matrix comparing two integral
+models is scalar, say $cI_2$. Over the quartic algebra the
+lattice is a fractional ideal since the order generated by $T$
+is maximal by the discriminant. Writing the two lattices as
+$I,tI$, self-duality of the pairings gives $ct^2$ a unit in
+each factor, up to replacing $c$ by its inverse according to
+the convention for change of basis. An unramified factor exists,
+hence the valuation of $c$ is even. Removing a central scalar
+makes both matrices of the group element integral unimodular.
+This proves uniqueness.
+
+\paragraph{The compact integral and its sieve.}
+We may truncate to compact nonsingular ranges at the fixed
+places and at infinity. Indeed each $p\lambda$ satisfies
+the ordinary two-Kummer conditions for $E$ outside $P$,
+by equality of the unramified conditions. Thus there are
+$O_P(k(E))$ choices for it, with $k(E)=|\Sel_2(E/K)|$. The number of lifts of the
+class is $O_P(k(E))$, since differences come from $H^1(K,M)$
+and the preimage of four-Kummer under $i$ is two-Kummer for
+$E_*$ by the Kummer sequences. Relaxing at $P$ costs a
+bounded factor. Thus \cite[Proposition~7 and Theorem~8]{Fields} gives all
+the required truncations, and we may discard rational
+two-torsion. In particular every rational stabilizer now has
+order one.
+
+Use the compact adelic quotient integral of \cite[\S7]{Fields} and normalized orbit
+weights, with archimedean variables scaled by $R^{1/d}$
+where $R=X^{1/4}$. At any fixed supplementary places implement
+the ordinary four-Kummer conditions directly by normalized orbit
+weights. Concretely, on the truncated ranges choose nonnegative
+compact local weights whose orbital integrals are positive
+on each desired orbit, using smooth local sections. Divide each
+by its own orbital integral in the algebraic group measure.
+Translation in the adelic integral is by the inverse of the
+integrating group element. At good and $I_1$ places beyond
+the fixed set, divide the integral-model indicator by the volume
+of the standard compact subgroup, a convergent product by the
+group order estimate below. The local integral there is one
+on each admitted orbit by the compact-coset assertion.
+Unfolding the full quotient gives one per rational orbit since
+the rational stabilizers are trivial. Compact subdomains give
+a lower bound. Compactness of transporters follows first by applying
+the three-root argument to the resolvent, then taking a
+nonsingular quadric as first matrix and using the orthogonal
+eigenbasis argument on $T$ over a fixed splitting field.
+The central quotient here maps with finite kernel onto
+$\PGL_2\times\PGL_4$ over that field, so boundedness in those
+groups suffices. For the lower count use the auxiliary
+good-prime tests of \cite[\S7]{Fields} for
+trivial rational two-torsion and for $p\lambda\ne0$. At an
+auxiliary place the projection of the uniform four-Kummer
+distribution is uniform two-Kummer by surjectivity of
+reduction from points modulo four to points modulo two.
+The tests therefore have limiting cost tending to zero as
+their number increases. Outside a large fixed cutoff use
+integral matrices with the additional restriction
+$\ord_\p\Delta\le1$. For the lower sieve keep the compact domains and the auxiliary
+tests fixed, impose the congruence restrictions through a
+second cutoff exactly, and let this second cutoff increase
+after the height limit. This keeps the constants in the
+large-prime estimates independent of that cutoff.
+
+The compact lattice Riemann sum in dimension twenty costs
+the factor $D_K^{-10}$, with main term on the scale $R^{20}=X^5$.
+We check the lower sieve. Over an algebraic closure, unless the
+whole determinant pencil is zero as a polynomial, work on charts
+where some fixed member is invertible, using five fixed directions.
+On a chart the first matrix is arbitrary invertible symmetric and
+$T$ is self-adjoint for it. The locus of at most two geometric
+roots or a noncyclic operator has codimension at least two by
+the proof of \cite[Lemma~6]{Fields}. These defects are independent
+of the chosen invertible chart, since a change acts on $T$ by
+a fractional linear map. The zero pencil of determinants is
+contained in $\det A=\det B=0$, also of codimension two.
+The defect locus descends to the twisted rational space and
+the same statement holds on reduction away from a fixed set.
+Away from it a discriminant zero is smooth by the trace
+derivatives for the characteristic coefficients, as in \cite[Lemma~6]{Fields}.
+Thus the local density of $\p^2\mid\Delta$ is $O(l^{-2})$,
+where $l=\N\p$. For $l\le X^\delta$ with fixed sufficiently
+small $\delta$ this bound in the fixed compact boxes follows
+by ordinary lattice counting modulo $\p^2$. For $l>X^\delta$
+the codimension-two locus costs $o(X^5)$ by the fixed-lattice
+version of the resultant sieve in \cite[Lemma~6]{Fields}.
+
+On the remaining failures $T$ is cyclic on reduction for an
+invertible chart, with exactly one double root. The short
+equation is primitive there. Only $O_\delta(1)$ such primes
+are possible per curve, and relaxing at them costs a bounded
+factor, so again there are $O_{\delta,P}(k(E)^2)$ possible
+rational classes. The bound on representatives per class on
+the compact ranges is unchanged. Indeed the resolvent gives
+$O_\delta(1)$ compact cosets in $\PGL_2$ by the critical-point
+argument. For each such coset use integral changes as above
+to fix the pencil direction and compare models with first
+group matrix scalar. Cyclicity makes each lattice free of
+rank one over $\OO_v[T]$, by Nakayama's lemma. The relation
+$ct^2\in\OO_v[T]^\times$ then bounds the choices of lattice
+up to homothety by the scalar, unit and sign squareclass
+argument in \cite[\S7]{Fields}. Two translating elements with
+the same homothety class and the same first projective compact
+coset give the same compact coset of the group: the ratio is
+projectively integral in both factors and the determinant
+condition makes the two scalar valuations removable by the
+central scalar. Adelic discreteness now gives the bound.
+Hence these failures too cost $o(X^5)$ by \cite[(4)]{Fields}.
+
+
+\paragraph{The upper integral and its cusp.}
+On the truncated coefficient ranges take the full quotient
+integral with the stated local tests. For the upper bound keep
+only $p\lambda\ne0$ and $E(K)[2]=0$ in handling its cusp.
+In the two cases with a split first projection these
+give an irreducible resolvent over $K$. A rational root
+would imply $p\lambda=0$ and a rational pair of roots would
+give nonzero rational two-torsion. In the compact integral
+drop these global tests and the discriminant sieve beyond
+the fixed cutoff. It remains to check that the cusp costs
+arbitrarily little.
+
+If $e$ has order four there is no cusp by anisotropy.
+For the remaining two cases use adelic reduction theory \cite{Springer}, as in
+\cite[\S\S3--4]{BSW} for the split case.
+We spell out the weights to cover both forms. The group is
+isogenous to the product of $\SL_2$ with $\SL_4$ or the
+reduced-norm-one subgroup of $\GL_2(D)$, respectively.
+In the latter case the upper triangular parabolic over $D$
+has unipotent radical of dimension four, with scalar root
+weight on the quaternion entry. Its Levi modulo its split
+center is anisotropic since $D$ is division, so its adelic
+quotient is compact. In either case one uses finitely many
+Siegel sets, keeping bounded factors in the unipotent and
+Levi directions and taking the split parameters balanced,
+with norm weights distributed by the $d$th root at infinity.
+This is the usual split-component description of adelic
+reduction, with compact sets covering the norm-one Levi
+quotient. Equivalently, one can take the balanced real
+positive diagonal subgroup and absorb all bounded factors
+in the fixed constants. Use the triangular order in which
+each coordinate is enlarged only by coordinates with smaller
+box weights. Clearing the fixed finite charts leaves rational
+coordinates in fixed fractional lattices. All comparisons
+of logarithms below allow a bounded additive error.
+
+In the split case use logarithmic norm weights $-t,t$ in
+the first factor and $z_1\le z_2\le z_3\le z_4$ of sum zero
+in the second. Write $a=z_2-z_1$, $b=z_3-z_2$ and $c=z_4-z_3$,
+so $a,b,c,t\ge0$. At an archimedean place the entries have
+sizes bounded by constant multiples of $\exp(w/d)$, where,
+with $r=\log R$,
+\[
+   w^A_{ij}=r-t+z_i+z_j,\qquad
+   w^B_{ij}=r+t+z_i+z_j .
+\]
+Haar measure on these variables is bounded by the exponential
+of $-H$ times Lebesgue measure, with
+$H=2t+3a+4b+3c$. The uncorrected product of side norms is
+$R^{20}$. The count of integral points in the box is
+$O(R^{20}\exp(\sum_w\max(0,-w)))$ by packing.
+
+The four weights $w^A_{14},w^A_{23},w^B_{13},w^B_{22}$
+must be bounded below. Otherwise, respectively, the first
+row of $A$ vanishes, its first two rows are supported only in
+the fourth column, both first rows are supported only in
+that column, or both upper left two-by-two blocks vanish.
+These contradict, respectively, invertibility of $A$ in
+the first two cases, separability of the resolvent in the
+third, and the same separability in the fourth. Thus
+\[
+ r-t\ge |a-c|/2,\qquad
+ r+t\ge \max\{(a+c)/2,\, b+(c-a)/2\},
+\]
+up to bounded errors. Put $m=\min(a,c)$ and $n=\min(a,b)$.
+The only possible deficits, with upper bounds up to constants,
+are
+\[
+\begin{array}{c|rrrrrr}
+ w&A_{11}&A_{12}&A_{13}&A_{22}&B_{11}&B_{12}\\ \hline
+ \max(0,-w)&\le a+b+m&\le b+m&\le m&\le b&\le a+n&\le n .
+\end{array}
+\]
+For example the first four use the lower bound on $r-t$
+and the last two use that on $r+t$. The difference between
+$H$ and this total upper bound is
+$2t+|a-b|+3(c-a)_+$. In fact the difference between $H$
+and the \emph{actual} total deficit is at least
+$\epsilon(t+a+b+c)$ up to a constant for an absolute
+$\epsilon>0$. To see this, increase $r$ by a bounded amount
+to remove all bounded errors, which costs only a bounded
+error in the total deficit. Minimize $r$ subject to the
+displayed conditions and $r\ge0$. On $t+a+b+c=1$ the result
+is continuous. Equality in the preceding nonnegative bound
+forces $t=0$, $a=b>0$, $c\le a$. Here $r\ge(a+c)/2$,
+so the actual deficit at $A_{22}$ is zero and its bound
+$b$ was strictly positive. Compactness and homogeneity
+give the assertion.
+
+One can also take $\epsilon=2/7$. For a direct check put
+$r=1$ after removing the bounded errors, the case $r=0$
+being trivial. The vertices in $(t,a,b,c)$ have the following
+description. Since $0\le t\le1$ and
+$|a-c|\le 2(1-t)$, $a+c\le2(1+t)$, the lower polygon for
+$(a,c)$ has vertices $(0,0)$, $(2-2t,0)$, $(2,2t)$,
+$(2t,2)$ and $(0,2-2t)$. Also
+$0\le b\le1+t+(a-c)/2$. Both bounds are affine, and all
+listed vertices move affinely in $t$, so it suffices to
+test $t=0,1$ at the endpoints for $b$. There are nine
+distinct candidates. The deficits are convex, and substitution
+gives $H-\sum_w\max(0,-w)\ge 2(t+a+b+c)/7$ at all nine.
+The accompanying script does the calculation with integers.
+
+In the order-two case the same calculation applies with
+$z_1=z_2=-s$, $z_3=z_4=s$ and $s\ge0$. The three entries
+in each diagonal block are now the three coordinates of
+a trace-zero quaternion and the four off-diagonal entries
+are quaternion coordinates, with the same weights. The
+Haar exponent is $2t+8s$ since the root $2s$ has multiplicity
+four. The inequality $r-t\ge0$ up to constants follows from
+invertibility of $A$, since otherwise even the off-diagonal
+block and the top block of $A$ vanish. The inequality
+$r+t\ge2s$ follows from the impossibility of vanishing
+of both top blocks. These give all the required inequalities
+above. The exponential savings in the group variables prove
+the asserted uniform integrability of the cusp.
+
+\paragraph{Evaluation.}
+Use rational volume forms and the conventions of \cite[\S7]{Fields}. The invariant Jacobian is a nonzero
+constant over $K$, as in \cite[Proposition~18]{BS4}. To see
+this over the algebraic closure, first contract the volume by
+the fifteen Lie directions of $\SL_4$ and compare with the
+wedge of the five resolvent differentials. Their ratio has
+degree zero by homogeneity. Where $A$ is invertible one can
+thus rescale both matrices and use $\SL_4$ to take $A=I_4$.
+The nine directions moving $A$ within determinant one and
+its determinant differential then give a constant nonzero
+factor. The six remaining directions and the four nonleading
+differentials give the orthogonal Jacobian on $B$, constant
+by the Vandermonde cancellation. Composing with the binary
+quartic calculation gives the assertion, which descends
+since the volume forms are rational.
+The Tamagawa number is four by \cite{Tam}, since the simply
+connected cover has kernel $\mu_4$ via the central embedding
+above, with dual center constant of order four. The group
+dimension eighteen contributes $D_K^9$, leaving $D_K^{-1}$
+as for the curve count. The constant Jacobian cancels by the
+product formula.
+
+
+At each finite place not in $P$ impose both the coefficient
+conditions and four-Kummer condition. When it is included
+in the fixed cutoff the local orbit normalization gives mass
+$\|4\|_v^{-1}$ relative to the admitted coefficients.
+At a place in $P$ the prescribed label has mass
+$1/|M_4(K_v)|$. Outside the cutoff all the unrestricted upper
+factors and the sieved lower factors are $1+O(l^{-2})$ relative
+to the local coefficient factors. This follows from the
+density bound and the standard compact volumes, using the
+finite-field order of the split group, a central quotient of
+$\SL_2\times\SL_4$. The product tends to one as the cutoff
+increases. Exhausting the compact group domains and then
+the coefficient ranges gives \eqref{raw4}, since the product
+of the ordinary masses is one.
+
+To remove the good or $I_1$ restriction, include finitely many
+more places in $P$ with ordinary four-Kummer labels, summing
+over them. Their total factor is one. On curves omitted by
+this exhaustion the entire count is $O_P(k(E_*)^2)$, with
+constant depending only on the original $P$. Indeed
+$p\lambda$ and differences of lifts satisfy two-Kummer
+conditions for $E_*$ outside that fixed set. This tail tends
+to zero by \cite[Proposition~7]{Fields} applied after the
+fixed twist, which changes height by bounded factors and
+preserves primitive discriminant valuations outside $P$.
+This also covers changes of ideal charts by the twist.
+\end{proof}
+
+\section{Odd and even sums of pairings}\label{sec:jointCT}
+
+\begin{proof}[Proof of Theorem~\ref{CTall}]
+Work first with a fixed set $P$ as above for all the characters,
+good or $I_1$ reduction off $P$, and positive-measure local charts.
+The remaining coefficient and weighted tails in the theorem are
+negligible by \cite[Proposition~7]{Fields}, since the number of
+marked pairs is at most $k(E)^2$ for $k(E)=|\Sel_2(E/K)|$.
+Discard rational two-torsion using \cite[Lemma~2]{Fields} and its
+proof. Put
+\[
+  U=\prod_{v\in P} U_v,\qquad H=|U|,\qquad
+  \pi:A_c\longrightarrow U
+\]
+for the localization map. Fix $t,u\in U$. By
+\cite[Theorem~8]{Fields} the limiting mean number of independent
+pairs with $\pi x=t,\pi y=u$ is $8/Q^2$. Write $n_t$ for the number
+of nonzero first classes with target $t$. Its limiting
+mean is $2/Q$.
+
+Test the coordinates in $J_0$ by the sign associated to
+$B_{J_0}=\sum_{j\in J_0}B_j$. Put $\eta=\sum_{j\in J_0}\chi_j$.
+For even $|J_0|$ the deterministic case $\eta=0$ was proved
+in \eqref{localrel}. Take a basis among the characters.
+Each other difference $B_i+B_0$ is a linear combination of
+the basis differences plus the prescribed local constant,
+by the same equation. The basis differences on these pairs
+are jointly fair by \cite[Lemma~10]{Fields}, the remaining
+intersection tests being local conditions. Thus every even
+sum with $\eta\ne0$ has zero limiting signed mean.
+
+Suppose henceforth that $|J_0|$ is odd. For each place set
+$D_v=U_v^\perp=\sum_i L_{i,v}$. The connecting image $P_v$
+for $E^\eta$ is contained in $D_v$. Indeed for $a\in M(K_v)$
+take the coboundary of a common four-torsion lift of $a$
+under each twisted action. The sum of the resulting $M$-valued
+cocycles for $j\in J_0$ is precisely the connecting cocycle
+for $\eta$, and each summand lies in its own $L_{j,v}$.
+
+\paragraph{Signed sums of local lifts.}
+Choose signs $\epsilon_j\in\{1,-1\}$ with
+$\sum_{j\in J_0}\epsilon_j=1$. At each $v\in P$ take four-Kummer
+cocycles $h_{jv}$ projecting to a common cocycle representing
+$t_v$. Put
+\[
+  h_v=\sum_{j\in J_0}\epsilon_j h_{jv},\qquad \lambda_v=[h_v].
+\]
+This is a cocycle for $E^\eta[4]$, since changing the action
+from $\chi_j$ to $\eta$ changes the differential by
+$(\chi_j+\eta)\cup t_v$. It projects to $t_v$.
+A change of first cocycle by $\dd a$ can be implemented by
+the twisted coboundaries of the same four-torsion lift of $a$.
+The sum then changes by that lift's coboundary for $\eta$.
+Changing the other choices gives the same coset modulo $iD_v$.
+
+The theta form $q_4$ vanishes on $iH^1(M)$ and
+$2q_4(\lambda)=q_2(p\lambda)$. For the first assertion restrict
+the degree-four theta group to $M$ and use the tensor square
+of the degree-two bundle, giving twice an obstruction of
+order dividing two. For the second, the pullback of
+$\mathcal O(2O)$ under multiplication by two is
+$\mathcal O(8O)$, with the lift of translation by a
+four-torsion point acting over the translation by its double.
+Compare with the tensor square of $\mathcal O(4O)$.
+The form $q_2$ is unchanged by quadratic twist \cite{KMR}
+and is zero on $L_v$. Thus $q_{4,v}(\lambda_v)$ has order
+dividing two. By the polar form and compatibility of Weil
+pairings one has
+\[
+  \inv_v q_{4,v}(\lambda_v+i\zeta_v)
+      =\inv_v q_{4,v}(\lambda_v)+\langle t_v,\zeta_v\rangle_v ,
+\]
+using $\F_2$ for the two-torsion invariants on both sides.
+In particular the obstruction is constant on each translate
+by $iD_v$.
+
+\paragraph{A global functional.}
+Fix nonzero $x\in A_c$ with $\pi x=t$. It has a global
+cohomology lift to the four-torsion on every $E_j$. Indeed
+it lifts everywhere locally, and $H^2(K,M)$ injects into the
+product of the local groups. For the latter, $M$ is the
+even-sum summand of the permutation module of its three
+nonzero points. Apply Shapiro and Brauer reciprocity to the
+permutation module. Choose global cocycle lifts $w_j$
+projecting exactly to a common cocycle $x$. At each place
+arrange the same projection for the $h_{jv}$. Outside $P$
+use unramified local lifts after an adjustment of $x$ by a
+local coboundary, reversing that adjustment on the lifts.
+This is possible because the four-Kummer group is the
+unramified subgroup at good and $I_1$ primes of odd residue
+characteristic. Indeed the component group is trivial there,
+and over the maximal unramified field divisibility by four
+follows from smooth reduction. The unramified cohomology
+group has the required order by the kernel-cokernel identity
+for Frobenius minus one on the inertia invariants.
+
+The sum $w=\sum_j\epsilon_j w_j$ is a global $M_4$-cocycle for
+$\eta$. Set $a_v=[h_v-w|_v]\in H^1(K_v,M)$, taking the
+difference on cochains. For $y\in A_c$,
+\begin{equation}\label{func}
+ B_{J_0}(x,y)=\sum_v \langle a_v,y_v\rangle_v .
+\end{equation}
+Indeed, for each $j$ the global lift $w_j$ has differential
+zero, so the Cassels--Tate formula \cite[Definition~3.2 and
+\S6.1]{MS} uses the difference of the local and global lifts
+with no global correction. Adding gives \eqref{func}, since
+signs have no effect on $M$. The sum is finite for each $y$.
+As $B_{J_0}(x,x)=0$, the theta identity and reciprocity for
+$q_4([w])$ give
+\begin{equation}\label{offset}
+           \sum_{v\in P}\inv_v q_{4,v}(\lambda_v)=0 .
+\end{equation}
+The obstructions off $P$ vanish because the summed local
+lifts there are unramified, hence four-Kummer on $E^\eta$.
+Equation \eqref{offset} holds on each positive-measure
+coefficient piece where its left side is fixed, because
+the limiting mean $2/Q$ supplies a nonzero first class there.
+Thus it is available before the four-covering count is made.
+
+\paragraph{Fourier inversion.}
+Represent $\ell\in U^*$ by $\zeta_v\in H^1(K_v,M)/D_v$ at
+$v\in P$ via the Tate pairing, using zero elsewhere.
+Let $N_{t,\ell}$ count lifts of all the $x$ being considered,
+with local offsets $\lambda_v+i\zeta_v+iD_v$ on $P$,
+four-Kummer elsewhere. A lift of $x$ exists with these
+conditions if and only if $B_{J_0}(x,-)=\ell\circ\pi$ on
+$A_c$. Indeed the offsets $a_v+\zeta_v\bmod D_v$ must be the
+image of a global class in $H^1(K,M)$. By Poitou--Tate
+duality the obstruction is the functional on $A_c$ given
+by \eqref{func} plus $\ell\circ\pi$. This uses the
+unramified conditions off $P$, where $D_v=U_v=L_v$.
+If nonempty the lift set has size $(Q/H)|A_c|$ by the
+dimension formula for dual local structures, comparing
+$U_v$ with $L_v$ and $U_v^\perp$ with $L_v$. The map
+$i$ on global cohomology is injective since $M(K)=0$.
+Character orthogonality therefore gives
+\[
+  \frac{H}{Q}N_{t,\ell}
+   =\sum_{\substack{x\in A_c,\ x\ne 0\\ \pi x=t}}
+     \ \sum_{y\in A_c} (-1)^{B_{J_0}(x,y)+\ell(\pi y)} .
+\]
+By \eqref{offset} the obstruction test is $\ell(t)=0$.
+As $\prod_{v\in P}|D_v|=Q^2/H$, Corollary~\ref{aff4}
+gives limiting mean $4/H$ for $N_{t,\ell}$ if this test
+passes, and zero otherwise. The right side consequently
+has limiting mean $(4/Q)\ind_{\ell(t)=0}$. Its dependent
+terms $y=0,x$ already contribute
+$(1+(-1)^{\ell(t)})n_t$, with exactly that limiting mean.
+Inverting in $\ell$ proves that the signed mean over
+independent pairs with any prescribed second target $u$
+is zero.
+
+These even and odd sign tests are all Fourier coefficients
+of the asserted uniform coset law. The local equations are
+consistent because every positive-measure admissible chart
+has a positive limiting independent-pair count. Exhaustion
+and the indicated weighted tails complete the proof.
+\end{proof}
+
+\section{A proof using only the lower count}\label{secondproof}
+
+Here is a separate way to pass from the lower sieve to the
+joint law. In particular it avoids the cusp estimate in
+Section~\ref{sec:affinefour} and uses no obstruction of order
+four. It uses the ordinary average seven in
+\cite[Theorem~5.1]{BSW}, which is available over the rationals
+from \cite{BS4}. We only need the upper bound in this input.
+
+Fix $P$ and charts as in the preceding proof. For an odd subset
+$J_0$ let $f_X(t,u)$ denote the signed mean over independent
+pairs with those targets and sign $(-1)^{B_{J_0}(x,y)}$.
+These numbers are bounded by the unsigned pair count.
+Pass to a subsequence on which all have limits $f(t,u)$.
+By symmetry of an alternating form over $\F_2$, $f$ is symmetric.
+Write
+\[
+  F(t,\ell)=\sum_{u\in U}(-1)^{\ell(u)} f(t,u).
+\]
+The lower count of Section~\ref{sec:affinefour}, together
+with the functional identity and subtraction of the dependent
+terms just proved, gives
+\[
+                  F(t,\ell)\ge0
+\]
+for every $t,\ell$. In fact it is zero when $\ell(t)=1$.
+Thus $f(t,0)\ge0$, with equality forcing the entire row to be
+zero by Fourier inversion.
+
+First consider the single original curve, so $U=\prod L_v$,
+$A_c=\Sel_2(E/K)$ and $B_{J_0}=B_0$. On a curve with no
+rational two-torsion the total signed count over independent
+pairs is
+\[
+ k(E)|\rad B_0|-1-3(k(E)-1)
+       =|\Sel_4(E/K)|-3k(E)+2 .
+\]
+This follows from the radical formula for the Cassels--Tate
+pairing and the Kummer sequences. The exceptional set is
+negligible, since the four-Selmer size is at most $k(E)^2$.
+Hence the unrestricted limiting upper signed mean is at most
+$7-9+2=0$. On every chart the lower limit is nonnegative,
+by summing $F(t,0)$ over $t$. This works on its complement
+as well. More explicitly one may enlarge $P$, exclude places
+of discriminant valuation at least two off the enlargement,
+and partition into compact charts, always using the
+\emph{total} signed count. The omitted absolute mean is bounded
+by the $k(E)^2$ tail of \cite[Proposition~7 and Theorem~8]{Fields}.
+This also permits working in individual ideal charts, which
+all have positive limiting weight. Thus the limit on the
+given coefficient chart is zero.
+
+It follows that $F(t,0)=0$ for all $t$. In particular
+$0=F(0,0)=\sum_t f(t,0)$ by symmetry. Every row must vanish.
+
+Return to the general odd subset and put
+$\eta=\sum_{j\in J_0}\chi_j$. At $t=u=0$ the pairs being
+counted are precisely the independent pairs for $E^\eta$
+with zero localizations on $P$. Indeed away from $P$ all
+the two-Kummer conditions agree. Moreover their sign is
+the single sign for $E^\eta$. In \eqref{func}, take the
+zero local classes on $P$ and the unramified local lifts
+off $P$. Their sum is four-Kummer on $E^\eta$, and $w$
+is a global lift on that curve. The single-curve result
+therefore gives $f(0,0)=0$. To see that it applies with
+the present ordering, twisting by $\eta$ is a bijection
+on isomorphism classes. In fixed balanced charts a twist
+multiplies the short coefficients by fixed scalars and
+changes the model ideal by one of finitely many factors.
+At the finitely many primes of the twist partition by
+the primitive rescaling required there. At infinity
+rebalance by one of finitely many units modulo torsion,
+partitioning along translates of the parallelepiped.
+The image height regions are bounded continuity regions
+inside a fixed enlargement of the height box. Thus the
+single-curve result with coefficient restrictions applies
+piece by piece. Null-boundary errors are controlled by
+the same $k^2$ majorant.
+
+Since $f(0,0)=0$, positivity of the row transforms forces
+$f(0,u)=0$ for every $u$. Symmetry now gives $f(t,0)=0$
+and a second application gives $f=0$. Every convergent
+subsequence has this limit, which proves the odd case.
+The even case is unchanged.
+
+\section{A radical statistic}
+For any nonempty subset $J_0$ with $|J_0|$ odd or
+$\sum_{j\in J_0}\chi_j\ne0$, one has
+\[
+    \lim_{X\to\infty}\E\big(|A_c|\cdot
+                 |\rad(B_{J_0}|_{A_c})|\big)
+       =1+6\,\E_{\rm loc}\prod_v h_v .
+\]
+Indeed the left side counts all pairs with sign
+$(-1)^{B_{J_0}(x,y)}$. By Theorem~\ref{CTall} only the
+$1+3(|A_c|-1)$ dependent pairs contribute in the limit.
+Apply the single-class law of \cite[Theorem~8]{Fields}.
+For even relations with sum zero, one must instead include
+the deterministic sign in \eqref{localrel} in the independent
+pair integral. For instance a list consisting of the four
+characters $0,\alpha,\beta,\alpha+\beta$ for independent
+$\alpha,\beta$ has eight possible sign patterns at fixed
+local data, each of conditional mass $1/8$.
+
+\begin{thebibliography}{99}
+\bibitem{Fields} W.~Nilsson, Two-Selmer groups over number fields
+and their growth in quadratic extensions,
+\href{https://github.com/WillyNilsson/ResearchReplay/tree/75eda2ab64249d6d24e53a4032524c280782bf95/research-notes/historical-problems/selmer-number-fields}{research draft, December 2026}.
+\bibitem{BS4} M.~Bhargava and A.~Shankar,
+The average number of elements in the 4-Selmer groups of
+elliptic curves is 7, \href{https://arxiv.org/abs/1312.7333}{arXiv:1312.7333}.
+\bibitem{Springer} T.~A. Springer, Reduction theory over global
+fields, Proc. Indian Acad. Sci. Math. Sci. \textbf{104} (1994),
+207--216.
+\bibitem{BSW} M.~Bhargava, A.~Shankar and X.~Wang,
+Geometry-of-numbers methods over global fields II:
+Coregular representations, \href{https://arxiv.org/abs/2604.16978v1}{arXiv:2604.16978v1}.
+\bibitem{CFS} J. E. Cremona, T. A. Fisher and M. Stoll,
+Minimisation and reduction of 2-, 3- and 4-coverings of elliptic curves,
+Algebra \& Number Theory 4 (2010), 763--820.
+\bibitem{KMR} Z. Klagsbrun, B. Mazur and K. Rubin,
+Disparity in Selmer ranks of quadratic twists of elliptic curves,
+Ann. of Math. 178 (2013), 287--320.
+\bibitem{MS} A.~Morgan and A.~Smith, The Cassels--Tate
+pairing for finite Galois modules, \href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530}.
+\bibitem{Tam} R.~E. Kottwitz, Tamagawa numbers,
+Ann. of Math. \textbf{127} (1988), 629--646.
+\end{thebibliography}
+\end{document}
