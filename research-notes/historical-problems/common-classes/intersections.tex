@@ -1,0 +1,2409 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+\pagestyle{plain}
+\hypersetup{pdftitle={Common two-Selmer classes in a quadratic twist family}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pr}{\mathbf P}
+\newcommand{\ep}{\mathbf E}
+\newcommand{\op}{O_{\pr}}
+\newcommand{\mspaceH}{\mathrm H}
+\begin{document}
+\drafttitle{ARITHMETIC STATISTICS \quad / \quad QUADRATIC TWISTS}
+{Common two-Selmer classes in a quadratic twist family}
+{For $y^2=x^3+4x^2+x$, the twists by $d$ and $5d$ share a nonzero
+two-Selmer class for almost every squarefree $d$. This contradicts
+a prediction of Paterson. An elementary dimension bound suffices.
+We classify the density of trivial intersection over every number
+field under his disjointness condition. It takes the values
+$0$, $1/2$ and $1$. We compute the fluctuations, the correction to
+the local norm formula after quadratic extension, and the Galois action.
+In the example, almost surely in the limit the common space grows
+while the common images from four-Selmer vanish. For unbalanced
+isogenies we also obtain joint laws through all powers of two for
+suitable fixed translates by adapting Smith's method.}
+
+\section{Statement}
+Let $E/\Q$ be an elliptic curve, $M=E[2]$, and $D\ne1$ a squarefree
+integer with $\Q(\sqrt D)\not\subseteq\Q(M)$.
+Use the canonical identifications of the $2$-torsion of the quadratic
+twists $E_d$ with $M$ and put
+\[
+  I_d=\Sel_2(E_d/\Q)\cap\Sel_2(E_{dD}/\Q)
+                        \ \subseteq\ \mspaceH^1(\Q,M).
+\]
+Choose $d$ uniformly among squarefree integers with $0<|d|\le X$,
+and write $m=\log\log X$. Dimensions are over $\F_2$.
+Paterson \cite[Heuristic 7.5(1), Remark 7.6 and \S7.4.1]{P}
+predicts $\pr(I_d=0)\to1$ here, explicitly listing the case without
+full rational $2$-torsion as open. We refer to the numbering in his
+arXiv version. The requisite independence of local images follows
+from the divergence of the mean local index in Morgan--Paterson
+\cite[Proposition 5.8]{MP}. In fact, a positive density of primes
+split on $M$ and are inert in $\Q(\sqrt D)$, and each such good odd
+prime dividing $d$ outside $D$ gives disjoint local images.
+
+\begin{thm}\label{main}
+If $E(\Q)[2]$ is trivial or has order four then $\pr(I_d=0)\to1$.
+If it has order two write
+\[
+ E:\ y^2=x^3+a x^2+b x,\qquad
+ u=[a^2-4b],\quad v=[b],\quad \alpha=[D]\quad
+   \text{in }\Q^\times/\Q^{\times2}.
+\]
+Thus $u\ne1$ and $\alpha\notin\langle u\rangle$.
+For a standard normal random variable $Z$ the limits are
+\[
+\begin{array}{c|c|c}
+\text{condition}&\lim\pr(I_d=0)&\text{convergence in law}\\\hline
+ v=1 &0&
+ (\dim I_d-m/4)/\sqrt{3m/4}\Longrightarrow Z\\
+ v\notin\langle u\rangle,\ \alpha\in\{v,uv\}
+       &1/2& \dim I_d/\sqrt{m/2}\Longrightarrow \max(Z,0)\\
+ \text{otherwise}&1&\dim I_d\Longrightarrow 0
+\end{array}
+\]
+The assertions still hold after imposing fixed local squareclasses
+on $d$ at finitely many places, with positive probability.
+\end{thm}
+
+The order-four case is Morgan--Paterson
+\cite[Theorem 6.1 and Remark 6.3]{MP}.
+For order two, the discriminant classes of the two $2$-division
+fields are $u,v$, respectively, since the isogenous curve has
+coefficients $-2a,a^2-4b$. In particular $v=1$ means that the
+rational point of order two lifts to a Galois-stable cyclic subgroup
+of order four. A simple example is
+\[
+         y^2=x^3+4x^2+x,\qquad D=5.
+\]
+We give the elementary lower bound explaining this counterexample
+before using any estimates for varying Galois extensions.
+The same limits apply to Paterson's ordering by ordinary naive
+height within a fixed twist family. Indeed the height is a positive
+constant times $|d|^6$ on each of finitely many local cases, by
+scaling the short Weierstrass equation and removing common fourth
+and sixth powers. The curves in the squarefree list are distinct
+up to $\Q$-isomorphism except at $j=1728$, when one takes
+$d>0$ only since the two signs give the same curve and
+change both residual identifications by the same automorphism.
+
+\section{Local restrictions and the elementary lower bound}
+Here $E(\Q)[2]=T=\langle P\rangle$, with $P=(0,0)$. Write
+$T'=M/T$ and denote by $\iota$ and $\pi$ the maps in degree-one
+cohomology induced by $T\hookrightarrow M\twoheadrightarrow T'$.
+Both outer modules are trivial of order two, so we use squareclass
+notation for both. Globally and locally
+\[
+      \ker\iota=\langle u\rangle,\qquad
+      \pi\delta_d(P)=v,
+\]
+where $\delta_d$ is the Kummer map for $E_d$.
+The first equality is the connecting map from $T'$.
+For the second, the two halves of $P$ modulo $T$ are distinguished
+by the $x$-coordinates $\pm\sqrt b$ on $E$ by the duplication
+formula. Twisting has trivial action on the two cosets, since
+negation of a half differs by $P$.
+
+Fix a finite set $F$ of places containing infinity, $2$, all bad
+primes, all divisors of $D$ and primes needed to make $a,b$ integral
+with $b(a^2-4b)$ a unit off $F$.
+At $p\notin F$ with $p\nmid d$, both Kummer images are unramified.
+At $p\notin F$ with $p\mid d$, the Kummer image $L_d$ is generated
+by the Kummer classes of the locally rational $2$-torsion.
+In fact the ramified twist acts by $-1$ on $4$-torsion on a
+suitable inertia element. Thus restriction to that element sends
+the class of every rational $2$-torsion point to the point itself.
+This accounts for the whole dimension, by the local index of $[2]$
+at an odd prime. Replacing $d$ by $dD$ adds to the class of a point
+$Q$ the unramified cocycle $\chi_D Q$, for the additive quadratic
+character $\chi_D$. Consequently when $u$ splits and $\alpha$ is
+nonsplit the intersection is zero. When $u$ is nonsplit, $L_d=L_{dD}$
+since $\chi_D P$ is then a coboundary.
+
+Use signs for local quadratic residue symbols at the primes in
+$d$ outside $F$. Put $B=B_+\sqcup B_-$ according to the sign of
+$\alpha$. Write $U$ for the unramified line, $*$ for the full local
+space, and $\ell,\ell'$ for ramified lines. With $L=L_d\cap L_{dD}$
+we obtain
+\[
+\begin{array}{c|ccc|cc}
+     &u&v&\alpha&\iota^{-1}L&\pi L\\\hline
+ A   &-&+&\pm& * &0\\
+ C   &-&-&\pm& U &U\\
+ B_+ &+&-&+&0&*\\
+ B_- &+&-&-&0&0\\
+ R   &+&+&-&0&0\\
+ J   &+&+&+&\ell&\ell'
+\end{array}                                                     \tag{L}
+\]
+For example, when $u$ splits, only the class of $P$ can have
+nonzero inertia in $T$, and its projection is $v$. The class of
+either other nonzero point projects to a ramified class. These
+observations also show that at $J$ both lines are generated by $d$
+times unit squareclasses determined by the Frobenius class on
+$E[4]$. For $\ell$ take the untwisted cocycle of a half of $P$,
+which takes values in $T$ here. For $\ell'$ project the untwisted
+cocycle of a half of a point outside $T$. Changing that point by
+$P$ adds the zero projection. The untwisted cocycles at these
+primes are unramified, and the indicated bits are invariant under
+conjugation since $P$ is globally rational.
+
+Let $n_A,n_B,\ldots$ count the primes of each kind. Impose local
+zero at $F$ on squareclasses supported on the primes of $d$ off
+$F$, and impose column $\iota^{-1}L$ of (L). At $A$ this costs
+nothing, at $C,J$ at most one equation each and at $B,R$ at most
+two each. The global kernel costs one further dimension. Thus
+\begin{equation}\label{lower}
+               \dim I_d\ \ge\ n_A-n_B-n_R-O_E(1)-O_D(1).
+\end{equation}
+For $v=1$, the densities of $A,B,R$ are $1/2,0,1/4$. Already
+\eqref{lower} and the law of large numbers for prime divisors in
+fixed progressions give $\dim I_d\ge(1/4-o(1))m$ in probability.
+
+
+\paragraph{An explicit class.}
+For the displayed curve we can take $F=\{\infty,2,3,5\}$, since
+the discriminant is $192$. Here $u=[3]$ and $v=1$. Take positive
+products of primes from $A\cup J$. They are already units at $2,3,5$.
+Being square there costs at most $2+1+1$ equations. At each $R$
+we have a unit, so (L) costs at most one equation. Each $J$
+also costs at most one. Since the products are supported away
+from $3$, $\iota$ is injective on their span. Thus for \emph{every}
+squarefree $d$,
+\[
+                 \dim I_d\ \ge\ n_A-n_R-4.
+\]
+For a small witness take $d=721=7\cdot103$. Both primes are in
+$A$ and $721\equiv1\bmod 120$. Consequently the cocycle
+$\sigma\mapsto\chi_{721}(\sigma)P$ gives a nonzero class in both
+Selmer groups for $721$ and $3605$. Here the characters take
+values in $\F_2$. A single pair illustrates the construction.
+The divergence of the bound in probability refutes the prediction.
+
+\paragraph{Related work.}
+Morgan and Paterson \cite{MP} establish the full rational
+two-torsion result over $\Q$ with stronger mean estimates.
+For a rational two-isogeny the difference of two prime counts
+already appears in the Tamagawa-ratio obstruction of Klagsbrun
+and Lemke Oliver \cite{KLO}. Kane and Klagsbrun \cite{KK}
+study the joint isogeny Selmer ranks for a single twist. The
+additional issue here is that two translates use the same primes.
+For this reason we need estimates on \emph{common} classes, even
+when both individual spaces have large dimension.
+
+\section{Prime sampling}
+We give the analytic input in detail since independence between
+the two twists is precisely what cannot be assumed.
+Our proof uses the method of coefficient orthogonality and
+amplification for monomial Artin characters, as in Lemke Oliver
+and Smith \cite{LOS}. We give the estimates for the particular
+short intervals and ramification sets needed here. Put
+$L=\log X$, $\gamma=1/400$ and $Y_0=\exp(L^\gamma)$.
+Call prime factors at least $Y_0$ large. Partition the large
+range into successive intervals $[P,(1+L^{-3})P)$, starting at
+$Y_0$ and ending with the first interval reaching $X$.
+In the following bounds a fixed constant may depend on $E,D,F$
+and the prescribed group-order bound.
+
+\begin{lem}\label{primes}
+Outside an event of probability $o(1)$ in $d$, every nontrivial
+irreducible complex monomial representation $\rho$ of the absolute
+Galois group of $\Q$, of bounded finite image order and unramified
+outside $F$ and primes dividing $d$, satisfies
+\[
+  \left|\sum_{p\in[P,(1+L^{-3})P)}\tr\rho(\Frob_p)\right|
+                                                 \le P L^{-100}
+\]
+on every listed interval, omitting ramified primes.
+\end{lem}
+\begin{proof}
+A monomial representation is induced from a character. We first
+bound the number of exceptions with kernel-field discriminant
+between $B$ and $2B$, where $L^{C_4}\le B\le X^{O(1)}$.
+Let $a_\rho(n)$ be the Artin coefficients and $W$ a smooth
+nonnegative weight equal to one on $[0,1]$ and zero beyond two.
+For distinct representations in this range,
+\[
+  \sum_n a_\rho(n)\overline{a_\sigma(n)} W(n/Y)
+                    \ll B^{C_0}Y^{3/4}.
+\]
+Indeed the Dirichlet series equals the Artin function of
+$\rho\otimes\bar\sigma$ times an Euler product absolutely convergent
+in $\Re s>1/2$ apart from finite ramified corrections. At unramified
+primes the linear coefficients match and all coefficients have
+polynomial bounds in the prime-power exponent. At ramified primes
+the corrections cost at most a fixed power of $B$ on $\Re s=3/4$.
+By the double coset formula the tensor product of the induced
+characters is a sum of inductions of one-dimensional characters.
+None is trivial on its inducing subgroup since the tensor product
+has no trivial constituent. The resulting Hecke functions are entire,
+of bounded degree and conductor polynomial in $B$ by the discriminant
+bound for composita and the conductor--discriminant formula in
+abelian subextensions. Indeed each inducing character factors
+through a subgroup of the finite image, since the kernel of an
+induction lies in the inducing subgroup and acts trivially on its
+character. Mellin inversion and the usual Hecke convexity bound
+give the estimate. The diagonal is $O(Y(\log(2Y))^{C_1})$ by
+$|a_\rho(n)|\le d_h(n)$ for dimension $h$ and $d_h^2\le d_{h^2}$
+for the divisor functions.
+
+Fix an interval. Put $k=\max(1,\lceil C_2\log(2B)/\log P\rceil)$
+with $C_2$ large, and $Y=((1+L^{-3})P)^k$.
+For any exception the absolute sum of $a_\rho(n)$ on squarefree
+products of $k$ primes in the interval is at least
+$(P L^{-100}/2)^k/(2k!)$. Allowing the ramified coefficients in
+the prime sum costs $O(\log(2B))$. For the resulting sum $S$,
+the sum over ordered distinct primes differs from $S^k$ by
+$o(|S|^k)$ via inclusion--exclusion on set partitions. A partition
+with $a$ indices in nonsingleton blocks contributes, relative to
+$|S|^k$, at most $(C_3 L^{100}/\sqrt P)^a$ before the combinatorial
+factor. The sum of the absolute combinatorial factors for that
+$a$ is at most $k^{2a}$ by counting permutations by cycles.
+Since $k=O(L)$ this suffices.
+
+The product indicator has squared norm at most
+$(2P)^k/k!$. For vectors $a_\rho(n)W(n/Y)^{1/2}$ indexed
+by the $N$ exceptions on the interval, the Gram matrix bound yields
+\[
+ N\frac{(P L^{-100}/2)^{2k}}{4(k!)^2}
+ \ll \frac{(2P)^k}{k!}\left(Y(\log(2Y))^{C_1}
+                                  + N B^{C_0}Y^{3/4}\right).
+\]
+Since $k!(16L^{200})^k=Y^{o(1)}$, the second term is absorbed
+for $C_2$ large. Taking logarithms and summing over $O(L^4)$
+intervals gives a bound $\exp(O(\log L)+o(\log B))$ for
+the total number. In particular it is $O(B^\eta)$ for any fixed
+$\eta>0$ upon choosing $C_4$ large enough.
+
+Below $L^{C_4}$ there are no exceptions for large $X$.
+Use unconditional effective Chebotarev \cite{LO} on the kernel
+field $H$. Its degree is bounded and its discriminant
+$d_H\le L^{O(1)}$. At both endpoints the error apart from a
+possible exceptional real zero term is
+$O(P\exp(-c\sqrt{\log P}))$.
+A possible exceptional zero $\beta$ satisfies
+$1-\beta\gg_\delta d_H^{-\delta}$ for any fixed $\delta>0$.
+Indeed the residue at one is $\gg_\delta d_H^{-\delta/2}$
+by Brauer--Siegel in bounded normal degree and the class number
+formula, and the derivative of $(s-1)\zeta_H(s)$ in a sufficiently
+small fixed neighborhood of one is $O_\delta(d_H^{\delta/2})$
+by convexity and Cauchy's estimate. Choose $\delta$ small
+compared with $\gamma/C_4$.
+
+Finally bounded degree implies $d_H\ll_F r^{C_5}$ by the local
+different bound, where $r$ is the product of the ramified primes
+outside $F$. Thus an exception in the statement has
+$d_H\ll_F X^{C_5}$, and for each given representation with
+$d_H\asymp B$ the event $r\mid d$ has probability
+$O_F(B^{-1/C_5})$. Take $\eta<1/(2C_5)$ and sum over dyadic $B$.
+\end{proof}
+
+We describe how we use this bound, always working before imposing
+any optional local conditions. Except with probability $o(1)$
+there are at most $2m$ factors of $d$, all large factors lie in
+distinct intervals, and each occupied list of intervals together
+with the sign and exact small factors is wholly inside the product
+cutoff $X$. Indeed the collision probability is
+\[
+  \ll\sum_{\text{intervals }I}
+            \left(\sum_{p\in I}\frac1p\right)^2\ll L^{-2}
+\]
+by the trivial interval length bound. Lists meeting the cutoff
+from below contribute a relative shell $O(mL^{-3})$.
+On a retained list the large primes are independent uniform primes
+in their intervals, also after prescribing a fixed Frobenius
+type at each large position in a fixed Galois extension. Each
+nonempty type has $\gg P L^{-4}$ primes by fixed-field Chebotarev.
+When exposing those positions in any order depending on their
+fixed types, we may stop before the next exposure if any exceptional
+representation of Lemma~\ref{primes} is already supported on $F$
+and the primes thus far revealed, including all small factors.
+This costs $o(1)$ in total, independently of the number of tests.
+One never conditions the next exposure on a good future.
+
+For a fixed Frobenius set of density $\delta$, the counts among
+all factors and the large factors are respectively
+$(\delta+o(1))m$ and $((1-\gamma)\delta+o(1))m$ in probability.
+We also use the normal law for sums over prime factors with
+bounded fixed Frobenius weights $w(p)$, of mean
+$m\,\overline w$ and variance $m\,\overline{w^2}$ to leading
+order, when the latter coefficient is positive. Bars denote
+Chebotarev averages. To recall the argument, for the $h$-th moment
+truncate at $X^{1/(10h)}$. The omitted factors contribute $O_h(1)$.
+For each squarefree product $q$ of at most $h$ retained primes the
+probability of $q\mid d$ equals
+$\prod_{p\mid q}(p+1)^{-1}+O_h(X^{-1/2})$ by the squarefree sieve.
+The same holds outside fixed local conditions after conditioning
+at the finitely many specified places, by the sieve in the fixed
+progressions. Summing the errors in a centered moment costs $o(1)$.
+For the resulting independent indicators the means and variances
+follow by fixed-field Chebotarev and partial summation, and in
+every centered moment the leading terms are pairings of indices.
+This proves the claims, including the large-factor counts by
+the second moment with the lower cutoff $Y_0$. Thus events of
+probability $1-o(1)$ transfer to fixed positive-probability local
+restrictions, as do the indicated normal laws.
+
+
+\section{One rational point of order two}
+Label \emph{all} factors $p_i$ of $d$ outside $F$ by Frobenius
+in a fixed extension containing $\Q(E[4])$, $\Q(i,\sqrt D)$ and
+the square roots of all squareclasses supported on $F$. This
+compositum has $2$-power degree since $\Q(M)$ has degree two.
+Write $\lambda_{ij}$ for the additive Legendre symbol of $p_j$
+at $p_i$ for distinct indices. The following replacement has
+$o(1)$ error in total variation, averaged over the lists.
+Keep the small primes and their mutual symbols unchanged.
+For every unordered pair involving at least one large prime,
+sample one direction independently and uniformly in $\F_2$,
+and use quadratic reciprocity for the other direction.
+
+Indeed, reveal large primes successively. Every nontrivial product
+of the quadratic characters from previous primes outside $F$ is
+independent of the fixed field, since it is ramified at one of
+these primes. Its product with any irreducible character of the
+fixed field is a nontrivial irreducible monomial character of
+bounded image order. Here we use the elementary fact that irreducible
+characters of finite $2$-groups are monomial. By expanding the fixed
+type indicator in characters and using Lemma~\ref{primes} before a
+stop, the conditional bias of every nontrivial parity of the new
+symbols is $O(L^{-96})$. Fourier inversion gives total error
+$O(m 2^{2m}L^{-96})+o(1)$ by successive couplings, including
+the probability of a stop on the actual path.
+
+We bound the dimension of the space of global squareclasses $t$
+satisfying the first column of local restrictions in (L), ignoring
+restrictions at $F$ and requiring that $t$ be unramified off
+$F$ and $d$. Such restrictions are necessary for $\iota(t)\in I_d$,
+because $u$ is unramified off $F$. Write
+\[
+                   t=t_0\prod_i p_i^{x_i},\qquad x_i\in\F_2,
+\]
+with $t_0$ one of finitely many squareclasses supported on $F$.
+The support of $x$ is contained in $A\cup J$. Rows are imposed
+at $B\cup R\cup J$. At every row $i$ the equation has the form
+\begin{equation}\label{row}
+                \sum_{j\ne i}\lambda_{ij}(x_j+x_i)=b_i+c_i x_i
+\end{equation}
+for bits determined by $t_0$, the fixed part of $d$ and the labels.
+Indeed at $B,R$ the local class must be zero and $x_i=0$. At $J$
+one divides by the generator of the ramified line to the power
+$x_i$ and tests the residual unit. This gives \eqref{row}
+by the description following (L).
+
+Here is the rank estimate for fixed $x$. Suppose some large
+position has $x_i=1$. There is also a large row with $x_i=0$,
+since the mandatory zero rows $B\cup R$ have density at least
+$1/4$. In the graph joining positions of unequal bits whenever one
+is large, both chosen vertices are joined and every other vertex
+is adjacent to at least one of the chosen two. It is connected.
+The matrix of the random pair bits in \eqref{row} is its
+incidence matrix restricted to the rows in question, since
+reciprocity adds only constants. Its rank is at least the number
+of rows minus one. For nonempty support entirely on small primes
+each large row instead has an independent bit joining it to a
+fixed nonzero small position. This suffices, since there are at
+most $2\gamma m$ small primes and at least $m/5$ large mandatory
+zero rows with probability tending to one.
+Consequently in the independent model, on such typical lists,
+the conditional expected number of admissible $t$ with nonempty
+support in $x$ is at most
+\begin{equation}\label{estimate}
+         O_{E,D}(2^{n_A-n_B-n_R})+o(1).
+\end{equation}
+All probability conclusions from this model have only $o(1)$
+additional error in the original model. An expectation need not
+transfer through total variation. With $x=0$ only $t_0=1,u$
+are possible with probability tending to one. Indeed every prime of $d$
+splitting on $u$ tests that $t_0$ split there, and for each other
+$t_0$ a positive density violates this test. Both possibilities
+lie in $\ker\iota$.
+
+Now bound $\pi I_d$ by applying the same argument to the second
+column of (L). The support positions are $B_+\cup J$, the rows
+are $A\cup R\cup B_-\cup J$, with the line $\ell'$ at $J$.
+The mandatory zero rows still have density at least $1/4$.
+The exponent in \eqref{estimate} becomes
+\[
+                   n_{B_+}-n_A-n_R-n_{B_-}.
+\]
+It is negative by a fixed multiple of $m$ with probability tending
+to one, as seen by counting signs of the independent quadratic
+characters amongst $u,v,\alpha$. Thus with probability tending
+to one only $x=0$ occurs. All primes splitting on $v$ test that
+$t_0$ split, leaving only $1,v$. If $u,v$ are independent the
+set $B_-$ has positive density, which excludes $v$ as well.
+
+When $v=u$ we must exclude $\pi I_d\ni v$. In that case subtract
+$\delta_d(P)$ from a putative class to obtain $\iota(t)$ by
+exactness. Outside $F$ and $d$ the squareclass $t$ is unramified.
+The only types are $C,R,J$. At $C$ it is unramified since
+$\delta_d(P)\in L$. At $J$ it must lie in the same line $\ell$
+as before. At $R$ it must coincide with the unique preimage of
+$\delta_d(P)$, which generates the same kind of ramified line
+for $E_d$, so $x_i=1$ there is mandatory. The rows are $R\cup J$
+and still have form \eqref{row}. A large position of $C$ has
+bit zero and a large position of $R$ has bit one with probability
+tending to one. The connected graph bound now gives
+$O_{E,D}(2^{n_J}2^{-n_R-n_J})=o(1)$ after summing over the
+possible assignments. Thus in all cases $\pi I_d=0$ with
+probability tending to one.
+
+Combining \eqref{lower}, \eqref{estimate}, exactness and Markov's
+inequality gives
+\[
+       \dim I_d=\max(n_A-n_B-n_R,0)+\op(1),
+\]
+where the error is bounded in probability. Moreover the probability
+of a nonzero intersection together with $n_A-n_B-n_R\le -w(X)$
+tends to zero for every $w(X)\to\infty$.
+For $v=1$ the mean and mean square of the weight
+$1_A-1_B-1_R$ are $1/4$ and $3/4$. For $v=u$ its mean is $-1/4$.
+For $u,v$ independent the densities of $A$ and $B$ are both $1/4$.
+Then $R$ has density $1/8$ unless $\alpha=v,uv$, in which cases
+it is empty and the weight has mean zero and mean square $1/2$.
+Use $w(X)=m^{1/4}$, the normal laws and \eqref{lower} to get both
+the limiting fluctuations and the asserted exact zero probabilities.
+
+
+\section{Irreducible two-torsion}
+Suppose $G=\operatorname{Gal}(\Q(M)/\Q)$ is $C_3$ or $S_3$.
+We prove the zero probability assertion directly, without using
+a distribution theorem for one Selmer group. The point of the
+argument is to postpone all primes where the two local conditions
+are transverse, even though the other local conditions can depend
+on the postponed primes. The use of successive local changes is
+related to the Markov method of Klagsbrun--Mazur--Rubin \cite{KMR}
+and to Smith's twist-distribution theorems \cite{Smith}.
+
+Prescribe fixed types in $G\times\operatorname{Gal}(\Q(\sqrt D)/\Q)$
+at all large prime positions. At any good odd prime $p$ outside $D$
+let $h=\dim M^{\Frob_p}$, so $h=0,1,2$ according to whether the
+Frobenius on $M$ has order $3,2,1$. At an occupied position the
+ramified twist condition has dimension $h$ and is transverse
+to the unramified condition, by the inertia computation above,
+which did not require a global rational point of order two.
+For $h=1$ it is independent of the unit part of the twist,
+since the unramified cocycle supported on the fixed line is a
+coboundary. For $h=2$ there are two choices of ramified condition
+and they are transverse to each other. Call the large $h=2$
+positions with $\chi_D(\Frob_p)\ne0$ strict, and the others
+with $h=2$ ordinary. Their numbers $s$ and $t$ satisfy
+\begin{equation}\label{freq}
+             s,t=\left(\frac{1-\gamma}{2|G|}+o(1)\right)m
+\end{equation}
+in probability. At every strict position a class in $I_d$ has
+zero localization.
+
+We need an observation about a fresh large prime of a prescribed
+type with $h>0$. If $x\ne0$ in $\mspaceH^1(\Q,M)$ is unramified off
+$F$ and previously exposed positions, its unramified localization
+at that prime vanishes with probability
+\begin{equation}\label{unram}
+                             2^{-h}+O(L^{-96})
+\end{equation}
+before the stopping rule of Lemma~\ref{primes}. Indeed
+$\mspaceH^1(G,M)=0$ by the normal subgroup $C_3$, which has
+odd order and no fixed vector. The restriction of $x$ to the
+absolute Galois group of $\Q(M)$ has nonzero image stable under
+$G$ and hence full image. The associated affine representation
+has group $M\rtimes G=A_4$ or $S_4$ in its action on the four
+points of the torsor. This extension is independent of
+$\Q(\sqrt D)$ since any quadratic quotient factors through $G$.
+For a fixed linear part the translation vector is uniform in
+Chebotarev measure and its class modulo $(\Frob_p-1)M$ vanishes
+with probability $2^{-h}$. This test is invariant under conjugacy.
+All irreducible characters of $A_4,S_4$ are monomial. The degree-three characters come from a nontrivial character
+of the normal four-group extended to its stabilizer, and the
+degree-two character of $S_4$ comes from $S_3$. Thus the indicator
+can be expanded in characters covered by Lemma~\ref{primes},
+also after adjoining $\sqrt D$. This proves \eqref{unram}.
+
+Start with the unramified conditions off $F$ and allow the
+actual $E_d$ conditions at $F$ and at all small factors. We
+branch over all possibilities for these choices. There are
+$O_{E,D}(2^{2\gamma m})$ branches on typical lists, since
+there are at most $2\gamma m$ small factors. The dimension of
+each initial group is $O_{E,D}(1)+4\gamma m$ since relaxing a local
+condition at a small factor costs at most two dimensions, and
+the groups with ramification only in $F$ are finite.
+Expose the non-strict large positions next, branching over
+both choices for every ordinary position. For a fixed branch
+the local rule at a position is chosen in advance as a function
+of its prime, using the twists by $p$ and by $p$ times a
+nonsquare unit. Thus there are no conditions on the distribution
+of that prime beyond its fixed type. Replace the unramified
+condition by the chosen one. Absent future changes the evolving
+groups are well-defined Selmer structures, even for inconsistent
+lists of local twist characters. Each local Kummer condition is
+self-annihilating under the local Tate pairing on $M$.
+
+Suppose the current dimension is $j$ and $h>0$. If localization
+onto the unramified space has full rank $h$, the dimension drops
+by $h$. Indeed by global reciprocity any class in the new group
+is locally orthogonal to the old local image at this place,
+as it already pairs trivially with each old class everywhere
+else. It therefore has zero localization, by transversality.
+Otherwise the dimension can increase by at most $h$. By
+\eqref{unram} the expected size of the localization kernel is
+$1+(2^j-1)(2^{-h}+O(L^{-96}))$. A rank deficiency raises the
+size from its minimum $2^{j-h}$ by at least $2^{j-h}$, so its
+conditional probability is $O(2^{-j}+L^{-96})$.
+
+With probability $1-o(1)$ no branch reaches dimension $m/25$.
+Indeed a fixed branch doing so must, after its last crossing
+of $m/50$ from below, have $\gg m$ deficient steps starting
+with $j\ge m/50$, whereas each has conditional probability
+$\exp(-\Omega(m))$ before stopping. Summing over subsets of
+at most $2m$ steps costs only $\exp(O(m))$, as does the total
+number of branches. The common probability of a stop was
+already $o(1)$.
+
+Finally expose the $s$ strict positions. Before them the total
+number of candidate nonzero classes is at most
+$O_{E,D}(2^{2\gamma m+t+m/25})$ on the retained histories.
+For each one, the chance of surviving all $s$ tests without
+a stop is at most $(1/4+O(L^{-96}))^s$. Their product is
+$o(1)$ by \eqref{freq} since
+$2\gamma+1/25<(1-\gamma)/12$. Every actual common class occurs
+on one of the tested branches. This completes the proof.
+
+\section{The same criterion over every fixed number field}
+\begin{thm}\label{overK}
+Replace $\Q$ by any fixed number field $K$, squareclasses by
+$K^\times/K^{\times2}$, $D$ by a fixed nonsquare with
+$K(\sqrt D)\not\subseteq K(E[2])$, and sample twists by
+\[
+           \mathrm N\!\!\prod_{\operatorname{ord}_{\mathfrak p}(d)
+                                    \ {\rm odd}}\mathfrak p\le X.
+\]
+Then all conclusions of Theorem~\ref{main} on zero probabilities
+and fluctuations hold verbatim. One may equivalently use the
+norm of the relative discriminant, and again impose any fixed
+local squareclasses of positive probability.
+\end{thm}
+
+\begin{proof}
+We detail the number field changes, including the split case
+where we have used \cite{MP} over $\Q$. Enlarge $F$ to include
+all infinite places, places over two, all prescribed places and
+enough primes that $\mathcal O_{K,F}$ is a principal ideal domain.
+Write $V_F=\prod_{v\in F}K_v^\times/K_v^{\times2}$ and let $U_F$
+be the finite group of $F$-unit squareclasses. To each ideal
+prime to $F$ associate the image of an $F$-generator in
+$V_F/\operatorname{im}U_F$. This homomorphism factors through
+a fixed ray class group since generators congruent to one
+sufficiently deeply at $F$ are locally square there. Fix a
+representative in $V_F$ for each image and, for each prime
+$\mathfrak p$ off $F$, choose a generator $\pi_{\mathfrak p}$
+of $\mathfrak p\mathcal O_{K,F}$ with exactly that local
+representative by adjusting by an $F$-unit. Thus these local
+classes are fixed by Frobenius in a fixed abelian extension
+of exponent two unramified outside $F$.
+
+Every twist has a unique expression as a squareclass
+$d_0\prod_{\mathfrak p\mid\mathfrak d}\pi_{\mathfrak p}$
+with $d_0\in U_F$ and $\mathfrak d$ squarefree prime to $F$.
+The number of choices of $d_0$ realizing any given local tuple
+at $F$ is either zero or $|\ker(U_F\to V_F)|$, and which case
+holds depends only on the indicated ray group label of
+$\mathfrak d$. On specifying the tuple, either height bound
+is $\mathrm N\mathfrak d\le cX$ for a fixed positive $c$.
+Hence it suffices to prove the probability-one estimates for
+a uniform such ideal before the ray restriction, simultaneously
+for all $d_0$, and the normal laws in each fixed ray class.
+
+The prime-divisor moment argument works with prime ideals and
+their norms. In a fixed ray class, the probability of divisibility
+by any squarefree product $\mathfrak q$ of at most $h$ primes
+off $F$ equals
+\[
+                 \prod_{\mathfrak p\mid\mathfrak q}
+                       (1+\mathrm N\mathfrak p)^{-1}
+                        +O_{K,F,h}(X^{-\kappa})
+\]
+for a fixed $\kappa>0$. Indeed use the usual ideal count in each
+ray class with error $O_{K,F}(Y^{1-1/[K:\Q]}+1)$ up to norm $Y$.
+After factoring out $\mathfrak q$, apply inclusion--exclusion
+for the remaining factors of $\mathfrak q$ and the squarefree
+sieve by ideal squares. The main terms are uniform in the ray
+class and the errors satisfy this bound for any
+$\kappa<\min(1/2,1/[K:\Q])$. Truncate the $h$-th moment at
+$X^{\kappa/(2h)}$. The product-shell and two-primes-in-one-interval
+arguments are unchanged, since at most $[K:\Q]$ prime ideals
+have any one norm.
+
+Lemma~\ref{primes} also holds over $K$, replacing the kernel
+discriminant by the absolute discriminant and $p$ by prime
+ideals of norm in the displayed interval. Use ideal-indexed
+Artin coefficients, smoothing at $\mathrm N\mathfrak a/Y$.
+The diagonal bound follows from the divisor functions on
+ideals or the Euler series $\zeta_K(s)^{h^2}$. The induction,
+product amplifier and discriminant estimates are identical.
+For the small-discriminant Chebotarev argument use the absolute
+normal closure of the kernel field over $K$, which has bounded
+degree and discriminant polynomial in the original one by the
+compositum bound. The same exceptional zero estimate applies.
+Divisibility by a specified ideal $\mathfrak r$ has probability
+$O_K(1/\mathrm N\mathfrak r)$ by the ideal count.
+Thus the irreducible case goes through without any further
+change, since all possible conditions at $F$ are already
+included in the branching argument.
+
+For the rational $2$-isogeny case replace $p_i$ in each
+squareclass product by $\pi_{\mathfrak p_i}$. Use as labels also
+the fixed local representatives above and the quadratic characters
+of $U_F$. The additive symbols $\lambda_{ij}$ now test
+$\pi_{\mathfrak p_j}$ modulo $\mathfrak p_i$. Reciprocity for
+the Hilbert symbol gives $\lambda_{ij}+\lambda_{ji}$ entirely
+from the labels at $F$. Every nonempty product of the quadratic
+characters belonging to previous $\pi_{\mathfrak p_j}$ is
+ramified at one of their primes, hence disjoint from the fixed
+label field. The independent edge replacement therefore holds
+unchanged. All local calculations in (L), the equations
+\eqref{row} and their ranks are identical. In testing a constant
+$t_0\in U_F$ by primes splitting on $u$ or $v$ one uses the
+same Chebotarev argument. The additive moment weights have the
+same averages because the relations among the three squareclasses
+are now taken over $K$.
+
+Finally suppose $M$ is split and fix a basis identifying it
+with $\F_2^2$. Both coordinates of a common class must be
+unramified off $F$ and $\mathfrak d$. Write its constant
+part as $t_0\in U_F^2$ and the valuation vectors as
+$x_i\in\F_2^2$. At positions nonsplit on $\alpha$ we must
+have $x_i=0$ and zero unramified part. At each other position
+the inertia value $x_i$ specifies the Kummer point and the
+unramified part is obtained by the untwisted four-division
+action plus the twisting character times $x_i$. Thus at
+\emph{every} position we have the vector equation
+\[
+            \sum_{j\ne i}\lambda_{ij}(x_i+x_j)=b_i+C_i x_i
+\]
+for a fixed vector and matrix determined by the labels, $d_0$
+and $t_0$. To see this explicitly, subtract the character of
+$d$ times $x_i$ from the local class. The result is unramified,
+and must be the value at Frobenius of the untwisted Kummer
+cocycle of $x_i$, also zero when $x_i=0$. The fixed label field
+is still a $2$-extension, so edge replacement applies.
+
+If $r=\dim\langle x_i\rangle>0$, project the equations to this
+span by any linear retraction and keep just the large rows.
+Let $N$ be their number. The rank on random edge bits is at
+least $r(N-4)$. In fact a left-kernel tuple of linear forms
+$y_i$ on the span, extended by zero on the small positions,
+satisfies
+\[
+                   (y_i+y_j)(x_i+x_j)=0
+\]
+whenever at least one endpoint is large. For large $i,i'$ with
+$x_i=x_{i'}$, subtract these equations to see that $y_i=y_{i'}$ since
+the vectors $x_i+x_j$ span. Here we used that zero occurs among the $x_j$.
+So there are at most four possibly different linear forms.
+Writing $n_+$ for the number of positions split on $\alpha$,
+there are only $O(2^{r n_+})$ possible assignments of rank $r$.
+Since $n_+=(1/2+o(1))m$ and $N=(1-\gamma+o(1))m$, the
+probability of a solution with $r>0$ is $o(1)$. When $r=0$,
+the constant part must vanish locally at every prime of
+$\mathfrak d$, which excludes every nonzero $t_0$ with
+probability tending to one. This completes the proof.
+\end{proof}
+
+
+\section{The distribution after quadratic base change}
+\label{sec:basechange}
+The failure of trivial intersection changes even the shape of the
+distribution over the quadratic field. For a fixed number field $K$
+keep the notation and hypotheses of Theorem~\ref{overK} and put
+$K'=K(\sqrt D)$,
+\[
+ \rho=\dim E(K)[2],\qquad h_d=\dim\Sel_2(E_d/K'),\qquad
+ b_d=\sum_{\mathfrak p}
+ \dim E_d(K_{\mathfrak p})/
+       \mathrm N E_d(K'\otimes_K K_{\mathfrak p}).
+\]
+Here and below local sums include infinite places. Write
+$w_d=\dim I_d$ with the intersection now taken over $K$.
+
+\begin{thm}\label{baseclt}
+If $\pr(w_d=0)\to1$, then $h_d=b_d-\rho$ with probability
+tending to one. In all other cases let $G_1,G_2$ be independent
+standard normal variables.
+\begin{enumerate}
+\item If $v=1$, then $(h_d-3m/4)/\sqrt{3m/4}\Longrightarrow G_1$.
+\item Suppose $u,v$ are independent and $\alpha\in\{v,uv\}$.
+Then
+\[
+ \frac{h_d-m/2}{\sqrt m}\Longrightarrow
+ \begin{cases}
+     \max(G_1,G_2),&
+       \alpha=v\ \text{or}\ [-1]\in\{u,uv\},\\
+     \big(G_2+\max(G_1,G_2)\big)/2,&
+       \alpha=uv,\quad [-1]\notin\{u,uv\}.
+ \end{cases}
+\]
+\end{enumerate}
+This holds also with the ordering and local variants of
+Theorem~\ref{overK}.
+\end{thm}
+
+For full rational $2$-torsion over $\Q$ the norm-index law
+is due to Morgan and Paterson \cite[Corollaries 6.4 and 6.6]{MP}.
+Their Proposition 5.8 establishes the Gaussian law of the
+local index in the disjoint case and their Corollary 5.11
+establishes divergence in probability of the dimension
+after quadratic extension. In the exceptional cases above
+we will give the discrete correction to the local index,
+including its law at bounded scales.
+
+\subsection{The correction in terms of two pairings}
+Write $C_d$ for the sum of the two $\F_2$-valued
+Cassels--Tate pairings restricted to $I_d$, and
+$r_d=\dim\operatorname{rad} C_d$. Then
+\begin{equation}\label{eq:kramer}
+                        h_d=b_d-\rho+w_d+r_d .
+\end{equation}
+Indeed this is the norm and pairing theorem of Kramer
+\cite[Theorem 1]{Kramer}, in the formulation of
+\cite[Lemmas 4.3--4.6 and Remark 4.9]{MP}.
+The Selmer structure on $M$ given by sums of the two local
+Kummer conditions has dimension $b_d+w_d$ by duality.
+Its restriction maps onto the kernel of corestriction
+on $\Sel_2(E_d/K')$, with kernel
+$\mspaceH^1(K'/K,M(K'))$ of dimension $\rho$ by
+disjointness. The image of corestriction is precisely
+$\operatorname{rad} C_d$.
+
+It remains to consider the two exceptional families of
+Theorem~\ref{baseclt}. Retain $F,U_F,V_F$ of
+Theorem~\ref{overK}, and use additive notation for
+local squareclasses where convenient. Write $[s,t]_{\mathfrak p}$
+for the additive Hilbert symbol and $[s,t]_F$ for the sum
+over $F$. For our one rational point of order two set
+\[
+ \mathcal T=\{s\in V_F:\ \iota(s_{\mathfrak p})
+       \in L_{d,\mathfrak p}\cap L_{dD,\mathfrak p}
+          \ (\mathfrak p\in F),\quad [v,s]_F=0\},
+ \qquad f=\dim U_F,\qquad z=n_A-n_B-n_R .
+\]
+In this expression $v=[b]$ is the fixed squareclass of
+the isogenous curve, not a place. All these statistics
+are determined by the fixed labels and the local tuple
+of $d$ at $F$.
+
+
+\begin{lem}\label{exactw}
+With probability tending to one
+\[
+          w_d=\max\{0,z+\dim\mathcal T-f-1+
+                                          \mathbf 1_{v\ne1}\}.
+\]
+On the positive branch the squareclasses $t$ with
+$\iota(t)\in I_d$ map onto $\mathcal T$ by localization.
+\end{lem}
+\begin{proof}
+We work on the event $\pi I_d=0$ already proved.
+The image of $U_F$ in $V_F$ is a Lagrangian for the sum
+of the Hilbert pairings. Indeed the kernel of localization
+on $U_F$ would give an everywhere unramified quadratic
+extension split at $F$, trivial by the vanishing of the
+$F$-ideal class group. Isotropy is reciprocity, and the
+dimension is half by the unit theorem and local squareclass
+sizes. Thus $V_F/U_F$ identifies with $U_F^*$. Under this
+identification the class of $\pi_{\mathfrak p}$ is evaluation
+of the quadratic characters from $U_F$ at $\mathfrak p$,
+by reciprocity.
+
+The allowed valuation positions $A\cup J$ split on $v$, and
+their labels span the annihilator of $v$ in $U_F^*$ with
+probability tending to one. To see the latter, if $v=1$
+the labels in $A$ alone include all functionals taking
+value one on $u$. If $u,v$ are independent and
+$\alpha=v$ or $uv$, all primes split on $v$ belong to
+$A\cup J$. Apply fixed-field Chebotarev to the square roots
+of the $F$-units. Thus local feasibility before the symbol
+rows is exactly $s\in\mathcal T$, and for each such $s$
+the valuation vector has $f-\mathbf 1_{v\ne1}$ independent
+affine constraints, after which the constant $t_0$ is
+uniquely determined. In equations \eqref{row} the terms
+depending on $t_0$ become affine functions of the valuation
+vector independent of the random edge bits, by extending
+the affine prescription of $t_0$ to all vectors.
+
+When $z\ge m^{1/4}$, all the rows in $B\cup R\cup J$
+have full rank together with these fixed constraints
+with probability tending to one. Indeed combine rows
+with a nonempty coefficient vector $y$, extended by zero
+on $A$. The random part of this combination, as a form
+in the valuation variables $x$ extended by zero on $B\cup R$,
+is the sum over unordered pairs with a large endpoint of
+the independent bit times
+\[
+                         (y_i+y_j)(x_i+x_j).
+\]
+If $y$ has a large nonzero position there is also a large
+zero in $A$. The resulting graph of unequal bits is
+connected, and its incidence matrix restricted to the
+columns in $A\cup J$ has full rank since $B\cup R$ is
+nonempty. Thus the probability of hitting the span of
+the fixed constraints is $O_F(2^{-n_A-n_J})$ for each
+combination. For $y$ supported only on small primes the
+large columns each receive an independent bit as before.
+Summing gives $O_F(2^{-z})+o(1)$. Counting variables and
+equations and removing the one-dimensional kernel
+$\langle u\rangle$ proves both assertions on this branch.
+For $z\le-m^{1/4}$ use \eqref{estimate}; the remaining
+range has vanishing probability by the normal laws.
+\end{proof}
+
+
+\subsection{A formula for the relative Cassels--Tate pairing}
+For a local squareclass $s$ with $\iota(s)$ in both
+Kummer images, represent it by the cocycle $\chi_s P$.
+Take local four-Kummer lifts on the two curves projecting
+to precisely this cocycle. Their difference $z_s$ as
+cochains on the common underlying four-torsion group
+takes values in $M$, and its differential is
+$\chi_D\cup(\chi_s P)$, so $\pi z_s$ is a character. Put
+\[
+                R_{\mathfrak p}(s,t)=[\pi z_s,t]_{\mathfrak p}.
+\]
+This is well defined and bilinear on admissible classes.
+A change of lift adds a two-Kummer cocycle on the relevant
+curve, by the preimage property for Kummer conditions
+under $M\to E_d[4]$, and hence pairs trivially with the
+class of $t$. Sums of lifts are lifts of sums.
+For global admissible squareclasses $s,t$ we have
+\begin{equation}\label{eq:relct}
+       C_d(\iota(s),\iota(t))=\sum_{\mathfrak p}R_{\mathfrak p}(s,t).
+\end{equation}
+Indeed use the cochain formula of Morgan--Smith
+\cite[Definition 3.2 and \S6.1]{MS}. Choose the same
+global four-torsion cochain lifting $\chi_sP$ on both
+twists. The differentials differ by
+$\chi_D\cup(\chi_s P)$, whose cup with $\chi_t P$
+vanishes as a cochain by $e(P,P)=0$ for the additive
+Weil pairing $e$. Thus the correcting cochain can be
+chosen identically in both formulas. The local difference
+is exactly the stated Hilbert symbol since $e(\cdot,P)=\pi$.
+
+Let $\eta_{\mathfrak p}$ be the additive residue symbol
+of $-1$ and write $x_{\mathfrak p}(s)$ for the valuation
+bit of $s$. Write $A_-$ and $A_+$ for the two parts of
+$A$ according as $\alpha$ is nonsplit or split.
+For $\mathfrak p\notin F$ all summands of \eqref{eq:relct}
+vanish except possibly at $A_-$, where
+\begin{equation}\label{eq:localCT}
+      R_{\mathfrak p}(s,t)=[s,t]_{\mathfrak p}
+           +(1+\eta_{\mathfrak p})x_{\mathfrak p}(s)x_{\mathfrak p}(t).
+\end{equation}
+Indeed outside the twist support use unramified Kummer
+lifts, and where $D$ is a square use identical lifts.
+At remaining places with $u$ split the admissible
+squareclass is locally zero. At $C$ it is unramified,
+hence comes from a coboundary on $M$. Lift the coboundary
+using the same half of a point of $M$ outside $T$ on both twists. The
+difference is unramified and its cup with an unramified
+character has zero invariant.
+
+We check the coefficient in \eqref{eq:localCT} explicitly.
+At $A_-$ choose a basis $Q,S$ of $E[4]$ with $2Q=P$,
+$2S=P'$ outside $T$, and $\langle Q\rangle$ stable,
+possible since $v$ splits. On the first twist a Frobenius
+lift $\varphi$ acts in this basis by
+\[
+             \begin{pmatrix}1+2a_0&1+2b_0\\0&1+2c_0\end{pmatrix}.
+\]
+Inertia acts by signs, including $-1$. Thus
+$a_0+c_0=\eta_{\mathfrak p}$ by the Weil determinant.
+Let $\beta$ be the local class with
+$\delta_d(P)=\chi_\beta P$ at the cocycle level using $Q$,
+so $\chi_\beta(\varphi)=a_0$ and $\beta$ is ramified.
+Write $\chi_s=e_0\chi_\beta+\lambda\chi_D$ where
+$e_0=x_{\mathfrak p}(s)$. On the first twist lift by
+$e_0$ times the four-Kummer cocycle of $P$ using a half of
+$Q$, plus $\lambda$ times the coboundary of $S$. On the
+second use the same choices with $\lambda$ replaced by
+$\lambda+e_0$ in $\F_2$, since $\delta_{dD}(P)$ has changed
+by $\chi_D P$. Both project to $\chi_s P$. In computing
+$\pi z_s$, the difference of the four-Kummer terms is a
+multiple of $Q$. At $\varphi$ the two coboundaries of
+$S$ have $S$-coefficients $2c_0$ and $2(c_0+1)$ modulo
+four, respectively. Their weighted difference divided
+by two gives $\lambda+e_0(c_0+1)$. On inertia the
+projection agrees with $\chi_s$. Hence
+\[
+           \pi z_s=\chi_s+(1+\eta_{\mathfrak p})e_0\chi_D.
+\]
+The cup of the nonsplit unramified character $\chi_D$
+with $\chi_t$ gives the valuation bit, proving the formula.
+
+
+Write $R_F=\sum_{\mathfrak p\in F}R_{\mathfrak p}$.
+In the case $\alpha=v$, $u,v$ independent, there are
+no $A_-$ terms. In the case $\alpha=uv$, $u,v$
+independent, $A_-=A$ and reciprocity gives
+\begin{equation}\label{eq:diag}
+\begin{split}
+ C_d(\iota(s),\iota(t))={}&R_F(s,t)+[s,t]_F\\
+ &+\sum_{i\in A}(1+\eta_i)x_i(s)x_i(t)
+       +\sum_{i\in J}\eta_i x_i(s)x_i(t).
+\end{split}
+\end{equation}
+Indeed at $J$ both classes are in the same ramified
+line and $[s,s]_i=[s,-1]_i$. At all other places
+off $A\cup J\cup F$ the classes are unramified.
+When $[-1]\in\{u,uv\}$ both diagonal sums vanish.
+
+\subsection{The discrete law}
+Let $\nu_e$ denote the limiting nullity law of uniform
+alternating binary matrices of increasing size of parity
+$e\in\F_2$. This limit in total variation follows for
+example by adjoining a row and column. From nullity $j$
+one moves up with probability $2^{-j}$ and down otherwise,
+by testing the new functional on the radical. The two-step
+chain on each parity is irreducible, aperiodic and positive
+recurrent by the negative drift outside a finite set.
+
+\begin{thm}\label{exactct}
+For the exceptional cases in Theorem~\ref{baseclt}
+retain the actual values of $w_d,b_d$ and the local
+twisting tuple at $F$. The law of these statistics and
+$r_d$ is at total variation distance $o(1)$ from the
+law obtained by keeping the statistics and making the
+following substitutions.
+\begin{enumerate}
+\item For $w_d=0$ set $r_d=0$.
+\item For $w_d>0$ and $u,v$ independent, if
+$\alpha=v$ put
+$r_d=w_d-\rk(R_F|_{\mathcal T})$. If $\alpha=uv$
+and $[-1]\in\{u,uv\}$ put
+$r_d=w_d-\rk((R_F+[\ ,\ ]_F)|_{\mathcal T})$.
+\item For all remaining cases with $w_d>0$ draw
+$r_d$ of law $\nu_{w_d\bmod2}$, conditionally independent
+of the retained data given this parity.
+\end{enumerate}
+With vanishing total variation error $w_d$ may also
+be replaced by the expression of Lemma~\ref{exactw}.
+\end{thm}
+
+\begin{proof}
+The first two rules follow from Lemma~\ref{exactw}
+and \eqref{eq:relct}--\eqref{eq:diag} by surjectivity
+on the positive branch. We prove the random rules in
+the independent edge model, whose joint error is $o(1)$.
+Here $b_d$ is already determined by the labels and local
+data, since outside $F$ its only contributions are two
+at $B_-\cup R$, by (L) and the local norm formula.
+Use the space of admissible $t$ modulo $\langle u\rangle$
+for $I_d$ and the displayed pairing formulas. All choices,
+including a section of this quotient, can be made from
+the labels and symbols. Whenever a property of the
+actual pairing, such as alternation, is used, it also
+holds with probability $1-o(1)$ for the modeled pairing
+by total variation. Work on the positive branch
+$z\ge m^{1/4}$, so that $w_d\to\infty$ in probability
+there.
+
+
+\paragraph{The case $v=1$.}
+Leave unexposed the bits between large positions in
+$A_-$ and large positions in $A_+$, revealing all other
+bits. The admissibility rows do not involve these bits.
+Write $W$ for the modeled intersection. Write $K_-,K_+$
+for the kernels on $W$ of the two respective valuation
+projections. With probability tending to one
+\[
+ K_-\cap K_+=0,\qquad
+                  \dim K_\pm\le (\gamma/4+o(1))m .
+\]
+Indeed the proof of \eqref{estimate} still applies after
+forcing any of the valuation positions in $A$ to zero.
+For either kernel this subtracts
+$((1-\gamma)/4+o(1))m$ from the exponent $z$.
+For their intersection it subtracts twice this,
+giving a strictly negative linear exponent.
+The zero-support classes were dealt with separately
+there. Markov's inequality proves the claims.
+
+By \eqref{eq:localCT} and the local formula for the
+Hilbert symbol, each still random edge $ij$ adds its
+bit times the alternating form $x_i\wedge x_j$. Indeed
+only its endpoint in $A_-$ contributes and the cross
+term is the valuation bit times the opposite unit bit
+in each order. Consequently the pairing varies uniformly
+over a translate of
+\[
+                    K_-^\perp\wedge K_+^\perp
+                                         \ \subseteq\ \bigwedge^2 W^*
+\]
+where the perpendiculars denote annihilators. Alternation
+is independent of these fresh bits, so atypical nonalternating
+histories may be discarded. For $U=K_-\oplus K_+$,
+this space includes every alternating form vanishing on
+$U\times U$, as is seen in a basis adapted to the two
+summands. Thus conditional on its restriction to $U$
+our matrix is otherwise uniform alternating. Since
+$\dim W-2\dim U\to\infty$, the nullity has asymptotic
+law $\nu_{\dim W\bmod2}$ uniformly over that restriction.
+To see this, split off the nonsingular part of the fixed
+block. The Schur complement leaves a zero block of size
+$t$ equal to its radical dimension, with a uniform
+rectangular coupling to a uniform alternating block
+of size $\dim W-\dim U$. The coupling has full row
+rank with probability tending to one by a union bound.
+The remaining nullity is that of the alternating block
+restricted to the kernel of this coupling, a uniform
+alternating matrix of size $\dim W-\dim U-t$.
+
+
+\paragraph{The case $\alpha=uv$, $[-1]\notin\{u,uv\}$.}
+Here $u,v$ are independent. Delay all bits between
+large $B$ positions and $A\cup J$, keeping only their
+sum for each position of $A\cup J$ and exposing all
+other bits. This fixes the $J$ equations, since the
+$B$ valuations are zero and just the aggregate of these
+bits enters the diagonal at a $J$ row. It also fixes
+the sum of the large $B$ rows. Use the resulting space
+$W_0$ with all the restrictions, including this sum,
+except the individual large $B$ rows, again modulo
+$\langle u\rangle$. Its projection to the $A\cup J$
+valuation coordinates is injective with probability
+tending to one. Indeed constant squareclasses must split
+at all $J$ positions and all small $B$ positions, so
+only $1,u$ survive by fixed-field Chebotarev and the
+small-factor count. After choosing a linear section of
+the quotient, the remaining large $B$ rows except one
+are independent uniform forms on $W_0$. This follows
+by using the fresh independent bits against its injective
+valuation projection. The last row is forced by the sum.
+Conditional on its dimension, $W$ is therefore a uniform
+subspace of $W_0$.
+
+Use the right side of \eqref{eq:diag} on this chosen
+section to give a fixed bilinear form on $W_0$ before
+the remaining rows are drawn. Its restriction to $W$
+gives the desired pairing in the model. We claim its
+rank is $\gg m$ with probability tending to one.
+Indeed let $A_0,J_0$ denote the parts of $A,J$ on
+which $\eta=0$ and let $A_1=A\setminus A_0$.
+On typical lists
+\[
+  n_{A_0}=n_{J_0}+o(m)=\theta m+o(m),\qquad
+             \theta=1/8\ \text{or}\ 1/4,
+\]
+according as $[-1]$ is independent of $u,v$ or lies
+in $\{1,v\}$. Force all valuations in $J\setminus J_0$
+to zero. This leaves a subspace of $W_0$ of dimension
+at least
+\[
+ n_A+n_{J_0}-n_J-\#\{\text{small }B\}-O_F(1)
+                                  \ge(\theta-2\gamma-o(1))m .
+\]
+Its projection to $A_0$ has kernel of dimension $o(m)$
+in probability. To verify this, discard even the small
+$B$ rows and the sum test, leaving support in
+$A_1\cup J_0$ and rows $J$. Apply the argument of
+\eqref{estimate}: for a large nonzero position there
+is a large zero in $A_0$, so the rank on the $J$ rows
+is at least $n_J-1$. For a nonempty all-small support
+the large $J$ rows give independent tests. Hence the
+expected number of candidates is
+$O_F(1+2^{n_{A_1}+n_{J_0}-n_J})=2^{o(m)}$, as claimed.
+
+
+On the subspace just constructed the diagonal sums
+in \eqref{eq:diag} give precisely the dot product on
+the $A_0$ projection. Its rank is at least twice the
+projection dimension minus $n_{A_0}$, hence at least
+$(\theta-4\gamma-o(1))m$. The local terms have bounded
+rank, proving the claim.
+
+The form on $W_0$ is alternating outside a negligible
+event on the positive branch. In fact if it were not,
+its diagonal would be a nonzero polynomial function of
+degree at most two, nonzero on at least a quarter of
+the vectors. This bound follows by taking a difference
+in a variable of a highest-degree monomial and using
+induction on degree. Thus a uniform subspace of any
+positive dimension would fail alternation with probability
+at least $1/4$, by considering a uniform nonzero vector
+in the subspace. This contradicts the vanishing error
+in alternation of the final restriction, after averaging,
+unless the offending event is negligible.
+
+Finally $m^{1/4}-O_F(1)\le\dim W=o(m)$ on typical
+positive-branch samples by Lemma~\ref{exactw}.
+The restriction of an alternating form of rank $\gg m$
+to a uniform subspace of this dimension has the nullity
+law of a uniform alternating matrix up to $o(1)$ in total
+variation. Indeed choose a basis by uniform independent
+samples, ignoring the negligible probability of linear
+dependence. Their projections modulo the radical remain
+independent with probability tending to one by the rank
+bound. Until a dependence occurs the pairing of the
+next sample with all preceding ones gives independent
+uniform bits. This proves the final random rule.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{baseclt}]
+The first assertion follows from \eqref{eq:kramer}.
+When $v=1$, $b_d=2n_R+O_F(1)$ and $w_d=n_A-n_R+\op(1)$,
+while $r_d$ is tight. Thus $h_d=n_A+n_R+\op(1)$.
+The union has density $3/4$, proving the first limit.
+When $u,v$ are independent and $\alpha=v,uv$ we have
+$b_d=2n_B+O_F(1)$, $w_d=\max(n_A-n_B,0)+\op(1)$.
+The second rule of Theorem~\ref{exactct} gives
+$h_d=2\max(n_A,n_B)+\op(1)$ in the indicated cases.
+Otherwise $h_d=n_B+\max(n_A,n_B)+\op(1)$. The counts
+of $A,B$ centered at $m/4$ and divided by $\sqrt m/2$
+converge jointly to independent standard normals by
+applying the additive moment argument to each real
+linear combination. This proves both asserted limits.
+\end{proof}
+
+
+\section{The Galois action and descent}
+Let $\Gamma=\operatorname{Gal}(K'/K)=\langle\tau\rangle$.
+We record the consequences for the action on the two-Selmer
+space, for the full Mordell--Weil groups
+and for the finite paired quotients. The first statement,
+together with Theorem~\ref{exactct} and \eqref{eq:kramer},
+specifies the joint distribution of the two multiplicities.
+
+\begin{thm}\label{modules}
+With probability tending to one
+\[
+        \Sel_2(E_d/K')\simeq
+           \F_2[\Gamma]^{r_d}\oplus\F_2^{h_d-2r_d}
+\]
+as a $\Gamma$-module. The cokernel of the sum of inclusions
+$E_d(K)\oplus E_{dD}(K)\to E_d(K')$ is an elementary
+two-group of dimension at most $r_d$.
+
+Write $\Sigma$ for the two-primary Tate--Shafarevich group
+modulo its maximal divisible subgroup, with its perfect
+alternating pairing. Put
+\[
+ A'=\Sigma(E_d/K)\oplus\Sigma(E_{dD}/K),\qquad
+ B'=\Sigma(E_d/K').
+\]
+Let $J'$ be the image of $I_d$ in $A'$ via the two Kummer
+sequences. Then
+\begin{equation}\label{eq:reduction}
+       2B'\simeq (J')^\perp/\big(J'\cap(J')^\perp\big)
+\end{equation}
+as paired groups, where the pairing on $2B'$ is
+$(2x,2y)\mapsto2\langle x,y\rangle$.
+In particular when $r_d=0$ the sum of inclusions is
+surjective and $J'$ is a nonsingular elementary summand of
+$A'$ of dimension $w_d$. To obtain $B'$ in this case
+remove this summand, double the order of every remaining
+cyclic factor and adjoin
+\[
+                b_d+2w_d-\dim\Sel_2(E_d/K)
+                           -\dim\Sel_2(E_{dD}/K)
+\]
+cyclic factors of order two.
+\end{thm}
+\begin{proof}
+With probability tending to one some prime in the twist
+outside $F$ splits on $M$ and is nonsplit on $D$.
+At this prime the two ramified Kummer conditions are
+transverse. In particular no nonzero class of
+$\ker(\operatorname{res}:\mspaceH^1(K,M)\to\mspaceH^1(K',M))$
+lies in $I_d$. Indeed this kernel consists of the
+$\chi_D P$ for $P\in M(K)$ by disjointness, and each
+nonzero one has nonzero localization. Hence $1+\tau$
+has rank $r_d$ on the two-Selmer space over $K'$ by
+Kramer's theorem and the identity
+$\operatorname{res}\operatorname{cor}=1+\tau$.
+The square of this operator is zero, giving the stated
+decomposition. The same prime excludes points of order
+four on the curves over $K$ and $K'$, and every nonzero
+$P\in M(K)$ has Kummer class outside $I_d$ on either curve,
+by the inertia calculation.
+
+
+The map sending a point $R\in E_d(K')$ to the Kummer class
+of its norm lands in the intersection of the rational-point
+Kummer images on the two curves. Indeed choose a half $Y$
+of the norm and use $Y-R$ as a half on the twist. They
+have equal Kummer cocycles. Conversely if two points have
+equal Kummer classes choose halves with equal cocycles.
+Their difference is defined over $K'$ and has norm the
+first point. A point has norm divisible by two over $K$
+exactly when it is a sum of the two indicated kinds of
+points, by subtracting a rational half of the norm to leave
+a point of trace zero. Thus the cokernel identifies with
+the common point classes. These pair to zero in both
+Cassels--Tate pairings and hence lie in the radical.
+Compare \cite[Lemma 6.10]{MP} and \cite[Question 1.1]{P}.
+
+On two-primary Selmer groups write $f$ for the sum of
+restrictions and $g$ for the two corestrictions. The
+compositions are multiplication by two by the two signs.
+Consequently $\ker f$ is killed by two, and it is exactly
+the image of $I_d$ in the two-primary Selmer groups.
+Indeed represent elements killed by two by ordinary
+two-Selmer classes. The kernel of this representation is
+the image of the rational two-primary torsion by the
+Kummer sequence. If a pair maps to zero, its restrictions
+therefore sum to the Kummer class of a point in
+$M(K')=M(K)$. Subtract that point's Kummer class from
+the first representative. The sum of the two representatives
+now has restriction zero and hence equals $\chi_D P$ for
+some $P\in M(K)$. Subtract the Kummer classes of $P$
+on the two curves, whose sum is precisely $\chi_D P$,
+to obtain identical representatives. This proves the
+kernel assertion and the opposite inclusion is immediate.
+
+The maps induce adjoints on the finite quotients by the
+Cassels--Tate projection formula
+\cite[Corollary 4.9]{MS2}. On the divisible subgroups
+$f$ is surjective since $fg=2$. Hence $\ker(f:A'\to B')=J'$.
+By perfectness $g(B')=(J')^\perp$, and $fg=2$ gives
+\eqref{eq:reduction}, including the pairing by adjointness.
+The pullback of the pairing on $J'$ to $I_d$ is $C_d$.
+If $r_d=0$ it follows that $J'$ is an elementary
+nonsingular summand of dimension $w_d$. To count the
+additional factors let $\kappa$ be the sum of the two
+two-primary Selmer coranks over $K$, also the corank
+over $K'$ by the isogenies. Then
+\[
+  \dim B'[2]=h_d-\rho-\kappa,\qquad
+  \dim A'[2]=\dim\Sel_2(E_d/K)+\dim\Sel_2(E_{dD}/K)
+                                           -2\rho-\kappa.
+\]
+Use \eqref{eq:kramer} and subtract
+$\dim A'[2]-w_d$ from $\dim B'[2]$ to get the formula.
+\end{proof}
+
+
+\section{Large intersections disappear one level higher}
+Suppose $v=1$, so $E$ has a unique nonzero rational point of
+order two and a Galois-stable cyclic subgroup of order four.
+In this family the defect from trivial intersection in
+Theorem~\ref{main} grows linearly in $\log\log X$. Nevertheless
+the rational-point generation question has a positive answer
+after accounting for the common torsion. Write
+\[
+  W_d^{(4)}=\operatorname{im}\big(\Sel_4(E_d/K)\to
+                                     \Sel_2(E_d/K)\big)
+\]
+for the image by multiplication by two.
+
+\begin{thm}\label{fourvanish}
+In the notation of Theorem~\ref{overK} with $v=1$ we have, with probability tending to one,
+\begin{align*}
+ W_d^{(4)}\cap W_{dD}^{(4)}&=0,\\
+ E_d(K')&=E_d(K)+E_{dD}(K).
+\end{align*}
+The two point groups meet in $E(K)[2]$. In the notation
+of Theorem~\ref{modules}, $2B'$ with its divided pairing
+is obtained from $A'$ by removing $w_d+r_d$ elementary
+cyclic factors. Hence $B'$ itself is obtained by doubling
+the orders of all remaining factors and adjoining
+\[
+ b_d+2(w_d+r_d)-\dim\Sel_2(E_d/K)-\dim\Sel_2(E_{dD}/K)
+\]
+cyclic factors of order two.
+\end{thm}
+
+\begin{proof}
+We will use not only the relative pairing but also the
+first absolute pairing $B_d$ on $I_d$. Both are accessible
+by the same symbols here. Choose a basis $Q,S$ of $E[4]$
+with $2Q=P$, $2S=P'$ outside $T$, and $\langle Q\rangle$
+globally stable. Write $\chi_\beta$ for the character
+acting on $Q$ by signs before twisting, so the first
+twist acts on $Q$ through $\chi_{\beta d}$.
+At a prime $i\in A$ write
+\[
+             \chi_s=x_i(s)\chi_{\beta d}+\lambda_i(s)\chi_u
+\]
+for each local squareclass $s$, using the unramified
+nonsplit character $\chi_u$. We claim that on the
+squareclasses mapping into $I_d$,
+\begin{equation}\label{eq:absolute}
+ B_d(\iota(s),\iota(t))=
+ B_F(s,t)+\sum_{i\in A}\lambda_i(s)\lambda_i(t)
+               +\sum_{i\in A\cup J}\kappa_i x_i(s)x_i(t),
+\end{equation}
+where $B_F$ uses only data at $F$ and the bits $\kappa_i$
+are fixed Frobenius labels on $E[8]$. We may enlarge
+the fixed label field by $E[8]$ throughout the proof:
+it is still a $2$-extension unramified outside $F$.
+
+
+For \eqref{eq:absolute}, lift the first cocycle
+$\chi_s P$ by the four-torsion cochain $\chi_s Q$
+using representatives $0,1$. Its differential takes
+values in $T$, so pairing this differential with
+$\chi_t P$ gives the zero cochain. The correcting
+cochain of \cite[Definition 3.2]{MS} can be taken
+to be zero. Thus we pair $\chi_t$ with the projection
+by $\pi$ of the difference from a local four-Kummer
+lift of $\chi_sP$. This projected difference is a
+character since the differential is in $T$.
+
+Use the same Frobenius basis calculation as in
+\eqref{eq:localCT} at $i\in A$. Write $Q_8$ for
+a half of $Q$. On the first twist use the four-Kummer
+lift $x_i(s)\delta_4(P)+\lambda_i(s)\partial S$ with
+$\delta_4(P)$ computed using $Q_8$, where $\partial$ denotes
+the coboundary on this twist. On a ramifying inertia
+element the projected difference has value $\lambda_i(s)$.
+At Frobenius its value is
+$\kappa_i x_i(s)+c_0\lambda_i(s)$, where $\kappa_i$
+is the coefficient of $P'$ modulo $\langle Q\rangle$
+in $\varphi Q_8-Q_8$. This is independent of the twist
+sign. In the basis $Q_8,S_8$ lifting $Q,S$ it is the
+lower left entry of the untwisted action divided by
+four, modulo two. This entry is divisible by four on
+the entire Galois group, and the diagonal entries are
+odd. Division by four modulo two therefore gives an
+additive character.
+
+The second argument $\chi_t$ has ramification bit
+$x_i(t)$ and Frobenius value $a_0x_i(t)+\lambda_i(t)$.
+The local Hilbert symbol is the sum of the two cross
+products of ramification and Frobenius bits plus
+$\eta_i$ times the product of the ramification bits.
+Since $a_0+c_0=\eta_i$, this gives precisely the
+two terms at $A$ in \eqref{eq:absolute}. At $J$ the
+same calculation applies without either $\lambda_i$
+term since the admissible classes are $0,\chi_{\beta d}$.
+At $R$ the local classes vanish, and away from $F$
+and the twist support use unramified lifts. This proves
+\eqref{eq:absolute}.
+
+Now leave unexposed the edge bits \emph{within} the two
+large sets of positions of types $A_+,A_-$, respectively,
+revealing all other symbols. The space $W=I_d$ and the
+relative pairing $C_d$ are fixed by these data. Indeed
+the edges enter no admissibility row, and their terms
+in \eqref{eq:localCT} either do not occur or cancel in
+pairs by reciprocity. Fix a linear section to admissible
+squareclasses using the exposed data.
+
+
+For either set of $k$ positions, write
+$a:W\to\F_2^k$ for the valuation projection.
+Both such maps have rank at least $m/5$ with probability
+tending to one, by the kernel bounds of Theorem~\ref{exactct}.
+Also every nonzero $x\in W$ has a nonconstant projection
+on at least one set. Indeed imposing constant bits on
+both sets leaves at most four prescriptions there, and
+the argument of \eqref{estimate} after these restrictions
+gives the negative linear exponent
+$z-((1-\gamma)/2+o(1))m$ for nonempty supports.
+Zero support contributes only the kernel of $\iota$.
+
+Within the chosen set the map
+$x\mapsto(\lambda_i(x))_i$ has the form
+\[
+                        \lambda_0(x)+R\,a(x)
+\]
+where $R$ is uniform symmetric with $R\mathbf 1=0$.
+In fact each fresh edge $ij$ adds its bit times
+$(e_i+e_j)(e_i+e_j)^{\mathsf t}$ to $R$, by dividing
+the local squareclass by $(\beta d)^{x_i}$ before testing
+the residual unit. These matrices form a basis, as the
+off-diagonal entries are free and determine the diagonal
+by the row sums.
+
+For a fixed nonzero $x\in\operatorname{rad} C_d$ choose
+a set on which $a(x)$ is nonconstant and expose also
+the edges within the other set. On revealing
+$z'=\lambda_0(x)+Ra(x)$, this vector is uniform in
+a coset of $\mathbf 1^\perp$. Indeed a symmetric form
+on the quotient by $\mathbf 1$ can pair the nonzero
+class of $a(x)$ with any functional. Except with probability
+at most $2^{3-k}$, $z'$ lies outside
+$\langle\mathbf 1,a(x)\rangle$. Conditional on $z'$
+the remaining freedom in $R$ is a uniform symmetric
+matrix killing both $\mathbf 1$ and $a(x)$. By the
+same argument its product with $z'$ is uniform on
+$\langle\mathbf 1,a(x)\rangle^\perp$. By
+\eqref{eq:absolute}, the remaining variation in the
+functional $B_d(x,\cdot)$ is therefore uniform over
+a translate of a space of dimension at least
+$\rk a-2$. In particular the chance that this functional
+vanishes on $W$ is exponentially small in $m$.
+By Theorem~\ref{exactct} the dimension of
+$\operatorname{rad} C_d$ is tight. A union bound and the
+edge replacement prove that with probability tending to one
+\[
+                 \operatorname{rad} C_d\cap
+                              \operatorname{rad}(B_d|_{I_d})=0 .
+\]
+
+
+The image of four-Selmer is the radical of the full
+two-Selmer pairing by \cite[Theorem 1.3 and \S6.1]{MS}.
+A common image class lies in both radicals in the last
+display, proving the vanishing assertion. In particular
+the common point classes vanish, giving the conclusion
+on rational points by Theorem~\ref{modules}. A point
+lying in both point groups is both invariant and
+anti-invariant, hence in $E(K)[2]$.
+
+Finally $I_d$ maps injectively to $A'[2]/(2A'\cap A'[2])$
+by the same vanishing, since an image divisible by two in
+the finite quotient pairs to zero with every two-torsion
+class. The image $J'$ of dimension $w_d$ and radical
+dimension $r_d$ thus lies in a nonsingular elementary
+summand of $A'$ of dimension $w_d+r_d$. To see this,
+first split off a nonsingular complement of the radical in
+$J'$, then choose dual vectors to a basis of the radical
+in the remaining elementary symplectic quotient and lift
+them to two-torsion. They exist since the pairing on
+$A'[2]$ has radical $2A'\cap A'[2]$. In the resulting
+summand the perpendicular of $J'$ is exactly its radical.
+Consequently \eqref{eq:reduction} removes that summand.
+Counting the extra elementary factors as in
+Theorem~\ref{modules} proves the last assertion.
+\end{proof}
+
+
+\section{Joint descent at an unbalanced isogeny}
+\label{sec:joint}
+Suppose $u,v$ are independent. Let $E^\phi$ be the curve
+$y^2=x(x^2-2ax+a^2-4b)$, with isogenies
+$\phi:E\to E^\phi$ and $\psi:E^\phi\to E$ of kernels $T,T'$
+respectively. We use $d_1=d,d_2=dD$ and put
+\[
+  W_j=\Sel_\phi(E_{d_j}/K)/\langle u\rangle
+                \ \subseteq\ \mspaceH^1(K,M),\qquad
+  W=W_1\cap W_2,\qquad z_*=n_A-n_B .
+\]
+Here the inclusion is $\iota$ and we identify the isogeny
+Selmer group with squareclasses. The following joint rule
+for the two translates includes $D$ of class $u$ as well.
+It specifies the simultaneous dimensions of the two-Selmer
+groups for both curves of the isogeny, by applying the rule
+in the direction where $z_*>0$. For a single curve over
+$\Q$ compare the favored twists in \cite[Theorem~1.4]{Smith}.
+
+Enlarge $F$ so $L_*=K(\sqrt v)$ has principal ring of
+$F$-integers too. Write
+\[
+ \mathcal T_j=\{s\in V_F:\ \iota(s_{\mathfrak p})\in
+             L_{d_j,\mathfrak p}\text{ for every }\mathfrak p\in F\},
+    \qquad  \mathcal T_*=\mathcal T_1\cap\mathcal T_2 .
+\]
+Let $Q_j$ denote the two-Selmer pairing restricted to $W_j$,
+and $C$ the sum of their restrictions to $W$.
+
+\begin{thm}\label{joint}
+On the branch $z_*\ge m^{1/4}$, with probability tending to one
+\[
+ \begin{aligned}
+ \Sel_2(E_{d_j}/K)&=W_j\oplus\langle\delta_{d_j}(P)\rangle,
+       \quad \dim W_j=z_*+\dim\mathcal T_j-f,\\
+ \dim\Sel_2(E^\phi_{d_j}/K)&=1+\dim\operatorname{rad}Q_j .
+ \end{aligned}
+\]
+If $\alpha\notin\langle u,v\rangle$ then $W=0$ with
+probability tending to one. Otherwise
+$\dim W=z_*+\dim\mathcal T_*-f$ with probability tending
+to one.
+
+Retain the lists of prime labels and symbols over $K$ used
+to encode the spaces $W_j$ in the proof of Theorem~\ref{overK},
+and the relative pairing $C$. Up to $o(1)$ in joint total
+variation, one can sample $(Q_1,Q_2)$ uniformly from
+\[
+ \{(q_1,q_2)\in\textstyle\bigwedge^2W_1^*\oplus
+          \bigwedge^2W_2^*: q_1|_W+q_2|_W=C\}.
+\]
+In particular these are conditionally independent uniform
+alternating forms if $W=0$.
+On $z_*\le-m^{1/4}$ the same rules hold after interchanging
+$E$ and $E^\phi$, hence $u$ and $v$. The omitted range has
+probability tending to zero.
+\end{thm}
+
+\begin{proof}
+\leavevmode\par
+\paragraph{The spaces.}
+The local $\phi$-condition consists exactly of $s$ with
+$\iota(s)$ in the local two-Kummer image, by the Kummer
+sequences. Equivalently it is the image under $\psi$ of
+the local two-Kummer image on $E^\phi$. Thus every admissible
+local $s$ satisfies $[v,s]_{\mathfrak p}=0$ since the connecting
+map for the extension
+\begin{equation}\label{eq:primeiso}
+           0\longrightarrow T'\longrightarrow E^\phi[2]
+                  \xrightarrow{\psi}T\longrightarrow0
+\end{equation}
+is cup product with $\chi_v$, the character of the nonsplit
+two-torsion on $E^\phi$.
+
+Use the single-curve version of (L). The allowed positions
+are $A,J,R$ and the rows are $B,J,R$, with the individual
+ramified line on $R$ in place of the zero condition.
+The projection $\pi\Sel_2$ has possible positions $B,J,R$
+and rows $A,J,R$. The proof of \eqref{estimate} for the
+latter gives exponent $-z_*$. Thus only the constant
+squareclasses $1,v$ survive there with probability tending
+to one, since the primes splitting on $v$ all test a
+constant. The Kummer class of $P$ projects to $v$.
+Lemma~\ref{exactw} applies to the former rows, combining
+$J$ and $R$ and using $\mathcal T_j$, since orthogonality
+to $v$ is automatic. This gives the dimension of $W_j$.
+For their intersection, if $\alpha\notin\langle u,v\rangle$
+the extra loss $n_R$ in \eqref{estimate} has positive
+density. Otherwise $R$ is empty and the two systems off
+$F$ agree, so the same dimension calculation applies
+to $\mathcal T_*$.
+
+The Cassels--Tate pairing from \eqref{eq:primeiso} on
+$\Sel_\phi$ is the pullback of $Q_j$ by $\iota$. Indeed use
+naturality \cite[Theorem~1.3]{MS} twice, from the exact sequence
+\[
+    0\longrightarrow M\longrightarrow E_{d_j}[\phi\circ[2]]
+               \xrightarrow{[2]} T\longrightarrow0
+\]
+to the four-torsion sequence by inclusion, and to
+\eqref{eq:primeiso} by $\phi$ on the first two terms.
+All sequences have the respective Kummer conditions, with
+exactness from factoring the isogenies. The dual of $M\to T'$
+is $T\hookrightarrow M$. Thus the radical before quotienting
+by $\langle u\rangle$ equals the image of
+$\Sel_2(E^\phi_{d_j}/K)$ under $\psi$. Its kernel there is
+the image of $\Sel_\psi$, which is zero in two-Selmer with
+probability tending to one by the same exponent $-z_*$
+and the kernel $\langle v\rangle$. This proves the claimed
+dimension identity.
+
+\paragraph{Norm coordinates.}
+At every position $i$ split in $L_*$ choose at random a
+prime $\mathfrak P_i$ of $L_*$ above $\mathfrak p_i$, and
+choose an $F$-generator $\Omega_i$ for it with fixed local
+squareclasses at the places over $F$, as in the proof of
+Theorem~\ref{overK}. All symbols in $L_*$ below are additive,
+and a bar denotes the nontrivial automorphism over $K$.
+Put $a_i=\mathrm N_{L_*/K}\Omega_i$. Then $a_i/\pi_{\mathfrak p_i}$
+is an $F$-unit of known squareclass, by injectivity of
+localization on $U_F$.
+
+A squareclass representing a vector of $W_1+W_2$ has form
+\[
+           s=e\prod_{i\in A\cup J\cup R}a_i^{x_i(s)},
+                         \qquad e\in U_F .
+\]
+Each $s$ is everywhere a local norm, so $e$ is a global norm
+by the Hasse norm theorem. Choose an $F$-unit $c_e$ in $L_*$
+of norm $e$, taking fixed representatives for the finitely
+many possibilities. Indeed a norm lift has opposite valuations
+at conjugate primes outside $F$ and zero at nonsplit primes.
+A ratio of an $F$-generator and its conjugate cancels these
+without changing the norm. Use
+\[
+             \Omega_s=c_e\prod_i\Omega_i^{x_i(s)}.
+\]
+In \eqref{eq:primeiso} the middle module is the permutation
+module on the two primes of a split fibre, with map $\psi$
+the augmentation. By Shapiro's lemma $\Omega_s$ gives a global
+cocycle class on this module lifting $\chi_s$, since corestriction
+is norm. At a split place its two coordinates are the local
+characters of $\Omega_s$ and $\overline{\Omega_s}$, in the
+order given by a chosen place of $L_*$. In computing $Q_j(s,t)$
+we may therefore sum local Hilbert symbols of $t$ against
+the difference of this lift and a local Kummer lift of $s$,
+with zero global correction \cite[Definition~3.2]{MS}.
+The difference lies in $\mspaceH^1(K_{\mathfrak p},T')$
+with ambiguity in $\langle v\rangle$, which pairs trivially
+with $t$.
+
+All data at places over $F$ are fixed by the local labels.
+Away from $F$ and the twist support the terms are unramified
+and vanish. At $B$ the squareclass $t$ is zero, and at $C$
+both $t$ and the global lift are unramified. The local
+contribution there depends only on the chosen Kummer lift
+on inertia and the unramified bit of $t$. Here and at all
+remaining positions local Kummer lifts can be chosen from
+the known data. At a twist prime use the Kummer images of
+locally rational two-torsion on $E^\phi$, determined on
+Frobenius and inertia by the action on $E^\phi[4]$ and
+the local twisting character. Use fixed Frobenius labels
+over $L_*$ at split primes, with the choice of prime fixing
+the order of the two coordinates. Inertia is scalar on
+the four-torsion, and the action on the two-torsion at
+these split primes is trivial, so the four-torsion matrix
+there is invariant under conjugation by the image over $L_*$.
+Choices of local uniformizers can be made using
+$\pi_{\mathfrak p_i}$, with the unramified bits of units
+in $K$ given by the fixed labels and base symbols.
+
+\paragraph{The diagonal symbols.}
+The extra symbols needed at the split positions are
+\[
+       l_{ih}=(\Omega_h/\mathfrak P_i)\quad(i\ne h),
+                \qquad (\overline\Omega_i/\mathfrak P_i).
+\]
+Indeed use the unit $\overline\Omega_i$ and the known
+norm $a_i$ to recover the local class of $\Omega_i$.
+The diagonal symbols themselves need only fixed labels.
+Write $\Omega_i=b_0+b_1\sqrt v$ with $v$ here represented
+by an $F$-unit. Then $b_1$ is a unit at $\mathfrak p_i$
+and
+\[
+    (\overline\Omega_i/\mathfrak P_i)
+     =(-2\sqrt v/\mathfrak P_i)+(b_1/\mathfrak p_i)
+     =(-2\sqrt v/\mathfrak P_i)+[b_1,a_i]_F .
+\]
+For the last equality use reciprocity. Away from $F$
+and $\mathfrak p_i$ the two coefficients are integral,
+the norm is a unit, and wherever $b_1$ vanishes modulo
+the prime that norm is a local square. The last Hilbert
+sum is determined even by the local squareclasses of
+$\Omega_i$. Indeed replacing $\Omega_i$ locally by
+$\Omega_i(c+d'\sqrt v)^2$ multiplies $b_1$ by
+\[
+               (c+b_0d'/b_1)^2-a_i(d'/b_1)^2,
+\]
+a norm for the local quadratic algebra defined by $a_i$.
+Use representatives with nonzero second coefficient.
+
+\paragraph{Off-diagonal variation.}
+In addition to the base symbols one may now sample independently
+one fair bit $l_{ih}$ for each unordered pair of split positions
+with a large endpoint, using reciprocity in $L_*$ for its reverse.
+To justify this enlarge the fixed label field by
+$E^\phi[4]$, square roots of the $F$-units of $L_*$ and their
+conjugates, taking the Galois closure over $K$. This is still
+a fixed $2$-extension unramified off $F$. When the new prime
+is nonsplit we expose only the usual base symbols. At a new
+split prime we expose the base symbols and also the characters
+of $\Omega_h$ for the previously exposed split positions, now
+over $L_*$. Any nonempty product of the new characters
+is ramified off $F$. Indeed the base character for an earlier
+split position ramifies on both conjugate primes, the added
+one on just one of them. At an earlier nonsplit position the
+base character remains ramified.
+
+Apply Lemma~\ref{primes} over $K$ by inducing the resulting
+characters, multiplied by irreducible fixed-label characters
+over $L_*$, from $L_*$ to $K$. All constituents are nontrivial
+by Frobenius reciprocity and the ramification just checked.
+They factor through $2$-groups of bounded order, since the
+quadratic character and its one conjugate suffice over the
+fixed field, and have no ramification beyond $F$ and earlier
+primes. Summing the induced character at a split prime
+adds the two oriented values and at a nonsplit prime gives
+zero. This is precisely the required sum with the random
+orientation, up to a factor of two. Each fixed oriented
+label of positive density still has $\gg P(\log X)^{-4}$
+choices in the interval. The same successive couplings
+as before cost $o(1)$, with at most $4m$ new bits at a step.
+
+Changing one fresh bit $l_{ih}$ adds $x_h(s)$ to the
+unramified bit of \emph{both} coordinates of the lift at
+$i$, since their sum is fixed. At $h$ the same holds with
+indices reversed. No other local term changes. Therefore
+the variation of each $Q_j$ is the restriction of the
+same alternating form $x_i\wedge x_h$ on $W_1+W_2$.
+All formulas use encoded squareclasses and one may choose
+their representatives by a fixed linear section. As in
+Theorem~\ref{exactct}, the identities defining alternating
+pairings hold outside histories of vanishing probability
+by total variation, since the fresh variations preserve them.
+
+It remains to show that the \emph{large} valuation coordinates
+alone separate $W_1+W_2$ with probability tending to one.
+Any vector in their kernel has only small support and satisfies
+every zero test at $B$ for both curves. A nonzero small
+support has an independent bit on each large $B$ row.
+The union bound costs $O_F(2^{2\gamma m-m/5})$. For zero
+support the only surviving $F$-units are $1,u$, since the
+functionals in $U_F^*$ taking value zero on $u$ and one on
+$v$ span the annihilator of $u$. This proves separation.
+Consequently the fresh wedges span all alternating forms
+on $W_1+W_2$. Their restrictions are precisely the pairs
+agreeing on $W$, by extending a basis of $W$ in each space.
+This proves the stated joint rule. Finally the dual isogeny
+interchanges $u,v$ and the counts $n_A,n_B$, and the normal
+law excludes the middle range.
+\end{proof}
+
+\begin{thm}\label{fourlaw}
+Return to the disjointness hypothesis of Theorem~\ref{overK}.
+Put $k_d=\dim(W_d^{(4)}\cap W_{dD}^{(4)})$.
+Then $k_d=0$ with probability tending to one except possibly
+when $u,v$ are independent and
+\[
+           \alpha=v\quad\text{or}\quad
+           \big(\alpha=uv\text{ and }[-1]\in\{u,uv\}\big).
+\]
+In each of these exceptional cases use the following rule,
+with $o(1)$ joint total variation error, retaining the data
+of Theorem~\ref{exactct}. Put $k_d=0$ if $w_d=0$.
+Otherwise put
+\[
+ b_*=(w_d-r_d)+\dim\mathcal T_1+\dim\mathcal T_2
+                                      -2\dim\mathcal T_* .
+\]
+Draw $j$ of law $\nu_{w_d\bmod2}$, then take $k_d$ to be
+the nullity of an independent uniform $b_*\times j$ binary
+matrix. In particular in these cases the probability that
+$k_d>0$ has positive lower limit.
+\end{thm}
+\begin{proof}
+It suffices by Theorems~\ref{baseclt} and~\ref{fourvanish}
+and the estimate for $w_d$ to consider $u,v$ independent,
+$\alpha=v$ or $uv$, on the positive branch. Then $I_d=W$
+with probability tending to one. The torsion Kummer classes
+pair to zero, so a common image of four-Selmer is precisely
+a vector in $W$ annihilated by both $Q_j$ against their
+respective full spaces $W_j$. First sample $Q_1|_W$
+uniform alternating. Its radical has tight dimension $j$,
+of law within $o(1)$ of $\nu_{w_d\bmod 2}$, and given $j$
+is a uniform $j$-plane. Intersect this plane with
+$\operatorname{rad} C$ and then impose the functionals given
+by bases of complements of $W$ in $W_1,W_2$. By the joint
+rule the latter are independent uniform functionals.
+For tight $j$ one may draw the plane by $j$ independent
+uniform vectors, at cost $o(1)$ for dependence. Their
+images modulo $\operatorname{rad} C$ give $w_d-r_d$
+uniform rows, proving the matrix rule. When $r_d$ is
+tight the intersection with $\operatorname{rad} C$
+alone vanishes with probability tending to one. Otherwise
+$b_*$ is bounded by Theorem~\ref{exactct}, and for either
+parity the alternating nullity law gives positive mass
+to $j>b_*$, when every $b_*\times j$ matrix has nonzero
+kernel. The positive branch
+has limiting probability $1/2$, proving the last claim.
+\end{proof}
+
+
+\section{Independent translates through all powers of two}
+\label{sec:unbalanced}
+Here is a consequence of the norm coordinates and Smith's
+higher grid method. Independence below is conditional on
+the specified local and prime-count data. Even the choice
+of which side of the isogeny has bounded two-Selmer dimension
+is shared by the whole list.
+
+Suppose $u,v$ are independent and take any fixed finite
+list of squareclasses $D_1,\ldots,D_t$ in $K$ with
+\begin{equation}\label{eq:avoid}
+                         D_i D_j\notin\langle u,v\rangle
+                                    \quad(i\ne j).
+\end{equation}
+For example, use the characters of a fixed
+multiquadratic extension disjoint from $K(\sqrt u,\sqrt v)$.
+Use twists $d_j=dD_j$. Enlarge $F$ to include their fixed
+supports and allow the previous norm calculations in both
+directions of the isogeny. Keep $z_*=n_A-n_B$, using
+the primes of $d$ off $F$.
+
+Call the curve of the isogeny with $z_*\ge0$ in its own
+coordinates $E_{\rm u}$ and the other $E_{\rm f}$, breaking
+ties arbitrarily. This agrees away from ties with the
+unfavored and favored convention of \cite[Example~1.2]{Smith}.
+Relabel $u,v,\phi,\psi$ accordingly and put
+\[
+           a_j=|z_*|+\dim\mathcal T_j-f
+\]
+using the individual local spaces for $E_{\rm u}$.
+For an elliptic curve $C$ over a number field write
+$\kappa(C)$ for its two-primary Selmer corank and retain
+$\Sigma(C)$ from Theorem~\ref{modules}. For each pair
+$i\ne j$ let $K_{ij}=K(\sqrt{D_i D_j})$. The two translates
+of either curve become isomorphic over $K_{ij}$. Write
+$b_{ij}(C)$ for the local norm sum of \eqref{eq:kramer}
+for this extension and the $i$th translate of $C$.
+
+\begin{thm}\label{thm:alltwo}
+In the ordering and local variants of Theorem~\ref{overK},
+the following experiment gives the joint law of
+$\kappa,\Sigma$ for both curves, all translates over $K$
+and all the indicated quadratic base changes, up to $o(1)$
+in total variation.
+\begin{enumerate}
+\item Keep the actual local data at $F$, prime counts,
+choice of sides, the $a_j$ and the $b_{ij}(C)$.
+For each $j$ independently draw a sequence $r_{j,h}$.
+Start $r_{j,1}$ at the nullity of a uniform alternating
+matrix of size $a_j$, and given $r_{j,h}$ take $r_{j,h+1}$
+to be the nullity of a fresh uniform alternating matrix
+of size $r_{j,h}$. Use its eventual value as the corank on
+both sides.
+\item For $E_{\rm f}$ at $d_j$ use $r_{j,h}-r_{j,h+1}$
+cyclic factors of order $2^h$ for $\Sigma$.
+For $E_{\rm u}$ double the orders of these factors and
+adjoin $a_j-r_{j,1}$ cyclic factors of order two.
+\item Over $K_{ij}$ add the two coranks. For each curve $C$
+double the orders of the cyclic factors of the direct
+sum of the two indicated groups over $K$ and adjoin
+\[
+           b_{ij}(C)-2-c_i-c_j
+           \qquad
+           \left(c_j=
+             \begin{cases}
+                a_j&C=E_{\rm u},\\
+                r_{j,1}&C=E_{\rm f}
+             \end{cases}\right)
+\]
+cyclic factors of order two.
+\end{enumerate}
+Each group carries its perfect alternating pairing, unique
+up to isometry. Any infeasible outputs may be replaced
+arbitrarily. The corank over $K$ equals $a_j\bmod 2$ with
+probability tending to one.
+\end{thm}
+
+For a single favored twist over $\Q$ the distribution through
+all powers is Smith's theorem \cite[Theorem~1.4]{Smith}.
+The work needed for the simultaneous result is to verify
+that, inside the \emph{same} set of primes, one can test
+entries on one factor while annihilating the other factors.
+We give details, since the usual readiness hypothesis for
+every exterior-square test on the full product is false
+for the product polarization.
+
+\subsection{Separation before taking the radical}
+
+Work in the relabeled coordinates on $|z_*|\ge m^{1/4}$,
+with $|z_*|\le m^{0.54}$, at cost $o(1)$.
+Let $J_*$ be all the primes split on both $u$ and $v$.
+The common columns are $A\cup J_*$ and the rows are
+$B\cup J_*$. Use the coordinates of Section~\ref{sec:joint}
+for each $W_j$ and $Q_j$, with $E_{\rm u}$ as $E$ there.
+Write $X_j$ for the image of $W_j$ in the valuation columns.
+
+\begin{lem}\label{lem:directsum}
+With probability tending to one the $W_j$ inject into the
+valuation columns and their images there are in direct sum,
+even after projection onto the large columns. Jointly with
+the base symbols and fixed labels, the $Q_j$ can be sampled
+as independent uniform alternating forms to $o(1)$ in total
+variation. For each $j$ all the valuation coordinates in
+$J_*$ give distinct nonzero functionals on $W_j$, with
+probability tending to one.
+\end{lem}
+\begin{proof}
+Every linear combination from the $W_j$ satisfies the same
+zero tests on the $B$ rows. Thus the small-support and
+constant argument of Theorem~\ref{joint} excludes nonzero
+classes with no large valuation, also in the sum.
+
+Here is a row bound for an ordered $r$-tuple of valuation
+vectors independent on the large columns, where $r$ is fixed.
+For any prescribed right sides in their respective systems
+\eqref{row}, the probability of satisfying the equations is
+at most
+\[
+                      O_r(2^{-r(n_B+n_{J_*})}).
+\]
+Choose $r$ large column positions whose coordinates on the
+tuple form a basis, and one large $B$ position with zero
+coordinates. Discard these positions as rows. At each
+other row the independent edges to the chosen positions
+hit all $r$ outputs, since the sums of its coordinate tuple
+with the basis and with zero span the full space. These edges
+are disjoint between the tested rows.
+
+In a minimal relation among nonzero vectors from distinct
+systems take the first $r$ vectors as above. The last equals
+their sum. Write $D_*$ for its translating class. On a
+$J_*$ row, adding all $r+1$ equations cancels the random
+symbols. What remains is
+\[
+        \sum_{j=1}^r (D_jD_*/\mathfrak p_i)\,x_i^{(j)}
+                            = \text{a fixed bit},
+\]
+renumbering and fixing all the $F$-unit factors. Indeed the
+individual ramified lines change by precisely the indicated
+residue symbols. By \eqref{eq:avoid} at a positive proportion
+of all positions the row is in $J_*$ with at least one
+nonzero coefficient. Counting the first $r$ vectors loses
+a factor $2^{\Omega(m)}$ from these independent constraints.
+The row bound makes the total probability
+$O(2^{r|z_*|-\Omega(m)})=o(1)$.
+This proves directness. The fresh norm wedges of
+Section~\ref{sec:joint} therefore give all the alternating
+forms independently on the $W_j$.
+
+Finally no prescribed nonzero vector of weight at most two
+belongs to the row span together with the fixed constraints,
+except at probability $O_F(2^{-|z_*|})+2^{-\Omega(m)}$,
+by the row-combination argument of Lemma~\ref{exactw}
+with that vector as target. For this use the constraints
+for zero localization at $F$. The case of a zero row
+combination also needs checking. The fixed constraints
+are evaluations of $F$-unit characters on all allowed
+columns. Every nonzero such evaluation has positive density
+of support by Chebotarev, simultaneously for this fixed set
+of characters. A union bound over $O(m^2)$ vectors proves
+the last assertion.
+\end{proof}
+
+\subsection{The inertia labels on the favored curve}
+
+Write $P'$ for the rational point generating $T'$ on
+$E_{\rm f}=E_{\rm u}^\phi$. At a position split on $u,v$
+choose a second point of order two, using the orientation
+in the norm calculation. For a favored class with projection
+$s$ under $\psi$, its two inertia coordinates are the
+valuation $x_i(s)$ and a bit $\beta_i$ in the $P'$ direction.
+Changing the second point adds the first coordinate to the
+second. The torsion Kummer class has coordinates $(0,1)$
+at every such position.
+
+\begin{lem}\label{lem:inertialabels}
+Let $\mathcal J\subset J_*$ be specified by fixed labels,
+the interval list and small primes, with
+$|\mathcal J|\ge m^{0.58}$ with probability tending to one.
+The fixed label fields may be enlarged by any fixed
+$2$-extension unramified off $F$. For each $j$ choose
+a basis of favored two-Selmer modulo its torsion class
+and lifts to two-Selmer. On bounded total basis size,
+with probability tending to one the columns of inertia
+labels at $\mathcal J$, for the combined lists, have
+empirical distribution within $o(1)$ of uniform on all
+binary pairs in the orientation just specified. This holds
+simultaneously for all such choices.
+\end{lem}
+\begin{proof}
+Use the norm-symbol comparison as in Section~\ref{sec:joint}.
+Given the $Q_j$, write $r$ for the sum of their nullities.
+The projections of the favored bases under $\psi$ identify
+with bases of the radicals, after quotient by $\langle u\rangle$.
+Take uniform ordered bases there, with lifts to squareclasses
+determined from the base data and these bases. The lifts to
+favored Selmer then exist and are unique by the isogeny
+calculation on the positive branch. An arbitrary change of
+basis and torsion lifts effects an invertible affine change
+of the columns, independent of the position, so it suffices
+to work with these choices.
+
+Conditional on their dimensions and the base data the radicals
+are independent uniform subspaces. Uniform bases can thus be
+drawn as independent uniform vectors, up to $o(1)$ for dependence
+on bounded $r$, since $\dim W_j\to\infty$.
+By Lemma~\ref{lem:directsum}, the valuation rows of the combined
+list on $\mathcal J$ are pairwise independent uniform vectors
+in this experiment. Their empirical frequencies converge to
+uniform by the second moment. We next show the same for the
+remaining bits conditional on these valuation data.
+
+Let $N=n_A+n_{J_*}$, and write $X$ for the $N$-by-$r$ matrix
+of the chosen valuation columns. In the comparison write
+$\Lambda$ for the $N$-by-$N$ alternating matrix of fresh
+norm-symbol bits. Its small-by-small block is zero.
+Before conditioning on the $Q_j$ these bits are independent.
+Conditioning fixes the restrictions of $\Lambda$ to $X_j$
+for each $j$. For any fixed outcomes and corresponding
+basis choices, the matrix $\Lambda X$ is then uniform on
+an affine space of codimension at most
+\[
+              r^2+r\sum_j a_j=O_{r,t,F}(m^{0.54})
+                         \quad\text{in }\F_2^{N\times r}.
+\]
+Indeed the span of the basis columns is disjoint from the
+small coordinate subspace by Lemma~\ref{lem:directsum}.
+Vary the alternating form by any form zero on the sum
+of the $X_j$ paired with itself, and zero on the small
+subspace paired with itself. In a basis extending the
+chosen columns inside that sum, then adjoining the small
+basis and completing, its values between the chosen
+columns and a complement of the sum can be prescribed
+freely. This gives the asserted bound.
+
+For each projected basis class $s$, the global Shapiro lift
+of $\Omega_s$ must be corrected by a class
+$\chi_e P'$ to be in favored Selmer, by \eqref{eq:primeiso}.
+The squareclass $e$ is unramified off $F$ and the twist
+support, since the global lift is unramified there and
+inertia acts trivially on the two-torsion. At $A$ its
+valuation is fixed already since the projection of the local
+Kummer group under $\psi$ is injective there, and inertia
+of the Shapiro lift is known from the valuation data.
+At $C$ the same argument applies, since the Kummer class
+of $P'$ projects to the nonzero unramified class $u$.
+Thus there are at most
+$2^{n_B+n_{J_*}+O_F(1)}$ choices of correction per column,
+using the $F$-unit factors and the remaining valuation bits.
+At $J_*$ these latter bits give the desired $\beta_i$
+up to fixed translations by the known inertia of the
+Shapiro lift.
+
+For any fixed corrections the matrix $\Lambda X$ is forced.
+In fact at every split place of $L_*$ in the support,
+namely $A\cup J_*$, the tentative corrected classes have
+known inertia, which specifies the entire local Kummer class
+by the inertia isomorphism. The missing unramified bits of
+the Shapiro lifts there are exactly the rows of $\Lambda X$
+up to known additions, by the off-diagonal calculation
+and the diagonal identity. The base symbols determine all
+local bits of the corrections. This argument only uses
+necessary tests on the comparison arrays. The arithmetic
+existence of corrections transfers with $o(1)$ error.
+
+For each fixed positive tolerance, among all possible
+correction bits an $\exp(-\Omega_r(|\mathcal J|))$ fraction
+at most fail empirical uniformity of the second coordinates
+on any given valuation pattern of positive limiting frequency.
+This is the elementary binomial concentration bound, using
+the free bits at $J_*$. Since $n_B+n_{J_*}\le N$, multiplying
+the number of bad choices by the preceding point probability
+for $\Lambda X$ still gives $o(1)$. This proves the lemma.
+\end{proof}
+
+\subsection{Using the higher grid estimate for a product}
+
+We record explicitly the test-by-test use of
+\cite{SmithI}. Consider a product of finitely many elliptic
+curves over $K$, with the product principal polarization,
+and simultaneous quadratic twisting. Use the grids, height
+$H$, coordinates $\pi_s$ and classes $[x_0]$ of
+\cite[Definitions~4.7, 4.15, 4.17]{SmithI}. At a prime
+split on the two-torsion the map $\pi_s$ is its inertia
+coordinate, by the ramification section. The hypotheses on
+alternation and the Poonen--Stoll class hold by the product
+of the rational symmetric divisors at the origins. The
+pairings and torsion portions split as direct sums, and
+all the mixed entries of the pairings vanish.
+
+\begin{lem}\label{lem:smithtest}
+Suppose the total two-Selmer dimension is bounded and the
+numerical hypotheses \textup{(1)--(3)} of
+\cite[Definition~4.19]{SmithI} hold. Suppose a direct
+sum of complements of the torsion portions can be obtained
+as the common kernel of the projections at any prescribed
+fixed number of suitably chosen prefix indices, for large $H$.
+Suppose also that for any basis adapted to the factors on
+these complements, and any ordered pair of distinct basis
+vectors $v_a,v_b$ from the same factor, there are potential
+$a/b$ indices $s_a,s_b$ such that
+\begin{itemize}
+\item $\pi_{s_a}$ kills the other basis vectors than $v_a$,
+and $\pi_{s_b}$ kills the other basis vectors than $v_b$,
+\item $\pi_{s_a}(v_a)\cdot\pi_{s_b}(v_b)\ne0$ in the Weil
+pairing.
+\end{itemize}
+Then on this grid class the successive pairings modulo
+the torsion portions have, to any fixed number of levels,
+the law of independent uniform alternating forms at each
+step on the current radicals of the individual factors,
+up to $o(1)$ in total variation.
+\end{lem}
+\begin{proof}
+We detail the change in Smith's proof because
+\cite[Theorem~6.2]{SmithI} as stated assumes availability
+of the indices for all two-dimensional tests, which we do
+not assume. Fix the level $k$ and a higher class $[x_0]_k$
+of \cite[Definition~4.15]{SmithI}. These classes specify
+the preceding pairings and hence the current spaces.
+Take a nonzero Fourier test of the next alternating
+matrices on the separate factors. It gives the sum $w$
+of the corresponding exterior-square tensors in the
+exterior square of the product space, using the complement
+from $k$ prefix indices. The test is well defined there,
+since torsion lies in every radical. For a nonzero
+coefficient of $w$ in a single factor take the corresponding
+two basis vectors in that factor's current space and extend
+the bases inside each two-Selmer complement. Use the other
+vectors for Smith's codimension-two space $V_0$ in
+\cite[Definition~6.3]{SmithI}. The assumed pair of positions
+therefore gives exactly the associated indices for this
+particular $w$.
+
+For clarity, the proof of the test estimate with these
+indices is unchanged. The passage from
+\cite[Theorem~6.4 to Theorem~6.2, \S6.2]{SmithI} keeps
+this one test and this choice of indices throughout the
+regridding. In the proof of the smaller-grid bound the
+combinatorial estimates of \cite[\S7]{SmithI} use no
+availability of other decompositions. The algebraic step
+\cite[Theorem~8.12, especially (8.7) and pp.~65--66]{SmithI}
+uses the two projections for the chosen decomposition. The complementary vectors project to zero as required,
+and the coefficient $\nu$ of the governing symbol is
+nonzero precisely by the displayed Weil-pairing test
+multiplied by the nonzero coefficient of $w$. The estimates
+in \cite[\S8.2]{SmithI} use the sizes and splitting of
+these same indices, with the lift of $\pi_{s_a}(v_a)$
+in that argument. Thus the use of
+\cite[Definition~4.19(5)]{SmithI} in choosing the indices
+and verifying $\nu\ne0$ is supplied for this test alone.
+The same reasoning only needs the prefix at the level being
+tested. The dimension condition (6.2) there holds for fixed
+$k$ and bounded ranks. We obtain the bound
+$(\log\log H)^{-1/4}$ for the absolute Fourier sum over
+$[x_0]_k$ divided by $\#[x_0]$, as in (6.1) there.
+Equivalently one can use the proof's absolute-value bound
+before taking the real test mean.
+
+There are boundedly many possible histories and tests at
+each fixed depth. Fourier inversion and summation over
+the histories now give the assertion, with no division
+by the probability of a rare higher class.
+\end{proof}
+
+\subsection{Grids for the favored product}
+
+Apply Lemma~\ref{lem:smithtest} to
+$\prod_j (E_{\rm f})_{D_j}$. We give the size and
+sampling details to specify exactly how the two symbol
+comparisons are used. Take a fixed Galois $2$-extension
+$K_*/K$ containing both two-division fields and all the
+quadratic fields of the fixed translations. Enlarge $F$
+as needed for an unpacked tuple $(K_*/K,F,2)$ by
+\cite[Proposition~3.12]{SmithI}, also keeping the earlier
+conditions on $F$. The field $K_*(F)$ of
+\cite[Definition~3.6]{SmithI} is a fixed $2$-extension
+unramified off $F$. Keep its Frobenius labels. At each
+prime choose an extension giving the prescribed representative
+of its conjugacy class. This does not affect a condition
+that an inertia vector be zero, equal to $P'$, or outside
+$\langle P'\rangle$.
+
+For this application refine the sampling interval list
+down to prime norms $\exp(\exp(m^{1/2}))$, keeping the
+width ratio $1+(\log X)^{-3}$. Use singleton sets below
+this range, and keep the previous interval boundaries in
+the large range. One may start at the last full boundary
+below the indicated lower cutoff. These refinements use
+only fixed-field counts and do not require any new
+varying-field prime estimate. Keep the interval labels and
+counts, and discard collisions and cutoff shells as before.
+For each fixed label the number of choices in a nonsingleton
+interval of scale $P$ is $\gg P(\log X)^{-4}$ by fixed-field
+Chebotarev, which applies also at this new lower cutoff.
+
+We obtain full grids in the sense of
+\cite[Definition~4.7]{SmithI}. Indeed take a ramification
+section of the unpacked tuple. At coefficient $\F_2$ a
+character is uniquely a sum of the indicated sections at
+its odd-valuation primes off $F$ and a character unramified
+off $F$. Keep this last character fixed. The local data
+at $F$ are constant on the grid by the class property of
+the ramification section. Thus the tuple is uniform on the
+grid, including with the local restrictions, and all the
+retained statistics of Theorem~\ref{thm:alltwo} are fixed.
+
+The grid height is the product of the maximum norms, so
+$\log H\asymp\log X$ except on negligible grids, by
+discarding norms below $X^{1/2}$ and using the product
+width bound. The number of positions is at most $2m$ with
+high probability. With $\log^{(j)}$ and $\exp^{(j)}$ denoting
+iterated functions, the lower bounds on nonsingleton sizes
+and heights in \cite[Definition~4.19(2)]{SmithI} follow from
+\[
+  \log^{(2)} P\ge m^{1/2}-o(1),\qquad
+  \log\big(P/\#X_s\big)=O(m)
+\]
+for the corresponding sets $X_s$. There are at most
+$\exp(O(m^2))$ grid classes in such a grid, since the
+class symbols and spins in that definition take values
+in fixed finite sets. Thus classes failing the relative
+size bound (4.9) have total probability $o(1)$, by the
+denominator $\exp^{(3)}(\tfrac14\log^{(3)}H)$ allowed there.
+The favored ranks are tight by Lemma~\ref{lem:directsum}
+and the alternating nullity bound. We can work throughout
+on a fixed bounded range of total dimension, then let that
+bound tend to infinity.
+
+Use the positions split completely in $K_*(F)$ in two
+ranges, taking intervals contained in the indicated ranges
+\[
+    m^{0.60}<\log^{(2)}P<m^{0.64},\qquad
+    m/10<\log^{(2)}P<m/5 .
+\]
+They qualify respectively as potential prefix and potential
+$a/b$ positions in \cite[Definition~4.19]{SmithI}, by
+the thresholds $\exp^{(3)}(\tfrac23\log^{(3)}H^2)$
+and $\exp^{(3)}(\tfrac34\log^{(3)}H)$ there.
+Each range has at least $m^{0.58}$ such positions with
+probability tending to one by the fixed-field
+prime-divisor second moment. Apply
+Lemma~\ref{lem:inertialabels} on each range. In the
+prefix range any fixed number of positions can be found
+where the inertia of every chosen basis lift is zero.
+The torsion classes have independent nonzero coordinates
+there, one in each factor, giving precisely the required
+complement. In the other range, for any basis adapted to
+the factors we can find a position killing every vector
+except $v_a$ and sending $v_a$ outside $\langle P'\rangle$
+in its factor, and another killing every vector except
+$v_b$ and sending $v_b$ to $P'$ in the same factor.
+These have the required nonzero pairing. All the indicated
+conditions on inertia are invariant under changes of the
+choice of place above a prime.
+
+The existence of these projections for the given complements
+is a grid-class property by
+\cite[Proposition~4.8]{SmithI} and the fixed torsion
+coordinates. Thus almost all of the mass in our arithmetic
+sample is on classes where the test lemma applies, after
+the stated tightness truncation. No independence of the
+norm symbols conditional on a Smith grid class is being
+asserted. Their distribution was used before this
+conditioning to prove that the required classes have
+full limiting mass.
+
+\subsection{Reconstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alltwo}]
+The preceding argument gives conditional independent
+higher transitions at every fixed depth given the grid
+class. The starting dimensions modulo torsion are the
+nullities of the $Q_j$ by Theorem~\ref{joint} and its
+individual isogeny calculation, so Lemma~\ref{lem:directsum}
+gives precisely the stated sampling rule conditional on
+the coarser retained data. The limiting process reaches
+zero or one almost surely. It cannot increase and has
+positive probability of a strict decrease at every
+dimension greater than one. Its arithmetic counterpart
+cannot drop below the same terminal dimension once
+reached, by alternation. Tight starting dimensions and
+then truncation in depth give the full sequence law in
+total variation. Its eventual dimension is the corank,
+and each drop counts the indicated cyclic factors by
+the Kummer sequence and the perfect alternating pairing
+on the finite quotient. The initial parity is that of $a_j$.
+
+For each translate, $\psi$ from the favored to the
+unfavored side is injective on the two-primary Selmer
+groups with probability tending to one. Indeed its kernel
+is killed by two, hence represented by ordinary two-Selmer
+classes on the favored curve. Their images under $\psi$
+are in the image of $\iota$ and cannot equal the nonzero
+torsion Kummer class on the unfavored side, which projects
+to $v$. Thus a representative in the kernel has projection
+under \eqref{eq:primeiso} in $\langle u\rangle$. By the
+projection calculation in Theorem~\ref{joint} this leaves
+only the torsion class and zero on the favored side, both
+zero in two-primary Selmer. Here neither curve has a
+rational point of order four since both $u,v$ are nonsquare.
+
+The two coranks agree by isogeny. Hence $\psi$ is already
+an isomorphism on the divisible parts and is injective on
+the finite quotients. The adjoint $\phi$ on these quotients
+is surjective. Thus under $\psi$ the favored quotient is
+identified with twice the unfavored quotient with its
+divided pairing, by $\psi\phi=2$ and adjointness as in
+\eqref{eq:reduction}. Subtracting the two-ranks gives
+$a_j-r_{j,1}$ additional cyclic factors of order two.
+
+Finally \eqref{eq:avoid} gives trivial intersection for
+every pair of translates on each side with probability
+tending to one. Multiplying the sample by one fixed
+$D_i$ only translates the local choices at $F$.
+Theorem~\ref{modules} now applies simultaneously,
+giving the last rule, including the number of additional
+cyclic factors. Coranks add by the quadratic isogeny
+decomposition. This proves the theorem.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\bibitem{KK} D.~Kane and Z.~Klagsbrun, On the joint distribution of
+$\mathrm{Sel}_\phi(E/\Q)$ and $\mathrm{Sel}_{\hat\phi}(E'/\Q)$ in
+quadratic twist families, \href{https://arxiv.org/abs/1702.02687}{arXiv:1702.02687}.
+\bibitem{KLO} Z.~Klagsbrun and R.~J.~Lemke Oliver, The distribution
+of $2$-Selmer ranks of quadratic twists of elliptic curves with partial
+two-torsion, \emph{Mathematika} \textbf{62} (2016), 67--78,
+\href{https://arxiv.org/abs/1307.7030}{arXiv:1307.7030}.
+\bibitem{LOS} R.~J.~Lemke Oliver and A.~Smith, Faithful Artin induction
+and the Chebotarev density theorem,
+\href{https://arxiv.org/abs/2405.08383}{arXiv:2405.08383}.
+\bibitem{Kramer} K.~Kramer, Arithmetic of elliptic curves upon
+quadratic extension, Trans. Amer. Math. Soc. \textbf{264}
+(1981), 121--135.
+\bibitem{MS2} A.~Morgan and A.~Smith,
+Field change for the Cassels--Tate pairing and applications to class groups,
+\href{https://arxiv.org/abs/2206.13403}{arXiv:2206.13403}.
+\bibitem{MS} A.~Morgan and A.~Smith, The Cassels--Tate
+pairing for finite Galois modules,
+\href{https://arxiv.org/abs/2103.08530}{arXiv:2103.08530}.
+\bibitem{KMR} Z. Klagsbrun, B. Mazur and K. Rubin,
+A Markov model for Selmer ranks in families of twists,
+\emph{Compos. Math.} \textbf{150} (2014), 1077--1106.
+\bibitem{LO} J. C. Lagarias and A. M. Odlyzko,
+Effective versions of the Chebotarev density theorem,
+in \emph{Algebraic Number Fields: $L$-functions and Galois
+Properties}, Academic Press, 1977, 409--464.
+\bibitem{MP} A. Morgan and R. Paterson,
+On $2$-Selmer groups of twists after quadratic extension,
+\emph{J. Lond. Math. Soc.} (2) \textbf{105} (2022), 1110--1166,
+\href{https://arxiv.org/abs/2011.04374}{arXiv:2011.04374}.
+\bibitem{P} R. Paterson,
+Quadratic twists as random variables,
+\emph{Trans. Amer. Math. Soc.} \textbf{379} (2026), 2823--2863,
+\href{https://arxiv.org/abs/2401.08836}{arXiv:2401.08836}.
+\bibitem{SmithI} A. Smith, The distribution of $\ell^\infty$-Selmer
+groups in degree $\ell$ twist families I,
+\href{https://arxiv.org/abs/2207.05674v2}{arXiv:2207.05674v2}.
+\bibitem{Smith} A. Smith, The distribution of $\ell^\infty$-Selmer
+groups in degree $\ell$ twist families II,
+\href{https://arxiv.org/abs/2207.05143}{arXiv:2207.05143}.
+\end{thebibliography}
+\end{document}
