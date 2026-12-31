@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Hodge levels and abelian realization](abelian-level/) | A classification on all powers, minimum-degree formula, sharp level-two bound and sharp extremal and limiting ratios in every dimension | Arbitrary auxiliary abelian varieties. Joint extremal bounds leave some parity cases open. Other smooth projective sources remain possible |
 | [Singular supports and coniveau](singular-supports/) | Quantitative obstructions in every codimension, a sharp rational-map extension criterion for log canonical sources and a Lagrangian surface from a Picard curve | Proposed proofs over the complex numbers. The deformed surface recovers a known case of Weil-class algebraicity |
 | [Four factors and split determinants](four-factors/) | A reduction of abelian Hodge to codimension two and split Weil classes, sharp generation lengths and a single-class test on a regular Kuga–Satake variety | Rational Hodge tensors with arbitrary auxiliary abelian varieties. Algebraicity of the remaining inputs is open |
 | [Finite cycle ranks and the Lefschetz standard conjecture](lefschetz-ranks/) | Two numerical ranks differ by one or zero according to algebraicity of the last inverse. The same defect controls asymptotic growth and a singular map on a projective bundle | Rank test assumes the conjecture on the sections. The universal formulation uses induction. The required strict rank inequality and general conjecture remain open |
