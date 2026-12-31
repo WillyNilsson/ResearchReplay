@@ -22,7 +22,7 @@ checked = re.findall(r"'(Nilsson\.[^']+)' depends on axioms: \[([^\]]*)\]",text)
 assert len(set(names)) == len(names) == len(checked)
 assert set(names) == {name for name, _ in checked}
 for name, ax in checked:
-    assert set(ax.split(", ")) <= {"propext","Classical.choice","Quot.sound"}, (name,ax)
+    assert set(a.strip() for a in ax.split(",")) <= {"propext","Classical.choice","Quot.sound"}, (name,ax)
 print("Axiom audit passed for", len(names), "declarations")
 PY
 mapfile -t roots < <(awk '/^#print axioms / {print $3}' Audit.lean)
