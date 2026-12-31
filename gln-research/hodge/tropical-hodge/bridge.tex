@@ -1,0 +1,963 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,xcolor,titlesec,enumitem}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\setlist{itemsep=1.5pt,topsep=5pt,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate,1]{label=(\roman*)}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Developed with substantial AI assistance. No peer review, formal verification or claim of priority.\par}}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathcal F}
+\newcommand{\St}{\mathsf S}
+\newcommand{\B}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\MW}{\operatorname{MW}}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\RHR}{\mathrm{HR}}
+\newcommand{\RHL}{\mathrm{HL}}
+\newcommand{\om}{\omega}
+\newcommand{\ts}{\otimes}
+\newcommand{\la}{\bigwedge}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\clr}{\mathrm{cl}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Gys}{\operatorname{Gys}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\slie}{\mathfrak {sl}_2}
+\newcommand{\ST}[2]{\St^{#1,#2}}
+\newcommand{\del}{\partial}
+\newcommand{\htf}{\mathsf t}
+\newcommand{\Cone}{\operatorname{cone}}
+\hypersetup{pdftitle={Tropical monodromy, cup product and integral cycles in families}}
+\pagestyle{plain}
+\begin{document}
+\drafttitle{TROPICAL GEOMETRY \enspace / \enspace COHOMOLOGY}
+{Tropical monodromy, cup product\\ and integral cycles in families}
+{We give a cochain comparison of tropical cohomology with a complex of Chow rings of stars. A single substitution computes both monodromy and multiplication by toric classes. A trace formula evaluates the comparison on any balanced weight. It gives representatives of the real diagonal wave kernel on a fixed simplicial subdivision, allowing real directions. For canonical compactifications with positive quasilinear charts we obtain the wave isomorphisms, and for strictly convex toric classes hard Lefschetz and the bilinear relations, with arbitrary real offsets. Using the affine filtration and incidence ideas of Adkins, we construct signed integral tropical cycles simultaneously on a cone of parameters. This gives the integral wave-kernel statement with rational face directions and real offsets. An ordinary variation of rational Hodge structures realizes the resulting correspondence spaces.}
+
+\section{Results and scope}
+A tropical cochain has two degrees. It assigns a $p$-form to each $q$-cell, with the form read on the incident branches. There are two operations of interest. Taking a difference of positions uses up one form variable and raises the cell degree by one. This is the wave. Multiplication by a divisor raises both degrees by one. The former sees the actual lengths, even when all directions are rational. The latter must be compared with the cup product on the original space to use a Lefschetz theorem for cycles.
+
+We give a model in which the two operators, the pairing, and the evaluation on polyhedral cycles can all be computed before taking cohomology. The model uses the Steenbrink complex of Amini and Piquerez~\cite{AP,CS}. Its coefficients are normalized by the \emph{actual} simplex volumes. A finite polynomial with exterior coefficients gives the comparison. The top-degree evaluation will also explain why the comparison identifies a particular cycle class.
+
+\subsection{Conventions}
+Let $Y$ be a pure $d$-dimensional finite polyhedral complex in a real vector space $V$, with pointed cells, whose recession cones form a simplicial fan $\Delta$. Write $X$ for the closure in the tropical toric space of $\Delta$. The main example is smooth support with integral matroidal local charts. For the arithmetic of cycle classes assume a lattice, rational directions, and unimodular $\Delta$. \emph{No condition is imposed on the real offsets.} In the real calculations we allow real linear versions of the charts with positive balanced volume elements. A simplicial subdivision used for computation can have irrational directions.
+
+More generally, we allow the local models at finite points to be effective quasilinear fans in the sense of \cite[Definition 7.3]{Fans} with their positive weights, including ordinary Euclidean factors. Use a compatible fundamental cycle on the support. For the arithmetic statements the local charts are integral and the volume weights rational. The real calculations use charts obtained by real linear change, including the quotient models specified in Section~\ref{sec:local}. The word \emph{smooth} below includes these models. Integral cycles are considered in homology. We use integral Poincar\'e duality only for unitary charts, with fundamental weights of absolute value one. Rational duality suffices for general positive weights.
+
+Write $H^{p,q}$ for tropical cohomology, $N$ for the cohomological wave with the sign specified in Section~\ref{sec:log}. On the real groups it has bidegree $(-1,1)$. Write $W$ for the corresponding homological eigenwave of bidegree $(1,-1)$. We use total signs in cup products. On $H^{n,n}$ the conversion between a signed evaluation in our formulas and the ordinary evaluation of a cellular cochain on an oriented, framed $n$-chain uses
+\[
+ c_n=(-1)^{n(n+1)/2}.
+\]
+In particular $\tr_X$ on $H^{d,d}$ is $c_d$ times fundamental-chain evaluation. These conventions are fixed together, including the sign of a first Chern class.
+
+\begin{thm}[Real comparison and representatives]\label{th:real}
+Take a simplicial subdivision of $Y$ keeping $\Delta$ at infinity. There is an explicit quasi-isomorphism through a differential graded algebra between the real tropical cochain complex of $X$ and the star complex \eqref{eq:st}. It intertwines the wave, multiplication by support-function classes and the pairings as in \eqref{eq:pair}. The kernel of
+\[
+ N:H^{p,p}(X,\R)\longrightarrow H^{p-1,p+1}(X,\R)
+\]
+consists precisely of classes of balanced real weights on the $(d-p)$-faces of that subdivision, using the directions of its faces. This holds without a projectivity assumption. When the data and the subdivision are rational the assertion works over $\Q$.
+\end{thm}
+The real assertion allows framed polyhedra in irrational directions. It does not by itself give rational-direction representatives of rational classes. Even the real kernel of an operator with irrational coefficients need not be spanned by the rational elements of the kernel.
+
+\begin{thm}[Polarization and wave]\label{th:hl}
+In the real setting, for $p\ge q$,
+\[
+ N^{p-q}:H^{p,q}\xrightarrow{\ \sim\ }H^{q,p}.
+\]
+For a strictly convex conewise linear function $h$ on $\Delta$, let $L$ be cup product by the associated toric class. For $p+q\le d$,
+\[
+ L^{d-p-q}:H^{p,q}\xrightarrow{\ \sim\ }H^{d-q,d-p}.
+\]
+For $p\ge q$ and $p+q\le d$, put $a=p-q$, $b=d-p-q$. On $\ker N^{a+1}\cap\ker L^{b+1}$ in $H^{p,q}$ the form
+\begin{equation}\label{eq:HR}
+ (x,y)\ \longmapsto\ (-1)^{q+a(a-1)/2}\tr_X(x\smile N^a L^b y)
+\end{equation}
+is symmetric positive definite. The wave isomorphism requires no strictly convex function on $\Delta$.
+\end{thm}
+Here strict convexity at a cone means that a linear form agrees on it and lies strictly below $h$ off it on all its cofaces. Global supporting forms on the entire fan suffice. We explain the passage to the local definition in Section~\ref{sec:descent}.
+
+\begin{thm}[Integral tropical cycles]\label{th:integral}
+Return to the integral charts and assume $\Delta$ is unimodular. No projectivity of $\Delta$ is required. For every $n$ the image of the signed integral balanced cycles in $H_{n,n}(X,\Z)$ is
+\begin{equation}\label{eq:integral}
+ \ker\big(W:H_{n,n}(X,\Z)\longrightarrow H_{n+1,n-1}(X,\R)\big).
+\end{equation}
+One uses rational directions, arbitrary real offsets and the product convention at infinity of \cite{Ad}. The rational statement follows as well. On rational cycle classes numerical and homological equivalence agree. Representatives may be chosen with vertex coordinates in any fixed nonzero finite-dimensional rational subspace of $\R$ containing all the defining offsets and vertex coordinates.
+\end{thm}
+
+In fact we obtain one balanced construction for an entire family, including torsion classes. Replace a rational basis of the offsets by independent parameters. On a closed rational parameter cone away from changes of the original face diagram, the common wave kernel has simultaneous integral representatives. A fixed finite list of homogeneous linear vertex formulas suffices for all of them. The precise assertion, including the parameter lattice and the exceptional slices, is in Section~\ref{sec:family}.
+
+\subsection{Relation to the literature}
+Amini and Piquerez introduced the star and monodromy formalism used here. Their Theorem~1.4 in \cite{AP} states a K\"ahler package in the unimodular setting. Their Theorem~1.1 and Conjecture~1.2 in \cite{CS} distinguish rational triangulability from the general question. Their Theorem~1.3 there treats numerical equivalence in the rationally triangulable case. See also the announcement \cite{Talk}. For a related calculus of forms with star Chow coefficients, including the description of weights by compatible vertex classes, see Amini, Piquerez and Wu \cite[\S4.4]{APW}. Mikami \cite[Theorems 1.1 and 1.4]{Mik} gives a logarithmic construction of a tropical spectral sequence and identifies the wave as a residue. The height extension in our comparison likewise gives a connecting map. Here we use an explicit substitution into a product complex with a trace on arbitrary balanced weights, allowing real rays in the subdivision. The real wave in the absence of rational triangulability is central to this distinction. We make an operator comparison directly on cochains. We do not infer multiplicative compatibility from a degeneration or a dimension count.
+
+Adkins~\cite{Ad} gives a Lefschetz criterion for integral representatives and formulates cup-product and numerical inputs for general projective compactifications. We use the affine filtration, the weight argument, and the idea of moving offsets together from that work. Our proof gives the ordinary lift and a single relative fan resolution directly, including the effect of recession directions and specialization. We do not assume its filling, saturation or cycle theorem in proving Theorem~\ref{th:integral}. The real-direction representatives instead come from a short cochain lifting argument. Section~\ref{sec:ordinary} identifies the rational wave kernel with ordinary Hodge classes in a particular variation. No lifting of a tropical cycle to an algebraic cycle on a complex variety is asserted.
+
+\section{Cells, volumes and the rings of stars}\label{sec:local}
+\subsection{Simplicial cells}
+A simplicial cell is written
+\[
+ P_S=\operatorname{conv}(v_i:i\in\sigma)+\sum_{\rho\in U}\R_{\ge0}v_\rho,
+ \qquad S=\sigma\sqcup U,\quad \sigma\ne\varnothing.
+\]
+Use distinct labels for the finite vertices and the rays of $\Delta$. In the height space $\widehat V=V\oplus\R$ write $u_i=(v_i,1)$ for a finite vertex, $u_\rho=(v_\rho,0)$ for a ray, and $\htf$ for the last coordinate. The $u_i$, $i\in S$, are independent. Use the same nonzero positive generator of each ray throughout. An arbitrary complex as in Section 1 has a simplicial subdivision keeping its recession fan. Lift its finite vertices by generic heights, its recession generators by height zero, and take the lower hull in each cell. The construction agrees on faces. Each potential dependence among homogenized generators involves a finite vertex, so generic heights suffice.
+
+The closed extended cell is the finite simplex times $[0,\infty]^U$. Its open cells are indexed, across the complex, by $(S,R)$ with $R\subset U$, where precisely $R$ has gone to infinity and $U\setminus R$ consists of positive finite coordinates. The dimension is $|S|-1-|R|$. In a coface, $S$ can grow and $R$ can shrink. This description uses that two cells containing $R$ in their recession cones meet after projection modulo $R$ exactly in the projection of their intersection. Indeed one can add sufficiently large multiples of the rays in $R$ to any two lifts of a common projected point to make them agree. The same observation gives the product charts at infinity.
+
+Let $\Sigma_S$ be the fan of cofaces in $\widehat V/\lin(u_i:i\in S)$. Its ray vectors are the images of $u_j$ for $j\notin S$ with $S+j$ a cell. It is the usual star in $V$ modulo the tangent directions of $P_S$. We use $\dim\Sigma_S=d-|S|+1$. Every multi-tangent space below uses the sum of exterior powers of the incident maximal tangent spaces, taken \emph{inside} the exterior power of the ambient space. Its dual $\F^p$ can be read as ambient forms modulo forms vanishing on every incident branch. At infinity use the quotient by $\lin(v_i:i\in R)$. Cochain maps to cofaces are restrictions, including pullback along quotient maps when a sedentary coordinate is freed. These descriptions depend only on the support. Real subdivisions preserve the sheaves of real multi-cotangents and their cohomology. On cells the cellular cochain calculation follows by filtering by dimension, since each open cell has compactly supported cohomology in its dimension only.
+
+\subsection{Real normalization}
+On each oriented maximal cell take a positive tangent $d$-vector, reversing with the orientation. These vectors form the balanced fundamental chain. In integral charts take the primitive lattice volume vector. The real case needed here allows linear changes of the indicated local supports, with the corresponding local volume vectors up to a common positive scalar. It includes all real subdivisions in the paper. Quotient by a subspace in the lineality of a local support preserves these charts. Indeed after a splitting, the local support is the product of that lineality with the quotient by that lineality, and any change of coordinates inside the lineality preserves it. In rational coordinates, a quotient by a rational subspace of the lineality is a star after a suitable subdivision. Quasilinear fans are stable under stars and changes of subdivision \cite[Proposition 7.4 and Corollary 7.15]{Fans}. For a real subspace, a change of basis inside the lineality reduces to this case.
+
+For a maximal $S$ set $\om_S>0$ to be the coefficient of the fundamental vector relative to the frame
+\[
+ (v_i-v_{i_0}:i\in\sigma\setminus\{i_0\}),\quad (v_\rho:\rho\in U)
+\]
+with the orientation in that order. Thus $\om_S$ is the reciprocal of the absolute determinant in a lattice chart with primitive volume. In the stars one uses \emph{the same} $\om_S$ on the maximal coface $S$ of every face, now relative to the projected remaining generators. This is quotient volume by the frame of the face. The balancing condition in these coordinates at a codimension-one face $T$ says
+\[
+ \sum_{j:T+j\ \mathrm{maximal}}\om_{T+j}u_j=0
+                         \pmod{\lin(u_i:i\in T)}.
+\]
+The rule holds also for any balanced $n$-weight $w$, using the corresponding frames on $n$-cells. Indeed the cellular boundary, expressed by adjoining the extra generator to the common frame, is this equation. At infinity a top frame loses a direction under projection, so contributes zero. The variable $w$ in this paper denotes the \emph{coefficient in the frame}, with the same conversion from ordinary lattice weights by a positive volume factor.
+
+\subsection{Algebra}
+For a simplicial fan $\Sigma$ with ray vectors $z_i$ use the real Chow ring
+\[
+ A(\Sigma)=\R[x_i]/\left(x_I\ (I\text{ a nonface}),\
+                 \sum_i m(z_i)x_i\ (m\text{ linear})\right),
+ \qquad x_I=\prod_{i\in I}x_i .
+\]
+Write $A_S=A(\Sigma_S)$ and grade the ring by polynomial degree. For convenience also define $x_i$ on $A_S$ for indices in $S$. They are determined, using independence, by
+\begin{equation}\label{eq:linear}
+ \sum_i m(u_i)x_i=0\qquad (m\in\widehat V^*),
+\end{equation}
+where an external non-neighbor has $x_i=0$. In particular $\sum_{i\ {\rm finite}}x_i=0$. A term on a noncell is always zero. For $S\subset T$ restriction sends each $x_i$ to its namesake. For $T=S+j$ the Gysin map back takes a polynomial lift and multiplies it by $x_j$. These rules are well-defined. A nonface on the larger star is killed by adjoining $j$, and the linear relations can be read in \eqref{eq:linear} on both sides. For restriction of a nonface, after removing newly internal indices the remaining indices still fail to give a coface.
+
+The maps are transitive and satisfy the projection formula. Adding and removing distinct indices commute on an incidence square, giving zero when the required common coface is missing. Restriction after Gysin multiplies by the internal $x_j$. These facts follow on polynomial lifts. In particular for a weight $w$ as above there are degree functionals
+\[
+ \deg_{S,w}:A_S^{n-|S|+1}\longrightarrow\R,\qquad
+ \deg_{S,w}x_I=w_{S\cup I}\qquad(I\text{ external squarefree})
+\]
+with $\deg_{S,w}\Gys=\deg_{S+j,w}$. We write $\deg_S$ when $w=\om$. We justify existence and the duality properties next.
+
+
+\subsection{Local Chow and Deligne calculations with real rays}
+We record the needed real-linear form of the local results of \cite{AP,CS,Fans,Del,FY}. The real simplicial Chow calculation is explicitly included in \cite[\S8.5]{FY}. We give the arguments to make the normalization and the maps of stars transparent. In particular we need the Deligne sequence even for a subdivision whose rays cannot be made simultaneously rational by a change of basis.
+
+\begin{lem}\label{lem:local}
+Let $\Sigma$ be a simplicial fan of dimension $D$ with one of the local supports above. Write $\Sigma/I$ for its star at a cone $I$, and $K$ for its cubical compactification. Then
+\begin{enumerate}
+\item $A^k(\Sigma)=H^{k,k}(K,\R)$ as a graded ring, with top degree given by the indicated volume weights. This ring satisfies Poincar\'e duality. Evaluation on squarefree monomials identifies the dual of $A^k$ with balanced coefficients on the $k$-cones.
+\item With incidence signs from the fixed order on the rays, the sequence
+\begin{equation}\label{eq:deligne}
+ 0\longrightarrow\F^l(0)\longrightarrow
+ \bigoplus_{|I|=l} A^0(\Sigma/I)
+ \longrightarrow\bigoplus_{|I|=l-1} A^1(\Sigma/I)
+ \longrightarrow\cdots\longrightarrow A^l(\Sigma)\longrightarrow 0
+\end{equation}
+is exact. The first map evaluates on the ordered ray vectors. Subsequent maps are alternating sums of Gysin maps. For $l=0$ the assertion is the identity.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+\emph{Duality in the real charts.}
+We use the local Poincar\'e duality computation for matroidal support of Jell--Rau--Shaw \cite[Proposition 5.5, Lemma 5.8 and proof of Theorem 5.3]{JRS}. Here is why the real version applies. At a finite point of a star the support in question is a real linear copy of a rational one with local duality. For the quasilinear case we use \cite[Theorems 1.2 and 1.3]{Del} for this rational local input. At infinity it is such a copy times half-open tropical intervals with their closed ends. This follows by quotienting by the span of a face, which is in the lineality of the local support at a point in its relative interior. The real multi-tangents, the projection maps, and cap by a volume vector commute with linear isomorphisms and with splitting off the lineality. A positive common scalar in a fundamental cycle multiplies the cap isomorphism by that scalar. Subdividing preserves the local chain calculation, by the cellular subdivision of each open cell with constant coefficients. Thus the same local cap isomorphism holds at every point. It gives the global one by the local-to-global argument of \cite{JRS}, equivalently by the quasi-isomorphism from multi-cotangents to the complex of local Borel--Moore chains given by cap, checked on stalks. This use of duality does not assign lattices to irrational rays.
+
+\emph{Cubical chains.}
+For a fixed form index $k$, the homological group on an open cube $(U,R)$ has coefficient
+$\F_k(U)$ projected modulo the vectors $z_i$ for $i\in R$, in chain degree $|U|-|R|$. Filter by $|U|$. At fixed $U$ only projection to an infinite face remains. Split off the span of all $z_i$ in $U$ in the incident tangent spaces using a common linear complement. A term with a given subset of those exterior factors gives the augmented Boolean complex in the unused indices. It is acyclic unless every index of $U$ is used. Therefore the subcomplex on $R=\varnothing$ with coefficient divisible in the exterior algebra by all the vectors of $U$ is a quasi-isomorphism. It is indeed a subcomplex, since all its projections to infinity vanish.
+
+In particular $H_{k,j}(K)=0$ for $j>k$. By duality it is zero also for $j<k$. In degree $k$ we have exactly the balanced $k$-weights, on the vectors $\bigwedge_{i\in U}z_i$, with no boundaries in this smaller complex.
+
+\emph{Generators and multiplication.}
+For ray values $h_i$, take a linear form $m_R$ agreeing with them on $R$ at every sedentarity $R$, with $m_\varnothing=0$. On a directed edge from $R$ to $R'$ use $m_R-m_{R'}$ restricted to the common chart. More precisely this is a cochain on the edge, so both forms are read modulo the directions at infinity throughout the edge. The difference annihilates those directions. It is closed by telescoping, and changing extensions changes it by a coboundary. Denote the class for the $i$th indicator by $x_i$. A globally linear function gives zero, by choosing the same form throughout, allowing also a change of $m_\varnothing$.
+
+On the closure of a cone $U$, when evaluating on the tangent frame one can choose extensions on its span equal to the coordinate dual for $i$ if $i\in R$, zero otherwise. The $i$th class then restricts in the tangent directions to minus the generator on that interval if $i\in U$, zero if $i\notin U$. To use this calculation on a cycle, one may take $m_R=0$ whenever $i\notin R$. In a product of $k$ distinct indicators every contributing $k$-cube must therefore contain all $k$ rays. On that cube the stated choices are simultaneous. The signed value of the product on a balanced weight is its coefficient at that cube. Indeed there are $k$ minus signs and $k(k-1)/2$ exchanges of a form with a cell degree. This gives $c_k$ before the signed normalization. For a nonface the same test gives zero on every homology class. Thus the Chow presentation maps to cohomology and the squarefree products span by the chain calculation.
+
+They also span the abstract quotient. In a monomial with a repeated index, use a linear form dual to that index on its support and replace one copy by a combination of new indices. Each step increases the support or gives zero. A functional on the quotient consequently injects into the space of coefficient systems on $k$-cones. Testing a linear relation times $x_I$ with $|I|=k-1$ against a form annihilating the rays of $I$ gives balancing. This proves equality of dimensions and the claimed identification. On a closed stratum at infinity the same slope construction subtracts a linear extension on the fixed rays and descends. Hence its pullback is Chow restriction. The projection formula on monomials and the common volume normalization identify its adjoint with Gysin.
+
+\emph{Exactness.}
+Resolve extension by zero from the open fan to $K$ by alternating restrictions to the closed strata at infinity, starting with $K$. This is exact on each stalk by the augmented simplex on the sedentary indices. The cochain version uses the same resolution on every cell. Apply it in form degree $D-l$. Each compactified star has cohomology only in cell degree $D-l$. On the open fan the compactly supported cohomology in that form degree is concentrated in degree $D$ with group $\F_l(0)$. Indeed duality identifies it with ordinary homology with multi-tangents, computed by the vertex since the fan contracts radially with its coefficients mapping to the vertex. Equivalently, on the finite fan a sheaf constant on each radial stratum has ordinary cohomology given by its stalk at the origin, by the cone filtration. Dualizing the resulting single row and using the adjoint identification gives \eqref{eq:deligne}. To check the left arrow directly, evaluation kills the first Gysin sum by the linear relations on each $(l-1)$-cone. The evaluations are injective since these wedges span the multi-tangents at the vertex. The dimension just computed gives the full kernel.
+\end{proof}
+
+
+\section{A logarithmic cochain algebra}\label{sec:log}
+\subsection{Local construction}
+For the cell $(S,R)$ form
+\begin{equation}\label{eq:B}
+ \B_{S,R}=\bigoplus_{\substack{I\cap R=\varnothing\\S\cup I\ {\rm a\ cell}}}
+              e_I A_{S\cup I}.
+\end{equation}
+The $e_i$ are exterior variables of bidegree $(1,0)$. A Chow element of degree $k$ has bidegree $(k,k)$. Here $I$ can contain indices of $S$. To multiply, restrict to the common union and take the exterior product, with nonfaces giving zero. Each variable $x_i$ without an exterior factor denotes the corresponding class at $S$. Use the differential and distinguished element
+\[
+ d_{\log}=\sum_i x_i\iota_i,\qquad
+ \theta=\sum_{i\ {\rm finite}} e_i ,
+\]
+where $\iota_i$ is left contraction with the $i$th dual basis vector. On removing an external index the notation $x_i$ means Gysin and on removing an internal index it means multiplication. These formulas define a differential graded algebra, graded for signs by total degree. One can present \eqref{eq:B} as the exterior algebra over $A_S$ with the coefficient of $e_I$ factored by the kernel of restriction to $S\cup I$. Multiplication by $x_i$ after deleting $i$ kills this kernel by the projection formula. This proves that the derivation $d_{\log}e_i=x_i$ is well defined. It has bidegree $(0,1)$, squares to zero and annihilates $\theta$. Restriction to cofaces is by the same symbols, with the coefficient restrictions of Section~\ref{sec:local}. The incidence identities show it is a chain map.
+
+Let $\widehat\F^p$ denote the multi-cotangents of the height cones on the incident cells, modulo the directions in $R$ at infinity. Take the incident spans in $\widehat V/\lin(u_\rho:\rho\in R)$ before imposing height zero on tangent vectors. There are natural maps
+\begin{equation}\label{eq:evaluation}
+ \widehat\F^\bullet\longrightarrow\B,\qquad
+ m\longmapsto\sum_i m(u_i)e_i,\qquad \htf\longmapsto\theta .
+\end{equation}
+Use the exterior extension for higher degrees. The map factors through forms on the branches since the coefficient of $e_I$ is evaluation on vectors of a common branch. It takes values in closed elements by \eqref{eq:linear}.
+
+\begin{lem}\label{lem:B}
+The maps $\widehat\F^\bullet\to\B$ and $\F^\bullet\to\B/(\theta)$ are quasi-isomorphisms on cells. In both sheaves on the left the second degree is zero.
+\end{lem}
+\begin{proof}
+Choose linear forms dual on $S$ to the generators indexed by $S\setminus R$ and vanishing on $R$. Replace each corresponding internal exterior variable by the closed sum in \eqref{eq:evaluation}. This is a triangular change adding only external variables, invertible with the coefficient restrictions in \eqref{eq:B}. In fact the internal variables originally form a free exterior factor over the external algebra. The remaining differential acts on the external variables and is exactly \eqref{eq:deligne} without its left term, degree by degree. Its kernel at second degree zero is evaluation of forms on the star. Splitting the incident cone spans into their common $S\setminus R$ directions and the star proves the first assertion. In the closed internal basis one may replace a vector by $\theta$, since $\htf$ is nonzero on any finite vertex. Factoring it out leaves the exterior forms on the ordinary tangent directions, proving the second assertion.
+\end{proof}
+
+\subsection{A variable for monodromy}
+Adjoin the divided powers $u^{[r]}=u^r/r!$ of one even variable of bidegree $(1,-1)$, unrelated to the vectors $u_i$. Set $\partial_u u^{[r]}=u^{[r-1]}$, with negative indices zero. The internal differential on $\B[u]$ is
+\[
+ d_{\rm int}=d_{\log}+\theta\,\partial_u .
+\]
+Setting $u=0$ and reducing modulo $\theta$ gives a quasi-isomorphism to $\B/(\theta)$. This follows in the closed internal basis above by canceling $u^{[r+1]}$ against $\theta u^{[r]}$. Everything is finite for fixed first degree. We obtain a zigzag of multiplicative quasi-isomorphisms
+\begin{equation}\label{eq:zig}
+ C(X,\F^\bullet)\longrightarrow C(X,\B/(\theta))
+       \longleftarrow C(X,\B[u]).
+\end{equation}
+Here $C$ denotes cellular cochains with second degree including the cell degree $c$, and total differential
+\[
+ D=\delta+(-1)^{c+1}d_{\rm int}.
+\]
+Thus we use the negative of the displayed internal differential in totalization. The cellwise assertions imply the global ones by filtering by $c$.
+
+We use the Alexander--Whitney diagonal on each ordered simplex, the directed interval diagonal on each interval from $0$ to $\infty$, and their tensor product with the usual signs. The coefficient from the first factor passes the cell degree of the second factor with the sign of its internal total degree. This gives an associative cochain product, using restriction of both factors to the cell being evaluated. The formula computes cup product. For clarity, one can compare it to the flag resolution with coefficient at the last face. The subdivision chain map sends an oriented cell to the sum of its oriented maximal flags. Its dual with coefficients is a quasi-isomorphism by filtering flags by terminal cell and using relative cohomology modulo the boundary. The two diagonals after subdivision are chain homotopic inside the square of each closed cell. Induct on the cell dimension, filling the discrepancy already corrected on the boundary in the contractible square, starting with equality on vertices. All terms are carried by the cell, so evaluation after coefficient restriction gives the same comparison with these diagrams. Equivalently, on the face poset this is the diagonal comparison for the free cellular resolution with each cell generator supported on its cofaces.
+
+\begin{lem}[Wave and toric class]\label{lem:operators}
+On the right hand side of \eqref{eq:zig}, the operator $\partial_u$ induces the cohomological wave. The global degree $(1,1)$ zero-cell cocycle
+\begin{equation}\label{eq:toric}
+ X_h=\sum_{\rho\in\Delta(1)} h(v_\rho)x_\rho
+\end{equation}
+induces the toric class, with the edge convention $m_R-m_{R'}$ of Lemma~\ref{lem:local}. Each individual $x_i$ for a finite vertex gives zero in cohomology.
+\end{lem}
+\begin{proof}
+The short exact sequence on the height forms has quotient $\F^\bullet$, with kernel given by left multiplication by $\htf$ on $\F^{\bullet-1}$. On total cochains left multiplication includes $(-1)^c$. Use this convention for its connecting map. If $z=\sum z_r u^{[r]}$ is closed, the constant equation is
+\[
+ D_{\B}z_0=\theta z_1
+\]
+with $\theta$ on the left in the cochain product. Hence the connecting map is represented by $\partial_u$ under the comparison.
+
+To identify the convention, take a point in the relative interior of each cell, in its own stratum. On a flag lift a form to a height form annihilating the last chosen point at height one. In the coboundary the discrepancy comes only from omitting the last face. It is contraction with the displacement from the preceding point to the last one, projecting the latter to the preceding stratum when needed. Indeed for a linear form its lift at $b$ is $m-m(b)\htf$ and the difference between the lifts at $b$ and $b'$ is $m(b'-b)\htf$. The exterior expansion gives left contraction. The sign of the last face is canceled by the cochain sign for left multiplication by $\htf$. This is the last-edge formula for the wave, fixing our convention in every degree. The opposite sign convention changes neither the kernels nor the isomorphism statements.
+
+For \eqref{eq:toric}, let $h_i=0$ at the finite vertices. At a zero-cell of sedentarity $R$ choose $m_R$ linear on $V$ agreeing with the ray values on $R$, and extend with zero height coefficient. The element
+\[
+ \eta_R=\sum_{i\notin R}\big(h_i-m_R(u_i)\big)e_i
+\]
+satisfies $d_{\log}\eta_R=X_h$ there. Thus $X_h$ is cohomologous to $\delta\eta$, the slope-difference cocycle on edges by \eqref{eq:evaluation}. This is the restriction of the identical cocycle from the ambient toric space. A finite $e_i$ is globally available with $\delta e_i=0$, so $x_i=-D e_i$. All displayed Chow classes are independent of $u$ and killed by $\partial_u$.
+\end{proof}
+
+
+\section{The comparison by one polynomial}\label{sec:st}
+\subsection{Removing interval coordinates}
+Take the subalgebra $C_0$ of $C(X,\B[u])$ specified by cochains on bounded simplices $\sigma$ with exterior indices $I$ all finite. Extend by restriction to all $(\sigma\sqcup U,U)$ and by zero to cells with a free interval coordinate. This is a chain map since along an interval the endpoint values have equal restrictions. The two endpoints also give the asserted multiplicative rule by the interval diagonal.
+
+\begin{lem}\label{lem:bounded}
+The inclusion of $C_0$ is a quasi-isomorphism.
+\end{lem}
+\begin{proof}
+Filter first by internal second degree so only the cellular differential remains. Fix $I$, the Chow degree and the divided power. Filter also by the finite simplex dimension. At fixed $\sigma$, write $A$ for the set of recession indices of $I$. If $\sigma\cup I$ is a noncell there are no terms. Otherwise at $(\sigma\sqcup U,R)$ one has $R\subset U\setminus A$ and coefficient $A_{\sigma\cup U\cup I}$, independent of $R$. The terms with $U\not\subset A$ form an acyclic subcomplex. Indeed filter these by $|U|$. At fixed $U$ the remaining differential is the augmented Boolean differential removing indices of $R$ in $U\setminus A$. In the quotient, $U\subset A$, $R=\varnothing$, and the coefficient is constant. The remaining differential adds indices in $A$. This is acyclic unless $A=\varnothing$, when only $U=\varnothing$ survives. The indicated extension induces the identity on this last term.
+\end{proof}
+
+\subsection{The star complex}
+Order all finite vertices. For a finite simplex $J$ put $j=|J|-1$. For each $0\le s\le j$ take a copy of $A_J^k$ in
+\begin{equation}\label{eq:st}
+ \ST{p}{q},\qquad p=k+s,\qquad q=k+j-s.
+\end{equation}
+The differential $d$ adds one finite vertex by restriction, keeping $s$, and removes one by Gysin, replacing $(s,k)$ by $(s-1,k+1)$. Terms outside the indicated range are zero. Use the sign $(-1)^{\pos(i)}$ in both cases, with positions starting at zero in the larger simplex. The operator $N$ lowers $s$ by one, by the identity when defined and zero otherwise. A compatible family $\ell_v\in A_v^1$ at the vertices, meaning equality after restriction to each bounded edge, acts by multiplication by the common restriction $\ell_J$ on each summand. In particular any choice of heights on the finite vertices and values on recession rays gives such a family by summing those values times $x_i$.
+
+Introduce formal exterior letters $f_i$ to encode the orientation of a simplex, anticommuting also with the $e_i$. A monomial $f_\sigma e_I a u^{[r]}$ denotes the cochain on the ordered simplex $\sigma$ with indicated coefficient. The $f$-degree records $|\sigma|$, one more than its cell degree. This convention is for the differential, not a rule for multiplying cochains. On these symbols $D$ is
+\begin{equation}\label{eq:D}
+ \sum_i f_i\wedge\ + \sum_i e_i\wedge\,\partial_u
+                          + \sum_i x_i\iota_i .
+\end{equation}
+The sums here use finite indices only. Adjoining an index includes restriction to the new union. Contraction crosses the $|\sigma|$ letters $f$ before acting on $e$, which accounts for our totalization sign.
+
+\begin{prop}\label{prop:comparison}
+A quasi-isomorphism $B:\St\longrightarrow C_0$ is given on $a\in A_J^k$ in position $s$ by
+\begin{equation}\label{eq:formula}
+ B_J(s)a=[z^s]\left(\prod_{i\in J}^{\longrightarrow}(f_i+ze_i)\right)
+                      a\sum_{r\ge0}z^r u^{[r]} .
+\end{equation}
+It carries $N$ to $\partial_u$ and the action of $\ell$ to cup by the corresponding zero-cell Chow cocycle.
+\end{prop}
+\begin{proof}
+The ordered product has at least one $f$ in the indicated coefficient, since $s<|J|$. Each term has bidegree \eqref{eq:st}. The first two parts of \eqref{eq:D} act as exterior multiplication on the left by the sum of the $f_i+ze_i$. Indices in $J$ cancel and an external index gives the signed restriction. Contraction removes a factor with a factor $z$, giving precisely the signed Gysin map. This proves the differential identity, and $d^2=0$ follows as well since the term $f_J u^{[s]}$ makes $B$ injective. Differentiating the series shifts $s$ down by one. In either order of the cup product by $\ell$ the selected vertex gives the same restriction on the simplex. This proves the operator assertions.
+
+Filter by Chow degree, keeping the terms of degree at least $k$. The Gysin part disappears on the associated graded. Filter next by $|\sigma\cup I|$, again keeping the larger unions, so that only operations preserving a fixed union $J$ survive. Suppress the common coefficient $A_J^k$ and put $m=|J|$, $s=p-k$. The remaining complex has
+\[
+ \varnothing\ne\sigma\subset J,\quad I\subset J,\quad
+          \sigma\cup I=J,\quad r=s-|I|\ge0.
+\]
+Only adjoining an $f_i$ already marked by $e_i$, or adjoining an $e_i$ already marked by $f_i$ and lowering $r$, is allowed. Take the former differential first. For fixed proper nonempty $I$, the possible $\sigma$ contain $J\setminus I$ and give a full augmented simplex on $I$, hence zero cohomology. For $I=\varnothing$ we get the single term $f_J u^{[s]}$. For $I=J$, possible only if $s\ge m$, the missing empty $\sigma$ leaves a single class represented by $(\sum_{i\in J} f_i)e_Ju^{[s-m]}$.
+
+When $s\ge m$ these two terms cancel. In fact expand \eqref{eq:formula} for this $s$ and omit its forbidden term $e_J u^{[s-m]}$. The differential of the remaining sum, on this fixed union, is minus the displayed generator for $I=J$. This computes the entire higher differential, with unit coefficient. When $s<m$ the single survivor is represented by \eqref{eq:formula}. All filtrations are finite at fixed $p$, proving the result.
+\end{proof}
+
+For example, on an ordered edge $ij$, the two maps use $f_i f_j$ and
+$f_i f_j u+f_i e_j+e_i f_j$. Differentiation sends the second to the first. Keeping just the term with $u$ would miss the cancellations in \eqref{eq:D}.
+
+
+\section{Trace, evaluation on cycles and representatives}\label{sec:trace}
+\subsection{Integration on the full algebra}
+Order the finite vertices first, then the rays. Orient every product cell with the finite simplex first, then the free intervals in order. Let $w$ be any balanced $n$-weight on this complex. On the full right hand complex of \eqref{eq:zig}, bidegree $(n,n)$, define $T_w$ to vanish except on the following terms. On a cell $(S,\varnothing)$, with $m=|S|$, use
+\begin{equation}\label{eq:trace}
+ T_w\big(e_{S\setminus i}\,a\big)
+  =(-1)^{\binom m2+\pos_S(i)}
+     {\bf1}_{i\ {\rm finite}}\ \deg_{S,w}a,
+   \qquad a\in A_S^{n-m+1}.
+\end{equation}
+The displayed term has divided power zero. We sum over the cells. The missing-index condition is significant even on a cube with many rays.
+
+\begin{lem}\label{lem:trace}
+$T_w$ vanishes on coboundaries. Under \eqref{eq:zig} it is $c_n$ times ordinary evaluation on the framed cycle of $w$.
+\end{lem}
+\begin{proof}
+A term with nonzero divided power already gives zero. The rule kills a multiple of $\theta$. In a possible nonzero evaluation before summing, two indices of $S$ are missing before multiplication by $\theta$. Both must be finite. The two insertions then have opposite signs in \eqref{eq:trace}. Thus the rule factors through the quotient complex in \eqref{eq:zig}.
+
+We check the remaining differential in bidegree $(n,n-1)$. A term based at positive sedentarity can contribute only through a cellular face at infinity freeing a single ray. That ray could not be in the exterior coefficient, so the missing index would be a ray, giving zero. At sedentarity zero a source on $S$ has $|I|=m$ and $k=n-m$. We distinguish two types of exterior terms.
+
+For $I=S$, adding a finite $j\notin S$ contributes
+$(-1)^{\binom{m+1}2}\deg_{S+j,w}\res a$, while removing an internal finite $i$ contributes
+$(-1)^{m+\binom m2}\deg_{S,w}(x_i a)$.
+The exponents agree. By adjunction their sum, over all external and internal finite indices together, vanishes by \eqref{eq:linear}. For $I\ne S$ the only remaining possibility is $I=S-i+j$. Both terms vanish unless $i$ is finite. The cellular contribution adding $j$ has sign exponent
+\[
+ \pos_{S+j}(j)+\tbinom{m+1}2+\pos_{S+j}(i).
+\]
+The contraction removing $j$ has exponent
+\[
+ m+\pos_I(j)+\tbinom m2+\pos_S(i).
+\]
+These have opposite parity, and their unsigned evaluations agree by Gysin compatibility. Here an interval added at its zero endpoint has sign $(-1)^{\pos_{S+j}(j)}$ just as for a simplex, from the product orientation and the minus sign at zero. This exhausts the possibilities.
+
+Finally evaluate an ordinary cochain by \eqref{eq:evaluation}, lifting its form through height on each cell separately. Only $n$-cells at sedentarity zero contribute. The alternating sum over omitted finite indices is contraction of the ordered frame $\bigwedge_{i\in S}u_i$ by $\htf$, evaluated against the form. It is the tangent frame in Section~\ref{sec:local}. Its common extra sign is $(-1)^{\binom{n+1}2}=c_n$. This gives the stated evaluation.
+\end{proof}
+
+\subsection{Pairings}
+Use $w=\om$ and write $\tr_X=T_\om$ on cohomology. For $x,y$ of complementary bidegrees in the star complex put
+\[
+ [x,y]=\sum_{J,s}\deg_J\!\left(x_{J,s}y_{J,j-s}\right),
+ \qquad j=|J|-1 .
+\]
+Then, for $x$ of bidegree $(p,q)$, $a=p-q$, we have on cochains
+\begin{equation}\label{eq:pair}
+ T_\om(Bx\smile By)=(-1)^{a(a-1)/2}[x,y].
+\end{equation}
+Indeed after extending $C_0$ only bounded cells can contribute to the trace. Only zero divided powers survive. In an Alexander--Whitney product the front and back simplices share a single pivot. Neither exterior set can contain that pivot, so it must be the omitted index. Every other vertex is in one simplex and in the opposite exterior set. Consequently the two unions $J$ coincide. For $s+t=j$ the front has $t+1$ vertices, the back $s+1$, and the pivot is in position $t$. Reordering the second factor in \eqref{eq:formula} costs $t(s+1)$ exchanges, the cup sign costs $s^2$, and the exterior ordering costs $st$. The parity is $j$. Together with \eqref{eq:trace} this gives $s+j(j+1)/2$, equal modulo two to $a(a-1)/2$ since $a=2s-j$.
+
+\subsection{Lifting the wave kernel}
+For $n=d-p$ a compatible family $a_v\in A_v^p$ determines a balanced $n$-weight $w$. Use the local weight dual to $a_v$ on each star by Lemma~\ref{lem:local}. The numbers on an $n$-face through two finite vertices agree, by restriction to the edge and adjunction. Each face has a vertex and all balancing equations are local at such vertices. Conversely a balanced weight gives exactly such a family by the same pairing, since the squarefree monomials span in each star. On every $S$ we have
+\[
+ \deg_S(a_S b)=\deg_{S,w} b,\qquad b\in A_S^{n-|S|+1}.
+\]
+Thus $a=\sum_v B_{\{v\}}(0)a_v$ is a closed zero-cell Chow cocycle in the full model. On each cell all vertex restrictions agree, including after passage to infinity. For every cochain $z$ of bidegree $(n,n)$,
+\[
+ T_\om(a\smile z)=T_w(z).
+\]
+For cells of dimension greater than $n$, $a_S$ already vanishes by its degree. Lemma~\ref{lem:trace} proves the assertion about the cycle class, with the normalization fixed in Section 1. In particular these classes are killed by $N$.
+
+Conversely represent a diagonal class killed by $N$ by a cocycle $x\in\ST{p}{p}$. Write $Nx=d y$ with $y\in\ST{p-1}{p}$. The cochain map
+\[
+ N:\ST{p}{p-1}\longrightarrow\ST{p-1}{p}
+\]
+is bijective on these two terms. Each contributing $j$ is odd, and the two positions are $(j+1)/2$ and $(j-1)/2$ of the same string. Thus $x-dN^{-1}y$ is killed by $N$ on cochains. In bidegree $(p,p)$ this leaves precisely $j=0$ since $2s=j$. Its cocycle condition is compatibility of the vertex classes. This proves Theorem~\ref{th:real}. The proof uses no positivity. It descends to $\Q$ for rational data since the complexes and maps can then be taken over $\Q$ and exactness can be checked over $\R$.
+
+
+\section{Positivity for real stars}\label{sec:stars}
+We give details about ray coordinates, since a real simplicial subdivision need not admit any unimodular rescaling. Write $\RHL$ for the Lefschetz isomorphisms and $\RHR$ for the positive definite primitive forms. For a fan of dimension $D$ these use $L^{D-2k}$ and $(-1)^k\deg(xL^{D-2k}y)$, respectively.
+
+\subsection{Stellar calculation}
+We will use the following real version of the stellar computation of \cite{AP,Fans}. Suppose a cone $I$ of size $c\ge2$ in a simplicial fan of the local type above is subdivided by
+$z_*=\sum_{i\in I}\lambda_i z_i$, $\lambda_i>0$. Write $A,A',A_I$ for the original, subdivided and center Chow rings, and $E=x'_*$.
+
+\begin{lem}\label{lem:stellar}
+There is a decomposition
+\begin{equation}\label{eq:keel}
+ A'=\pi^*A\ \oplus\ \bigoplus_{r=1}^{c-1} E^r A_I,\qquad
+ \pi^*x_i=x'_i+\lambda_i E
+\end{equation}
+where $\lambda_i=0$ outside $I$. The terms with $E^r$ use arbitrary lifts from $A_I$ to $A$ followed by pullback. Pullback preserves top degree. For a product in top degree the trace of $E^r\pi^*b$ vanishes for $1\le r<c$, and
+\begin{equation}\label{eq:exception}
+ \deg' E^c \pi^*b=\frac{(-1)^{c-1}}{\prod_{i\in I}\lambda_i}\deg_I(b|_I).
+\end{equation}
+\end{lem}
+\begin{proof}
+The pullback respects linear relations by the ray formula. In a nonface relation, any summand using $E$ still has all the original indices among the generators of its carrier, which is impossible. On the star of the new ray, the restriction of $\pi^*A$ factors through restriction to $I$. To see this on generators, the projection from the quotient by $z_*$ to the quotient by $\lin I$ sends the other $I$-rays to zero. The remaining piecewise linear functions descend after subtracting their linear values on $I$, and a nonface in the star of $I$ is still a nonface there. Equivalently, on the exceptional star, the linear relations determine the pulled internal variables from the external ones by \eqref{eq:linear}. Thus $E\pi^*\ker(\res_I)=0$ by the projection formula. This proves well-definedness of the exceptional terms and the vanishing for $1\le r<c$ by dimension. The relation
+\[
+ 0=\prod_{i\in I}x'_i=\prod_{i\in I}(\pi^*x_i-\lambda_iE)
+\]
+then reduces higher powers and proves spanning.
+
+On an old maximal cone not containing $I$, expand its squarefree product in the pullback variables. All exceptional terms drop out of the degree by the preceding vanishing, applied after expressing the old ray variables as pullbacks minus multiples of $E$. Hence its degree is unchanged. For a maximal cone $I\sqcup J$ use the new maximal cone missing $i\in I$ and containing $*$. Its volume coefficient is the old one divided by $\lambda_i$. Substitution of $x'_j=\pi^*x_j-\lambda_j E$ in its squarefree product leaves in the degree just
+$(-1)^{c-1}(\prod_{j\in I\setminus i}\lambda_j)\deg'(E^c\pi^*x_J)$.
+This proves \eqref{eq:exception} and the preceding relation proves degree preservation also on $I\sqcup J$. The original summand is nondegenerate, orthogonal to the others. In the exceptional block the anti-diagonal $r+s=c$ is a nonzero multiple of the center pairing, with zeros for $r+s<c$. Duality on the center proves independence.
+\end{proof}
+
+\subsection{Lefschetz and descent}
+\begin{prop}\label{prop:starHR}
+For every star $\Sigma_S$ used here, any locally strictly convex class satisfies $\RHL$ and $\RHR$ over $\R$.
+\end{prop}
+\begin{proof}
+We first recall the local argument for $\RHL$. Assume inductively the result on the stars of rays. Write the class as $L=\sum h_i x_i$ with all $h_i>0$ by subtracting a supporting form at the origin. If $b=D-2k>0$ and $L^b x=0$, all restrictions $x|_i$ are primitive on their stars and
+\[
+ 0=(-1)^k\deg(xL^b x)
+    =\sum_i h_i(-1)^k\deg_i\big((x|_i)L_i^{b-1}(x|_i)\big).
+\]
+Here $L_i$ is the corresponding restricted class, strictly convex by taking supports on cofaces. Positivity gives $x|_i=0$ for every $i$. Then $x_ix=0$ for all $i$, and duality and generation imply $x=0$. This proves $\RHL$ by duality. In particular at fixed fan the primitive forms stay nondegenerate for every strictly convex class, so their signatures are constant on the convex cone of such classes.
+
+For rational fans we detail the reduction to the unimodular theorem \cite[Theorem 1.10]{Fans} for quasilinear fans, which includes Bergman supports and their products with linear spaces. Use a rational realization of the quasilinear support. A rescaling of a ray by a positive factor changes its Chow generator inversely and does not change the assertion. A positive overall scalar in the degree is immaterial. A simplicial rational fan has a unimodular refinement by a succession of stellar subdivisions. Indeed, for a cone of largest multiplicity with primitive rays choose a nonzero lattice point of its half-open fundamental parallelepiped in the saturated span. Subdivide at the primitive ray of that point in the minimal face containing it. In each affected maximal cone each resulting multiplicity is strictly smaller by the determinant formula. A face multiplicity divides that of a maximal cone containing it. This terminates by reducing the maximum and its count. At each step pull back a strictly convex function and subtract a sufficiently small positive multiple of $E$. This is strictly convex, by the lower subdivision at the new ray, retaining strict inequalities on old cofaces. Concretely, inside a cone containing $I$ the new bending function on $\sum t_i z_i$ is $-\min_{i\in I} t_i/\lambda_i$. It is zero on cones not containing $I$. At a surviving old face adjacent to the new ray, an old supporting form was strict on at least one generator of $I$, with weak inequality on the rest. The new ray still tests strictly at small $\eps$. For a face containing the new ray, start with the old support on its old carrier, and decrease it on precisely those center generators missing in the new face. Choose positive decreases with weighted sum $\eps$ against the $\lambda_i$. Extend linearly from the simplicial carrier, with change $O(\eps)$. Other tests outside that carrier have existing strict margins. This proves the assertion even with the local definition.
+
+Here is the descent of $\RHR$, including the case of higher codimension. With $L'=\pi^*L-\eps E$ and $\eps>0$, use the basis of \eqref{eq:keel} in which the $r$th exceptional factor is multiplied by $(-1)^{r-1}\eps^{r-c/2}$. The operator and pairing converge as $\eps\to0^+$. In the limit the original block is $(A,L,\deg)$ and the exceptional block is
+\[
+ A_I\otimes\R[t]/(t^{c-1}),\quad
+ L_I+t,\qquad \text{shifted up in degree by one}.
+\]
+Indeed multiplication by $-\eps E$ carries the $r$th copy into the next with coefficient one until the last, whose outgoing coefficients tend to zero by the relation in Lemma~\ref{lem:stellar}. From the original copy the exceptional coefficient is $O(\eps^{c/2})$. The limiting exceptional pairing uses the coefficient of $t^{c-2}$ and $-\deg_I/\prod\lambda_i$ by \eqref{eq:exception}. Both limit blocks are Lefschetz, the first by the preceding local argument and the second by the tensor product of Lefschetz strings. For the latter, each string is the standard irreducible $\slie$ representation of its length and the sum of the raising operators is the raising operator of the tensor product. The shift centers this tensor product in degree $D/2$. Consequently all primitive spaces have constant dimension up to the limit and the limiting primitive forms are nondegenerate. A positive definite family therefore remains positive definite there. Restrict to the original block. Descending from the unimodular fan, with the induction on dimension already available for centers and ray stars, gives the rational assertion.
+
+Finally consider an arbitrary real star. Choose coordinates realizing its support as a rational quasilinear one with the prescribed weights up to a common positive scalar. We may assume for the approximation that its cones refine a fixed rational conical structure on this support. Indeed, if necessary, cut by finitely many central hyperplanes for the spans and facets of a chosen rational fan with this support. Process one hyperplane at a time by splitting edges having generators on opposite sides, inserting their intersection ray with the hyperplane. Each operation removes that pair and creates no new opposite pair for this hyperplane. After each test, simpliciality implies that every cone lies to one side. This produces the required refinement by stellar operations. The preceding descent then recovers the original data. It requires only $\RHL$ downstairs and on the centers, already obtained by induction and the ray argument independently of rationality. For the perturbed stars considered below, every proper star is in the same class by the quotient description in Section~\ref{sec:local}.
+
+Perturb each ray vector within the relative interior of its minimal carrier to nearby rational vectors in these coordinates. For sufficiently small perturbations this preserves the subdivision combinatorics and the support. One proof is to interpolate linearly on each simplicial cone. On any old convex carrier this map differs from the identity by a map of Lipschitz constant less than one, by taking a segment and splitting it at the finitely many faces. It is injective there, preserves all carrier faces and maps relative interiors to themselves. It is proper, and its image on each relative interior is open by invariance of domain and relatively closed by properness and face preservation. Thus it is onto, and the maps agree on overlaps. Strict inequalities for a chosen class persist, since one can continuously adjust each supporting form to keep equality on independent generators.
+
+For this deformation, the dimensions of all the Chow pieces are constant. For every cone of the subdivision a positive linear combination of its generators stays in the relative interior of the same original carrier. Its tangent support modulo the span of the cone changes only by a linear identification in the lineality. Thus the dimensions of the multi-cotangents of all stars are constant. Now use \eqref{eq:deligne} inductively on $l$ in all stars. The dimensions of $A^l$ follow from those of the terms of lower degree and the left kernel. Consequently the presentations are locally of constant rank. Products and traces vary continuously in local bases, the latter by the volume formula on maximal faces. The real fan has $\RHL$ by the same inductive ray argument as above. Its primitive forms are therefore nondegenerate limits of the rational ones. This proves $\RHR$ and completes the induction, which starts with a point of positive degree.
+\end{proof}
+
+
+\section{Two commuting Lefschetz operators}\label{sec:two}
+We include a short representation-theoretic proof of the linear passage to cohomology used by Amini--Piquerez \cite[Theorems 6.19 and 7.9]{AP}. It also keeps track of the sign in \eqref{eq:HR}.
+
+\begin{lem}\label{lem:abstract}
+Let a finite real bigraded space with coordinates $(a,b)$ have commuting Lefschetz operators $E_1,E_2$ lowering the corresponding coordinates by two. This means $E_1^a$ reflects the first coordinate isomorphically when $a\ge0$, and similarly for $E_2$. Let $\psi$ be a perfect pairing of opposite bidegrees for which both operators are skew. Assume
+\[
+ (x,y)\longmapsto\psi(x,E_1^a E_2^b y)
+\]
+is symmetric positive definite on each joint primitive space in $(a,b)$, $a,b\ge0$. If $d$ has bidegree $(-1,-1)$, $d^2=0$, $[d,E_i]=0$ and $\psi(dx,y)+\psi(x,dy)=0$, then the same Lefschetz and positivity assertions hold on cohomology.
+\end{lem}
+\begin{proof}
+Complete the two operators to commuting $\slie$ actions by their strings, with opposite operators $F_i$. These completions commute since the primitive decomposition for each coordinate is intrinsic and preserved by the other action. In a string generated by $x$ of first coordinate $m$, for example,
+$F_1 E_1^r x=r(m-r+1)E_1^{r-1}x$. For each factor take the Weyl element $w_i$ sending the initial vector of a string of length $m+1$ to $E_i^m/m!$ times that vector, and put $w=w_1w_2$. The form
+\[
+ (x,y)_0=\psi(x,wy)
+\]
+is a positive definite inner product. Indeed strings of distinct highest bidegrees are orthogonal by moving powers using skewness and using the primitive equations. On matching strings the identity
+$w_i E_i^r x=(-1)^r r! E_i^{m-r}x/(m-r)!$
+makes each form a positive multiple of the corresponding primitive form. It also shows $E_i^\dagger=F_i$.
+
+The adjoint of the differential is $d^\dagger=-w^{-1}d w$. In the representation on endomorphisms by commutators, $d$ is killed by both raising operators and has raising weights $(1,1)$, using weight coordinates $(-a,-b)$. Hence the module it generates is a copy of the tensor product of the two standard representations, or zero. In particular $[E_1,d^\dagger]$ is a scalar multiple of $[F_2,d]$, and similarly after interchanging indices. This also follows by acting with the two Weyl elements on the four weight vectors. Therefore
+\[
+ [E_1,dd^\dagger+d^\dagger d]
+    ={\rm const}\cdot\big(d[F_2,d]+[F_2,d]d\big)=0,
+\]
+and the same holds for $E_2$. By adjunction the Laplacian commutes with both opposite operators. Its kernel is a subrepresentation and maps isomorphically to cohomology by elementary orthogonal decomposition. The pairing on it induces the given pairing since $d$ is skew. Its primitive forms are restrictions of the original positive ones.
+\end{proof}
+
+\begin{prop}\label{prop:kahler}
+Suppose the simplicial subdivision admits a compatible family $\ell_v$ whose elements are strictly convex on the vertex stars. Then the assertions of Theorem~\ref{th:hl} hold for the resulting cup operator.
+\end{prop}
+\begin{proof}
+On \eqref{eq:st} use coordinates
+\[
+ a=p-q=2s-j,\qquad b=d-p-q=d-j-2k.
+\]
+The two operators are $E_1=N$ and $E_2=\ell$. These are commuting Lefschetz operators before taking cohomology. The first is a string for each $J,k$, the second is Lefschetz on each star by Proposition~\ref{prop:starHR}, since restrictions preserve strict convexity. Put $\psi(x,y)=(-1)^q[x,y]$ in opposite coordinates and zero otherwise. The pairing is perfect by local duality. Both operators and $d$ are skew for $\psi$. For $d$ the two incidences are adjoint in the unsigned pairing with the same simplex sign, and the change in $q$ supplies the minus sign. For $N$ the two shifts are adjoint by the string indexing, and for $\ell$ use multiplication on the same star.
+
+Joint primitives occur at $s=j$ and in star primitive degree $k$, so $q=k$. Their forms are therefore precisely $(-1)^k$ times the polarized local degrees, positive by the same proposition. The differential lowers both coordinates by one and commutes with both operators. Lemma~\ref{lem:abstract} now applies. Finally Proposition~\ref{prop:comparison} and \eqref{eq:pair} give exactly \eqref{eq:HR}.
+\end{proof}
+
+
+\section{Keeping the boundary and descending positivity}\label{sec:descent}
+We give the global argument in detail. It avoids assuming that an arbitrarily prescribed triangulation is coherent, or that the cohomology of a compactification is generated by divisors.
+
+\subsection{The globally supported case}
+Suppose for now that $h$ has a supporting linear form $m_\gamma$ for each cone $\gamma$ of $\Delta$, equal to $h$ there and strictly below on all other rays. We construct a coherent simplicial subdivision with recession values $h$ and \emph{unchanged} recession fan. For each original polyhedron $C=\{D_i\le0\}$, using affine inequalities and including equations as pairs, put $m_C=m_{\rec C}$ and form
+\begin{equation}\label{eq:support}
+ F_C(x)=\max\big\{m_C(x),\ m_C(x)+\eps D_i(x)\ (\text{all }i),\
+                         m_\gamma(x)-M\ (\text{all }\gamma)\big\}.
+\end{equation}
+For $M$ sufficiently large the last terms are strictly below $m_C$ on $C$, by testing the vertices and recession rays. Hence the domain on which $m_C$ attains the maximum is exactly $C$. At infinity the function agrees with $h$ on the fan for $\eps>0$ sufficiently small. Indeed the linear parts of the $D_i$ are nonpositive on $\rec C$, and all the remaining ray tests allow a strict margin for $m_C$. The support functions $m_\gamma$ themselves give the required lower bound.
+
+Average these convex functions over all cells. Its domains of linearity refine each of their domains, since the nonnegative convexity defects add. Each original cell is a union of domains in this common refinement. There is no subdivision at infinity. Inside the recession cone of any original cell the averaged recession function is linear, so its equality locus with each supporting slope is a face. Now make a sufficiently small generic perturbation of the heights of the finitely many vertices of the induced complex, keeping all ray values fixed. Use lower faces on each cell. The reasoning of Section~\ref{sec:local} gives a simplicial subdivision. A supporting affine form strict off a face within an old domain extends to one strict on the full finite list of vertices and rays off that face. Indeed use the old globally supporting form strict off the carrier domain, and add the small perturbation times a support for the lower face on that domain. For a face shared by several domains one can take a support strict off the minimal carrier by averaging the old supports through it. Indeed the graph of any equality domain of a minorant is an exposed face of the epigraph. It is the intersection of the facets containing it, and its recession cone is the intersection of their recession cones. Thus the resulting heights give strictly convex classes on every vertex star. In homogeneous coordinates these classes are $\sum_i h_i x_i$, including the chosen finite heights. The latter terms vanish in global cohomology by Lemma~\ref{lem:operators}. Proposition~\ref{prop:kahler} proves the assertion for the prescribed $h$.
+
+\subsection{A sufficient sequence of subdivisions}
+For later use, any simplicial $\Delta$ has a refinement by a sequence of subdivisions at two-dimensional cones which admits a globally supported strict function. Choose a finite central hyperplane arrangement whose cones refine $\Delta$ on its support, by including tests for the spans and facets of every cone and adding spanning linear forms. For one hyperplane at a time, subdivide all two-dimensional cones whose rays have strictly opposite signs, inserting their intersection ray with the hyperplane. Each operation removes that pair, and every new edge involving the new ray has a zero endpoint for this test. Hence this process is finite. A simplicial cone with no opposite pair lies to one side. After all tests the resulting fan refines the arrangement.
+
+The successive bendings $-x_*$ with successively small positive coefficients provide a function with strict global supports \emph{inside every original cone}. This follows by the same small perturbation argument as in the stellar calculation, starting with the zero linear function on each original cone. The sum of the absolute values of the arrangement forms has strict global supports for all arrangement cones. For a cone of the final fan its minimal arrangement carrier lies in a single original cone. Add to the arrangement function a small positive multiple of the bending function. The strict supports within that original cone give strict inequalities inside the carrier, and the original margins handle the other rays. There are finitely many tests. This proves the assertion.
+
+\subsection{The maps on stars of the boundary}
+For a cone $I$ of $\Delta$, the closed stratum $X_I$ is the compactification formed by projecting the cells having $I$ as recession face modulo $\lin I$. Its dimension is $d-|I|$ and its fan at infinity is the star of $I$. Indeed the common-lift observation in Section~\ref{sec:local} identifies the cells and their incidences, and the quotient charts give the same smoothness condition. Normalize by quotient volume. On a given simplicial subdivision, its bounded simplices correspond to the $J$ with $J\cup I$ a cell, and its coefficient rings are $A_{J\cup I}$. We have morphisms of star complexes
+\[
+ R_I:\St(X)\longrightarrow\St(X_I),\qquad
+ G_I:\St(X_I)\longrightarrow\St(X)[|I|,|I|]
+\]
+given on bounded simplices by Chow restriction and Gysin, with zero at missing cells. The displayed shift means an increase of both degrees by $|I|$. They commute with $N$ and the given support-function action, using on $X_I$ the star function obtained by subtracting an extension linear on $I$. The incidence rules of Section~\ref{sec:local} give the chain identities including the zero cases. In detail the only extra square to check for restriction is Gysin along a finite incidence for which the larger bounded simplex has no common cell with $I$. After restriction the product with the missing vertex variable is zero. For $G_I$ use the same square in reverse. On complementary terms $R_I,G_I$ are adjoint for $[\, ,\,]$, and $G_I R_I$ is multiplication by $x_I$. In particular restrictions compose along flags of boundary faces. These identities suffice, so a separate functoriality theorem for the comparison is unnecessary.
+
+Subdivide at a two-dimensional cone $I=\{\rho,\sigma\}$ with new generator
+$v_*=\lambda_\rho v_\rho+\lambda_\sigma v_\sigma$. Apply exactly this subdivision to all the corresponding unbounded cells of a simplicial model, keeping every bounded simplex. In each pertinent fan $\Sigma_J$ it is the same stellar operation. Lemma~\ref{lem:stellar} yields a direct sum of complexes
+\begin{equation}\label{eq:split}
+ \St(X')=\pi^*\St(X)\ \oplus\ E\,\St(X_I),
+\end{equation}
+where the second summand increases both degrees by one. Indeed the variables of finite vertices pull back unchanged. The polynomial rule thus commutes with the finite restrictions and Gysin maps, including those from a missing center by the incidence identities. On the exceptional summand the rule is independent of the chosen lifts, so the same calculation with a lift proves the claim. The two summands are orthogonal, with the original pairing on the first and $-1/(\lambda_\rho\lambda_\sigma)$ times the center pairing on the second. They are preserved by $N$ and by any pulled-back support class, the latter acting on the second through restriction.
+
+We record a useful consequence on cohomology. If $R_i x=0$ on every boundary ray, all ray restrictions of $\pi^*x$ vanish as well. On an old ray the restriction of the pullback factors through the old restriction, using the induced subdivision on its star, or just a change of generator on the star when the ray belongs to $I$. On the exceptional ray it factors through $R_I$. To see the last factorization on cochains, restrict the pulled-back polynomials to the exceptional star as in Lemma~\ref{lem:stellar}. The map from the center ring uses the projected external variables, and sends every finite incidence variable to its namesake. It therefore commutes with both parts of the differential. For example, modulo $\rho$ the new ray is $\lambda_\sigma$ times the old $\sigma$ generator, and the old $x_\sigma$ pulls back to $\lambda_\sigma x_*$ there. This verifies the factorizations on the complexes and hence on classes.
+
+\subsection{Completion of the proof of Theorem~\ref{th:hl}}
+Choose a sequence as above ending at a globally supported fan. The calculation there and \eqref{eq:split} imply the wave isomorphisms on the original space, since they pass to direct summands. Here the last simplicial model obtained by the stellar operations can differ from the coherent model. They compute the same wave on ordinary cohomology by Lemma~\ref{lem:operators}. The classes $x_i$ also have the same ordinary meaning in all these models.
+
+For $p+q<d$ we have the detection assertion
+\begin{equation}\label{eq:detect}
+ x\in H^{p,q},\quad R_i x=0\text{ on all rays}\quad\Longrightarrow\quad x=0 .
+\end{equation}
+Indeed after the successive injections all such restrictions still vanish. Every boundary $x_i=G_iR_i$ kills the resulting class, hence so does the globally supported Lefschetz operator there. This is impossible below the middle unless the class is zero.
+
+We prove $\RHL$ and $\RHR$ for locally strictly convex $h$ by induction on $d$. In dimension zero this is immediate. First, for $\RHL$ take $p\ge q$, $a=p-q$, $b=d-p-q>0$, and $x\in\ker N^{a+1}$ with $L^b x=0$. Each $R_i x$ is jointly primitive for $N,L_i$ on the stratum of dimension $d-1$. Subtract a supporting form at the origin to write $L=\sum h_i x_i$ with $h_i>0$. By adjunction,
+\[
+ 0=(-1)^q[x,N^a L^b x]
+       =\sum_i h_i(-1)^q[R_i x,N^a L_i^{b-1}R_i x]_i.
+\]
+Every summand is nonnegative by the induction hypothesis and \eqref{eq:pair}. Thus all restrictions vanish, and \eqref{eq:detect} gives $x=0$. Decomposition into $N$-strings gives injectivity on all of $H^{p,q}$ for $p+q<d$, including $p<q$. Indeed $L$ preserves the $N$-primitive spaces and acts compatibly at every position of the strings. Duality and wave symmetry give equality of dimensions in the claimed Lefschetz map. This proves $\RHL$.
+
+At a fixed fan the forms on the joint primitive spaces are now nondegenerate. For example, decompose successively into strings of $N$ and $L$. The two primitive decompositions commute and the opposite string positions pair perfectly since the operators are adjoint to themselves for $[\, ,\,]$. The primitive spaces vary continuously as $h$ varies in the convex strict cone. Hence $\RHR$ for one class gives it for all. This proves it at the last fan of the sequence. Descend one step at a time, starting with a locally strictly convex $h$ downstairs. Its pullback minus $\eps E$ is locally strictly convex for sufficiently small $\eps>0$. At $\eps=0$ the pullback still has $\RHL$ by \eqref{eq:split}. Indeed on the center the exponent is $(d-2)-(p-1)-(q-1)=d-p-q$, and the restricted class is strictly convex. Thus the primitive forms remain nondegenerate at zero and the positive signatures persist. Restriction to the original summand gives $\RHR$ downstairs. This completes the proof.
+
+
+\section{The affine filtration and changes of boundary}\label{sec:integral}
+We return to rational directions, integral charts and unimodular recession fan. We first prove a degeneration statement for the affine filtration of \cite{Ad}. It is needed for the family argument in Section~\ref{sec:family}. Let the defining offsets and finite vertex coordinates lie in a nonzero finite-dimensional rational subspace of $\R$.
+
+Fix such a space $P\subset\R$ of dimension $s$. Points in a real stratum are said to be over $P$ when their coordinates in a rational basis belong to $P$. Intersections, projections, and solutions of consistent rational linear systems with these constants stay over $P$, and one can choose relative interior points over $P$. Write $\A^1$ for germs of affine functions with rational slope and constant in $P$, finite at the boundary. In each exterior power over $\Q$ quotient by forms vanishing on every incident affine branch, retaining the constants as $s$ separate dimensions. This is the affine algebra of \cite{Ad}. It is a sheaf on the face diagram. In the stratum of $R$ use the projected branches and slopes annihilating the rays of $R$. Filtering $\A^k$ by at most $u$ slopes gives
+\[
+ \gr_u\A^k=\bigwedge^{k-u}P\otimes\F^u_{\Q}.
+\]
+This follows by splitting at a common $P$-point of the face. The exterior constants here are taken over $\Q$, even though their values lie in $\R$.
+
+At infinity we consider closures from the finite part with product ends as in \cite{Ad}. In a bounded transverse box the ends are products with terminal intervals after cutting. Indeed each defining inequality has nonpositive coefficients on the recession generators of the cell when written with upper bounds. As soon as one coordinate with a negative coefficient is sufficiently large, that inequality holds uniformly with the other normal coordinates bounded below. The remaining inequalities are independent of that coordinate.
+
+\subsection{A filtered restriction argument}
+Use all exterior degrees at once. The multiplicative sequence has
+\begin{equation}\label{eq:series}
+ E_1(k,u,v)=\bigwedge^{k-u}P\otimes H^{u,v}(X,\Q),
+ \qquad d_r:(k,u,v)\longmapsto(k,u-r,v+1).
+\end{equation}
+One can use normalized flag cochains with coefficient at the last cell and exterior cup product. They compute the sheaf cohomology since the graded pieces have the cellular calculation and each filtration is finite.
+
+On a globally supported fan take a rational strictly convex function. The toric class lifts to a cocycle with coefficients in $\A^1$. Indeed the differences of linear extensions on flag edges are actual functions, with zero constant in the ambient coordinates, annihilating the common sedentary directions. They telescope. Multiplication by this lift acts by $(1,1,1)$ on the indices in \eqref{eq:series}. Write $T$ for this action. It commutes with the differentials. At fixed $k-u$ the first page contains an entire copy of tropical cohomology tensored with an exterior constant space. Hence for weight $w=u+v$,
+\[
+ T^{d-w}: E_1[w]\xrightarrow{\sim}E_1[2d-w]\qquad(w\le d)
+\]
+by Theorem~\ref{th:hl}. The differential $d_1$ preserves weight, so the same is true on its homology. The following argument is that of \cite{Ad}. Every later differential strictly lowers weight and commutes with $T$, so is zero. Indeed on a primitive of weight $w\le d$, its image is killed by $T^{d-w+1}$, injective at the lower weight. Such primitives generate by $T$, and the reasoning continues inductively.
+
+
+For a general fan choose a finite rational central arrangement refining it on its support as in Section~\ref{sec:descent}. Choose a rational globally supported simplicial refinement of the arrangement, for example by successive stellar subdivisions in descending face dimension for the barycentric subdivision, followed if needed by the unimodular subdivisions in Section~\ref{sec:stars}. These are coherent by the small bending construction. We may work with a complete fan in $V$ and then restrict to the support of $\Delta$. Cut the actual real-offset complex $Y$ by these cones. This gives a rational-direction subdivision with recession fan $\Delta'$ the indicated refinement. Indeed the recession of each cut is the intersection of its original recession cone with the cutting cone. These intersections are faces, and they cover the support, as can be checked on rays tending to infinity in the original cells. A fan subcomplex covering the support contains every cone. No perturbation of offsets has been made, and $P$ still suffices.
+
+There is a map $\pi:X'\to X$ from the resulting compactification, the identity on the finite part. On a stratum of cone $\gamma'$ use projection to the quotient by the smallest original cone $\gamma$ containing $\gamma'$. This is a carrier map on face diagrams. For example, take the carrier of a finite-part cell and then project its relative interior along $\gamma$. A finite carrier having $\gamma'$ among its recession directions has $\gamma$ among them as well. Inclusions of closures give inclusions of carriers. Pullback of finite affine germs therefore induces a filtered map on the flag cochains, killing degenerate flags. On \eqref{eq:series} it is ordinary pullback on cohomology and the identity on exterior constants.
+
+Pullback preserves the integral of a top-degree product. For clarity, above the interior of a finite maximal cell the subdivision map has degree one with the same volume coefficient on each piece. In the flag calculation the simplicial carrier map and the geometric map have the same relative degree on each such closed cell modulo its boundary. They are homotopic through maps carried by the same closed cells, by extending inductively in contractible closed carriers. One may equivalently use a fundamental cochain supported inside the finite locus of each component, since top cohomology is one-dimensional there by duality. In particular this argument needs no statement about pushing a product end through a nontrivial fan modification.
+
+On $E_1$ pair by multiplication and extraction of the $(s+d,d,d)$ component, using a fixed volume functional on $\bigwedge^s P$ and integration. This is a perfect pairing by exterior and tropical duality. Pullback preserves it, and $d_1$ is graded skew for it since it is a derivation and there is no incoming term of slope degree $d+1$. Thus the orthogonal complement of the image is $d_1$-stable. Pullback is split injective on the first page as a complex, hence injective on $E_2$. Naturality and the vanishing upstairs give $d_r=0$ downstairs for $r\ge2$ by induction.
+
+Thus for all the compactifications in Theorem~\ref{th:integral} we have proved
+\begin{equation}\label{eq:E2}
+                         E_2=E_\infty\quad\text{in \eqref{eq:series}.}
+\end{equation}
+In particular the kernel of wedging with a nonzero parameter volume,
+$H^{p,p}\to H^p(X,\A^{s+p})$, is exactly the image of the incoming first differential at $(s+p,p,p)$, since this is the bottom filtration step. We will apply this directly to a homological lifting problem.
+
+\section{Integral representatives across a cone of parameters}\label{sec:family}
+We now use $N$ for the ambient lattice and write \emph{wave} for the operator. All occurrences of an exterior power of a lattice in this section are over $\Z$ unless coefficients are specified. The letter $S$ denotes the coordinate space called $P$ in the preceding section.
+Let $N$ be a lattice, $s\ge1$, and $\Omega\subset\R^s$ a full-dimensional open convex rational polyhedral cone. Suppose $Y_t\subset N_\R$ is a family of finite pure $d$-dimensional polyhedral complexes for $t\in\Omega$. All defining inequalities have fixed rational linear parts and offsets homogeneous rational linear in $t$. All face incidences, directions and projected incidences at infinity are constant in fixed labeled diagrams. The subset of defining inequalities active on each face is fixed. Equivalently here we may assume that the faces are given by fixed lists of moving facets and that all vertices have fixed homogeneous rational linear formulas. Suppose the recession cones form a fixed unimodular fan $\Delta$, and take the canonical compactification $X_t$ in the tropical toric variety for $\Delta$. At infinity use the product-end convention of \cite{Ad}. In particular we use cycles on the finite stratum with signed integer weights, compatible with the specified cones at infinity. A cycle witness over a rational vector space of offsets uses a subdivision into pointed cells with those offsets and with recession faces in $\Delta$. Fix a pointed full-dimensional closed rational polyhedral cone $B$ such that
+\[
+                        B\setminus\{0\}\subset\Omega.
+\]
+We write $H_{p,q}$ for tropical homology of $X_t$ in coefficient degree $p$, chain degree $q$. The cellular diagrams, including all coefficient lattices, are constant in $t$. We use the multitangent lattice given by the sum of exterior powers of the incident maximal direction lattices.
+
+\paragraph{Local hypothesis.}
+At each finite point and at each point of a projected stratum in its own ambient quotient, require the following of the local fan and its stars. Integral Borel--Moore homology with multitangent coefficients of degree $b$ vanishes below chain degree $b$ for all $b$. We verify a stronger assertion for quasilinear fans in Section~\ref{local}.
+
+\paragraph{Parameter lattice.}
+For a positive integer $D$ write $t=Db$. The total fan for $Y_{Db}$ over $b\in B$ uses lattice $N\oplus\Z^s$ in these coordinates. An integral cycle relative to the parameter sides is an integral weighted subfan balanced at all facets meeting $\operatorname{int} B$ in projection. We take closures of the cones meeting that interior and impose no balancing equation supported on a side. At $b=0$ we take the closure from the interior. Transverse slices have the usual lattice multiplicity. For an exceptional parameter we allow the limit from an adjacent generic sector, dropping terms that lose dimension.
+
+\begin{thm}\label{main}
+Assume the local hypothesis. Let $t_*\in\operatorname{int}B$ have coordinates linearly independent over $\Q$. Fix $0\le p\le d$. Suppose a class $c\in H_{p,p}(X_{t_*},\Z)$ has a rational balanced representative on pointed cells with recession faces in $\Delta$ and all finite vertices in $N\ts_\Z S$, where $S=\sum_i\Q (t_*)_i$, and representing the rationalization of $c$. Then for some $D$ there is an integral cycle of dimension $s+p$ relative to the parameter sides in the total fan over $B$. Each transverse slice at $b=t/D$ represents $c$ on $X_t$. The same holds for the limiting slice at any $0\ne t\in B$. This weighted limit is independent of the adjacent full-dimensional sector.
+
+A common $D$, a single finite total subdivision and a fixed finite list of homogeneous rational linear vertex formulas suffice for the entire subgroup of such classes.
+\end{thm}
+
+The theorem transfers a pointwise rational witness to an integral balanced family. A torsion class is allowed with the zero rational witness. The choice of scale in the parameter lattice does not rescale the fibers or multiply $c$.
+
+\begin{cor}\label{HL}
+Keep the local hypothesis of Theorem~\ref{main}. Suppose the affine filtration at $t_*$ has \eqref{eq:E2}, for example for the positive quasilinear charts of Theorem~\ref{th:integral}. Then the conclusion of Theorem~\ref{main} applies to every integral class killed by the real-target eigenwave on $X_{t_*}$. The allowed classes are exactly those killed by that wave throughout $B\setminus\{0\}$.
+\end{cor}
+
+We give a proof based on the affine filtration and incidence method in \cite{Ad}. An important point for a single total cycle is to use the exterior resolution only for the moving rays. The recession directions are handled separately by the ordinary projection complex at infinity. This avoids any smoothness assumption on the total space at parameter zero.
+
+\subsection{The local integral calculation}\label{local}
+
+\begin{prop}\label{QL}
+On every quasilinear tropical fan in the sense of \cite[Definition~7.3]{Fans}, all multitangent sums are primitive in their ambient exterior lattices. Integral Borel--Moore homology in each coefficient degree vanishes outside the top chain degree. The assertion holds on every star.
+\end{prop}
+\begin{proof}
+It suffices first to check the assertion about the multitangent at the origin and homology of the whole fan. The class of quasilinear fans is closed under stars by \cite[Corollary~7.15]{Fans}. At a face the directions of the face split off by a lattice complement, reducing primitivity there to the assertion for the star.
+
+Both assertions are invariant under integral fan isomorphism, subdivision and assembly. Indeed the origin sum uses only the top tangent lattices, and subdivision invariance of cellular Borel--Moore homology follows by the relative calculation on each old cone. They hold for a point and a complete line, and pass to products by the direct sum formula for exterior powers and the cellular tensor product. The top homology groups are free since they are subgroups of free chain groups.
+
+Consider a tropical modification of a quasilinear fan $\Sigma$ along a quasilinear divisor fan $\Gamma$. Assume the assertions for $\Sigma,\Gamma$ and their stars. Write $e$ for the vertical unit vector. On a graph face the projection to the old multitangent group is onto integrally. Indeed every incident old maximal lattice lifts on its graph by the integral linear slope. Over $\Q$ the kernel is zero off the divisor and
+\[
+                         e\wedge\mathcal F^\Gamma_{j-1}
+\]
+over it, by \cite[Theorems~1.3 and 4.1]{Del}. This description holds integrally as well. The indicated integral subgroup is present from the vertical faces, and is primitive in the full ambient exterior lattice by the hypothesis on $\Gamma$. The graph multitangent group is now primitive since its image and kernel are primitive. Over a vertical face the same assertions follow by the exterior direct sum for a product.
+
+These exact sequences give the integral form of the chain calculation \cite[(5.1)]{Del}. Explicitly, in coefficient degree $j$, project graph-face chains to those on $\Sigma$ and vertical-face chains to those on $\Gamma$ with chain degree shifted by one. With orientations chosen to put the vertical direction first this gives a surjection to the mapping cone
+\[
+    \operatorname{Cone}\left(
+      C^{\mathrm{BM}}_{j,\bullet}(\Gamma)\longrightarrow
+      C^{\mathrm{BM}}_{j,\bullet}(\Sigma)\right).
+\]
+Its kernel is the mapping cone of the identity on $C^{\mathrm{BM}}_{j-1,\bullet}(\Gamma)$ by wedging with $e$. The latter cone is contractible. The former has homology concentrated at $\dim\Sigma$ by the assertions on $\Sigma,\Gamma$. The empty divisor case follows from the isomorphism off the divisor.
+
+To formalize the induction with stars, one can use \cite[Lemma~7.13]{Fans} on the class of quasilinear fans. Alternatively use the property at the origin and for global homology, assuming it for all stars of the input fans at a modification step. It passes to all stars of a product, and to all stars of a modification by the star description of graph and vertical faces. At a stellar subdivision or assembly, local stars as fanfolds with their tangent factors depend only on the support. The assertions with all stars are consequently invariant. This proves the proposition.
+\end{proof}
+
+
+
+\begin{cor}\label{integralPD}
+Every unitary quasilinear fan is a tropical homology manifold over $\Z$. In particular this holds on reduced quasilinear supports with the unit weights.
+\end{cor}
+\begin{proof}
+It remains to show that contraction of the fundamental chain gives an integral isomorphism
+\[
+  \mathcal F^r(0)\longrightarrow H^{\mathrm{BM}}_{d-r,d}
+\]
+on the fan and on every star. The higher ordinary cohomology on a fan is zero by contraction to the origin. The local assertion then gives tropical duality by the usual stalk criterion, since the local Borel--Moore chain complex has homology only in the top degree by Proposition~\ref{QL}. Equivalently, on each open star take the star fan and its Euclidean tangent factor. Cap on these neighborhoods gives a quasi-isomorphism from the sheaf of multitangent duals to the shifted complex of local Borel--Moore chains. The orientation conventions in both sheaves use the same local fundamental class.
+
+By \cite[Propositions~7.7 and 7.8]{Fans} the unitary quasilinear fans are generated by the unitary base cases. The assertion holds for these and is preserved by products and changes of subdivision. At a nontrivial modification, write $\widetilde\Sigma$ for the modified fan and $j=d-r$. Dualizing the integral sequence on graph coefficients at the origin and taking top homology in the chain calculation above gives two short exact sequences
+\[
+\begin{aligned}
+0&\to\mathcal F^r_\Sigma(0)\to\mathcal F^r_{\widetilde\Sigma}(0)
+                      \to\mathcal F^{r-1}_\Gamma(0)\to0,\\
+0&\to H^{\mathrm{BM}}_{j,d}(\Sigma)\to
+       H^{\mathrm{BM}}_{j,d}(\widetilde\Sigma)\to
+       H^{\mathrm{BM}}_{j,d-1}(\Gamma)\to0.
+\end{aligned}
+\]
+The right map in the first sequence is evaluation on $e\wedge-$ and in the second it is projection of the vertical terms. Cap gives a morphism between the sequences up to fixed orientation signs. Indeed the graph tangent projectors preserve the integral volume and the old weight. Contracting a vertical volume $e\wedge\omega$ and projecting drops terms retaining $e$, giving the contraction of $\omega$ by evaluation on $e\wedge-$ with the weight of the divisor. Pullbacks give zero under this last evaluation. The outer vertical maps are isomorphisms by induction, so the middle one is too. The same proof applies on all stars as above. This proves the corollary.
+\end{proof}
+
+
+\subsection{An ordinary relative lift}
+
+For each compactified fiber cell $\sigma$ in stratum $J$ write $N_J=N/(N\cap\langle J\rangle)$. Temporarily keep $D=1$. The affine spans of the incident maximal pieces of this stratum are
+\[
+                 A_\sigma t+V_\eta ,
+\]
+where $A_\sigma$ is a rational matrix giving a common point, for instance a projected vertex, and $\eta$ indexes the pieces. One may use the same point for all $\eta$ since $\sigma$ is contained in each. Let $U=\Z^s$ oriented by its ordered basis. In the ambient space $(N_J\oplus U)_\Q$ form the multitangent group $G_a(\sigma)$ for the total cones. Over $\Q$ it is the sum of the $a$-th exterior powers of
+\[
+                \{(v+A_\sigma t,t):v\in V_\eta\}.
+\]
+It is independent of the chosen point and these groups specialize along faces, with projection along lost directions at infinity. Fix $a=p+s$. Extracting the coefficient of the ordered volume of $U$ on the right gives a chain map
+\[
+  \rho:C_\bullet(X,G_a)\longrightarrow C_\bullet(X,\mathcal F_p).
+\]
+Here $X$ denotes the common cellular diagram of the fibers.
+
+\begin{lem}\label{ordinary}
+Under either the witness hypothesis in Theorem~\ref{main} or the wave and filtration hypotheses of Corollary~\ref{HL}, the class $c$ lifts through $\rho$ in degree $p$, integrally after a change of parameter scale.
+\end{lem}
+\begin{proof}
+First work rationally. For a witness take a common finite subdivision by the cells of the cycle and of the support. For forming the displayed coefficients it suffices to subdivide the witness by its intersections with the old support cells, which retain rational normals, offsets in $S$ and recession faces in $\Delta$. Its closed extended cells then map to the corresponding support carriers. For ordinary chains one can use further cellular subdivisions, or the flag map to carriers. On each cell $P$ of the cycle put its tangent $p$-vector $\beta_P$ with weight and orientation. For a vertex $x$ of $P$ write its position at $t_*$ as $A_x t_*$ with rational $A_x$. Use as coefficient
+\[
+      \beta_P\wedge
+       (A_x e_1,e_1)\wedge\cdots\wedge(A_x e_s,e_s).
+\]
+For two choices of vertex the corresponding columns differ by directions of $P$. Indeed apply each rational linear form vanishing on those directions and use the independence of the coordinates of $t_*$. Thus the displayed coefficient is independent of $x$. The same test on the affine equations of the incident branches shows it belongs to $G_a$ of the carrier. At a common facet choose the same vertex in all terms. Balancing now gives the full cycle equation, and projection to infinity kills the coefficient on an unbounded face. Ordinary subdivision invariance with the carrier coefficients gives the required rational lift on the original diagram.
+
+Here is the second route. Identify $U_\Q^\vee$ with $S$ via the ordered coordinates of $t_*$. Then $(G_a)^\vee$ is the affine exterior algebra $\mathcal A^a$ of \cite{Ad} at degree $a$. Indeed a form on the total space restricts on each graph to its horizontal slope and its value along the common section $A_\sigma t$, and we take the image simultaneously on all branches. Changing section adds constants to slopes. The dual of $\rho$ is wedging by the ordered volume of $S$, up to sign.
+
+For clarity recall the argument that this map has kernel on $H^{p,p}$ annihilated by $c$. Filter every $\mathcal A^k$ by the maximum number $u$ of slopes. Its first page and differentials are
+\[
+ E_1(k,u,v)=\la^{k-u}S\ts H^{u,v}(X),\qquad
+ d_r:E_r(k,u,v)\to E_r(k,u-r,v+1).
+\]
+On a flag lift the slopes by affine forms vanishing at its last vertex, choosing flag points over $S$. The term deleting that vertex changes origins. Replacing just one slope by the value on the displacement gives the first differential, the cohomological eigenwave in $S$-coordinates, with exterior multiplication on constant factors. At infinity project the displacement first. This calculation uses the incident branches and their projections, and does not require matroidal support.
+
+In the situation of Corollary~\ref{HL} use \eqref{eq:E2}.
+Consequently the kernel at the bottom step $(s+p,p,p)$ consists just of the incoming first differential. Under the ordered volume identification this is the sum of the images of the coordinate components of the cohomological wave. The real-target wave kills $c$ precisely when all their transposes do, by independence over $\Q$. Duality of finite-dimensional vector spaces gives the rational lift. This argument uses the grading argument in \cite{Ad} directly on ordinary coefficients.
+
+For integrality, choose an integral representative $z$ of $c$ on the original diagram. There is a rational lift $\widehat z$ whose projection is exactly $z$. To arrange equality on chains subtract the boundary of a rational lift of any discrepancy chain, since $\rho$ is surjective on each group. Replace the parameters by $t=Db$. The map $(x,t)\mapsto(Dx,t)$ takes the old total direction spaces to the new ones, since the affine offsets are homogeneous. Apply its $a$-th exterior power to $\widehat z$ and divide by $D^p$. This preserves the projection. To check integrality in the correct group, use the splitting at $A_\sigma$ in every cell. Each piece with $p+i$ horizontal factors and $s-i$ graph factors now has multiplier $D^i$ in the new splitting at $DA_\sigma$. The piece with $i=0$ is integral because its coefficient is $z$. Take $D$ divisible enough to clear denominators of the graph sections and of all the finitely many remaining pieces in the horizontal multitangent sums. The new splitting is an integral lattice splitting, which proves the assertion. This treats torsion in $c$ as well.
+\end{proof}
+
+
+\subsection{From an ordinary lift to a balanced total cycle}
+
+Keep the scale just chosen. Form the total cones over $B$ of the moving cells of $Y_{Db}$. The total cones do form a fan. Away from the parameter apex, intersections and faces are described by the fixed active sets together with the faces of $B$. Two total cells meeting only at the parameter apex meet along a common recession face there, by the fan property of $\Delta$. Since $B$ is pointed, its apex cuts out a face in every total cone. Use relative fan chains, discarding parameter sides. In the $N$ directions alone include their projected faces at infinity. Denote the resulting ordinary complex in coefficient degree $a$ by $A_a$. These are Borel--Moore cellular chains in the base directions with the prescribed compactification in the fiber directions.
+
+\begin{lem}\label{base}
+There is a natural identification
+\[
+           H_{s+j}(A_a)=H_j(X,G_a).
+\]
+On a transverse parameter slice the ordinary restriction with contraction of the ordered parameter covolume corresponds to $\rho$.
+\end{lem}
+\begin{proof}
+Before subdivision there is one relative open cell for each fiber cell, with dimension increased by $s$ and constant group $G_a$. The fiber incidence matrices persist because the incidences and sedentarity projections are fixed. Orient by the fiber first and the base last. Parameter-side terms disappear, so the differential is the original one with this orientation. The relative open cells are open balls. For example take a positive linear level of the base cone, and use barycentric flags of the cells in each fiber to trivialize topologically over the interior of this section. An alternative description in a fixed stratum is by the strict linear inequalities of the relative interior in its linear span. This also proves invariance under compatible subdivisions by filtering by the original relative skeleta. On an old open cell transverse intersection gives the fundamental chain of the fiber cell with coefficient $\rho$, with no lattice index on the oriented chain. For a common refinement and a regular value the slice of a subdivided fundamental chain is the corresponding subdivision of that slice. This proves the claimed identification and compatibility.
+\end{proof}
+
+Take a unimodular subdivision of the finite total fan leaving the subfan at $b=0$ unchanged. Indeed the latter is the given unimodular fan $\Delta$. One can first triangulate relative to it and apply the ordinary desingularization by stellar subdivisions at non-unimodular faces. This introduces no new ray on $\Delta$. Write the ray set of a cone $\tau$ as $F_\tau\sqcup R_\tau$, where $F_\tau$ has nonzero parameter and $R_\tau$ lies at parameter zero. Extend to the compactification. The cells lying over $\tau$ are $(\tau,J)$ for $J\subseteq R_\tau$, with dimension $\dim\tau-|J|$. A boundary either removes a generator outside $J$ or projects along a new ray at infinity. This follows by the simplicial coordinates on $\tau$. The parameter-zero coordinates are independent closed rays with their infinite endpoints. For a fixed $J$ the cells containing $J$ project face-to-face, since sufficiently far lifts of an intersection in the quotient meet in the corresponding common face. We discard any cells on parameter sides.
+
+\paragraph{Recession directions.}
+In $A_a$ take the subcomplex supported on $(\tau,\varnothing)$ with coefficients containing every direction in $R_\tau$ as an exterior factor. Write $G_a^R(\tau)$ for these groups and $A_a^R$ for the complex. Projection at infinity kills the required factor. Removing a ray preserves the remaining conditions. This inclusion is a quasi-isomorphism. Indeed filter by $\dim\tau$. For fixed $\tau$ the graded piece is the cube of projections along subsets of $R_\tau$. Every incident maximal lattice contains the span lattice of these rays, and splits with any fixed lattice complement. In a fixed exterior summand every missing ray gives an identity from a free coordinate to its projected endpoint, with zero homology. Only the summand containing all rays survives, in the unprojected cell. The same proof applies to cofaces of any face $\delta$ generated by nonzero-parameter rays, discarding boundary terms not containing $\delta$, and to coefficients projected modulo its span.
+
+\begin{prop}\label{lift}
+Every ordinary class in $H_a(A_a)$ has a balanced integral representative on this subdivision relative to the parameter sides.
+\end{prop}
+\begin{proof}
+For each cone $\tau$ resolve the remaining incidence condition in $G_a^R(\tau)$ by
+\[
+ E^k(\tau)=\bigoplus_{\substack{I\subseteq F_\tau\\|I|=k}}
+    \operatorname{im}\left[G_a^R(\tau)
+       \longrightarrow
+       \la^a\left((N\oplus U)/\langle I\rangle_\Z\right)\right].
+\]
+The differential adds a generator to $I$, using quotient and the exterior ordering sign. At $k=0$ the kernel is the group of coefficients containing all ray directions of $\tau$. Higher cohomology vanishes. In fact split the entire ray lattice of $\tau$ off from every incident maximal lattice by the same basis projection. For each fixed exterior summand, $I$ may be any subset of the omitted finite rays. This is an augmented simplex complex unless there are no omitted rays, proving the assertion integrally. The face maps for ordinary boundaries omit summands whose $I$ does not survive in the face. They commute with the stated differential.
+
+In the resulting double complex use total chain degree $j-k$ on chains of dimension $j$ and the ordinary total sign. Computing the resolution first gives the incidence complex. It ends in chain degree $a$, where coefficients are exactly integer multiples of the primitive oriented tangent exterior vectors. The cycle equation is the signed balancing equation at each facet away from parameter sides.
+
+For a fixed $k>0$ the cellular column splits according to $I$. If it occurs, $I$ spans a nonempty face $\delta$ of dimension $k$. By the recession-direction calculation its summand computes the ordinary extended coface complex of $\delta$ with coefficients projected modulo $\delta$. Filter this complex by sedentarity. At fixed $J$ the contributing $\tau$ contain $I\cup J$. If any occur, $\delta$ together with the rays of $J$ spans a face since the cones are simplicial. The projected cells are precisely the cofaces in the stratum $J$ of the projection of this face. The projected $\delta$ still has dimension $k$.
+
+At a relative interior point of this projected face the parameter is nonzero. Near that point the total support in the stratum is a product of the fiber germ and a parameter ball or a parameter sector with sides relative. Indeed choose the smallest original projected fiber face containing the point in its relative interior. Translate by its common integral linear section $DA_\sigma b$ of the incident branches. Every original inequality active there is active on that whole moving face, hence becomes independent of $b$. In the resulting coordinates all active inequalities are independent of the parameter and the other inequalities remain strict locally. The tangent of the projected $\delta$ lies in the lineality of this product germ. Splitting it off reduces the coface quotient to the local Borel--Moore chains of the transverse star in coefficient degree $a$, shifted in chain degree by $k$. More explicitly, all moving cones in this germ have a common tangent factor of rank $k$, removed from the coefficients by the projection. Their open cofaces retain this factor in the chain orientation. A parameter sector is relative to all its boundary sides and gives the same top relative degree as the corresponding Euclidean factor. The quotient by a subspace of the common lineality just reduces the Euclidean factor. Here are the integral details. In the product before removal the parameter sector of dimension $s$, relative to its boundary, contributes only chain degree $s$. Its tangent exterior factors of degree $i$ have $i\le s$. Thus homology in coefficient degree $b$ vanishes below chain degree $b$ by the same assertion on the fiber germ. Next split off the span lattice of the projected $\delta$ using its primitivity and a common lattice complement, including the relative sides in the product decomposition. In every incident maximal lattice this is a direct summand, so the multitangent sums split in exterior degree as well. If the transverse complex has homology in coefficient degree $a$ and chain degree $h$, this group occurs as a direct summand in the product in coefficient degree $a+k$ and chain degree $h+k$, using the maximal $k$ exterior factors from the removed space. Thus $h\ge a$ for any nonzero group. This argument uses the sums as given, without saturation. In particular at fixed $J$ the homology is zero in degrees
+\[
+                            j<a+k .
+\]
+This holds also when $\delta$ itself lies on a parameter side because the full local sector is taken relative to its sides. The argument would fail at the parameter apex, which is why the recession directions were separated first.
+
+The positive columns therefore have no total homology below $a$. They are a subcomplex with quotient $A_a^R$. The long exact sequence gives the desired surjection from degree-$a$ incidence homology to $H_a(A_a^R)\simeq H_a(A_a)$.
+\end{proof}
+
+\subsection{Slicing and specialization}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{HL}]
+Take the ordinary lift of Lemma~\ref{ordinary}, transfer it by Lemma~\ref{base}, and apply Proposition~\ref{lift}. For a generic $b$ in the interior of $B$ every face meeting the slice projects with full rank. Orient the fiber first and contract coefficients as in $\rho$. The boundary commutes with slicing because every contributing facet has full rank as well, and the outward normal may be taken in the fiber. Contraction of the primitive generator of a contributing cone gives the primitive fiber generator times the index of its projected tangent lattice in $U$. This follows by choosing a basis of the kernel followed by lifts of a basis of the image. Thus these are integral signed balanced cycles, and Lemma~\ref{base} proves their classes are exactly $c$.
+
+Here are details on exceptional parameters. Partition $B$ into finitely many rational chambers of constant projected incidences by testing the finitely many cone projections. A regular cell over an open chamber has fiber
+\[
+   Q_\tau(b)\times [0,\infty]^{R_\tau\setminus J},\qquad
+   Q_\tau(b)=\left\{(\lambda_i)_{i\in F_\tau}\ge0:
+               \sum_i\lambda_i\,\pr_U(v_i)=b\right\},
+\]
+in its own simplicial coordinates, where $v_i$ is the primitive generator. The polytope $Q_\tau(b)$ is bounded by pointedness of $B$, and its vertices are homogeneous rational linear in $b$ on this chamber. Let $b_0\ne0$ be a point of the chamber closure, and approach it along the segment from an interior $b_1$. Each indicated polytope converges to $Q_\tau(b_0)$, including all its points. Indeed interpolation with a point over $b_1$ approximates any point over $b_0$, and the converse follows from closedness and boundedness. The same holds for each old face.
+
+On polyhedral chains specialize every such cell to its limit, dropping it in its own dimension if the dimension decreases. Pass to a common subdivision at $b_0$. This commutes with oriented boundary. For the bounded part triangulate by flags with vertices the face barycenters. Take limits of the oriented simplices. Affine images of a simplex commute with boundary in polyhedral chains, including when rank drops. For instance this follows by testing on smooth forms and using Stokes on the parameter simplex, with the pullback of a form of degree exceeding the rank zero. Test forms supported inside one relative interior at a time detect all coefficients. When dimension stays unchanged the limiting simplices fill the limiting polytope once, with its transported orientation. Their interiors cannot overlap in full dimension since such an overlap would persist before the limit, and the union covers by compactness. The remaining interval factors are unchanged, including their projections at infinity. The same argument applies with constant coefficients, using specialization to the carrier of each limiting face. All face maps are compatible because incidence in a fixed stratum is inclusion and projection to infinity is unchanged.
+
+Under this chain specialization, subdivision of an original fiber cell goes to subdivision of the corresponding cell of $X_{Db_0}$ with the same original coefficient. In fact the original cell does not lose dimension, and the preceding covering and multiplicity argument applies to its subdivision. Hence the specialization induces the fixed identification on ordinary homology. The incidence condition is preserved since surviving tangent spaces do not change and their primitive orientations agree. Thus every such limiting choice gives an integral balanced representative of $c$.
+
+In fact the weights of this limit are independent of the adjacent chamber. It suffices to compare them at a general finite point $x$ of a $p$-dimensional piece in the common subdivision of the possible limits. Let $\kappa$ be the minimal total cone containing $(x,b_0)$ and $r$ its parameter rank. Any contributing full cone $\eta$ has dimension $p+s$ and parameter rank $s$. Its fiber over $b_0$ is contained in an affine $p$-plane. The fiber of $\kappa$ has dimension $p$, since we avoid the finitely many lower-dimensional pieces, and $\kappa\subseteq\eta$. In particular $\dim\kappa=p+r$.
+
+Take the star of the total cycle modulo $\kappa$. Project to parameter space modulo the image span of $\kappa$, with the saturated quotient lattices. The two dimensions are $s-r$. The sum of projected top weights with their lattice indices is constant on generic directions pointing into $B$. Here is the elementary balancing argument. Subdivide the projected cones into a common fan, and pull the cuts back to the source. Across an interior wall each source facet mapping with full rank to the wall gives equality of the two sums on its sides, by projecting balancing to the normal line and multiplying by the index along the wall. This last multiplication converts the normal multiplicity to the full lattice index by the determinant formula. Cones of deficient projected rank contribute zero normal component. The image span of $\kappa$ is contained in the lineality of the local parameter sector at $b_0$. Thus a facet on a parameter side projects to the boundary of that sector in the quotient, so creates no interior jump. Summing and joining generic points across walls inside the convex sector proves constancy, including when there are no walls.
+
+For each contributing cone the full lattice index used in slicing is this quotient index times the fixed index of the projection of the lattice of $\kappa$ in its saturated image. Indeed the horizontal kernels of $\kappa$ and $\eta$ have the same span and both use the ambient intersection lattice. Hence a lattice vector of $\eta$ projecting into the image span of $\kappa$ lies in the span of $\kappa$. Finally a sufficiently small generic displacement from $b_0$ meets $\eta$ near $(x,b_0)$ exactly for directions in its projected star. This follows by adding a lift of the displacement to a relative interior point of $\kappa$, with either sign available along its span. The projected weight calculation proves independence at $x$. This argument concerns the cycle itself for the chosen total fan. It makes no uniqueness assertion for cycles obtained from different ordinary lifts.
+
+The subgroup in question is finitely generated. Choose lifts as in Lemma~\ref{ordinary} on finitely many generators and a common $D$, and use Proposition~\ref{lift} on the same subdivision for all. Take integer combinations of the resulting fans. This requires no additive choice of lifts on torsion. The chambers and the matrices of the displayed polytopes give the finite list of vertex formulas, including the limits. In particular a common denominator for these formulas is independent of the class. The number of cells is bounded independently of the weights, and weights grow at most linearly in the chosen generator coefficients. For a limiting slice one can take the cell structure induced by the fan itself on the slicing plane. Its intersections are faces, so no additional denominators are needed.
+
+Finally the displacement operators of the original diagrams are linear in $t$, over $\Q$. They can be computed on flags using rational linear choices of interior points and the fixed projections. Vanishing at one parameter with independent coordinates is equivalent to vanishing of every component. This proves the last assertion of Corollary~\ref{HL}.
+\end{proof}
+
+\paragraph{An index at a wall.}
+For a small example of the slicing conventions take $s=2$, $B$ the first quadrant, one horizontal coordinate $x$ and $p=0$. Fix an integer $m>0$. Use the graph $mx=\max(b_1,b_2)$ together with the vertical piece $b_1=b_2\ge mx$ in this quadrant, each with weight one. Along their common wall the integral generator is $(1,m,m)$ in $(x,b_1,b_2)$ coordinates. Primitive transverse vectors for the three pieces are $(0,0,-1)$, $(0,-1,0)$ and $(0,1,1)$, whose sum vanishes. Each graph piece has parameter index $m$, so the limiting cycle on the wall is the same point with weight $m$ from either side. The vertical piece has deficient parameter rank and contributes no point. With $b_i=t_i/m$ and the graph $x=\max(b_1,b_2)$ instead, the point has the same coordinate $\max(t_1,t_2)/m$ but the index is one. This illustrates why changing the lattice of the parameter, while keeping the original fiber lattice, is useful for integral classes.
+
+\paragraph{Finite computation.}
+The allowable wave subgroup is computable by rational linear equations and the integral cellular boundary matrices, including their torsion. Under \eqref{eq:E2} one can compute a rational lift by linear equations in the total tangent diagram. Clear the finitely many mixed denominators as in Lemma~\ref{ordinary}. After relative fan subdivision the lifting problem in Proposition~\ref{lift} is a finite integer linear system, solvable by Smith normal form. The determinants of the nonsingular projected generator submatrices in the slice formulas, together with $D$, supply a computable common denominator. These conclusions concern simultaneous representatives over a closed cone avoiding nonzero degenerations. They give no bound as the family approaches a change of the original incidences, and impose no effectivity condition on the signs of the cycle weights.
+
+
+\subsection{Conclusion for a single space}
+For a single polyhedral complex with arbitrary real offsets, take a rational basis of their span, adding one positive number if the span is zero. Replace that basis by independent parameter symbols. On a sufficiently small rational chamber containing the given coordinate vector the finite face and projected incidence tests are unchanged. Indeed one can eliminate point variables from the defining rational systems, retaining strict inequalities. Every homogeneous rational test that vanishes at the given vector is identically zero by independence, and the remaining finitely many signs persist on an open rational cone. Take a closed full-dimensional pointed rational subcone containing the vector in its interior and otherwise away from the boundary. All hypotheses concerning the family now hold. Thus the finite formulas yield a single subdivision supporting the entire integral wave kernel at the original offsets, and each of those same classes has a balanced continuation across the parameter cone.
+
+
+For the charts of Theorem~\ref{th:integral}, Proposition~\ref{QL} gives the local hypothesis, also on projected strata by splitting off lineality. The filtration result \eqref{eq:E2} therefore proves sufficiency in \eqref{eq:integral}. Necessity follows directly from the wave evaluated on a subdivision subordinate to the cycle, since the displacement in a cell wedges to zero with its full tangent frame. The same test applies with product ends by projection at infinity, as in \cite{MZ,JRS}. If the given coordinate space is larger than the span of the offsets, simply use a basis of that larger space in the family construction. Clearing integral multiples gives the assertion over $\Q$. Under rational Poincar\'e duality the diagonal cohomological and homological wave kernels correspond by the derivation identity on products in degree $(d+1,d-1)$. For the comparison with real Dolbeault monodromy see \cite[Theorem 3.14]{Jell}. We return to $N$ for the wave.
+
+\section{Numerical equivalence}
+For a rational strictly convex $L$ write a rational diagonal cohomology class $x$ of codimension $p$ killed by the real wave as
+\[
+ x=\sum_i L^i x_i,\qquad
+ x_i\in H^{p-i,p-i}(X,\Q),\qquad L^{d-2(p-i)+1}x_i=0 .
+\]
+Each $x_i$ is killed by $N$, by commutation, the primitive equations and uniqueness of the Lefschetz decomposition. The rational class
+\[
+ y=\sum_i(-1)^{p-i} L^{d-2p+i}x_i
+\]
+is again killed by $N$. Orthogonality and \eqref{eq:HR} give $\tr_X(xy)>0$ for $x\ne0$. In particular the rational diagonal wave kernels pair perfectly, without any restriction on the dimension of their real span.
+
+In the general case use the degree-one map just constructed. Pullback injects the rational wave kernel into the one upstairs. Its adjoint for ordinary duality is rational and carries the wave kernel back into the wave kernel, by naturality of the affine extension and the derivation identity. Pair upstairs with the pulled-back class and take this adjoint on the complementary class. The kernel assertion already proved supplies cycle representatives on both sides. Thus pairing against all complementary cycles detects the rational homology class, completing the proof of Theorem~\ref{th:integral}. With integral coefficients numerical tests miss torsion, and the conclusion is equality modulo torsion. This is a genuine distinction. See Pasquereau \cite[Example 44]{Pas} for projective examples with $H_{1,0}$ cyclic of arbitrary finite order. Universal coefficients and integral duality transfer this torsion to $H_{1,1}$ in dimension two.
+
+
+\section{An ordinary Hodge realization}\label{sec:ordinary}
+The comparison has a consequence in ordinary rational Hodge theory. It is useful for isolating the algebraicity question. Fix a finite or countable family of the integral compactifications above. Use the same parameter $z$ in the complex upper half-plane on all their products. Write
+\[
+ V^m_\Q(X)=\bigoplus_{r+s=m}H^{r,s}(X,\Q),\qquad
+ F^i_\infty=\bigoplus_{r\ge i} H^{r,m-r}(X,\C),\qquad
+ F^i(z)=\exp(zN) F^i_\infty .
+\]
+This exponential is polynomial. The operator $N$ can be real and need not be rational. A variation here is on the upper half-plane with constant rational local system. We impose no quotient by integer translations of $z$.
+
+\begin{thm}\label{th:ordinary}
+These filtrations form polarizable variations of rational Hodge structures of weight $m$, compatible with products, cup products and trace. Outside a countable union of finite sets of parameters, simultaneously on all finite products of the chosen spaces,
+\begin{equation}\label{eq:ordinary}
+ V^{2p}_\Q\cap F^p(z)=H^{p,p}(X,\Q)\cap\ker N .
+\end{equation}
+One can take any $z$ in the upper half-plane of degree greater than two, including transcendental $z$, over the real field $K$ generated over $\Q$ by all the entries of the wave matrices in rational bases. By Theorem~\ref{th:integral} the right hand side is the space of rational tropical cycle classes. Every rational morphism between these Hodge structures, allowing Tate twists, is induced by a rational tropical correspondence at such a parameter.
+\end{thm}
+\begin{proof}
+Over $\R$ use the wave strings given by Theorem~\ref{th:hl}. A string starting at bidegree $(r,s)$, $r-s=a\ge0$, is the $a$th symmetric power of the two-dimensional string $u\mapsto v\mapsto0$, tensored with a real space of type $(s,s)$. Indeed in the symmetric power identify its initial vector with $u^a$ and match iterated images, including their factorials. The line $\C(u+zv)$ and its conjugate are complementary. This proves the Hodge property, and horizontality follows by differentiating the exponential. The wave is a derivation on products, natural for projection to either factor, as is also seen from the displacement formula. Thus the rational K\"unneth isomorphism, cup and trace are Hodge maps, with the usual twist for trace. K\"unneth here follows directly by taking the product cellular complex over $\Q$.
+
+First let $L$ be a rational strictly convex class and $m\le d$. On the primitive part for $L$ put
+\[
+ Q_m(x,y)=(-1)^{m(m-1)/2}\tr_X(x L^{d-m}y).
+\]
+Use the polarization convention $i^{r-s}Q_m(y,\bar y)>0$ on a nonzero vector of type $(r,s)$. The form has parity $m$ and pairs complementary initial bidegrees. The operator $N$ is skew for it by the derivation rule and $NL=0$. Thus the first bilinear relation holds after applying the exponential. For a joint primitive $x$ of initial bidegree $(r,s)$,
+\[
+ i^a Q_m(e^{zN}x,e^{\bar z N}\bar x)
+     =\frac{(2\,\operatorname{Im} z)^a}{a!}\, Q_m(x,N^a\bar x)>0
+ \qquad (x\ne0).
+\]
+Here $m=a+2s$, so the parity in $Q_m$ is $s+a(a-1)/2$, exactly that of \eqref{eq:HR}. The full string has the invariant pairing obtained from the symmetric power of the alternating form with $(u,v)=1$ on the two-dimensional string, times the positive initial pairing divided by $a!$. This follows by moving $N$ between the factors. Different string lengths are orthogonal by the same primitive calculation. The symmetric power polarization proves positivity on every Hodge component. Rational Lefschetz decomposition and Tate twists give a polarization in every degree. For a general fan the actual modification in Section~\ref{sec:integral} injects these structures into the polarizable ones upstairs by naturality of $N$. The restriction of a polarization to a sub-Hodge structure is a polarization.
+
+It remains to identify the rational classes. For a rational vector $x=\sum_r x_r$ in degree $2p$, membership in $F^p(z)$ requires all components of $e^{-zN}x$ below first degree $p$ to vanish. These are polynomial equations over the indicated field. For a very general parameter they vanish identically whenever they vanish there, simultaneously for all the rational vectors under consideration. The constant term gives $x_r=0$ for $r<p$. In first degree $p-1$ the coefficient of $z^{r-p+1}$ now gives
+\[
+ N^{r-p+1}x_r=0 \qquad(r\ge p).
+\]
+For $r>p$ this forces $x_r=0$ by wave Lefschetz, since $r-p+1\le 2(r-p)$. For $r=p$ it is precisely the wave condition. The converse is immediate, as is the case $p=0$.
+
+For the asserted sharper parameter set, use the string decomposition over $K$ in every even weight. It exists over that field by the primitive equations and the wave isomorphisms. A rational vector of type $(p,p)$ projects to type $(p,p)$ in each of these strings, whose projections are defined over $K$. In a positive-length string $\operatorname{Sym}^{2j}$, $j>0$, with its appropriate Tate shift, that line is spanned by
+\[
+  (u+zv)^j(u+\bar z v)^j
+             =\big(u^2+2\operatorname{Re}(z)uv+|z|^2v^2\big)^j .
+\]
+If it contains a nonzero vector over $K$, division by the leading coefficient makes the displayed polynomial defined over $K$. Its next two coefficients give $2\operatorname{Re}(z),|z|^2\in K$. Thus $z$ satisfies a quadratic equation over $K$. Otherwise only trivial strings contribute, proving \eqref{eq:ordinary} for all the stated parameters. This qualification matters. When $N$ is rational and there is a positive-length string in even weight, each imaginary quadratic $z$ supplies additional rational classes in that string.
+
+For a map from $V^m(X)$ to $V^{m+2b}(Y)(b)$ use duality on $X$ and K\"unneth on $X\times Y$ to view it as a rational Hodge class of codimension $\dim X+b$, zero in the other K\"unneth summands. Products remain in our geometric setting. Apply \eqref{eq:ordinary} and Theorem~\ref{th:integral} to obtain a tropical representative.
+\end{proof}
+
+Thus the rational correspondence category defined by cohomological actions, with sums, Tate twists and images of projectors, has a fully faithful realization in polarizable rational Hodge structures at one such parameter. In particular it is semisimple. One may see splitting directly by taking the orthogonal complement of a sub-Hodge structure for a polarization and applying fullness to the projection. The projectors onto total cohomological degrees and, when available, the rational inverse Lefschetz maps are realized by cycles. These last consequences are also of the form obtained from the correspondence criterion in \cite{Ad}. The variation identifies the full space of Hodge morphisms at the indicated parameters.
+
+
+\subsection{Which classical question appears for tori?}
+Here is a separate example, not requiring an embedding of a compact torus as $X$ above. Let $B$ be a symmetric positive definite real $g\times g$ matrix. For the translation torus $\R^g/B\Z^g$ with tangent lattice $\Z^g$ the cohomology algebra is the exterior algebra on two sets of generators $\alpha_i,\beta_j$ of bidegrees $(1,0),(0,1)$, respectively. These are dual to the tangent lattice and to the chosen period basis. The displacement formula gives
+\[
+ N\alpha_i=\sum_j B_{ij}\beta_j,\qquad N\beta_j=0 .
+\]
+Thus the preceding filtration is precisely the usual weight-one filtration and its exterior powers for the complex abelian variety
+\[
+ A_z=\C^g/(\Z^g+zB\Z^g).
+\]
+Indeed the periods of the holomorphic coordinate forms are the rows of $(1,zB)$. Wave Lefschetz here follows directly by completing the isomorphism on the two sets of generators to an $\slie$ action and passing to exterior powers. The polynomial proof of \eqref{eq:ordinary} therefore applies, also to products. Combining it with the torus theorems of Liu and Adkins \cite{Liu,Ad} identifies the rational Hodge classes of these complex tori for very general $z$ with tropical cycle classes in the marked exterior algebra. It gives the same identification on the integral diagonal lattice using the integral result of \cite{Ad}. Indeed the two exterior lattices split integrally by the displayed basis, are torsion-free, and here the passage to very general $z$ excludes exactly the same exceptional equations for integral vectors.
+
+This identification is one of classes. Producing complex algebraic cycles realizing the specified classes is a further problem. Even the choice of families is restrictive. For example, Brosnan \cite{Bro} explains the discriminant restriction on maximal degenerations of Weil type. The example leaves the algebraicity step open even for a fixed period ray.
+
+\section*{Checks and limitations}
+The accompanying exact checks test the finite incidence signs, the coefficient extraction and the two trace calculations. They also test the comparison on small complexes. They do not prove the all-dimensional statements, the local duality inputs, or the family theorem. The specific application to translation tori uses the independent cycle theorems of \cite{Liu,Ad}. The proof for canonical compactifications uses the constructions and ideas credited above and includes the required lifting argument.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{Ad} D. Adkins (project director), with OpenAI Codex,
+\href{https://github.com/dannyadkins/vibemath/blob/1807be665fab3b99f04fb11414fa15e20866e5d5/collection/iv/integral-tropical/integral.tex}{\emph{Integral tropical Hodge classes. Translation tori, a Lefschetz criterion and split Jacobian embeddings}}.
+Research manuscript, 14 December 2026. In particular see the relative filling argument, the affine coefficient algebra, the Lefschetz criterion, the projective cup input (CP), and the numerical input (HR).
+\bibitem{Talk} O. Amini.
+\href{https://www.imj-prg.fr/gestion/evenement/affSeance/9851}{Cycles alg\'ebriques tropicaux et th\'eorie de Hodge tropicale}.
+IMJ--PRG seminar abstract, 20 June 2024.
+\bibitem{AP} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2007.07826v1}{Hodge theory for tropical varieties}.
+arXiv:2007.07826v1, especially Theorem 1.4, Remark 5.23 and Sections 6--9.
+\bibitem{CS} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2012.13142v1}{Tropical Clemens--Schmid sequence and existence of tropical cycles with a given cohomology class}.
+arXiv:2012.13142v1, especially Conjecture 1.2 and Sections 3--5 and 8.
+\bibitem{Fans} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2310.15367v1}{Hodge theory for tropical fans}.
+arXiv:2310.15367v1, especially Theorem 1.10 and Section 11.
+\bibitem{Del} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2405.05718v1}{Homological smoothness and Deligne resolution for tropical fans}.
+arXiv:2405.05718v1, especially Theorem 1.6.
+\bibitem{FY} O. Amini and M. Piquerez.
+\href{https://arxiv.org/abs/2405.05014}{Tropical Feichtner--Yuzvinsky and positivity criterion for fans}.
+arXiv:2405.05014, especially Sections 1.3 and 8.5.
+\bibitem{APW} O. Amini, M. Piquerez and L. Wu.
+\href{https://arxiv.org/abs/2612.48179v1}{Mixed differential calculus and Monge--Amp\`ere equations on tropical varieties}.
+arXiv:2612.48179v1.
+\bibitem{Bro} P. Brosnan.
+\href{https://arxiv.org/abs/2609.14169v1}{Discriminants of Hermitian forms, maximal degenerations and Kontsevich's tropical approach to the Hodge conjecture}.
+arXiv:2609.14169v1, Proposition 4.
+\bibitem{Jell} P. Jell.
+\href{https://arxiv.org/abs/1909.12633v2}{Tropical cohomology with integral coefficients for analytic spaces}.
+arXiv:1909.12633v2.
+\bibitem{JRS} P. Jell, J. Rau and K. Shaw.
+\href{https://arxiv.org/abs/1711.07900v4}{Lefschetz $(1,1)$-theorem in tropical geometry}.
+\'Epijournal de G\'eom\'etrie Alg\'ebrique 2 (2018), numbering as in arXiv:1711.07900v4.
+\bibitem{Liu} J. Liu, with Danus.
+\href{https://jihaoliu.org/abs/2609.0006/}{Proof of the tropical Hodge conjecture for tropical abelian varieties}.
+Manuscript, 22 September 2026.
+\bibitem{Mik} R. Mikami.
+\href{https://arxiv.org/abs/2605.24888v2}{Tropical cohomology via reductions of tropical varieties}.
+arXiv:2605.24888v2, Theorems 1.1 and 1.4.
+\bibitem{MZ} G. Mikhalkin and I. Zharkov.
+\href{https://arxiv.org/abs/1302.0252v2}{Tropical eigenwave and intermediate Jacobians}.
+In \emph{Homological Mirror Symmetry and Tropical Geometry}, 2014, 309--349.
+\bibitem{Pas} E. Pasquereau.
+\href{https://arxiv.org/abs/2612.13900v1}{Tropical Enriques surfaces and Enriques T-surfaces}.
+arXiv:2612.13900v1, Example 44.
+\end{thebibliography}
+\end{document}

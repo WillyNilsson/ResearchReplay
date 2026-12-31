@@ -1,11 +1,12 @@
 # Hodge inequalities and arithmetic applications
 
-**Willy Nilsson** · Research drafts with substantial AI assistance · 30 December 2026
+**Willy Nilsson** · Research drafts with substantial AI assistance · 31 December 2026
 
 These notes grew out of reading the higher-rank argument in [constantterm/gln](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474) and [Shunia, §§6–9](https://hexagonmath.org/pdf/2612.11294v1). The estimates below use ordinary finite-dimensional Hodge theory. They do not require a classical interpretation of the Lean archive.
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Tropical monodromy, cup product and integral cycles in families](tropical-hodge/) | Proposed proof of the integral tropical Hodge statement and rational numerical equivalence for canonical compactifications, with uniform representatives as offsets vary. Real wave and polarization theorems. A variation of ordinary Hodge structures | Positive quasilinear charts under the stated hypotheses. Signed cycles, rational directions, real offsets and unimodular boundary for the integral theorem. Algebraic liftability and the classical Hodge conjecture remain open |
 | [Polarized Weil cohomology with values in real isocrystals](real-isocrystals/) | Proposed answer to Scholze’s standalone real-isocrystal question. Mixed primitive positivity, a real fiber functor in even weights and norm bounds for effective cycles | Smooth projective varieties in positive characteristic. No global Kottwitz comparison or claim of standard conjectures B or D |
 | [The optimal Castelnuovo bound](castelnuovo/) | Proposed proof of Liu’s Conjecture 5.1 for every degree. Sharp second genus bound and exact residual line thresholds. Stable pair and Gopakumar–Vafa formulas above the second bound | All five smooth complete intersection Calabi–Yau threefold types in ordinary complex projective space. Uses the companion EGH draft and Li’s constructions and relative comparison |
 | [The Eisenbud–Green–Harris conjecture through socle degree six](eisenbud-green-harris/) | Alternative proof for $\sum(d_i-1)\le6$. See the [literature correction](eisenbud-green-harris/) on earlier general claims. A Chow form obstruction to minimal growth. An independent proof of Chen’s two-quadric estimate | All fields. For arbitrary degrees of an Artinian complete intersection, a single growth step for two additional forms of the same degree |
