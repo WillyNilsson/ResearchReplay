@@ -1,0 +1,161 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.84in,bottom=.84in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,xcolor,titlesec,booktabs,tikz}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\definecolor{wash}{HTML}{E4F3EF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Willy Nilsson},pdftitle={All shortest plays in Dudeney's Kennel Puzzle},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{.75pt}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newcommand{\drafttitle}[3]{\color{ink}
+{\noindent\small\sffamily\bfseries\color{teal}#1\par}
+\vspace{7pt}
+{\noindent\fontsize{21}{24}\selectfont\bfseries\raggedright\color{navy}#2\par}
+\vspace{6pt}
+{\noindent\small\color{quiet}Willy Nilsson\hfill Research draft \enspace/\enspace 31 December 2026\par}
+\vspace{8pt}
+{\noindent\textbf{Abstract.} #3\par}
+\smallskip
+{\noindent\small\color{quiet}Substantial AI assistance. No independent peer review, formal verification or priority claim.\par}}
+\newcommand{\kennels}[3]{%
+\begin{tikzpicture}[x=6.9mm,y=-6.9mm,baseline=(current bounding box.south)]
+ \node[font=\small\bfseries,text=navy] at (2.5,-.51) {#1};
+ \fill[quiet!5] (0,4) rectangle (5,5);
+ \ifnum#2=1
+    \foreach \k in {3,5,6,7,8,10,13,14}{
+      \pgfmathtruncatemacro{\x}{mod(\k-1,5)}
+      \pgfmathtruncatemacro{\y}{floor((\k-1)/5)}
+      \fill[wash] (\x,\y) rectangle ++(1,1);
+    }
+ \fi
+ \foreach \coord in {1,2,3,4}{
+    \draw[quiet!45] (0,\coord) -- (5,\coord) (\coord,0) -- (\coord,5);
+ }
+ \draw[quiet,semithick] (0,0) rectangle (5,5);
+ \foreach \num [count=\k from 0] in {#3}{
+   \node[font=\small\sffamily,text=ink] at ({mod(\k,5)+.5},{floor(\k/5)+.5}) {\num};
+ }
+\end{tikzpicture}}
+\begin{document}
+\drafttitle{RECREATIONAL MATHEMATICS \quad / \quad SLIDING PUZZLES}
+{All shortest plays in Dudeney's Kennel Puzzle}
+{Dudeney arranged twenty dogs in a knight's path in 46 moves. The 2026 project \emph{Dudeney, Audited} established this minimum by computer search and left open whether another target attains it. We find exactly one other target. We count all shortest plays for both and independently verify the lower bound.}
+
+\section{The question and the answer}
+Number the kennels of a $5\times5$ square from 1 to 25 in reading order. Dog $i$ begins in kennel $i$, for $1\le i\le20$. One move takes one dog through a doorway into an empty kennel sharing a side. The bottom row, initially vacant, must be vacant again at the end. In the final arrangement the positions of dogs $i$ and $i+1$ must differ by a chess knight's move for every $1\le i<20$. Only the final positions are subject to this last rule.
+
+Donald Knuth's index \cite{Knuth} identifies the puzzle with no.\ 399 of \emph{The Weekly Dispatch}, dated 8 September 1901. We use the question, diagram and move convention of no.\ 344 in Dudeney's 1917 book \cite{Dudeney}. For instance, dog 16's opening trip through kennels 21, 22 and 23 counts as three moves. After giving a 46-move play, Dudeney wrote that he was ``not able to say positively that a solution cannot be discovered in fewer moves''. Jandhyala \cite{Jandhyala} gives a lower bound of 42 for Dudeney's target. The October 2026 audit \cite{Audit} rules out shorter plays over all 164 targets. It adds that \emph{“Other strings may also be attainable in exactly 46”}. We answer this last question.
+
+\begin{center}
+\kennels{Start}{0}{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20}\hspace{9mm}%
+\kennels{Target A}{1}{1,18,5,14,9,6,11,8,19,4,17,2,13,10,15,12,7,16,3,20}\hspace{9mm}%
+\kennels{Target B (Dudeney)}{1}{1,18,9,14,5,8,13,4,19,10,17,2,11,6,15,12,7,16,3,20}
+\par\smallskip
+{\small\color{quiet}Numbers denote dogs. Shading in the top four rows marks the eight cells where the targets differ.}
+\end{center}
+
+\noindent\textbf{Theorem.} The minimum is 46 moves. The only possible final arrangements in 46 moves are A and B. The numbers of distinct shortest plays are
+\[
+ N_A=2{,}035{,}812{,}541{,}024{,}002,\qquad
+ N_B=12{,}239{,}768{,}965{,}071.
+\]
+A play records the dog and destination at each step. No symmetry identifications are made. Even up to reversal and isometries of the $4\times5$ rectangle, the two knight's paths are distinct. Of the 19 links between consecutively numbered dogs, 10 change the row number by two in A and 8 in B.
+\newpage
+\section{Why 44 moves are impossible}
+Write a state $x=(x_1,\ldots,x_{20})$ as the list of kennel numbers occupied by the dogs, so the start is $s=(1,2,\ldots,20)$. Let $d$ denote grid distance, the sum of absolute row and column differences, and set
+\[
+        H(x)=\sum_{i=1}^{20} d(x_i,i).
+\]
+A move changes $H$ by exactly one. Every target has even $H$, since its occupied cells are a permutation of the starting cells and $d(u,v)$ modulo two is the sum of the checkerboard colours of $u$ and $v$. Thus every successful play has even length. It suffices to exclude lengths at most 44 and exhibit a play of length 46.
+
+\subsection{Generating every target}
+For each possible first cell among the top twenty, append any unused cell there whose squared Euclidean distance from the last cell is five. Continue until all twenty are used or no choice remains. Each completed ordered list is a target, and every target occurs once, since its successive entries determine each choice. The table groups the 164 lists by their distance from the start.
+\[
+\begin{array}{c|rrrrrrrrr}
+ H &32&34&36&38&40&42&44&46&>46\\ \hline
+ \text{Targets} &1&2&8&0&9&6&13&2&123
+\end{array}
+\]
+
+\subsection{Searching backward from all targets at once}
+For a set $F$ let $N(F)$ be the set of states obtained from $F$ by one doorway move. With budget $b=44$ put $F_{-1}=\varnothing$, let $F_0$ consist of the 39 targets with $H\le b$, and calculate
+\begin{equation}\label{search}
+ F_{t+1}=\{y\in N(F_t)\setminus F_{t-1}: t+1+H(y)\le b\}.
+\end{equation}
+Only the previous and current sets are needed. To see that the test suffices, suppose a shortest play has length $L\le b$ and read it backwards as $x^0,\ldots,x^L=s$. The graph is undirected. Each $x^t$ has distance exactly $t$ from the set of all targets, since a shorter route would shorten the play. Also $H(x^t)\le L-t$. In particular $x^0\in F_0$. Inductively $x^t\in F_t$ for $1\le t\le L$, since it passes the distance test and cannot belong to $F_{t-2}$. Conversely, membership gives an actual $t$-step walk from a target by construction.
+
+\noindent\texttt{reverse.cpp} gives the following 44 layer sizes, totalling 9,808,478 states.
+\begin{center}\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+$t$&$|F_t|$&$t$&$|F_t|$&$t$&$|F_t|$&$t$&$|F_t|$\\\midrule
+0 & 39 & 11 & 437,702 & 22 & 408,561 & 33 & 2,281 \\
+1 & 130 & 12 & 566,166 & 23 & 310,230 & 34 & 1,037 \\
+2 & 662 & 13 & 665,906 & 24 & 240,921 & 35 & 334 \\
+3 & 1,971 & 14 & 765,627 & 25 & 170,111 & 36 & 149 \\
+4 & 6,550 & 15 & 806,024 & 26 & 122,398 & 37 & 46 \\
+5 & 17,066 & 16 & 844,542 & 27 & 79,780 & 38 & 25 \\
+6 & 39,934 & 17 & 817,000 & 28 & 53,061 & 39 & 11 \\
+7 & 80,305 & 18 & 788,513 & 29 & 31,341 & 40 & 6 \\
+8 & 146,515 & 19 & 697,651 & 30 & 19,184 & 41 & 2 \\
+9 & 227,056 & 20 & 614,589 & 31 & 9,997 & 42 & 1 \\
+10 & 331,908 & 21 & 497,748 & 32 & 5,398 & 43 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The start never occurs. The last nonempty layer contains just the starting board with dogs 13 and 18 interchanged. It has $H=2$. Each available move increases $H$. Four dogs would leave their correct cells, and dog 13 would move from cell 18 to 23, farther from 13. Layer 43 is empty. This completes the lower bound.
+\newpage
+\section{Two shortest plays and the exact counts}
+The notation $i$--$j$ means move dog $i$ to kennel $j$. For example, in the first play the move $8$--$8$ returns dog 8 to its original kennel. Read across each line. The accompanying \texttt{witnesses.py} checks every doorway, vacancy and final knight link.
+
+\subsection{Target A}
+\begingroup\small
+\begin{verbatim}
+16-21 17-16 12-17  7-12 16-22 16-23  8-7   3-8   2-3  12-22  7-17 12-21
+20-25 15-20 10-15  9-10  4-9   5-4   9-5   4-10 14-9  13-14 18-13 18-12
+ 3-13  2-8   5-3  14-4   3-18  2-13  8-8  18-7  18-2  11-12 11-7  17-11
+ 2-12 13-13 19-14 19-9  10-14 15-15 12-16  3-19 16-18 20-20
+\end{verbatim}
+\endgroup
+\subsection{Target B, following Dudeney}
+\begingroup\small
+\begin{verbatim}
+16-21 16-22 16-23 17-16 12-17 12-22 12-21  7-12  7-17  7-22 11-12 11-17
+ 2-7   2-12  6-11  8-7   8-6  13-8  18-13 11-18  2-17 18-12 18-7  18-2
+13-7   3-8   3-13  4-3   4-8   9-4   9-3  14-9  14-4  19-14 19-9   3-14
+ 3-19  6-12  6-13  6-14 17-11 12-16  2-12  7-17 11-13 16-18
+\end{verbatim}
+\endgroup
+
+\subsection{Counting without identifying symmetries}
+Repeat \eqref{search} with $b=46$, carrying three counts at each state. Initially assign a unit in the first component to A, the second to B and the third to every other retained target. At each step add the count vector at $x\in F_t$ to the vector at each retained neighbour $y\in F_{t+1}$. These additions count walks, since deleting the last move determines the predecessor and the move between two adjacent states is unique. Every play of length 46 is shortest by Section~2, hence survives all tests. The vector at $s$ at depth 46 is
+\[
+       (2{,}035{,}812{,}541{,}024{,}002,\quad12{,}239{,}768{,}965{,}071,\quad0).
+\]
+The sum is $2{,}048{,}052{,}309{,}989{,}073$. The file \texttt{reverse-count.cpp} caps each addition at $2^{64}-1$. This computes the minimum of the exact count and the cap by induction. All three final entries are below the cap.
+
+A second program, \texttt{count.cpp}, works forward separately for each of the 41 targets with $H\le46$, using checked integer sums. It also bounds the extra travel forced by changes of order. In each row, list the target columns of all dogs already in their target row, in current left-to-right order. If this list has length $k$ and longest increasing subsequence length $r$, at least $k-r$ dogs must leave the row and return, since the dogs that stay cannot pass one another. Each of these dogs needs at least two extra vertical steps. Apply the same rule to columns for horizontal steps. The extra bounds add, since they charge disjoint dog--direction pairs. This gives the same counts.
+
+As a further check, \texttt{meet.cpp} enumerates walks of 23 moves from both ends with just the grid-distance test. The searches meet at 15 different boards for A and 14 for B. Summing the products of the two counts at each such board again gives $N_A$ and $N_B$.
+
+\begingroup\small
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Audit} zach7036, \emph{Dudeney, Audited}, \href{https://github.com/zach7036/dudeney-audited/blob/dee617c398acfb4d13276638353457d3b1b249a9/audit/p344.json}{entry 344}, 9 October 2026. A computer search generated with Claude, released with source code.
+\bibitem{Dudeney} H. E. Dudeney, \emph{Amusements in Mathematics} (1917), no.\ 344, \href{https://www.gutenberg.org/files/16713/16713-h/16713-h.htm\#X_344_THE_KENNEL_PUZZLE}{question, p.\ 105}, and \href{https://www.gutenberg.org/files/16713/16713-h/16713-h.htm\#X_344_THE_KENNEL_PUZZLEa}{solution, p.\ 231}. Project Gutenberg eBook 16713.
+\bibitem{Knuth} D. E. Knuth, \href{https://cs.stanford.edu/~knuth/dudeney-twd.txt}{\emph{Dudeney's columns in The Weekly Dispatch}} (2001), entries P399, S399 and concordance AM344.
+\bibitem{Jandhyala} V. Jandhyala, \href{https://vamshij.com/books/amusements/read/17\#the-kennel-puzzle}{\emph{Amusements in Mathematics}, ch.\ 17, ``The Kennel Puzzle''}. Online retelling, \href{https://vamshij.com/books/amusements}{revised 27 December 2026}.
+\end{thebibliography}
+\endgroup
+\end{document}

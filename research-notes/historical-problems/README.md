@@ -1,0 +1,10 @@
+# Historical problems
+
+Research notes by Willy Nilsson with substantial AI assistance. These are working drafts. They make no priority claims. A historical question can have a modern answer even if a recent discussion still describes it as open. Each note distinguishes the original question, the sources we located and the scope of the result.
+
+| Question | Result in this collection |
+| --- | --- |
+| [Dudeney’s Square of Veneer](veneer/) · [PDF](veneer/veneer.pdf) | Four pieces are necessary to make any two squares. Four suffice for suitable unequal sizes, even with any finite set of points that cuts must avoid. Knuth dates the puzzle to 1899. The 1917 book explicitly asks for a minimum. |
+| [Dudeney’s Kennel Puzzle](kennel/) · [PDF](kennel/kennel.pdf) | Two of the 164 targets are optimal. The exact count is 2,048,052,309,989,073 shortest plays. An [earlier audit](https://github.com/zach7036/dudeney-audited/blob/dee617c398acfb4d13276638353457d3b1b249a9/audit/p344.json) established the 46-move minimum and left the second target question open. |
+
+The papers include proofs and references. The accompanying code runs locally. The square proof is analytic, with optional finite checks. The kennel proof uses exhaustive computation. Neither has independent peer review or formal verification.
