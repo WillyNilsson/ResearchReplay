@@ -6,6 +6,7 @@ These notes grew out of reading the higher-rank argument in [constantterm/gln](h
 
 | Draft | Proposed result | Scope |
 | --- | --- | --- |
+| [Gaussian matrix lifts of Hodge classes in arbitrary torus rank](gaussian-lifts/) | Transfer from a lattice action with Gaussian coefficients and an equivalence with rapid matrix lifts of residual classes | The ordinary cycle question remains open. The reduction to anisotropic codimension two concerns the coefficient version |
 | [Compact perturbations and algebraic cycles on punctured projective varieties](punctures/) | An analytic test for algebraicity through codimension c − 1 off holes of codimension c, and a closed range test for splitting off an ordinary complex | The support and spectral tests are conditions on representatives. Neither is known for the general rapid matrix lift |
 | [Hodge classes and rapidly decreasing matrices](rapid-matrices/) | Explicit coefficient lifts for split Weil classes and for all powers of a single regular Kuga–Satake abelian variety, with a converse on every smooth projective variety | Infinite matrix coefficients. Removing them remains open. All-powers assertions use the four-factor draft |
 | [Lifting Hodge tensors of 1-motives and degenerations of abelian varieties](lifting/) | A pure test for mixed Hodge and Tate classes, sharp torus ranks and motivic lifts on singular fibers for split Weil and Clifford classes | Rational coefficients. The reduction of smooth abelian Hodge uses the four-factor draft and leaves two open questions |
