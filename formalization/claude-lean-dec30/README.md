@@ -1,10 +1,10 @@
 # Lean formalization batch
 
-2026-12-31 10:21 UTC. Public manuscript snapshot [ResearchReplay](https://github.com/WillyNilsson/ResearchReplay/tree/d7c22445d57db57fa58c499195f844ad582f4f39), supplemented by local research drafts and the previous proof queue.
+2026-12-31 12:42 UTC. Public manuscript snapshot [ResearchReplay](https://github.com/WillyNilsson/ResearchReplay/tree/d7c22445d57db57fa58c499195f844ad582f4f39), supplemented by local research drafts and the previous proof queue.
 
 This is a local working record. Willy Nilsson’s research with substantial AI assistance from OpenAI Codex and Claude Opus 5.5.
 
-**329 of 403 tasks have passed kernel replay.** 199 statements have also been compared with the relevant manuscript excerpts. A task may cover only one lemma. A replay does not settle geometric, probabilistic or analytic hypotheses left in the statement.
+**340 of 408 tasks have passed kernel replay.** 199 statements have also been compared with the relevant manuscript excerpts. A task may cover only one lemma. A replay does not settle geometric, probabilistic or analytic hypotheses left in the statement.
 
 ## Replayed modules
 
@@ -31,6 +31,7 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | BrauerOneRelation | defect.tex L609–636 | Proves a single mod-two relation and constructs coordinates for the image using the residue maps and kernel supplied by the conic argument. The geometric residue sequence and purity are inputs. |
 | CartierIndependence | defect.tex L388–405 | Linear independence from the absence of fixed-coefficient relations, via a shortest relation for a semilinear operator. Identifying the fixed field in the geometric setting remains separate. |
 | CentreConvolution | centre.tex L119–126, centre.tex L445–457, centre.tex L491–496 | Awaiting comparison with the manuscript. See the Lean statement. |
+| CentreHalfTurn | centre.tex L478–495 | Awaiting comparison with the manuscript. See the Lean statement. |
 | CentreLabels | centre.tex L386–399, centre.tex L418–421, centre.tex L491–496 | Awaiting comparison with the manuscript. See the Lean statement. |
 | ChowFiltration | functor.tex L378–389 | Derives multiplicativity and independence of leading products from filtered moving and finite vanishing assumptions. Geometric moving is an input. |
 | ConicCrossings | defect.tex L560–587 | Affine parametrization, two-branch intersection equation and exclusion of triple intersections in characteristic two given cube injectivity on differences. Odd-degree Frobenius fixed points give the injectivity. This leaves the global conic bundle and cycle argument to the text. |
@@ -99,12 +100,14 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | HodgeTraceCriterion | bridge.tex L46–74 | Full finite-dimensional annihilator equivalence under a nondegenerate pairing on degree zero, a perfect pairing across the two adjacent degrees and the signed adjoint identity. The trace calculation for commutators is separate. Realization, algebraic degree cuts and the passage to geometric correspondences still require the manuscript. |
 | HodgeWedge | gln-research/hodge/hodge-signs/signs.tex L325–380 | The alternating tensor expansion and zero-pairing implication from a rational off-diagonal term and the scaled weak sign. The geometric high primitive sign is an input. |
 | HyperellipticCut | threefolds.tex L170–197 | Awaiting comparison with the manuscript. See the Lean statement. |
+| HyperellipticSections | threefolds.tex L240–275 | Awaiting comparison with the manuscript. See the Lean statement. |
 | IncidenceExtreme | gln-research/hodge/higher-kernel/higher.tex L114–162, gln-research/hodge/higher-kernel/higher.tex L485–503 | Exact multiplicative orbit of 1 modulo pⁿ + 1 and both extremal walk values for every p ≥ 2 and n ≥ 1. Does not identify any group scheme or its pairing. |
 | IncidenceGram | incidence.tex L413–452 | Gram radical, equality of rank and surjectivity, and the unique factorization through a common kernel. Construction of the geometric maps and verification of their hypotheses remain external. |
 | IncidenceWalk | gln-research/hodge/higher-kernel/higher.tex L141–189 | For a permutation with a binary label complemented by the n-th iterate, the minimum and maximum of the n-window counts on each orbit add to n and differ by at least one. Uses no crystalline or geometric realization. |
 | InfinitesimalTest | functor.tex L406–414, functor.tex L432–452 | Proves a uniform prime-power threshold from a finite nilradical generating family, then the torsion and high-power intersection test even for indexed families. The geometric reduction to this ring remains separate. |
 | IsotropicReduction | free.tex L375–401 | Computes the reduction of a self-dual subspace by a coisotropic subspace, its annihilator and half-dimensional quotient. Assumes the pairing identities, the kernel of the quotient map and the geometric dimension data. |
 | JLMixedCovariance | banach-geometry/embeddings/source/jl.tex L707–755 | Awaiting comparison with the manuscript. See the Lean statement. |
+| JLProjection | banach-geometry/embeddings/source/jl.tex L757–783 | Awaiting comparison with the manuscript. See the Lean statement. |
 | JetNilpotence | jets.tex L103–119 | Proves the iterated-squaring recurrence equivalence, sharp nilpotence threshold and ideal product step. Geometric realization or uniform effective bounds are separate. |
 | LewisDissipation | banach-geometry/embeddings/source/lewis.tex L205–245 | Proves the sharp factor four inequality and entropy production identity for positive finite arrays satisfying symmetry and the differential equation. |
 | LewisObstacle | banach-geometry/embeddings/source/lewis.tex L280–318 | Existence and uniqueness for the finite stochastic obstacle problem, bounds, complementarity and the stationary sum identity. The later weak-type estimate is separate. |
@@ -140,6 +143,7 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | MQPrune | prior/distortion.tex L1666–1730 | Locally written after the model declined this task. Proves finite conditional Jensen and the explicit logarithmic loss on discarded paths, including zero mass, from the restricted moment inequality. Specific tree distributions, pruning probabilities and convex replacements remain separate. |
 | MQReinsert | prior/profiles.tex L77–96 | Counts positive compositions and the lists produced by reinserting a specified maximum. Does not sum the resulting weighted series. |
 | MQResolvent | banach-geometry/embeddings/source/quantile.tex L174–205 | Existence and uniqueness for every right-hand side on a nonempty finite state space, including nonsymmetric weights in [0,1], with nonnegative and strictly positive solutions for the corresponding data. This discharges the resolvent input to the unit-killing path argument. |
+| MQSnowflake | prior/above-two.tex L92–113 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MQSpatialControl | prior/distortion.tex L1490–1523 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MQSphereBall | prior/ball.tex L161–180 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MQSupply | prior/slow.tex L198–228 | Explicit nonnegative finite matrix taking a to b with Euclidean norm at most one, including zero supply. This does not construct the ambient Banach-space test. |
@@ -163,6 +167,7 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | MarkovTilt | banach-geometry/embeddings/source/separation.tex L232–251 | Exact transformed balance, exit rates and holding-time weights on all finite paths given a positive solution. Does not construct the solution or integrate the weights. |
 | MassAcute | bound.tex L270–311 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MassBounded | bound.tex L205–224 | Awaiting comparison with the manuscript. See the Lean statement. |
+| MassCone | mass.tex L315–321 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MassConeFactors | bound.tex L162–185 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MassNumerical | bound.tex L78–91, bound.tex L332–357 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MassPhaseReduction | bound.tex L242–269 | Awaiting comparison with the manuscript. See the Lean statement. |
@@ -181,9 +186,11 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | MumfordQuaternion | mumford.tex L527–559 | Derives the quaternion relations and proves independence of 1, i, k, ik in a nonzero algebra under the scalar and anticommutator hypotheses. Also isolates why a zero ring cannot work. Identifying the geometric algebra is a written step. |
 | MumfordRankTransfer | mumford.tex L277–327, mumford.tex L383–426 | Awaiting comparison with the manuscript. See the Lean statement. |
 | MumfordTwists | mumford.tex L493–554 | For the explicit two by two twists, proves all three traces and determinants, the cubic equation, and both nonzero discriminants in characteristic zero. The geometric monodromy interpretation remains separate. |
+| MumfordWeightBox | mumford.tex L779–824 | Awaiting comparison with the manuscript. See the Lean statement. |
 | NondualNorm | gln-research/hodge/nondual/nondual.tex L312–337 | Unit balancing, exclusion of a balanced solution of norm ±12, explicit norm identities and the divisibility test. Translating an isogeny to these data is geometric input. |
 | NygaardKernel | free.tex L347–374 | Derives the kernel and quotient calculation from the Frobenius, Verschiebung, injectivity and saturation hypotheses on additive groups. It does not construct the de Rham–Witt complex or prove those geometric inputs. |
 | OddCompression | odd.tex L142–181 | Awaiting comparison with the manuscript. See the Lean statement. |
+| OddConjugation | odd.tex L224–242, odd.tex L271–290, super.tex L240–257 | Awaiting comparison with the manuscript. See the Lean statement. |
 | OddCycleParity | gln-research/applications/odd-cycles/OddCycles.tex L74–104, gln-research/applications/odd-cycles/OddCycles.tex L128–147 | The weighted gain on an odd cycle of arbitrary size using the even-path alternating identity. The single-edge and touching bounds are explicit hypotheses. |
 | OddDifferential | super.tex L216–241 | Awaiting comparison with the manuscript. See the Lean statement. |
 | OddPowerSums | odd.tex L160–183 | Awaiting comparison with the manuscript. See the Lean statement. |
@@ -235,6 +242,7 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | QSourceSplit | quantum-information/binary.tex L4493–4530 | Constructs a mixture of two overlaps with the correct average and payoff lower bound, including the branch boundary, and the normalized single-component excess bound. Its realization as a source measurement is a separate step. |
 | QTypeRounding | quantum-information/repetition.tex L391–451 | One row of conditional-type rounding, with support control, pivot estimates and entropy losses. Interpreting real logarithms as information costs at zeros requires support conditions. The measurement construction is separate. |
 | QWeightedRoot | quantum-information/formation.tex L102–137 | Two scalar relative-entropy bounds including zero eigenvalues, then their finite weighted versions with explicit constant 4. Positive reference eigenvalues and nonnegative weights are assumed. The step from operators to spectral weights and the rest of the formation theorem remain separate. |
+| QuarticCenter | quartic.tex L680–720 | Awaiting comparison with the manuscript. See the Lean statement. |
 | QuarticDeck | quartic.tex L920–1015, quartic.tex L818–833 | Awaiting comparison with the manuscript. See the Lean statement. |
 | QuarticDivision | quartic.tex L439–463 | Awaiting comparison with the manuscript. See the Lean statement. |
 | QuarticExtrema | quartic.tex L652–702 | Awaiting comparison with the manuscript. See the Lean statement. |
@@ -274,6 +282,7 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | SerreColength | serre.tex L608–624 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SerreFiltration | serre.tex L271–286 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SerreNilpotent | serre.tex L313–322 | Awaiting comparison with the manuscript. See the Lean statement. |
+| SevenCharacterMatch | seven.tex L624–659 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SevenClifford | seven.tex L510–553 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SevenCycle | seven.tex L249–260, seven.tex L323–350 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SevenFlags | seven.tex L271–305 | A common basis and the two exact flag spans over an arbitrary field, assuming the opposite-flag dimension formula. The geometric dimension formula itself uses the marked line. |
@@ -290,10 +299,12 @@ This is a local working record. Willy Nilsson’s research with substantial AI a
 | SexticDeck | sextic.tex L130–170, sextic.tex L284–307 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SexticGoodPrime | sextic.tex L412–454 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SexticMaps | sextic.tex L68–163 | Awaiting comparison with the manuscript. See the Lean statement. |
+| SexticNormLift | sextic.tex L421–461 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SexticQuaternion | sextic.tex L284–310 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SexticResidue | sextic.tex L110–161 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SliceGram | slices.tex L125–139 | Linear independence for any finite family with a strictly diagonally dominant rational test matrix, specialized to the three pairing tensors with diagonal absolute value N² and off-diagonal N when N > 2. Establishing these geometric pairings and spanning are separate. |
 | SliceIdempotent | slices.tex L54–71 | Constructive lifting by iterated cubic polynomials in a noncommutative ring when the initial idempotence error is nilpotent. Preserves its image in every indicated quotient, ideal membership and the given adjoint symmetry. Identifying the nilpotent radical in the correspondence algebra remains separate. |
+| SpacedCounts | spaced.tex L503–537 | Awaiting comparison with the manuscript. See the Lean statement. |
 | SpacedDeck | spaced.tex L151–204 | Establishes the congruence and unique sorted-representative characterization of equally spaced triples modulo 3n, including distinctness. It does not derive the geometric eigenspace or divisor-support claims. |
 | SpacedDifferentials | spaced.tex L127–149 | Both integer counts for holomorphic and twisted differential monomials, including the exceptional labels and conjugate sums, hold for every n≥2. The differential description and adjunction are assumptions from the paper. |
 | SpacedOrbit | spaced.tex L461–509 | Awaiting comparison with the manuscript. See the Lean statement. |
