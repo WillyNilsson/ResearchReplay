@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## One enlarged bottom, chosen before the pattern
+
+[Prescribing restriction kernels for elliptic curves without hypotheses on the torsion action](regular.pdf) · [source](regular.tex) · [finite checks](check_regular.py) · [expected output](checks_regular.txt)
+
+This draft proposes a classification for **every elliptic curve over every number field and every finite group**. For the classes over the original number field, the index inclusions, conjugacy and stability under actual endomorphisms are necessary and sufficient, with zero kernel at the bottom. The last stability rule is automatic over fields with a real place. Corollary 7 constructs one enlarged bottom field that works for every compatible prescription for a given group, even for any finite list of groups. It does not assert that a preassigned ground field works. New classes over the enlarged bottom are outside the assertion.
+
+The proof uses an auxiliary abelian variety of dimension at most two and the integral Galois algebra. It relies on [the local argument](conditions.pdf) and [geometric specialization](finite-groups/exact.pdf). The [transfer argument](finite-groups/transfer.pdf) is needed for mixed group orders. The optional degree saving without rational torsion uses [the levels draft](finite-groups/levels.pdf). These are working proofs, independently checked in parts with AI assistance, without external peer review or a full formalization. The script exhausts ten finite module examples through four powers of the prime and 750 pairs of subgroup prescriptions. It does not test the arithmetic existence proof.
+
 ## Which patterns of disappearing classes are possible?
 
 [Local Kummer conditions and prescribed restriction kernels for elliptic curves](conditions.pdf) · [source](conditions.tex) · [finite tests](check_conditions.py) · [curve calculations](conditions.gp)
@@ -125,6 +133,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_regular.py > actual_regular.txt && diff -u checks_regular.txt actual_regular.txt
 python3 -I check_conditions.py > actual_conditions.txt && diff -u checks_conditions.txt actual_conditions.txt
 gp -q -f conditions.gp > actual_conditions_gp.txt 2>&1 && diff -u conditions_gp.txt actual_conditions_gp.txt
 python3 -I check_profiles.py > actual_profiles.txt && diff -u checks_profiles.txt actual_profiles.txt
@@ -152,6 +161,7 @@ python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
 tectonic conditions.tex
+tectonic regular.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

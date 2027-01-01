@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Changing the source of the torsors
+
+The integral-algebra argument in [regular.pdf](regular.pdf) uses [Faltings's endomorphism and semisimplicity theorems](https://doi.org/10.1007/BF01388432) and [Milne, Abelian Varieties, Corollary 21.7](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=83). A homomorphism from a ring as a left module over itself is determined by the image of one. The proposed application is to replace the source of a splitting problem by an isogenous variety with this integral module, while keeping the target elliptic. The proof uses [Cassels–Tate duality](https://www.jmilne.org/math/Books/ADTnot.pdf) to obtain the required divisions on extension. The common-bottom corollary applies the construction to a direct product of groups. The component facts are established mathematics. No priority claim is made for the resulting inverse theorem.
+
 ## Prescribed restriction diagrams
 
 The [local Kummer draft](conditions.pdf) changes the exclusion of unintended kernels in [the earlier construction](finite-groups/exact.pdf) and the detection argument for [preservation](finite-groups/transfer.pdf). At a prime p, the use of cyclic detection comes from the order of the p-Sylow subgroup of GL₂ over the field of p elements and restriction–corestriction. The [corestriction paper](finite-groups/levels.pdf) already uses such a test under additional hypotheses. The nonsplit places, ramified tag permutations and local tests on residual endomorphisms are the changes to audit in Proposition 7.
