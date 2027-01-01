@@ -14,13 +14,21 @@ Formula (D) concerns the valuation of the degree at each prescribed prime. All t
 
 Sections 4–6 compute which labels can escape detection. Section 7 gives the local smoothing argument. Section 8 explains how the auxiliary primes are controlled without a finiteness hypothesis.
 
-## One original group
+## Arbitrary finite groups over a varying base
+
+**[Selmer norms and unramified restriction diagrams for arbitrary finite groups](transfer.pdf)** · [TeX](transfer.tex)
+
+Start here for the varying-base problem. Section 7 removes the solvability restriction from the earlier diagram theorem under full residual image for an elliptic curve at the monitored primes dividing the group order. The proof covers the actual groups and the quotients by their maximal divisible subgroups without any finiteness assumption. It uses the first manuscript for the final prescribed kernels.
+
+Sections 2–5 transfer finite Selmer norm obstructions from Sylow models. Section 6 gives consequences for all intermediate fields of the initial extension, including integral retractions of Mordell–Weil groups and growth of the reduced Tate–Shafarevich group. Section 6.6 gives a separate transfer principle for exact Selmer norm images without residual assumptions.
+
+## Earlier varying-base argument
 
 **[Unramified extensions with prescribed restriction diagrams](unramified.pdf)** · [TeX](unramified.tex)
 
 Here the bottom field can vary. Theorem A treats actual and reduced primary groups for p-solvable groups with full residual image. For solvable groups one can treat the full Tate–Shafarevich group under the stated hypotheses at the primes dividing the group order. Theorem B treats reduced groups for every finite group and gives the actual result if the original monitored primary groups are finite. The proof uses the first manuscript.
 
-The independence argument in Sections 3–5 and the possible loss inside the divisible subgroup for non-p-solvable groups deserve particular scrutiny. Section 8 explains a limitation of a direct norm test.
+Sections 3–5 give an independent argument using simultaneous Selmer conditions. Section 8 explains why a direct local norm test can miss losses when a Sylow subgroup is noncyclic.
 
 ## Prescribing when classes die
 
@@ -41,4 +49,6 @@ pdflatex -halt-on-error unramified.tex
 pdflatex -halt-on-error unramified.tex
 pdflatex -halt-on-error filtrations.tex
 pdflatex -halt-on-error filtrations.tex
+pdflatex -halt-on-error transfer.tex
+pdflatex -halt-on-error transfer.tex
 ```
