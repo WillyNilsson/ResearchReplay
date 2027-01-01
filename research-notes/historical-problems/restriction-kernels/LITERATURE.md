@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Rank bounds for first cohomology and splitting fields
+
+[Edixhoven, Remark 4.6 and Corollary 4.7](https://arxiv.org/pdf/alg-geom/9410020#page=10) record Xarles's question about noncyclic groups next to the cyclic estimate. [Bosch and Xarles, pp. 483–485](https://mat.uab.es/~xarles/components.pdf#page=25) give the full sum for cyclic groups and a smaller weight for solvable groups. [A December 2026 preprint](https://www.alphaxiv.org/abs/2612.lattice-cohomology-rank-bound) treats one class through order $p^4$ for abelian $p$-groups. The argument here uses [Bernstein–McMullen polynomiality](https://arxiv.org/abs/1509.02254), with a proof included. It gives the additive rank estimate at every exponent, the Sylow equality classification, and both actual and reduced kernel consequences. The assertions on toric subquotients do not extend here to the potentially good terms of Bosch and Xarles. No claim is made to resolve every spectral version or to establish priority from a search.
+
 ## Higher powers and all subfields with the ground field fixed
 
 * [Klagsbrun–Mazur–Rubin, Theorem 3.9, Section 5 and Proposition 7.9](https://arxiv.org/abs/1111.2321) supply local two-descent forms and parity. Compare [Mazur–Rubin](https://arxiv.org/abs/0904.3709) for changes of Selmer dimension. The variation in [normal.pdf](normal.pdf) uses [Morgan, Definition 5.6 and Lemma 5.8](https://msp.org/ant/2019/13-4/ant-v13-n4-p03-s.pdf#page=22) and adjunction as in [Morgan–Smith, Corollary 4.9](https://arxiv.org/abs/2206.13403). The extra work is to arrange a whole regular orbit, control all the intermediate relaxed images and descend through conjugate pairs.

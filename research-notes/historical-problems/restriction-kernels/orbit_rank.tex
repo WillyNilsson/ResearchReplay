@@ -1,0 +1,1055 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\dual}{^\vee}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Weil}{\operatorname{Res}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\av}{\mathbf E}
+\newcommand{\card}{\#}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Qp}{\Q_2}
+\newcommand{\Zp}{\Z_2}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\cut}{\mathcal R}
+\newcommand{\family}{\mathcal F}
+\newcommand{\mass}{\mathcal W}
+\newcommand{\sub}{\subseteq}
+\newcommand{\ox}{O_{\exp}(1)}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\GalM}{\mathcal D}
+\newcommand{\imr}{\operatorname{im}}
+\newcommand{\cyc}{\mathcal H}
+\newcommand{\charF}{\chi}
+\newcommand{\nr}{\mathfrak d}
+\newcommand{\tb}{\operatorname{Tbnd}}
+\newcommand{\Tam}{\operatorname{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\HH}{H^1}
+\newcommand{\wt}{\operatorname{w}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Cpt}{\mathcal T}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\imq}{\overline{\mathcal K}}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\title{\bfseries Lattice points and the rank required\\
+by a restriction kernel}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a finite group and $M$ an integral or $p$-adic
+$G$-lattice. If $H^1(G,M)$ contains a subgroup with cyclic
+factors of orders $n_1,\ldots,n_s$, all powers of $p$, then
+\[
+             \rk M-\rk M^G\ \ge\ \sum_{i=1}^s(n_i-1).
+\]
+We classify the equality case on a Sylow subgroup. For
+solvable $G$ and integral $M$ the costs add across primes,
+giving the full weight for the toric subquotients of
+Bosch and Xarles. The proof counts lattice points in sums
+of orbit polytopes. It gives an integral annihilator theorem
+and a lower bound for the rank of a group-ring element in terms
+of its augmentation, with no commutativity assumption.
+For an abelian variety over a number field the inequality
+bounds simultaneous losses of locally soluble classes under
+restriction. We give versions for points and compact Selmer
+groups, isolating the contribution of rational torsion.
+\end{abstract}
+
+\section{The bound}
+
+A $G$-lattice is a module free of finite rank over $\Z$ or
+$\Z_p$ endowed with a linear action of the finite group $G$.
+For a finite abelian $p$-group put
+\[
+   \wt\bigg(\bigoplus_i\Z/p^{a_i}\bigg)
+                       = \sum_i (p^{a_i}-1).
+\]
+This is independent of the cyclic decomposition and monotone
+under subgroups and quotients. Indeed if
+$r_j(C)=\dim_{\F_p}(p^{j-1}C)[p]$, then
+\[
+               \wt(C)=(p-1)\sum_{j\ge1}p^{j-1}r_j(C).
+\]
+Each $r_j$ is monotone under subgroups, and also under
+quotients by duality.
+
+
+\begin{thm}\label{main}
+For every prime $p$, finite group $G$ and integral or
+$p$-adic $G$-lattice $M$,
+\begin{equation}\label{rank}
+     \wt\big(\HH(G,M)[p^\infty]\big)\ \le\ \rk M-\rk M^G .
+\end{equation}
+For each finite abelian $p$-group the bound is attained with
+that group as $\HH(G,M)$, even with $G$ cyclic.
+\end{thm}
+
+For instance two independent classes of order eight require
+at least fourteen moving dimensions, regardless of the order
+of $G$. A single class of order $p^a$ costs $p^a-1$.
+For this last assertion it suffices to observe that the
+lattice-point polynomial of a suitable polytope has value
+one at zero and is divisible by $p$ at each of
+$1,\ldots,p^a-1$. Its $(p^a-1)$-st finite difference at
+zero is a unit modulo $p$. Using several dilations at once
+gives the sum in \eqref{rank}.
+
+\paragraph{Context.}
+The weight is the classical $\delta_p$ of the literature on
+component groups. Edixhoven \cite[Remark 4.6]{Edi} records
+Xavier Xarles's question about extending cyclic bounds to
+noncyclic groups. Theorem~\ref{main} gives the rank inequality
+of \cite[Corollary 4.7]{Edi} in that generality. His Lemma 4.5
+also keeps track of cyclotomic multiplicities for one operator.
+Bosch and Xarles \cite[Proposition 5.11 and p.~485]{BX} give
+the sum over primes for cyclic groups and a bound with weights
+$(p-1)a$ in place of $p^a-1$ for solvable groups.
+Theorem~\ref{solvable} gives the full sum with the latter
+exponential cost for solvable groups. This distinction matters
+already for one class of order four. It also gives the
+residue-characteristic contribution for the four toric
+subquotients of \cite[Corollary 5.9(i)]{BX}.
+Theorem~\ref{eqapp:main} determines the integral Sylow module
+in every equality case at a single prime. In the arithmetic
+setting it determines the restriction kernels at all
+intermediate fields when the rank gain is minimal and there
+is no rational $p$-torsion upstairs.
+
+The December 2026 preprint \cite{Four} proves the single-class
+bound through order $p^4$ for abelian $p$-groups, with an
+annihilator theorem and implications for splitting
+Weil--Ch\^atelet classes. That paper drew our attention to
+the question at arbitrary exponents while studying prescribed
+restriction kernels. Adem \cite{Adem} obtains structural results
+for lattices when the Tate cohomology exponent is the full group
+order. We allow all exponents and all finite groups, and account
+for independent cyclic factors simultaneously. Our main geometric
+input is the classical polynomiality theorem for sums of lattice
+polytopes. We include its elementary proof to keep track of
+the boundary faces of the dilation parameters.
+
+\section{Counting affine orbits}
+
+We record the part of the Bernstein--McMullen theorem needed
+below, in the form of \cite[Theorem 2.1]{Mixed}.
+
+\begin{lem}\label{poly}
+For nonempty lattice polytopes $P_1,\ldots,P_s$ in
+$M\otimes\R$, with $M$ a $\Z$-lattice, the function
+\[
+  L(t)=\#\big((t_1 P_1+\cdots+t_sP_s)\cap M\big),
+       \qquad t\in\Z_{\ge0}^s ,
+\]
+is a polynomial of total degree at most $\dim(P_1+\cdots+P_s)$.
+In particular $L(0)=1$.
+\end{lem}
+\begin{proof}
+Use the cone generated by $(v,e_i)$ for vertices $v$ of $P_i$
+and standard basis vectors $e_i$. The fibre at $t$ is the
+displayed sum. The dimension of the cone is $s+d$ where
+$d=\dim(P_1+\cdots+P_s)$, since the kernel of projection in
+its span is spanned by differences of vertices of the same
+colour. Triangulate it using its given rays, for instance by
+pulling the vertices of the section $\sum t_i=1$.
+
+
+Choose a vector in the relative interior of the cone avoiding
+the spans of all simplicial facets. Assign each point to the
+maximal simplex cone into whose relative interior the point moves
+upon sufficiently small positive displacement by this vector.
+This makes each maximal cone half-open. In its ray coordinates
+a coefficient must be strictly positive if the corresponding
+coordinate of the displacement is negative, and can be zero
+otherwise. For each colour $i$ there is at least one ray with
+positive displacement coordinate since those coordinates sum to
+a positive number. If there are $k_i$ rays of this colour, then
+the half-open fundamental parallelepiped, with coefficient
+intervals $(0,1]$ or $[0,1)$ accordingly, has integral heights
+$j_i$ only in $[0,k_i-1]$.
+
+Each lattice point of this parallelepiped contributes to the
+count at $t$ exactly
+\[
+           \prod_i \binom{t_i-j_i+k_i-1}{k_i-1}.
+\]
+Indeed the other coefficients are independent nonnegative
+integer translates along the rays. The formula gives zero
+automatically when $t_i<j_i$, including at zero height.
+Each product has total degree $\sum_i(k_i-1)=d$.
+Summing proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} over $\Z$]
+We may replace $M$ by $M/M^G$. The quotient is free, the map
+on $\HH$ is injective by $\Hom(G,M^G)=0$, and the new rank
+is the desired rank difference. Alternatively the orbit polytopes
+below already lie in the kernel of averaging on $M\otimes\R$.
+
+Choose cocycles $c_1,\ldots,c_s$ representing generators of
+a direct sum of cyclic groups of orders $n_i=p^{a_i}>1$
+inside $\HH(G,M)$. For the zero subgroup there is nothing to
+prove. Put
+\[
+          P_i=\conv\{c_i(g):g\in G\}.
+\]
+The rule $v\mapsto gv+c_i(g)$ permutes this orbit of zero
+by the cocycle identity, so preserves its convex hull. Hence
+$P(t)=\sum_i t_iP_i$ is stable under the affine action
+\[
+                v\longmapsto gv+\sum_i t_i c_i(g).
+\]
+
+
+At an integral point of $P(t)$ the stabilizer $J$ kills the
+class $c(t)=\sum_i t_i[c_i]$ upon restriction, since the
+point gives a coboundary there. Restricting and then
+corestricting shows that $\ord(c(t))$ divides $[G:J]$.
+In particular
+\begin{equation}\label{orbits}
+  \mathop{\rm lcm}_i\frac{n_i}{\gcd(n_i,t_i)}
+             \quad\text{divides}\quad L(t)=\#(P(t)\cap M).
+\end{equation}
+On the box $0\le t_i<n_i$ the only value not divisible by
+$p$ is $L(0)=1$. For the forward differences $\Delta_i$ in
+the separate variables this gives
+\[
+  \left(\prod_i\Delta_i^{n_i-1}\right)L(0)
+                  \equiv (-1)^{\sum_i(n_i-1)}\pmod p.
+\]
+A polynomial of total degree smaller than $\sum_i(n_i-1)$
+would have zero difference. Apply Lemma~\ref{poly}. This
+proves the bound for any such subgroup, in particular the full
+$p$-part, which is finite by finite generation and transfer.
+\end{proof}
+
+\subsection{Passage to local lattices}
+
+\begin{lem}\label{descent}
+Let $P$ be a finite $p$-group and $M$ a $\Z_p[P]$-lattice.
+There exist $D>0$ and a $\Z[P]$-lattice $M_0$ with
+$M_0\otimes\Z_p\simeq M^{\oplus D}$.
+\end{lem}
+\begin{proof}
+Put $V=M\otimes_{\Z_p}\Q_p$. The character of $V$ is rational.
+Indeed its values belong to the cyclotomic field generated by
+the $|P|$-th roots of unity and to $\Q_p$ inside
+$\overline{\Q}_p$. The intersection is $\Q$ since the
+cyclotomic polynomial of $p$-power order is Eisenstein after
+translation by one, so the full cyclotomic Galois group acts
+locally. The trivial group is immediate.
+
+
+Group the absolutely irreducible characters into cyclotomic
+orbits $\Omega$. On each orbit their degree $d_\Omega$ and
+their multiplicity $m_\Omega$ in $V$ are constant. The sum
+$e_\Omega$ of their primitive central idempotents lies in
+$\Q[P]$ by Galois invariance. The rational module
+$\Q[P]e_\Omega$ contains each of these characters with
+multiplicity $d_\Omega$ and no others. Thus for $D$ a common
+multiple of the $d_\Omega$, the direct sum of
+$D m_\Omega/d_\Omega$ copies of $\Q[P]e_\Omega$ over all
+orbits gives a rational module $W$ whose scalar extension
+is isomorphic to $V^{\oplus D}$. Here equality of characters
+suffices by semisimplicity, or one can descend an isomorphism
+using the nonzero determinant polynomial on the space of
+intertwiners over the infinite field $\Q_p$.
+
+Inside $W\otimes\Q_p$ approximate a basis of $M^{\oplus D}$
+by elements of $W$ congruent to it modulo $pM^{\oplus D}$.
+Their $\Z[P]$-span $M_0$ is finitely generated and torsion-free,
+has full rank in $W$, and completes to exactly $M^{\oplus D}$
+since this lattice is stable and the approximations are a
+$\Z_p$-basis.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For a $p$-adic lattice restrict first to a Sylow $p$-subgroup
+$P$. Restriction is injective on $\HH$ by the prime-to-$p$
+index and transfer, while $\rk M^P\ge\rk M^G$. Use
+Lemma~\ref{descent}. Flatness and the finite-group cochain
+complex identify $\HH(P,M_0)\otimes\Z_p$ with
+$\HH(P,M)^{\oplus D}$ and likewise for invariants.
+The integral inequality for $M_0$ gives the desired bound
+after cancelling $D$ on both sides.
+
+
+For sharpness take $G$ cyclic of order $\max_i n_i$ and for
+each $i$ use the augmentation kernel of the permutation
+lattice on the quotient of size $n_i$. In the augmentation
+sequence the middle term has zero first cohomology by
+Shapiro, and its invariants have augmentation $n_i\Z$.
+Thus the kernel has $\HH$ cyclic of order $n_i$, no
+invariants and rank $n_i-1$. Take the direct sum. The
+calculation is identical over $\Z_p$.
+\end{proof}
+
+\section{Annihilators and the rank of convolution}
+
+All the assertions in this section concern a finite group $G$
+and the usual augmentation $\aug:\Z_p[G]\to\Z_p$. The argument
+does not require a decomposition of $G$ into characters.
+
+
+\begin{thm}\label{ann}
+Let $V$ be a finite-dimensional $\Q_p[G]$-module with
+$V^G=0$, and $v_1,\ldots,v_r\in V$. Set
+\[
+             d=\dim_{\Q_p}\{(fv_1,\ldots,fv_r): f\in\Q_p[G]\}.
+\]
+There is an $f\in\Z_p[G]$ killing every $v_i$ and satisfying
+\[
+               \aug(f)=p^{\lfloor\log_p(d+1)\rfloor}.
+\]
+In particular a common annihilator of $V$ is obtained by
+using the dimension of the image algebra in $\End_{\Q_p}(V)$.
+For abelian $G$ this dimension is at most $\dim V$.
+\end{thm}
+\begin{proof}
+Put $v=(v_i)_i$ and use the lattice $D=\Z_p[G]v$ of rank $d$.
+Let $I$ be the augmentation ideal and $M=Iv$. The coinvariants
+$D/M$ are cyclic, say of order $p^j$, since the rational
+coinvariants vanish. Thus $M$ has rank $d$.
+The connecting homomorphism embeds the coinvariants into
+$\HH(G,M)$ since $D^G=0$. Hence $p^j-1\le d$ by
+Theorem~\ref{main}. As $p^jv\in Iv$, subtract an element of
+$I$ from $p^j[1]$ to annihilate $v$, and scale if necessary.
+For a basis of $V$ the dimension in the statement is the
+image-algebra dimension. In the abelian case simultaneous
+diagonalization over a splitting field gives the last bound,
+counting each distinct character only once.
+\end{proof}
+
+
+\begin{thm}\label{fourier}
+Suppose $G$ acts transitively on a finite set $X$ and
+$w\in\Z_p[X]$ has nonzero coefficient sum $a$. Then
+\begin{equation}\label{support}
+ \dim_{\Q_p}\Q_p[G] w \ \ge\ p^{\max(0,v_p(|X|)-v_p(a))}.
+\end{equation}
+For $X=G$ this bounds the rank of right multiplication by
+$w$ on $\Q_p[G]$. If $G$ is abelian this is the number of
+nonvanishing Fourier coefficients over a splitting field.
+The bound is attained for subgroup sums in $p$-groups.
+\end{thm}
+\begin{proof}
+Put $W=\Q_p[G]w$, $D=W\cap\Z_p[X]$, and let $M$ be the
+kernel of coefficient sum on $D$. Averaging $w$ shows that
+$D$ contains $N_X=\sum_{x\in X}[x]$, so that $D^G=\Z_pN_X$.
+Write the coefficient sums of $D$ as $p^b\Z_p$. Then
+$b\le v_p(a)$, and
+\[
+                  p^b\Z_p/|X|\Z_p \hookrightarrow \HH(G,M)
+\]
+by the connecting map. Now $\rk M=\dim W-1$, giving
+\eqref{support}. Translates of a subgroup sum span the
+permutation module on the cosets, giving equality for a
+$p$-group.
+\end{proof}
+
+For example, even when individual complex Fourier values are
+unbounded, an integral function on a group of order $p^a$
+whose sum has valuation $b\le a$ generates at least $p^{a-b}$
+dimensions under translation. This uses the sum of the
+coefficients rather than the number of nonzero coefficients.
+
+
+\section{Combining primes}
+
+For a finite abelian group $C$ write
+$\delta(C)=\sum_p\wt(C[p^\infty])$.
+The prime-by-prime inequalities cannot simply be added with
+the same rank allowance. In the following case one can
+separate the costs inside the rational representation.
+
+\begin{thm}\label{solvable}
+If $G$ is finite and solvable and $M$ is an integral $G$-lattice,
+then
+\[
+             \delta(\HH(G,M))\le\rk M-\rk M^G.
+\]
+More generally, it suffices that on each nontrivial irreducible
+constituent of $M\otimes\Q$ the image of $G$ have a nontrivial
+normal subgroup of prime-power order. The inequality is sharp
+for arbitrary finite abelian groups on the left, even with $G$
+cyclic.
+\end{thm}
+\begin{proof}
+For each nontrivial rational irreducible constituent $V$ choose
+a nontrivial normal $p$-subgroup $N$ of the image $G_V$ and
+assign $V$ to $p$. Such a choice is possible for a nontrivial
+solvable image by taking a minimal nontrivial normal subgroup.
+By normality, irreducibility and faithfulness on the image
+we have $V^N=0$. For any invariant lattice $L$ in $V$ the group
+$\HH(G,L)$ is $p$-primary. Indeed it equals $\HH(G_V,L)$
+since the finite kernel acts trivially and has no nonzero
+homomorphism into $L$. Restriction to $N$ is injective by
+inflation--restriction, and $|N|$ kills the target.
+
+Fix $p$. Let $U$ be the intersection of $M$ with the sum of
+all constituents assigned elsewhere and the trivial subspace,
+using a chosen rational decomposition. Filtering this sum one
+constituent at a time and intersecting with $M$ gives lattice
+quotients. The preceding argument and the cohomology exact
+sequences show that $\HH(G,U)$ has zero $p$-part. Thus the
+$p$-part of $\HH(G,M)$ injects into $\HH(G,M/U)$. Now apply
+Theorem~\ref{main}. The ranks of these quotients sum to
+$\rk M-\rk M^G$, as claimed. For equality use the direct
+sum of the transitive augmentation examples with cyclic group
+of order the least common multiple of the prime powers.
+\end{proof}
+
+
+\begin{cor}\label{coin}
+For an integral lattice $M$ put $M_G=M/\sum_g(g-1)M$.
+Then for every $p$,
+\[
+           \wt((M_G)[p^\infty])\le \rk M-\rk M^G.
+\]
+If $G$ is solvable one has $\delta((M_G)_{\tors})\le\rk M-\rk M^G$.
+\end{cor}
+\begin{proof}
+Apply the theorems to $M^\vee=\Hom(M,\Z)$. The exact sequence
+with coefficients $\Z,\Q,\Q/\Z$ identifies $\HH(G,M^\vee)$
+with the cokernel of $\Hom(M_G,\Q)\to\Hom(M_G,\Q/\Z)$,
+hence with the dual of $(M_G)_{\tors}$. Rational duality
+preserves the fixed dimension.
+\end{proof}
+
+Equivalently the compact real torus $(M\otimes\R)/M$ has
+fixed subgroup with component group $\HH(G,M)$. This follows
+by the same exact sequence over $\R$, since the image of
+the fixed vector space is a connected torus of finite index.
+
+
+\subsection{Toric parts of component groups}\label{toric}
+
+In the notation and under the hypotheses of Bosch and Xarles
+\cite[Theorems 5.5 and 5.6, Corollary 5.9]{BX}, let $A_K$ be an
+abelian variety over the local field with perfect residue field.
+Write $\phi_A$ for the geometric component group and $t_K,t_L$
+for the toric ranks before and after the extension for semistable
+reduction. Use their two filtrations $\Sigma_\bullet$ and
+$\Theta_\bullet$ of $\phi_A$.
+
+\begin{cor}\label{BX}
+Each of the four groups
+\[
+          \phi_A/\Sigma_1,\qquad \Sigma_2/\Sigma_3,\qquad
+          \Theta_1/\Theta_2,\qquad \Theta_3
+\]
+satisfies $\delta(C)\le t_L-t_K$ for the \emph{whole} group $C$,
+including the residue-characteristic part.
+\end{cor}
+\begin{proof}
+By the two cited theorems these are respectively subgroups of
+$\HH(I,M_K)$, quotients of $\HH(I,X'_K)^\vee$, subgroups of
+$\HH(I,M'_K)$ and quotients of $\HH(I,X_K)^\vee$. Here $I$
+is inertia and the superscript on the finite groups denotes
+Pontryagin duality. In the notation of \cite{BX} the character
+and period lattices $X_K,M_K$ have rank $t_L$ and fixed
+rank $t_K$. The latter equality for the period lattice follows
+also by isogeny with the dual abelian variety. The primed
+lattices have rank $t_L-t_K$. Thus the moving ranks are at
+most $t_L-t_K$, as in the proof of \cite[Corollary 5.9(i)]{BX}.
+Each continuous action on these discrete lattices factors
+through a finite quotient of $I$, which is solvable by the
+wild and tame inertia sequence. Inflation from the image gives
+the full $\HH$, since the kernel has no nonzero continuous
+homomorphism into a free abelian group. Apply
+Theorem~\ref{solvable} and monotonicity of $\delta$.
+\end{proof}
+
+This uses only the toric and period terms of the filtrations.
+It gives no corresponding bound here for the intervening
+potentially good reduction terms or for all of $\phi_A$.
+
+\section{Equality in the cohomological rank bound}\label{eqapp:section}
+
+Let $G$ be a finite group, $p$ a prime, $P$ a Sylow $p$-subgroup,
+and $M$ a lattice over $\Z$ or $\Z_p$ with $G$-action.
+Write $M_p=M\otimes_{\Z}\Z_p$ in the first case
+and $M_p=M$ in the second. For a finite $P$-set $X$ put
+\[
+  I_p(X)=\ker\left(\Z_p[X]\xrightarrow{\epsilon}\Z_p\right),
+       \qquad \epsilon([x])=1 .
+\]
+For subgroups $H\le P$ use the left action on $P/H$.
+Assume that
+\begin{equation}\label{eqapp:classes}
+  C=\bigoplus_{i=1}^r\langle x_i\rangle\ \subseteq H^1(G,M),
+    \qquad |x_i|=n_i=p^{a_i}>1.
+\end{equation}
+All assertions involving these classes over $\Z_p$ use the
+canonical identification of the $p$-primary subgroup with its
+completion, by flat base change on finite group cochains.
+
+\begin{thm}\label{eqapp:main}
+One has
+\[
+      \operatorname{rank} M-\operatorname{rank} M^G
+                    \ \ge\ \sum_i(n_i-1).
+\]
+In case of equality there is a choice of cyclic generators $y_i$
+of $C$, of the same respective orders, and subgroups $H_i\le P$
+of index $n_i$ such that
+\begin{equation}\label{eqapp:model}
+      M_p|_P \ \simeq\ M_p^G\ \oplus\
+                   \bigoplus_i I_p(P/H_i).
+\end{equation}
+The first summand has its original inclusion. The restriction
+of $y_i$ to $P$ corresponds to the cocycle
+$g\mapsto[gH_i]-[H_i]$ in the $i$-th summand. In particular
+restriction identifies $C$ with all of $H^1(P,M_p)$, and
+$C=H^1(G,M)[p^\infty]$. Conversely the decomposition
+\eqref{eqapp:model} with these indices implies equality.
+\end{thm}
+
+The decomposition is stated over $\Z_p$ even for an integral
+input. It concerns a Sylow subgroup. An orbit of a general finite
+group whose size has $p$-part $n_i$ need not have size $n_i$.
+The key point of the proof is to find orbits of size exactly $n_i$
+for the $p$-group, with classes that still generate after replacing
+the original generators.
+
+
+\subsection{An orbit of the required size}
+
+For an integral lattice $L$ with action of a $p$-group $P$
+we use the counting proof of Theorem~\ref{main}. For any
+subgroup $J\le P$, the map $\HH(J,L)\to\HH(J,L/L^P)$ is
+injective because $\HH(J,L^P)=0$. Thus the orders and
+subgroups splitting any combination are preserved on passing
+to the quotient. Use that quotient, take the indicated
+orbit polytopes and denote their counting polynomial by $F$.
+\begin{lem}\label{eqapp:orbit}
+Suppose that equality holds in the rank bound for the subgroup in \eqref{eqapp:classes} over $P$.
+For each $i$ there is a combination $\sum_j t_j x_j$ with
+$p\nmid t_i$ that vanishes on a subgroup of index $n_i$ in $P$.
+In particular its order is exactly $n_i$.
+\end{lem}
+\begin{proof}
+Fix $i$, set $n=n_i=p^a$, and form the one-variable polynomial
+\[
+          f(t)=
+          \left.\left(\prod_{j\ne i}\Delta_j^{n_j-1}\right)F
+                     \right|_{t_i=t,\ t_j=0\ (j\ne i)} .
+\]
+It has degree at most $n-1$, and $f(0)$ is a $p$-adic unit by
+the origin argument. For $t\ge0$, \eqref{orbits} implies
+$n/\gcd(n,t)\mid f(t)$.
+
+If the conclusion fails, each orbit for any $t_i$ prime to $p$
+has cardinality divisible by $pn$, since $P$ is a $p$-group.
+Consequently $pn\mid f(t)$ for all nonnegative $t$ prime to $p$.
+The same divisibility holds at $t=-1$ by $p$-adic continuity
+of the rational polynomial, taking $t=p^b-1$ and letting $b$
+increase. But
+\[
+            0=\Delta^n f(-1)=
+              \sum_{j=0}^n(-1)^{n-j}\binom{n}{j} f(j-1).
+\]
+The term $j=1$ has valuation $a$. Both endpoints have valuation
+at least $a+1$. For $1<j<n$ divisible by $p$ use the divisibility
+of $f(j-1)$ by $n$ and of the binomial coefficient by $p$.
+For the other interior terms the binomial coefficient is
+divisible by $n$, since $j\binom{n}{j}=n\binom{n-1}{j-1}$,
+and $p\mid f(j-1)$ since $0<j-1<n$. This is a contradiction.
+The stabilizer of the orbit obtained has the asserted index.
+The unit coefficient gives order at least $n$, and transfer
+gives order at most $n$.
+\end{proof}
+
+
+
+The orbit lemma holds also for a $\Z_p[P]$-lattice by
+Lemma~\ref{descent}. If equality holds then for the integral
+model of $D$ copies it holds with the $D$ copies of the given
+generators. Indeed the integral first cohomology is a finite
+$p$-group and already equals its completion. Apply the lemma
+with the selected coordinate in the first copy and project
+the resulting class to that copy of the $p$-adic cohomology.
+It still has a unit in the selected coordinate and vanishes
+on the subgroup obtained there. This argument uses no
+cancellation of integral representations.
+\subsection{Simultaneous choice of generators}
+
+\begin{proof}[Proof of Theorem~\ref{eqapp:main}]
+Restriction to $P$ is injective on the $p$-primary subgroup
+by transfer. Apply Theorem~\ref{main} to $M_p|_P$ and use
+$M_p^G\subseteq M_p^P$. In case of equality the ranks of
+these invariant lattices agree and hence the lattices agree,
+since the smaller one is saturated.
+
+For each fixed $a$ consider the projection of $C/pC$ to the
+coordinates with $a_i=a$ in \eqref{eqapp:classes}. The classes
+of order $p^a$ that vanish upon restriction to some subgroup
+of index $p^a$ in $P$ span that projected space modulo $p$.
+Indeed, otherwise choose a nonzero linear functional on the block
+annihilating all of them. A change of basis within the block,
+lifted to an invertible matrix over $\Z/p^a$, makes this
+functional a coordinate test. Lemma~\ref{eqapp:orbit} in its
+local form contradicts the choice. Here we identify $C$ with
+its restriction to $P$.
+
+Choose classes giving a basis on each such block. An element
+of order $p^a$ has zero reduction modulo $p$ in all blocks
+of strictly larger exponent. Hence the chosen classes give a
+block triangular matrix with invertible diagonal on $C/pC$.
+They generate $C$, and their orders give a product of the
+correct size, so they generate their direct sum. Label them
+$y_i$, and choose $H_i$ of index $n_i$ in $P$ splitting $y_i$.
+
+Choose a cocycle $c_i$ for $y_i|_P$ zero on $H_i$, by subtracting
+a coboundary. This defines a $P$-map
+\[
+ f_i:I_p(P/H_i)\longrightarrow M_p,\qquad
+           [gH_i]-[H_i]\longmapsto c_i(g).
+\]
+It is well defined since $c_i(gh)=c_i(g)$ for $h\in H_i$.
+Equivariance follows from the cocycle identity. Let
+$z_i=\sum_{gH_i}c_i(g)$, so
+\[
+                       (g-1)z_i=-n_i c_i(g).
+\]
+The $z_i$ are independent modulo $p$ and the old invariants.
+Indeed a relation $\sum b_i z_i=t+p v$ with $t\in M_p^P$
+gives a coboundary $\sum b_i(n_i/p)c_i$, so every $b_i$ is
+divisible by $p$.
+
+On $I_p(P/H_i)/p$ the invariant line is spanned by the orbit
+sum, since the action is transitive and $p\mid n_i$. Its lift
+$\sum_{x\in P/H_i}[x]-n_i[H_i]$ maps to $z_i$. Together with
+the old invariants the maps $f_i$ are therefore injective on
+invariants modulo $p$. A nonzero module over a finite $p$-group
+in characteristic $p$ always has a nonzero invariant. This
+proves injectivity modulo $p$ of the whole map, and equality of
+ranks makes it an isomorphism. By construction this isomorphism
+identifies the claimed cocycles.
+
+Finally Shapiro's lemma gives
+$H^1(P,\Z_p[P/H_i])=H^1(H_i,\Z_p)=0$.
+Taking cohomology in the augmentation sequence gives
+$H^1(P,I_p(P/H_i))=\Z_p/n_i\Z_p$ generated
+by the indicated cocycle, since an invariant element of the
+permutation lattice has augmentation a multiple of $n_i$.
+The invariant summand contributes zero. This proves that the
+restriction of $C$ exhausts $H^1(P,M_p)$ and finishes the proof.
+\end{proof}
+
+\begin{cor}\label{eqapp:faithful}
+In the equality case the kernel of $P$ acting on $M_p$ is
+$\bigcap_i\bigcap_{g\in P}gH_i g^{-1}$. In particular a faithful
+$P$ embeds as a group of permutations of the disjoint union of
+transitive sets of sizes $n_i$, acting transitively on each.
+If $P$ is abelian and acts faithfully, then
+\[
+                P\hookrightarrow\prod_i P/H_i,\qquad
+           |P|\le\prod_i n_i,\qquad
+           \exp(P)\le\max_i n_i
+\]
+for a nonempty list. With one generator such an abelian $P$
+has order $n_1$ and the nontrivial summand is $I_p(P)$.
+If all $n_i=p$, the image of $P$ is elementary abelian.
+\end{cor}
+\begin{proof}
+On a transitive set of size greater than one the permutation
+action and its action on the augmentation kernel have the same
+kernel, by considering differences of distinct basis vectors.
+Now use \eqref{eqapp:model}. The last assertion follows since
+a transitive $p$-group of degree $p$ is cyclic of order $p$.
+\end{proof}
+
+\begin{cor}\label{eqapp:every}
+In the equality case let $J\le G$ and conjugate a Sylow
+$p$-subgroup $R$ of $J$ into $P$. For every $i$ define
+\[
+       b_i(J)=\min_{g\in P}
+          v_p\big([R:R\cap gH_i g^{-1}]\big).
+\]
+Then the kernel of restriction to $J$ on $C$ is
+\[
+                    \bigoplus_i p^{b_i(J)}\langle y_i\rangle .
+\]
+\end{cor}
+\begin{proof}
+Conjugation and transfer permit the test over $R$ alone. The
+cocycle for $y_i$ is the boundary of $1$ in the augmentation
+sequence. On restriction to $R$ its order is the positive
+generator of the ideal of augmentations of $R$-invariants.
+The orbit sums give that ideal, so its generator is the
+smallest orbit size. Different summands stay separate on
+restriction. This also proves independence of the chosen
+conjugation for the formula.
+\end{proof}
+
+\begin{rem}
+For every subgroup of index prime to $p$, the restriction
+of $C$ is again the entire $p$-primary first cohomology group,
+by choosing a Sylow subgroup inside it. In particular every
+element of $H^1(P,M_p)$ is stable under conjugation by
+$N_G(P)$. More generally a criterion for the rank bound
+computed using all $p$-primary classes to be an equality is
+that $M_p^P=M_p^G$, the nontrivial $P$-lattice be a direct
+sum of the displayed augmentation kernels, and restriction
+from $G$ to $P$ be onto on $p$-primary cohomology. The last
+condition is necessary to pass from the $P$-calculation back
+to $G$.
+\end{rem}
+
+
+
+\subsection{Equality for convolution}
+
+\begin{cor}\label{fouriereq}
+Let $G=P$ be a $p$-group and take $w\in\Z_p[P]$ with
+$b=v_p(\aug(w))\le v_p(|P|)$. Equality in \eqref{support}
+for the regular action holds exactly when
+\[
+           w=u\left(\sum_{h\in H}[h]\right)v
+   \quad\text{for some }H\le P,\ |H|=p^b,\quad
+                       u,v\in\Z_p[P]^\times .
+\]
+\end{cor}
+\begin{proof}
+One direction follows by invertibility and the coset calculation.
+For the other put $n=|P|/p^b$, $D=\Z_p[P]w$ and
+$M=\ker(\aug|_D)$. Then $D^P$ is a sublattice of
+$\Z_p N_P$ containing $\aug(w)N_P$, where $N_P=\sum_g[g]$.
+The image of $\aug(w)$ under the boundary map for
+$0\to M\to D\to p^b\Z_p\to0$ has order at least $n$.
+Since $\rk M=n-1$, its order is exactly $n$.
+If $n=1$, the rational span of $w$ is trivial as a representation
+by its nonzero augmentation, and the conclusion follows at once.
+
+For $n>1$ apply Theorem~\ref{eqapp:main} to that class. It
+restricts to zero on some $H$ of index $n$ (a generator change
+is multiplication by a unit). Hence there exists $t\in D^H$
+with $\aug(t)=\aug(w)$. Write $t=u w$. Then $\aug(u)=1$,
+so $u$ is a unit. Indeed the augmentation ideal modulo $p$
+is nilpotent for a finite $p$-group, and units lift by
+$p$-adic completeness. By $H$-invariance $t=N_H v$ with
+$v\in\Z_p[P]$, and $\aug(v)=\aug(w)/|H|$ is a unit.
+Thus $w=u^{-1}N_H v$, as required.
+\end{proof}
+
+
+\section{Restriction kernels over number fields}\label{arith}
+
+Let $A/k$ be an abelian variety over a number field and let
+$F/k$ be Galois of finite group $G$. Set
+\[
+  S(k)=\Sha(A/k),\qquad \bS(k)=S(k)/S(k)_{\divi},
+  \qquad q_k:S(k)\to\bS(k),
+\]
+where the denominator is the maximal divisible subgroup inside
+the locally trivial group. Write $\K$ and $\imq$ for the
+restriction kernels to $F$ on the respective groups. These
+are finite by transfer and finiteness of the finite-level
+Selmer groups. Indeed elements of the reduced group killed
+by a given integer lift to elements killed by that integer.
+We isolate the contribution from torsion points by putting
+\begin{equation}\label{torsion}
+   B=S(k)\cap\im\left(\HH(G,A(F)_{\tors})
+                        \longrightarrow\HH(k,A)\right).
+\end{equation}
+Thus $B\subseteq\K$. In particular $B[p^\infty]=0$ if
+$A(F)[p]=0$. Define
+\[
+   s_p(k)=\rk A(k)+\operatorname{corank}_{\Z_p}S(k)[p^\infty],
+\]
+the rank of the compact $p$-Selmer group. Use the same
+notation over other fields.
+
+\begin{thm}\label{number}
+For every prime $p$ one has
+\begin{align}
+    \wt\big((\K/B)[p^\infty]\big)
+                  &\le \rk A(F)-\rk A(k),\label{mw}\\
+    \wt\big((\imq/q_kB)[p^\infty]\big)
+                  &\le s_p(F)-s_p(k).\label{sel}
+\end{align}
+If $G$ is solvable the stronger
+$\delta(\K/B)\le\rk A(F)-\rk A(k)$ holds.
+For the point bounds one can replace $S$ throughout by the
+full Weil--Ch\^atelet group, with the corresponding $B$.
+\end{thm}
+
+For instance, in the absence of $p$-torsion upstairs a class
+of order $p^a$ that splits forces $p^a-1$ new point ranks
+even if the splitting field has much larger degree. For
+locally trivial classes that merely become divisible, the
+corresponding rank allowance comes from the compact group.
+
+
+\begin{proof}
+For points, inflation--restriction identifies the full
+Weil--Ch\^atelet kernel with $\HH(G,A(F))$. Mapping into the
+first cohomology of the free quotient of $A(F)$ therefore gives
+\[
+           \K/B\hookrightarrow\HH(G,A(F)/A(F)_{\tors}).
+\]
+The invariant rank on the right, meaning that of the coefficient
+lattice, is $\rk A(k)$ by rational averaging. Theorems
+\ref{main} and \ref{solvable} apply.
+
+For \eqref{sel} let $D(F)=\Sel_{p^\infty}(A/F)$ be the discrete
+Selmer group in $\HH(F,A[p^\infty])$ and $U(F)=D(F)_{\divi}$.
+We use restriction and corestriction, which preserve the local
+conditions by Kummer functoriality and trace. The exact sequence
+\[
+  0\longrightarrow A(F)\otimes\Q_p/\Z_p
+    \longrightarrow D(F)\longrightarrow S(F)[p^\infty]
+    \longrightarrow0
+\]
+shows that $D(F)/U(F)=\bS(F)[p^\infty]$, since the kernel
+is divisible and hence an injective abelian group. Further,
+$U(F)\cong(\Q_p/\Z_p)^{s_p(F)}$ as an abstract group, by
+Selmer finiteness at $p$ and the structure of cofinitely
+generated $p$-primary groups. These are standard consequences
+of Kummer theory, see \cite{Milne}.
+
+Put $M=T_p U(F)$, the free $\Z_p$-lattice of compatible
+sequences of $p$-power torsion elements. Then
+$U(F)=(M\otimes\Q_p)/M$ canonically. The long exact sequence
+gives
+\[
+  0\longrightarrow (M\otimes\Q_p)^G/M^G
+    \longrightarrow U(F)^G\longrightarrow \HH(G,M)
+    \longrightarrow0 .
+\]
+The left term is precisely $\res U(k)$. Indeed this image is
+divisible, and contains $|G|U(F)^G$ by corestriction. It
+therefore equals the maximal divisible subgroup, which is the
+left term since $\HH(G,M)$ is finite. Since $\ker(\res|_{U(k)})$
+is killed by $|G|$ and hence finite, $\rk M^G=s_p(k)$.
+
+
+A class in $\imq[p^\infty]$ lifts to $D(k)$ with restriction
+in $U(F)^G$. This defines a map to
+$U(F)^G/\res U(k)=\HH(G,M)$. Its kernel consists of the
+images of elements of $D(k)$ restricting to zero, by subtracting
+a member of $U(k)$. By inflation--restriction these elements
+are exactly the inflations from $\HH(G,A(F)[p^\infty])$ with
+locally trivial image on $A$. The local condition here is
+precisely the preimage condition defining $D(k)$. Their images
+in the reduced group thus form $(q_k B)[p^\infty]$. Now apply
+Theorem~\ref{main} to $M$.
+\end{proof}
+
+\subsection{Constraints at every field}
+
+Suppose $A(F)[p]=0$. Let $C$ be any $p$-primary subgroup of
+$\K$ and $H\le G$. Write $C_H$ for the subgroup already
+lost at $F^H$. By applying \eqref{mw} to $F/F^H$ one gets
+\begin{equation}\label{diagram}
+       \rk A(F)-\rk A(F^H)\ \ge\ \wt(C/C_H).
+\end{equation}
+The same formula with $s_p$ holds for any $C\subseteq\imq$
+of $p$-power order by \eqref{sel}, with $C_H$ now computed
+in the reduced group. More generally one may apply these
+bounds over every interval with Galois upper extension.
+There is no assertion that the final field in \eqref{mw}
+can be replaced with a nonnormal splitting field. In that case
+one may take its normal closure and check the torsion there.
+
+
+\subsection{Rigidity over the intermediate fields}
+
+\begin{cor}\label{rigid}
+Assume $A(F)[p]=0$ and take $C$ in either of the two kernels
+as above. Suppose the corresponding rank difference at $F/k$
+is exactly $\wt(C)$. Then $C$ is the entire $p$-primary
+kernel. Use the generators $y_i$ and transitive $P$-sets
+$X_i=P/H_i$ of Theorem~\ref{eqapp:main}, where $P$ is a
+Sylow $p$-subgroup of $G$. For every subgroup $J\le G$,
+the kernel at $F^J$ on $C$ is
+\begin{equation}\label{allfields}
+                 \bigoplus_i m_i(J)\langle y_i\rangle ,
+ \qquad m_i(J)=\min_{x\in X_i}|R x|,
+\end{equation}
+where $R$ is a Sylow $p$-subgroup of $J$ conjugated into $P$.
+When $J\le P$ the corresponding rank gain from $k$ to $F^J$
+is $\sum_i(\#(J\backslash X_i)-1)$.
+For every $Y=F^J$ one has on points
+\[
+  \Nm_{Y/k}(A(Y)\otimes\Z_p)=[Y:k](A(k)\otimes\Z_p).
+\]
+If $[Y:k]$ is a power of $p$ this gives
+$\Nm_{Y/k}A(Y)=[Y:k]A(k)$.
+\end{cor}
+\begin{proof}
+Use the injections of Theorem~\ref{number} into first
+cohomology, with coefficient lattice $\Lambda=A(F)\otimes\Z_p$
+or $\Lambda=T_p U(F)$, respectively. Their construction is
+compatible with restriction to $J$. In the reduced case this
+follows by restricting the same lift in $D(k)$ first to
+$F^J$ and then to $F$. Since torsion at $p$ is absent,
+the maps for $F/F^J$ are again injective. The kernel test
+therefore agrees with Corollary~\ref{eqapp:every}.
+The exhaustion assertion follows from Theorem~\ref{eqapp:main}.
+The rank formula counts invariant orbit sums with one
+augmentation condition in each summand.
+
+
+Write $e_P,e_G$ for rational averaging. By \eqref{eqapp:model},
+$e_P$ is an integral projection onto $\Lambda^G$. We have
+$e_G e_P=e_G$ by averaging and also $e_G e_P=e_P$ by
+equality of fixed spaces. Thus $e_G$ preserves the lattice.
+It preserves the point lattice also in the second case,
+since $A(F)\otimes\Z_p$ sits in $T_p U(F)$ with torsion-free
+quotient $T_p S(F)$ by the discrete Kummer sequence.
+On $J$-fixed points the trace is $[Y:k]e_G$, and the reverse
+inclusion follows from old points. Its cokernel on rational
+points is killed by $[Y:k]$, proving the last claim.
+\end{proof}
+
+In particular when $G$ is abelian of $p$-power order the fields
+$F^{H_i}$ have degrees $n_i$, and
+$m_i(J)=[F^{H_i}:F^{H_i}\cap F^J]$. Thus the form of a
+simultaneous prescription is forced at minimum rank, even
+if the group and the field were given without a decomposition
+into independent coordinate extensions.
+
+For an elementary abelian two-extension the point rank gain
+is the sum of the ranks of the nontrivial quadratic twists by
+$[-1]$. A class of order $2^a$ that splits, still assuming
+$A(F)[2]=0$, requires at least $2^a-1$ distinct positive-rank
+signs. Indeed use the basis version of Theorem~\ref{ann}
+on the moving part of the point representation. Its image
+algebra has dimension equal to the number of such signs.
+An integral annihilator of that part kills the first cohomology
+of the quotient lattice by invariants, where the class still
+injects. Each group element acts trivially on this cohomology
+by the cocycle identity and commutativity, so the augmentation
+must be divisible by $2^a$. At minimum total rank gain,
+the signs together with the trivial character form a subspace
+of dimension $a$ by \eqref{eqapp:model}.
+
+
+\section*{Scope and checks}
+Run \texttt{python3 -I check\_orbit\_rank.py} for finite tests
+of the differences, counting argument and equality examples.
+The checks do not prove the theorems. This research draft
+was developed with substantial AI assistance, including
+the proof, independent checks and exposition. It has not
+been formally certified or externally refereed. The literature
+comparison is bounded and no claim of priority is made.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Adem}
+A. Adem,
+\href{https://doi.org/10.1016/0022-4049(89)90048-0}
+{Cohomological exponents of $\Z G$-lattices},
+J. Pure Appl. Algebra \textbf{58} (1989), 1--5.
+\bibitem{BX}
+S. Bosch and X. Xarles,
+\href{https://mat.uab.es/~xarles/components.pdf}
+{Component groups of N\'eron models via rigid uniformization},
+Math. Ann. \textbf{306} (1996), 459--486.
+\bibitem{Edi}
+B. Edixhoven,
+\href{https://www.numdam.org/item/CM_1995__97_1-2_29_0.pdf}
+{On the prime-to-$p$ part of the groups of connected components
+of N\'eron models}, Compositio Math. \textbf{97} (1995), 29--49.
+\bibitem{Mixed}
+C. Haase, M. Juhnke-Kubitzke, R. Sanyal and T. Theobald,
+\href{https://arxiv.org/abs/1509.02254}
+{Mixed Ehrhart polynomials}, Electronic J. Combin. \textbf{24}
+(2017), P1.10.
+\bibitem{Milne}
+J. S. Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}
+{Arithmetic Duality Theorems}, second edition (2006), Chapter I.
+\bibitem{Four}
+\href{https://www.alphaxiv.org/abs/2612.lattice-cohomology-rank-bound}
+{A sharp rank bound for lattice cohomology classes of order $p^4$},
+alphaXiv AI Track, 2612.lattice-cohomology-rank-bound,
+manuscript dated 2 December 2026, Theorem 1.1 and Corollary 1.2.
+\end{thebibliography}
+\end{document}

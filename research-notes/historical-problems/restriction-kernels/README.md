@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A sharp rank constraint over the original field
+
+[Lattice points and the rank required by a restriction kernel](orbit_rank.pdf) · [TeX](orbit_rank.tex) · [checks](check_orbit_rank.py)
+
+For a finite group and a lattice, independent first cohomology classes of orders $n_i$ that are powers of the same prime require at least $\sum_i(n_i-1)$ moving dimensions. For a solvable group acting on an integral lattice the costs add across primes as well. A lattice-point proof gives the bound, the Sylow module at equality, a sharp convolution-rank inequality and applications to the toric parts of Néron component groups.
+
+For a finite Galois splitting field the same lower bound applies to the increase in point rank after quotienting out the image of torsion cocycles. For losses modulo divisible classes there is a compact Selmer version. In the absence of rational $p$-torsion upstairs, minimum rank forces the kernels at **every intermediate field** via the orbit sizes in finitely many transitive Sylow sets. These are necessary conditions. The paper does not assume the field was built by a particular construction.
+
 ## Galois two-extensions over the original number field
 
 [Prescribing restriction kernels of arbitrary two-power exponent over a fixed number field](normal.pdf) · [TeX](normal.tex) · [finite checks](check_normal.py)
@@ -199,6 +207,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_orbit_rank.py > actual_orbit_rank.txt && diff -u checks_orbit_rank.txt actual_orbit_rank.txt
 python3 -I check_normal.py > actual_normal.txt && diff -u checks_normal.txt actual_normal.txt
 python3 -I check_mixed.py > actual_mixed.txt && diff -u checks_mixed.txt actual_mixed.txt
 python3 -I check_blocks.py > actual_blocks.txt && diff -u checks_blocks.txt actual_blocks.txt
@@ -249,6 +258,7 @@ tectonic summands.tex
 tectonic blocks.tex
 tectonic normal.tex
 tectonic mixed.tex
+tectonic orbit_rank.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
