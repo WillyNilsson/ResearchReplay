@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A family of locally soluble torsors is given in advance. Can one choose an extension that gives all of them points, while preserving all the old classes outside the subgroups forced by these choices?
 
+## Cyclic towers over the original ground field
+
+**[Old and new Tate–Shafarevich groups in cyclic towers and a distribution of Selmer blocks](shift.pdf)** · [TeX](shift.tex)
+
+Theorem 1 starts with the existing points, divisible group and reduced primary part of a fixed elliptic curve over a number field. Under the special linear image hypothesis, an old reduced cyclic factor of length b becomes one of length b + j in the layer of degree pʲ. The two summands in (I) distinguish this growth from the prescribed new fixed subgroup. Section 2 proves a binary obstruction for the full tower pattern. Theorem 2 treats several targets in one extension. Theorem 4 adds arbitrary shorter pairs using the delayed ramification of [the whole-group paper](../whole.pdf).
+
+Theorems 3, 5 and 6 give limiting frequencies for odd p in an explicitly specified family with one varying prime, ordered by conductor norm. The second Selmer block count is a shifted doubled binomial variable. A uniform symmetric matrix controls the next count above degree three. Formula (9) describes exactly which directions in the image of σ − 1 lift from three to nine over the cubic field. Formula (F) gives the frequency of the resulting full group and residual action throughout the tower. The counting family is much smaller than the set of all cyclic fields. These results build on the [odd-prime](../odd.pdf) and [fixed-group](../universal.pdf) drafts.
+
 ## A given Galois diagram
 
 **[Exact restriction kernels throughout finite Galois extensions](exact.pdf)** · [TeX](exact.tex)
@@ -59,6 +67,8 @@ Theorem 2 gives an everywhere unramified normal closure for the tree at the cost
 These are proposed proofs under review. See the [earlier manuscripts](../README.md) and [literature and scope](../LITERATURE.md) for background. The claims carry no certification of priority. Each source is a self-contained LaTeX file. With a standard TeX Live installation run the following commands in this directory.
 
 ```sh
+pdflatex -halt-on-error shift.tex
+pdflatex -halt-on-error shift.tex
 pdflatex -halt-on-error exact.tex
 pdflatex -halt-on-error exact.tex
 pdflatex -halt-on-error unramified.tex
