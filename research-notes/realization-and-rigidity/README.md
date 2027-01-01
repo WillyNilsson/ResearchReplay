@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [A walk sum and an antiperiodic Hill gap](walks/)
+
+A proposed exact answer to Djakov and Mityagin’s Question 6. The walk sum is too small for the suggested lower bound. A change of variables in the differential equation nevertheless gives the spectral conclusion, along with the size of the gap and the two projection norms.
+
+[PDF](walks/walks.pdf) · [LaTeX](walks/walks.tex) · [Sources and checks](walks/README.md)
+
 ### [Kottwitz realizations and the finite objects in numerical motives](realizations/)
 
 A conditional approach to Scholze’s Conjecture 9.5 separates the standard conjectures from the obstruction on finite tensor subcategories. A weaker version uses a tensor section and need not preserve all actual cycle classes. Separate results concern simultaneous descent and the role of the real places.

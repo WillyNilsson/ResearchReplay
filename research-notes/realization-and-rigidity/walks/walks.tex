@@ -1,0 +1,503 @@
+% Standalone research draft. Build with pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=22pt,headsep=13pt]{geometry}
+\usepackage{xcolor,hyperref,bookmark,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{1E3447}
+\definecolor{link}{HTML}{125D76}
+\definecolor{rulecolor}{HTML}{A4B8C0}
+\hypersetup{
+  pdftitle={A walk sum and an antiperiodic Hill gap},
+  pdfauthor={Willy Nilsson, with substantial AI assistance},
+  pdfsubject={An answer to Question 6 of Djakov and Mityagin},
+  colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{A walk sum and an antiperiodic Hill gap}}
+\fancyhead[R]{\small\color{ink}Willy Nilsson}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sfm}{\mathfrak S_{\rm fin}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\renewcommand{\Re}{\Real}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\baselinestretch}{1.05}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{link}\textsc{Research draft}\enspace$\cdot$\enspace January 2027}\par
+  \vspace{8pt}
+  {\fontsize{21}{26}\selectfont\bfseries\color{ink}A walk sum and an antiperiodic Hill gap}\par
+  \vspace{6pt}
+  {\large On Question 6 of Djakov and Mityagin}\par
+  \vspace{10pt}
+  {\large Willy Nilsson}\par
+  \vspace{2pt}
+  {\small With substantial AI assistance. No claim of priority or independent verification.}
+\end{center}
+
+\begin{abstract}
+We evaluate the weighted walk sum $B_3(2m+1)$ asked for by
+Djakov and Mityagin. It is smaller than $C^m/m!$ for every fixed
+$C>0$ and all sufficiently large $m$. Nevertheless the spectral
+conclusion motivating their question holds. For the potential
+$ae^{-2\ii x}+be^{4\ii x}$ with $ab\ne0$, no Schauder basis of
+antiperiodic root functions exists. We compute the asymptotic
+splitting and projection norms at odd frequencies. The connection
+between the two problems comes from making one link of a tridiagonal
+matrix vanish and differentiating in the Floquet exponent.
+\end{abstract}
+
+\section{Statements}
+
+For $n=2m+1$, consider walks from $-n$ to $n$ whose steps belong
+to $\{-2,4\}$ and whose intermediate vertices avoid $-n,n$. A walk
+with $\kappa$ negative steps has $(n+\kappa)/2$ positive steps.
+Give it weight
+\[
+           \prod_{j\ \mathrm{intermediate}}(n^2-j^2)^{-1}
+\]
+with repeated vertices counted repeatedly. Let $B_\kappa(n)$ be the
+sum of these weights. The cancellation $B_1(2m+1)=0$ for $m\ge1$
+appears in \cite[Proposition~25]{conv}. Djakov and Mityagin ask for
+an asymptotic formula for the next sum in
+\cite[Question~6, (26)--(29)]{open}.
+
+\begin{theorem}\label{thm:walks}
+For $m\ge2$ and $n=2m+1$ one has
+\begin{equation}
+ \boxed{\displaystyle
+ B_3(n)=\frac{3(m+2)}
+ {256\cdot4^m m(m+1)^2(2m)!(n^2-1)(n^2-4)} .}                       \label{eq:walks}
+\end{equation}
+In particular $B_3(2m+1)\sim3/(4096\cdot4^m m^6(2m)!)$.
+\end{theorem}
+
+Thus the proposed alternative lower bound in \cite[(27)]{open}
+fails for every positive exponential base. The following theorem
+establishes the conclusion sought after (28) of that paper.
+
+Consider on $L^2([0,\pi],\C)$ the operator
+\[
+       L=-\frac{\mathrm d^2}{\mathrm dx^2}
+                   +ae^{-2\ii x}+be^{4\ii x},\qquad a,b\in\C^*,
+\]
+on the order-two Sobolev space with
+$y(\pi)=-y(0)$ and $y'(\pi)=-y'(0)$. Choose either root
+$\sigma$ of $4\sigma^2+b=0$.
+
+\begin{theorem}\label{thm:gap}
+For every sufficiently large odd $n=2m+1$ there are two distinct
+algebraically simple eigenvalues $\lambda_-,\lambda_+$ near $n^2$.
+With a suitable labelling,
+\begin{equation}
+ \lambda_--\lambda_+
+  =\frac{2(-1)^m(\sigma a)^n(m!)^2}{n\,4^m((2m)!)^4}
+                 \left(1+O\left(\frac{\log n}{n}\right)\right).   \label{eq:gap}
+\end{equation}
+Their individual spectral projections satisfy
+\begin{equation}
+ \|\Pi_\pm\|\sim
+ \frac{|a|^n}{4^{n-1}((n-1)!)^2|\lambda_--\lambda_+|}
+ \ \longrightarrow\ \infty .                                      \label{eq:proj}
+\end{equation}
+The system of root functions of $L$ contains no Schauder basis.
+\end{theorem}
+
+The antiperiodic case with steps $-2,4$ complements the periodic
+results in \cite{conv} and the result for steps $-2,2s$ with
+$s\ge3$ in \cite[Theorem~18]{div}. The proofs below are self-contained
+apart from standard Fourier, analytic perturbation and ordinary
+differential equation facts.
+
+\section{A zero matrix entry and reciprocal multipliers}
+
+Vary the multiplier to $-e^{\pi\ii\delta}$, using frequencies
+$j+\delta$ with $j$ odd. Write $y=\exp(\sigma e^{2\ii x})f$.
+The equation for $f$ has operator
+\[
+  -\partial_x^2-4\ii\sigma e^{2\ii x}\partial_x+
+                   4\sigma e^{2\ii x}+ae^{-2\ii x}.
+\]
+The column at $j$ therefore has diagonal $(j+\delta)^2$,
+upward entry $4\sigma(j+1+\delta)$ to $j+2$, and downward
+entry $a$ to $j-2$. In particular at $\delta=0$ the upward
+entry at $j=-1$ vanishes.
+
+Keep the two indices $-n,n$, in this order, and eliminate the others
+in $\lambda$ minus this matrix. Write $s_-,s_+$ for the two Schur
+diagonals, and $C$ for the determinant of the intervening block
+$-n<j<n$ of odd indices. For large $n$ we do the elimination in the rescaled coordinates
+of Section~\ref{sec:control} and express the two remaining equations
+in the original endpoint coordinates. The exterior half-lines affect only the diagonals. By the
+corner cofactors of the intervening tridiagonal matrix, the resulting
+matrix and determinant are
+\begin{align}
+  S&=
+  \begin{pmatrix}
+    s_- & -a^n/C\\
+    -(4\sigma)^n P_n(\delta)/C & s_+
+  \end{pmatrix},
+  &P_n(\delta)&=\prod_{\ell=0}^{n-1}(-n+2\ell+1+\delta),\nonumber\\
+  \mathcal D&=s_-s_+-(4\sigma a)^nP_n(\delta)/C^2 .
+                                                                  \label{eq:schur}
+\end{align}
+Here $P_n(0)=0$ and $P_n'(0)=(-1)^m4^m(m!)^2$.
+
+At any zero of $\mathcal D(\lambda,0)$ in this region we have
+\begin{equation}
+                   \partial_\delta\mathcal D(\lambda,0)=0.          \label{eq:even}
+\end{equation}
+Indeed, for a given $\lambda$, a multiplier is present if and only
+if its reciprocal is present. This follows from the unit determinant
+of the monodromy of the original scalar Schr\"odinger equation. The
+gauge is periodic. If the derivative in \eqref{eq:even} were nonzero,
+the implicit function theorem would give a unique small $\delta$ for
+each nearby $\lambda$. By reciprocity this branch would satisfy
+$\delta=-\delta$ identically, giving a neighborhood of antiperiodic
+eigenvalues, impossible for an operator with compact resolvent.
+
+Let $\lambda_\pm$ be the simple zeros of $s_\pm(\lambda,0)$,
+respectively. Differentiating \eqref{eq:schur} at $(\lambda_-,0)$
+now gives the exact identity
+\begin{equation}
+  \partial_\delta s_-(\lambda_-,0)\,s_+(\lambda_-,0)
+               =\frac{(4\sigma a)^n(-1)^m4^m(m!)^2}{C(\lambda_-,0)^2}.
+                                                                  \label{eq:identity}
+\end{equation}
+In particular the two zeros are distinct when $a\sigma\ne0$.
+
+\section{Control of the elimination}\label{sec:control}
+
+We detail the bounds since the upward entries grow with the frequency.
+For $n$ large, use $|\lambda-n^2|\le n/4$, $|\delta|\le1/8$.
+For $j\ne\pm n$ odd,
+\[
+           |\lambda-(j+\delta)^2|\ \ge c\, |n^2-j^2|
+\]
+with absolute $c>0$. To estimate the elimination, multiply each upward
+step by $\rho=n^{-1/2}$ and each downward step by $\rho^{-1}$.
+This corresponds to evaluating the analytic Fourier series on the
+circle $|e^{2\ii x}|=\rho$ after factoring out a fixed frequency.
+The equation is equivalent on this circle. Every Floquet solution
+extends to an entire function of $x$ and its periodic part has a
+Laurent expansion on the punctured plane. Conversely an order-two
+Sobolev solution on the circle extends by the analytic ordinary
+differential equation. This reasoning does not require the coefficient
+rescaling to be bounded on all of $L^2$.
+
+In the scaled matrix on the complementary indices, the product of
+the off-diagonal part with the diagonal inverse has norm
+$O(n^{-1/2})$ on $\ell^2$. Indeed it is the sum of two weighted
+shifts, with weights bounded by a constant times
+\[
+             \frac{(|j|+1)/\sqrt n+\sqrt n}{|n^2-j^2|}.
+\]
+The diagonal inverse has norm $O(1/n)$ and maps into the order-two
+Sobolev space. The Neumann series gives a holomorphic inverse with
+the same $O(1/n)$ bound into $\ell^2$. The connections to and from
+the two retained indices have sizes $O(\sqrt n)$. The resulting
+corrections to the Schur diagonals are therefore $O(1)$. The
+rescaling factors cancel term by term in the diagonal corrections
+since every returning path has balanced steps. They cancel in the
+finite determinant $C$ as well. Undoing the two endpoint factors gives \eqref{eq:schur} on the
+original endpoint coefficients.
+
+At $\delta=0$, each diagonal has one simple zero
+$\lambda_\pm=n^2+O(1)$ by Rouch\'e's theorem on a sufficiently large
+fixed circle about $n^2$. At bounded distance from $n^2$ and $\delta=0$
+the Cauchy estimates give
+\begin{equation}
+ \partial_\lambda s_\pm=1+O(1/n),\qquad
+                   \partial_\delta s_-=2n+O(1).                   \label{eq:est}
+\end{equation}
+Also, uniformly in the same range,
+\begin{equation}
+ C(\lambda,0)=C_n(1+O(\log n/n)),\qquad
+ C_n=\prod_{\ell=1}^{n-1}4\ell(n-\ell)
+                      =4^{n-1}((n-1)!)^2.                         \label{eq:center}
+\end{equation}
+For this, the product of the true diagonal entries relative to $C_n$
+has the stated error by summing $1/(\ell(n-\ell))$. After dividing
+by that diagonal product the determinant expands over disjoint
+adjacent pairs. A pair at positions $\ell,\ell+1$ contributes in
+absolute value at most
+\[
+           \frac{C_0 n}
+           {\ell(n-\ell)(\ell+1)(n-\ell-1)}\qquad (1\le\ell\le n-2),
+\]
+with $C_0$ independent of $n$. Summing gives $O(1/n)$ by splitting
+at the middle. The total absolute contribution of all nonempty sets
+of such pairs is bounded by the exponential of this sum minus one.
+
+Substituting \eqref{eq:est} and \eqref{eq:center} into
+\eqref{eq:identity} proves \eqref{eq:gap}. These two distinct
+eigenvalues are algebraically simple. The original bounded potential
+is a small resolvent perturbation of the free operator on
+$|\lambda-n^2|=n/4$, with product norm $O(1/n)$, so the total
+algebraic multiplicity inside is two by continuation from the free
+operator.
+
+We will need a second consequence for \emph{fixed} $n$. Replace
+$(a,b)$ by $(h a,h b)$ and let $h\to0$, taking either square root
+in $\sigma\sqrt h$. The same elimination works near $(n^2,0)$ by
+smallness of the coefficients, now without rescaling. In
+\eqref{eq:identity} the two derivative estimates used to pass from
+$s_+(\lambda_-,0)$ to the splitting have nonzero limits $2n$ and
+$1$, and $C$ tends to $C_n$. Thus for every fixed odd $n\ge3$,
+\begin{equation}
+            |\lambda_-(h)-\lambda_+(h)|=O(|h|^{3n/2}).              \label{eq:small}
+\end{equation}
+
+\section{The spectral projections}
+
+Let $P$ denote the orthogonal projection onto the normalized Fourier
+modes of frequencies $-n,n$, in that order. Return to the original
+ungauged operator. For $\lambda$ within bounded distance of $n^2$,
+eliminating the complementary modes expresses an eigenfunction as
+$y=T(\lambda)Py$, where
+\[
+         PT=I,\qquad \|(1-P)T\|=O(1/n),\qquad
+                         \|\partial_\lambda T\|=O(1/n^2).
+\]
+These estimates follow directly from the complementary resolvent
+of the free operator and the bounded potential. Set
+$A(\lambda)=P\exp(-\sigma e^{2\ii x})T(\lambda)$.
+The compression of the exponential multiplier to the two modes
+is the identity plus a single entry $(-\sigma)^n/n!$. Thus
+$A=I+O(1/n)$ and $\partial_\lambda A=O(1/n^2)$.
+
+By the first row of \eqref{eq:schur} the gauged endpoint lines for
+$\lambda_-,\lambda_+$ are spanned respectively by $(1,0)$ and
+$(1,\gamma)$, where
+\[
+           \gamma=s_-(\lambda_+,0) C(\lambda_+,0)/a^n,\qquad
+           |\gamma|\sim |\lambda_--\lambda_+| C_n/|a|^n .
+\]
+In particular $\gamma\to0$ by \eqref{eq:gap}, while
+$|\lambda_--\lambda_+|=o(|\gamma|)$. To recover the actual eigenlines
+apply $T A^{-1}$ at the corresponding energies. This map at
+$\lambda_-$ is an isometry up to relative error $O(1/n)$, and
+its change between the two energies is $o(|\gamma|)$ in norm.
+Consequently the sine of the angle between the eigenlines is
+$(1+o(1))|\gamma|$. Indeed a common linear map with singular values
+$1+O(1/n)$ changes the distance of a unit vector to a line by a
+relative $O(1/n)$ after normalization. The additional change of
+one vector perturbs the distance by $o(|\gamma|)$.
+
+The norm of either projection on their two-dimensional span is the
+reciprocal of that sine. The rank-two spectral projection onto the
+span differs from $P$ by $O(1/n)$ by the resolvent identity on
+$|\lambda-n^2|=n/4$. The individual projections on the full space
+therefore have the same asymptotic norms, proving \eqref{eq:proj}.
+In a Schauder basis of root functions each simple eigenline must occur,
+since its spectral projection annihilates all other root spaces.
+The coordinate projection for that basis vector would agree with
+the spectral projection on the dense span and hence everywhere.
+This contradicts uniform boundedness of the coordinate projections.
+Theorem~\ref{thm:gap} follows. \qed
+
+\section{Returning to the walk weights}
+
+Now set $a=b=h$ and $\lambda=n^2+z$ with $n=2m+1$ fixed,
+$m\ge2$. Use the original Fourier matrix. Denote by $B_\kappa(z)$
+the weight sum in the question with every denominator replaced by
+$n^2-j^2+z$, suppressing $n$ in this section. The ordinary Schur
+complement gives the local spectral equation
+\begin{equation}
+               (z-\alpha(z,h))^2=\beta^+(z,h)\beta^-(z,h).          \label{eq:walkdet}
+\end{equation}
+All series here converge near $(z,h)=(0,0)$ by the complementary
+Neumann series. A path contributes one factor $h$ per step and one
+inverse diagonal entry per intermediate vertex, which is exactly the
+admissibility rule. The two diagonal corrections $\alpha$ agree,
+since reversing the path and negating all vertices preserves the
+steps and the denominators.
+
+For the upward and downward off-diagonal entries we have
+\begin{align}
+  \beta^+(z,h)&=h^{m+2}B_1(z)+h^{m+5}B_3(z)+O(h^{m+8}),\nonumber\\
+  \beta^-(z,h)&=h^n(C_n^{-1}+O(z)+O(h^3)).                         \label{eq:paths}
+\end{align}
+Indeed a downward walk with no positive steps is unique. In each
+direction every further level adds two negative and one positive
+step. Returning paths have lengths divisible by three, and
+\[
+ \alpha(z,h)=h^3(A_n+O(z))+O(h^6),
+\]
+where
+\[
+ A_n=\frac1{32}\left(
+   \frac1{(n-2)(n-1)}-\frac2{(n-1)(n+1)}
+                       +\frac1{(n+1)(n+2)}\right)
+          =\frac{3}{8(n^2-1)(n^2-4)}.
+\]
+These are the three positions of the positive step.
+
+Let $z_*(h)=A_n h^3+O(h^6)$ be the small root of $z=\alpha(z,h)$.
+Using $B_1(0)=0$, also verified below, we claim that
+\begin{equation}
+                         B_3(0)=-A_n B'_1(0).                      \label{eq:key}
+\end{equation}
+Otherwise put $h>0$ and $z=z_*+h^{(3m+6)/2}v$. Since
+$(3m+6)/2>3$, equations \eqref{eq:walkdet}--\eqref{eq:paths} give,
+after division by $h^{3m+6}$,
+\[
+              v^2=C_n^{-1}\big(B_3(0)+A_n B_1'(0)\big)+o(1)
+\]
+uniformly for bounded $v$. The two distinct limiting roots would
+give a splitting of order $h^{(3m+6)/2}$ by Rouch\'e's theorem.
+This contradicts \eqref{eq:small} since $3n=6m+3>3m+6$ for $m\ge2$.
+The shift to $z_*$ thus cancels the entire next contribution to the
+upward entry at this order.
+
+\section{An elementary convolution}
+
+Put $M=m+1$, $A=M-\tfrac12$ and
+\[
+   F_k(z)=\prod_{\ell=1}^k(16\ell(A-\ell)+z)^{-1}.
+\]
+Placing the single negative step after $k$ of the $M$ positive steps,
+with the remaining part read backwards, gives
+\[
+                   B_1(z)=\sum_{k=0}^M F_k(z) F_{M-k}(z).
+\]
+Write $c_k=(-1/2)_k/k!$, where parentheses with subscript denote
+rising factorials. Direct multiplication gives
+\[
+   F_k(0)F_{M-k}(0)=D_M c_k c_{M-k},\qquad
+              D_M=\frac{4\pi}{16^M\Gamma(A)^2}.
+\]
+Since $\sum c_k x^k=\sqrt{1-x}$, the convolution vanishes for
+$M\ge2$. Differentiate the finite sum and use
+$1/(\ell(A-\ell))=(1/\ell+1/(A-\ell))/A$. Up to a constant
+independent of $k$,
+$\sum_{\ell=1}^k(A-\ell)^{-1}$ equals
+$-\sum_{j=0}^{M-k-1}(j-1/2)^{-1}$. The constant drops out by the
+vanishing convolution, giving by symmetry
+\[
+ B_1'(0)=-\frac{D_M}{8A} S_M,\qquad
+ S_M=\sum_{k=0}^M c_k c_{M-k}
+           \left(H_k-\sum_{j=0}^{k-1}\frac1{j-1/2}\right),
+ \quad H_k=\sum_{\ell=1}^k\frac1\ell .
+\]
+
+For $s=\sqrt{1-x}$, integrate the binomial series to get
+\[
+  \sum_{k\ge0} c_k H_k x^k
+     =\int_0^x\frac{s-\sqrt{1-y}}{x-y}\dd y
+     =-2(1-s)+2s\log\frac{1+s}{2s}.
+\]
+The series with the other inner sum in $S_M$ equals $-s\log(1-x)$,
+by differentiating the parameter in $(1-x)^{-a}$ at $a=-1/2$.
+Consequently
+\[
+     S_M=[x^M]\left(-2s+2s^2+2s^2\log((1+s)/2)\right)
+           =\frac{\binom{2M}{M}}{4^M}\frac{M+1}{M(M-1)}
+                        \qquad(M\ge2).
+\]
+For the last equality one may use
+$(\log((1+s)/2))'=(1-1/s)/(2x)$.
+The half-integer gamma values now give
+\[
+                 B_1'(0)=-\frac{m+2}
+                              {32\cdot4^m m(m+1)^2(2m)!}.
+\]
+Substitution in \eqref{eq:key} proves Theorem~\ref{thm:walks}.
+The restriction $m\ge2$ matters. For $m=1$ the orders compared
+above agree, and direct enumeration gives $B_3(3)=1/2949120$.
+\qed
+
+\clearpage
+\section{Finite checks}
+
+There is an independent short recurrence for the walk sums.
+At the vertex $j=-n-2p+4q$, let $W_{p,q}$ be the accumulated
+weight after $p$ negative and $q$ positive steps, including the
+denominator of this vertex. Start at $W_{0,0}=1$, put entries with
+negative indices equal to zero and at intermediate vertices set
+\[
+           W_{p,q}=
+           \begin{cases}
+           0,&j=\pm n,\\
+           (W_{p-1,q}+W_{p,q-1})/(n^2-j^2+z),&j\ne\pm n .
+           \end{cases}
+\]
+At the endpoint use the sum without a denominator. The script
+\texttt{walks\_check.py} propagates both values and derivatives at
+$z=0$ in exact rational arithmetic. It gives the stated $B_1(0)$,
+$B'_1(0)$ and $B_3(0)$ through $m=120$, including the separate
+value at $m=1$. For example, the first three values covered by
+\eqref{eq:walks} are
+\[
+ B_3(5)=\frac{1}{74317824},\quad
+ B_3(7)=\frac{1}{81537269760},\quad
+ B_3(9)=\frac{1}{90429194240000}.
+\]
+
+The numerical script \texttt{walks\_numeric.py} uses the original
+ungauged Fourier matrix on odd frequencies between $-n-2J$ and
+$n+2J$. With $a=1$, $b=-4$, the table gives the absolute
+splitting, its ratio to the main term in \eqref{eq:gap}, and
+the mean of the two measured projection norms divided by the
+prediction in \eqref{eq:proj} using the measured gap.
+\begin{center}
+\begin{tabular}{r r r r}
+\hline
+$n$ & Absolute gap & Gap ratio & Projection ratio\\
+\hline
+5  & $3.01688\cdot10^{-7}$  & $1.00092865$ & $1.03295418$\\
+9  & $1.89192\cdot10^{-19}$ & $1.00003413$ & $1.00577106$\\
+13 & $3.69867\cdot10^{-34}$ & $1.00000488$ & $1.00238654$\\
+17 & $1.52288\cdot10^{-50}$ & $1.00000121$ & $1.00130251$\\
+21 & $3.41380\cdot10^{-68}$ & $1.00000041$ & $1.00082025$\\
+\hline
+\end{tabular}
+\end{center}
+The two truncations $J=19,25$ agree to the displayed precision
+using 290 decimal digits internally. These point estimates have
+no interval certification. The proofs above are independent of
+the finite checks.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{conv} P.~Djakov and B.~Mityagin,
+\emph{Convergence of spectral decompositions of Hill operators
+with trigonometric polynomial potentials}, \arx{0911.3218v1}.
+\bibitem{open} P.~Djakov and B.~Mityagin,
+\emph{Combinatorial identities related to eigenfunction decompositions
+of Hill operators: Open Questions}, \arx{1210.0835v1}.
+\bibitem{div} P.~Djakov and B.~Mityagin,
+\emph{Divergence of spectral decompositions of Hill operators with two
+exponential term potentials}, \arx{1210.3907v1}.
+\end{thebibliography}
+
+\end{document}
