@@ -2,6 +2,12 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Cyclic summands, exact Selmer changes and fixed Galois extensions
+
+The [summands draft](summands.pdf) builds on known growth of potential classes and cyclic n-ranks. [Ouyang and Xie](https://doi.org/10.1112/S0010437X22007734) already obtain unbounded n-rank in cyclic degree n, with bounded Mordell–Weil rank for prime powers, as described in [Kim and Yu, before Corollary 6.4](https://arxiv.org/pdf/2612.30264v1#page=25) and [Graham, page 3](https://hexagonmath.org/pdf/2612.00109v2#page=3). Direct access to the full journal text was limited. [Kim and Yu, Corollary 4](https://arxiv.org/pdf/2612.30264v1#page=4) already give unbounded elementary factors for quadratic twists of elliptic curves. For a single elliptic curve their input plus the transfer in Section 4 suffices for unbounded order-four factors over quadratic extensions.
+
+The new statements to compare are the specific equivariant direct summands, the sharp coefficient for arbitrary abelian varieties, uniform primary ranks of complements at prime-power degrees and compatibility on the entire compositum with a fixed Galois extension. [Kim, Theorem 1.1](https://arxiv.org/pdf/2503.09207#page=2) lists three sufficient alternatives. Theorem 8 also gives his exact increase when none holds, the local-to-global difficulty in [Remark 3.16](https://arxiv.org/pdf/2503.09207#page=10). For odd primes this is the Selmer group at the prime above p of the twist. The statement concerns neither the full p-Selmer group of that higher-dimensional variety nor an exact increase of the Tate–Shafarevich group. The comparison is provisional.
+
 ## Fixed-base lifts and cyclic layers
 
 The [marked lifting draft](lift.pdf) uses [Harpaz and Wittenberg, Corollary 4.7](https://arxiv.org/pdf/2206.13832#page=15) and [Lagarde, Theorem 3.3](https://arxiv.org/pdf/2506.02600v1#page=10) for finite stabilizers. The pairing computation uses [Poonen and Stoll, §12.2](https://arxiv.org/pdf/math/9911267#page=35). The draft proves the compatibility with the prescribed corestriction and the simultaneous changes of the pairings.

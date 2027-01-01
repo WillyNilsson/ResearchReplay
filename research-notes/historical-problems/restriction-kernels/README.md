@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Sharp growth over a fixed field and compatible decompositions
+
+[Direct summands and bounded ranks in cyclic extensions](summands.pdf) · [TeX](summands.tex) · [finite checks](check_summands.py) · [expected output](checks_summands.txt)
+
+For a fixed abelian variety of dimension g, a cyclic extension of prescribed degree n can gain 2gt + O(1) copies of an explicit module of order n², where t is the number of ramified finite primes. The leading coefficient is best possible. In degree two these are cyclic groups of order four. The quadratic twist gains 2gt + O(1) elementary factors of order two. For prime-power degrees the remaining primary ranks and the Mordell–Weil ranks are bounded. The proof does not bound the order of the remainder.
+
+Theorem 8 increases the Selmer group of the difference isogeny by any prescribed positive number of free blocks, retaining every original label, at every divisor of the degree. Theorem 9 adds a fixed Galois extension of arbitrary group and gives compatible direct summands at every intermediate field, including the mixed fields. Corollary 12 preserves the original restriction kernels as well. If preservation is imposed first, the exact increment is measured from that modified starting character.
+
+These are proposed written proofs. The finite computations cover module identities, the local equations and the maps on examples. They do not prove the number-field arguments.
+
 ## Preserving a diagram over the original number field
 
 [Preserving restriction kernels and minimizing point norms in finite embedding problems](lift.pdf) · [TeX](lift.tex) · [finite checks](check_lift.py)
@@ -169,6 +179,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_summands.py > actual_summands.txt && diff -u checks_summands.txt actual_summands.txt
 python3 -I check_lift.py > actual_lift.txt && diff -u checks_lift.txt actual_lift.txt
 python3 -I check_norm_488.py > actual_norm_488.txt && diff -u checks_norm_488.txt actual_norm_488.txt
 gp -fq norm_488.gp > actual_gp_norm_488.txt && diff -u norm_488.txt actual_gp_norm_488.txt
@@ -211,6 +222,7 @@ tectonic allfields.tex
 tectonic obstruction.tex
 tectonic biquadratic.tex
 tectonic lift.tex
+tectonic summands.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
