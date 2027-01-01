@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Higher powers of two in quadratic families
+
+[Higher Selmer groups and the orders of Tate–Shafarevich factors in quadratic families](profiles.pdf) · [source](profiles.tex) · [finite checks](check_profiles.py) · [integral and prime calculations](profiles.gp)
+
+The draft proposes a rule for every abelian variety over a number field. For an isogeny of 2-power degree, add the local counts for each intermediate quotient and then maximize. In discriminant order the logarithmic error has bounded exponential moments of every fixed order. The proof uses [Koymans and Smith, Theorem 2.7](https://arxiv.org/abs/2606.31649v1) for constant modules. See the [literature record](LITERATURE.md) for what is imported and what is proposed here.
+
+For example, take the curve y² = x³ − x over the fifth cyclotomic field. Among twists from the rationals, almost every twist has about log log X cyclic factors each of orders two and four. On the original curve over the compositum with the varying quadratic field these orders become four and eight. The paper proposes arbitrarily many simultaneous heights by changing the fixed cyclic field. It also gives an example where maximizing separately at each prime predicts the wrong growth rate.
+
+Section 6 is independent of the moment estimate. For every quadratic extension it compares the full list of orders over the extension with those over the base and on the twist. The error in the reduced partitions is bounded solely by the sizes of two base Selmer groups. The proof uses a comparison for norm kernels in arbitrary cyclic degree. No finiteness assumption on the actual Tate–Shafarevich groups is made. The checks cover finite steps only. These are proposed written proofs pending review.
+
 ## Typical fields and the effect of ordering
 
 **[Direct factors of Tate–Shafarevich groups in almost all cyclic extensions](density.pdf)** · [TeX](density.tex) · [Python](check_density.py) · [PARI/GP](density.gp). This draft concerns any fixed positive-dimensional abelian variety A over a number field and any fixed degree n ≥ 2. In conductor order we obtain, outside an exceptional proportion bounded by a negative power of log X, Galois-fixed direct factors of every prime-power order dividing n, each with multiplicity at least a constant times log log X. They split in the actual and reduced groups, pair with factors for the dual and can be chosen compatibly in all layers. No bound on the growth of the Mordell–Weil rank is assumed.
@@ -107,6 +117,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_profiles.py > actual_profiles.txt && diff -u checks_profiles.txt actual_profiles.txt
+gp -q -f profiles.gp > actual_profiles_gp.txt 2>&1 && diff -u profiles_gp.txt actual_profiles_gp.txt
 python3 -I check_density.py > actual_density.txt && diff -u checks_density.txt actual_density.txt
 gp -q -f density.gp > actual_density_gp.txt 2>&1 && diff -u density_gp.txt actual_density_gp.txt
 python3 -I check_bydiscriminant.py > actual_bydiscriminant.txt && diff -u checks_bydiscriminant.txt actual_bydiscriminant.txt
@@ -129,6 +141,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
 tectonic binary.tex
