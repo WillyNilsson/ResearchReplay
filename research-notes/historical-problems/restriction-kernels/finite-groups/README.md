@@ -14,11 +14,19 @@ Formula (D) concerns the valuation of the degree at each prescribed prime. All t
 
 Sections 4–6 compute which labels can escape detection. Section 7 gives the local smoothing argument. Section 8 explains how the auxiliary primes are controlled without a finiteness hypothesis.
 
+## Exact Selmer norms at every intermediate field
+
+**[Selmer corestrictions at every level and every subgroup of a finite group](levels.pdf)** · [TeX](levels.tex)
+
+Start here for the strongest preservation and higher-level results. Theorem 1 works for a finite list of elliptic curves with no rational points of order p at the primes dividing the group order. The varying bottom degree may be any sufficiently large prime. It uses both the transfer and separating-node papers below.
+
+For one elliptic curve with special linear image modulo p² at those primes, Theorem 2 gives the exact image of Selmer corestriction at every higher level simultaneously over **every** intermediate field. The bottom degree uses two auxiliary primes. Formulas (P), (Q) and (S) describe the old reduced group inside the new one and the norm images. Section 8 applies the argument to restriction diagrams and to the fixed-group construction in [the odd-prime paper](../odd.pdf). These are separate applications.
+
 ## Arbitrary finite groups over a varying base
 
 **[Selmer norms and unramified restriction diagrams for arbitrary finite groups](transfer.pdf)** · [TeX](transfer.tex)
 
-Start here for the varying-base problem. Section 7 removes the solvability restriction from the earlier diagram theorem under full residual image for an elliptic curve at the monitored primes dividing the group order. The proof covers the actual groups and the quotients by their maximal divisible subgroups without any finiteness assumption. It uses the first manuscript for the final prescribed kernels.
+Section 7 removes the solvability restriction from the earlier diagram theorem under full residual image for an elliptic curve at the monitored primes dividing the group order. The proof covers the actual groups and the quotients by their maximal divisible subgroups without any finiteness assumption. It uses the first manuscript for the final prescribed kernels.
 
 Sections 2–5 transfer finite Selmer norm obstructions from Sylow models. Section 6 gives consequences for all intermediate fields of the initial extension, including integral retractions of Mordell–Weil groups and growth of the reduced Tate–Shafarevich group. Section 6.6 gives a separate transfer principle for exact Selmer norm images without residual assumptions.
 
@@ -61,4 +69,6 @@ pdflatex -halt-on-error transfer.tex
 pdflatex -halt-on-error transfer.tex
 pdflatex -halt-on-error coprime.tex
 pdflatex -halt-on-error coprime.tex
+pdflatex -halt-on-error levels.tex
+pdflatex -halt-on-error levels.tex
 ```
