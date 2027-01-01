@@ -1,0 +1,1042 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=TealBlue,urlcolor=RoyalBlue]{hyperref}
+\usepackage{bookmark,fancyhdr}
+\hypersetup{pdftitle={Four sheets and a sharp dimension bound for Hodge realizations},pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{MidnightBlue}Four sheets and Hodge realizations}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\raggedbottom
+\setlist{itemsep=3pt,topsep=5pt}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\lev}{\operatorname{lev}}
+\newcommand{\covgon}{\operatorname{cov.gon}}
+\newcommand{\irr}{\operatorname{irr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\bk}[1]{\langle #1\rangle}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\draft}{\textsc{Research draft}\enspace$\cdot$\enspace January 2027}
+\title{\bfseries Four sheets and a sharp dimension bound\\ for Hodge realizations}
+\author{Willy Nilsson\\[2pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{\small \draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $q\ge2$ we construct a smooth complex projective $q$-fold $T$
+on which a corrected exterior power of a curve occurs in degree $q$.
+Every dominant rational map from a product to $T$ factors through
+one projection, even for factors of arbitrarily large dimension.
+Yet $T$ admits a degree-four rational map to projective space.
+We compute its geometric genus, prove birationality of its canonical
+map, and show that its covering gonality is four. The proof uses
+two elliptic quotients related by Gale duality and a double cover
+with precisely one top form. On the Hodge side a highest-weight
+inequality gives an exact trade-off between total degree and the
+number of factors of dimension $q$ needed for tensor powers.
+\end{abstract}
+\noindent\small\emph{Status.} Proposed arguments, with finite checks in the
+accompanying code. No priority claim, external peer review or formal verification.
+\normalsize
+
+\section{Statements and context}
+All varieties are over $\C$ and irreducible. Cohomology is rational
+Betti cohomology unless scalars are indicated. We use smooth
+projective models of function fields, and a Tate twist $(1)$ lowers
+weight by two. Put
+\[
+ q\ge2,\qquad a=q+1,\qquad K=\Q(\ii).
+\]
+Choose $2q+4$ very general distinct finite points of the line.
+Use $q$ ordered pairs $(u_j,v_j)$ and four single points with
+\emph{labels} $0,\infty,1,*$. Write $b_\nu$ for any of the marked
+points, including the paired ones. On the smooth model $C$ of
+\begin{equation}\label{curve}
+ z_C^4=\prod_\nu(t-b_\nu)^{e_\nu},
+ \qquad e_\nu=2\ \text{in each pair},\qquad e_\nu=1\ \text{otherwise},
+\end{equation}
+let $V$ be the $(-1)$-space in $H^1(C)$ of the square of
+$z_C\mapsto\ii z_C$. This makes $V$ a $K$-space, with the
+generator acting by pullback. Take $E$ the smooth model of
+$y^4=u(1-u)$, with $L=H^1(E)$ given the \emph{inverse} action
+of $y\mapsto\ii y$. Write $+$ for the embedding taking $\ii$ to
+the positive imaginary root. Thus $L_+=H^{0,1}(E)$.
+Set
+\[
+    M=\bigwedge\nolimits_K^a V\otimes_K L,\qquad W=M(1).
+\]
+Over $\C$ the two summands of $M$ use matching embeddings.
+
+Section~\ref{weights} treats the representation-theoretic obstruction.
+The explicit field starts in Section~\ref{field}. A separate optimality
+statement in Section~\ref{optimal} concerns base change for the elliptic
+quotient. The two degrees, four and eight, solve different problems.
+
+\begin{thm}\label{main}
+There is a smooth projective $q$-fold $T$ with an automorphism
+$\delta$ of order four with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The simple Hodge structure $W$ of level $q$ occurs by
+split algebraic correspondences in $H^q(T)^{\delta^2=-1}$. The
+splitting can be made in Chow motives with rational coefficients.
+The image accounts for \emph{all} the anti-invariant holomorphic
+top forms. One further top form is invariant under $\delta$ and
+$p_g(T)=2q+5$. Moreover $H^{j,0}(T)=0$ for $0<j<q$.
+\item Every dominant rational map $\prod_j X_j\dashrightarrow T$
+from a product of smooth projective varieties factors rationally
+through a single $X_j$.
+\item The canonical map of $T$ is birational onto its image, and
+\[
+      \covgon(T)=\irr(T)=4.
+\]
+More generally, a dominant correspondence with a smooth projective
+$q$-fold of geometric genus zero has degree at least four over that
+$q$-fold.
+\end{enumerate}
+\end{thm}
+Here the last assertion uses an irreducible $q$-dimensional
+subvariety of the product dominant over both factors. The degree
+of irrationality is the least degree of a dominant rational map to
+$\PP^q$. Covering gonality uses irreducible curves through a
+general point and the gonality of their normalizations.
+
+The first instance has $q=2$. In degree two a $40$-dimensional
+Hodge structure contributes eight of the nine independent
+holomorphic two-forms. The resulting surface cannot be dominated by
+a product of curves. In all dimensions the four sheets are over
+a rational variety obtained from a conic with a rational point.
+
+For the degree bound let $U_s\subset W^{\otimes s}$ be the
+rational direct summand given by taking the sign sequence
+$+,-,+,-,\ldots$ and its complex conjugate. We use the $K$-action
+on each copy of $W$. In particular $U_1=W$. These are algebraic
+projectors on the indicated tensor powers of $M$, up to twist.
+
+\begin{thm}\label{cost}
+Let $s\ge1$ and $b\ge0$ be integers. Allow any product $X$ of
+smooth projective varieties of dimensions at most $q$, with at
+most $b$ factors of dimension $q$. The least $D$ such that
+\[
+    U_s\big((sq-D)/2\big)\ \hookrightarrow\ H^D(X)
+\]
+as rational Hodge structures, with $D\equiv sq\bmod 2$, is
+\begin{equation}\label{price}
+        sq+2\left\lceil\frac{\max(0,s-b)}2\right\rceil .
+\end{equation}
+The minimum is attainable by algebraic correspondences. At degree
+$sq$ at least $s$ distinct factors are necessary in a K\"unneth
+term detecting the highest constituent used below.
+\end{thm}
+For example, with $b=0$ the excess over the level grows without
+bound, even if the dimension of each allowed factor is just one
+below $q$. For $s=1$, the lower bound is part of a stronger result
+that does not restrict the dimensions of the factors.
+
+\subsection*{What is used from earlier work}
+Half twists provide the context for the correction by $L$
+\cite{vG}. The evaluation construction and the role of the
+orthogonal linear space come from \cite[\S\S5--6]{OAC}.
+The companion drafts \cite{level,cyc,two} are particularly close.
+The first measures the cost of realization on abelian varieties.
+The second already gives a split degree-$q$ realization of $W$
+on a sum of $q$-folds in a larger class of examples, and the
+obstruction for abelian targets. Its character-group calculation
+is recalled below. The third uses complementary pairs to remove
+two elliptic factors. The existence of some geometric lowering in
+our example is therefore known within that work.
+
+Here the questions are about \emph{arbitrary} products, a single
+explicit field realizing $W$, and the birational geometry of that
+field. We give the arguments independently of the general lowering
+theorems. We use the trace method for measures of irrationality as
+in \cite{BDELU}. No assertion is made that the full anti-invariant
+middle cohomology equals $W$.
+
+\section{A restriction on products}\label{weights}
+
+\subsection{The group and the two copies}
+The forms in the two holomorphic character spaces of $C$ are
+\begin{equation}\label{frames}
+     \frac{P(t)z_C\,\dd t}{\prod_\nu(t-b_\nu)},\qquad
+     \frac{Q(t)\,\dd t}{z_C},\qquad
+         \deg P<p=q+2,\quad \deg Q<q.
+\end{equation}
+Indeed local uniformizers over each $b_\nu$ exclude a pole in a
+rational coefficient there, including at the points of ramification
+index two. At infinity $z_C$ has pole order $a$. This gives the
+bounds and exhausts the respective eigenforms by division. Thus
+$V_+$ has signature $(p,q)$, with $p+q=2a$.
+The curve $E$ has genus one by Riemann--Hurwitz and
+$\omega=\dd u/y^3$ spans its holomorphic forms. Consequently
+$W$ is effective of weight and level $q$, with
+\[
+        h^{q,0}(W_+)=h^{q,0}(W_-)=a+1 .
+\]
+For the first equality take $a$ holomorphic factors from $p$,
+and for the second take all $q$ holomorphic factors and one from
+the $p$ antiholomorphic ones, along with the specified elliptic slot.
+
+\begin{lem}\label{group}
+The derived Hodge Lie algebra of $V$ acts on $V_+$ over $\C$ by
+$\sll_{2a}$ and on $V_-$ by the dual. The rational Hodge structure
+$W$ is simple.
+\end{lem}
+\begin{proof}
+We detail the argument of \cite[character projections]{cyc}
+to specify precisely where genericity enters. The Hodge group is
+the connected rational algebraic group generated by the Hodge
+circle. For polarizable structures it is reductive. On a
+simply connected marking chart the Hodge circles near a very
+general point belong to the group at that point. Indeed all its
+rational invariant tensors, allowing duals and twists, stay Hodge
+there by exclusion of proper Hodge loci \cite{Del,CDK}.
+
+Denote the two polynomial spaces of \eqref{frames} by $F_+,F_-$.
+By polarization the antiholomorphic part of $V_+$ identifies with
+$F_-^\vee$. The dual derivative of the period map sends
+\[
+    P\otimes Q \longmapsto
+     \frac{P(t)Q(t)(\dd t)^2}{\prod_\nu(t-b_\nu)}
+\]
+up to a fixed nonzero scalar. In fact invariant vector fields
+upstairs descend to fields vanishing at the branch markings,
+as one sees for $z\mapsto z^e$. The lifted deformations of the
+pointed line therefore give the Kodaira--Spencer classes, and
+cup product and Serre duality give multiplication of the forms
+followed by trace. The polynomial products span the quadratic
+differentials with at most simple poles there.
+
+Differentiate the infinitesimal Hodge circle in the fixed generic
+Lie algebra. Projecting to a nonzero circle degree extracts the
+off-diagonal period derivative up to a nonzero scalar. Evaluation
+of the quadratic differentials now gives lower blocks
+\[
+      B_x=\ev_{-,x}\otimes\ev_{+,x}:F_+\to F_-^\vee
+\]
+for all $x$ off the markings, and the real form preserving the
+polarization gives the upper adjoints for the definite Hodge
+metrics. Each projection of the diagonal brackets
+$[B_x,B_x^*]$ spans the full corresponding matrix algebra. Up
+to fixed invertible changes and an individual nonzero scalar
+these are matrices of the monomials $x^j\bar x^k$, which are
+linearly independent as functions. The derived algebra of the
+diagonal blocks thus projects onto $\sll_p$ and $\sll_q$.
+These simple Lie algebras are nonisomorphic, so it contains their
+product. Acting on the nonzero off-diagonal blocks gives both
+whole rectangles, generating $\sll_{2a}$. The polarization pairs
+$V_+$ with $V_-$ perfectly and forces duality.
+
+The elliptic factor is of CM type. On adjoining it the derived
+action on $W_\C$ is two copies of the simple middle exterior
+representation of $\sll_{2a}$. Each is self-dual with unique
+invariant bilinear form up to scale, of sign $(-1)^a$ by wedge
+product. A proper nonzero rational Hodge substructure would
+restrict to one copy and would admit a nondegenerate invariant
+polarization of sign $(-1)^q$. These signs are opposite.
+\end{proof}
+
+\subsection{A cost that detects the middle column}
+For any nonzero pure Hodge structure $H$ put
+$\lev(H)=\max\{|i-j|:H^{i,j}\ne0\}$.
+In particular $\lev H^d(X)\le \min(d,2\dim X-d)$.
+Consider the joint Hodge group of $V,L$ and any finite list of
+polarizable rational Hodge structures. Projection onto the group
+of $V$ is surjective by the defining minimality of the Hodge
+group. In the complexified derived Lie algebra there is precisely
+one simple ideal mapping nontrivially to $\sll_{2a}$, and it
+maps isomorphically. Call it $\mathfrak g$. Use the identification
+from $V_+$ and write $\varpi_j$ for its fundamental weights.
+
+\begin{lem}\label{spread}
+For a dominant weight $\lambda=\sum_{j=1}^{2a-1} c_j\varpi_j$ put
+\[
+  w(\lambda)=\sum_j c_j\min(j,2a-j,q),\qquad
+  h(\lambda)=\sum_j c_j\min(j,2a-j).
+\]
+If $\lambda$ occurs on restriction of a member $H$ of the list to
+$\mathfrak g$, then $\lev(H)\ge w(\lambda)$. If a constituent of a
+tensor product has highest weight $\mu$, for factor weights
+$\lambda_i$, then $h(\mu)\le\sum_i h(\lambda_i)$.
+\end{lem}
+\begin{proof}
+Normalize the circle generator to have eigenvalues $i-j$ on type
+$(i,j)$. Its $\mathfrak g$ part acts in the standard representation
+by the traceless translate of $p$ ones followed by $q$ minus ones.
+The other parts commute with $\mathfrak g$ and act on multiplicity
+spaces, so an eigenline there only translates the spectrum.
+On $\bigwedge^j$ the difference between largest and smallest
+eigenvalues is $2\min(j,2a-j,q)$. For general $\lambda$ the
+extremes are evaluations of the highest and lowest weights on
+the same dominant element, hence the half-spreads add. The whole
+spectrum lies in $[-\lev(H),\lev(H)]$. Finally $h$ is evaluation
+on the dominant diagonal with $a$ ones and $a$ minus ones.
+Tensor constituent weights are dominated by the sum of highest
+weights, giving the second assertion.
+\end{proof}
+
+\begin{prop}\label{single}
+For any product $X=\prod_i X_i$ of smooth projective varieties,
+the image of every Hodge morphism $W\to H^q(X)$ lies in
+$\bigoplus_i\operatorname{pr}_i^*H^q(X_i)$.
+\end{prop}
+\begin{proof}
+Use the joint group with the K\"unneth factors. All Hodge
+morphisms in question respect that group because they respect
+the circle and are rational. If a term of multidegree $(d_i)$
+detects a copy of $\varpi_a$, some weights $\lambda_i$ satisfy
+\[
+          q+1=h(\varpi_a)\le\sum_i h(\lambda_i),
+       \qquad \sum_i w(\lambda_i)\le\sum_i d_i=q.
+\]
+Only a column $\varpi_a$ contributes to $h-w$, and it costs $q$
+already for $w$. Thus one $d_i$ equals $q$.
+\end{proof}
+
+\begin{cor}\label{dominance}
+If $W\hookrightarrow H^q(T)$ for a smooth projective $q$-fold,
+then Theorem~\ref{main}\textup{(ii)} holds for $T$.
+\end{cor}
+\begin{proof}
+Pull back by the graph of a dominant rational map from a product.
+On holomorphic top forms of $T$ this is ordinary pullback on
+the locus of definition, injective since the differential has
+full rank generically. Take a nonzero such form coming from $W$.
+By Proposition~\ref{single}, its pullback is a sum of forms from
+the individual factors. At a general point it is also a nonzero
+decomposable $q$-form. For $q\ge2$ only one summand can be
+nonzero. Indeed contraction by $(q-1)$-vectors has image of
+dimension $q$ for a decomposable form. Each nonzero pure summand
+contributes a subspace of dimension at least $q$ in its own
+cotangent block, detected by contractions in that block alone.
+Two distinct surviving summands would be simultaneously nonzero
+on a dense open by irreducibility. The kernel of the pulled-back
+form at a full-rank point equals that of the differential. Thus
+the differential vanishes in all but one factor
+direction. In characteristic zero the map is constant on the
+general fibers of that projection, so factors rationally through it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cost}, given the splitting of
+Theorem~\ref{main}]
+The summand $U_s$ contains the highest weight $s\varpi_a$ by
+taking a tensor of highest vectors. Its level is $sq$ since
+both signs have nonzero holomorphic top part. On any K\"unneth
+term detecting that weight, for suitable factor weights $\lambda_i$
+we have
+\[
+ s(q+1)\le \sum_i h(\lambda_i)
+  =\sum_i w(\lambda_i)+\sum_i c_{i,a}\le D+b.
+\]
+Indeed $\lev H^{d_i}(X_i)\le\dim X_i\le q$, so a middle
+column can occur at most once in a factor and only in dimension
+and degree $q$. Together with $D\ge sq$ and parity this gives
+\eqref{price}. At equality $D=sq$ one needs at least $s$ such
+columns, hence exactly $s$ factors of degree $q$.
+
+Use $\min(b,s)$ copies of $T$ to realize that many slots. On
+the remaining $m=\max(0,s-b)$ slots, group adjacent signs in
+pairs. In each pair the two elliptic lines have opposite
+embeddings and pair perfectly to $\Q(-1)_\C$. The two copies of
+$W$ then use $2a$ curve factors with one twist $(1)$. A last
+unpaired copy uses $a$ curve factors and one elliptic factor with
+one twist $(1)$. This gives the claimed degree, including the
+twist in the statement. The contractions are injective on the
+selected sign sector, and the conjugate sector remains distinct
+in the curve or $T$ factors. The paired character projectors
+plus their conjugates are rational algebraic, using the graphs
+of the automorphisms. The permutation average on degree-one
+curve tensors gives the required exterior power owing to the
+cohomological signs. All contractions are algebraic and split by
+the inverse pairing on these lines.
+\end{proof}
+
+\section{The eight-sheeted field and a rational quotient}\label{field}
+Write $\mathcal P=\C[t]_{\le a}$ and use its evaluation embedding
+in $\C^{2a+2}$, with coordinates $\ell_\nu$. On $\PP(\mathcal P)$
+put
+\[
+       s_j=\ell_{u_j}/\ell_{v_j},\qquad
+       B=(\PP^1)^q,\qquad F=\C(s_1,\ldots,s_q).
+\]
+The common kernel of the rows $\ell_{u_j}-s_j\ell_{v_j}$ is
+generically a two-plane. At $s=0$ it consists of multiples of
+$\prod(t-u_j)$ by linear polynomials, so no denominator vanishes
+identically and the four remaining coordinates are pairwise
+independent on it. Hence the ratio map is dominant with generic
+fiber an open in a projective line. Choose a vector $P(x)$
+affine linear in $x$ on this pencil such that the four
+remaining evaluations, in label order $0,\infty,1,*$, are
+\begin{equation}\label{residual}
+      k_0 x,\quad k_\infty,\quad k_1(x-1),\quad k_*(x-\lambda).
+\end{equation}
+All $k_\nu\in F^\times$ and $\lambda\in F\setminus\{0,1\}$.
+Only a common scaling remains free.
+
+Let $D_{ij}$ be the determinant of the $q$ rows above followed by
+$\ell_i,\ell_j$ in that order. On the pencil these are the
+two-by-two determinants of the restricted rows up to a common
+factor. Thus
+\begin{equation}\label{dets}
+ \lambda=\frac{D_{1\infty}D_{*0}}{D_{10}D_{*\infty}},
+ \qquad
+ c=\left(\prod_j s_j^2\right) k_0 k_\infty k_1 k_*,
+ \qquad
+ c\equiv D_{10}D_{*\infty}\pmod{F^{\times 2}} .
+\end{equation}
+We use smooth projective models $R,T$ given by
+\begin{equation}\label{tower}
+       \C(R)=F(r),\quad r^2=\lambda,\qquad
+       \C(T)=F(r,A),\quad A^4=c/(1+r)^2.
+\end{equation}
+We choose equivariant resolution for $\delta:A\mapsto\ii A$,
+fixing $r$ and $F$. Changing the scale in \eqref{residual} only
+rescales $A$ over $F$.
+
+\begin{lem}\label{square}
+The six unordered residual determinants are independent modulo
+squares in $F^\times$. The extension $\C(T)/F$ has degree eight.
+The two quadratic fields $F(\sqrt c)$ and $F(\sqrt{\lambda c})$
+are rational over $\C$.
+\end{lem}
+\begin{proof}
+Set all ratios except $s_1$ to zero. Each determinant becomes
+a degree-one polynomial in $s_1$. Its root is a common nonzero
+constant times
+\[
+         \frac{(u_1-b_i)(u_1-b_j)}{(v_1-b_i)(v_1-b_j)}.
+\]
+Indeed the other pair rows and the last two evaluations force
+divisibility by $(t-b_i)(t-b_j)\prod_{h>1}(t-u_h)$.
+These six roots are distinct for general markings. Any nonempty
+product of distinct determinants that were a square in $F$ would
+be a square in $\C[s_1,\ldots,s_q]$ by unique factorization,
+impossible on this specialization.
+
+In particular $\lambda,c$ are independent modulo squares and
+$c$ remains nonsquare in $F(r)$. The fourth root in \eqref{tower}
+has degree four since $\ii\in F$. Each of $c,\lambda c$ is
+represented modulo squares by the product of two distinct linear
+polynomials in $s_1$ over $\C(s_2,\ldots,s_q)$. The corresponding
+conic has a rational point at one of their roots.
+\end{proof}
+The $\delta^2$-fixed field is the biquadratic
+$F(r,\sqrt c)$, since $\sqrt c=(1+r)A^2$. In particular
+$T$ admits a degree-four rational map to $\PP^q$.
+
+\section{An elliptic trace and its dual}\label{trace}
+\subsection{Top forms on the cyclic quotient}
+Let $Z$ be a smooth projective model of
+\[
+           w^4=\prod_\nu \ell_\nu^{e_\nu}
+                  \quad\text{over }\PP(\mathcal P)
+\]
+where $w$ has homogeneous degree $a$. The rational map
+$g:C^a\dashrightarrow Z$ takes the unordered base coordinates
+$t_j$ to the monic polynomial $\prod_j(t-t_j)$ and sets
+$w=\prod_j z_{C,j}$ up to a constant. This gives the quotient
+by permutations and by the kernel of multiplication of the
+fourth-root phases. Indeed on a general fiber these transformations
+account for all the choices. Denote by $\rho$ the automorphism
+$w\mapsto\ii w$. On smooth models the holomorphic forms of a
+finite quotient are the invariant forms. One way to see this is
+to take the trace of an invariant form by a resolved graph.
+It pulls back on the common open to the degree times the form.
+The same graph construction will be used for traces below.
+
+Write $\Omega$ for the contraction of the constant volume form
+on $\mathcal P$ by the Euler field. We have
+\begin{equation}\label{topZ}
+   H^{a,0}(Z)_{\rho=\ii}
+     =\left\{\frac{G\,w\,\Omega}{\prod_\nu\ell_\nu}:
+                         G\in\mathcal P^\vee\right\},
+       \qquad \dim H^{a,0}(Z)_{\rho=\ii}=a+1 .
+\end{equation}
+In fact the character condition upstairs gives
+$\bigwedge^a F_+$ by the signs of the permutations of differentials.
+The displayed forms have degree zero and on pullback give the
+product of the first generators of \eqref{frames} times the
+Vandermonde determinant and $G(\prod_j(t-t_j))$, up to constants.
+These polynomials are alternating, of degree at most $a$ in
+each variable, so give holomorphic forms. Varying $G$ gives
+$a+1$ independent forms, exhausting the dimension.
+
+On the pencil \eqref{residual} the equation for
+$z=w/\prod_j\ell_{v_j}$ becomes
+\begin{equation}\label{z}
+                z^4=c\,x(x-1)(x-\lambda).
+\end{equation}
+Write $\dd s=\dd s_1\wedge\cdots\wedge\dd s_q$.
+In these coordinates the forms in \eqref{topZ} are
+\begin{equation}\label{fibertop}
+                 H(s)\,G(P(x))\,\dd s\wedge\frac{\dd x}{z^3},
+                      \qquad H(s)\in F^\times
+\end{equation}
+with the same $H$ for all $G$. For the Jacobian, the row
+$\ell_{u_j}-s_j\ell_{v_j}$ kills $P$ and $\partial_x P$,
+and evaluates on $\partial_{s_k}P$ as
+$\delta_{jk}\ell_{v_j}(P)$. Also $P\wedge\partial_xP$ is
+independent of $x$. Thus $\Omega$ contributes the factor
+$\prod_j\ell_{v_j}(P)$ times a nonzero element of $F$.
+Substitution of $w$ and \eqref{z} cancels all remaining
+$x$-dependence except that shown in \eqref{fibertop}.
+
+\subsection{The first primitive character on the covering variety}
+After base change from $F$ to $\C(T)$ let $Z_T$ be a smooth
+projective model with map $p:Z_T\dashrightarrow Z$. The generic
+curve \eqref{z} is geometrically integral by the simple zero
+at $0$, so $p$ has degree eight. There is a second map of
+degree two
+\[
+        e:Z_T\dashrightarrow T\times E,\qquad
+        u=\frac{(1+r)^2x}{(x+r)^2},\qquad y=\frac{z}{A(x+r)} .
+\]
+Indeed $y^4=u(1-u)$, the equation for $x$ is quadratic, and
+the involution fixing $u,y$ takes $(x,z)$ to
+$(r^2/x,rz/x)$. In relative differentials over $\C(T)$ we have
+\begin{equation}\label{diff}
+             e^*\omega=-(1+r)^2 A^3(x-r)\,\dd x/z^3.
+\end{equation}
+By the involution, $(x+r)\dd x/z^3$ is anti-invariant.
+Tracing a linear polynomial $G(P(x))$ times $\dd x/z^3$
+therefore selects the coefficient of $x-r$ in the basis
+$x-r,x+r$. This coefficient is $-G(P(-r))/(2r)$.
+
+\begin{prop}\label{topT}
+There are exactly $a+1$ holomorphic top forms of character
+$\delta=\ii$ on $T$. Their projective map is $P(-r)$.
+\end{prop}
+\begin{proof}
+Under $e_*p^*$ the forms \eqref{fibertop} give multiples of
+$\omega$ with coefficients
+\[
+            \frac{H(s)}{r(1+r)^2 A^3}\,G(P(-r))\,\dd s.
+\]
+These are holomorphic by the graph operations and have
+$\delta$-eigenvalue $\ii$. If $G$ kills $P(-r)$ identically,
+the conjugation of $F(r)/F$ shows that it kills $P(r)$ as
+well. The two points span the moving line and the lines sweep
+$\PP(\mathcal P)$, so $G=0$.
+
+Conversely every holomorphic top form of this character has
+rational expression $A h(s,r)\dd s$ with $h\in F(r)$.
+Wedge it with $\omega$, pull back by $e$ and trace by $p$.
+Using \eqref{diff}, the factor from $A$ becomes $A^4$ and
+the four choices over each sign of $r$ add. Up to the common
+factor $-4c$ the result is
+\[
+       \big(h(s,r)(x-r)+h(s,-r)(x+r)\big)
+                                      \,\dd s\wedge\dd x/z^3 .
+\]
+This is in \eqref{topZ} and vanishes only for $h=0$ by linear
+independence. Here one sums over field embeddings, without
+assuming $\C(T)/F$ Galois.
+\end{proof}
+
+\subsection{How much base change is needed?}\label{optimal}
+The degree eight of \eqref{tower} has a different meaning from
+the degree of irrationality. The former is a minimum for
+extracting a constant elliptic quotient of the specific generic
+curve \eqref{z}.
+
+\begin{prop}\label{minimal}
+Suppose the smooth projective curve \eqref{z} acquires a
+nonconstant map to a constant elliptic curve after a finite
+extension $F'/F$. Then $8$ divides $[F':F]$. Inside a fixed
+algebraic closure there are exactly six fields of degree eight
+with this property, in three conjugacy classes. All six work
+with $E$.
+\end{prop}
+\begin{proof}
+Put $h^2=1-\lambda$ and $N=F(r,A,h)$. The Pl\"ucker relation
+expresses $1-\lambda$ as the product of the two remaining
+minors divided by $D_{10}D_{*\infty}$, up to sign. Thus
+$\lambda,c,1-\lambda$ are independent modulo squares by
+Lemma~\ref{square}. Since $F(r,A)/F(r)$ is cyclic quartic with
+unique quadratic subextension $F(r,\sqrt c)$, we get
+$[N:F]=16$. Along with $\delta$ fixing $h$, take
+\[
+  \tau:h\mapsto-h,\qquad
+  \sigma:r\mapsto-r,\quad A\mapsto(1+r)A/h ,
+\]
+where omitted generators are fixed. These automorphisms show
+$N/F$ is Galois. Both $\tau$ and $\sigma$ are involutions and
+their commutator is $\delta^2$.
+
+Let $D$ denote the generic curve. Over $\bar F$, its genus is
+three. The quotient by $z\mapsto-z$ is the elliptic curve
+$z_2^2=c\,x(x-1)(x-\lambda)$, whose $j$-invariant is nonconstant
+because $\lambda$ is nonconstant. It admits no nonzero
+homomorphism to a constant elliptic curve. Otherwise it would
+be isogenous to a constant one and, by the dual isogeny, a
+quotient by a finite subgroup of a constant curve. All such
+subgroups are constant.
+
+On the other hand $e$ and $\sigma e$ over $N$ have independent
+pullbacks of $\omega$, by \eqref{diff} with both signs of $r$.
+Together with the elliptic quotient above, they induce an
+isogeny of the Jacobian to the product of the three elliptic
+curves, since the differentials span. Any constant elliptic
+target admitting a nonconstant map is therefore isogenous to
+$E$ over $\C$ and one can compose with a constant isogeny to
+$E$. The rational space $\operatorname{Hom}(J(D)_{\bar F},E_{\bar F})
+\otimes\Q$ has basis $e,\sigma e$ over $\operatorname{End}^0(E)=K$,
+using their induced homomorphisms. The action on their pulled-back
+differentials is faithful on $\operatorname{Gal}(N/F)$ and given by
+\[
+      \delta=-\ii I,\qquad
+      \tau=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+      \sigma=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+It factors through this group because the basis is defined
+over $N$ and the endomorphisms are constant.
+
+A subgroup fixing a nonzero vector meets the scalar center
+trivially. Its image in the quotient of order four has order
+at most two, since lifts of independent elements have commutator
+$-I$. Thus its index is eight or sixteen. Apply this to the
+image of $\operatorname{Gal}(\bar F/F')$, whose fixed field
+inside $N$ is $F'\cap N$. This proves divisibility.
+For index eight the subgroup is generated by a nonscalar
+involution, namely one of
+$\pm\tau,\ \pm\sigma,\ \pm\ii\sigma\tau$ in the matrix notation.
+The two signs in each pair are conjugate and the three pairs
+have different images modulo scalars. Each involution fixes a
+line defined over $K$. Clear denominators in a nonzero fixed
+homomorphism and descend it to the fixed field. The point
+$(x,z)=(0,0)$ supplies a pointed map from $D$ to its Jacobian
+over $F$, so one gets an actual map of curves.
+\end{proof}
+
+\subsection{The split Hodge realization}
+On $C^a\times E$ the projector $\Pi$ onto $M$ can be taken
+self-adjoint. Use the degree-one curve projectors from invariant
+degree-one zero-cycles, the sum of the two matching character
+projectors, and the geometric permutation average on the $C$
+slots. The degree-one zero-cycles are the same in repeated slots.
+These commuting operations are rational algebraic idempotents in
+Chow groups. The image is primitive for a product polarization,
+since cupping with a point kills $H^1$ on a curve.
+
+Apply $e_*p^*g_*$ on the $C^a$ part and contract the resulting
+elliptic factor against the input $L$ by cup product and
+integration on $E$. With $\Pi$ on the source this gives an
+algebraic correspondence
+\[
+                    M\longrightarrow H^q(T)(-1).
+\]
+Project also on the target to the $(-1)$-space of $\delta^2$.
+The resulting map is nonzero. On the first holomorphic sector
+of $W$, $g_*$ is inverse up to degree to the identification in
+\eqref{topZ}, the elliptic trace is given by
+Proposition~\ref{topT}, and pairing $\omega$ against $L_+$
+is perfect. The sign of $\delta^2$ there is already negative.
+Simplicity gives injectivity on $W$.
+
+For clarity, the Lefschetz map from $H^q(T)$ to $H^{q+2}(T)$
+kills this image, by simplicity and the level bound $q-2$ on
+the target. Thus intersection forms polarize both sides up to
+sign and twist on the relevant subspaces. The transpose followed
+by $\Pi$ gives an adjoint up to a nonzero scalar. Its composite
+with the injection is invertible on $M$ by nondegeneracy of
+the restricted polarization. A rational polynomial in that
+composite gives its inverse there. To obtain a Chow splitting
+apply Kimura nilpotence \cite{Kim} on the summand of the product
+of curves. The resulting left inverse composed with the inclusion
+differs from the identity by a homologically trivial endomorphism,
+hence a nilpotent one, removed by a finite geometric series. This
+asserts no finite-dimensionality for the whole motive of $T$.
+
+\subsection{The opposite character by duality}
+Take the orthogonal space $\mathcal Q=\mathcal P^\perp$ for the
+ordinary coordinate pairing in $\C^{2a+2}$. This is an evaluation
+space with rescaled coordinates. Indeed it is the image of
+$Q\in\C[t]_{\le a}$ under
+\[
+           Q\longmapsto
+           \left(\frac{Q(b_\nu)}{\prod_{\mu\ne\nu}(b_\nu-b_\mu)}
+                                                   \right)_\nu
+\]
+by Lagrange interpolation of products of degree at most $2a$.
+All the preceding calculations of forms hold for constant
+rescalings, absorbing nonzero constants into the cyclic
+coordinate.
+
+Use ratios $-1/s_j$ on this space. Paired coordinates now give
+zero contribution to the pairing with the original pencil.
+The four residual coordinates lie in the orthogonal two-plane
+to \eqref{residual} and span it generically, as follows also by
+independence of the restricted evaluations. In a parameter $v$
+they are
+\[
+       \frac{-v-1}{k_0},\quad
+       \frac{v+\lambda}{k_\infty},\quad
+       \frac{v}{k_1},\quad
+       \frac1{k_*}.
+\]
+Divide by $v+\lambda$ and put
+$x'=\lambda(v+1)/(v+\lambda)$. The new cross ratio is
+$\lambda$ again and the four new scales are
+\[
+ -\frac1{\lambda k_0},\qquad \frac1{k_\infty},\qquad
+ \frac1{(\lambda-1)k_1},\qquad
+ \frac1{\lambda(1-\lambda)k_*}.
+\]
+As the pair exponents are $2,2$, we get exactly
+$c'c=1/(\lambda^2(1-\lambda)^2)$ with these choices.
+The field for the dual construction is the same under
+\begin{equation}\label{dualroot}
+             r'=-r,\qquad A'=\frac{1}{r(1-\lambda)A}.
+\end{equation}
+This interchanges the characters of order four. Proposition~\ref{topT}
+therefore gives $a+1$ holomorphic top forms of character $-\ii$,
+with projective map the dual point $Q$ given by $x'=r$, or $v=r$.
+The two spaces account for the $2(a+1)$ top forms of $W$ by
+the injection just proved.
+
+\begin{lem}\label{quadrics}
+The two projective maps together give a birational model of $R$
+in $\PP(\mathcal P)\times\PP(\mathcal Q)$. Near a general
+point their image is specified set-theoretically by
+\begin{equation}\label{bilin}
+ P_{u_j} Q_{u_j}+P_{v_j} Q_{v_j}=0,\qquad
+ P_0 Q_0=P_\infty Q_\infty=-P_1 Q_1=-P_* Q_* .
+\end{equation}
+Here the entries are the actual evaluation coordinates, including
+the dual scaling. The first map alone recovers $F(r)$.
+\end{lem}
+\begin{proof}
+Substitute $x=-r,v=r$. The four products are
+$r(1+r)$ times $(1,1,-1,-1)$ up to common scaling.
+Conversely on the open of nonvanishing entries and general ratios,
+the first relations force the dual ratios, hence the residual
+parameters $x,v$ are available. The remaining relations give
+\[
+          -x(v+1)=v+\lambda=-(x-1)v=-(x-\lambda).
+\]
+Thus $v=-x$ and $x^2=\lambda$, exactly the asserted model.
+From $P$ one recovers $s$ and then $x=-r$.
+\end{proof}
+
+\section{The single invariant form}\label{invariant}
+We check regularity on the double cover $R$ including over the
+degenerations of the moving pencil. In particular we will use a
+non-uniruled model from Lemma~\ref{quadrics}. A calculation just
+of the divisor class on $B$ would not suffice.
+
+Let $\mathcal S$ be the tautological rank-two bundle on
+$\Gr(2,\mathcal P)$ and $H$ its Pl\"ucker class. Over
+$\Gr(2,\mathcal P)\times B$ require the pencil to lie in the
+kernel of every pair row, homogenized in its own ratio. This
+is the zero locus of a section of
+\[
+           \bigoplus_{j=1}^q \mathcal S^\vee\otimes\OO_B(1)_j.
+\]
+Let $Y$ be the component that dominates $B$, birational to it.
+Each residual determinant on the two-plane is a section of
+$\OO(H)$. Denote by $\Delta$ the sum of the four divisors from
+the edges
+\[
+                 1\infty,\quad *0,\quad 10,\quad *\infty .
+\]
+They form a four-cycle. Ratios of the restricted determinants
+give \eqref{dets}, so the double cover by the square root of
+their product has function field $F(r)$.
+
+\begin{lem}\label{branch}
+For general markings, $Y$ is smooth of the expected dimension,
+$K_Y=-2H$, $\Delta$ is reduced of class $4H$, and locally
+$|f_\Delta|^{-1}$ is integrable for a local equation $f_\Delta$
+of $\Delta$ with respect to smooth volume.
+\end{lem}
+\begin{proof}
+First work universally, allowing distinct markings to vary.
+Choose a frame $(P_0,P_1)$ for the two-plane and adjoin
+independent scalars $d_\nu\in\C^\times$. The map
+\[
+           (P_0,P_1,b,d)\longmapsto
+           \big(d_\nu(P_0(b_\nu),P_1(b_\nu))\big)_\nu
+                 \ \in(\C^2)^{2a+2}
+\]
+is submersive. To see this, regard the polynomials as binary
+forms and write their common divisor as $D$, of degree $b$.
+At the marked zeros of $D$ prescribe both variations by polynomial
+interpolation, possible since $b\le a-1$. For the remaining
+columns it suffices to vary the projective directions, since
+$d_\nu$ supplies the radial variation. We may now keep $D$ fixed.
+The coprime pair after its removal defines a map of degree
+$e=a-b\ge1$ on $\PP^1$. Moving each noncritical marking varies
+its value freely. At critical markings the changes of the map
+suffice, since there are at most $2e-2$ such points and the
+variation space surjects onto $H^0(\PP^1,\OO(2e))$. Explicitly,
+for the reduced pair $(f,g)$ the map
+$(\dot f,\dot g)\mapsto f\dot g-g\dot f$ on degree-$e$ forms
+has kernel just the common scalar direction. Interpolate at
+the critical points, then correct the noncritical ones as needed.
+
+Absorb the column scalings by the corresponding changes in the
+pair ratios, an automorphism of the added parameter space with
+the $B$ coordinates. For every pair the constraint on the two
+free vectors and their ratio is smooth of codimension two. On
+either ratio chart one vector is determined by the other. The
+four residual vectors are still free variables under a smooth
+map. This proves universal smoothness in the frame and scalar
+space and reduces the divisor question to four free vectors.
+Both properties descend upon removing the smooth extra factors,
+since changes in the minors are by units.
+
+For four vectors in $\C^2$ the determinant product for the cycle
+is reduced. Blow up the origin in each vector space to separate
+the radial factor from the direction. Each vertex occurs in two
+edges, so its radial factor in the reciprocal absolute product
+is exactly canceled by the squared complex Jacobian. In the
+directions in $(\PP^1)^4$ one has the product of reciprocal
+absolute differences for the four edges. For a collision of
+$m\ge2$ entries the number of edges among them is strictly less
+than $2(m-1)$, since the bounds are $1,2,4$ for $m=2,3,4$.
+This is the integrability criterion here. Indeed blow up the
+full diagonal and then the strict transforms of the triple
+diagonals. This separates overlapping collisions, leaving
+normal crossings. Locally after the first blowup the projective
+directions of the differences lie in $\PP^2$. The six possible
+pair diagonals give lines whose triple intersections are precisely
+the triple collisions, with the other crossings transverse.
+A diagonal of codimension $m-1$ contributes Jacobian order
+$m-2$ and vanishing order the number of its internal edges,
+which gives the stated strict inequality also for the original
+divisors.
+
+These assertions pass to general markings. Take a log resolution
+of the universal divisor on the smooth incidence. Over a dense
+open of the markings the incidence, the resolution and its
+finitely many boundary strata are smooth over the base, discarding
+images of nondominant strata by shrinking. Thus the same
+multiplicity and Jacobian inequalities hold on the restricted
+resolution. The main component of the smooth general fiber is
+open and closed in it. The expected dimension is $q$ and
+adjunction gives
+\[
+ K_Y=\left(-(a+1)H-2\sum_j H_j
+           +\sum_j(H+2H_j)\right)\big|_Y=-2H|_Y,
+\]
+where $H_j$ denotes the coordinate class on $B$. The four
+determinants give the stated divisor class.
+\end{proof}
+
+\begin{prop}\label{pg}
+One has $p_g(R)=1$. On $T$ the entire $\delta^2$-invariant
+space of holomorphic top forms is this one-dimensional pullback,
+fixed also by $\delta$.
+\end{prop}
+\begin{proof}
+Take the double cover of $Y$ using $\OO(2H)$ and the product
+section. Anti-invariant top forms away from the singular locus
+are given locally by a base top form divided by
+$\sqrt{f_\Delta}$. At a smooth branch point this quotient is a
+regular generator, by the coordinate change $z\mapsto z^2$.
+Consequently any holomorphic top form of negative sign upstairs
+on a smooth model gives a section of $K_Y\otimes\OO(2H)$
+away from codimension at least two, hence everywhere. There
+is a unique such section up to scalar. Conversely its quotient
+form is locally square integrable by Lemma~\ref{branch}. Its
+pullback to a resolution is meromorphic with finite integral of
+the form times its conjugate on the complement of the exceptional
+set. A pole along any divisor would contradict this finiteness.
+It therefore extends. The positive sign gives no forms since
+$Y$ is rational.
+
+Now pass to the $\delta^2$ quotient, with field
+$F(r,\sqrt c)$. The holomorphic top forms of a biquadratic
+cover over a rational base are the direct sum of those from its
+three quadratic subfields. This follows by character decomposition
+and the trace observation in Section~\ref{trace}. Two of the
+three are rational by Lemma~\ref{square}. The remaining one
+is $F(r)$, fixed by $\delta$.
+\end{proof}
+This proves the assertion about top forms in
+Theorem~\ref{main}\textup{(i)}. It also shows that $R$ is not
+uniruled. A dominant map from a product of $\PP^1$ with a
+$(q-1)$-fold would pull its top form back injectively to zero.
+
+\begin{cor}\label{lower}
+For $0<j<q$ one has $H^{j,0}(T)=0$.
+\end{cor}
+\begin{proof}
+First the double cover of $Y$ above is normal by reduced branch
+and the hypersurface local model. It has trivial dualizing sheaf.
+The generator just shown to extend on a resolution has no poles,
+so the discrepancies are nonnegative. Thus its singularities are
+canonical, in particular rational \cite[Theorem 5.22]{KM}.
+Cohomology of its structure sheaf agrees with that on $R$ and
+is computed on $Y$ by $\OO_Y\oplus\OO_Y(-2H)=\OO_Y\oplus K_Y$.
+Rationality of $Y$ and Serre duality give intermediate vanishing.
+The same biquadratic argument as above handles the invariant
+part for $\delta^2$ on $T$.
+
+For character $\ii$ take a holomorphic $j$-form expressed as
+$A\sum_I h_I(s,r)\dd s_I$, using ordered $j$-subsets $I$
+and $h_I\in F(r)$. Wedge with $\omega$, pull back by $e$ and
+trace by $p$. In the terms containing $\dd x$ the computation in
+Proposition~\ref{topT} applies coefficient by coefficient, giving
+an injection into $H^{j+1,0}(Z)_{\rho=\ii}$. The character follows
+also by equivariance for $z\mapsto\ii z$ and $y\mapsto\ii y$.
+This last space vanishes. On pullback to $C^a$, the phase
+condition requires character $\ii$ on every factor and hence
+at least $a$ differentials. Use the dual construction for
+character $-\ii$.
+\end{proof}
+
+\section{Canonical lines and irrationality}\label{lines}
+The canonical system splits into blocks of dimensions
+$a+1,a+1,1$ for eigenvalues $\ii,-\ii,1$. Ratios in the first
+block recover $F(r)$ by Lemma~\ref{quadrics}. Dividing a nonzero
+form in it by the invariant form gives a rational function
+transforming by a primitive character of the cyclic extension
+$\C(T)/F(r)$. Hence the canonical map is birational.
+
+\begin{lem}\label{three}
+There is a dense open in $T$ with canonical map injective there
+and with no three distinct points of the open having collinear
+canonical images.
+\end{lem}
+\begin{proof}
+Restrict to the open with all three blocks nonzero, both
+projected points in the open of Lemma~\ref{quadrics}, and
+the map to $R$ given by the four distinct choices of $A$.
+The bilinear equations \eqref{bilin} are homogeneous quadrics
+in the ambient canonical space, ignoring the last coordinate.
+If three distinct images are collinear, every such quadric
+vanishes on their line. Projecting the line to the pair of
+projective blocks thus gives a rational map to $R$ defined
+near those points.
+
+The points on such triples for which the projection is nonconstant
+cannot be dense in $T$. Otherwise some component of the incidence
+of triples, a finite-type family, would provide a dominating
+family of rational curves on $R$, contradicting
+Proposition~\ref{pg}. Here nonconstancy is the condition that
+one of the two linear projections on the line has rank two.
+Remove the closure of this exceptional set.
+If both projections are constant, the three points are over the
+same point of $R$. Up to a common change of coordinates the
+four possible canonical images in their plane are
+\[
+             [\ii^j:\ii^{-j}:1]\quad(0\le j<4).
+\]
+These lie on the smooth conic $XY=Z^2$ and no three are collinear.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The product assertion follows from Corollary~\ref{dominance}.
+For the remaining assertions let $\Gamma\subset S\times T$ be
+a dominant correspondence as in the theorem, with $p_g(S)=0$.
+Resolve $\Gamma$ with projections $f$ to $S$ and $h$ to $T$.
+Then $f_*h^*$ kills holomorphic top forms. At a general point of
+$S$, the $d=\deg f$ points of the fiber have distinct images
+in $T$, all in the open of Lemma~\ref{three}. Both differentials
+are isomorphisms there. The trace identity is therefore a
+linear relation on the canonical evaluations with all coefficients
+nonzero, the local Jacobian ratios. For $d=1,2,3$ this is
+impossible by that lemma. Taking $S=\PP^q$ and using
+Lemma~\ref{square} gives $\irr(T)=4$.
+
+For covering gonality, a covering family of curves of gonality
+$d$ gives such a correspondence of degree at most $d$.
+Indeed pass to a family of normalizations with a chosen map of
+degree $d$ to $\PP^1$ and evaluation birational on each general
+curve. This can be done by spreading the data, using a generically
+finite parameter change if needed. Equivalently one may parametrize
+graphs in $T\times\PP^1$ by the countably many Hilbert schemes
+and select a dominating family. Slice the parameter space to
+dimension $q-1$ retaining dominance. At a general smooth point of
+the universal curve the evaluation has rank $q$ and the vertical
+direction maps nontrivially, so $q-1$ transverse parameter
+directions suffice. Taking the image over the product of a smooth
+model of this parameter space with $\PP^1$ yields the desired
+correspondence. Thus $d\ge4$. Conversely preimages of general
+lines in the degree-four map to $\PP^q$ give covering curves
+of gonality at most four, taking components if necessary.
+\end{proof}
+
+\begin{rem}
+The same degree applies to the least irrationality of a $q$-fold
+dominating $T$, by taking the image of the joint graph. It also
+applies after multiplying $T$ by any projective space. For the
+lower bound slice the target of a generically finite map
+$T\times\PP^m\dashrightarrow\PP^{q+m}$ by a general $q$-plane.
+Over the finite \'etale open, the inverse image has a component
+dominating $T$ since a general tangent $q$-plane there projects
+surjectively to $T$. Its correspondence over the target plane
+has degree at most the original degree. The product of the
+degree-four map with the identity gives the upper bound.
+\end{rem}
+
+\clearpage
+\subsection*{Reproduction and scope}
+The file \texttt{check\_dimensions.py} uses exact rational arithmetic
+for the pencils and the two elliptic substitutions. It recomputes
+the dual scales from the original marked points, checks both
+signs in the bilinear locus, enumerates the sixteen matrices on
+the elliptic homomorphisms and compares the lower and upper
+formulas in finite ranges. The checks do not certify the
+algebraic geometry or the Hodge-group argument.
+
+The proof of the dimension bound only uses the two signatures,
+the derived representation and the split realization for the
+upper bound. The geometric statements about this particular $T$
+use the half-branch integrability argument and the two canonical
+blocks. The classification of minimal elliptic base changes is
+about the generic curve \eqref{z}. It places no lower bound on
+the degrees of other possible realizations of $W$.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{BDELU} F.~Bastianelli, P.~De Poi, L.~Ein, R.~Lazarsfeld
+and B.~Ullery, \href{https://arxiv.org/abs/1511.01359}{\emph{Measures of
+irrationality for hypersurfaces of large degree}}, Compos. Math.
+\textbf{153} (2017), 2368--2393.
+\bibitem{CDK} E.~Cattani, P.~Deligne and A.~Kaplan,
+\emph{On the locus of Hodge classes}, J. Amer. Math. Soc.
+\textbf{8} (1995), 483--506.
+\bibitem{Del} P.~Deligne, \emph{Hodge cycles on abelian varieties},
+notes by J.~S.~Milne, in \emph{Hodge Cycles, Motives, and Shimura
+Varieties}, LNM \textbf{900}, Springer, 1982, 9--100.
+\bibitem{Kim} S.-I.~Kimura, \emph{Chow groups are finite dimensional,
+in some sense}, Math. Ann. \textbf{331} (2005), 173--201.
+\bibitem{KM} J.~Koll\'ar and S.~Mori, \emph{Birational Geometry of Algebraic Varieties}, Cambridge Tracts in Mathematics \textbf{134}, 1998.
+\bibitem{level} W.~Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/hodge/abelian-level}{\emph{Hodge levels and abelian realization on products of abelian varieties}},
+ResearchReplay draft, December 2026.
+\bibitem{cyc} W.~Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/hodge/cyclic-powers}{\emph{Generalized Hodge for powers of cyclic covers beyond abelian realization}},
+ResearchReplay draft, December 2026, especially the main theorem
+and the proof in \texttt{groups.tex}.
+\bibitem{two} W.~Nilsson, \href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/hodge/two-twists}{\emph{Two twists on diagonal intersections}}, ResearchReplay draft,
+especially \texttt{twists.tex}.
+\bibitem{OAC} OpenAI, \href{https://raw.githubusercontent.com/openai/math/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf}{\emph{Abelian covers, Gale correspondences, and the Hodge conjecture
+for powers}}, October 2026, in particular Lemma~5.5 and
+Theorem~6.1.
+\bibitem{vG} B.~van Geemen, \emph{Half twists of Hodge structures
+of CM-type}, J. Math. Soc. Japan \textbf{53} (2001), 813--833.
+\end{thebibliography}
+\endgroup
+\end{document}

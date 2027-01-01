@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Four sheets and a sharp dimension bound for Hodge realizations](dimensions/)
+
+In every dimension at least two, a dominant rational map from a product to the proposed variety must factor through one projection. The construction also has covering gonality four. An exact degree formula measures how many factors of the critical dimension are needed to realize a specified Hodge structure.
+
+[PDF](dimensions/Dimensions.pdf) · [LaTeX](dimensions/Dimensions.tex) · [Sources and checks](dimensions/README.md)
+
 ### [Energy rigidity for two elliptic periods](periods/)
 
 A formal change of variable matching two independent Riccati periods on commensurable tori is a translation in squared energy, subject to the residue hypothesis. A separate analytic theorem recovers the marked period ratio from a germ of the ordered trace curve. This leaves the classification of isospectral potentials open.
