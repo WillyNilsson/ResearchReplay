@@ -6,7 +6,7 @@ A genus-one curve may have a point over every completion of a number field and s
 
 ## Least discriminants
 
-**[Least discriminants for Tate–Shafarevich classes in cyclic extensions and towers of quadratic fields](discriminants.pdf)** · [TeX](discriminants.tex) · [finite checks](check_discriminants.py). How small can the discriminant of a field be if we want many independent failures? For a fixed elliptic curve over a number field the draft gives the following proposed leading coefficients of the logarithm of the least relative discriminant norm, expressed in units of r log r.
+**[Least discriminants and counts for large Tate–Shafarevich groups](discriminants.pdf)** · [TeX](discriminants.tex) · [finite checks](check_discriminants.py). How small can the discriminant of a field be if we want many independent failures? For a fixed elliptic curve over a number field the draft gives the following proposed leading coefficients of the logarithm of the least relative discriminant norm, expressed in units of r log r.
 
 | Family | What must have rank at least r | Coefficient |
 | --- | --- | --- |
@@ -15,6 +15,8 @@ A genus-one curve may have a point over every completion of a number field and s
 | Cyclic of degree N | Fixed classes of order N with nondegenerate pairing | (N−1)/2 |
 
 For example, in cyclic quartic extensions the three tests of full two-rank, fixed two-rank and fixed four-rank cost 1/2, 1 and 3/2 respectively. The known quadratic result over the rationals is due to [Graham](https://hexagonmath.org/pdf/2612.00035v1). The sharp estimates use a bounded number of extra primes, a short character sum and a central twist. The draft includes higher-dimensional results with a restriction at small primes.
+
+**Mixed groups and field counts.** Theorem 6 treats a list of invariant factors d₁, …, dᵣ dividing N. Each contributes N(1−1/dⱼ)/2 to the coefficient of log r for an elliptic curve. Proposition 7 uses Poitou–Tate duality to avoid a splitting condition in a growing intermediate field. Theorem 8 asks how often the extremes occur. Among quadratic extensions of discriminant norm at most X, imposing two-rank at least c log X / log log X leaves X^(1−c/2+o(1)) fields for 0 < c < 2. At the endpoint the exponent alone gives no existence guarantee.
 
 ## Cyclic growth
 
@@ -46,4 +48,4 @@ tectonic example.tex
 tectonic towers.tex
 ```
 
-The discriminant checks cover the local costs, alternating shifts, orbit sums, finite Fourier identities and a lower sieve inequality. They include failures for a four-dimensional block and for a group of the wrong characteristic. The growth checks test the triangular minor, local alternating blocks, mixed fields in four direct products, cyclic orbit matrices and layer multiplicities. They include a negative test for the order of multiplication in a coset sum. The other Python checks enumerate small subgroup configurations and increasing functions. The GP calculation supplies the numerical inputs to the example, including the two-descent and pairing ranks. Compare its entire transcript and reject any error. The mathematical deductions are in the papers. Finite tests cannot establish the existence theorems. A different GP version may return equivalent quartics with other equations.
+The discriminant checks cover the local costs, alternating shifts, orbit sums, finite Fourier identities, a lower sieve inequality, mixed weights, nested pivots and relaxed local coordinates. They include failures for a four-dimensional block and for a group of the wrong characteristic. The growth checks test the triangular minor, local alternating blocks, mixed fields in four direct products, cyclic orbit matrices and layer multiplicities. They include a negative test for the order of multiplication in a coset sum. The other Python checks enumerate small subgroup configurations and increasing functions. The GP calculation supplies the numerical inputs to the example, including the two-descent and pairing ranks. Compare its entire transcript and reject any error. The mathematical deductions are in the papers. Finite tests cannot establish the existence theorems. A different GP version may return equivalent quartics with other equations.

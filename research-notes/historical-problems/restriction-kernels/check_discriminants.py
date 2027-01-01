@@ -168,9 +168,106 @@ def sieve():
     print("Pointwise lower sieve inequalities:", tests)
 
 
+
+def mixed_weights():
+    # Weight counted once for every u not divisible by the factor.
+    tests = 0
+    for degree in (4,6,8,12,16,24,30,36,60):
+        ds = divisors(degree)
+        for indices in product(ds,repeat=3):
+            aligned = [1]*3
+            for power in parts(degree):
+                cols = sorted((gcd(e,power) for e in indices), reverse=True)
+                for j, v in enumerate(cols):
+                    aligned[j] *= v
+            require(all(x % y == 0 for x,y in zip(aligned,aligned[1:])))
+            def cost(row):
+                return sum(degree-degree//e for e in row)
+            require(cost(aligned) <= cost(indices))
+            require(sum(sum(u % d != 0 for d in aligned) for u in range(1,degree+1))
+                    == cost(aligned))
+            tests += 1
+    print("Alignments of three local indices:", tests)
+
+
+def nested_pivots():
+    # Binary alternating matrices on three elliptic blocks. A pivot remains
+    # nonzero after all later changes, which only affect later blocks.
+    count = 0
+    for entries in product(range(2),repeat=15):
+        a = [[0]*6 for _ in range(6)]
+        for (i,j), x in zip(combinations(range(6),2),entries):
+            a[i][j] = a[j][i] = x
+        for k in (2,4,6):
+            lead = [row[:k] for row in a[:k]]
+            if rank(lead,2) < k:
+                a[k-2][k-1] ^= 1
+                a[k-1][k-2] ^= 1
+                require(rank([row[:k] for row in a[:k]],2) == k)
+        count += 1
+    print("Nested pivots for all alternating six-by-six binary matrices:",count)
+
+
+def relaxed():
+    # Model localization of old Selmer columns in a permutation space.
+    # Old index is already ramified. Each new coordinate splits into p
+    # slots. Test the orthogonal complement against both trial subspaces:
+    # new inertia indicators, and new Frobenius columns.
+    tests = 0
+    rng = Random(197744)
+    for p in (2,3,5):
+        old, new = 2, 2
+        n = old+new
+        for _ in range(40):
+            while True:
+                A = [[rng.randrange(p) for j in range(n)] for i in range(n)]
+                if rank(A,p) == n and rank([row[:old] for row in A[:old]],p) == old:
+                    break
+            def duplicate(x):
+                return list(x[:old])+[z for z in x[old:] for _ in range(p)]
+            columns = [duplicate(x) for x in zip(*A)]
+            # Orthogonal vectors are free in the new slots. Solve the
+            # old invertible system by exhaustive search.
+            W = []
+            for slot in range(new*p):
+                z = [int(i == slot) for i in range(new*p)]
+                candidates = [list(b)+z for b in product(range(p),repeat=old)
+                              if all(sum(x*y for x,y in zip(col,list(b)+z))%p == 0
+                                     for col in columns[:old])]
+                require(len(candidates)==1)
+                W.append(candidates[0])
+            aug = [[sum(w[old+p*i:old+p*(i+1)])%p for i in range(new)] for w in W]
+            evaluate = [[sum(x*y for x,y in zip(col,w))%p for col in columns[old:]]
+                        for w in W]
+            require(rank(aug,p) == rank(evaluate,p) == new)
+            tests += 1
+    print("Relaxed-coordinate augmentation and dual evaluation tests:", tests)
+
+
+def mixed_maps():
+    # Isomorphisms from an abelian p-group to its character group can
+    # have off-diagonal entries joining different exponents.
+    count = 0
+    for p in (2,3,5):
+        n = p*p
+        # Matrix rows (target orders p, p^2) and columns (source p, p^2).
+        for a,b,c,d in product(range(p),range(p),range(p),range(n)):
+            if a == 0 or d%p == 0:
+                continue
+            image = {((a*x+b*y)%p,(p*c*x+d*y)%n)
+                     for x,y in product(range(p),range(n))}
+            require(len(image) == p*n)
+            count += 1
+    print("Mixed exponent triangular isomorphisms:", count)
+
+
 if __name__ == "__main__":
     weights()
     slopes()
     orbits()
     symbols()
     sieve()
+    mixed_weights()
+    nested_pivots()
+    relaxed()
+    mixed_maps()
