@@ -253,6 +253,65 @@ def test_conic():
     return total
 
 
+def legendre_bit(n, p):
+    s = pow(n, (p-1)//2, p)
+    assert s in (1, p-1)
+    return int(s != 1)
+
+
+def test_auxiliary():
+    # The explicit obstruction over Q(sqrt(6)).
+    from math import prod, isqrt
+    R = (19, 23, 71)
+    A, B = 19, 23*71
+    Q = A**2 + B**2
+    u = 2*A*B*Q
+    for p in (2, 3, 5, *R, 41, 1301):
+        assert all(p % j for j in range(2, isqrt(p)+1))
+    assert Q == 2*25*41*1301
+    assert squareclass2(u) == (0, 7) and squareclass2(Q) == (1, 5)
+    assert squareclass2(6*u)[0] == 1
+    assert all(r % 4 == 3 and not legendre_bit(6, r) for r in R)
+    assert legendre_bit(6, 41)
+    assert not legendre_bit(6, 1301)
+    assert 1301 % 8 == 5 and legendre_bit(2, 1301)
+    assert not legendre_bit(4*u//Q, 1301)
+    classes = (-1, 2, 3, 41, 1301)
+    columns = [sum(legendre_bit(v,r) << j for j,r in enumerate(R)) for v in classes]
+    assert columns == [7, 1, 1, 5, 4]
+    candidates = []
+    for exps in product((0, 1), repeat=5):
+        val = prod(v**e for v,e in zip(classes, exps))
+        if all(not legendre_bit(val,r) for r in R):
+            candidates.append(val)
+    assert set(candidates) == {1, 6, 2*41*1301, 3*41*1301}
+    return Q, u, columns, sorted(candidates)
+
+
+def test_prime_factors():
+    # Local zero counts outside the fixed congruences, including the
+    # six linear forms of the positive-ratio version. Use two sample
+    # rotations (3+i)^2 and (2+3i)^2 for counting only.
+    counts = [0, 0]
+    for p in range(5, 130, 2):
+        if any(p % j == 0 for j in range(2, p)):
+            continue
+        for j, gammas in enumerate([[(1,0)], [(1,0),(8,6),(-5,12)]]):
+            lines = [(a, -b) for a,b in gammas] + [(b, a) for a,b in gammas]
+            k = len(lines)
+            if p < k+3 or any((a*d - b*c) % p == 0
+                              for i,(a,b) in enumerate(lines) for c,d in lines[:i]):
+                continue
+            zeros = sum((x*x+y*y) % p == 0 or any((a*x+b*y) % p == 0
+                                                   for a,b in lines)
+                        for x,y in product(range(p),repeat=2))
+            assert zeros == 1+(k+1+(-1 if p % 4 == 3 else 1))*(p-1)
+            assert zeros < p*p
+            counts[j] += 1
+    assert min(counts) >= 20
+    return counts
+
+
 if __name__ == "__main__":
     print("Paired matrix readings satisfying the constraints, and those with nonzero commutator",
           test_commutator())
@@ -262,3 +321,5 @@ if __name__ == "__main__":
     print("CM parameter tests", test_cm_matrix())
     print("Odd residue tests", test_odd())
     print("Conic translation tests", test_conic())
+    print("Moving-point obstruction Q, parameter, columns and candidates", test_auxiliary())
+    print("Two-form and six-form local counts", test_prime_factors())

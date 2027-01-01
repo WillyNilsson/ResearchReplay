@@ -8,7 +8,9 @@ A genus-one curve may have a point over every completion of a number field and s
 
 [Prescribing losses in biquadratic fields with the ground field fixed](blocks.pdf) ([source](blocks.tex), [checks](check_blocks.py), [output](checks_blocks.txt)). Given any elliptic curve over the rationals and one locally trivial class killed by two, a biquadratic field loses exactly its span. Each of the three quadratic fields loses nothing. This holds for the actual group and its quotient by divisible elements. There is no assumption on the torsion action, rank or finiteness. Ramification is allowed.
 
-For lists, one marked biquadratic block per entry gives an exact formula at **every** subfield, including mixed subfields. An entry contributes when its entire block is present. The list theorem covers all rational curves except possibly some twists of y² = x³ + 16x. Section 8 gives a further list criterion and an explicit matrix bound there. The single-entry result has no exception. Theorem 3 gives sufficient conditions over other number fields.
+For lists, one marked biquadratic block per entry gives an exact formula at **every** subfield, including mixed subfields. An entry contributes when its entire block is present. This now works for **every** elliptic curve over the rationals. A binary subgroup of dimension r can therefore be realized exactly in degree 4^r. Theorem 3 gives sufficient conditions over other number fields.
+
+Sections 2–8 prove the single-class result for all curves and the list result outside a subfamily of twists of y² = x³ + 16x. Section 9 completes the list argument using [Achenjang and Woo, Theorem A](https://arxiv.org/pdf/2611.16062v1#page=3). Section 10 gives a twist consequence and an explicit calculation over Q(√6) independent of that prime-values input. This is a fixed-ground-field result for this family of prescribed kernels. Other patterns can be impossible even on the three quadratic subfields of one biquadratic field.
 
 ## Sharp growth over a fixed field and compatible decompositions
 
