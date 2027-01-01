@@ -147,7 +147,65 @@ def group_checks(n):
           % (n, len(subs), graphs, tests))
 
 
+
+def matrix_rank(matrix, p):
+    a = [list(row) for row in matrix]
+    row = 0
+    for col in range(len(a[0])):
+        pivot = next((i for i in range(row,len(a)) if a[i][col]%p), None)
+        if pivot is None:
+            continue
+        a[row],a[pivot] = a[pivot],a[row]
+        a[row] = [(x*pow(a[row][col],-1,p))%p for x in a[row]]
+        for i in range(row+1,len(a)):
+            a[i] = [(x-a[i][col]*y)%p for x,y in zip(a[i],a[row])]
+        row += 1
+    return row
+
+
+def augmentation():
+    rng = Random(197922)
+    tests = 0
+    for p,m in ((2,1),(2,2),(2,4),(2,8),(3,3),(3,9),(5,5)):
+        for _ in range(120):
+            blocks = [[[rng.randrange(p) for _ in range(2)] for _ in range(2)]
+                      for _ in range(m)]
+            gram = [[blocks[(j//2-i//2)%m][i%2][j%2] for j in range(2*m)]
+                    for i in range(2*m)]
+            aug = [[sum(block[i][j] for block in blocks)%p for j in range(2)]
+                   for i in range(2)]
+            require((matrix_rank(gram,p) == 2*m) == (matrix_rank(aug,p) == 2))
+            tests += 1
+    # In a group of order prime to p, invertible augmentation need not suffice.
+    require(matrix_rank([[1,1],[1,1]],3) == 1 and (1+1)%3 != 0)
+    print("Cyclic p-group orbit matrices and augmentations:", tests)
+    print("Non-p-group counterexample: C2 on two equal rows over F3")
+
+
+def mixed():
+    tests = 0
+    for p in (2,3,5):
+        for a in range(1,5):
+            for counts in product(range(3),repeat=a):
+                # counts[b-1] = number of visible primes of ramification p^b
+                for j in range(1,a+1):
+                    pairs = [(a-b, j-a+b, t) for b,t in enumerate(counts,1) if b > a-j]
+                    ordinary = sum(2*t*p**m for m,r,t in pairs)
+                    invariants = sum(2*t for m,r,t in pairs)
+                    require(invariants <= ordinary <= p**j*invariants)
+                    for m,r,t in pairs:
+                        require(1 <= r <= j and p**m*p**r == p**j)
+                        for x in (0,1,p**r-1):
+                            y = (p*x)%(p**(r+1))
+                            require((y%p**r) == p*x%p**r)
+                            require((y == 0) == (x%p**r == 0))
+                    tests += 1
+    print("Layer multiplicity profiles:", tests)
+
+
 if __name__ == "__main__":
+    augmentation()
+    mixed()
     triangular()
     slopes()
     for n in (2, 3, 4, 6):
