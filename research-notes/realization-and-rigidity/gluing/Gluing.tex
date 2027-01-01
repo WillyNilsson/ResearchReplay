@@ -1,0 +1,786 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Gluing spectral spaces along convex subsets of Euclidean flats},
+pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\sd}{\delta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\oi}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\lean}[2]{\oi{lean/OAI/LinearAlgebra/SpectralBooks/#1.lean}{#2}}
+\newcommand{\otex}[2]{\oi{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/#1.tex}{#2}}
+\newcommand{\xusec}[2]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex}{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diam}{diam}
+\title{\textbf{\color{ink}Gluing spectral spaces along convex subsets of Euclidean flats}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose that every metric obtained by gluing finite-dimensional
+Euclidean spaces in a tree along arbitrary closed convex sets carries
+spectral tensor prices over every field. This includes books with any
+number of pages glued along a finite segment. The argument uses
+OpenAI's spectral doubling and mean-width theorems. We use one large
+private list and one smaller list to attach a Euclidean chart inside
+a pre-existing spectral space. Independence of the two shared-label
+prices forces the direction to the old space at almost every exterior
+point. At a smooth boundary this determines the entire reflected
+distance. A displacement in one extra dimension handles intersecting
+gluing sets.
+
+For graph-to-graph tensor conversion we obtain an exact,
+field-independent criterion on any supply graph of treewidth at most
+two. Euclidean comparison triangles glued in a tree maximize all
+demand distances simultaneously at fixed triangle side lengths.
+The best single spectral certificate under edge price caps is given by
+a polynomial-size semidefinite program using blocks of order at most
+three. The full conversion criterion can require several spectral points.
+\end{abstract}
+
+\noindent\textit{Status.} These are proposed written proofs using recent
+external results. No priority claim, external peer review or end-to-end
+formal verification is implied. Section~\ref{inputs} specifies the inputs.
+
+\section{The geometric result}
+
+Fix a field $k$. A \emph{spectral point} on a finite set of at least two
+sites is a nonnegative-valued semiring homomorphism on tensors up to
+mutual restriction, preserving zero and one and monotone for local
+linear maps. Addition is direct sum and multiplication is tensor
+product, with the factors collected at each site. A binary wire on
+$i,j$ is $\sum_{u=0}^1 e_u\otimes e_u$ there, with scalar factors at
+the other sites. We ask for a single point $F$ and a common $c>0$
+such that the desired distances equal $c\log_2 F$ on the respective
+wires. This is Xu's question~\cite[Section 7.3(1c)]{xu} on a class of
+configurations with arbitrarily many sites. Coincident labels may be
+grouped. For the zero table one takes $c=0$.
+
+A \emph{spectral space} in the sense of~\cite{openai} carries compatible
+prices for all finite tensor placements. On each finite subset of
+positive diameter the prices of all nonzero tensors are $c\log_2 F$
+for one $c>0$ and one spectral point, with the distances as binary wire
+prices. These prices respect grouping and padding with trivial factors.
+Nonzero tensors at just one site have price zero. The price $\sd(S)$
+of one binary label shared among the sites of a nonempty finite $S$ is
+the price of the diagonal $\sum_{u=0}^1\bigotimes_{i\in S}e_u$.
+In particular $\sd(\{x,y\})=d(x,y)$.
+
+Take a tree whose vertices have finite-dimensional Euclidean spaces
+as pieces. For each edge identify a nonempty closed convex set in
+one piece with an isometric closed convex set in the other. Give the
+quotient the induced length metric. Along a path of pieces one can
+compute distances by taking the infimum of the length of a broken line
+meeting the gluing sets in order. Indeed excursions off the path can
+be shortened back to the same gluing set. Each piece stays isometric.
+For a finite tree the result is $\CAT$ by Reshetnyak's gluing
+theorem~\cite[II.11.1]{bh}. We call this construction a \emph{tree of
+Euclidean spaces}.
+
+\begin{thm}\label{main}
+Every tree of Euclidean spaces admits spectral prices over $k$.
+In particular every finite list in the space has one simultaneous
+spectral realization of its wire distances up to scale.
+\end{thm}
+
+For instance, take any number of copies of the plane glued along the
+same segment $K$. Two points $x,z$ in different copies have distance
+\begin{equation}\label{eq:segment}
+                \min_{p\in K} (|x-p|+|z-p|).
+\end{equation}
+The least path may pass through an endpoint even though the corresponding
+straight path using the whole line is shorter. Section~\ref{twotrees} gives the network consequences.
+
+\paragraph{Relation to previous arguments.}
+OpenAI's
+\lean{SpectralBookTheorem}{three-page construction}~\cite{openai}
+opens a facet of doubled Euclidean cubes. Its
+\lean{Book/BookOutward}{outward comparison} and
+\lean{Book/BookTangentMarginal}{tangent width calculation}
+are especially close to Section~\ref{direction}. We give that argument in
+a form which allows an arbitrary compact convex set and a point off the
+old flat. The finite attachment with asymmetric private lists is
+already ClareLab result R0025~\cite{clare}. R0026 there gives
+arbitrarily many pages on an affine spine under the Euclidean
+existence and curvature hypotheses. Also, \emph{Adding a Euclidean
+sheet to a spectral space}~\cite{sheets} gives the relative doubling
+and exterior slope argument for cubes. Its half-ball theorem controls
+distances to old points whose distances along the whole attaching
+hyperplane admit a Euclidean model. Here we pass to convex bodies,
+identify the reflected distance to old points using unit gradients
+at the gluing body, and iterate with separated gluing sets.
+The result for a segment prescribes distances even when the shortest
+route using its supporting line misses the segment. Grenfell's
+theorem~\cite{grenfell} glues two arbitrary spectral spaces at one
+point preserving the original prices on both. Our iteration concerns
+Euclidean pieces, with no prescription of prices on a newly attached
+piece beyond the wire distances. For related five-site results and
+two-anchor inequalities see~\cite{nilsson}.
+
+\section{Spectral inputs and conditional independence}\label{inputs}
+
+We use the following results from OpenAI's manuscript and Lean library
+at revision \texttt{0364b3e06d}~\cite{openai}. We list them separately
+because the doubling assertion does more than provide a metric
+inequality.
+
+\begin{enumerate}
+\item Every Euclidean space has spectral prices over $k$.
+Every spectral space embeds with all prices preserved in a complete
+geodesic spectral space, which is $\CAT$. The metric quotient of
+a finite list with a scaled spectral price retains the corresponding
+placement prices. Rescalings, completions and pointed metric ultralimits
+preserve spectral prices. See \otex{prices}{the price calculus and limits},
+\otex{curvature}{the curvature theorem} and \otex{intro}{the Euclidean
+existence theorem}. In particular the prices of any fixed tensor with
+leg dimensions $q_i$ at two lists of positions $x_i,y_i$ differ by at
+most $\sum_i d(x_i,y_i)\log_2 q_i$.
+\item The diagonal is monotone and intersecting submodular. Thus
+\begin{equation}\label{sub}
+ \sd(A\cup B)+\sd(A\cap B)\le \sd(A)+\sd(B)\qquad(A\cap B\ne\varnothing).
+\end{equation}
+On any isometric convex Euclidean chart its value is the normalized
+mean width. With $G$ a standard Gaussian vector in the chart's ambient
+Euclidean space, this is
+\begin{equation}\label{width}
+               W(S)=\sqrt{2\pi}\ \E\max_{s\in S}\ip{G}{s}.
+\end{equation}
+Indeed this normalization gives $W(\{u,v\})=|u-v|$.
+We use \lean{IntersectingSubmodularity}{intersecting submodularity},
+\lean{SpectralFlatLaw}{\texttt{flatDiagonalLaw\_chart}} and joint
+convexity from \otex{prices}{the placement proposition}.
+These assertions hold also in the above limits.
+\item We use the following specialization of
+\lean{BookPlacement}{\texttt{doubling\_of\_placements}},
+based on \lean{DoublingTheorem}{the spectral doubling theorem}.
+There is one central label, two nonempty private lists $B,C$, and
+a list of auxiliary labels $O$. In a spectral space start with any
+placement $\xi$ of all labels, with center $o$. In $\eta$ retain the
+center and $B$, and collapse $C$ and $O$ to $o$. In $\zeta$ retain
+the center and $C$, and collapse $B$ and $O$ to $o$. Suppose that
+at $\xi$ the diagonal on the center and both private lists has the
+same positive price as the diagonal on the center and $B$. For
+$\lambda\ge0$ there is a scaled spectral price on the full label set
+bounded above, on every nonzero tensor, by
+\[
+           \lambda H_\xi+H_\eta+H_\zeta ,
+\]
+where $H_\xi$ denotes the placed price. Equality holds on every
+tensor supported on the center and $B$, on every tensor supported
+on the center and $C$, and on the binary diagonal on the center and
+both private lists. The auxiliary labels have trivial factors in
+these equalities. There is no equality hypothesis on the wires
+from a $B$-label to a $C$-label.
+\end{enumerate}
+
+We often write $\sd(A,x,y)$ for $\sd(A\cup\{x,y\})$, with set
+arguments included by union. For an infinite
+nonempty set of bounded diagonal price we define $\sd$ as the supremum
+over its nonempty finite subsets. All instances below have finite price.
+For a compact set in a Euclidean chart this extension is~\eqref{width}
+with the maximum over the compact set, by a dense sequence and dominated
+convergence. Adding a finite number of other points preserves finiteness
+by~\eqref{sub} applied with a pair meeting the set. Intersecting
+submodularity extends by exhaustion, including finite subsets of the
+intersection in both exhaustions. In particular increments decrease
+as the conditioning set grows. If $a,b$ are occupied, adjoining a point
+$w$ of the geodesic $[a,b]$ costs nothing. For the pair this follows
+from~\eqref{sub} on $\{a,w\},\{w,b\}$ and distance additivity. The
+general assertion follows by decreasing increments.
+
+\begin{lem}[Attaching a chart]\label{attach}
+Let $X$ be a spectral space containing an isometric copy of a Euclidean
+space $E$ of positive finite dimension. Let $K\subset E$ be a compact
+convex body with interior point $o$. For $0<t<1$ put
+$D=o+t^{-1}(K-o)$. There is a complete geodesic spectral space $Y$
+containing a price-preserving copy of $X$ and an isometric copy
+$j:D\to Y$ agreeing with the old copy on $K$, such that for every
+$z\in X$ and every finite $U\subset D$,
+\begin{equation}\label{ind}
+ \sd(K,z,j(U))-\sd(K,z)=W(K\cup U)-W(K).
+\end{equation}
+\end{lem}
+\begin{proof}
+We detail the finite construction of~\cite[R0025]{clare}
+to track the prices and the common points. Translate $o$ to $0$ in $E$.
+Use finite sets $V\subset D$ containing
+$0$ and at least one other point, and $A\subset X$ finite with
+$V\cup tV\subset A$. For doubling use $A\setminus\{0\}$ for $B$,
+a second copy of $V\setminus\{0\}$ for $C$, and one auxiliary label
+per $v\in V$. At $\xi$ give the private labels their indicated positions
+and place the auxiliary label for $v$ at $v$. The joint diagonal at
+$\xi$ has price $\sd_X(A)$, since the $C$-positions repeat $B$-positions.
+This is positive. Take $\lambda=t/(1-t)$ and divide the selected
+prices by $\lambda+1$. The upper bound is now
+\[
+                tH_\xi+(1-t)H_\eta+(1-t)H_\zeta .
+\]
+Write $A_B,V_C$ for the two private sets with center included.
+Private equality preserves all prices on $A_B$ and on $V_C$ separately.
+Denote by $\sd'$ the chosen diagonal price. Joint equality gives
+\begin{equation}\label{finitejoint}
+ \sd'(A_B\cup V_C)=\sd_X(A)+(1-t) W(V).
+\end{equation}
+
+Take the metric quotient and its complete geodesic spectral enlargement.
+For the auxiliary label $a_v$ the upper bound on wires gives
+\[
+ d(0,a_v)\le t|v|,\qquad
+ d(a_v,v_B),\ d(a_v,v_C)\le(1-t)|v|.
+\]
+Both private copies of $v$ are at distance $|v|$ from the center.
+Thus $a_v$ is the point at fraction $t$ on both segments, by
+uniqueness. It coincides with the existing $(tv)_B$ since $tV\subset A$.
+We can include these common points $I=(tV)_B$ in the second private
+set without changing its price. We have
+$\sd'(I)=W(tV)=tW(V)$ using the \emph{old} chart and private equality.
+Consequently~\eqref{finitejoint} is
+\[
+ \sd'(A_B\cup V_C)+\sd'(I)=\sd'(A_B)+\sd'(V_C\cup I).
+\]
+For $S\subset A_B$, $T\subset V_C$ this implies
+\begin{equation}\label{finind}
+ \sd'(I,S)+\sd'(I,T)-\sd'(I)-\sd'(I,S,T)=0 .
+\end{equation}
+Indeed the left side is nonnegative by~\eqref{sub} and nondecreasing
+in each of $S,T$ by decreasing increments. Its value for the two full
+sets is zero.
+
+Take a pointed ultralimit at $0$ over the directed pairs $(A,V)$,
+using an ultrafilter containing every tail. A fixed existing site
+and a fixed site of the new chart are represented whenever present
+and by the basepoint otherwise. Their distances to $0$ are bounded.
+All fixed finite placements on the old side preserve their prices,
+while the new chart has its Euclidean distances. The copies of $K$
+agree by the auxiliary argument since $K=tD$. We may take the
+price-preserving geodesic enlargement again.
+
+For clarity, we pass~\eqref{finind} to the limit without assuming
+convergence of prices of sets of growing cardinality. Fix a finite
+nonempty $L\subset K$ and fixed $S=\{z\}$ and $T=U$ in their
+respective lists. Eventually $L\subset I$.
+Replacing $I$ by $L$ in the left hand side of~\eqref{finind} gives a
+quantity between zero and
+\[
+  2\big(\sd'(I)-\sd'(L)\big)\le 2\big(W(K)-W(L)\big).
+\]
+For the upper bound enlarge the first two sets from $L$ to $I$
+and use~\eqref{finind}, then bound the remaining increment by
+$\sd'(I)-\sd'(L)$. All four terms with $L$ fixed pass to the
+ultralimit. Taking the supremum limit along the directed finite
+subsets $L$ of $K$ gives~\eqref{ind} by the chart law.
+\end{proof}
+
+\section{How independence forces the direction to the old space}\label{direction}
+
+In Lemma~\ref{attach} fix $z\in X$ and write $f(y)=d(j(y),z)$.
+This is a convex $1$-Lipschitz function on $D$. We view $D$ in $E$
+and write $y$ for $j(y)$ when the placement is clear.
+
+\begin{lem}\label{directionlemma}
+Suppose $y\in\operatorname{int}D\setminus K$ is a differentiability
+point of $f$ with $r=f(y)>0$. Then its gradient $g$ satisfies
+\[
+           |g|=1,\qquad -g\in\cone(K-y).
+\]
+Here the cone is $\{a(k-y):a\ge0,\ k\in K\}$.
+\end{lem}
+\begin{proof}
+We first record the Euclidean calculation in the tangent space.
+Let $\gamma$ be the constant-speed segment from $y$ to $z$ on
+$[0,1]$. Fix $M>0$ and take $h\downarrow0$. In the pointed ultralimit
+at $y$ with distances and prices divided by $h$, $y+h v$ represents
+a point of a whole Euclidean flat indexed by $v\in E$. The point
+$\gamma(Mh)$ represents an apex $P$. It has squared distance
+\begin{equation}\label{apex}
+                 |v|^2+2Mr\ip{g}{v}+M^2r^2
+\end{equation}
+to $v$. Indeed $\CAT$ comparison on $[y,z]$ gives
+\[
+ d(y+h v,\gamma(Mh))^2
+ \le (1-Mh)h^2|v|^2+Mh\, f(y+h v)^2-Mh(1-Mh)r^2.
+\]
+Use differentiability and divide by $h^2$. The upper bounds for $v$
+and $-v$ sum to $2|v|^2+2M^2r^2$ in the limit, exactly the lower
+bound from the midpoint inequality on the segment with endpoints
+$y\pm h v$. This proves~\eqref{apex}.
+
+Put $\widehat v=(v,0)\in E\oplus\R$ and
+\[
+                    p=(-g,\sqrt{1-|g|^2}).
+\]
+The tangent flat and $P$ span a Euclidean convex chart with model
+$\widehat E$ and $Mrp$. Here is a justification beyond just matching
+the distances to the flat. For a point $Q$ at fraction $s$ on
+$[P,u]$, the function $v\mapsto d(Q,v)^2-|v|^2$ is convex on the
+entire flat by $\CAT$ comparison. Comparison on $[P,u]$ bounds it
+above by the affine function
+$|\widetilde Q-\widehat v|^2-|v|^2$, with
+$\widetilde Q=(1-s)Mrp+s\widehat u$. The two functions agree at
+$u$. A convex function bounded above on the entire space is constant,
+so the difference vanishes. For two such points $Q,R$, comparison
+on the segment defining $R$ now gives
+$d(Q,R)\le|\widetilde Q-\widetilde R|$. For the reverse inequality
+use the differences of their distances to points in the flat.
+The Euclidean line through the two models meets the flat outside the
+open segment if their heights differ. If they have equal heights,
+send a point of the flat to infinity in the horizontal direction
+of their difference. These tests give the matching lower bound.
+This proves the chart assertion, including the case of zero height.
+
+For a finite nonempty $C\subset K$ let $A_h$ consist of $y$, the
+points $y+Mh(k-y)$ for $k\in C$, and $\gamma(Mh)$. Each lies between
+occupied points of $K\cup\{y,z\}$. By~\eqref{ind}, zero price of
+inserting points on occupied segments, and decreasing increments,
+\begin{align}
+ &W(K\cup\{y,y+h v\})-W(K\cup\{y\}) \notag\\
+ &\quad=\sd(K,z,y,y+h v)-\sd(K,z,y)
+ \ \le\ \sd(A_h,y+h v)-\sd(A_h).\label{marg}
+\end{align}
+Keep $C,M$ fixed while dividing by $h$ and taking the ultralimit.
+On the left, the Gaussian width formula and dominated convergence give
+\[
+ \sqrt{2\pi}\ \E\left[(\ip{G}{v})_+\,\mathbf 1_{\mathcal N}\right],
+ \qquad
+ \mathcal N=\{\,\ip{G}{k-y}\le0\text{ for all }k\in K\,\}.
+\]
+Indeed the vertex $y$ is retained and the added point can only improve
+the support function where $y$ was already a maximizer in the limit.
+The quotient is bounded by $|\ip{G}{v}|$ inside the expectation.
+
+By the Euclidean chart just proved, the right side is the width
+increment at $\widehat v$ over
+\[
+    \{0,Mrp\}\ \cup\ \{M\widehat{k-y}:k\in C\}.
+\]
+Let $N=(G,G_0)$ be a standard Gaussian in $E\oplus\R$.
+First let $M\to\infty$, then exhaust a countable dense subset of $K$
+by finite $C$. Dominated convergence with the same bound gives
+\[
+ \E\left[(\ip{G}{v})_+\,\mathbf 1_{\mathcal N}\right]
+ \ \le\
+ \E\left[(\ip{G}{v})_+\,\mathbf 1_{\mathcal N}
+                     \mathbf 1_{\{\ip{N}{p}\le0\}}\right].
+\]
+This holds for every $v\in E$. The convex cone generated by
+$\{\widehat{k-y}:k\in K\}$ is closed because $K$ is compact convex
+and $y\notin K$. If $p$ were outside it, a separating vector would
+have positive pairing with $p$ and nonpositive pairings with the
+generators. Perturb it slightly in the horizontal direction
+$y-\operatorname{proj}_K y$ to make all the latter inequalities
+strict. The horizontal component $v$ of this vector is nonzero.
+A neighborhood of the vector would contribute positively to the
+left side and zero to the right, impossible since the Gaussian has
+full support. Thus $p$ lies in the horizontal cone, proving the lemma.
+\end{proof}
+
+\section{Reflection at a smooth boundary}\label{reflection}
+
+\begin{prop}\label{glueprop}
+Suppose $K$ in Lemma~\ref{attach} has $C^1$ boundary. Fix $z\in X$
+outside $K$ such that $b(u)=d_X(u,z)$ on the old flat $E$ is
+differentiable with $|\nabla b|=1$ throughout $K$. Then for all
+$x\in D$,
+\begin{equation}\label{eqglue}
+            d(j(x),z)=\min_{p\in K}\big(|x-p|+b(p)\big).
+\end{equation}
+The same formula holds for $z\in K$ without a differentiability assumption.
+\end{prop}
+\begin{proof}
+The upper bound follows from the common copy of $K$. Equality is
+immediate if $x$ or $z$ lies in $K$. Otherwise let $p$ minimize the
+right side and set
+\[
+              e=\frac{x-p}{|x-p|},\qquad g=\nabla b(p).
+\]
+We have $f=b$ on $K$. In particular $g\in\partial f(p)$, the convex
+subdifferential of $f$ at $p$. For an interior point this is immediate.
+At a boundary point take interior points converging to $p$. Their
+gradients of $b$ are bounded, and every cluster point belongs to
+$\partial b(p)=\{g\}$ by the subgradient inequalities. Passing those
+for $f$ to the limit proves the assertion. All of $K$ lies in
+$\operatorname{int}D$.
+
+First-order optimality yields
+$\ip{e-g}{k-p}\le0$ for all $k\in K$. If $e=g$, the supporting
+inequality of $f$ at $p$ gives $f(x)\ge f(p)+|x-p|$ as desired.
+Otherwise $p\in\partial K$ and $e-g=\alpha n$ for the unit outward
+normal $n$ and some $\alpha>0$. Both vectors have length one, so
+$e$ has the tangential component of $g$ and strictly positive normal
+component.
+
+Choose differentiability points $y_\ell$ of $f$ in the exterior with
+$y_\ell=p+\epsilon_\ell n+o(\epsilon_\ell)$,
+$\epsilon_\ell\downarrow0$. They exist by Rademacher's theorem,
+and $f(y_\ell)>0$ for large $\ell$ since $b(p)>0$. By
+Lemma~\ref{directionlemma}, the gradients have length one and
+nonnegative normal component since
+$\ip{y_\ell-k}{n}>0$ for all $k\in K$. A subsequential limit $w$
+therefore has length one, $\ip{w}{n}\ge0$, and $w\in\partial f(p)$.
+Restrict the subgradient inequality to the $C^1$ boundary, where
+$f=b$. Differentiating along boundary curves in both directions
+gives the tangential component of $w$ equal to that of $g$. Thus
+$w=e$, and the supporting inequality again proves the result.
+\end{proof}
+
+\section{Arbitrary gluing sets and trees}\label{iteration}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose the tree is finite, all pieces are copies of
+$\R^d$ with $d\ge1$, the gluing sets are compact convex bodies
+with $C^1$ boundaries, and the gluing sets incident to any one
+piece are pairwise disjoint in that piece. Work outwards from a root.
+The first piece is spectral by Euclidean existence. Suppose that
+the union $X$ of pieces attached so far carries spectral prices.
+Attach the next piece along $K$ in one host flat $E$. Use identical
+coordinates on $K$ in the two flats.
+
+We check Proposition~\ref{glueprop} for every old point $z$ outside
+$K$. For $z$ in the host flat this follows from the Euclidean formula.
+For $z$ outside that flat let $L$ be the first old gluing set encountered
+on the path of pieces from the host to a piece containing $z$.
+For $u\in E$,
+\[
+           b(u)=\min_{q\in L} \big(|u-q|+d_X(q,z)\big).
+\]
+The second term is convex in $q$ by the $\CAT$ property of the
+already glued metric. At $u\notin L$ all minimizing $q$ give the
+same unit vector $(u-q)/|u-q|$. Otherwise their midpoint strictly
+improves the sum by the Euclidean triangle inequality. Taking a
+minimizer at $u$ gives a first-order upper bound for $b(u+h)$.
+Taking minimizers at $u+h$ gives the corresponding lower bound.
+The expansion of $|u+h-q|$ is uniform for $q\in L$, and every
+cluster point of the latter minimizers minimizes at $u$ by compactness.
+Thus $b$ is differentiable at $u$ with this unit gradient.
+Disjointness gives the assertion everywhere on $K$.
+
+Lemma~\ref{attach} and Proposition~\ref{glueprop} realize the
+old space and each enlarged chart $D$ with exactly their glued
+distances. The old prices are preserved. Let $t$ tend to zero.
+Every fixed point of the new Euclidean space belongs to $D$
+eventually, and its distance to the chosen center is fixed.
+A pointed ultralimit thus realizes the full new piece together with
+$X$. Restrict the prices to this union. This completes the induction
+for separated smooth gluing bodies.
+
+For a finite tree with arbitrary pieces and gluing sets, first place
+all pieces in copies of the same $\R^d$ so the identifications on
+gluing sets use identical coordinates. This is possible in order
+from the root since a Euclidean isometry between subsets extends to
+an affine isometry between their affine spans. Enlarge each piece to
+the whole coordinate space with precisely the given gluing sets.
+The path formula for distances shows that this preserves all original
+distances. Unbounded gluing sets can be truncated by closed balls
+of growing radius, chosen large enough to keep all sets nonempty.
+For any two fixed representatives their distances decrease to the
+original infimum since each candidate finite broken line eventually
+fits the truncations.
+
+For compact gluing sets $K_e$, add one coordinate to every piece,
+leaving original sites at height zero. Number the edges by distinct
+positive integers $m_e$. Replace $K_e$ at both ends by the closed
+$\epsilon^2$-neighborhood in $\R^{d+1}$ of
+$K_e\times\{\epsilon m_e\}$. These convex bodies are disjoint at
+each piece for $0<\epsilon<1/2$. Their boundaries are $C^1$ since
+squared distance to a nonempty closed convex set is continuously
+differentiable with gradient twice the displacement from its nearest
+point, nonzero at this level. Their Hausdorff distances from
+$K_e\times\{0\}$ are bounded by $\epsilon m_e+\epsilon^2$.
+The distance along any fixed path of pieces changes by at most
+twice the sum of those errors along the path. To see this, replace
+each crossing point of a candidate broken line by a point in the
+other gluing set within the Hausdorff error. The same replacement
+works in both directions. Original zero-height crossing points give
+exactly the old metric before perturbation.
+
+Take pointed ultralimits first of the perturbations and then of
+the truncations. The path estimates identify all desired distances,
+also when two original representatives coincide in the quotient.
+For an infinite tree, take a pointed ultralimit over the finite
+subtrees containing a fixed base piece. Every pair of fixed
+representatives and the path between them occur eventually.
+In all of these passages the restriction of the limiting prices
+to the indicated isometric image proves the assertion.
+\end{proof}
+
+\section{Network conversion on graphs of treewidth two}\label{twotrees}
+
+Let $G=(V,\mathcal E)$ be a connected supply graph with $n\ge2$.
+A supply allocation $y\ge0$ assigns a rate to each edge.
+The demand $b_{uv}\ge0$ is on every unordered pair of distinct
+vertices, with zero allowed. For demands $\log_2 k_{uv}$ with
+$k_{uv}$ positive integers, the target is the product of wires of
+dimension $k_{uv}$ at those pairs. Feasibility means that for every
+$\epsilon>0$ some positive tensor power $N$ of the target is obtained
+by one linear map per site from supply wires of dimensions at most
+$2^{N(y_e+\epsilon)}$ on the available edges. We use Xu's
+\xusec{02-framework}{rate theorem and finite certificates}~\cite{xu}.
+Feasibility is equivalent to
+\begin{equation}\label{rate}
+               \sum_{e\in\mathcal E} y_e d_e
+           \ \ge\ \sum_{u<v} b_{uv} d_{uv}
+                \qquad\text{for every spectral wire table }d .
+\end{equation}
+The latter defines spectral feasibility also for real $b\ge0$.
+For disconnected supplies every demand crossing a component must
+vanish by a cut test. One can then work on each nontrivial component
+independently, taking common multiples of the block lengths.
+
+A $2$-tree starts with an edge and repeatedly attaches a new vertex
+to both endpoints of an existing edge. Assume $G$ is a subgraph of
+such an $H$ on the same vertices, equivalently $G$ has treewidth
+at most two. Fix one construction and make a tree of bags.
+The root is the initial edge. Each new triangle is joined to a preceding
+bag containing its attachment edge. Bags containing any one vertex
+form a connected subtree.
+
+Let $\mathcal L_H$ consist of nonnegative assignments $\ell$ on the
+edges of $H$ satisfying the three triangle inequalities in each
+triangle. Make a Euclidean triangle with these lengths for each
+triangle bag, including degenerate triangles. Glue it along its
+attachment edge to the preceding bag. A segment of length zero is
+a point. Use the actual root edge as the initial piece. Denote the
+distance table on the vertex labels by $m_\ell$. Equivalently one
+can take full Euclidean planes as pieces and glue the same segments,
+since all the chords between required points stay in the triangles.
+Labels present in several bags define the same point in the quotient.
+We have $(m_\ell)_{uv}=\ell_{uv}$ on every edge of $H$.
+
+\begin{thm}\label{ratethm}
+At fixed lengths $\ell\in\mathcal L_H$, the table $m_\ell$ is a
+single scaled spectral table over every field. It dominates, entry by
+entry, every $\CAT$ table realizing the same lengths on $H$.
+Thus the exact feasibility test is
+\begin{equation}\label{criterion}
+ \boxed{\quad\sum_{e\in\mathcal E}y_e\ell_e\ \ge\
+                 \sum_{u<v} b_{uv}(m_\ell)_{uv}
+                        \quad\text{for all }\ell\in\mathcal L_H.\quad}
+\end{equation}
+This set of allocations and demands is semialgebraic.
+\end{thm}
+\begin{proof}
+The spectral assertion follows from Theorem~\ref{main}. Given any
+$\CAT$ realization of the edge lengths of $H$, map the sides of each
+comparison triangle onto the corresponding geodesics with the same
+parameters. For any two points on the sides the distance in the
+$\CAT$ space is at most the length of the Euclidean chord. This holds
+also for degenerate triangles by uniqueness of the geodesics.
+The side maps agree along each gluing edge. Apply the triangle
+inequality to the images of the successive crossing points of any
+candidate broken line between vertex labels. The infimum gives the
+claimed domination. Every spectral wire table has a $\CAT$ realization
+by Section~\ref{inputs}, so nonnegativity of the demands proves
+equivalence between~\eqref{rate} and~\eqref{criterion}.
+
+For each pair choose bags containing its endpoints and follow the
+unique path between those bags. Parametrize each crossed edge by
+$\theta_j\in[0,1]$. The distance is the minimum over these parameters
+of the sum of the chord lengths in the successive bags. Their squares
+are polynomials in the $\theta_j$ and the squared lengths. For
+example, for barycentric difference coefficients $c_i$ with sum
+zero the squared chord is $-\sum_{i<j}c_i c_j\ell_{ij}^2$.
+Compactness gives a minimum even at degenerate lengths. The formula
+also proves continuity in $\ell$, and real quantifier elimination
+gives semialgebraicity.
+\end{proof}
+
+\paragraph{The two-hub case.}
+Take supply $K_{2,n}$ with hubs $a,b$ and tips $i$. Use $ab$ as
+the initial edge of $H$. For each tip choose a comparison triangle
+with sides $a_i,b_i,D$ where $D$ is the hub distance, common to
+all triangles. Write
+\[
+ c_i(s)=\sqrt{(1-s)a_i^2+s b_i^2-s(1-s)D^2}.
+\]
+For hub demand $\alpha$, arbitrary nonnegative tip demands
+$\mu_{ij}$ and rates $A_i,B_i$ on the two spokes,
+\eqref{criterion} reads
+\begin{equation}\label{twohub}
+ \sum_i (A_i a_i+B_i b_i)\ \ge\ \alpha D+
+     \sum_{i<j}\mu_{ij}\min_{0\le s\le1}\big(c_i(s)+c_j(s)\big)
+\end{equation}
+for every such list of triangles. This includes $D=0$.
+Demand on a supply edge can be moved algebraically to the left,
+subtracting it from the rate in the inequality, even if the resulting
+coefficient is negative. The tip
+demand graph can be arbitrary, and the two rates at a tip need
+not agree. Each pair can choose a different minimizing $s$.
+Equation~\eqref{eq:segment} simultaneously realizes them all.
+
+\section{Certificate support and a small-block program}\label{program}
+
+Let $p_e\ge0$ be edge price caps. In a dual certificate we may use
+scaled spectral tables $d^{(j)}$ with
+$\sum_j d^{(j)}_e\le p_e$ on every supply edge. The objective is
+$\sum_j\sum_{u<v} b_{uv}d^{(j)}_{uv}$. For integer demands the optimum
+equals the infimum allocation cost $\sum_e p_e y_e$ and admits a
+certificate with at most $|\mathcal E|$ spectral points
+by~\cite{xu}. This holds for rational demands by homogeneity, and
+extends to real nonnegative demands as shown below.
+Denote by $C_s$ the best certificate value using at most $s$ points,
+allowing zero tables and setting $C_0=0$.
+
+\begin{cor}\label{support}
+For $G$ of treewidth at most two,
+\[
+ C_s=\max\left\{\sum_{j=1}^s\sum_{u<v} b_{uv}
+         (m_{\ell^{(j)}})_{uv}:\ 
+         \ell^{(j)}\in\mathcal L_H,\ 
+         \sum_{j=1}^s \ell^{(j)}_e\le p_e\ (e\in\mathcal E)\right\}.
+\]
+The minimum support is the first $s$ with $C_s=C_{|\mathcal E|}$,
+independently of the field. For fixed graph and $s$ this equality
+is semialgebraic in $(p,b)$.
+\end{cor}
+\begin{proof}
+Replace each table by the dominating table of
+Theorem~\ref{ratethm}, retaining exactly its supply lengths. In the
+reverse direction every displayed summand is realizable. Since $G$
+is connected, the caps on $G$ bound every length by summing along a
+path. This gives compactness. Apply the continuous semialgebraic
+formula used in Theorem~\ref{ratethm}.
+
+For arbitrary real $b\ge0$, at fixed $p$ the displayed maximum for
+$s=|\mathcal E|$ is continuous in $b$ by the same compactness.
+It is at most the infimum allocation cost by applying~\eqref{rate}
+and summing. The infimum is monotone in $b$. Approximate $b$
+coordinatewise from above by rational demands, for which equality
+was just noted. This gives the reverse inequality. The same weak
+duality bound applies to every finite support.
+\end{proof}
+
+\begin{thm}\label{sdp}
+The value $C_1$ has a semidefinite program with $O(n^3)$ variables
+and constraints, using positive semidefinite blocks of order at most
+three. For rational $p,b$ its data are rational.
+\end{thm}
+\begin{proof}
+Use one variable $q_e=\ell_e^2$ per edge of $H$. Impose
+$0\le q_e$ and $q_e\le p_e^2$ on the supply edges, with $q_e\ge0$
+on the remaining edges. In each bag $B$ number one vertex $0$ locally
+and form the matrix indexed by the others
+\[
+         (Q_B)_{ij}=\tfrac12(q_{0i}+q_{0j}-q_{ij}),\qquad q_{ii}=0 .
+\]
+Require $Q_B\succeq0$. These are exactly the Euclidean side-length
+conditions for the bag, hence exactly the constraints defining
+$\mathcal L_H$ after taking square roots.
+
+For a demanded pair take the path of bags $B_0,\dots,B_m$ and the
+parameters $\theta\in[0,1]^m$ used above. In $B_i$ let $c_i(\theta)$
+be the affine vector of barycentric differences of the entering and
+exiting points, omitting the coefficient at the local vertex $0$.
+The endpoints of the whole path use fixed barycentric vectors.
+For any positive semidefinite $Q$ the support function identity
+\begin{equation}\label{dual}
+ \sqrt{c^\top Q c}=\max_{w\in W_Q}c^\top w,\qquad
+ W_Q=\left\{w:\begin{pmatrix}Q&w\\w^\top&1\end{pmatrix}\succeq0\right\}
+\end{equation}
+holds also for singular $Q$. The Schur complement gives
+$Q-ww^\top\succeq0$. For a positive left side use
+$w=Qc/\sqrt{c^\top Qc}$, and for a zero left side use $w=0$.
+
+For fixed $q$ the distance is therefore
+\[
+ \min_{\theta\in[0,1]^m}\ \max_{w_i\in W_{Q_{B_i}}}
+                    \sum_{i=0}^m c_i(\theta)^\top w_i
+ =\max_{w_i\in W_{Q_{B_i}}}\ \min_{\theta\in[0,1]^m}
+                    \sum_{i=0}^m c_i(\theta)^\top w_i .
+\]
+The feasible sets are compact convex and the expression is affine
+in each group of variables, so the bilinear minimax theorem applies.
+Write the sum as $L_0(w)+\sum_{j=1}^m \theta_j L_j(w)$ with linear
+$L_j$. The minimum is $L_0(w)+\sum_j\min(0,L_j(w))$.
+Introduce a separate $w_i$ and constraint~\eqref{dual} for each
+visited bag and separate scalars $a_j\le0$, $a_j\le L_j(w)$
+for each crossing. Use $L_0(w)+\sum_j a_j$ as this pair's
+contribution before multiplying by its nonnegative demand.
+Maximizing the sum of these contributions over all the variables,
+including $q$, gives the required program. The matrices in~\eqref{dual}
+have order at most three. There are $O(n^2)$ pairs and at most
+$O(n)$ bags and crossings on each path.
+\end{proof}
+
+This program concerns one point. Even on a cycle of four unit-price
+supply edges with the two diagonals demanded once, the $\CAT$
+quadrilateral inequality bounds the single-point sum by $2\sqrt2$,
+attained by a square. Two cuts attain $4$ by labeling the cyclic
+vertices $00,01,11,10$ and taking the two bits. This is Xu's
+four-cycle example~\cite{xu}. The support formula requires a separate
+optimization with ordinary edge lengths for $s>1$.
+
+\section{Scope and sources}
+
+The geometric result concerns a tree of Euclidean pieces.
+The converse to the spectral curvature theorem fails in general.
+See~\cite{nonStrassen} for a finite $\CAT$ counterexample and
+Li~\cite{li} for a logarithmic distortion obstruction even for
+positive sums of spectral tables. A finite union of Euclidean pieces
+in a $\CAT$ space need not have the gluing pattern in
+Theorem~\ref{main}. The network criterion uses nonnegative demands away from
+the supply graph and concerns exact asymptotic restriction.
+Semialgebraicity gives a decision procedure for algebraic inputs.
+No polynomial bit-complexity bound for exact decision or for the
+full rate region is asserted. In particular logarithms of wire
+dimensions need not be algebraic numbers.
+
+\begin{thebibliography}{9}
+\bibitem{bh}
+M. Bridson and A. Haefliger,
+\href{https://doi.org/10.1007/978-3-662-12494-9}{\emph{Metric Spaces
+of Non-Positive Curvature}}, Springer, 1999, II.11.
+\bibitem{openai}
+OpenAI, \oi{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+24 November 2026, and the
+\oi{lean/OAI/LinearAlgebra/SpectralBooks}{\emph{SpectralBooks}
+Lean library}. The precise files used are linked in
+Section~\ref{inputs}.
+\bibitem{xu}
+Yaqi Xu,
+\href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond Cut
+Bounds for Tensor Conversion on Networks}}, version 3, 2026.
+See the \xusec{02-framework}{rate and duality results} and
+\xusec{07-open-problems}{open questions}.
+\bibitem{grenfell}
+Mack Grenfell,
+\href{https://github.com/macklpgr/shared-label-prices/blob/17e99620a7ebd7129174dffd065ee2f1da740adf/paper/gluing.tex}{\emph{Shared-label prices in the asymptotic spectrum of tensors}},
+Sections 9--11, December 2026.
+\bibitem{clare}
+ClareLab,
+\href{https://github.com/clareLab/math/blob/1396342ca3ac68fd14b48bd8289a7733d0120c5bbbfe5033bebf91ed84e5d161/README.md\#L1655-L1656}{results R0025 and R0026},
+with the \href{https://github.com/clareLab/math/blob/1396342ca3ac68fd14b48bd8289a7733d0120c5bbbfe5033bebf91ed84e5d161/batches/B0008/B0008/Attachment/Main.lean}{finite attachment in Lean}.
+\bibitem{sheets}
+\href{https://github.com/roymend/math/blob/077bab862f0700f3ce12a69fe5b1c58ffcfa7a3b/tensor-geometry/papers/Sheets.tex}{\emph{Adding a Euclidean sheet to a spectral space}},
+December 2026, Sections 1, 3 and 4, repository \texttt{roymend/math}.
+\bibitem{nonStrassen}
+\href{https://hexagonmath.org/pdf/2612.01475v1}{\emph{A CAT(0) space
+with a non-Strassen finite subset}}, Hexagon 2612.01475v1, Theorem 1.
+\bibitem{li}
+Yifeng Li,
+\href{https://hexagonmath.org/pdf/2612.10947v1}{\emph{Local linear
+certificates, characteristic separation and the Strassen distortion of
+CAT(0) spaces}}, Hexagon 2612.10947v1.
+\bibitem{nilsson}
+Willy Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/applications/book-cone}{\emph{The cone of five-point $\CAT$ distances and tensor conversion over arbitrary fields}},
+and \href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/applications/single}{\emph{Every five-point $\CAT$ metric is a spectral wire metric}},
+research drafts, 29 December 2026.
+\end{thebibliography}
+\end{document}

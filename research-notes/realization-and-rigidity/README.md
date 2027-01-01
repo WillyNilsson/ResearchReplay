@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Finite spines, treewidth two and a six-site separation](gluing/)
+
+The gluing draft gives a spectral test on every supply graph of treewidth at most two. The companion construction shows why testing products of trees can miss an obstruction on just six sites. The latter geometric separation is elementary.
+
+[Gluing PDF](gluing/Gluing.pdf) · [Six-site PDF](gluing/Trees.pdf) · [Sources and checks](gluing/README.md)
+
 ### [Four sheets and a sharp dimension bound for Hodge realizations](dimensions/)
 
 In every dimension at least two, a dominant rational map from a product to the proposed variety must factor through one projection. The construction also has covering gonality four. An exact degree formula measures how many factors of the critical dimension are needed to realize a specified Hodge structure.
