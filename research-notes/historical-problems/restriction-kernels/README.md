@@ -4,6 +4,18 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Least discriminants
+
+**[Least discriminants for Tate–Shafarevich classes in cyclic extensions and towers of quadratic fields](discriminants.pdf)** · [TeX](discriminants.tex) · [finite checks](check_discriminants.py). How small can the discriminant of a field be if we want many independent failures? For a fixed elliptic curve over a number field the draft gives the following proposed leading coefficients of the logarithm of the least relative discriminant norm, expressed in units of r log r.
+
+| Family | What must have rank at least r | Coefficient |
+| --- | --- | --- |
+| Any fixed nontrivial Galois 2-group | Full order-two subgroup upstairs | 1/2 |
+| Cyclic of degree N | Fixed classes of order d, a divisor of N greater than one | N(1−1/d)/2 |
+| Cyclic of degree N | Fixed classes of order N with nondegenerate pairing | (N−1)/2 |
+
+For example, in cyclic quartic extensions the three tests of full two-rank, fixed two-rank and fixed four-rank cost 1/2, 1 and 3/2 respectively. The known quadratic result over the rationals is due to [Graham](https://hexagonmath.org/pdf/2612.00035v1). The sharp estimates use a bounded number of extra primes, a short character sum and a central twist. The draft includes higher-dimensional results with a restriction at small primes.
+
 ## Cyclic growth
 
 **[Direct summands of Tate–Shafarevich groups in cyclic extensions](growth.pdf)** · [TeX](growth.tex) · [finite checks](check_growth.py). Theorem 8 proposes that for any fixed positive-dimensional abelian variety over any number field, every nonzero finite abelian group of exponent n occurs as a direct summand after a cyclic extension of degree n. This includes mixed orders. It makes no claim that n is minimal without the specified construction. A triangular part of the Cassels–Tate pairing then gives direct factors of prescribed order. The proof follows the classes through every layer, even in a compositum with a fixed Galois extension. For elliptic curves with trivial initial p-Selmer group and the specified residual condition, Theorems 2 and 9 give exact formulas for the whole p-primary part, including a family of actions with mixed exponents. Theorem 10 rules out new rational points and attains a sharp ramification count in the single-order case with at least two ramified primes. A version works in all dimensions once there are sufficiently many primes. The field varies, the abelian variety stays fixed. The proposed advance is the splitting and simultaneous control. Growth in cyclic extensions was already known.
@@ -22,14 +34,16 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_discriminants.py > actual_discriminants.txt && diff -u checks_discriminants.txt actual_discriminants.txt
 python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actual_growth.txt
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic discriminants.tex
 tectonic growth.tex
 tectonic fixed.tex
 tectonic example.tex
 tectonic towers.tex
 ```
 
-The growth checks test the triangular minor, local alternating blocks, mixed fields in four direct products, cyclic orbit matrices and layer multiplicities. They include a negative test for the order of multiplication in a coset sum. The other Python checks enumerate small subgroup configurations and increasing functions. The GP calculation supplies the numerical inputs to the example, including the two-descent and pairing ranks. Compare its entire transcript and reject any error. The mathematical deductions are in the papers. Finite tests cannot establish the existence theorems. A different GP version may return equivalent quartics with other equations.
+The discriminant checks cover the local costs, alternating shifts, orbit sums, finite Fourier identities and a lower sieve inequality. They include failures for a four-dimensional block and for a group of the wrong characteristic. The growth checks test the triangular minor, local alternating blocks, mixed fields in four direct products, cyclic orbit matrices and layer multiplicities. They include a negative test for the order of multiplication in a coset sum. The other Python checks enumerate small subgroup configurations and increasing functions. The GP calculation supplies the numerical inputs to the example, including the two-descent and pairing ranks. Compare its entire transcript and reject any error. The mathematical deductions are in the papers. Finite tests cannot establish the existence theorems. A different GP version may return equivalent quartics with other equations.

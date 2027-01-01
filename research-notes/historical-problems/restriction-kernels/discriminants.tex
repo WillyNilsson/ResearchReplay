@@ -1,0 +1,882 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\VV}{\mathfrak V}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\fP}{\mathfrak p}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\ct}[2]{\langle #1,#2\rangle}
+\newcommand{\zer}{\mathbf 1}
+\newcommand{\invF}{\mathrm{fix}}
+\title{\bfseries Least discriminants for Tate--Shafarevich classes in cyclic extensions and towers of quadratic fields}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E/k$ be an elliptic curve over a number field and let $n\ge2$.
+Among cyclic extensions of degree $n$ in which the Galois-fixed
+part of the Tate--Shafarevich group contains $(\Z/n)^r$, the
+logarithm of the least relative discriminant norm is asymptotic
+to $\frac{n-1}{2}r\log r$. The same law holds for fixed direct
+summands with perfect Cassels--Tate pairing. The constant for
+the conductor is $1/2$. For prime-power degree the upper bound
+can be attained with bounded residual Selmer dimension and bounded
+Mordell--Weil rank. We treat higher-dimensional abelian varieties
+when every prime dividing $n$ exceeds twice the dimension.
+For every fixed nontrivial finite $2$-group the least log
+discriminant norm of its Galois realizations giving two-rank at
+least $r$ for $E$ is asymptotic to $\tfrac12 r\log r$, without
+an invariance condition. We also obtain the sharp law for fixed
+classes of any prescribed order dividing the cyclic degree.
+The construction combines local control of the Cassels--Tate
+pairing with short character sums and a sieve.
+\end{abstract}
+
+\section{The two minima}
+
+Fix a number field $k$ and an abelian variety $A/k$ of dimension $g>0$.
+For a cyclic extension $L/k$ of degree $n$ with group $C$ consider
+two conditions.
+\begin{enumerate}
+\item[(i)] $\Sh(A/L)^C$ contains a subgroup isomorphic to $(\Z/n)^r$.
+\item[(ii)] $\Sh(A/L)$ and $\Sh(A^\vee/L)$ contain pointwise fixed
+direct summands, each free over $\Z/n$ of rank at least $r$, paired
+perfectly by Cassels--Tate. For an elliptic curve take a single
+nondegenerate summand.
+\end{enumerate}
+The ranks in (ii) may be larger than $r$ to allow the necessary
+parity. We mean the actual Tate--Shafarevich groups. Perfectness
+also gives the same direct factors in their quotients by maximal
+divisible subgroups. Let $D_i(r)$ and $D_{ii}(r)$ be the two
+minima of $\Nm_{k/\Q}\Disc(L/k)$, and $F_i(r),F_{ii}(r)$ the
+corresponding minima of $\Nm_{k/\Q}\cond(L/k)$. Use the finite
+conductor of a faithful character. The fields minimizing the
+different quantities can be different.
+
+\begin{thm}\label{disc}
+Suppose $g=1$, or every prime divisor of $n$ is greater than
+$2g$. For either condition, as $r\to\infty$ with $A,k,n$ fixed,
+\[
+               \log D(r)\sim\frac{n-1}{2g}\,r\log r,\qquad
+               \log F(r)\sim\frac{1}{2g}\,r\log r .
+\]
+One may require splitting at any fixed finite set $S$, including
+the infinite places, and disjointness from a fixed finite extension.
+The same upper construction gives both bounds at once.
+
+If $n=p^a$, the upper bounds still hold with the additional
+requirement that after splitting off the exhibited $p$-torsion lifts
+the remaining $\Sel_p(A/L)$ dimension be at most a constant
+depending only on $A,k,n,S$. In particular the ranks over $L$
+are bounded. For elliptic curves and $n=2$ the same asymptotics
+hold if (i) is replaced by $\dim_{\F_2}\Sh(E/L)[2]\ge r$, with
+no invariance condition.
+\end{thm}
+
+For elliptic curves over $\Q$ in degree two the least discriminant
+laws, including the fixed nondegenerate variant, are due to
+Graham \cite{Graham}. His method uses the first suitable split
+primes, local Selmer choices and a short integer realizing Legendre
+signs. The question of small conductors was raised by
+Beneish, Kundu and Ray \cite{BKR}. Ouyang and Xie \cite{OX}
+proved qualitative growth results in cyclic extensions, including
+bounded point ranks for prime powers. Our aim is to treat arbitrary
+cyclic degrees and ground fields, retaining the sharp leading cost
+when the upper construction is required to have a bounded
+complement for prime powers. Theorem~\ref{twogroup} below treats the full two-rank
+for every $2$-group, with noncommutative groups allowed.
+Theorem~\ref{divisor} gives a separate answer for fixed classes
+of order dividing the cyclic degree. The distinction matters
+already in degree four. For an elliptic curve in a cyclic quartic
+extension the leading coefficient is $1/2$ for the full two-rank,
+$1$ for the fixed two-rank, and $3/2$ for the fixed number of
+independent classes of order four.
+
+Three details matter. Fixed classes descend up to a bounded
+error, and full prime powers in their orders impose corresponding
+local ramification. At suitable split primes the unknown local
+readings enter a pairing matrix through scalar shifts, one per
+prime. Finally the auxiliary character realizing these shifts can
+have small conductor \emph{and} boundedly many ramified primes.
+We prove the short-interval and sieve statements used for this
+last assertion.
+
+
+\section{Lower bounds}
+
+We need no dimension or prime restriction for this part. Let
+$W\simeq(\Z/n)^r\subseteq\Sh(A/L)^C$. By inflation--restriction
+the subgroup $W_0$ of classes in $W$ coming from $H^1(k,A)$
+has bounded index. Indeed the obstruction lies in
+$H^2(C,A(L))=A(k)/\Nm A(L)$, a quotient of the finite group
+$A(k)/nA(k)$. Every preimage of $W_0$ is killed by $n^2$
+by restriction and corestriction. Its localizations land in
+\[
+           J_v=\ker\big(H^1(k_v,A)\longrightarrow H^1(L_w,A)\big),
+                            \qquad w\mid v .
+\]
+The kernel of localization on the preimage is contained in the
+finite group $\Sh(A/k)[n^2]$. At a fixed finite set of exceptional
+places the contributions are bounded by local finiteness of
+$n^2$-torsion. Include the bad, archimedean and $n$-adic places.
+
+At any remaining place $J_v$ is dual to the local points of
+$A^\vee$ modulo norms, by local Tate duality. The norm contains
+the formal subgroup by invertibility of the local degree there.
+On reduction the norm is the ramification index $e_v$ times
+the finite-field norm. The latter is onto by Lang's theorem
+and cyclic cohomology. Thus $J_v$ is killed by $e_v$ and
+generated by at most $2g$ elements, since the finite-field
+point group modulo $e_v$ has this property.
+
+For each exact prime power $p^a\Vert n$ let $t_p$ count the
+nonexceptional places with $p^a\mid e_v$. Then
+\begin{equation}\label{lower}
+                           r\le 2g t_p+O(1).
+\end{equation}
+Indeed on the $p$-primary preimage of $W_0$, take the image
+of multiplication by $p^{a-1}$. Its order is at least
+$p^{r-O(1)}$, while outside the exceptional set only the indicated
+$t_p$ local groups can contribute and their images have order at
+most $p^{2g}$ each. All constants here depend on fixed data.
+
+The conductor pays at least $\log\Nm v$ at each of these primes.
+Any $s$ distinct primes of $k$ have total log norm at least
+$s\log s-O_k(s)$, since each rational prime has at most
+$[k:\Q]$ primes above it. This proves the desired conductor
+lower bound. To combine different prime powers for the
+discriminant, order them as $n_1,\ldots,n_u$ and put
+\[
+              c_i=\frac{n}{n_1\cdots n_{i-1}}(1-1/n_i).
+\]
+Their sum is $n-1$. At a nonexceptional prime the tame
+discriminant exponent is $n(1-1/e_v)$. It is at least
+$\sum_{i:n_i\mid e_v} c_i$ by telescoping over just these
+indices and noting that their product divides $e_v$.
+Applying \eqref{lower} separately with these weights proves
+the discriminant lower bound.
+
+In degree two one can drop invariance in the lower bound.
+On $V=\Sel_2(A/L)$ the operator $\sigma-1$ for the involution
+equals $1+\sigma$, which factors through $\Sel_2(A/k)$ by
+corestriction and restriction. Thus $\dim V-\dim V^C=O(1)$.
+Inflation--restriction on $A[2]$ bounds $\dim V^C$ by
+$2g t_2+O(1)$. Indeed the obstruction group has dimension at
+most $2g$ and at a good odd prime away from ramification the
+unramified local condition descends since inertia is unchanged.
+At a ramified good odd prime the possible extra inertia reading
+has dimension at most $2g$. This proves the assertion via the
+Kummer surjection onto $\Sh(A/L)[2]$.
+
+
+\section{An arithmetic reduction to prescribed Frobenius values}
+\label{arith}
+
+Put $t=\lceil r/(2g)\rceil$. Enlarge $S$ to include all the
+exceptional places above, together with ramification of any
+specified finite extension to be avoided.
+We give details of the pairing calculation so the argument here
+can be read independently of \cite{Growth}.
+
+\subsection{The primes and the first character}
+
+Fix a finite Galois field $T/k$ splitting $A[n^2]$, $A^\vee[n^2]$
+and $\mu_{n^2}$. Include in $T$ the following finite data.
+Choose ideals $\mathfrak a_j$ prime to $S$ representing cyclic
+factors of the ordinary ideal class group, of orders $h_j$.
+Write $\mathfrak a_j^{h_j}=(a_j)$ and express each finite
+$\mathfrak s\in S$ as
+$(b_{\mathfrak s})\prod_j\mathfrak a_j^{e_j}$.
+Adjoin $n$-th roots of all $a_j,b_{\mathfrak s}$ and generators
+of the units. Fix a modulus $\fm$ over $T$ above $S$ including all
+real places, with congruence to one forcing local $n^2$-th powers
+at all places above $S$.
+
+Take the first $t$ rational primes $q_i$ splitting completely in
+a fixed normal closure over $\Q$ of the ray class field of
+$T$ modulo $\fm$, omitting finitely many primes as needed.
+Take one prime $\VV_i$ of $T$ over each, lying above $v_i$ of $k$.
+Thus $\Nm v_i=q_i$ and $(\pi_i)=\VV_i$ for a generator
+$\pi_i\equiv1\bmod\fm$. Put $M=\prod_i q_i$. The prime number
+theorem for this fixed splitting condition gives
+\begin{equation}\label{sizes}
+                 \log M\sim t\log t,\qquad
+                 \max q_i=O(\log M).
+\end{equation}
+All subsequent fixed exclusions can be made before this choice.
+
+Each $v_i$ supports a character of order $n$ totally ramified
+there, unramified at all other primes, split at $S$.
+Indeed map an ideal $(x)\prod_j\mathfrak a_j^{m_j}$ prime
+to $v_i$ to the value of an order-$n$ residue character on
+$x\bmod v_i$. The $a_j$ and unit conditions give independence
+of the representation, and the $b_{\mathfrak s}$ conditions
+give splitting. Use ordinary ray class field theory.
+Let $\chi_0$ be the sum of these characters with values in
+$\Z/n$. We shall add a character $\eta$ unramified at the
+$v_i$ and split at $S$. Its order divides $n$. The field
+$L$ of $\chi=\chi_0+\eta$ is cyclic of degree $n$ and totally
+ramified at every $v_i$. This ensures the prescribed disjointness
+since no nontrivial subextension is unramified at $v_1$.
+
+\subsection{The summands and the diagonal}
+
+Choose a primitive $n^2$-th root and for $c\in A[n^2]$ put
+\[
+  Z_i(c)=\cores_{T/k}(\kappa_{n^2}(\pi_i)\otimes c)
+                      \in H^1(k,A[n^2]).
+\]
+Here the coefficient map sends the primitive root to $c$ over
+$T$. Use the analogous $Z'_i$ for the dual variety. Use bases
+on each side and at $v_i$ identify the torsion using $\VV_i$.
+The classes vanish over $S$ and are unramified away from $v_i$.
+For unramifiedness under local corestriction at good primes
+away from $n$, use the identification of the unramified
+subgroup with the Kummer image and compatibility with norms.
+At $v_i$ the inertia reading of $Z_i(c)$ is $c$, in a suitable
+tame coordinate. Indeed restriction of the corestriction sums
+over the conjugates and exactly one has valuation one. The
+others are units.
+
+For $d\mid n$ restrict $[n^2/d]Z_i(c)$ to the degree-$d$ layer
+$L_d$. It is a Selmer class by total ramification, since the
+tame generator upstairs maps to $d$ times a generator downstairs.
+Use the same construction for the dual side. Denote the
+Weil--Ch\^atelet images by $x_{i,d}(c),y_{i,d}(c')$. Pair
+the lists by Cassels--Tate, identifying values in $\tfrac1d\Z/\Z$
+with $\Z/d$. The resulting matrix at $d=n$ reduces to the one
+at $d=p$ for each prime $p\mid n$. Indeed corestriction sends
+$x_{i,n}$ to $x_{i,p}$, and restriction sends $y_{i,p}$ to
+$(n/p)y_{i,n}$. Use adjointness.
+
+At level $p$ pair a row at $v_i$ with any column. The Weil
+pairing definition \cite[Appendix, \S12.2]{PS} uses the global
+cocycle lift $[n^2/p^2]Z_i(c)$ on $L_p$. The global correction
+term is zero. At each place subtract a local Kummer lift of the
+row, matching the projected cocycles by a coboundary if necessary,
+and cup the difference with the column using the Weil pairing.
+Only the place over $v_i$ contributes. At the other good places
+away from $p$ both entries of this cup product are unramified,
+and at the exceptional places the classes are zero. At the place
+over $v_i$ the lift difference has tame reading $[n^2/p]c$,
+since the local Kummer lift is unramified. Its pairing with
+the unramified column evaluates the Weil pairing on this reading
+and the Frobenius reading of the column, up to a unit determined
+by orientation. This last assertion is local reciprocity for a
+uniformizer and an unramified character in dual bases.
+
+Fix a Frobenius lift $\sigma_i$ and a tame generator $\tau_i$
+downstairs. The new Frobenius at $v_i$ in the degree-$p$ field
+can be represented by $\sigma_i\tau_i^{-s_i}$ where
+\[
+                  s_i=\chi(\sigma_i)/\chi(\tau_i)\pmod p .
+\]
+The denominator is a unit. Thus every off-diagonal block is fixed,
+because its column was already unramified. The $i$-th diagonal
+block changes by $-s_i$ times an invertible Weil pairing matrix.
+It follows that the determinant is a polynomial over $\F_p$ of
+degree at most $2g$ in each variable and has a nonzero coefficient
+at $\prod_i s_i^{2g}$. If $p>2g$ there is a choice making it
+nonzero, by successive univariate interpolation.
+
+For elliptic curves use the same bases in both lists via the
+canonical polarization. The matrix is alternating throughout this polynomial
+family. It is alternating for $\chi_0$ by the elliptic
+Cassels--Tate pairing and the shifts add alternating Weil
+blocks. Its Pfaffian is
+multilinear with a nonzero coefficient at $\prod_i s_i$.
+This also gives the required choice when $p=2$.
+
+Choose good slopes for every $p\mid n$. The Chinese remainder
+theorem gives prescribed values in $\Z/n$ for
+$\eta(\frob_{v_i})$ realizing them all. For any such character
+the matrix at the top is invertible over $\Z/n$. Pairing with
+the opposite list gives a retraction on the full groups.
+This yields (ii) in rank $2gt$. The factors are fixed because
+the classes came from $k$. Their order-$p$ generators lift
+equivariantly to $\Sel_p$ by using the corresponding multiples
+of the original cocycles.
+
+
+\section{Local symbols in short progressions}\label{short}
+
+The flexibility needed over general number fields is that the
+linear factors in a residue symbol may vary with the rational
+prime. We use the smooth-modulus differencing method of
+Graham--Ringrose and Heath-Brown, as in \cite{GR,HB,Gold,CGZ}.
+The following form is convenient for keeping the auxiliary
+ramification bounded. We include the proof.
+
+Let $M$ be as in \eqref{sizes}, with any fixed finite exclusions.
+For each $q\mid M$ specify a nonempty collection of at most $D$
+nonconstant affine linear polynomials modulo $q$ with distinct
+roots, and a multiplicative character of exact order $n$ on
+each factor. Here $D,n$ are fixed. Write $f_q(x)$ for the product,
+extended by zero at any root. Let $\omega_q$ be any prescribed
+complex $n$-th root of unity. The local density
+\[
+      \delta_q=q^{-1}\#\{x\bmod q:f_q(x)=\omega_q\}
+                  =n^{-1}+O_{D,n}(q^{-1/2})
+\]
+follows by character orthogonality and the Weil bound \cite[Theorem 5.41]{LN}, since
+each nontrivial power has at least one root with nontrivial
+character exponent. Omit small primes so $\delta_q\ge1/(2n)$.
+Put $\delta=\prod_{q\mid M}\delta_q=M^{-o(1)}$.
+Fix $0<\epsilon<1$ and $X=\lfloor M^\epsilon\rfloor$.
+
+\begin{lem}\label{progressions}
+For $(h,M)=1$, $1\le h\le X^{1/4}$, and any residue $b\bmod h$,
+\[
+ \#\{1\le x\le X:x\equiv b\bmod h,\ f_q(x)=\omega_q
+                  \text{ for all }q\mid M\}
+       =\frac Xh\left(\delta+O(M^{-\nu})\right)
+\]
+for some $\nu>0$ depending only on $\epsilon,D,n$. The estimate
+is uniform in all the local data, the modulus and the residue.
+\end{lem}
+
+\begin{proof}
+Expand each indicator into its $n$ Fourier terms, with its zero
+frequency equal to $1/n$ off the local roots and zero at them.
+We prove the same mean estimate for each product of frequencies,
+with main term the product of its complete local means, before
+the coefficients of absolute value $1/n$ per prime. Thus the
+errors can be summed. Write $Q$ for the product of the primes
+with nonzero frequency and $Y=X/h$. At the other primes
+inclusion--exclusion of the roots gives at most
+$(1+D)^t=M^{o(1)}$ residue conditions modulo divisors $l$ of
+$M/Q$. In the progression parameter each such condition gives
+a progression with step $l$, of length $Y/l+O(1)$.
+
+If $Q\le X^{1/4}$, complete periods of the active product on
+each progression leave error $O(Q)$ per condition, since
+$(hl,Q)=1$. Adding the main terms gives the full product of
+local means. The normalized error is $O(M^{o(1)}Q/Y)$.
+If $Q>X^{1/4}$ the complete mean of the active product is
+$O(M^{o(1)}Q^{-1/2})$ by Weil and the Chinese remainder theorem,
+so it is enough to bound the incomplete mean by a power saving.
+Terms with $l>X^{1/4}$ cost $O(M^{o(1)}(X^{-1/4}+1/Y))$
+by the trivial estimate. For the other terms we need a uniform
+power saving on an interval of length $Z\ge X^{1/2}/2$ for a
+product of active functions over $q\mid Q$. The affine change
+of variable preserves distinctness of the local roots.
+
+Factor $Q=Q_0 Q_1\cdots Q_s$, with pairwise coprime factors,
+\[
+       X^{1/10}\le Q_0\le X^{1/8},\qquad Q_i\le X^{1/5}
+                \quad(1\le i\le s),\qquad s=O_\epsilon(1).
+\]
+Indeed all prime factors are $X^{o(1)}$, so we can stop at the
+first indicated threshold and then group the others greedily.
+Let $H=\lfloor X^{1/5}\rfloor$. At step $i$ average shifts
+by $h_iQ_i$ with $1\le h_i\le H$. The relative boundary error
+is $O(HQ_i/Z)=O(X^{-1/10})$. The factor at $Q_i$ is unchanged
+by the shift. Remove it by Cauchy--Schwarz and expand the square.
+More explicitly, for a product $P(x)B(x)$ with both factors
+bounded by one and $P$ of period $Q_i$,
+\[
+ \left|\mathbb E_x P(x)B(x)\right|^2
+  \le O(X^{-1/10})+\frac1H+
+       \frac2H\sum_{u=1}^{H}
+       \left|\mathbb E_x B(x+uQ_i)\overline{B(x)}\right|.
+\]
+Here the means are over the original interval. Recentring each
+pair of shifts to put one endpoint at zero costs the same boundary
+error. The successive products are defined on all integers.
+Iterating, using Cauchy--Schwarz also in previous shifts, bounds
+the $2^s$-th power of the original mean in absolute value by
+\[
+ O_s(X^{-1/10}+1/H)+O_s(1)\,
+       \mathbb E_{1\le u_1,\ldots,u_s\le H}
+                 \left|\mathbb E_x B_{\vec u}(x)\right|,
+\]
+where $B_{\vec u}$ has period $Q_0$. For each $q\mid Q_0$
+its factor is a product over subsets $I$ of $\{1,\ldots,s\}$
+of the original local factor shifted by $\sum_{i\in I}u_iQ_i$,
+conjugated according to parity.
+
+Complete the last mean at cost $O(Q_0/Z)$. Unless two roots from
+different shifts coincide modulo $q$, the complete local mean
+is $O_{s,D,n}(q^{-1/2})$ by the multiplicative Weil bound.
+Indeed the translated roots are all distinct, each carrying a
+nontrivial exponent in the cyclic character group. A collision
+between two distinct subsets imposes one nontrivial affine
+equation in the shifts over $\F_q$, since the relevant $Q_i$
+are units modulo $q$. There are $O_{s,D}(1)$ possible equations.
+Hence averaging the absolute complete mean over shifts modulo
+$q$ costs $O_{s,D,n}(q^{-1/2})$, using the trivial bound on the
+exceptional shifts. The box average modulo $Q_0$ is bounded
+by $(1+Q_0/H)^s$ times the uniform average for nonnegative
+functions. The Chinese remainder theorem therefore bounds
+the remaining average by $M^{o(1)}Q_0^{-1/2}$.
+Taking the bounded root and summing the $M^{o(1)}$ contributions
+proves the lemma.
+\end{proof}
+
+
+\begin{lem}[Bounded additional support]\label{sieve}
+Let $P\in\Z[x]$ be fixed of degree at most $D$, nonzero, with
+no fixed prime divisor. Suppose no admissible local residue
+at any $q\mid M$ is a root of $P$ modulo $q$. There is an
+$x$ counted in Lemma~\ref{progressions} with $h=1$ such that
+$P(x)\ne0$ has at most $C_D$ distinct prime divisors, for all
+sufficiently large $M$. The bound is independent of $\epsilon$.
+\end{lem}
+\begin{proof}
+We spell out the uniformity using Brun's combinatorial sieve
+(cf.\ \cite{Brun}). For squarefree $h$ prime to $M$, let
+$\rho(h)$ count roots of $P$ modulo $h$. This is multiplicative
+and $\rho(l)\le D$ and $\rho(l)<l$ for primes $l$. The count
+with $h\mid P(x)$ among the admissible integers is
+\[
+           \frac{\rho(h)}h X(\delta+O(M^{-\nu}))
+                         \qquad(h\le X^{1/4})
+\]
+by Lemma~\ref{progressions}. Sieve by the primes $l\le z$
+outside $M$, in disjoint groups
+$z^{2^{-i-1}}<l\le z^{2^{-i}}$, $i\ge0$. Omit empty groups.
+In each group the sum of $\rho(l)/l$ is bounded by a constant
+$K_D$ and the product of $1-\rho(l)/l$ is bounded below by
+$c_D>0$, by the prime harmonic sum estimate and the strict
+inequality at the finitely many small primes.
+
+Let $E_i$ indicate survival of group $i$. Use the even
+Bonferroni truncation $U_i$ of its product of exclusion
+indicators at degree $2(R+i)$ and the odd truncation $L_i$
+at the next degree. Thus $U_i\ge E_i\ge L_i$ and $U_i\ge0$.
+A pointwise lower bound for survival is
+\[
+             \prod_i U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j ,
+\]
+by telescoping. In the independent model with prime event
+probabilities $\rho(l)/l$, the mean of $U_i-L_i$ is at most
+$K_D^{2(R+i)+1}/(2(R+i)+1)!$, whereas the mean of $U_i$ is at
+least $c_D$. Choose $R$ depending only on $D$ so that the sum
+of the ratios is below $1/2$. The model mean of the lower bound
+is then at least $\frac12\prod_{l\le z,\ l\nmid M}(1-\rho(l)/l)
+\gg_D (\log(2z))^{-O_D(1)}$.
+
+Every term of the lower bound is supported on a squarefree
+divisor at most $z^{4R+6}$, by summing
+$\sum_{i\ge0}(2(R+i)+1)2^{-i}$. Take
+$z=X^{1/(4(4R+6))}$. The sum of the absolute coefficients
+weighted by $\rho(h)/h$ is bounded by
+$(1+O(\log\log(3z)))\prod_{l\le z}(1+\rho(l)/l)$, a power
+of $\log(3z)$ up to constants. Thus the total error is
+$O(XM^{-\nu}(\log(3X))^{O_D(1)})$.
+The main term dominates because $\delta=M^{-o(1)}$.
+We may discard any fixed number of exceptional integers.
+All prime factors of $P(x)$ now exceed $z$, while
+$|P(x)|\ll_P X^D$. This proves the claimed bound.
+\end{proof}
+
+\section{Producing the auxiliary character}
+
+Let $K=k(\mu_n)$, $D=[K:\Q]$, and choose an integral primitive
+element $\theta$ for $K/\Q$. Choose a positive integer $c$
+such that
+\[
+                   \beta(x)=1+c(\theta+x)
+\]
+is an $n$-th power at the finite places over $S$ in $K$
+for every integer $x$. This follows from openness of the
+$n$-th powers. Also require $c$ divisible by all rational primes
+at most $D$, so $P(x)=N_{K/\Q}(\beta(x))$ has no fixed prime
+divisor. At primes dividing $c$ it is one modulo the prime,
+and away from them it has degree $D$ and the remaining primes
+exceed $D$. For large positive $x$ the element is totally positive
+at every real embedding. Omit from the sequence $q_i$ the rational
+primes dividing $c$, the discriminant of the minimal polynomial
+of $\theta$, and all fixed small primes excluded in
+Section~\ref{short}.
+
+Fix an isomorphism $\mu_n\simeq\Z/n$ over $K$ and use
+\[
+               \eta_x=\cores_{K/k}\kappa_n(\beta(x))
+                      \in H^1(k,\Z/n).
+\]
+Here the coefficient module after identification is constant.
+At $v_i$ the extension $K/k$ is split. Thus the reading on
+Frobenius is the sum of the local power-residue readings of
+$\beta(x)$ at the primes of $K$ over $v_i$. After identifying
+$\Z/n$ with complex $n$-th roots, this is a product of the
+type in Lemma~\ref{progressions}. To exclude \emph{all} roots
+of $P$ modulo $q_i$ we impose in addition nonvanishing at the
+other primes of $K$ over $q_i$. More explicitly, for each
+embedding into the residue field one has a linear factor
+$1+c(\bar\theta+x)$. The roots are distinct by the discriminant
+exclusion. Each factor corresponding to a prime over $v_i$ has
+a character of exact order $n$, since local Kummer Frobenius
+on a residue unit is the $n$-th power residue symbol. The other
+factors contribute only the indicator of being nonzero.
+They are allowed in Lemma~\ref{progressions} by the following
+minor observation. At most $D$ further roots can be deleted
+from each local function. This changes every nontrivial
+complete sum by $O_D(1)$ and the zero-frequency root count
+is still bounded by $D$. After differencing there are at most
+$2^sD$ deleted points and the same complete sum argument applies.
+At least one active factor is present at each prime.
+
+Apply Lemma~\ref{sieve} with the target readings in
+Section~\ref{arith}. The resulting $\eta_x$ is split at $S$
+and unramified at all the $v_i$. Away from $S$ it can ramify
+only over prime divisors of $P(x)$, since $K/k$ is unramified
+away from $n$ and Kummer classes of units are unramified there.
+All this ramification is tame and involves $O_{k,n}(1)$ primes
+of $k$. The product of their norms is at most
+$|P(x)|^{[k:\Q]}$, which suffices here.
+
+For $L$ given by $\chi_0+\eta_x$ the contribution of the
+chosen primes to the log conductor norm is exactly $\log M$
+and to the log discriminant norm exactly $(n-1)\log M$.
+The extra contribution is $O_{k,n}(\epsilon\log M)+O_{k,n,S}(1)$
+in both cases. Now use \eqref{sizes} and let $\epsilon$ tend
+to zero after taking the limsup. Together with the lower bounds
+this gives both asymptotics. When $n=p^a$, inflation--restriction
+on $A[p]$ gives
+\[
+           \dim\Sel_p(A/L)^C\le 2gt+O_{A,k,n,S}(1)
+\]
+by the same local bound as in degree two and the at most
+$2g$-dimensional obstruction group. The exhibited $2gt$
+order-$p$ lifts split equivariantly by the pairing retraction
+and the Kummer map onto $\Sh[p]$. On the complement a generator
+minus the identity has $p^a$-th power zero, so its dimension
+is at most $p^a$ times its fixed dimension. This bounds the
+remaining dimension, including the point contribution. All
+constants in this last argument are independent of $\epsilon$,
+by the support bound of Lemma~\ref{sieve}. This proves
+Theorem~\ref{disc}.
+
+
+\section{A central twist and the full two-rank}\label{group}
+
+We can drop the invariance condition in a much larger family.
+For a finite group $G$ of order $2^a>1$, let
+$D_G(r)$ denote the least norm of the relative discriminant
+among Galois extensions $L/k$ of group $G$ for which
+$\dim_{\F_2}\Sh(E/L)[2]\ge r$. Here $E/k$ is any fixed elliptic
+curve.
+
+\begin{thm}\label{twogroup}
+For every such $G$,
+\[
+                 \log D_G(r)\sim \tfrac12 r\log r.
+\]
+We may prescribe splitting at a fixed finite set and disjointness
+from a fixed finite extension. More precisely, for any central
+subgroup $Z$ of order two set $\Gamma=G/Z$, $m=|\Gamma|$.
+The upper bound is attained with a fixed quotient field $L^Z$
+and a nondegenerate equivariant direct factor
+\[
+             \F_2[\Gamma]^{2t}\ \subseteq\ \Sh(E/L)[2],
+                    \qquad t=\lceil r/(2m)\rceil .
+\]
+This is a direct summand of the whole group. The complementary
+two-Selmer dimension is bounded independently of $r$.
+\end{thm}
+
+\subsection{The lower bound along a tower}
+A $2$-group gives a tower of quadratic extensions
+$k=k_0\subset k_1\subset\cdots\subset k_a=L$.
+The following argument needs only the tower. Write
+$d_j=\dim\Sel_2(E/k_j)$ and let $t_j$ count the primes of
+$k_{j-1}$ ramifying at step $j$ outside the places above the
+bad, dyadic and infinite places of $k$. We have
+\begin{equation}\label{towercost}
+                  d_j\le 2d_{j-1}+2t_j+O_{E,k,a}(1).
+\end{equation}
+Indeed, for the involution of the step, the image of
+$\sigma-1$ on the Selmer group has dimension at most $d_{j-1}$
+by the norm identity. Its kernel has dimension at most
+$d_{j-1}+2t_j+O(1)$ by the degree-two descent of Section 2.
+Uniformity at the exceptional places follows from bounded
+local degree, since local fields have finitely many extensions
+of a given degree up to isomorphism. Thus
+\[
+                r\le d_a\le 2W+O(1),\qquad
+                W=\sum_{j=1}^a 2^{a-j} t_j.
+\]
+Transitivity of discriminants charges each of the $t_j$ primes
+at least $2^{a-j}$ times its log norm. Repeating the rational
+prime below it with that multiplicity gives a list of length
+$W$ in which each rational prime occurs at most
+$a2^{a-1}[k:\Q]$ times. Therefore the cost is at least
+$W\log W-O(W)$, as required.
+
+\subsection{Keeping the quotient fixed}
+We describe a construction also useful for orders other than
+two. Suppose $Z$ is central cyclic of order $d\ge2$ in a
+finite group $G$, and fix a Galois extension $L_0/k$ of group
+$G$ split at the required places and disjoint from the specified
+finite extension $P/k$. We may take $P$ Galois. For solvable
+$G$ the required initial field exists by Fehm--Legrand
+\cite[Theorem 1.1]{FL}. In fact for each nontrivial Galois
+subextension of $P/k$ add to the splitting conditions a prime
+not split in that subextension, using Chebotarev. Set
+$F=L_0^Z$, $\Gamma=G/Z$, $m=|\Gamma|$. Fix an identification
+$Z=\Z/d$.
+
+Use Sections~\ref{arith}--5 with $n$ there replaced by $d$,
+with $t$ primes, and with $L_0$ included in $T$. Include
+ramification of $L_0$ and $P$ in the auxiliary exceptional
+set. Denote the degree-$d$ character produced there by
+$\chi$ and its field by $K_\chi$. With $\rho_0$ the map
+to $G$ defining $L_0$, take the field $L$ of
+\[
+                   \rho(\sigma)=\rho_0(\sigma)\chi(\sigma),
+\]
+using the inclusion $Z\subset G$ and multiplicative notation
+in $G$. Centrality makes this a homomorphism. The image
+surjects onto $\Gamma$ and contains $Z$ by inertia at $v_1$.
+Thus $L^Z=F$. Moreover $L\cap P\subseteq F$ since $v_1$ is
+unramified in $P$, so the required disjointness holds.
+Each $v_i$ splits completely in $F$, and at every prime above it
+$L/F$ agrees locally with $K_\chi/k$. At the finitely many
+primes ramified in $L_0$ the twist is locally trivial. Consequently
+\begin{equation}\label{twistcost}
+     \log\Nm_{k/\Q}\Disc(L/k)
+       = m(d-1)\log M+O_{G,k}(\epsilon\log M)+O_{L_0,k,S}(1).
+\end{equation}
+Indeed a marked prime has $m$ primes above it of ramification
+index $d$ and residue degree one, and the extra primes have
+bounded total log norm relative to $\epsilon\log M$, as in
+Section 5. There are only boundedly many of them.
+
+\subsection{The matrix on orbit sums}\label{orbits}
+Assume the dimension and prime hypotheses of Theorem~\ref{disc}
+for $d$. In Section~\ref{arith} replace the corestriction
+$T/k$ by $T/F$. Thus each labelled row and column has just
+one distinguished prime $w_i=\VV_i|_F$ above $v_i$.
+Restrict the resulting order-$d$ classes to $L$ as there.
+They satisfy the local Selmer conditions over $L$: the only
+possible nonzero ramified reading downstairs is at $w_i$, and
+it dies there by total ramification. The corresponding
+Weil--Ch\^atelet images are fixed by $Z$. Take all their
+$\Gamma$-translates, well-defined without choosing a section
+of $G\to\Gamma$. Index by the $2gt$ labels and $\Gamma$.
+
+Pair just the original rows with the sums of the columns over
+$\Gamma$. This square matrix is invertible over $\Z/d$.
+Indeed each orbit sum on the column side is the restriction
+of the original $k$-class of Section~\ref{arith}, by transitivity
+and the restriction--corestriction formula over $F/k$. For
+each prime $p\mid d$, reduction of the matrix modulo $p$ is
+computed in the degree-$p$ subextension of $L/F$ by the same
+adjointness as before. The row pairing is supported just at
+$w_i$. There its inertia value is the one used over $k$,
+the column is the base column, and the local fields agree
+with the degree-$p$ layer of $K_\chi/k$ at $v_i$. The tame
+reading is the same since the same $\VV_i$ and basis were used.
+Thus the reduced matrix is precisely the invertible base
+matrix, with matching local conventions. This argument uses
+one row per orbit. Summing both rows and columns would multiply
+the answer by $m$.
+
+Return to $d=2$, $A=E$ and $G$ a $2$-group. On the abstract
+module $\F_2[\Gamma]^{2t}$ the pullback of the whole pairing
+is invariant and has zero radical. Otherwise its radical
+would have a nonzero fixed vector, since a $2$-group acting
+on a nonzero finite $\F_2$-space has more than one fixed point
+by counting orbits. But the fixed vectors are exactly linear
+combinations of the orbit sums just tested. This proves
+injectivity and perfectness. Pairing gives a retraction of
+the entire Tate--Shafarevich group. Finally \eqref{towercost}
+for $L/F$ with $F$ fixed gives $\dim\Sel_2(E/L)\le 2mt+O(1)$,
+so the remaining dimension is bounded. Equation~\eqref{twistcost}
+with $t=\lceil r/(2m)\rceil$ proves Theorem~\ref{twogroup}.
+
+\section{Orders below the cyclic degree}
+
+The same argument separates the degree from the desired order.
+We use a new letter $N$ for the degree.
+
+\begin{thm}\label{divisor}
+Let $2\le d\mid N$ and suppose $g=1$ or every prime dividing $d$
+exceeds $2g$. For cyclic extensions $L/k$ of degree $N$ in which
+the fixed group contains $(\Z/d)^r$, the minima have asymptotics
+\[
+       \log D(r)\sim\frac{N(1-1/d)}{2g}r\log r,\qquad
+       \log F(r)\sim\frac{1}{2g}r\log r .
+\]
+The same is true if the exhibited subgroup is required to be
+a direct summand of the whole Tate--Shafarevich group as an
+abelian group. The same splitting and disjointness conditions
+are possible.
+\end{thm}
+
+\begin{proof}
+For the upper bounds use the central twist with $G$ cyclic
+of order $N$ and $Z$ of order $d$. Take $t=\lceil r/(2g)\rceil$.
+The $2gt$ column orbit sums are fixed by $G$. They pair
+invertibly against the representative rows, by
+Section~\ref{orbits}. Interchange $A$ and $A^\vee$ if needed.
+This proves the direct summand assertion by pairing against
+the test list. The contribution at the marked primes to the
+log conductor is still $\log M$, and \eqref{twistcost}
+gives the claimed discriminant bound.
+
+For the converse apply Section 2 with descent from a cyclic
+extension of degree $N$, using $N^2$-torsion. If $p^b\Vert d$,
+the $p^{b-1}$ multiple of the $p$-primary preimage of $W_0$
+requires at least $r-O(1)$ generators since it maps onto the
+corresponding multiple of the $p$-part of $W_0$. Each local
+factor of its image outside the exceptional set is zero unless
+$p^b\mid e_v$, and then requires at most $2g$ generators.
+This uses the fact that a subgroup of a finite abelian
+$p$-group requires no more generators than the group itself.
+The kernel of localization is bounded. Counting generators,
+rather than the order of the image, allows for $p^b$ being
+smaller than the full $p$-part of $N$. Thus \eqref{lower} holds
+with $t_p$ now counting $p^b\mid e_v$. Use the telescoping
+weights of Section 2 for the exact prime powers of $d$, replacing
+the numerator by $N$. Their sum is $N(1-1/d)$. This proves
+both lower bounds.
+\end{proof}
+
+If $N/d$ is a power of a prime $p$ dividing $d$, the same
+fixed-vector argument modulo $p$ proves perfectness of the
+full orbit pairing on its $p$-part. For $d$ a power of that
+same prime, this gives direct factors
+$\big((\Z/d)[\Gamma]\big)^{2gt}$, with the exponent on the free module
+understood as its rank. The complementary $p$-Selmer dimension
+is bounded by applying the prime-power argument of Section 5
+over the fixed field $F$, with $mt$ marked primes. In contrast,
+the orbit sums themselves pair to $m=N/d$ times the representative
+matrix. Their mutual pairing can be degenerate.
+
+
+\paragraph{Limitations and provenance.}
+The proof gives a first-order asymptotic with no uniformity in
+the extension degree. It imposes neither a prime conductor nor
+an exact point group. The discriminant contribution of the
+auxiliary primes may grow even when their number stays bounded.
+No finiteness conjecture on Tate--Shafarevich groups is used.
+Willy Nilsson developed this draft with substantial AI assistance
+in discovery, writing, review and computation. It has not been
+peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{BKR} L. Beneish, D. Kundu and A. Ray,
+\href{https://arxiv.org/abs/2107.09166}{Rank jumps and growth
+of Shafarevich--Tate groups for elliptic curves in
+$\Z/p\Z$-extensions}, J. Austral. Math. Soc. \textbf{116}
+(2024), 1--38.
+
+\bibitem{CGZ} T. Cochrane, A. Granville and J. Zheng,
+\href{https://arxiv.org/abs/2601.10927}{Mixed incomplete character
+sums of rational functions with smooth moduli}, preprint (2026).
+
+\bibitem{FL} A. Fehm and F. Legrand,
+\href{https://doi.org/10.5802/jtnb.1215}{A note on finite
+embedding problems with nilpotent kernel}, J. Th\'eor. Nombres
+Bordeaux \textbf{34} (2022), 549--562.
+
+\bibitem{Gold} L. Goldmakher,
+\href{https://arxiv.org/abs/0712.1574}{Character sums to smooth
+moduli are small}.
+
+\bibitem{Graham} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00035v1}{Elliptic curves
+with large Tate--Shafarevich $2$-torsion over quadratic fields
+of least discriminant}, preprint (2026).
+
+\bibitem{GR} S. W. Graham and C. J. Ringrose, Lower bounds for
+least quadratic nonresidues, Progr. Math. \textbf{85} (1990),
+269--309.
+
+\bibitem{HB} D. R. Heath-Brown, Hybrid bounds for Dirichlet
+$L$-functions, Invent. Math. \textbf{47} (1978), 149--170.
+
+\bibitem{Brun} K. S. Kedlaya,
+\href{https://kskedlaya.org/ant/chap-brun.html}{Brun's combinatorial
+sieve}, analytic number theory notes.
+
+\bibitem{LN} R. Lidl and H. Niederreiter, \emph{Finite Fields},
+second edition, Cambridge University Press (1997).
+
+\bibitem{Growth} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/935d8a63400e2b9a7bbcab2d372742ab6080d50f/research-notes/historical-problems/restriction-kernels/growth.pdf}{Direct summands of
+Tate--Shafarevich groups in cyclic extensions}, companion research draft.
+
+\bibitem{OX} Y. Ouyang and J. Xie,
+\href{https://doi.org/10.1112/S0010437X22007734}{The growth of
+Tate--Shafarevich groups in cyclic extensions}, Compos. Math.
+\textbf{158} (2022), 2014--2032.
+
+\bibitem{PS} B. Poonen and M. Stoll,
+\href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate
+pairing on polarized abelian varieties}.
+\end{thebibliography}
+\end{document}

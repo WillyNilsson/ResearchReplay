@@ -2,6 +2,12 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Sharp discriminant costs
+
+* [Beneish–Kundu–Ray](https://arxiv.org/abs/2107.09166) ask about small conductors. [Graham](https://hexagonmath.org/pdf/2612.00035v1) proves the sharp leading term for the quadratic problem over the rationals, including the fixed nondegenerate form. His small auxiliary integer and local choices are key precedents. No novelty is claimed for that specialization. The questions to compare in the new draft concern arbitrary base fields, cyclic degree and class order, bounded additional support, and especially the full two-rank for every fixed Galois 2-group. No priority determination has been made.
+* The short progression argument uses repeated differencing for smooth moduli. Compare [Goldmakher](https://arxiv.org/abs/0712.1574) and [Cochrane–Granville–Zheng](https://arxiv.org/abs/2601.10927). The bound on extra primes uses a version of [Brun's sieve](https://kskedlaya.org/ant/chap-brun.html). The initial extension for the twist follows from [Fehm–Legrand, Theorem 1.1](https://www.numdam.org/item/10.5802/jtnb.1215.pdf#page=3).
+* In reviewing the draft, distinguish fixed subgroups from the full group. Test one representative against a sum over an orbit in Section 6. Pairing sums on both sides can give the zero matrix. The uniformity of the support bound, the local pairing over the moving field and the composite-degree reduction all need specialist scrutiny. The finite check file covers no analytic or number-field existence theorem.
+
 ## Cyclic direct summands
 
 * [Ouyang–Xie (2022)](https://doi.org/10.1112/S0010437X22007734) established growth in cyclic extensions. The accessible abstract and the explicit statement in [Kim–Yu, pp. 2 and 25–26](https://arxiv.org/pdf/2612.30264#page=25) credit them with unbounded n-rank and bounded Mordell–Weil rank for prime powers. The full Ouyang–Xie proof needs a direct line-by-line comparison. The present draft gives paired direct factors in the full group and its reduced quotient. These are stronger data than a subgroup of a given order.
