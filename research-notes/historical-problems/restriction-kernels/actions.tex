@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GalL}{\mathcal G}
+\newcommand{\SLT}{\mathrm{SL}_2}
+\newcommand{\GLT}{\mathrm{GL}_2}
+\newcommand{\Aop}{\mathscr A}
+\newcommand{\ppart}{[p^\infty]}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\triv}{\mathrm{triv}}
+\newcommand{\abst}{\mathrm{abs}}
+\newcommand{\Fix}{\mathrm{fix}}
+\title{\bfseries Counting prescribed primary groups\\without prescribing the Galois action}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed elliptic curve over $\Q$ we count cyclic extensions
+of degree $p^a$ with no new points and with prescribed abstract
+$p$-primary Tate--Shafarevich group. Removing the trivial-action
+condition from a previous count leaves both logarithmic exponents
+unchanged. For odd primes we determine the ratio of the two
+counts, which tends to an explicit power of $p$. Two arguments
+are key. Losses of rank under successive norms are bounded by
+disjoint intervals of the Jordan blocks at the top. Over the first
+degree-$p$ field the remaining local evaluations have a
+square-zero off-diagonal part.
+\end{abstract}
+
+\section{Statement}
+
+Use the curve $E:y^2+y=x^3-x+1$, an integer $n=p^a$ with $a\ge1$
+and $p$ prime, and a finite set $S$ of rational primes containing
+$2,13,47,p$. Write
+\[
+ B=\bigoplus_{c=1}^a(\Z/p^c)^{t_c},
+ \quad m=2t_a,\qquad d=\sum_{c<a}t_c,\qquad r=m+d,
+ \qquad \kappa=a\left(1-\frac{p}{p^2-1}\right).
+\]
+Write $N_{\abst}(X)$ for the number of cyclic fields $L/\Q$
+of degree $n$ and conductor at most $X$, split at $S$ and at
+infinity, with
+\[
+                 E(L)=0,\qquad \Sh(E/L)\ppart\simeq B\oplus B .
+\]
+This is an abstract group isomorphism. Let $N_{\triv}(X)$
+count those fields in which the action on the group is trivial.
+
+\begin{thm}\label{main}
+For every prime $p$ and fixed data as above,
+\[
+       N_{\abst}(X)\asymp N_{\triv}(X)
+              \asymp X(\log X)^{\kappa-1}(\log\log X)^r .
+\]
+For odd $p$,
+\begin{equation}\label{ratio}
+       \frac{N_{\triv}(X)}{N_{\abst}(X)}\ \longrightarrow\
+          p^{-(a-1)m-\sum_{c<a}(3c-1)t_c}.
+\end{equation}
+For $a=1$ the ratio tends to one also at $p=2$.
+\end{thm}
+The proof uses the arithmetic of \cite{Whole}, the fixed-action
+count and analytic estimates of \cite{Count} and standard
+Selmer duality and pairing results \cite{MS,PS}. For example in degree $p^2$ at an odd
+prime, among the prescribed fields with group $(\Z/p)^2$,
+a proportion $1/p^2$ have trivial action. The same proportion
+occurs for $(\Z/p^2)^2$. More generally the shorter factors
+and the factors of full order contribute different terms to
+the exponent in \eqref{ratio}.
+
+\section{A bound for a tower of finite groups}\label{bound}
+
+Let $X_a$ be a finite abelian group killed by $p^a$, with
+an automorphism $\sigma$ of order dividing $p^a$. Let
+\[
+   X_1\subseteq X_2\subseteq\cdots\subseteq X_a,\qquad
+   \sigma^{p^j}|_{X_j}=1
+\]
+be stable subgroups with $\sigma$-invariant perfect pairings
+on each $X_j$ into $\Q/\Z$. Suppose
+\begin{equation}\label{normimage}
+         X_{j-1}=P_j X_j,\qquad
+         P_j=\sum_{i=0}^{p-1}\sigma^{i p^{j-1}}\quad(2\le j\le a).
+\end{equation}
+Put $W_j=X_j[p]$, $T=\sigma-1$ and
+$D_{j,u}=\dim_{\F_p}(p^u X_j)[p]$ for $u\ge0$.
+
+\begin{lem}\label{tel}
+With $D=\dim W_a$ and $Z=\rk(T^p|_{W_a})$,
+\begin{equation}\label{loss}
+             \dim W_1\le D_{a,a-1}+Z.
+\end{equation}
+For odd $p$ equality implies $Z=0$.
+\end{lem}
+
+\begin{proof}
+For $j\ge2$ write $h_j=p^{j-1}(p-1)$. By \eqref{normimage}
+the group $p^u X_{j-1}$ is the image of $P_j$ on $p^u X_j$.
+Its intersection with $p^{u+1}X_j$ has $p$-rank at most
+$D_{j,u+1}$. Its image modulo $p^{u+1}X_j$ has dimension at
+most the rank of $P_j$ on $X_j/pX_j$, by the surjection
+induced by multiplication by $p^u$. This latter rank equals
+the rank on $W_j$ by duality: the adjoint uses inverse powers,
+which permute the terms of $P_j$. In characteristic $p$ the
+polynomial $P_j$ acts as $T^{h_j}$. Therefore
+\[
+ D_{j-1,u}\le D_{j,u+1}+\rk(T^{h_j}|_{W_j}),\qquad
+ \dim W_1\le D_{a,a-1}+\sum_{j=2}^a\rk(T^{h_j}|_{W_j}).
+\]
+Each $W_j$ is in $\ker(T^{p^j}|_{W_a})$. On a Jordan block
+of length $l$ in $W_a$, the corresponding upper bounds sum to
+\[
+  \sum_{j=2}^a(\min(l,p^j)-p^{j-1}(p-1))_+
+   \le\sum_{j=2}^a(\min(l,p^j)-p^{j-1})_+
+   =(l-p)_+ .
+\]
+The right side counts disjoint intervals of the block, since
+$l\le p^a$. For odd $p$ the inequality is strict on any block
+longer than $p$. Summing gives \eqref{loss} and the equality
+claim.
+\end{proof}
+
+\section{What the leading configurations must look like}\label{local}
+
+Let $L_j$ have degree $p^j$, put $X_j=\Sh(E/L_j)\ppart$,
+$V_j=\Sel_p(E/L_j)$, $M=E[p]$, and choose a generator
+$\sigma$ of $\Gal(L/\Q)$. For now suppose the field contributes
+to $N_{\abst}$. Since there are no points upstairs, restriction
+embeds $X_j$ into $X_a$ and $W_j=V_j$. The groups are finite.
+Restriction and corestriction are adjoint under their perfect
+Cassels--Tate pairings, hence corestriction is onto. This gives
+\eqref{normimage}. In particular
+\[
+                         D=m+2d,\qquad D_{a,a-1}=m.
+\]
+
+For each ramified prime $\ell$ write $p^{c(\ell)}$ for the
+inertia order, $b(\ell)=a-c(\ell)$, and
+$e_\ell=\dim E(\F_\ell)[p]$. Call it visible if $e_\ell>0$.
+Let $u$ count visible primes of full inertia order, and $v$
+the remaining, delayed, visible primes. Put
+$k_0=\sum_{b(\ell)=0}e_\ell$. By base Selmer vanishing and
+inflation--restriction, $k_0=\dim W_1^{\langle\sigma\rangle}$
+as in \cite[Lemma 2]{Count}. Hence
+\begin{equation}\label{first}
+           u\le k_0\le \dim W_1\le m+Z.
+\end{equation}
+
+For $a\ge2$ consider $L/L_1$. Every ramified prime still
+ramifies in this extension. Over $L_1$, relax the local
+conditions in $V_1$ at every prime $w$ above these primes.
+The dimension gained is at least the sum of the local
+quotient dimensions minus $\dim V_1$ by Poitou--Tate
+and self-duality. All these classes restrict injectively
+into $V_a^{\langle\sigma^p\rangle}$, since inertia kills the
+tame readings and $E[p](L)=0$. Consequently
+\begin{equation}\label{second}
+         D-Z\ \ge\ \sum_w\dim E(\F_w)[p]\ \ge\ k_0+2v .
+\end{equation}
+Indeed a delayed prime splits in $L_1$ or is inert there.
+In the first case it gives $p$ copies. In the second, its
+Frobenius on $M$ becomes the identity, since a visible
+prime has determinant one modulo $p$ and its Frobenius
+is unipotent. Full primes contribute $e_\ell$ each.
+
+Combining \eqref{first} and \eqref{second},
+\begin{equation}\label{sharp}
+             2(u+v)\le k_0+D-Z\le m+D=2r .
+\end{equation}
+For $a=1$ the same conclusion follows from $u\le k_0\le D=m$ and $v=0$. The estimate for at most $r$
+visible primes in \cite[\S7]{Count} gives the claimed upper
+bound. The lower bound follows from $N_{\triv}(X)$.
+For $a=1$, equality in the visible count makes all of
+$X_1=W_1$ fixed. The terms with fewer visible primes are
+of lower order, proving the degree-$p$ assertion.
+
+\begin{prop}\label{leading}
+Suppose $p$ is odd, $a\ge2$, and the field has $r$ visible
+primes. Then $W_a$ is fixed by $\sigma^p$. There are $m$
+full visible primes, all with $e_\ell=1$, and $t_c$ delayed
+visible primes of inertia order $p^c$ for each $c<a$,
+all inert in $L_1$. For a delayed prime both $e_\ell=1$
+and $e_\ell=2$ are allowed. The alternating matrix of
+\cite[Section 3]{Count} at the full visible primes is
+nonsingular.
+\end{prop}
+
+\begin{proof}
+Equality in \eqref{sharp} forces equality in \eqref{first}
+and \eqref{second}. Lemma~\ref{tel} gives $Z=0$. Hence
+$u=k_0=m=\dim W_1$, so $W_1$ is fixed pointwise.
+Each delayed visible prime is inert in $L_1$ since $p>2$.
+The norm to $\Q$ kills $X_1$, as $\Sh(E/\Q)=0$.
+For any element $x$ of order $p^h$, $h\ge2$, that norm
+differs from $px$ by an element killed by $p^{h-2}$:
+$\sigma-1$ lowers the exponent by one power on $X_1$ and
+the linear coefficient $\binom p2$ is divisible by $p$.
+Thus $X_1=W_1$. The degree-$p$ criterion of \cite{Count}
+applied to $L_1$ gives the assertion about the matrix.
+
+For $j\ge2$ the same norm argument applies to
+$\sigma^{p^{j-1}}$, since $W_j$ is fixed by $\sigma^p$.
+Consequently $P_j$ has kernel precisely $W_j$, so that
+$X_{j-1}\simeq pX_j$ abstractly. In particular
+$\dim W_j=m+2\sum_{a-j<c<a}t_c$ for $j\ge1$.
+To identify the actual primes contributing at each step,
+we will prove below that every initial segment of the tower
+has exactly $m+2\#\{\ell\text{ delayed visible}:b(\ell)<j\}$
+as its Selmer dimension whenever the full matrix is
+nonsingular and all delayed primes are inert in $L_1$.
+Taking differences proves the claimed counts.
+\end{proof}
+
+\section{Sufficiency over the first field}\label{suff}
+
+Suppose now that $p$ is odd. Start with a cyclic field $L$
+of the indicated degree and splitting, with $m$ full visible
+primes of type $e_\ell=1$ and any list of delayed visible
+primes, each inert in $F=L_1$. Assume the alternating matrix
+at the full visible primes is nonsingular. Do not assume
+any higher local divisibility or any conclusion about points
+or the group upstairs. Let $I_j$ denote the set of delayed
+visible primes with $b(\ell)<j$.
+
+\begin{thm}\label{basechange}
+For this field $E(L)=0$, and for every $j\ge1$,
+\begin{equation}\label{all}
+    X_j\simeq(\Z/p^j)^m\ \oplus\
+       \bigoplus_{\ell\in I_j}(\Z/p^{j-b(\ell)})^2 .
+\end{equation}
+The action of $\sigma$ on $X_j[p]$ has one size-two Jordan
+block for each $\ell\in I_j$ with $e_\ell=1$. All other
+blocks have size one.
+\end{thm}
+
+\begin{proof}
+Over $F$ the criterion in \cite[Theorem 4]{Count} applies
+in degree $p$, giving $E(F)=0$, $X_1=(\Z/p)^m$ and
+$V_1=X_1$. From its proof we use two explicit facts:
+$V_1$ is spanned by the restricted single-prime classes at
+the full visible primes, and its unramified evaluations at
+these primes give an isomorphism to the direct sum of their
+one-dimensional unramified quotients.
+
+At each delayed visible prime $\ell$, $M$ splits over the
+unique place of $F$. Every class in $V_1$ localizes to zero
+there. Indeed the classes come from unramified classes over
+$\Q_\ell$, so their Frobenius values are multiplied under
+restriction by $1+g+\cdots+g^{p-1}=0$, with $g$ the
+residual Frobenius. This uses $g=1+J$ with $J^2=0$ and
+$p$ odd. An invisible prime remains invisible in any
+$p$-power residue extension because nontrivial eigenvalues
+in characteristic $p$ have order prime to $p$.
+
+For $j\ge2$ the invariant space
+$V_j^{\Gal(L_j/F)}$ descends to $V_1$ relaxed at the old
+full primes and at $I_j$. This follows by the same inertia
+and inflation--restriction argument as in
+\cite[\S3]{Count}. No tame readings at the old primes are
+possible: pair any relaxed class over $F$ with all of $V_1$
+by global reciprocity. The new evaluations of $V_1$ vanish,
+and the old evaluations are surjective. Conversely at every
+new prime the tame readings are arbitrary by Poitou--Tate,
+since the base group $V_1$ vanishes there locally. We may
+therefore choose classes $Z_i(x)$ over $F$, supported at one
+delayed prime $v_i$ in the sense of the Kummer conditions,
+with any tame value $x\in M$. They may be normalized uniquely
+to have zero old evaluations by subtracting elements of $V_1$.
+This normalization does not change any new evaluation.
+
+\paragraph{The new matrix.}
+Write $g_i$ for the original Frobenius on $M$ at $v_i$ and put
+$D_i=M^{g_i}$, a line or all of $M$. Use the Frobenius lift
+$\phi_i^p$ at the place of $F$ over $v_i$, where $\phi_i$
+is a Frobenius lift over $\Q$. In compatible local coordinates
+define
+\[
+           U_{ik}x=Z_k(x)(\phi_i^p),\qquad i,k\in I_j .
+\]
+Then
+\begin{equation}\label{tri}
+         U_{ik}D_k=0,\qquad
+         \im U_{ik}\subseteq D_i^\perp\subseteq D_i
+\end{equation}
+with perpendicular taken under the local Weil pairing.
+
+To prove the first equality, each $x\in D_k$ is the tame
+reading of a single-prime class over $\Q$, by the base
+Selmer vanishing. Its restriction to $F$ gives the desired
+class before normalizing old evaluations. At other delayed
+primes its unramified evaluations vanish by the norm sum
+above. At its own prime the cocycle formula on $\phi_k^p$
+gives the very same sum, so that evaluation also vanishes.
+The normalization preserves these zeros. For $i\ne k$,
+reciprocity applied to an $i$-class with input in $D_i$
+and an arbitrary $k$-class proves the image containment
+using the perfect tame--unramified pairing. On the diagonal,
+self-pairing as in \cite[\S3]{Count} gives
+$[x,U_{ii}x]=0$ for every $x$, since the module splits
+locally over $F$. On a plane $U_{ii}$ is then scalar and
+vanishes because it kills $D_i\ne0$. This proves \eqref{tri}.
+
+\paragraph{Evaluation upstairs.}
+At each delayed visible prime, inertness in $F$ means that
+the Frobenius value $s_i=\theta(\phi_i)$ of the global
+character $\theta:G_\Q\to\Z/p^a$ is a unit. Normalize
+the tame generator $\tau_i$ to have reading $p^{b(v_i)}$.
+There is just one prime above $v_i$ at every layer.
+For $i\in I_j$ an upstairs Frobenius lift is
+$\phi_i^{p^{b(v_i)}}\tau_i^{-s_i}$, taking an integer
+representative for $s_i$. Thus on the normalized new
+classes the evaluation matrix modulo $p$ is
+\begin{equation}\label{pivot}
+           \left(p^{b(v_i)-1}U_{ik}\right)_{i,k}
+                         -\operatorname{diag}(s_i I_2).
+\end{equation}
+It is invertible: the first term maps into $\bigoplus D_i$
+and kills that subspace, and the diagonal term preserves it
+and is invertible. The old classes have zero new evaluations.
+Their old matrix remains invertible on passage from $F$,
+since these extensions are totally ramified at old primes
+and the classes are locally unramified there over $F$.
+
+Evaluation gives an equivariant map from $V_j$ to the sum
+of the old unramified quotients and the new copies of $M$.
+This target is fixed by $\Gal(L_j/F)$. We have shown
+that evaluation on invariants is an isomorphism. The
+kernel on the whole group therefore vanishes by the
+fixed-vector property. In particular
+\begin{equation}\label{residual}
+          V_j=V_j^{\Gal(L_j/F)},\qquad \dim V_j=m+2|I_j|.
+\end{equation}
+For the full group $\Gal(L_j/\Q)$, an old unramified
+quotient has trivial action. A new copy of $M$ has
+action by a unit power of $g_i$, since inertia acts
+trivially on the coefficients and $\theta(\phi_i)$ is
+a unit. This proves the claimed block counts once we
+identify $V_j=X_j[p]$.
+
+\paragraph{From residual to whole groups.}
+The torsion-in-abelian-fields observation in \cite{Count}
+applies, and the action of $\Gal(L_j/F)$ on $E(L_j)/pE(L_j)$
+is trivial by \eqref{residual}. The odd-prime congruence
+argument of \cite[\S3]{Count} implies that all points
+already lie in $E(F)=0$. Thus $V_j=X_j[p]$. For $j\ge2$
+the relative norm has kernel exactly $X_j[p]$ by the
+exponent-lowering argument in Proposition~\ref{leading}.
+Its image is contained in the restriction of $X_{j-1}$.
+Starting at $X_1$ this gives finiteness at every stage.
+Corestriction is now surjective by the perfect pairings,
+so $X_{j-1}\simeq pX_j$ abstractly. Together with
+\eqref{residual} this proves \eqref{all}.
+\end{proof}
+
+This proves the assertion used at the end of
+Proposition~\ref{leading}. In particular the necessary
+leading conditions there are sufficient. No classification
+of the possible nonleading configurations was used.
+
+\section{Conditional laws}\label{laws}
+
+For odd $p$ the following refinement describes more than the
+fraction of fields with trivial action. Label positions of
+the same type in a uniformly random order. With probability
+tending to one in the family counted by $N_{\abst}(X)$,
+the visible primes are those of Proposition~\ref{leading}.
+
+\begin{thm}\label{law}
+For each of the $m$ full positions sample a uniform
+$g\in\SLT(\Z/p^a)$ conditioned on its reduction modulo $p$
+being nonidentity unipotent. For each of the $t_c$ delayed
+positions of inertia order $p^c$, sample independently
+a uniform $g\in\SLT(\Z/p^c)$ conditioned on its reduction
+being unipotent, allowing the identity. All samples are
+independent. At a position of inertia order $p^c$ form
+\[
+                      \operatorname{coker}(g-I:(\Z/p^c)^2
+                                                 \to(\Z/p^c)^2).
+\]
+The direct sum of these finite groups gives the limiting law
+of $X_a^{\Gal(L/\Q)}$ conditional on the specified abstract
+group. Jointly the number of size-two blocks on $X_a[p]$
+is the number of delayed samples with nonidentity reduction,
+with limiting distribution $\mathrm{Binomial}(d,1-p^{-2})$.
+\end{thm}
+
+\begin{proof}
+We detail how the averages of \cite{Count} change.
+Any configuration with fewer than $r$ visible primes is
+negligible by \cite[\S7]{Count} and \eqref{sharp}. This
+also proves the assertion about the leading configurations.
+Among the full positions, the congruence
+$\ell\equiv1\bmod p^a$ cancels the multiplicity
+$\varphi(p^a)$ of local characters. The conditional Frobenius
+in $\SLT(\Z/p^a)$ is uniform before imposing the local
+type. The fraction with nonidentity unipotent reduction
+is $1/p$, whereas the trivial-action calculation required
+a primitive fixed vector and gave $1/p^a$. At a delayed
+position of inertia order $p^c$ the new fraction with
+unipotent reduction is $p/(p^2-1)$, whereas the old
+fraction was $1/|\SLT(\Z/p^c)|$.
+
+All other weights are unchanged. In detail the
+$S$-unit reading group is the entire group at odd $p$.
+The condition of being inert in $L_1$ excludes precisely
+one of the $p$ residue values at each delayed position.
+Lemma 6 of \cite{Count} counts these values uniformly on
+the invisible part of the conductor. The proof of Lemma 7
+there permits any prescribed conjugacy-invariant type of
+the full Frobenius matrices in the indicated fixed torsion
+field: earlier labels still have independent translations
+by inertia over this field. Thus the same alternating-matrix
+probability multiplies every type. The separated prime
+intervals, omitted tuples, factorials, conductor Euler
+product and passage from characters to fields are identical
+to the proof of Theorem 1 there. This also proves independence
+in the limit for any refinement by the elementary divisors
+of the displayed matrices.
+
+By \cite[Lemma 2]{Count} the fixed group is the sum of
+the local point quotients modulo $p^c$. Reduction at a
+good prime and the Frobenius description of finite-field
+torsion identify the isomorphism type with that of the
+displayed cokernel. Indeed the kernel of $g-I$ gives
+the $p^c$-torsion, the finite point group modulo $p^c$
+has the same elementary divisors, and the square matrix
+has isomorphic kernel and cokernel by Smith form.
+The residual assertion follows from Theorem~\ref{basechange}
+and the fact that among the $p^2$ unipotent matrices
+modulo $p$ just one is the identity.
+\end{proof}
+
+For the entire group to be fixed, each of the local
+orders must be as large as possible. A full sample has
+a primitive fixed vector with probability $p^{1-a}$
+by the trace calculation of \cite[\S4]{Count}. A delayed
+sample must be the identity at level $c$. The conditional
+probability of this is
+\[
+     \frac{p^2-1}{p|\SLT(\Z/p^c)|}=p^{1-3c}.
+\]
+Multiplying proves \eqref{ratio} and completes
+Theorem~\ref{main}. This calculation describes the fixed
+group and the residual action. It leaves open a general
+classification of integral actions on the full primary group.
+
+\section*{Scope and status}
+The group-theoretic inequality applies also at two.
+For $a>1$ and $p=2$ we have given two-sided bounds up to
+constants. In that case the inequalities for the disjoint
+intervals need not be strict, and the sum of two Frobenius
+powers on a transvection need not vanish. No odd-prime
+limiting formula is asserted in that case. The results
+depend on the companion counting draft, in particular on
+its uniform averaging over varying sets of primes.
+These are research drafts under review by Willy Nilsson,
+with substantial AI assistance in discovery, derivation,
+writing and finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{Count} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/9d7d17951ee8d3c81afc212eafc06908c052a864/research-notes/historical-problems/restriction-kernels/counting.pdf}{Counting cyclic fields with a prescribed Tate--Shafarevich group at one prime}, research draft (2027).
+
+\bibitem{Whole} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/35b5064f11c44d7031451ecda79947ef2d2c9ff7/research-notes/historical-problems/restriction-kernels/whole.pdf}{Prescribing the whole primary Tate--Shafarevich group of one elliptic curve}, research draft (2027).
+
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+
+\bibitem{PS} B. Poonen and M. Stoll,
+\href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate
+pairing on polarized abelian varieties}.
+\end{thebibliography}
+\end{document}
+

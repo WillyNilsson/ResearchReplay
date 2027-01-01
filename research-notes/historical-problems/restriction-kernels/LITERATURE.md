@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## The count with unrestricted action
+
+* [The actions draft](actions.pdf) is a continuation of the conductor calculation. It uses the previous paper's uniform estimates and the arithmetic criterion at the first layer. Conditional on the specified abstract group and zero points, it proposes a limiting joint law for the fixed subgroup and the residual action at odd primes. The distribution is over cyclic fields ordered by conductor. It differs from varying an auxiliary prime with the other ramified primes held fixed.
+* The two-primary calculation deliberately retains two-sided bounds. At two both the strict inequality in the Jordan block argument and a norm-sum vanishing used in the proof for odd primes fail. The attached finite checks include these failures. A distribution on integral actions up to isomorphism is a separate question.
+
 ## Counting by conductor
 
 * The [counting draft](counting.pdf) asks for an asymptotic with the full p-primary group prescribed on a fixed curve, trivial Galois action, zero point group and specified splitting, in fixed cyclic prime-power degree. The key distinction is between a factor of the maximal allowed order and one of smaller order. The proof uses fixed finite profiles throughout.
