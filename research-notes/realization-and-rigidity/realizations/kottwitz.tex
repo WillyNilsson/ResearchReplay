@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={Kottwitz realizations and the finite objects in numerical motives},
+pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Kottwitz realizations}
+\fancyhead[R]{\small\color{ink} Motives over a geometric finite field}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace /\enspace January 2027}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bQ}{\overline{\Q}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\oo}{\mathbf1}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\Kt}{\operatorname{Kt}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\VecSpace}{\operatorname{Vec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\crys}{\mathrm{crys}}
+\newcommand{\Af}{\A_f}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\W}{\mathcal W}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad JANUARY 2027}
+\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} Kottwitz realizations and the finite objects\\[2pt] in numerical motives\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small With substantial AI assistance from ChatGPT and Codex. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+Let $k=\overline{\F}_p$. Assuming numerical Hodge positivity, equality of numerical and homological equivalence for all finite realizations and connectedness of the numerical motivic group, we propose a construction of the Weil cohomology in Scholze's Conjecture~9.5 on smooth projective varieties over $k$. We do not assume the Tate conjecture. The connectedness hypothesis can be replaced by a rational comparison on the objects with finite tensor group. The proposed primitive sign theorem of the companion paper would supply the positivity input. Replacing equality of equivalences by algebraic Lefschetz inverses gives a version for numerical motives after tensor sections, with the same finite comparison hypothesis. We identify a separate obstruction of exponent dividing two to prescribing the positive real realization. A further result, independent of the connectedness and Lefschetz hypotheses, globalizes additive realizations using a real realization as input. We also show that a numerically trivial map vanishes in every finite realization whenever the Frobenius-trivial part of its internal Hom has finite tensor group. The geometric conjectures required for the full comparison are open.
+\end{abstract}
+
+\section{Results and hypotheses}\label{intro}
+
+Write $\N$ for rational numerical motives over $k=\overline{\F}_p$, including twists and summands. We use the cohomological convention $\LL=h^2(\PP^1)=\oo(-1)$ and the parity change of symmetry giving ordinary tensor symmetry on vector spaces. The degree projectors are algebraic. The category is semisimple Tannakian over $\Q$ \cite{KM,Jan,Milne94}. For Weil cohomology we restore the Koszul rule.
+
+For each prime $\ell\ne p$ the prescribed local theory is geometric $\ell$-adic cohomology in $\Q_\ell$-vector spaces, viewed as slope-zero objects of $\Kt_{\Q_\ell}$. At $p$ it is rational crystalline cohomology in isocrystals over $k$. At infinity we use the category of graded complex vector spaces with a grading-preserving antilinear $J$ squaring to $(-1)^i$ in grade $i$. These are the local targets of \cite[Construction~9.3]{Sch}. We use $\Kt_{\Q}$ for the category of representations of the global Kottwitz gerbe. The localizations and a sign convention on the real grading are specified in Section~\ref{germs}. Except in the additive statement, all local comparisons mean natural tensor isomorphisms on the indicated category, taken simultaneously for all its objects.
+
+Here are the geometric conditions used below.
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.8em]
+\item[\textup{(D)}] On all smooth projective varieties over $k$, for every prime including $p$, numerical equivalence on rational cycles coincides with homological equivalence in the prescribed theory.
+\item[\textup{(B)}] The ordinary complementary hard Lefschetz inverses are induced by rational correspondences, on all smooth projective varieties over $k$. It suffices to assume this in one of the $\ell$-adic theories, $\ell\ne p$.
+\item[\textup{(H)}] On primitive numerical classes in codimension $j$ the intersection form with $L^{n-2j}$ times $(-1)^j$ is positive definite, for all smooth projective $n$-folds and integral ample $L$, $2j\le n$.
+\end{enumerate}
+We recall why (D) implies (B). For (B) $\Rightarrow$ (H) we use the proposed primitive sign theorem of \cite{Signs}. Equivalently, every tensor result below can be read with (H) as a separate hypothesis. The arithmetic argument is independent of the proof of that sign theorem.
+
+An object is \emph{finite} if the tensor subcategory it generates has finite Tannakian group over $\bQ$. Write $\N_{\fin}$ for these objects. Here is a way of recognizing the subcategory purely from numerical correspondences.
+
+\begin{lemma}\label{finiteobjects}
+$\N_{\fin}$ consists of the summands of objects $U$ of positive rank $d$ with
+\begin{equation}\label{regular}
+                         U\otimes U\simeq U^{\oplus d}.
+\end{equation}
+All these objects have weight zero and their Frobenius germ is trivial. The numerical motivic group is connected if and only if every such $U$ is $\oo^{\oplus d}$.
+\end{lemma}
+\begin{proof}
+A $U$ as in \eqref{regular} has character satisfying $\chi(\chi-d)=0$. Hence $\chi=d$ on the identity component of its image group. A maximal torus acts trivially, by linear independence of its characters and nonnegativity of the multiplicities. The component is reductive, so the image is finite. Conversely in a finite tensor subcategory over $\bQ$, a multiple of the regular representation contains any prescribed representation and satisfies \eqref{regular}. It descends after taking further copies. Indeed one can define the representation over a finite extension and restrict scalars. After scalar extension this gives a sum of regular representations, since the regular representation is preserved by group isomorphisms. Isomorphism and split inclusion descend by the full-rank conditions on morphisms between semisimple objects. For example, an invertible linear combination of a rational basis of morphisms exists over $\Q$ if one exists over $\bQ$, by nonvanishing of a determinant. Weight and the semisimple Frobenius germ are actions of connected protori, see Section~\ref{germs}. Frobenius itself on a numerical motive becomes central in its endomorphism algebra after choosing a large enough finite field of definition, since one can descend a basis of that algebra. It is then semisimple since the center is a product of fields. Finally all component representations factor through some finite quotient.
+\end{proof}
+
+The local functors at the finite places on $\N$ are the prescribed ones under (D). On the finite subcategory, Proposition~\ref{finiteD} shows that the finite local actions already agree with the actual ones without (D). When (D) is absent we use a tensor section as in Section~\ref{sections}. We use the positive real functor $\omega_\infty^+$ obtained there under (B) and (H). On $\N_{\fin}$ all these functors take values in ordinary vector spaces over the corresponding completions, using the slope-zero and grade-zero equivalences.
+
+\medskip\noindent\textbf{Finite comparison condition (F).}
+For each finitely generated tensor subcategory $\E\subset\N_{\fin}$ there is a $\Q$-valued fiber functor whose extensions to the finite completions and $\R$ are tensor isomorphic to the indicated functors on $\E$. The $\Q$-valued functor may initially depend on $\E$.
+
+\begin{theorem}\label{main}
+Assume \textup{(D)} and \textup{(H)}. If the numerical motivic group is connected, there is a Weil cohomology on smooth projective varieties over $k$ with values in $\Kt_\Q$ whose localizations are tensor isomorphic to the prescribed étale and crystalline theories at every finite prime. Its real localization is pure of grade $i$ in degree $i$. The comparison includes all cycle classes, cup products, Künneth maps and correspondence actions.
+
+The same conclusion holds under \textup{(F)} in place of connectedness. More precisely, \textup{(F)} is necessary and sufficient for this conclusion with the additional requirement that the real localization agree with $\omega_\infty^+$ on $\N_{\fin}$. No compatibility with a chosen positive form on the other real objects is asserted here.
+\end{theorem}
+
+Thus the sufficient input under (D) concerns only finite tensor groups. The Tate conjecture over finite fields would make a much stronger assertion about the motivic group. Here the group can have an arbitrary connected reductive part compatible with the polarizations. We have no proof of (D), of connectedness or of (F) in general.
+
+\begin{theorem}\label{numerical}
+Under \textup{(B)}, \textup{(H)} and \textup{(F)} there is a faithful exact tensor functor
+\[
+                            \N\longrightarrow\Kt_\Q
+\]
+with all the finite local comparisons \emph{after the tensor section}. Its composite with the numerical motive of a smooth projective variety is a Weil cohomology satisfying hard Lefschetz. Its correspondence characteristic polynomials in each degree are the usual ones. The section may change the actual local action of a specified correspondence.
+
+One may replace \textup{(B)} here by the condition that every invertible numerical motive of weight zero have finite order under tensor product.
+\end{theorem}
+
+For both theorems Section~\ref{positiveobstruction} gives a separate, finite-stage obstruction of exponent dividing two to prescribing the positive real functor on the whole category. In particular positivity at infinity is not built silently into the assertion of Theorem~\ref{main}. Section~\ref{add} gives a result on additive functors that requires neither (B) nor (F), and uses a real functor as a separate input.
+
+\paragraph{Relation to previous work.}
+Scholze states the global problem in \cite[Conjecture~9.5]{Sch}. Under the full Tate conjecture, the motivic description by Langlands--Rapoport and Milne gives the comparison through the Weil-number protorus, as explained in \cite[\S14]{Iak}. Milne's work on gerbes \cite{Gerbes} treats the adelic compatibility and cautions against replacing cohomology of a protorus by the inverse limit of finite-level cohomologies. We keep the Weil-number action but work with a gerbe of tensor functors that can have noncommutative automorphism groups. The arithmetic steps use Tate--Nakayama duality and Kottwitz's classification of basic classes \cite{Kot}. The inverse limit in Section~\ref{limit} uses adelic class numbers to obtain actual local isomorphisms. No result on the Hodge conjecture for CM abelian varieties or on the Tate conjecture for abelian varieties is used.
+
+\section{The geometric input}\label{sections}
+
+Let $\M$ be the pseudo-abelian category of rational correspondences modulo the intersection of the kernels of the prescribed cohomologies, including degree pieces and twists. The Künneth projectors may be chosen at once. Descend to a finite field and use the Chinese remainder theorem on the pairwise coprime characteristic polynomials of Frobenius in different weights, with their full multiplicities \cite{Del,KM}. Morphisms defined over $k$ descend after a finite extension. Homological identities in all the theories are identities in $\M$. Put the parity change of symmetry on $\M$ as on $\N$.
+
+\begin{lemma}\label{section}
+The functor $\M\to\N$ has a tensor section. It can be used to obtain finite local tensor realizations $\omega_v$ of $\N$, preserving dimensions and the trace of every endomorphism. These functors are faithful and exact. Under \textup{(D)} the functor $\M\to\N$ is an equivalence.
+\end{lemma}
+\begin{proof}
+The trace radical in $\M$ is the numerical ideal by the diagonal trace formula, testing one degree at a time. On a homogeneous block the symmetry change contributes only a fixed sign. For summands insert the projectors. All object dimensions are nonnegative integers. Indeed the dimension is a rational categorical trace agreeing with the vector-space dimension in each realization. The exterior power above that dimension vanishes simultaneously. The category is therefore positive Kimura with endomorphisms of the unit $\Q$. Apply the André--Kahn theorem in \cite[Theorem~4.4.6]{OS}, and complete under summands. Idempotents lift because an element in the trace radical has all positive power traces zero and is nilpotent in every realization with a common bound given by the dimension. One can use the same test for identities with algebraic coefficients, provided one tests every embedding of the coefficient field into every algebraically closed realization field. The matrix of embeddings of a basis of a finite coefficient field is invertible by separability. A single embedding need not test linear independence. One can also apply the categorical Cayley--Hamilton identity directly for nilpotence after extending coefficients. The section preserves weights up to the canonical decomposition. A summand of a wrong weight would have numerical image zero and dimension zero. Faithfulness of $\omega_v$ follows from the trace pairing in the quotient and exactness from semisimplicity. The last assertion follows directly from (D). Different tensor sections are tensor isomorphic over the identity by \cite[Theorem~4.4.7]{OS}.
+\end{proof}
+
+For the $\ell\ne p$ realizations we have a single fiber functor over the ring $\A_f^p$ of finite adèles away from $p$. Take restricted products using the free parts of the integral cohomology groups. A rational correspondence preserves the lattices away from finitely many primes. The Künneth maps on free parts are isomorphisms away from finitely many primes. For instance the integral free-part Poincaré pairings are perfect, the map is an isometry for the tensor pairings and it is an isomorphism after inverting $\ell$. One can also use almost-everywhere torsion freeness. Tate trivializations can be chosen integral. Direct summands give finite projective modules, and exactness after the section follows by splitting. This adelic observation will concern a finite list of objects and maps at a time.
+
+\begin{lemma}\label{det}
+Condition \textup{(D)} implies \textup{(B)}. Under \textup{(B)} the inverses may be chosen simultaneously in all prescribed theories. If every weight-zero invertible object in $\N$ is torsion, \textup{(B)} holds as well.
+\end{lemma}
+\begin{proof}
+Under (D) the map on motives induced by $L^{n-i}$ between the complementary twists of $h^i(X)$ and $h^{2n-i}(X)$ becomes invertible under a faithful exact realization by ordinary hard Lefschetz \cite{Del}. Hence it is invertible in $\N=\M$. If an inverse is known just in one étale theory, it is an inverse numerically. A lift to $\M$ gives inverse identities up to elements of the trace radical, which are nilpotent by Lemma~\ref{section}. Correct the two composites by finite geometric series. This proves simultaneity.
+
+For the last assertion put $U=h^i(X)$, $b=\rk U>0$, $i<n$. Lefschetz and Poincaré duality give a pairing $U\otimes U\to\LL^i$. Its determinant is an actual morphism in $\M$
+\[
+         d:I=(\det U)^{\otimes 2}\otimes\LL^{-ib}\longrightarrow\oo.
+\]
+The line $I$ is invertible, as is verified by evaluation and coevaluation in the realizations. Its numerical image has weight zero. If a positive tensor power $I^{\otimes a}$ has numerical image isomorphic to $\oo$, lift an isomorphism $\oo\to I^{\otimes a}$ in the quotient to a map $h$ in $\M$. In one étale theory both $d$ and $h$ are nonzero maps of lines, the first by hard Lefschetz and the second by the numerical test. Thus $d^{\otimes a}h$ is a nonzero rational number. Contract $a-1$ factors to invert $d$, and apply the adjugate formula to invert the pairing. All operations are rational tensor operations using the modified symmetry.
+\end{proof}
+
+\paragraph{Real positivity.}
+We record the exact input needed in the arithmetic argument. Under (B) and (H), $\N$ has a tensor realization $\omega_\infty^+$ in real isocrystals carrying the signed primitive pairings
+\begin{equation}\label{primitive}
+          (-1)^{\lfloor i/2\rfloor}\int_X v w L^{n-i}
+\end{equation}
+to forms $g$ with $g(v,Jv)>0$ on nonzero primitive vectors. One can use the polarization formalism of \cite[\S3]{Pol} and \cite[\S5]{DM}. We give details by the compact argument of \cite{Real} in this simpler situation.
+
+The primitive objects and Tate powers generate $\N$ by (B). On a tensor product of primitive objects of degrees $i_j$ with even sum $2r$, the product of \eqref{primitive} is positive on rational tensors from $\LL^r$, after the Tate normalization. In fact their external product on $\prod X_j$ is primitive for the sum polarization, and the complementary power acts by the product of the individual powers times a positive multinomial coefficient. The Koszul sign on passing to product integration is $(-1)^{\sum_{j<k}i_ji_k}$ and
+\[
+           r+\sum_{j<k}i_ji_k\equiv\sum_j\lfloor i_j/2\rfloor\pmod 2.
+\]
+Apply (H). The same holds for sums of tensors in a fixed word, with duals converted by the pairings.
+
+Choose complex models of the primitive slots with $g$ the standard symmetric or alternating matrix, respectively $1$ or $\Omega=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ in blocks. Use $Jv=\bar v$ or $Jv=-\Omega\bar v$, respectively. For any finite tuple of rational tensors, put their unknown model values in the real forms of the even words fixed by $J^{\otimes}$. Let $P$ be the direct sum of those real spaces and $K$ the product of the compact orthogonal and compact symplectic groups on the slots. By the orthogonal and symplectic first fundamental theorems \cite{Weyl}, complete contractions span $\R[P]^K$. Evaluation by the original rational contractions defines a character $\phi$ on this algebra. Indeed the complexified contractions in these bases have rational coefficients. Their relations over $\R$ are generated linearly by rational relations, which hold in a split realization of $\N$.
+
+For every real polynomial $f(x)=\langle a,m(x)\rangle$, $m(x)=(1,x,\ldots,x^{\otimes d})$, averaging $f^2$ over $K$ gives $\|Bm(x)\|^2$ with $B$ the positive square root of the average of $kaa^t k^{-1}$. The equivariant map $B$ is a real linear combination of pairing diagrams, by the same invariant theory after dualizing. For rational combinations the norm evaluates under $\phi$ to a nonnegative number by the preceding primitive calculation, and density gives the same for real combinations. The real Nullstellensatz now solves the equations $q(x)=\phi(q)$ for all invariant polynomials $q$. Otherwise average a certificate $-1=\sum f_j^2+\sum h_i(q_i-\phi(q_i))$ and apply $\phi$. For all tuples at once, use the product of the compact spheres of their prescribed lengths. Every tensor identity with free slots follows by taking the norm of the difference. This gives the tensor functor, using all rational morphisms as tensors, then the summands. Tate lines are identified by their generators and the bookkeeping of twists is restored. The construction only used positive numerical pairings.
+
+For comparison with \cite{Signs}, given (B) a numerically primitive class has an algebraic lift primitive in the chosen cohomology. Apply the algebraic primitive projector to any representative. Its action in the numerical category is the primitive projection too. Semidefiniteness from the companion theorem thus implies (H), since the pairing is nondegenerate on the numerical primitive space by Lefschetz decomposition and numerical duality.
+
+\begin{corollary}\label{compact}
+For a finitely generated tensor subcategory containing $\LL$, the identity component of the real automorphism group of $\omega_\infty^+$ has compact kernel on $\LL$ in real points. Its maximal compact torus together with the central weight cocharacter gives a maximal real torus whose only split direction is the weight.
+\end{corollary}
+\begin{proof}
+Enlarge the finitely many generators to the primitive slots and Tate objects used to present them. On the enlarged group the subgroup fixing $\LL$ preserves both the positive Hermitian metrics and $J$. Its real points are compact. More precisely its complexification is a closed algebraic subgroup stable under the compact conjugation, since all the defining tensors are fixed by $J$ and the forms are preserved. Restriction to a full Tannakian subcategory is surjective on algebraic groups after splitting, and the kernel-on-$\LL$ groups map surjectively as well. A quotient of a compact connected real form has compact real points, by the Lie algebra and the central torus, or by \cite[\S2]{DM}. This applies to the identity components. The central cocharacter acts by $t^2$ on $\LL$, giving the remaining split direction.
+\end{proof}
+
+In particular under (B) and (H), a weight-zero line has finite tensor order. Its rational character is trivial on the connected compact part, since a compact connected group has no nontrivial continuous character to $\R^\times$. It is also trivial on the weight direction. Thus the criterion of Lemma~\ref{det} is an equivalence with this positivity input.
+
+\section{Weil germs and the gerbe of comparisons}\label{germs}
+
+Let $W$ be the group of germs of Weil numbers at $p$ \cite[\S\S2--3]{Milne94}. A representative over $q=p^a$ is an algebraic number $\alpha$ whose complex absolute values are all $q^{m/2}$ for an integer $m$ and which is a unit at every finite place away from $p$. Passing to $q^b$ replaces $\alpha$ by $\alpha^b$. We write this group additively when regarding it as a character lattice. The weight-one germ $e$ represented by $p$ over $p^2$ gives a Galois-equivariant splitting
+\[
+                     W=\Z e\oplus W_0.
+\]
+Here $W_0$ is uniquely divisible, since one can take roots of weight-zero numbers and all roots of unity disappear. In particular $W$ is torsion-free. Write $P$ for the protorus with character group $W$.
+
+\begin{lemma}\label{central}
+There is a central action of $P$ on $\N$. On the local realizations of Lemma~\ref{section} its character spaces after splitting agree with the sums of generalized Frobenius eigenspaces of each germ.
+\end{lemma}
+\begin{proof}
+First work in $\M$. Descend any finite diagram to a common finite field. Split coefficients and apply the spectral idempotents of the Frobenius correspondences, grouping the eigenvalues with the same germ. These idempotents are polynomials with algebraic coefficients, using the full characteristic polynomials. A further extension leaves the grouping unchanged. A change of model is harmless since the comparison of models also descends after a finite extension. Every morphism respects the grouping, including twists with the appropriate Frobenius factor. The product grouping is the sum of the characters, by the tensor product of generalized eigenspaces. All constructions are Galois equivariant on the character labels. This describes the central action in $\M$ and hence in $\N$.
+
+There is one point about lifting back. Apply the section to a germ idempotent on a numerical object. The result commutes with the intrinsic germ idempotent on the lift, by naturality. These two idempotents are equal modulo the trace radical, including after extending coefficients. Their difference is nilpotent by the power-trace argument. Commuting idempotents with nilpotent difference are equal. This proves the last assertion.
+\end{proof}
+
+Write $\D_{\Q}$ for the band of the global Kottwitz gerbe. We specify the homomorphism
+\[
+                           \D_\Q\longrightarrow P
+\]
+by its map on characters, as in \cite[\S14.2]{Iak}. For a totally imaginary Galois number field $K$ containing a representative $\alpha$ over $p^a$, enlarge $K$ so the finite coefficients in the next formula are integral. For $w\mid p$ normalize $v_w(p)=1$. Send $[\alpha]$ of weight $m$ to
+\begin{equation}\label{divisor}
+              \sum_{w\mid p} [K_w:\Q_p]\frac{v_w(\alpha)}a [w]
+                         -\sum_{w\mid\infty} m[w].
+\end{equation}
+This lies in the degree-zero subgroup of the free abelian group on places, by the product formula. Integrality can be arranged by increasing the local degrees at $p$. The transition on a place $w$ sends it to the sum of the places over it weighted by the local degrees, exactly as required by \eqref{divisor}. Zero image would give a unit of absolute value one at all complex embeddings and hence a root of unity. This proves injectivity on characters.
+
+With a choice of places above the rational ones, localization at a finite $v$ reads the coefficient at the chosen place divided by its local degree. At infinity it reads the coefficient at a complex place. We number the real grades by the negative of that character, an inversion of the grading convention that preserves $J^2=(-1)^i$. The resulting labels are zero at $\ell\ne p$, $v_w(\alpha)/a$ at $p$ and $m$ at infinity. We use the local isocrystal equivalence for which the character $b/a$ gives slope $b/a$ \cite[\S\S7--8]{Iak}. For example in $\Q(\sqrt{-1})$ the number $2+\sqrt{-1}$ over $\F_5$ has slopes $0,1$, even though it is fixed by the decomposition groups above $5$. One should not infer slope $m/2$ from local Galois invariance in the calculation at $p$ in \cite[\S14.3]{Iak}. The labels above only require the character map and localization of the Kottwitz gerbes \cite[\S\S10--14]{Kot}. They do not require a Tate conjecture. We work with compatible local gerbe morphisms on the finite stages used here. If only their band maps are fixed, existence on each stage follows from localization of the fundamental class \cite[\S7]{Kot}. Compatible choices on a countable tower follow by taking the inverse limit of the finite nonempty sets of isomorphism classes of such morphisms, which are torsors under local $H^1$ of the target tori. Then choose transition isomorphisms on the chain. Our comparison works with any such fixed choices.
+
+Let $u$ denote the resulting central action of $\D_\Q$. Its finite localizations are the intrinsic local actions. At $p$, on a model over $\F_{p^a}$ the $a$-th power of crystalline Frobenius is linear there and is the action of the Frobenius correspondence. The slopes are its eigenvalue valuations divided by $a$. The grouping in Lemma~\ref{central} therefore gives the prescribed slope grading. The real localization of $u$ is the weight grading, so $\omega_\infty^+$ also has the prescribed action.
+
+\subsection{Finite stages}
+
+Take a finitely generated full tensor subcategory $\T\subset\N$ containing $\LL$ and closed under summands. Choose a Galois-stable lattice
+\[
+             \Lambda=\Z e\oplus \Lambda_0\subset W,\qquad
+                   \Lambda_0\subset W_0
+\]
+containing all characters in a tensor generator. The torus $S$ with this character lattice is a quotient of $\D_\Q$. Push the Kottwitz gerbe forward along this quotient and write $\K_S$ for the resulting $S$-gerbe. Its representations are exactly the global representations whose weights lie in $\Lambda$. This can be seen over a splitting field, where the assertion is the weight decomposition, and then by descent.
+
+Consider the following stack $\X_\T$ over $\Q$. An object over $R$ is a tensor functor on $\T$ into vector bundles on $(\K_S)_R$, exact and faithful on geometric fibers, for which the band acts by the given central action $u$. More explicitly, on a splitting of the gerbe it is a fiber functor with the prescribed weights on the images of all the germ projectors. All isomorphisms are tensor isomorphisms. Enlarging $\Lambda$ gives an equivalent stack by the same weight argument.
+
+\begin{lemma}\label{twisting}
+The stack $\X_\T$ is an algebraic gerbe with the same geometric automorphism group and outer Galois action as the fiber gerbe of $\T$. Its objects over $\Q_v$ are equivalently the local tensor realizations of $\T$ with the prescribed localized action. This holds even when distinct global weights coincide after localization. The given finite realizations define an object over $\Af$ whose localizations are the desired objects up to isomorphism.
+\end{lemma}
+\begin{proof}
+After neutralizing $\K_S$, the group $S$ acts on any fiber functor by the prescribed central action. This is the unique such action, and every tensor isomorphism respects it by naturality of the projectors. Thus locally the stack is the fiber gerbe of $\T$, of finite type by the tensor generator. Changing the neutralization twists by central automorphisms, so it leaves the band unchanged. Pullback from $\K_S$ along the local gerbe morphism gives an equivalence on these stacks, since after neutralization on both sides it amounts to restriction of a prescribed action. The underlying fiber functor can be recovered on either side. An isomorphism on the local side respects all the original germ projectors, since these are morphisms after coefficient extension. This explains why merging local characters introduces no extra isomorphisms. Descent gives the claim over $\Q_v$.
+
+We justify the adelic assertion, including the choices of local neutralizations. Away from $p$ the band map is trivial. The localization on $\K_S$ there is consequently evaluation at an object $s_\ell$ over $\Q_\ell$. We show that these objects can be represented simultaneously over $\A_f^p$.
+
+Choose $n$ divisible by the degree of a splitting field of $S$. Enlarge $\Lambda$ to $\Lambda'=\Z e\oplus n^{-1}\Lambda_0$, with corresponding torus $S'$. Under the natural identifications the map $S'\to S$ is the identity on the split factor and multiplication by $n$ on the other factor. Thus
+\[
+                       H^1(\Q_\ell,S')\longrightarrow H^1(\Q_\ell,S)
+\]
+is zero, by Hilbert 90 and restriction followed by corestriction. The object $s_\ell$ is the image of the corresponding local object for $\K_{S'}$. Any two choices at that larger level have isomorphic images.
+
+For clarity, represent $\K_{S'}$ by a $2$-cocycle over one finite Galois extension $E/\Q$ splitting $S'$ and neutralizing the gerbe. Away from finitely many primes the extension is unramified and all entries are integral in the unramified torus. The local cocycle can then be killed by an integral cochain. Indeed for an unramified extension of local fields the cyclic $H^2$ on the integral points is the cokernel of the norm, which vanishes. The norm on restriction of scalars has smooth connected torus kernel over the integers, so surjectivity on integral points follows by Lang's theorem and Hensel lifting. The description over $E\otimes\Q_\ell$ is the same by Shapiro. At the remaining primes $\ell\ne p$ the given localization supplies a trivialization, expressible over $E\otimes\Q_\ell$ since the torus is split there. The cochains together give an adelic object, and its image for $\K_S$ has the required local isomorphism classes. Using this object and the restricted product in Section~\ref{sections} gives the claimed object of $\X_\T$ away from $p$. Append the given point at $p$.
+\end{proof}
+
+\begin{proposition}\label{finiteD}
+Let $X,Y\in\M$ have numerical images $\bar X,\bar Y$. If the germ-zero direct summand
+\[
+                        V=(\bar X^\vee\otimes\bar Y)^P
+\]
+is finite in $\N$, then $\Hom_\M(X,Y)\to\Hom_\N(\bar X,\bar Y)$ is an isomorphism. In particular on the whole finite subcategory the comparison condition (F) is intrinsic. No assumption \textup{(B)}, \textup{(H)} or \textup{(D)} is needed for this assertion at the finite places.
+\end{proposition}
+\begin{proof}
+Surjectivity holds by the quotient construction. We may identify $X,Y$ with the section lifts of their numerical images by lifting the isomorphisms in the quotient and correcting the composites by nilpotence. Let $f:X\to Y$ lie in the numerical ideal. In a split local realization its vector $v$ lies in the realization of $V$ by Lemma~\ref{central}. Every homogeneous invariant polynomial of positive degree on this space for the numerical tensor group vanishes at $v$. Indeed, polarize the polynomial to an invariant multilinear form. Tannakian duality expresses this form as a linear combination, over the splitting field, of numerical morphisms $V^{\otimes m}\to\oo$. Compose with the projector onto $V$, lift by the section and contract with $f^{\otimes m}$. The result is a numerically trivial scalar and hence zero.
+
+When $V$ is finite, use the finite geometric image group $B$. For $v\ne0$ choose a linear form $l$ nonzero on every point of the orbit, over the algebraically closed coefficient field. The polynomial $\prod_{b\in B}l(bx)$ is invariant of positive degree and is nonzero at $v$, a contradiction. Thus $f$ vanishes in every finite realization. This gives $f=0$ in $\M$. For two finite objects the displayed $V$ is finite, so the joint homological quotient on the preimage of $\N_{\fin}$ already agrees with the numerical one. In particular the finite-place input to (F) uses the actual actions on these summands.
+\end{proof}
+
+The proof more generally places any finite tuple of numerically trivial maps in the common null cone of the numerical tensor group, on the sum of their germ-zero spaces. If all germ-zero objects in $\N$ are finite, the proposition proves \textup{(D)}. In this last implication apply it to a cycle as a map from a Tate power, for every smooth projective variety.
+
+\subsection{Finite markings}
+The same construction of the comparison gerbe allows a finite marking. Put $\E=\T\cap\N_{\fin}$. Over a splitting field this is the category of representations factoring through the group of components, so it is a finite tensor subcategory. The action $u$ is trivial there. Restricting an object of $\X_\T$ to $\E$ gives an ordinary fiber functor by descent along $\K_S$. Fix a rational fiber functor $\eta$ on $\E$ and take the gerbe
+\begin{equation}\label{marked}
+          \Y_\T=\{(F,a):F\in\X_\T,\quad a:F|_\E\xrightarrow{\sim}\eta\}.
+\end{equation}
+Its geometric automorphism group is the identity component of that of $\X_\T$, since over an algebraically closed field the restriction is surjective on groups and the kernel is the identity component. This also proves local nonemptiness and transitivity, so it is a gerbe. If local identifications on $\E$ have been chosen at all finite places, they give the marking over $\Af$. Indeed the isomorphism scheme for the finite subcategory is finite étale. A tuple of local points of a finite scheme over the adèles combines to an adelic point, by integrality away from finitely many primes of the coordinates satisfying monic equations. The same argument applies to the isomorphism scheme of two ordinary fiber functors on $\E$.
+
+\section{Descent with a connected reductive band}\label{arithmetic}
+
+We isolate the arithmetic assertion. All the groups in this section are of finite type. For a gerbe with connected reductive geometric automorphism group, its band specifies the group up to inner twisting, and in particular specifies its center. We use its quasi-split representative over $\Q$, obtained by lifting the outer Galois action by a pinning. We say that the band satisfies the following condition at infinity.
+\begin{description}[leftmargin=2em]
+\item[\textup{(R)}] There is a real object and a maximal torus of its automorphism group whose real split cocharacter space is spanned over $\Q$ by central cocharacters defined over $\Q$ in the band.
+\end{description}
+This includes a compact real group and the case of Corollary~\ref{compact}, where one central cocharacter suffices. For another inner form at infinity a fundamental torus transfers, with its central directions unchanged \cite[\S13.5]{Kot}.
+
+\begin{theorem}\label{descent}
+Let $\Y$ be a gerbe over $\Q$ with connected reductive band satisfying \textup{(R)}. Given an object $y_f\in\Y(\Af)$, there exists $y\in\Y(\Q)$ together with an isomorphism $y_{\Af}\simeq y_f$. The set of isomorphism classes of possible $y$ without the adelic isomorphism is finite.
+\end{theorem}
+
+The real object is used in constructing the descent. Its own isomorphism class need not be preserved. We first prove the torus calculation that accounts for this freedom.
+
+\begin{lemma}\label{torus}
+Let $T/\Q$ be a torus, $L/\Q$ a finite Galois splitting field with group $\Gamma$, $Y=X_*(T)$, and $c$ a complex conjugation in $\Gamma$, possibly $1$. Suppose
+\begin{equation}\label{real}
+                     (Y\otimes\Q)^c=(Y\otimes\Q)^\Gamma.
+\end{equation}
+Then
+\[
+  H^2(\Q,T)\longrightarrow\prod_v H^2(\Q_v,T)
+                  \quad\text{is injective},\qquad
+  H^1(\Q,T)\longrightarrow\bigoplus_{v<\infty} H^1(\Q_v,T)
+                  \quad\text{is surjective}.
+\]
+\end{lemma}
+\begin{proof}
+Use the exact sequence of $\Gamma$-modules
+\[
+        1\longrightarrow T(L)\longrightarrow T(\A_L)
+         \longrightarrow Y\otimes C_L\longrightarrow 1
+\]
+where $C_L$ is the idèle class group. The Tate--Nakayama isomorphisms for the global and local fundamental classes identify the map on $H^1$ from the adèles to $Y\otimes C_L$ with
+\begin{equation}\label{TN}
+             \bigoplus_v\widehat H^{-1}(\Gamma_w,Y)
+                     \longrightarrow \widehat H^{-1}(\Gamma,Y),
+\end{equation}
+the sum of corestrictions, choosing $w$ above $v$. See \cite[\S1.5 and \S6]{Kot}. In degree $-1$ these are the natural maps on coinvariants restricted to the kernels of the norm maps.
+
+The summand at infinity alone surjects. Indeed for any $a\in Y$ with $N_\Gamma a=0$ we also have $N_{\langle c\rangle}a=0$. To see this, split the rational representation as its invariants and a $\Gamma$-stable complement. By \eqref{real} the complement has no $c$-invariants, and $a$ lies in that complement. This proves the claimed vanishing integrally, since $Y$ is torsion-free. Thus any finite prescription in \eqref{TN} can be canceled at infinity. Exactness and Hilbert 90 give the $H^1$ assertion.
+
+The same surjectivity makes
+$H^2(\Gamma,T(L))\to H^2(\Gamma,T(\A_L))$ injective. A locally trivial class in $H^2(\Q,T)$ splits over $L$ by the Brauer local-global theorem there, since $T_L$ is split. It therefore comes by inflation from $H^2(\Gamma,T(L))$, with no ambiguity by Hilbert 90. Its local restrictions are zero already in the relative groups, again by Hilbert 90. These groups detect the image in $H^2(\Gamma,T(\A_L))$, by Shapiro and the vanishing for the unramified integral groups outside a finite set. This proves injectivity.
+\end{proof}
+
+\begin{lemma}\label{fundamental}
+Let $G$ represent the band in \textup{(R)} over $\Q$, and let $S_f$ be a finite set of finite places. There is a maximal $\Q$-torus $T\subset G$ satisfying \eqref{real}, elliptic modulo the center at $S_f$ and fundamental at infinity. At each $v\in S_f\cup\{\infty\}$ the maps
+\[
+          H^1(\Q_v,T)\to H^1(\Q_v,G),\qquad
+          H^1(\Q_v,T_{\ad})\to H^1(\Q_v,G_{\ad})
+\]
+are surjective, where $T_{\ad}$ denotes the image in $G_{\ad}$.
+\end{lemma}
+\begin{proof}
+At finite places choose maximal tori elliptic modulo the center, using the local existence theorem recalled in \cite[Proposition~13.1]{Kot}. At infinity take the fundamental torus obtained from (R). The torus in (R) is fundamental since the split rank is already the smallest allowed by the center. Transfer to $G_\R$ uses the inner-form assertion of \cite[\S13.5]{Kot}. These local choices are achieved up to conjugacy by a maximal $\Q$-torus. Choose regular semisimple elements in their Lie algebras and apply weak approximation in $\operatorname{Lie}(G)$. The map by conjugation from $G$ times the toral Lie algebra to $\operatorname{Lie}(G)$ is a submersion at those elements, by the root decomposition. Thus sufficiently close local approximations have the prescribed centralizer tori. For the resulting global torus the $c$-fixed rational cocharacters are spanned by the specified rational central cocharacters, giving \eqref{real}.
+
+The surjectivity at infinity is that of fundamental tori, also for the adjoint group. At finite places use \cite[Proposition~13.1(2)]{Kot}. A class in $H^1$ is a basic class with zero Newton point. A lift to $B(\Q_v,T)$ has zero Newton point too, since its image in $G$ is trivial on the Newton torus and $T\hookrightarrow G$ is injective. The same proof applies to $T_{\ad}\subset G_{\ad}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{descent}]
+Let $G^*$ be the quasi-split group representing the band. We recall the cocycle description to distinguish neutralization from prescribing a point. Choose an object over $\bQ$ and identify its automorphism group with $G^*_{\bQ}$. Pick isomorphisms from its Galois conjugates to it. Their actions on the group agree with the quasi-split semilinear action up to inner automorphisms. Multiplying the isomorphisms by group elements, arrange equality. The defects of the cocycle condition then form a central $2$-cocycle $z$ with class
+\[
+                               [z]\in H^2(\Q,Z(G^*)).
+\]
+All choices can be made continuously by first working over a finite Galois field of definition and then enlarging it for the adjustments. Explicitly, with isomorphisms $b_\sigma$ the defect is $b_\sigma\,{}^\sigma b_\tau b_{\sigma\tau}^{-1}$. A cochain $g_\sigma$ in $G^*(\bQ)$ with defect $z^{-1}$ corrects these isomorphisms to a descent datum. In particular at a place with a local object, $[z]^{-1}$ there is the boundary of a class in $H^1(\Q_v,G^*_{\ad})$.
+
+The class has zero localization outside finitely many places. A central cocycle is integral and unramified outside a finite set, and the unramified integral $H^2$ vanishes there. For a torus this was recalled in Lemma~\ref{twisting}, and for a finite group of multiplicative type one uses the cohomological dimension of the finite residue field away from the order of the group. Alternatively, embed the center in a quasi-trivial torus with torus quotient and use Lang's theorem on the quotient.
+
+Choose $T\subset G^*$ as in Lemma~\ref{fundamental} for the exceptional finite places. At each such place and at infinity the adjoint class just described lifts to $H^1(\Q_v,T_{\ad})$. By naturality of the boundary for
+\[
+                 1\longrightarrow Z(G^*)\longrightarrow T
+                          \longrightarrow T_{\ad}\longrightarrow1 ,
+\]
+the image of $[z]$ in $H^2(\Q,T)$ vanishes locally everywhere. Lemma~\ref{torus} kills it globally. A $T$-valued cochain correcting the defect now supplies a rational object $x$.
+
+Write $G=\Aut(x)$. The local differences between $x$ and $y_f$ form a tuple in $\bigoplus_{v<\infty} H^1(\Q_v,G)$. Indeed the isomorphism torsor is defined over $\Af$. Outside a finite set it has a smooth integral model with connected reductive structure group, where the torsor has a point by Lang's theorem and Hensel lifting. This spreading statement follows also by finite presentation over the union of the rings $\prod_{v\in S}\Q_v\times\prod_{v\notin S}\Z_v$ for finite $S$ of finite places, spreading the torsor identity as well. Choose a new $T\subset G$ by Lemma~\ref{fundamental} for the finite support of this tuple. Lift to local torus classes, using zero outside that support. Lemma~\ref{torus} gives a global class with all these finite restrictions. Twist $x$ by its image in $H^1(\Q,G)$, using the torsor of isomorphisms from $x$ to the desired object. This gives $y$. Its finite local isomorphisms can be taken simultaneously over $\Af$, by the same integral argument.
+
+Finally, after one such $y$ has been found the possible global classes differ by $H^1(\Q,\Aut(y))$ trivial at the finite places. This is a finite set by the finiteness of the global-to-local kernel and of $H^1$ at the real place. For a direct reference use \cite[Proposition~15.1 and \S15.7]{Kot}. The map on coinvariants in (15.12) has finite kernel by the homology sequence of
+$0\to\Z[V_L]_0\to\Z[V_L]\to\Z\to0$
+tensored with the finitely generated algebraic fundamental group, since $H_1$ of the finite splitting group on that lattice or module is finite. The underlying sequence is split over $\Z$. The cartesian diagram then gives finiteness with prescribed local classes.
+\end{proof}
+
+\section{Simultaneous comparison}\label{limit}
+
+A local comparison on each finitely generated tensor subcategory need not automatically give a comparison on their union. For example, on a tower of split tori with successive squaring maps, the valuations on $\Q_\ell^\times$ have transition maps $a\mapsto 2a$ on $\Z$. Translated images may be nested congruence classes defining a $2$-adic integer outside $\Z$. We allow rational changes of the transition isomorphisms in order to solve this problem.
+
+\begin{lemma}\label{inverse}
+Let $\Y_1\leftarrow\Y_2\leftarrow\cdots$ be a tower of finite-type gerbes over $\Q$ with linear algebraic geometric automorphism groups, possibly disconnected. Suppose we have compatible objects $b_{n,v}$ over $\Q_v$ for each finite $v$. Suppose that at every stage there is a rational object mapping to the prescribed classes at all finite places. Then one can choose rational objects, transition isomorphisms, and isomorphisms to $b_{n,v}$ at each finite $v$ compatible with every transition. The local transitions may be specified separately at different places.
+
+One may impose an additional prescribed compatible family at $\R$, provided a rational object exists at every level matching both prescriptions together. In either version, if the finite-place input objects and transition isomorphisms are adelic and all levelwise comparisons can be made over $\Af$, the compatible comparisons can be made over $\Af$ too.
+\end{lemma}
+\begin{proof}
+First, the set of rational isomorphism classes solving the finite prescription at one stage is finite. Given a solution with automorphism group $G$, it suffices to show finiteness of the kernel of $H^1(\Q,G)\to\prod_{v<\infty}H^1(\Q_v,G)$. Here are details of this standard finiteness argument. The image in $H^1(\Q,\pi_0 G)$ is finite. Indeed a locally trivial cocycle for the finite group is unramified outside the group's ramification set and cuts out, jointly with the action, a field of bounded degree by using the finite semidirect product. Apply Hermite--Minkowski and local finiteness of extensions of bounded degree. Twist by one solution in each nonempty fiber. We can now assume trivial image in the component cohomology and lift to $H^1(\Q,G^\circ)$. Outside a fixed finite set of places any such lift is locally trivial. Indeed there the component map is onto on local points, by spreading out the groups and applying Lang's theorem and Hensel lifting to the components. Thus the local kernel on $H^1$ from the identity component is trivial. On $H^1$ of the identity component we may pass to its reductive quotient, with injectivity by vanishing of $H^1$ for unipotent groups and their twists in characteristic zero. The remaining assertion for a connected reductive group follows from finiteness of local $H^1$ at the omitted places and finiteness of every global-to-local fiber, by twisting and \cite[Theorem~6.8]{Bor}.
+
+Take the inverse limit of the resulting nonempty finite sets of rational isomorphism classes. It is nonempty by compactness, since a choice at the highest level of a finite list suffices for that list. Choose representatives $a_n$ and preliminary rational isomorphisms on the successive restrictions. Put $G_n=\Aut(a_n)$ and
+\[
+             I_n=\prod_{v<\infty}\Isom((a_n)_{\Q_v},b_{n,v})(\Q_v),\qquad
+             P_n=\prod_{v<\infty}G_n(\Q_v).
+\]
+These are unrestricted products with the product topology. Each $I_n$ is a nonempty right torsor space for $P_n$. The preliminary choices give continuous transition maps $f_n:I_{n+1}\to I_n$ equivariant for rational group homomorphisms. The spaces
+\[
+                       I_n/\overline{G_n(\Q)}
+\]
+are compact Hausdorff. Indeed, choose a point and work in $P_n$. By finiteness of the adelic class number of a linear algebraic group \cite[Theorem~5.1]{Bor}, there is a compact subset $C$ of the restricted product $G_n(\Af)$ with $G_n(\Af)=C G_n(\Q)$. The restricted product maps continuously into $P_n$ with dense image. Its image in $P_n/\overline{G_n(\Q)}$ is therefore dense, but it is also the image of $C$, hence compact and closed in that Hausdorff space. This proves compactness for the unrestricted product. In particular we need no adelic bound on the chosen local transitions. These spaces have a compatible family of points by the finite intersection property. Choose representatives $i_n\in I_n$. Thus $i_n$ is in the closure of $f_n(i_{n+1})G_n(\Q)$.
+
+Equip every $I_j$ with a compatible complete metric $d_j$. Such a metric exists since each local group is locally compact and second countable, and a countable product of completely metrizable spaces is completely metrizable. We change the transitions successively. Suppose the first $n-1$ have been chosen, and write $F_{j,n}:I_n\to I_j$ for their composites, $1\le j\le n$, including the identity. By continuity and the closure statement, choose $g_n\in G_n(\Q)$ so that
+\begin{equation}\label{small}
+       d_j\big(F_{j,n}( f_n(i_{n+1})g_n),F_{j,n}(i_n)\big)<2^{-n}
+                         \quad(1\le j\le n).
+\end{equation}
+Use $i\mapsto f_n(i)g_n$ as the new transition, realized by changing the rational isomorphism at that step. This change does not affect the later preliminary maps between the still fixed representatives $a_m$. For fixed $j$, the sequence $F_{j,n}(i_n)$ is Cauchy by \eqref{small}. Its limit is a tuple of local isomorphisms. The limits commute with the new transitions by continuity.
+
+For the adelic variant use $G_n(\Af)$ and the adelic isomorphism spaces in the argument. They too are completely metrizable since they are locally compact and second countable, and compactness modulo the closure of the rational points follows directly from \cite[Theorem~5.1]{Bor}.
+
+For the additional real assertion restrict the initial finite sets to classes satisfying both prescriptions. After fixing the rational transitions by the finite-place argument, the real isomorphism sets form a tower of nonempty homogeneous spaces. If the group maps are surjective on algebraic groups, the images in a fixed group of real points contain its identity component by the submersion theorem, so nested images of the torsors stabilize. In general take the algebraic images first. At a fixed level the decreasing chain of closed algebraic image subgroups stabilizes by Noetherianity. Each real image then contains the identity component of the real points of this fixed algebraic image by the same submersion argument. There are finitely many real components, so the nested nonempty cosets stabilize. Successively choose preimages in these stable images. This gives the compatible real isomorphisms.
+\end{proof}
+
+\subsection{Handling the finite subcategories}
+
+Take an increasing sequence of full summand-closed tensor subcategories $\T_n$ with tensor generators, containing $\LL$ and exhausting $\N$. This is possible since $k$ is countable and the cycles have rational coefficients. Put $\E_n=\T_n\cap\N_{\fin}$. Under (F) there is a \emph{single} rational fiber functor $\eta$ on $\N_{\fin}$ with the prescribed local comparisons. Here are details.
+
+Use Lemma~\ref{inverse} on the ordinary fiber gerbes of $\E_n$, with the prescribed real objects too. It supplies the rational fiber functors with transition isomorphisms and all the local isomorphisms. Their finite-place tuples are adelic at each level, by finiteness of the isomorphism schemes. This constructs $\eta$ and the local markings. Notice that (F) did not assume compatibility as $n$ varies.
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{numerical}]
+Use the marked gerbes $\Y_{\T_n}$ of \eqref{marked} for this $\eta$, with the local objects of Lemma~\ref{twisting} and their chosen markings. Their connected reductive bands satisfy (R). In fact the real object from $\omega_\infty^+$ with its marking has automorphism group the identity component of the original group, so Corollary~\ref{compact} applies. The weight cocharacter is defined over $\Q$ and acts trivially on the finite subcategory. Theorem~\ref{descent} gives the levelwise solutions required by Lemma~\ref{inverse}. Each finite level needs its own adelic point to apply Theorem~\ref{descent}. The compatibility in Lemma~\ref{inverse} is required only place by place. It is given by the actual local Kottwitz morphism restricted to the increasing stages, together with the local markings. This distinction avoids an implicit assumption about higher inverse limits of local torus points.
+
+Apply Lemma~\ref{inverse}. The rational objects with the adjusted transition isomorphisms give a single tensor functor $\N\to\Kt_\Q$. Indeed, choose a stage containing each object and transport any finite diagram to a common higher stage. Compatibility on the chain gives the same answer at every higher stage, including for all tensor coherence diagrams. The local isomorphisms give simultaneous comparisons at every finite place.
+
+We may even arrange adelic comparisons if the localizations away from $p$ are chosen adelically on the indicated tower of tori. For this choice take adelic objects $s_n$ of $\K_{S_n}$ away from $p$ by Lemma~\ref{twisting}, with $S_n$ chosen using increasing lattices. The pushforward of $s_{n+1}$ and $s_n$ are locally isomorphic everywhere away from $p$, and their isomorphism torsor under $S_n$ has an adelic point by the same integral argument as in Theorem~\ref{descent}. Choose these transition isomorphisms. The input objects in the marked gerbes then have adelic transitions by the restricted product construction. Apply the adelic variant of Lemma~\ref{inverse}. For an arbitrary previously fixed family of localizations we assert the placewise version.
+
+The functor is exact by splitting and faithful by the trace pairing. On $h^i(X)$ it gives the required cohomology, with the Tate object the image of $\LL$ and with the ordinary geometric sign on exchanging cohomological factors. All Weil identities follow on applying the functor to the identities of correspondences in $\N$, and (B) gives hard Lefschetz. Weak Lefschetz follows from hard Lefschetz and the ordinary dimensions. The Kottwitz weights give the stated grade at infinity. The characteristic polynomials follow from the correspondence trace formula and Newton's identities, since the traces of all powers are unchanged in the quotient. Under (D) the comparison is with the actions of the actual cycles by Lemma~\ref{section}. Under (B) alone the comparison uses the section.
+
+Conversely, under (D) a cohomology with the finite comparisons factors through $\N$. In fact, a numerically trivial correspondence is zero in any prescribed finite realization. Localization on Kottwitz representations is faithful, as can be checked after splitting the gerbes, so that correspondence is already zero globally. The restriction to the finite subcategory takes values in $\VecSpace_\Q$, since the geometric band $\D_\Q$ is connected and its action through a finite group is trivial. Representations with trivial band action descend to vector spaces on the point. Thus the finite comparisons and the required agreement at infinity on this subcategory imply (F).
+\end{proof}
+
+\section{Prescribing the real realization}\label{positiveobstruction}
+
+The central action was a construction tool, but it is also forced by the comparisons and purity. Suppose a tensor functor $\N\to\Kt_\Q$ has the indicated finite comparisons and the real grading equals weight. After splitting, decompose an object by both its germ $\alpha$ and the characters $\delta$ of $\D_\Q$. These decompositions commute since the germ projectors are morphisms. If $(\alpha,\delta)$ occurs, so does $(\sigma\alpha,\sigma\delta)$ for every $\sigma\in\Gal(\bQ/\Q)$. At a chosen place over $v$ the localization of $\sigma\delta$ has the label specified by $\sigma\alpha$, by the comparisons and the real grading. Varying $\sigma$ gives all places of a common finite Galois field representing the characters. Thus every coefficient of $\delta$ agrees with \eqref{divisor}. The action is $u$.
+
+We now fix a solution $\eta$ of (F) on the finite subcategory and fixed local identifications, including the one with $\omega_\infty^+$ there. The additional prescription is that the global functor agree with $\omega_\infty^+$ on the entire category and that the comparisons respect those markings.
+
+\begin{proposition}\label{obstruction}
+At each stage $\T_n$ choose a rational solution $y$ in the marked gerbe matching all finite places, using Theorem~\ref{descent}. Put $G=\Aut(y)$ and let
+\[
+             \epsilon_\infty\in H^1(\R,G)
+\]
+be the torsor of isomorphisms from $y_\R$ to the prescribed real object. Let $\Lambda_G$ be the algebraic fundamental group of $G$, the cocharacters of a maximal torus modulo coroots, with its canonical Galois action. The obstruction at this stage is the image $o_n$ of $\epsilon_\infty$ in the torsion subgroup of the last group in
+\begin{equation}\label{ob}
+   H^1(\R,G)\longrightarrow B(\R,G)_{\mathrm{bsc}}
+      \xrightarrow{\kappa_G}(\Lambda_G)_{\Gal(\C/\R)}
+      \longrightarrow(\Lambda_G)_{\Gal(\bQ/\Q)} .
+\end{equation}
+The target torsion group has exponent dividing two. A global functor with all the prescriptions exists if and only if $o_n=0$ at every stage. In particular vanishing is independent of the choices of $y$.
+\end{proposition}
+\begin{proof}
+A twist of $y$ matching the prescribed object at all places is exactly a class in $H^1(\Q,G)$ with finite restrictions trivial and real class $\epsilon_\infty$. The criterion for this is \eqref{ob} equal to zero, by \cite[Proposition~15.6]{Kot}. Indeed the total localization theorem there is for basic classes. Here all specified Newton points are zero. A global lift has zero Newton point since the local restrictions jointly detect a global cocharacter of the Kottwitz protorus, by the place description of its character group. Thus the lift is in $H^1(\Q,G)$. This also proves that the image in \eqref{ob} is torsion, by the Newton description of $\kappa_G$ in \cite[Proposition~11.5]{Kot}.
+
+Take a maximal torus $T$ as in Lemma~\ref{fundamental}. Its cocharacters $Y$ surject onto $\Lambda_G$. On coinvariants the map becomes an isomorphism after tensoring with $\Q$, since the only invariant torus direction is the central weight and it survives in the abelianization, acting nontrivially on $\LL$. Hence each torsion coinvariant of $\Lambda_G$ lifts to a torsion coinvariant of $Y$. For a representative $a\in Y$ of the latter, $N_\Gamma a=0$ with notation as in Lemma~\ref{torus}. Thus $(1+c)a=0$ if $c\ne1$, and $a=0$ if $c=1$. In either case the coinvariant is killed by two.
+
+If all the obstructions vanish, at each stage the set of rational solution classes matching both prescriptions is nonempty and finite. Apply both parts of Lemma~\ref{inverse}. Necessity follows by restriction and by the forced central action above.
+\end{proof}
+
+For example, if the geometric groups in the marked gerbes are semisimple simply connected times the weight torus, the targets vanish. Compactness at infinity alone does not force the obstruction to vanish. Changing the real functor can be necessary in abstract descent.
+
+\begin{example}
+Let $\T=\Rep_\Q(\mathrm{PGL}_2)$ and take the split fiber functors at all finite places. At infinity take the fiber functor corresponding to Hamilton's quaternions. A rational fiber functor supplying all these choices would be a quaternion algebra split at every finite place and ramified at infinity. Brauer reciprocity forbids it. The prescribed real group is compact, and the obstruction group in \eqref{ob} is $\Z/2$. This example concerns the arithmetic assertion for a band of weight zero.
+\end{example}
+
+\section{An additive comparison without Lefschetz inverses}\label{add}
+
+Here is a separate statement that uses neither (B), (D), (H) nor (F). Retain the section of Lemma~\ref{section}. We require only the following real input.
+\begin{description}[leftmargin=2em]
+\item[\textup{(A)}] There is an additive $\Q$-linear realization of $\N$ in real isocrystals preserving the weight grading and the trace of every endomorphism (in particular the rank).
+\end{description}
+This is implied by the proposed real realization of \cite[Corollary~15]{Real}. In that application one may use the section chosen in the present paper and compose with the real realization on the joint homological category, since the latter maps to the homological category of the input étale realization. The statement below also identifies the exact role of this real input.
+
+\begin{theorem}\label{additive}
+Condition \textup{(A)} is equivalent to existence of a faithful exact $\Q$-linear \emph{additive} functor
+\[
+                       F_{\mathrm{a}}:\N\longrightarrow\Kt_\Q
+\]
+having the action $u$ on every object and the prescribed finite additive comparisons after the section. Given \textup{(A)}, we may match that real realization too. The functor is unique up to additive natural isomorphism. For every $r\ge1$ there is an $S_r$-equivariant natural isomorphism of $r$-additive functors
+\begin{equation}\label{weakK}
+       \bigotimes_{i=1}^r F_{\mathrm{a}}(X_i)
+                      \simeq F_{\mathrm{a}}\left(\bigotimes_{i=1}^r X_i\right).
+\end{equation}
+The choices for different arities need not be compatible with substitution. We do not obtain a tensor functor from this theorem alone.
+\end{theorem}
+
+\begin{proof}
+Necessity follows by real localization, since the finite comparisons force the traces and $u$ forces the grading. We give the construction for one simple numerical motive $M$ and its endomorphism algebra $D$. Write $E=Z(D)$ and $d^2=[D:E]$. The algebra $D$ is a division algebra. Over a splitting field $M$ has $d$ copies of one geometric simple of rank $a$ for each embedding of $E$. The number $a$ is independent of that embedding because categorical dimensions are preserved by Galois conjugacy. Thus $\rk M=[E:\Q]da$. Each embedding has a single germ character because the projectors are central. Equivalently the action of the band on $M$ is specified by a homomorphism
+\[
+                           \lambda:\D_{\Q,E}\to\G_{m,E}
+\]
+over $E$, and its conjugates. These assertions also follow by splitting $D$ and using the ranks of the matrix units.
+
+An additive functor on sums of $M$ amounts to an object $V$ of $\Kt_\Q$ with a left action of $D$. Equivalently, on the Kottwitz gerbe over $E$ one seeks a vector bundle of rank $da$ with scalar inertia $\lambda$ and a left action of $D$. Restriction of scalars gives $V$ and recovers the conjugate pieces. Let $c\in H^2(E,\G_m)$ be the pushforward of the Kottwitz class under $\lambda$. Only a finite torus quotient is used.
+
+We recall the elementary descent test. Choose a splitting field for $D$ and the finite gerbe data. The split module is the column representation of dimension $d$ tensored with a multiplicity space of dimension $a$. Choose lifts to $\GL_d$ of the projective descent matrices for $D$, with central defect cocycle $b$. Choose the convention in which the matrices for a bundle of character $\lambda$ must have defect $c$ (replace $c$ by its negative throughout if the opposite gerbe convention is used). The multiplicity space must then have projective descent of defect $c-b$ in additive Brauer notation. Such matrices exist precisely if
+\begin{equation}\label{index}
+                         \operatorname{ind}(c-b)\mid a.
+\end{equation}
+Indeed this is the image criterion for $H^1(E,\mathrm{PGL}_a)\to\Br(E)$, or equivalently the existence of a central simple algebra of degree $a$ in the indicated class. Cocycles with the same class can be matched by scalar cochains.
+
+At each finite completion of $E$ the local realization of Lemma~\ref{section} supplies exactly this descent problem with a solution. More explicitly use the localization of the Kottwitz class, the character on the given embedding of $E$, and the $D$-action on that piece. The local inertia labels match by Lemma~\ref{central}. At infinity the same holds by (A). For this step the trace condition on (A) matters. The traces of all central elements determine the dimensions on the embeddings by linear independence of the embeddings of $E$. Each dimension is $da$. Brauer--Hasse--Noether, together with equality of index and exponent over a number field and its completions, proves \eqref{index} globally.
+
+Once it exists, the resulting object with its $D$-action is unique up to isomorphism. Two choices become isomorphic over an algebraic closure, since the ranks, characters and $D$-modules there agree. The intertwining space is a vector space defined over the ground field and commutes with extension of scalars. The open subset of isomorphisms has a rational point by infinitude of the field. The same argument applies locally, even when localization merges characters. It gives the required local isomorphisms with their $D$-actions. Taking sums and summands on a skeleton of the semisimple category proves the additive functor assertion.
+
+For \eqref{weakK}, fix a tuple of simples and impose intertwining for their individual endomorphism algebras and for the permutations stabilizing the tuple. After localization at any $\ell\ne p$ an intertwiner exists by transport along the additive comparisons and the tensor structure of the local functor from Lemma~\ref{section}. After splitting it also respects the global character decompositions. Indeed these are given by the individual germ projectors and their sums on the product, and the comparison respects those endomorphisms. The intertwining problem therefore has an invertible solution over an algebraically closed extension, in the space of Kottwitz morphisms. As before, nonvanishing of the determinant gives a rational solution. Transport along permutations, choosing one tuple per orbit, and extend by multiadditivity. This proves \eqref{weakK}.
+\end{proof}
+
+\begin{corollary}\label{parity}
+For each simple $M$ with the notation of the proof and of weight $i$, the entire additive obstruction is the following parity rule. For every real embedding $\tau:E\to\R$ require $a$ even when
+\[
+  \begin{array}{ll}
+        i\text{ is odd} &\text{and }D_\tau\text{ is split},\\
+        i\text{ is even}&\text{and }D_\tau\text{ is nonsplit}.
+  \end{array}
+\]
+There are no conditions at complex places.
+\end{corollary}
+\begin{proof}
+At a real place $c$ is the class of Hamilton's quaternions in odd weight and zero in even weight. The column representation of a split algebra is real, while that of a quaternionic matrix algebra is quaternionic. Thus the rule is exactly \eqref{index} there. Over a complex place all Brauer classes vanish. Equivalently these local conditions construct (A) on simples and then by sums.
+\end{proof}
+
+The theorem compares all endomorphisms at once in the numerical category. In particular for the algebra of all correspondences acting on a fixed finite sum of homogeneous pieces, $F_{\mathrm{a}}$ retains the ordinary semisimplified action after scalar extension. Indeed the ideal of numerically trivial operators in the finite-dimensional image algebra after scalar extension is nilpotent. Its elements have all power traces zero, including after multiplying by any other operator. Conversely the Jacobson radical pairs to zero by trace. The quotient is the scalar extension of the numerical endomorphism algebra by nondegeneracy of its trace pairing. The semisimplification is determined by the traces on that algebra. For a smaller set of operators the assertion that always follows is equality of traces of all words, with no assertion that restriction of a semisimple module stays semisimple.
+
+\begin{example}[Why separate arities do not settle the comparison]\label{signexample}
+On $\Rep_\Q(\mu_2)$ let $U$ be the nontrivial simple and fix its multiplication $U^{\otimes2}\simeq\oo$. A fiber functor over a field $K$ of characteristic zero is specified up to isomorphism by a square class in $K^\times/K^{\times2}$, by reading this multiplication in a basis. As additive functors they are all isomorphic. Even the separate isomorphisms \eqref{weakK} pose no problem in this example. Prescribe the trivial square class at every finite prime except $3$, and a nonsquare unit at $3$. A global tensor comparison is impossible, since a nontrivial rational quadratic extension has infinitely many inert primes by Chebotarev. This illustrates both the need to retain tensor coherence and why a disconnected group requires attention. We do not assert occurrence of this example in motives.
+\end{example}
+
+\section*{Remaining questions and verification}
+
+Under \textup{(D)}, requiring the finite objects \eqref{regular} to be sums of units is a sufficient geometric input. Condition \textup{(F)} allows nontrivial finite objects and requires the simultaneous rational comparison on their morphisms and tensor products. Its restriction to a line of order two already tests a family of square classes as in Example~\ref{signexample}. The argument neither proves this comparison nor removes \textup{(D)} from the assertion about the actual local cohomologies. The additive argument uses the real input only at the infinite places and leaves the coherence of the Künneth isomorphisms open. We make no claim of external peer review or priority.
+
+The file \texttt{check\_descent.py} tests finite examples of the norm and coinvariant arguments, orbit separation, the multiplicity divisibilities, the weight labels and the inverse-limit adjustment. The checks are illustrative. They cannot establish arithmetic duality, the existence of comparison gerbes, or a conjecture on algebraic cycles.
+
+\begin{thebibliography}{99}\small
+\bibitem{Del} P.~Deligne, \emph{La conjecture de Weil II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{DM} P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, Lecture Notes in Math. 900 (1982), 101--228. \href{https://www.jmilne.org/math/xnotes/tc2022.pdf}{Corrected text}.
+\bibitem{Iak} S.~Iakovenko, \emph{Representations of the Kottwitz gerbes}, \href{https://arxiv.org/abs/2205.06510}{arXiv 2205.06510}.
+\bibitem{Jan} U.~Jannsen, \emph{Motives, numerical equivalence, and semi-simplicity}, Invent. Math. 107 (1992), 447--452.
+\bibitem{KM} N.~Katz and W.~Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Kot} R.~Kottwitz, \emph{$B(G)$ for all local and global fields}, \href{https://arxiv.org/abs/1401.5728}{arXiv 1401.5728}.
+\bibitem{Milne94} J.~S.~Milne, \emph{Motives over finite fields}, Motives (Seattle, WA, 1991), Proc. Sympos. Pure Math. 55, Part 1 (1994), 401--459. \href{https://www.jmilne.org/math/articles/1994aP.pdf}{Author's copy}.
+\bibitem{Pol} J.~S.~Milne, \emph{Polarizations and Grothendieck's standard conjectures}, Ann. of Math. 155 (2002), 599--610. \href{https://www.jmilne.org/math/articles/2002aP.pdf}{Author's copy}.
+\bibitem{Gerbes} J.~S.~Milne, \emph{Gerbes and abelian motives}, \href{https://arxiv.org/abs/math/0301304}{arXiv math/0301304}.
+\bibitem{Signs} W.~Nilsson, \emph{The Hodge standard sign from ordinary hard Lefschetz}, \href{https://github.com/WillyNilsson/ResearchReplay/tree/af31a44df168f5ae01806d38ad8079a290ea07ba/gln-research/hodge/hodge-signs}{AI-assisted research draft}, 2026.
+\bibitem{Real} W.~Nilsson, \emph{Polarized Weil cohomology with values in real isocrystals}, \href{https://github.com/WillyNilsson/ResearchReplay/tree/e8960564c9492cf3b74c492580706927f76b3168/gln-research/hodge/real-isocrystals}{AI-assisted research draft}, 2026.
+\bibitem{OS} P.~O'Sullivan, \emph{Algebraic cycles on an abelian variety}, \href{https://arxiv.org/abs/0908.0626}{arXiv 0908.0626}.
+\bibitem{Bor} A.~Borel, \emph{Some finiteness properties of adele groups over number fields}, Publ. Math. IHÉS 16 (1963), 5--30. \href{https://www.numdam.org/item/PMIHES_1963__16__5_0/}{Text}.
+\bibitem{Sch} P.~Scholze, \emph{$p$-adic geometry}, \href{https://arxiv.org/abs/1712.03708}{arXiv 1712.03708}, \S9.
+\bibitem{Weyl} H.~Weyl, \emph{The Classical Groups. Their Invariants and Representations}, second ed., Princeton University Press, 1946.
+\end{thebibliography}
+\end{document}
+

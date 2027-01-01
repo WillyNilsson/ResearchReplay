@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Kottwitz realizations and the finite objects in numerical motives](realizations/)
+
+A conditional approach to Scholze’s Conjecture 9.5 separates the standard conjectures from the obstruction on finite tensor subcategories. A weaker version uses a tensor section and need not preserve all actual cycle classes. Separate results concern simultaneous descent and the role of the real places.
+
+[PDF](realizations/kottwitz.pdf) · [LaTeX](realizations/kottwitz.tex) · [Hypotheses and checks](realizations/README.md)
+
 ### [Finite spines, treewidth two and a six-site separation](gluing/)
 
 The gluing draft gives a spectral test on every supply graph of treewidth at most two. The companion construction shows why testing products of trees can miss an obstruction on just six sites. The latter geometric separation is elementary.
