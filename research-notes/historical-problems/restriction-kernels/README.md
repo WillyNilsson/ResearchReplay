@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## What fails over a fixed bottom field
+
+[A Cassels–Tate obstruction to prescribing restriction kernels over a fixed number field](obstruction.pdf) · [source](obstruction.tex) · [PARI/GP checks](obstruction.gp) · [expected output](checks_obstruction.txt) · [finite checks](check_obstruction.py) · [expected output](checks_obstruction_linear.txt)
+
+For the curve 571a1 over the rationals, suppose two quadratic fields each kill every class of order two. The third quadratic field in their biquadratic compositum must preserve every original class. This obstruction applies even with arbitrary ramification and full image on the two-torsion. More generally, at most half the quadratic characters can give full loss, with a bound on the sum of all the kernel dimensions. An explicit degree-eight field attains both bounds. Section 4 excludes eight of the 48 possible biquadratic lists up to relabelling the subfields, keeping the three original lines distinct.
+
+For an everywhere unramified example, take the cyclic cubic field of conductor 7687. Each of its fifteen everywhere unramified quadratic extensions preserves the two-dimensional subgroup coming from the rationals. The paper also treats the quotients by divisible elements. These are working proofs. The computations check examples and finite steps. They do not prove the pairing formula or the general results.
+
 ## Every intermediate field in a given tower
 
 [Restriction kernels at every level of a given Galois extension](allfields.pdf) · [source](allfields.tex) · [group calculations](check_allfields.py) · [expected output](checks_allfields.txt)
@@ -141,6 +149,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_obstruction.py > actual_obstruction_linear.txt && diff -u checks_obstruction_linear.txt actual_obstruction_linear.txt
+gp -fq obstruction.gp > actual_obstruction.txt && diff -u checks_obstruction.txt actual_obstruction.txt
 python3 -I check_allfields.py > actual_allfields.txt && diff -u checks_allfields.txt actual_allfields.txt
 python3 -I check_regular.py > actual_regular.txt && diff -u checks_regular.txt actual_regular.txt
 python3 -I check_conditions.py > actual_conditions.txt && diff -u checks_conditions.txt actual_conditions.txt
@@ -172,6 +182,7 @@ gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
 tectonic conditions.tex
 tectonic regular.tex
 tectonic allfields.tex
+tectonic obstruction.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
