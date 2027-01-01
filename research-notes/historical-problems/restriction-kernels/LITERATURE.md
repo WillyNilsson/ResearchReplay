@@ -2,6 +2,13 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Realizing an entire primary group on one curve
+
+* [The whole-group draft](whole.pdf) aims to realize all paired finite primary groups with trivial Galois action over cyclic fields of degree the exponent, on one fixed elliptic curve, for every prime. It also gives fixed direct summands over general number fields. Its proof uses delayed ramification with full residue degree in the early layers. This avoids the large regular orbits of the earlier mixed construction. A local divisibility test detects unwanted extensions of the resulting subgroup.
+* [OpenAI's PrescribedSha comparison statement](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PrescribedSha.lean) asks for arbitrary finite abelian p-groups as the p-primary group of a varying abelian variety over the rationals. This comparison concerns the mathematical target. That challenge file is a statement template. We do not rely on its verification or on any general finiteness theorem.
+* [Graham](https://hexagonmath.org/pdf/2612.00109v2) gives arbitrary invariant parts and computes whole groups in particular high cyclic layers. The multiplicity constraint in those fields belongs to his construction. [Ma](https://zenodo.org/records/25159227) gives exact prime-degree realizations for a different curve. The proposed difference is control of the whole group with arbitrary mixed orders and trivial action at the same time. For the alternating restriction on an elliptic curve, see [Poonen–Stoll](https://arxiv.org/abs/math/9911267).
+* The example in Section 8 uses the norm description in [explicit descent](https://johncremona.github.io/papers/mcom2858.pdf), with a separate elementary check of the dyadic obstruction. Its local splitting requirements are weaker than those used in the general existence proof. No classification of the minimum degree for a prescribed abstract whole group with unrestricted action is claimed.
+
 ## Minimum cyclic degree with just the top prescribed
 
 * [The minimum-degree draft](degree.pdf) treats the fixed quotient by divisible classes, with the same fixed group in the ordinary group in the construction. It aims to classify every allowed cyclic degree on one curve. The new issues relative to the preceding papers are the parity obstruction from norms through an index-two subgroup, and the two-primary construction with delayed ramification. The latter relies on exact duality across two different base fields and the local two-torsion calculation. The examples distinguish the top-only question from prescriptions at every divisor.

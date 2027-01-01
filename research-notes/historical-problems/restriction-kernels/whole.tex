@@ -1,0 +1,955 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\du}{^\vee}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\ct}[2]{\langle #1,#2\rangle}
+\newcommand{\slp}{\mathfrak l}
+\newcommand{\ctag}{\mathcal C}
+\newcommand{\gln}{\mathrm{GL}_2}
+\newcommand{\sln}{\mathrm{SL}_2}
+\title{\bfseries Prescribing the whole primary Tate--Shafarevich group of one elliptic curve}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E$ be the curve $y^2+y=x^3-x+1$. For any prime $p$ and
+finite abelian $p$-group $B$ killed by $p^a$, $a\ge1$, we construct
+infinitely many cyclic fields $L/\Q$ of degree $p^a$ with
+$E(L)=0$ and $\Sh(E/L)[p^\infty]\simeq B\oplus B$. The Galois
+action on this group is trivial. Every intermediate group is
+determined as well. The essential choice is to make a prime
+inert for part of the tower before it starts to ramify. A local
+test for divisibility by $p$ then rules out additional classes.
+The proof also gives fixed direct summands for abelian varieties
+over arbitrary number fields. No conjecture on finiteness is used.
+\end{abstract}
+
+\section{The realization problem}
+
+For an elliptic curve the Cassels--Tate pairing on a finite
+primary Tate--Shafarevich group is perfect and alternating,
+including at $2$ \cite{PS}. The group is consequently a double
+$B\oplus B$. Indeed a point of maximal order and a point pairing
+with it to that order split off a hyperbolic plane, and induction
+applies to the orthogonal complement. We ask whether this is the
+only restriction if one curve is held fixed and the field is allowed
+to vary through cyclic extensions of prime power degree.
+
+\begin{thm}\label{main}
+Fix the elliptic curve
+\begin{equation}\label{curve}
+                  E/\Q:\qquad y^2+y=x^3-x+1.
+\end{equation}
+Let $p$ be any prime, $a\ge1$, and $B$ any finite abelian
+$p$-group killed by $p^a$. Write $t=\dim_{\F_p} B[p]$.
+There are infinitely many jointly linearly disjoint cyclic
+extensions $L/\Q$ of degree $p^a$ in which $E(L)=0$ and
+\begin{equation}\label{answer}
+       X_a:=\Sh(E/L)[p^\infty]\simeq B\oplus B
+             \quad\text{with trivial Galois action}.
+\end{equation}
+For $0\le j\le a$ let $L_j$ have degree $p^j$ over $\Q$.
+Restriction embeds $X_j=\Sh(E/L_j)[p^\infty]$ into $X_a$ with
+\[
+                         X_j=p^{a-j}X_a.
+\]
+Corestriction to the preceding layer is multiplication by $p$
+in these coordinates. Any prescribed finite set of places can
+split completely. Exactly $t+1$ good primes away from $p$
+ramify, tamely. The first $t$ may be held fixed while the last
+ranges over a set of positive density.
+\end{thm}
+
+For instance, take $p=2$, $a=2$ and $B=\Z/4\oplus\Z/2$.
+The quadratic layer has group $(\Z/2)^2$. The quartic layer has
+$(\Z/4)^2\oplus(\Z/2)^2$. The first pair grows and the second
+appears only at the last step. Requiring all the marked primes
+to ramify totally would miss this behavior in our construction.
+
+For $B\ne0$, one may take $p^a=\exp B$. This degree is optimal
+among finite Galois extensions with trivial action on the
+prescribed primary group. Corestriction to $\Q$ is zero by
+Section~\ref{one}, so the group is killed by the degree by the
+norm identity. This argument makes no assertion of minimality
+if the action is allowed to vary. The construction gives
+$\gg X/\log X$ fields of conductor at most $X$, for each fixed
+choice of the data. Here and below a set of primes of positive
+density can be taken to be a Chebotarev set up to finitely many
+exceptions.
+
+\subsection{Comparison}
+
+The prescribed-group problem also occurs in the OpenAI collection
+\cite{OAI}, with the ground field fixed to $\Q$ and the abelian
+variety allowed to vary. The two questions have different
+constraints. The target there includes all finite abelian
+$p$-groups, even ones that cannot be the whole finite primary
+group of an elliptic curve.
+
+Graham \cite[Theorems 1 and 9, Corollary 10]{Graham} realizes
+arbitrary \emph{invariant} groups for non-CM elliptic curves of
+analytic rank zero and sufficiently large eligible primes, in
+sufficiently high cyclic layers. His results include analytic
+nonvanishing and a sharp count of tame primes. For his particular
+high layers the multiplicity of $\Z/p^c$ in the \emph{whole}
+group is divisible by $2p^{c-1}$. This is a feature of that
+construction. For example, the single pair $(\Z/p^2)^2$ occurs
+in Theorem~\ref{main}. Ma \cite{Ma} gives exact primary groups
+and unchanged points in prime degree for a different curve.
+See also Ouyang--Xie \cite{OX} on growth in cyclic extensions.
+
+The mixed construction in our companion draft \cite{Growth}
+lets marked primes split in the initial layers. Their copies form
+regular orbits. Our other fixed-group construction \cite{Fixed}
+varies local Frobenius on the torsion of the curve. Here it is the
+\emph{residue degree in the cyclic field} that varies. This removes
+the extra copies without changing the order contributed by inertia.
+The proof below is self-contained relative to standard global
+duality, local and global class field theory, and the cited inputs
+for elliptic curves.
+
+\section{A theorem over number fields}\label{general}
+
+Let $D$ be an abelian variety of dimension $g>0$ over a number
+field $k$, with dual $D\du$. Put $n=p^a$. We use one of the following
+three conditions to control a local matrix:
+\begin{equation}\label{choice}
+  g=1,\quad\text{or}\quad p>2g,\quad\text{or}\quad p^{a-1}B=0.
+\end{equation}
+Thus one extra layer always suffices for this condition.
+Write
+\[
+        B=\bigoplus_{i=1}^t\Z/p^{c_i},\qquad
+        1\le c_i\le a,\qquad b_i=a-c_i,\qquad
+        h_i(j)=\max(0,j-b_i).
+\]
+An empty sum is allowed. Set $X_j(D)=\Sh(D/L_j)[p^\infty]$.
+
+\begin{thm}\label{generalmain}
+Assume \eqref{choice}. There are infinitely many jointly linearly
+disjoint cyclic extensions $L/k$ of degree $n$ such that at every
+layer $L_j$ of degree $p^j$ the group $X_j(D)$ contains a pointwise
+fixed subgroup
+\[
+            C_j(D)\simeq\bigoplus_{i=1}^t(\Z/p^{h_i(j)})^{2g}
+\]
+which is a direct summand as an abelian group. The same holds for
+$D\du$ in the same tower. Restriction identifies $C_j(D)$ with
+$p^{a-j}C_a(D)$, and likewise on the dual side. The splitting,
+disjointness and ramification options of Theorem~\ref{main}
+hold over $k$.
+
+Suppose in addition that
+\begin{equation}\label{clean}
+ \Sel_p(D/k)=\Sel_p(D\du/k)=0,\qquad
+ \exists u\in G_{k(\mu_n)}:\quad D[p]^u=0.
+\end{equation}
+Then $X_j(D)=C_j(D)$ and $X_j(D\du)=C_j(D\du)$ at every layer.
+We can require $D(L)=D(k)$ and $D\du(L)=D\du(k)$.
+\end{thm}
+
+The unconditional assertion concerns an abstract direct
+summand. We do not require a Galois-stable complement. In the
+exact assertion the groups themselves are fixed pointwise.
+We prove the two assertions together, indicating where just a
+single test modulo $p$ suffices for the exact assertion.
+
+\section{Classes supported at one prime}\label{classes}
+
+Enlarge the prescribed splitting set $S$ to include the infinite
+places, those above $p$, the places of bad reduction, and enough
+primes that the $S$-class group vanishes. Put $N=p^{2a}$.
+We shall use the Kummer conditions for $D[p^r]$ and $D\du[p^r]$,
+$1\le r\le2a$. At good places outside $p$ these are precisely
+the unramified conditions. On opposite sides they annihilate
+one another under local Tate duality. We use the comparison
+sequence for relaxing one Selmer condition
+\cite[equation (3.7)]{MS}. Its obstruction is the functional
+on the dual Selmer group given by local pairing with its
+localization.
+
+Choose $t$ distinct primes $v_i$ successively outside $S$.
+Require complete splitting on
+\[
+  D[N],\quad D\du[N],\quad \mu_N,\quad
+  \sqrt[n]{\mathcal O_{k,S}^\times}
+\]
+and on a finite Galois extension that trivializes cocycle
+representatives of both level-$N$ Selmer groups. This is possible
+because these groups are finite and the cocycles factor through
+finite quotients. We shall add finitely many splitting conditions
+from the earlier steps. Throughout, the word split on a cocycle
+means that we use a field containing the coefficient field on
+whose absolute Galois group that cocycle is zero.
+
+Fix a tame inertia generator $\tau_i$ in the pro-$p$ quotient
+at $v_i$, and an arithmetic Frobenius lift $\phi_i$. Normalize
+$\tau_i$ so that the order-$n$ power residue character of the
+units, via local class field theory, has value $1$ on it.
+We choose a primitive root of unity and an embedding at each
+place for these coordinates. For $x\in D[N]$ take
+\[
+ z_{i,2a}(x)\in H^1(k,D[N])
+\]
+locally Kummer away from $v_i$, with inertia value $x$ at $v_i$.
+Such a class exists. Indeed the local quotient by the Kummer
+condition is the group of tame readings $D[N]$ since both the
+module and $\mu_N$ split, and the dual Selmer group localizes
+to zero. Choose lifts on a basis and extend linearly. Make the
+same choices on the dual side, writing $z^*$. For elliptic
+curves identify the two sides by the canonical polarization
+and use the same choices. Write $z_{i,r}$ for the reductions
+under multiplication by $p^{2a-r}$, using compatible bases
+throughout. These maps factor through $D[p^r]$ on the input
+because the target cohomology is killed by $p^r$.
+
+\begin{lem}\label{diag}
+We may arrange that at every $v_l$ with $l\ne i$, both sets of
+classes supported at $v_i$ localize to zero at every level.
+Put $M=D[p]$, $M^*=D\du[p]$ and write
+\[
+             U_i x=z_{i,1}(x)(\phi_i),\qquad
+             U_i^* y=z^*_{i,1}(y)(\phi_i).
+\]
+The two matrices are adjoint for the perfect local pairing of
+tame and unramified readings. If $g=1$, then $U_i$ is scalar,
+also at $p=2$.
+\end{lem}
+
+\begin{proof}
+Require each new prime to split on the finitely many earlier
+basis cocycles on both sides at level $N$. Conversely, pair a
+new class with an earlier dual class by global reciprocity.
+The contribution at the new prime vanishes by splitting.
+Everywhere else except the earlier prime the two classes
+are locally Kummer. At the earlier prime the new class is
+unramified and every dual tame reading is available. The
+local pairing between these two spaces is perfect, so this
+unramified value also vanishes. Interchange the two sides
+and reduce to all levels.
+
+At one prime $v_i$, identify $\mu_p$ with $\F_p$ and write
+$[\, ,\,]$ for the Weil pairing in these coordinates. The
+local invariant of the pairing of the two single-prime
+classes is, up to a common nonzero scalar,
+\[
+                     [x,U_i^* y]-[U_i x,y].
+\]
+Indeed the unramified terms pair to zero, and the tame terms
+use the same character with Frobenius value zero. Its square
+vanishes by skew commutativity for odd $p$. At $2$ the character
+lifts to order four since $\mu_4$ splits, equivalently $-1$ is a
+square and the quadratic Hilbert symbol of an element with
+itself is trivial. The displayed invariant is zero by global
+reciprocity. This proves adjointness. For an elliptic curve in
+odd characteristic of the coefficients, putting $y=x$ gives
+$[x,U_i x]=0$.
+
+For an elliptic curve at $2$, use the quadratic obstruction
+attached to $2[O]$ \cite{PR,KR}. Its polarization is the cup
+product via the Weil pairing. It vanishes on the Kummer image,
+is unchanged for a quadratic twist under the natural
+identification of the two-torsion, and its local invariants
+on a global class sum to zero. These facts can also be seen from
+the conic obtained by twisting $|2[O]|$ by two-torsion translations.
+The involution $[-1]$ acts trivially on this projective line,
+the commutator on linear lifts is the Weil pairing, and a point
+Kummer class gives a quotient by $P\mapsto T-P$ for a rational
+point $T$, hence a split conic.
+
+The obstruction of $z_{i,1}(x)$ at $v_i$ is zero by reciprocity
+since it vanishes everywhere else. Take the ramified quadratic
+twist locally whose character is trivial at $\phi_i$. On the
+twist the Kummer class of $x$ has readings $(x,0)$ in the order
+inertia, Frobenius. Indeed we can halve $x$ over $D[4]$, which
+is split before twisting, and the twist negates this half on
+$\tau_i$. The difference from $(x,U_i x)$ is unramified.
+All three classes therefore have zero obstruction. Polarizing
+gives $[x,U_i x]=0$ in this case as well. A linear map on a
+plane preserving every line is scalar, by applying it to two
+basis vectors and their sum.
+\end{proof}
+
+If $b_i=0$, choose $s_i\in\F_p$ with $U_i-s_i I$ invertible.
+The adjoint is then invertible as well. This is possible by
+Lemma~\ref{diag} in dimension one, and by the degree $2g$
+of the characteristic polynomial if $p>2g$. The remaining
+alternative in \eqref{choice} has no such indices. At every
+index with $b_i>0$ take $s_i=1$.
+
+\section{Delaying ramification}\label{delay}
+
+\begin{lem}\label{global}
+There is a character $\theta:G_k\longrightarrow\Z/n$ trivial
+at $S$, unramified outside the $v_i$ and one auxiliary prime
+$\slp$, satisfying
+\[
+     \theta(\tau_i)=p^{b_i},\qquad
+     \theta(\phi_i)\equiv s_i\pmod p .
+\]
+It is totally tamely ramified at $\slp$. Under \eqref{clean}
+we may require $\slp$ to split on $\mu_n$ and its Frobenius
+to have no nonzero fixed vector on $M$ or $M^*$. There is a
+positive density of choices for $\slp$.
+\end{lem}
+
+\begin{proof}
+Use local reciprocity sending uniformizers to arithmetic
+Frobenius. At $v_i$ take $p^{b_i}$ times the chosen unit
+character. It vanishes on the $S$-units by construction.
+At $\slp$ take a primitive $n$-th power residue character
+also vanishing on those units. These unit characters determine
+an idele class character trivial on the local groups at $S$
+and unramified elsewhere outside the indicated primes.
+Indeed, modulo principal ideles and the factors at $S$, every
+idele is represented by units outside $S$, uniquely modulo
+the $S$-units.
+
+Take $\pi_i\in k^\times$ of valuation one at $v_i$ and zero
+at every other prime outside $S$. The principal idele of $\pi_i$
+expresses the character on a uniformizer at $v_i$ as a known
+constant minus the unit reading of $\pi_i$ at $\slp$. The same
+is true of the fixed lift $\phi_i$ since the intervening inertia
+reading is already fixed. It remains to realize independent
+values of these unit readings.
+
+Set $k_0=k(\mu_n)$ and
+\[
+ T=k_0\big(D[p], D\du[p], \sqrt[n]{\mathcal O_{k,S}^\times}\big).
+\]
+In the general case take the identity in $\Gal(T/k_0)$.
+Under \eqref{clean} take the prime-to-$p$ part of the image
+of $u$ there. It fixes the unit radicals since their extension
+over $k_0$ is an abelian $p$-extension. The removed $p$-part
+acts unipotently, so no eigenvalue $1$ is introduced on $M$,
+and the same follows on $M^*$ by duality. The primes $v_i$
+split in $T$. Valuations above them show that the $\pi_i$
+generate a free $(\Z/n)$-module of rank $t$ in
+$T^\times/T^{\times n}$. Kummer theory thus allows any
+prescribed action on their radicals in a lift to
+$T(\sqrt[n]{\pi_1},\ldots,\sqrt[n]{\pi_t})$. Chebotarev
+provides the required primes, with choices of embeddings,
+and proves the density assertion.
+\end{proof}
+
+Let $L$ be the field of $\theta$. It has degree $n$ by total
+ramification at $\slp$. We can avoid ramification in any
+prescribed finite extension at $\slp$, so every nontrivial
+subextension of $L$ is disjoint from that extension in the
+sense that their intersection is $k$. Applying this to a
+normal closure of the previous fields gives joint linear
+disjointness inductively. The conductor has exponent one at
+every ramified prime by tameness, proving the claimed count
+over $\Q$.
+
+The decomposition group at $v_i$ is the whole group. If
+$b_i=0$ this follows from inertia, and otherwise from the
+unit Frobenius value. Thus there is a unique prime $w_i$ at
+level $j$, with ramification index $p^{h_i(j)}$ and residue
+degree $p^{\min(j,b_i)}$. Call an index active when $j>b_i$.
+For an active index write $h_i=h_i(j)$ and choose an integer
+$t_i$ representing $\theta(\phi_i)$. A Frobenius lift upstairs
+is
+\begin{equation}\label{lift}
+             \Phi_i=\phi_i^{p^{b_i}}\tau_i^{-t_i}
+\end{equation}
+since its character is zero and it induces the specified
+residue Frobenius. A generator of the pro-$p$ tame inertia
+upstairs maps to $\tau_i^{p^{h_i}}$, up to a unit.
+
+For $1\le r\le h_i$, the restricted class $z_{i,r}(x)|_{L_j}$
+is a Selmer class. The only possible obstruction was its tame
+reading at $v_i$, now killed. At all other places restriction
+preserves the Kummer condition. Its mod-$p$ Frobenius matrix at
+$w_i$ is, by \eqref{lift},
+\begin{equation}\label{invert}
+       P_i=p^{b_i}U_i-s_i I
+          =\begin{cases}
+              U_i-s_i I & b_i=0,\\
+              -I & b_i>0 .
+            \end{cases}
+\end{equation}
+Both this matrix and its dual version are invertible. Therefore
+the corresponding Frobenius evaluations are isomorphisms at
+every level $1\le r\le h_i$ by reduction modulo $p$.
+The readings at other marked places are zero by
+Lemma~\ref{diag}. This is the reason to impose inertia and
+residue degree separately.
+
+\section{Detecting divisibility}\label{purity}
+
+Fix $j$ and omit all inactive indices. For a compatible choice
+of bases, let $\alpha_{i,l}$ in $X_j(D)$ be the images of the
+$2g$ restricted classes for $v_i$ at level $h_i$, with
+$1\le l\le2g$. They are fixed by $\Gm_j=\Gal(L_j/k)$ since
+the global classes were defined over $k$. They are killed by
+$p^{h_i}$.
+
+\begin{lem}\label{test}
+For any $1\le r\le a$ and integers $d_{i,l}$,
+\[
+   \sum_{i,l}d_{i,l}\alpha_{i,l}\ \in\ p^r X_j(D)
+   \quad\Longrightarrow\quad
+       p^{\min(r,h_i)}\mid d_{i,l}\quad\text{for all }i,l .
+\]
+\end{lem}
+
+\begin{proof}
+Put $F=L_j$. Let $\gamma_{i,l}\in H^1(F,D)$ be the image
+of the restriction of the same basis class at level $h_i+r$.
+We have $h_i+r\le2a$ and $p^r\gamma_{i,l}=\alpha_{i,l}$.
+This division takes place in the Weil--Ch\^atelet group.
+The class $\gamma_{i,l}$ is locally trivial except possibly
+at $w_i$.
+
+Write the given sum as $p^r\eta$ with $\eta\in X_j(D)$. The
+class $\sum d_{i,l}\gamma_{i,l}-\eta$ is killed by $p^r$,
+so lift it by Kummer theory to $y\in H^1(F,D[p^r])$. It is
+locally Kummer away from the active primes. At $w_i$ the
+inertia reading of $y$ in $D[p^r]$ is, in our bases,
+\[
+                         u_i (d_{i,l})_{l=1}^{2g}
+                              \pmod {p^r}
+\]
+for a unit $u_i$. To check this, include $D[p^r]$ in
+$D[p^{h_i+r}]$ locally. The difference between the included
+class and the sum of the level-$(h_i+r)$ lifts for this $i$
+is Kummer, since their images in local $H^1(F_{w_i},D)$
+agree. It is therefore unramified. The upstairs inertia
+generator multiplies the basis readings by $u_i p^{h_i}$,
+which gives exactly the formula under the inclusion.
+
+Fix $i$ and put $m=\min(r,h_i)$. Map $y$ to level $m$ by
+multiplication by $p^{r-m}$. Pair it globally with the
+restrictions of the dual $z^*_{i,m}$, which are Selmer
+classes. At every other active prime these dual classes
+vanish. Elsewhere away from $w_i$ both local conditions
+are Kummer. At $w_i$ the dual classes are unramified with
+arbitrary Frobenius readings by \eqref{invert}. Global
+reciprocity and the perfect local tame--unramified pairing
+force the inertia reading of $y$ reduced to level $m$ to
+vanish. This proves the claimed divisibility.
+\end{proof}
+
+Taking $r=a$ and a zero sum proves independence with the
+indicated orders. Let $C_j(D)$ be the subgroup generated by
+the $\alpha_{i,l}$. To see that it splits, fix a coordinate of
+order $p^h$. Its projection to $\Z/p^h$ factors through the
+image of $C_j(D)$ in $X_j(D)/p^h X_j(D)$ by Lemma~\ref{test}.
+Embed $\Z/p^h$ into $\Q/\Z$ and extend the homomorphism to
+that quotient by injectivity of $\Q/\Z$. Its image still lies
+in $(\Q/\Z)[p^h]$. Combining the projections gives a retraction.
+This also embeds the summand into the quotient by the maximal
+divisible subgroup with a retraction there.
+
+Restriction to the next layer sends each existing generator
+to $p$ times its successor by compatibility of the basis
+labels. Iterating proves the asserted identification.
+Corestriction sends a successor to its predecessor whenever
+there is one, since the successor is represented by a global
+class over $k$ and corestriction of restriction multiplies
+by $p$. At the first appearance the same argument gives zero.
+Everything applies to the dual as well.
+
+\section{Excluding additional classes}\label{exact}
+
+Now suppose \eqref{clean}. Both varieties have no rational
+$p$-torsion by Kummer theory and finite generation. There is
+none over $F=L_j$ either, since nonzero modules in
+characteristic $p$ for finite $p$-groups have nonzero
+invariants. In particular inflation--restriction identifies
+$H^1(k,M)$ with $H^1(F,M)^{\Gm_j}$. Put $V=\Sel_p(D/F)$.
+
+\begin{lem}\label{sel}
+The restricted level-one basis labels for the active indices
+form a basis of $V$.
+\end{lem}
+
+\begin{proof}
+First compute $V^{\Gm_j}$ over $k$. The local condition at
+every split place descends unchanged. At good primes away
+from $p$ where the extension is unramified, it is unchanged
+because inertia is unchanged. This includes the inactive
+marked primes. At $\slp$ the local group $H^1(k_{\slp},M)$
+is zero. Indeed $M$ is unramified, Frobenius minus one is
+invertible, and the tame quotient also contributes no fixed
+vector since the residue cardinality is $1\bmod p$. At
+active primes all tame readings are killed by restriction.
+Thus the invariant group consists precisely of the
+restrictions of the level-one labels at the active primes:
+their inertia readings exhaust the possibilities downstairs
+and the kernel is $\Sel_p(D/k)=0$.
+
+Consider the linear evaluation
+\[
+             V\longrightarrow\bigoplus_{i\text{ active}}M,
+             \qquad z\longmapsto(z(\Phi_i))_i.
+\]
+It is well defined on unramified local classes since $M$ is
+split. It is equivariant for the trivial action on the target.
+Indeed each prime is unique, its decomposition group acts
+trivially on $M$, and conjugation does not affect an unramified
+reading in the procyclic residue quotient. On invariants
+the map is an isomorphism by \eqref{invert} and the vanishing
+of cross readings. Its kernel is zero since otherwise the
+kernel would have nonzero invariants. This proves the lemma.
+\end{proof}
+
+In particular $X_j(D)[p]$ has dimension at most $2g$ times
+the number of active indices. The subgroup $C_j(D)[p]$
+already has this dimension. Hence $X_j(D)[p]=C_j(D)[p]$
+and the Kummer sequence gives $D(F)/pD(F)=0$. If
+$X_j(D)/C_j(D)$ were nonzero, it would have an element of
+order $p$. A lift $x$ would satisfy $px\in C_j(D)$. By the
+case $r=1$ of Lemma~\ref{test}, $px=pc$ for some $c\in C_j(D)$.
+Then $x-c\in X_j(D)[p]\subseteq C_j(D)$, a contradiction.
+This proves exactness, without assuming that $X_j(D)$ is
+finite or passing to a reduced group.
+
+For the exact assertion alone one may shorten the precision
+throughout to $p^{a+1}$. In fact Lemma~\ref{sel} and the
+case $r=1$ of Lemma~\ref{test} make the $2g$ classes per
+active index independent modulo $p X_j(D)$. The finite group
+they generate therefore has this many generators and thus this
+same $p$-rank. The Kummer sequence now identifies the images
+of the basis of $V$ with a basis of $X_j(D)[p]$. Those images
+are precisely the $p^{h_i-1}\alpha_{i,l}$, proving the exact
+orders and independence by taking the order-$p$ subgroup
+of the kernel of the proposed presentation. The preceding
+argument for the quotient applies unchanged.
+
+It remains to ensure equality of point groups. The ranks are
+zero by finite generation. Include in $S$ two places of good
+reduction of different residue characteristics. Since these
+split completely, reduction bounds the order of every torsion
+point over $L$ by a fixed integer, for instance the product
+of the two orders of the reduction groups. Enlarge this bound
+to work on both sides. By disjointness from the field of
+definition of all torsion of these bounded orders, every such
+point is already defined over $k$. This concludes the proof
+of Theorem~\ref{generalmain}.
+
+
+\section{Arithmetic of the one curve}\label{one}
+
+
+The model \eqref{curve} has
+\[
+         c_4=48,\quad c_6=-1080,\quad\Delta=-611=-13\cdot47.
+\]
+It is minimal and semistable, of conductor $611$, with both
+Tamagawa numbers one. Reduction at $2$ and $3$ gives
+$\#E(\F_2)=\#E(\F_3)=1$, directly from the equation.
+In particular $E(\Q)_{\rm tors}=0$. Serre's semistable
+criterion \cite[\S5.4, Proposition 23]{Serre} gives
+\[
+                   \rho_p(G_\Q)=\gln(\F_p)\quad\text{for all }p .
+\]
+Indeed the valuations of $j(E)$ at both multiplicative primes
+are $-1$. Failure of surjectivity would imply divisibility
+of the good point counts away from $p$ by $p$.
+
+We record the input
+\begin{equation}\label{zero}
+              E(\Q)=0,\qquad \Sh(E/\Q)=0,\qquad \Sel_p(E/\Q)=0
+                      \quad\text{for all }p.
+\end{equation}
+For precision, one can verify analytic rank zero without
+trusting a floating point rank determination. The reduction
+is split at $13$ and nonsplit at $47$, as seen from $-c_6$,
+so the global sign is positive. Put $x=\exp(-2\pi/\sqrt{611})$.
+Splitting the Mellin integral at the fixed point of the Fricke
+involution gives $L(E,1)=2\sum_{m\ge1}a_m x^m/m$.
+The first twelve coefficients from point counts and the
+Hecke relations are
+\[
+                 1,2,3,2,-2,6,2,0,6,-4,-3,6 .
+\]
+Using $3/4<x<4/5$ and $|a_m|\le\tau(m)\sqrt m\le 2m$, the
+first three positive terms alone exceed the absolute sum
+of the three displayed negative terms and the bound
+$2(4/5)^{13}/(1-4/5)$ for the remaining tail.
+Thus $L(E,1)>0$.
+
+For the full order of $\Sh(E/\Q)$ we use established
+computations of the analytic order and a theorem comparing
+it to the algebraic order.
+The curve is optimal since it has no rational isogeny of prime
+degree, by the residual images. The list of nontrivial
+analytic orders for optimal curves of conductor at most $1000$
+in the proof of \cite[Theorem 1.7]{GJPST} does not include
+conductor $611$. The prime-by-prime BSD theorem
+\cite[Theorem 1.2]{Miller} applies for every $p$ by irreducibility,
+so the actual group is zero and the rank is zero.
+The Kummer sequence gives the last assertion of \eqref{zero}.
+
+Finally, the image of $G_{\Q(\mu_{p^a})}$ on $E[p]$ contains
+the commutator subgroup of $\gln(\F_p)$ since the cyclotomic
+extension is abelian. For $p=2$ this subgroup contains an
+element of order three. For odd $p$ it contains $\sln(\F_p)$:
+commute diagonal matrices with elementary matrices to obtain
+the upper and lower elementary subgroups. In particular it
+contains $-I$. In both cases the required element has no
+nonzero fixed vector. Theorem~\ref{generalmain} now proves
+Theorem~\ref{main}.
+
+
+\section{A quartic example with the minimum number of primes}\label{worked}
+
+\begin{prop}\label{explicit}
+For the curve \eqref{curve} take
+\[
+ q=1297,\quad F=\Q(\sqrt q),\quad
+ L=\Q\left(\sqrt{5(q+36\sqrt q)}\right).
+\]
+Then $L/\Q$ is cyclic quartic of conductor $6485$, $E(L)=0$ and
+\begin{align*}
+ \Sh(E/F)[2^\infty]&\simeq(\Z/2)^2,\\
+ \Sh(E/L)[2^\infty]&\simeq(\Z/4)^2\oplus(\Z/2)^2.
+\end{align*}
+The action is trivial, and restriction identifies the first
+group with twice the second. Among cyclic quartics split at
+$2,13,47,\infty$ with this top group and trivial action, two
+ramified primes are necessary.
+\end{prop}
+
+We give details because the example uses less local precision
+than the uniform proof. In particular we do not assume that
+$E[8]$ splits at $q$ or that $E[4]$ splits at $5$.
+
+\subsection{The local data}
+
+Since $q=36^2+1$, the product of the two conjugate radicands
+is $25q$. The radicand has valuation one over $q$ in $F$,
+so the degree is four. A lift of conjugation sends the outer
+square root $z$ to $5\sqrt q/z$, hence its square sends $z$
+to $-z$. The polynomial is
+\[
+                        Z^4-12970Z^2+32425 .
+\]
+Both radicands are positive and are $1\bmod8$ at the two
+dyadic places. At $13$ the two values are $12,10$ and at
+$47$ they are $36,9$, all nonzero squares. The prime $5$
+is inert in $F$ and ramifies in $L/F$ by its valuation in
+the radicand. The prime $q$ ramifies totally. There is no
+other ramification, by the norm and the dyadic calculation,
+so the conductor is $5q$.
+
+On the monic model $T^2=X^3-16X+80$ the roots of the cubic
+are twice the roots of $f(Z)=Z^3-4Z+10$. The latter are
+$505,11,781$ modulo $q$, and all differences of distinct
+roots of the monic model are squares there. Thus $E[4]$
+splits at $q$ by the halving criterion for a point of order
+two. At $5$ the polynomial $f$ splits with distinct roots
+$0,2,3$, giving split $E[2]$.
+
+\subsection{A short descent calculation}
+
+We claim
+\begin{equation}\label{descent}
+                     \Sel_2(E^{(q)}/\Q)=0 .
+\end{equation}
+Let $\alpha$ be a root of $f$ and $H=\Q(\alpha)$. For the
+twist $T^2=X^3-16q^2 X+80q^3$ use ordinary two-descent
+\cite{Cremona}. The cohomology group is the square-norm
+subgroup of $H^\times/H^{\times2}$ by the split norm
+sequence for the three roots, and the point map has value
+$X-2q\alpha$. This formula follows from the functions
+$X-2q\alpha_i$ with divisors twice the corresponding
+two-torsion divisors. At a root use the two other entries
+and recover the remaining one by the norm.
+
+The discriminant of $f$ is $-2444$. The polynomial is
+Eisenstein at $2$, and the discriminant has odd part
+squarefree, so $\mathcal O_H=\Z[\alpha]$. A Selmer class
+has even valuation away from $q$. At $2$ there is a single
+prime of residue degree one, so this follows from its norm.
+At odd primes away from $q$ a point with nonintegral $X$
+has even denominator valuation from the equation. For
+integral $X$ at most one prime can divide $X-2q\alpha$,
+since the residue of $\alpha$ is then prescribed in the
+prime field. This prime has residue degree one, so the norm
+again gives even valuation. One can approximate points of
+order two by other local points, by local constancy of the
+Kummer map.
+
+The Minkowski bound $8\sqrt{2444}/(9\pi)$ is less than $14$.
+The primes $3,11$ are inert. Generators of all primes of
+norm below $14$ are shown in the table, writing $x=\alpha$.
+The assertions follow by taking norms and reducing $f$.
+\[
+\begin{array}{c|l}
+ \text{norm}&\text{generators}\\ \hline
+ 2  &-x^2+3x-4\\
+ 5  &x+3,\ -x^2-x+5,\ 2x^2+3x-7\\
+ 7  &x-1\\
+ 13 &x+1,\ 4x+11
+\end{array}
+\]
+Thus the class group is trivial. The unit
+$\epsilon=3-21x-8x^2$ has norm one and is nonsquare since
+its reduction modulo $2$ has a nonzero $x$ coefficient in
+$\F_2[x]/(x^3)$. By the unit theorem and the norm of $-1$,
+it generates the norm-positive unit classes modulo squares.
+The three primes over $q$ have respective norm-$q$ generators
+\[
+      \pi_1=3x^2-10x+17,\qquad
+      \pi_2=11-x,\qquad
+      \pi_3=2x^2+9x+11 .
+\]
+Every candidate is therefore a product of the $\pi_i$ with
+an even number of factors, times a power of $\epsilon$,
+modulo squares.
+
+At $q$ the local Kummer image consists of triples with
+entries $1$ or $q$ modulo squares and square product. Indeed
+the twisted two-torsion gives these four triples by the square
+differences above, and they exhaust the local quotient,
+of order four. The quadratic characters of the unit parts
+of our generators in the three components are as follows.
+The first column gives the lift of the root modulo $q^2$,
+so the table is checkable by substitution and division by
+$q$ when necessary.
+\[
+\begin{array}{r|rrrr}
+                 &\epsilon&\pi_1&\pi_2&\pi_3\\ \hline
+       1180775   & -&+&+&+\\
+       1536956   & +&-&+&-\\
+        646687   & -&-&+&-
+\end{array}
+\]
+The only possible nonidentity class is
+$\pi_1\pi_3=x^2+11x+117$.
+
+It fails at $2$. Normalize the valuation of $x$ to be one,
+so $2$ has valuation three. For every finite dyadic point
+with $v_2(X)\le0$, the valuation $v_2(X)$ is even and
+$(X-2qx)/2^{v_2(X)}$ is a unit with zero $x$ coefficient
+modulo $2$. The case $v_2(X)=1$ gives an odd valuation
+of the cubic. If $4\mid X$ then
+\[
+                  \frac{X-2qx}{x^4}
+                    =\frac{q-X/(2x)}{5-2x}
+\]
+is again a unit with zero $x$ coefficient modulo $2$,
+since $X/(2x)$ has valuation at least two. The point at
+infinity gives the identity. Multiplication by a unit square
+preserves the $x$ coefficient of a unit modulo $2$. The
+remaining candidate has coefficient one, proving
+\eqref{descent}.
+
+\subsection{From the descent to the full group}
+
+Choose $\phi_q$ trivial on $F$. The twist has the same
+two-Selmer conditions as $E$ outside $q$. At $q$ its Kummer
+condition has readings $(m,0)$ by split $E[4]$ and the
+halving calculation in Lemma~\ref{diag}. Thus
+\eqref{descent} says precisely that the one-prime matrix
+$U_q$ is invertible. The single-prime classes needed now
+exist at level four at $q$ and level two at $5$ by the
+vanishing of the base Selmer groups at these levels.
+Indeed all base levels vanish by \eqref{zero}.
+
+Over $F$ the evaluation matrix modulo two is $U_q$.
+Over $L$ it has the form
+\[
+                   \begin{pmatrix}U_q& *\\0&I_2\end{pmatrix}.
+\]
+In the first row the change of Frobenius by inertia at $q$
+is even. In the second row the residue degree is two, killing
+the unramified cross reading, and the inertia adjustment is
+odd as in \eqref{lift}. There is no auxiliary prime.
+The proof of Lemma~\ref{sel} therefore gives two-Selmer
+dimensions two and four respectively with trivial action.
+
+There is no torsion over $L$: the commutator subgroup argument
+of Section~\ref{one} excludes prime-order points over abelian
+extensions for every prime. The rank over $F$ is zero by
+\eqref{zero} and \eqref{descent}. If $\sigma$ generates
+$\Gal(L/\Q)$ it acts trivially on $E(L)/2E(L)$, hence its
+square acts trivially on $E(L)$. Indeed a matrix congruent
+to the identity modulo four and of order dividing two is the
+identity, as is seen by squaring at its first nonzero binary
+digit beyond the identity. Thus $E(L)=0$.
+
+Write $X_1,X_2$ for the primary groups over $F,L$.
+The sum and difference isogenies between $\mathrm{Res}_{F/\Q} E_F$
+and $E\times E^{(q)}$ have composite $[2]$.
+Both groups on the product side have zero two-primary part
+by \eqref{zero} and \eqref{descent}, so $2X_1=0$. Now
+$R=\sigma-1$ sends $X_2[2^d]$ into $X_2[2^{d-1}]$ since it
+kills $X_2[2]$. On $X_2[8]$ this gives
+\[
+             2(1+\sigma^2)=4+4R+2R^2=4 .
+\]
+The left side vanishes since the norm factors through $X_1$.
+Thus there is no element of order eight, so $4X_2=0$.
+On $X_2[4]$ the norm $1+\sigma^2$ is multiplication by two.
+Consequently $2X_2\subseteq\res X_1$ and
+$|X_2|\le 2^4\cdot 2^2=64$.
+Restrictions of the two level-four labels at $q$ and the two
+level-two labels at $5$ attain this bound. Indeed their top
+order-two multiples give the basis just proved, by the Kummer
+sequence and $E(L)=0$. This also proves triviality of the action
+and the restriction formula.
+
+Finally a fixed class descends to $H^1(\Q,E)$ by
+inflation--restriction since there are no points upstairs.
+Its localizations determine it by \eqref{zero}. In a competing
+field with the given splitting, the same descent on the
+two-primary part follows because the obstruction lies in
+$E(\Q)/\Nm E(L)=0$ for a cyclic field. One can choose a
+two-primary preimage by taking its primary component. At a
+good prime away from two the local kernel is dual to the
+points modulo local norms. On reduction the norm is the
+ramification index times the finite-field norm, which is
+surjective before this multiplication by Lang's theorem.
+The formal subgroup is uniquely divisible by the local degree.
+Each ramified prime can therefore supply at most two
+generators and unramified primes supply none. Four generators
+require at least two ramified primes, as claimed.
+
+The accompanying Python script checks the descent tables and
+finite identities. The PARI/GP transcript gives a second check
+of the fields and a separate descent computation.
+
+\section*{Status}
+This is a research draft by Willy Nilsson with substantial
+AI assistance in discovery, writing, review and computation.
+The proofs are written arguments under review. The companion
+files cover finite checks. The arithmetic existence proofs
+are not formalized.
+
+\begin{thebibliography}{99}
+
+\bibitem{Cremona} J. E. Cremona, T. A. Fisher, C. O'Neil,
+D. Simon and M. Stoll,
+\href{https://johncremona.github.io/papers/mcom2858.pdf}{Explicit
+$n$-descent on elliptic curves III. Algorithms}.
+
+\bibitem{Graham} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00109v2}{The $p$-primary
+Tate--Shafarevich groups of elliptic curves in cyclic extensions
+and their invariant parts}, version 2 (2026).
+
+\bibitem{GJPST} G. Grigorov, A. Jorza, S. Patrikis, W. A. Stein
+and C. Tarni\c{t}\u{a}-P\u{a}tra\c{s}cu,
+\href{https://www.wstein.org/papers/bsdalg/bsdalg2.pdf}{Computational verification of the Birch and Swinnerton-Dyer conjecture
+for individual elliptic curves}.
+
+\bibitem{Ma} Y. Ma,
+\href{https://zenodo.org/records/25159227}{Exact Tate--Shafarevich $p$-Primary Groups
+in Cyclic Degree-$p$ Extensions with No New Points}, research preprint (2026).
+
+\bibitem{Miller} R. L. Miller,
+\href{https://arxiv.org/abs/1010.2431}{Proving the Birch and
+Swinnerton-Dyer conjecture for specific elliptic curves of analytic
+rank zero and one}.
+
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+
+\bibitem{Growth} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/de2105931ede57e200172fc6421e63247d543a77/research-notes/historical-problems/restriction-kernels/growth.pdf}{Direct summands of
+Tate--Shafarevich groups in cyclic extensions}, research draft (2027).
+
+\bibitem{Fixed} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/5b83aeca984bd561ed9562e23ae4bcf696495e85/research-notes/historical-problems/restriction-kernels/universal.pdf}{Prescribing the fixed Tate--Shafarevich group of one elliptic curve}, research draft (2027).
+
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PrescribedSha.lean}{PrescribedSha},
+formal comparison statement, file at commit \texttt{0364b3e}.
+
+\bibitem{OX} Y. Ouyang and J. Xie,
+\href{https://doi.org/10.1112/S0010437X22007734}{The growth of
+Tate--Shafarevich groups in cyclic extensions}, Compos. Math.
+\textbf{158} (2022), 2014--2032.
+
+\bibitem{PS} B. Poonen and M. Stoll,
+\href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate
+pairing on polarized abelian varieties}.
+
+\bibitem{PR} B. Poonen and E. Rains,
+\href{https://arxiv.org/abs/1104.2105}{Self cup products and
+the theta characteristic torsor}.
+
+\bibitem{KR} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks
+of quadratic twists of elliptic curves}.
+
+\bibitem{Serre} J.-P. Serre,
+\href{https://doi.org/10.1007/BF01405086}{Propri\'et\'es
+galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent. Math. \textbf{15} (1972), 259--331.
+\end{thebibliography}
+\end{document}
