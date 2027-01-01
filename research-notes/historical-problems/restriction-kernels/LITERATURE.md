@@ -2,7 +2,13 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
-## What appears distinctive
+## Cyclic direct summands
+
+* [Ouyang–Xie (2022)](https://doi.org/10.1112/S0010437X22007734) established growth in cyclic extensions. The accessible abstract and the explicit statement in [Kim–Yu, pp. 2 and 25–26](https://arxiv.org/pdf/2612.30264#page=25) credit them with unbounded n-rank and bounded Mordell–Weil rank for prime powers. The full Ouyang–Xie proof needs a direct line-by-line comparison. The present draft gives paired direct factors in the full group and its reduced quotient. These are stronger data than a subgroup of a given order.
+* [Graham, Theorems 1 and 9](https://hexagonmath.org/pdf/2612.00109v2) addresses exact groups under different conditions, including restrictions on the ground field, prime and rank. The exact case in the new draft concerns a rectangular group at every layer starting from a finite descent condition. It gives no general classification of possible groups. [Xu](https://arxiv.org/abs/2612.32072) studies discrimination between fields of equal discriminant. Our count produces a common summand in many fields.
+* The local calculation uses [Poonen–Stoll, Appendix 12.2](https://arxiv.org/pdf/math/9911267#page=35) and [Morgan–Smith, Definition 3.2](https://arxiv.org/pdf/2103.08530#page=11). The new proof needs checking particularly at composite levels, at two, and in the passage from trivial fixed vectors in a complement to the absence of all further p-primary classes.
+
+## What appears distinctive about the restriction problem
 
 The main claim to check is the ability to arrange exact kernels of restriction on **all original classes simultaneously**, on actual groups and after division by their maximal divisible subgroups. The fixed-field construction controls products of symmetric groups. Its all-subfields formula assumes independent Selmer lifts. Without independence it gives all coordinate sums and a separate local norm formula. The two-group manuscript treats far more general subgroup diagrams but requires a disjoint enlargement of the ground field. Neither claims that arbitrary diagrams can occur unramified over an arbitrary preassigned bottom field.
 
