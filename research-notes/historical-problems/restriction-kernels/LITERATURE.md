@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Exact fixed groups in minimal cyclic degree
+
+* [Graham, Theorems 1 and 9](https://hexagonmath.org/pdf/2612.00109v2) treats the fixed group by local norms and realizes arbitrary finite abelian p-groups for non-CM curves of analytic rank zero at sufficiently large eligible primes, in all sufficiently large p-power degrees. His theorem also gives sharp tame support and analytic nonvanishing. Neither the general realization question nor the local norm principle starts here. The proposed distinction in [the new draft](universal.pdf) is the smallest possible cyclic degree, every prime including two and three on one explicit curve, simultaneous primary parts, and the complete tower. The construction imposes even generator rank in each primary part. It does not settle minimal degrees for all groups. [Ma](https://zenodo.org/records/25159227) is relevant for exact prime-degree groups.
+* The base curve calculation uses [Serre, Proposition 23](https://doi.org/10.1007/BF01405086), [Grigorov et al., proof of Theorem 1.7](https://www.wstein.org/papers/bsdalg/bsdalg2.pdf#page=3) and [Miller, Theorem 1.2](https://arxiv.org/pdf/1010.2431#page=2). The local quadratic obstruction and comparison of twists at two use [Klagsbrun–Mazur–Rubin, §5](https://arxiv.org/pdf/1111.2321#page=11). The finite checks support the two quartic examples, block choices and norm calculation. They cannot establish the global existence or duality arguments.
+
 ## Sharp discriminant costs
 
 * [Beneish–Kundu–Ray](https://arxiv.org/abs/2107.09166) ask about small conductors. [Graham](https://hexagonmath.org/pdf/2612.00035v1) proves the sharp leading term for the quadratic problem over the rationals, including the fixed nondegenerate form. His small auxiliary integer and local choices are key precedents. No novelty is claimed for that specialization. The questions to compare in the new draft concern arbitrary base fields, cyclic degree and class order, bounded additional support, and especially the full two-rank for every fixed Galois 2-group. No priority determination has been made.

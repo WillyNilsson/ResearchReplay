@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Prescribing a whole fixed group
+
+**[Prescribing the fixed Tate–Shafarevich group of one elliptic curve](universal.pdf)** · [TeX](universal.tex) · [Python](check_universal.py) · [PARI/GP](universal.gp). For the single curve y² + y = x³ − x + 1, the proposed construction realizes a finite abelian group B as the full fixed group in cyclic degree equal to its exponent n. This degree is minimal. The hypothesis is an even number of generators for each primary part. Their orders can be unequal. The fixed groups at every intermediate degree d are B[d]. In the pure prime-power towers the proof also determines all rational points and the entire corresponding primary group.
+
+At conductor 10,816,537 two explicit quartic fields give a fixed group C₂ ⊕ C₄ inside C₄ ⊕ C₄. A rational point on a different quadratic twist determines the required local choice. The last section combines the construction with the [finite group papers](finite-groups/) to prescribe how the fixed classes disappear in unramified extensions after one common base change. Only this application uses those two papers. [Graham](https://hexagonmath.org/pdf/2612.00109v2) gives an earlier realization theorem for arbitrary generator ranks in sufficiently high prime-power degree for eligible primes. See [the comparison](LITERATURE.md).
+
 ## Least discriminants
 
 **[Least discriminants and counts for large Tate–Shafarevich groups](discriminants.pdf)** · [TeX](discriminants.tex) · [finite checks](check_discriminants.py). How small can the discriminant of a field be if we want many independent failures? For a fixed elliptic curve over a number field the draft gives the following proposed leading coefficients of the logarithm of the least relative discriminant norm, expressed in units of r log r.
@@ -36,11 +42,14 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_universal.py > actual_universal.txt && diff -u checks_universal.txt actual_universal.txt
+gp -q -f universal.gp > actual_universal_gp.txt 2>&1 && diff -u universal_gp.txt actual_universal_gp.txt
 python3 -I check_discriminants.py > actual_discriminants.txt && diff -u checks_discriminants.txt actual_discriminants.txt
 python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actual_growth.txt
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic universal.tex
 tectonic discriminants.tex
 tectonic growth.tex
 tectonic fixed.tex
