@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Exact kernels at a fixed base
+
+[The fixed-field draft](fixedtop.pdf) prescribes the actual subgroup that becomes trivial and its simultaneous image modulo divisibility, allowing the group of the Galois two-extension to vary. [González-Avilés](https://arxiv.org/abs/1803.03574) treats kernels and norms. [Shiga](https://arxiv.org/abs/2411.12316) studies the cokernel and growth, [Creutz](https://arxiv.org/abs/1010.3349) potential locally trivial classes, [Kim and Yu](https://arxiv.org/abs/2612.30264) large direct factors, and [Graham](https://hexagonmath.org/pdf/2612.00109v2) invariant parts over cyclic extensions under additional hypotheses. These answer different questions. [Mazur and Rubin](https://arxiv.org/abs/1503.04642) address Diophantine stability of points. The infinite result also involves the field properties studied by [Checcoli and Fehm](https://arxiv.org/abs/2005.10609). The comparisons are a literature screen and do not establish priority.
+
 ## Cyclic cubic action and division of labels
 
 [The cyclic cubic draft](cubic.pdf) applies the Tate-module endomorphism theorem of [Faltings](https://doi.org/10.1007/BF01388432) to distinguish true endomorphisms from maps at finite precision. It combines the [incidence estimate](incidence.pdf) and [dihedral descent](dihedral.pdf) with an integral system of relations between pairs of points. The resulting argument treats cyclic cubic action over the specified field even if the original action was symmetric. The degree-eight bound for a single generator with geometric residual maps is an upper bound.

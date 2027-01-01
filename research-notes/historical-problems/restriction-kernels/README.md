@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A classification with the ground field fixed
+
+[Which locally soluble genus-one curves split in a Galois two-extension?](fixedtop.pdf) · [TeX](fixedtop.tex) · [checks](check_fixedtop.py)
+
+**Start here for the fixed-field result.** For every elliptic curve over a number field, the proposed classification in Theorem 1 says that precisely the finite two-primary subgroups stable under ground-field endomorphisms occur as the full restriction kernel in a Galois two-extension. Over the rationals the endomorphism condition is automatic. No assumption on rank, torsion image or finiteness of the Tate–Shafarevich group is used. The upper Galois group may vary. [Fixing that group as well](biquadratic.pdf) can obstruct a prescribed diagram.
+
+Theorem 2 allows a given initial Galois two-extension and a whole chain of kernels upstairs. Theorem 6 tests simultaneous prescriptions over several old fields by taking one stable span and pulling it back. Theorem 9 gives infinite towers with finite local degrees and the Northcott property. Old classes outside the chosen subgroup survive, even though the entire two-primary group in the limit is divisible. The last statement distinguishes two ways of taking quotients by divisible elements.
+
+This is a research draft, with proof dependencies. For the quadratic detection and its extension see [ramified](ramified.pdf) and Sections 2–4 of the present draft. The other cases use [dihedral](dihedral.pdf), [cyclic cubic](cubic.pdf) and the [quartic incidence estimates](incidence.pdf). The infinite construction additionally uses [the lifting draft](lift.pdf). The accompanying program checks stabilizer conditions, simultaneous prescriptions and degree recurrences. The proofs have not been independently refereed or formally verified.
+
 ## Cyclic cubic action on two-torsion
 
 [Tate–Shafarevich restriction kernels with cyclic cubic action on two-torsion](cubic.pdf) · [TeX](cubic.tex) · [checks](check_cubic.py)
@@ -311,6 +321,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_fixedtop.py > actual_fixedtop.txt && diff -u checks_fixedtop.txt actual_fixedtop.txt
 python3 -I check_cubic.py > actual_cubic.txt && diff -u checks_cubic.txt actual_cubic.txt
 python3 -I check_dihedral.py > actual_dihedral.txt && diff -u checks_dihedral.txt actual_dihedral.txt
 python3 -I check_incidence.py > actual_incidence.txt && diff -u checks_incidence.txt actual_incidence.txt
@@ -389,6 +400,7 @@ tectonic trees.tex
 tectonic incidence.tex
 tectonic dihedral.tex
 tectonic cubic.tex
+tectonic fixedtop.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
