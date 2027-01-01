@@ -203,7 +203,55 @@ def mixed():
     print("Layer multiplicity profiles:", tests)
 
 
+
+def edge_tests():
+    # Order three in GL2(F2), or -I for odd primes.
+    ct = 0
+    for p in (2,3,5,7):
+        eye = ((1,0),(0,1))
+        mats = [eye, ((0,1),(1,1)), ((1,1),(1,0))] if p==2 else [eye, ((p-1,0),(0,p-1))]
+        for u,h in product(range(p),repeat=2):
+            l = [((h-u)*pow(len(mats),-1,p) + (u if i==0 else 0))%p
+                 for i in range(len(mats))]
+            require(sum(l)%p == h)
+            for forward in (1,-1):
+                for i,j in product(range(2),repeat=2):
+                    value = sum(mats[forward*k][i][j]*a for k,a in enumerate(l))
+                    require((value - u*int(i==j))%p == 0)
+            ct += 1
+        for t in (2,3,4,5,6):
+            edges = [(i,j) for i in range(t) for j in range(i)]
+            inc = [[int(v in e) for e in edges] for v in range(t)]
+            expected = t-1 if (t==2 or p==2) else t
+            require(matrix_rank(inc,p) == expected)
+    print("Independent edge parameters:",ct,"and 20 incidence ranks")
+
+
+def avoid_spectra():
+    # Exhaust all U of size two in the small fields for one common W.
+    # Trace-zero symmetric 3x3 with no eigenvalue over F_p has irreducible cubic.
+    cases = 0
+    for p in (2,3,5):
+        for a,b,x,y,z in product(range(p),repeat=5):
+            w = [[a,x,y],[x,b,z],[y,z,(-a-b)%p]]
+            if all(det([[w[i][j]-c*int(i==j) for j in range(3)]
+                        for i in range(3)])%p for c in range(p)):
+                break
+        else:
+            raise AssertionError("no W")
+        for a,b,c,d in product(range(p),repeat=4):
+            u = [[a,b],[c,d]]
+            gram = [[int(i//2==j//2)*u[i%2][j%2] +
+                     int(i%2==j%2)*w[i//2][j//2] for j in range(6)]
+                    for i in range(6)]
+            require(matrix_rank(gram,p) == 6)
+            cases += 1
+    print("Trace-zero matrices avoiding all two-dimensional spectra:",cases)
+
+
 if __name__ == "__main__":
+    edge_tests()
+    avoid_spectra()
     augmentation()
     mixed()
     triangular()
