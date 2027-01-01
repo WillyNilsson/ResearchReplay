@@ -1,0 +1,16 @@
+default(realprecision,38);
+E=ellinit([0,0,1,-1,1]);
+q=257;l=337;D=q*l;
+f=x^4-2*q*l*x^2+q^2*l*81;
+K=nfinit(f);
+print("quartic polynomial ",f);
+print("Galois group ",polgalois(f));
+print("field discriminant ",[K.disc,q^2*l^3]);
+vlist=[2,13,47,q,l];
+for(i=1,#vlist,P=idealprimedec(K,vlist[i]);print("prime and ramification-degree pairs ",[vlist[i],vector(#P,j,[P[j].e,P[j].f])]));
+print("finite groups ",[ellgroup(E,q),ellgroup(E,l)]);
+print("residues at q ",vector(3,i,kronecker(vlist[i],q)));
+print("residues at l ",vector(3,i,lift(Mod(vlist[i],l)^((l-1)/4))));
+print("inertness in the quadratic layer ",kronecker(l,q));
+print("rank of quadratic twist, diagnostic ",ellrank(elltwist(E,l))[1..3]);
+quit;

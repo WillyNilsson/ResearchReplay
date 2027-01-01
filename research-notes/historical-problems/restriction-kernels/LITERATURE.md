@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Minimum cyclic degree with just the top prescribed
+
+* [The minimum-degree draft](degree.pdf) treats the fixed quotient by divisible classes, with the same fixed group in the ordinary group in the construction. It aims to classify every allowed cyclic degree on one curve. The new issues relative to the preceding papers are the parity obstruction from norms through an index-two subgroup, and the two-primary construction with delayed ramification. The latter relies on exact duality across two different base fields and the local two-torsion calculation. The examples distinguish the top-only question from prescriptions at every divisor.
+* [González-Avilés](https://arxiv.org/abs/math/9804163) and [Vavasour–Wuthrich, Proposition 15](https://arxiv.org/pdf/2306.13365#page=9) are important precedents for descent and the local norm calculation. [Graham](https://hexagonmath.org/pdf/2612.00109v2) gives the main comparison on realization in high cyclic degree at large primes. No prior result proving this precise minimum turned up in the targeted search. This is not a priority determination. The arithmetic arguments, including the dependencies in the other papers, require independent review.
+
 ## Odd generators and the full tower question
 
 * [Graham, Theorems 1 and 9](https://hexagonmath.org/pdf/2612.00109v2) is the central prior result. It includes arbitrary finite abelian p-groups in sufficiently large degrees for eligible primes on non-CM curves of analytic rank zero over the rationals. It includes analytic nonvanishing and sharp tame support. [The odd-prime paper](odd.pdf) aims for every height at least that of the group, including minimal degree, a number field base, every odd prime under explicit descent and image hypotheses, and the smallest possible even generator rank for the whole finite primary group. The method does not give analytic nonvanishing. The main new proof to test is the use of one auxiliary prime to prescribe a central coordinate, followed by the separate level-nine test at three.

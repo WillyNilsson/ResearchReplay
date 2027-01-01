@@ -4,9 +4,24 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## The minimum cyclic degree
+
+**[The minimum cyclic degree for a prescribed fixed Tate–Shafarevich group](degree.pdf)** · [TeX](degree.tex) · [Python](check_degree.py) · [PARI/GP](degree.gp). Start here for the proposed answer when **only the top fixed group is prescribed**. Let n be the exponent of the desired finite abelian group B. On the curve y² + y = x³ − x + 1 the proposed minimum cyclic degree is n except when the two-primary part consists of an odd number of cyclic groups of the same nontrivial order. Then it is 2n. Every multiple of the minimum is allowed.
+
+| Fixed group | Minimum cyclic degree |
+| --- | --- |
+| C₂ | 4 |
+| C₄ | 8 |
+| C₄ ⊕ C₄ | 4 |
+| C₂ ⊕ C₄ ⊕ C₄ | 4 |
+| C₄ ⊕ C₄ ⊕ C₄ | 8 |
+| C₆ | 12 |
+
+These minima concern the fixed group after quotienting by divisible classes. The constructed fields give the same answer for the ordinary fixed group with projection an isomorphism. The exceptional lower bound for the ordinary fixed group alone applies if the two-primary group upstairs is finite. We make no general finiteness assumption. Over an explicit cyclic quartic field of conductor 86,609 the proposed fixed group is C₂ inside a plane of order four. The proof uses an index-two norm pairing and lets some primes stay inert before they start ramifying. It uses [the odd-prime paper](odd.pdf) for odd primary parts and [the curve calculation](universal.pdf) for the arithmetic of the example curve.
+
 ## A classification for cyclic towers
 
-**[Fixed Tate–Shafarevich groups at odd primes in cyclic extensions of minimal degree](odd.pdf)** · [TeX](odd.tex) · [checks](check_odd.py). This is the latest proposed generalization. Theorem 1 works over any number field with vanishing p-Selmer and sufficiently large image on the indicated torsion, for each odd p including 3. Every finite abelian p-group B killed by pᵃ occurs as the full fixed p-primary group in cyclic degree pᵃ. In every degree pʲ layer the whole primary group is free over ℤ/pʲ, with rank the smallest even integer at least the generator rank of B. The point group stays unchanged.
+**[Fixed Tate–Shafarevich groups at odd primes in cyclic extensions of minimal degree](odd.pdf)** · [TeX](odd.tex) · [checks](check_odd.py). Theorem 1 works over any number field with vanishing p-Selmer and sufficiently large image on the indicated torsion, for each odd p including 3. Every finite abelian p-group B killed by pᵃ occurs as the full fixed p-primary group in cyclic degree pᵃ. In every degree pʲ layer the whole primary group is free over ℤ/pʲ, with rank the smallest even integer at least the generator rank of B. The point group stays unchanged.
 
 Theorem 2 combines this with [the earlier construction at two](universal.pdf) and [the joint image calculation](support.pdf). On the single curve y² + y = x³ − x + 1 and in degree n equal to the exponent of B, the whole fixed groups can be B[d] at **every divisor d of n** exactly when the two-primary generator rank is even. This includes every odd-order group. The necessary parity is a condition for the tower, and need not be a condition on an isolated top layer.
 
@@ -54,6 +69,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_degree.py > actual_degree.txt && diff -u checks_degree.txt actual_degree.txt
+gp -q -f degree.gp > actual_degree_gp.txt 2>&1 && diff -u degree_gp.txt actual_degree_gp.txt
 python3 -I check_odd.py > actual_odd.txt && diff -u checks_odd.txt actual_odd.txt
 python3 -I check_support.py > actual_support.txt && diff -u checks_support.txt actual_support.txt
 python3 -I check_universal.py > actual_universal.txt && diff -u checks_universal.txt actual_universal.txt
@@ -63,6 +80,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic degree.tex
 tectonic odd.tex
 tectonic support.tex
 tectonic universal.tex
