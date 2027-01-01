@@ -22,13 +22,23 @@ Here the bottom field can vary. Theorem A treats actual and reduced primary grou
 
 The independence argument in Sections 3–5 and the possible loss inside the divisible subgroup for non-p-solvable groups deserve particular scrutiny. Section 8 explains a limitation of a direct norm test.
 
+## Prescribing when classes die
+
+**[Prescribing restriction kernels on trees of cyclic extensions](filtrations.pdf)** · [TeX](filtrations.tex)
+
+Theorems 1 and 3 allow different prescriptions on different branches, with the original Galois diagram at every vertex. They give a minimum for the valuation of the bottom degree at each prescribed prime. The comparison problem (M) asks only for points on the torsors and permits more general steps. Section 1.3 computes the minimum when all losses are delayed as long as transfer permits.
+
+Theorem 2 gives an everywhere unramified normal closure for the tree at the cost of at most one more factor of the prime in the bottom degree. The minimum here imposes additional local splitting. The key local argument in Section 3 controls earlier ramification even over nonsplit completions. The kernel formulas cover the vertex fields and the stated coordinate composita. Additional losses in the normal closure are left open.
+
 ## Reading and reproduction
 
-These are proposed proofs under review. See the [earlier manuscripts](../README.md) and [literature and scope](../LITERATURE.md) for background. The claims carry no certification of priority. Both sources are self-contained LaTeX files. With a standard TeX Live installation run the following commands in this directory.
+These are proposed proofs under review. See the [earlier manuscripts](../README.md) and [literature and scope](../LITERATURE.md) for background. The claims carry no certification of priority. Each source is a self-contained LaTeX file. With a standard TeX Live installation run the following commands in this directory.
 
 ```sh
 pdflatex -halt-on-error exact.tex
 pdflatex -halt-on-error exact.tex
 pdflatex -halt-on-error unramified.tex
 pdflatex -halt-on-error unramified.tex
+pdflatex -halt-on-error filtrations.tex
+pdflatex -halt-on-error filtrations.tex
 ```
