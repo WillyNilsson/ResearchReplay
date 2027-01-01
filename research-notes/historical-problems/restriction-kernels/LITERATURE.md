@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Two prime factors with simultaneous residue constraints
+
+[Maynard](https://arxiv.org/abs/1507.05080), Theorem 1.1, includes prime values for incomplete quartic norms in three variables over the rationals. A closer two-polynomial antecedent is [Dartyge and Maynard](https://arxiv.org/abs/2212.03381), Theorem 4.1, on localized factors of a quartic norm with a divisibility condition on a quadratic form splitting into linear factors over an extension. [Kai](https://arxiv.org/abs/2209.11816) treats prime elements with congruence and archimedean conditions. In [the incidence argument](incidence.pdf) the second polynomial is a nonsingular ternary form, the two new norm factors have prescribed Frobenius, and the tests range over selections from an eligible prime support. The argument supplies the estimates used for these additional conditions. No claim of priority for an incomplete-norm sieve is intended.
+
 ## Every subfield and relative kernels
 
 [The transfer formula](trees.pdf) uses [the simultaneous quadratic construction](ramified.pdf) and [the embedding theorem](lift.pdf). The key comparison with earlier work is between computing a capitulation kernel for a given extension and realizing a prescribed system at every subfield of a constructed extension. [González-Avilés](https://arxiv.org/abs/1803.03574) treats norm and capitulation maps. [Shiga](https://arxiv.org/abs/2411.12316) analyzes restriction cokernels and torsion sizes for quadratic extensions. [Kim and Yu](https://arxiv.org/abs/2612.30264v1) study large direct summands under twisting. [Mazur and Rubin](https://arxiv.org/abs/1503.04642) study stability of rational points. I did not identify this minimum-orbit realization theorem in those sources. The search was targeted and does not settle priority.

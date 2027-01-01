@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Two prescribed prime factors and simultaneous character tests
+
+[Two prime factors of a quartic norm and simultaneous quadratic character tests](incidence.pdf) · [TeX](incidence.tex) · [checks](check_incidence.py)
+
+The arithmetic input for constructing splitting fields with irreducible two-torsion is a statement about quartic fields with normal closure of group S₄ or A₄. We can arrange two new prime factors of three-cycle Frobenius in a norm of a quadratic polynomial evaluated at a quartic generator. At the same time every eligible nonempty selection from the new prime support of its discriminant passes simultaneous residue tests, including tests at different conjugate fields in a fixed normal two-extension. Section 1 specifies the local assumptions and the permitted tests. The estimates use an unbounded sequence of scales.
+
+This is a research proof. The program checks finite ingredients such as the branch masks and conditional signs. It does not verify the prime distribution or the second moment estimates.
+
 ## Every subfield of a Galois two-extension
 
 [Tate–Shafarevich kernels at every subfield of a Galois two-extension](trees.pdf) · [TeX](trees.tex) · [checks](check_trees.py)
@@ -287,6 +295,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_incidence.py > actual_incidence.txt && diff -u checks_incidence.txt actual_incidence.txt
 python3 -I check_trees.py > actual_trees.txt && diff -u checks_trees.txt actual_trees.txt
 python3 -I check_wide.py > actual_wide.txt && diff -u checks_wide.txt actual_wide.txt
 python3 -I check_eight.py > actual_eight.txt && diff -u checks_eight.txt actual_eight.txt
@@ -359,6 +368,7 @@ tectonic ramified.tex
 tectonic eight.tex
 tectonic wide.tex
 tectonic trees.tex
+tectonic incidence.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
