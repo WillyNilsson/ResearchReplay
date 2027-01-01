@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Odd products of actual twisting characters
+
+The [affine span draft](fibres.pdf) uses [Morgan's cochain description and variation](https://msp.org/ant/2019/13-4/ant-v13-n4-p03-s.pdf#page=20), [Milne's Poitou–Tate duality](https://www.jmilne.org/math/Books/ADTnot.pdf), [Klagsbrun–Mazur–Rubin, Proposition 5.8](https://arxiv.org/pdf/1111.2321#page=14) and [Mazur–Rubin](https://arxiv.org/abs/0904.3709). [Costa and Lozano-Robledo, Theorem 1.2](https://arxiv.org/pdf/2610.31925#page=2) construct independent positive-rank twists over the rationals with prescribed root numbers. Here we prescribe an odd product and a label, with no bound on length. The equivalence depends on [the quartic paper](squareclasses.pdf), while necessity and the obstruction examples can be read independently of its sieve. No priority claim is made.
+
 ## Period four and linear factors
 
 [Clark](https://arxiv.org/abs/math/0604263) constructs curves without abelian points when local solubility is omitted. Our proof uses local solubility throughout. It also uses [Bhargava's formulation of the geometric sieve, Theorem 3.3](https://arxiv.org/pdf/1402.0031#page=11) and [the Steinitz lemma as surveyed by Bárány](https://iuuk.mff.cuni.cz/~samal/DS/steinitz.pdf#page=3). Searches on abelian points, multiquadratic splitting, quartic descent and products of linear expressions did not establish priority. A tower of two quadratic steps in general has a dihedral closure in the nonnormal case. The period-four conclusion here gives an elementary abelian extension, with no bound on its degree.
