@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A proposed asymptotic by conductor
+
+**[Counting cyclic fields with a prescribed Tate–Shafarevich group at one prime](counting.pdf)** · [TeX](counting.tex) · [Python](check_counting.py) · [PARI/GP](counting.gp). For the same fixed curve, this draft counts fields of degree pᵃ, split at a prescribed set including 2, 13, 47, p and infinity, with no new points and an entire prescribed finite primary group B ⊕ B fixed pointwise. It gives a proposed leading constant. If B has t cyclic factors and f of them have order pᵃ, the power of log log X is t + f. The shorter factors are forced to enter in pairs at one prime. The paper proves a matrix test for the profiles that contribute the leading term.
+
+The [quadratic computations](counting_gp.txt) compare the alternating matrix with a separate twist two-descent on 492 conductors. All nullities agreed. The [other checks](checks_counting.txt) cover matrix probabilities, prime weights, residue constraints and the local dimension bound. No numerical inference about the asymptotic is made. Read [the existence theorem](whole.pdf) first for the shorter argument. The new analytic and arithmetic proofs remain under review.
+
 ## Prescribing the whole primary group
 
 **[Prescribing the whole primary Tate–Shafarevich group of one elliptic curve](whole.pdf)** · [TeX](whole.tex) · [Python](check_whole.py) · [PARI/GP](whole.gp). Start here for the proposed answer about **all** the classes at a chosen prime. Keep the curve y² + y = x³ − x + 1 fixed. Choose any prime p and any finite abelian p-group B killed by pᵃ. The draft constructs cyclic fields of degree pᵃ with the whole p-primary group equal to B ⊕ B and all its elements Galois-fixed. Every finite primary group allowed for an elliptic curve by the alternating pairing occurs in this description. The proof treats each prime separately. It says nothing about the other primary parts in the chosen field.
@@ -75,6 +81,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_counting.py > actual_counting.txt && diff -u checks_counting.txt actual_counting.txt
+gp -q -f counting.gp > actual_counting_gp.txt 2>&1 && diff -u counting_gp.txt actual_counting_gp.txt
 python3 -I check_whole.py > actual_whole.txt && diff -u checks_whole.txt actual_whole.txt
 gp -q -f whole.gp > actual_whole_gp.txt 2>&1 && diff -u whole_gp.txt actual_whole_gp.txt
 python3 -I check_degree.py > actual_degree.txt && diff -u checks_degree.txt actual_degree.txt
@@ -88,6 +96,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic counting.tex
 tectonic whole.tex
 tectonic degree.tex
 tectonic odd.tex

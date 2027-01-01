@@ -1,0 +1,1139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\eul}{\varphi}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\urH}{H^1_{\ur}}
+\newcommand{\sspan}{\operatorname{span}}
+\newcommand{\SLT}{\mathrm{SL}_2}
+\newcommand{\GLT}{\mathrm{GL}_2}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\slp}{\ell}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\ppart}{[p^\infty]}
+\newcommand{\rkx}{\operatorname{rank}}
+\newcommand{\pc}{\operatorname{pr}}
+\newcommand{\ccup}{\mathbin{\cup}}
+\newcommand{\lcl}{\operatorname{loc}}
+\title{\bfseries Counting cyclic fields with a prescribed\\Tate--Shafarevich group at one prime}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an asymptotic with an explicit positive constant for
+cyclic fields of degree $p^a$ in which a fixed elliptic curve gains
+no points and its entire $p$-primary Tate--Shafarevich group is a
+specified finite double with trivial Galois action. All primes are
+included for the curve $y^2+y=x^3-x+1$. The exponent of $\log\log X$
+in the conductor count distinguishes the factors of exact order
+$p^a$ from all shorter factors. A local dimension argument forces
+shorter factors to occur in pairs at the same prime. The leading
+term is governed by nonsingularity of an alternating matrix over
+$\F_p$ and by residue conditions at primes that first ramify above
+the bottom layer.
+\end{abstract}
+
+\section{The count}\label{statement}
+
+Fix $E/\Q$ given by $y^2+y=x^3-x+1$, a prime $p$, an integer
+$a\ge1$ and $n=p^a$. Fix a finite set $S$ of rational primes
+containing $2,13,47,p$, and put $s=|S|$. For nonnegative integers
+$t_1,\ldots,t_a$ set
+\[
+  B=\bigoplus_{c=1}^a(\Z/p^c)^{t_c},\qquad
+  m=2t_a,\qquad d=\sum_{c<a}t_c,\qquad r=m+d .
+\]
+Let $N_B(X)$ count cyclic fields $L/\Q$ of degree $n$ and
+conductor at most $X$, split at $S$ and at infinity, with
+\begin{equation}\label{target}
+      E(L)=0,\qquad \Sh(E/L)\ppart\simeq B\oplus B
+          \quad\text{with trivial $\Gal(L/\Q)$-action}.
+\end{equation}
+Only the prime $p$ is prescribed. We count each field once.
+For primes $\ell\notin S$ put
+$e_\ell=\dim_{\F_p}E(\F_\ell)[p]$. Define
+\[
+ w(\ell)=
+ \begin{cases}
+  \gcd(n,\ell-1)-1 &\ell\notin S,\ e_\ell=0,\\
+  0 &\text{otherwise},
+ \end{cases}
+ \quad
+ \delta=1-\frac{p}{p^2-1},\qquad \kappa=a\delta .
+\]
+Set
+\[
+ \mathfrak C=\frac1{\Gamma(\kappa)}
+       \prod_\ell (1-\ell^{-1})^\kappa(1+w(\ell)/\ell),
+ \qquad
+ H=\begin{cases}n^s/2 & p=2,\ a\ge3,\\
+                 n^s & \text{otherwise}.
+    \end{cases}
+\]
+The product is taken in order of increasing primes. It converges
+to a positive value.
+
+\begin{thm}\label{count}
+As $X\to\infty$ with all these data fixed,
+\begin{equation}\label{asym}
+       N_B(X)\sim K_B X(\log X)^{\kappa-1}(\log\log X)^r ,
+\end{equation}
+where
+\begin{equation}\label{leading}
+ K_B=
+ \frac{\mathfrak C}{\eul(n)H}
+ \frac{n^{-m}}{m!}
+ \prod_{i=1}^{t_a}(1-p^{1-2i})
+ \prod_{c<a}\frac1{t_c!}
+           \left(\frac{1-1/p}{|\SLT(\Z/p^c)|}\right)^{t_c}.
+\end{equation}
+Empty products are one, so this includes $B=0$.
+\end{thm}
+
+For example, in cyclic quartics the power of $\log X$ is
+$-1/3$. Relative to the count for the zero two-primary group,
+each of the groups $(\Z/2)^2$ and $(\Z/4)^2$ changes the main
+term as follows:
+\[
+  \frac{N_{\Z/2}(X)}{N_0(X)}\sim\frac{\log\log X}{12},
+  \qquad
+  \frac{N_{\Z/4}(X)}{N_0(X)}\sim\frac{(\log\log X)^2}{64}.
+\]
+The first ratio comes from one prime of inertia order two.
+The second comes from two totally ramified primes, subject to
+one interaction between their Selmer classes.
+
+\paragraph{Context.}
+Graham \cite{Graham} realizes prescribed invariant groups and
+computes entire primary groups in particular cyclic towers.
+Ma \cite{Ma} studies exact groups with no new points in prime
+degree. Beneish, Kundu and Ray \cite{BKR} study rank and
+Selmer growth in cyclic extensions of prime degree.
+Keliher and Park \cite[Theorems 1.1 and 5.1]{KP} obtain
+distribution results under the Extended Riemann Hypothesis
+for twist Selmer ranks and bounds on rank growth, ordering
+fields by the product of ramified primes. Their distribution
+is over a different family from our fixed finite profile.
+Our companion draft \cite{Whole} gives arbitrary doubles
+with trivial action for this curve, using a local divisibility
+test. Its construction keeps all but one ramified prime fixed.
+Here we count the full family subject to \eqref{target} and
+the splitting conditions, allowing any number of primes with
+$e_\ell=0$. We impose no analytic nonvanishing hypothesis on
+the fields being counted. The proof uses the unconditioned
+alternating matrix count only after establishing its
+applicability to this family.
+
+\paragraph{Method.}
+The proof has three parts. First we bound the number of
+ramified primes with $e_\ell>0$ and identify the arithmetic
+criterion for attaining the leading term. Then we count the
+characters on the other ramified primes, including their effect
+on residue degrees. Finally we average the criterion using
+Chebotarev in a succession of bounded-degree fields. We give
+the uniformity argument because Chebotarev with all earlier
+primes held fixed would not by itself give the constant.
+
+\section{Arithmetic constraints on the ramified primes}\label{necessary}
+
+We record the inputs for the curve, with the justification in
+\cite[\S7]{Whole}:
+\[
+       E(\Q)=0,\qquad \Sh(E/\Q)=0,\qquad
+       \rho_p(G_\Q)=\GLT(\F_p)\quad\text{for every }p .
+\]
+In particular $\Sel_{p^j}(E/\Q)=0$ for every $j$.
+The commutator subgroup of the residual image fixes no nonzero
+vector, even at two, so $E$ has no torsion over abelian fields.
+The image on $E[p^j]$ is $\GLT(\Z/p^j)$. Indeed at one of
+$13,47$ different from $p$ the minimal discriminant has
+valuation one and the reduction is multiplicative. Tate
+uniformization gives a transvection with unit parameter.
+Conjugate it to have an independent fixed line modulo $p$.
+Using the two primitive fixed vectors as basis, powers give all
+upper and lower elementary matrices, which generate $\SLT$
+over the local ring. The cyclotomic determinant is surjective.
+
+Let $L_j$ be the subfield of degree $p^j$, $L_0=\Q$, and put
+\[
+  X_j=\Sh(E/L_j)\ppart,\qquad V_j=\Sel_p(E/L_j),
+  \qquad M=E[p].
+\]
+Call a ramified prime \emph{visible} if $e_\ell>0$.
+Write its inertia order as $p^{c(\ell)}$ and put
+$b(\ell)=a-c(\ell)$. A prime ramifies at level $j$ precisely
+when $b(\ell)<j$. All ramification is tame. In particular
+$\ell\equiv1\bmod p^{c(\ell)}$ since the extension is abelian.
+
+\begin{lem}\label{fixed}
+Suppose $E(L)=0$. Then
+\[
+ \dim V_j^{\Gal(L_j/\Q)}
+       =\sum_{b(\ell)<j} e_\ell .
+\]
+Moreover the fixed part of $X_j$ is isomorphic, as an abelian
+group, to
+\begin{equation}\label{norms}
+      \bigoplus_{\ell:\ b(\ell)<j}
+            E(\F_\ell)/p^{j-b(\ell)}E(\F_\ell).
+\end{equation}
+Here and below sums over ramified primes can include the
+primes with zero contribution.
+\end{lem}
+
+\begin{proof}
+Inflation--restriction identifies fixed Weil--Ch\^atelet
+classes with classes over $\Q$. At each level $p^k$ the
+localization from $H^1(\Q,E)[p^k]$ to the sum of local
+$p^k$-torsion groups is bijective. Injectivity follows from
+the base vanishing. Surjectivity on any finite list, with
+zero localizations elsewhere, follows by relaxing the Kummer
+conditions there, since the dual Selmer group is zero
+\cite[equation (3.7)]{MS}. Thus the fixed group is the
+sum of the local restriction kernels. Local Tate duality
+identifies their duals with the point groups modulo norms.
+At a good prime away from $p$ the formal subgroup contributes
+nothing. On reduction the norm is the ramification index
+times a surjective residue-field norm, by Lang's theorem
+and cyclic cohomology. Split places have zero kernel. Taking
+abstract duals gives \eqref{norms}. The Kummer sequence
+identifies $V_j$ with $X_j[p]$ under the point hypothesis,
+giving the first formula.
+\end{proof}
+
+\begin{prop}\label{shape}
+In a field counted by $N_B(X)$ every visible prime has full
+decomposition group. If $b(\ell)>0$, then $e_\ell=2$.
+For every $1\le c\le a$,
+\begin{equation}\label{capacity}
+      \sum_{c(\ell)=c} e_\ell=2t_c .
+\end{equation}
+At each visible prime $E(\F_\ell)$ contains a subgroup
+$(\Z/p^{c(\ell)})^{e_\ell}$. There are at most $r$ visible
+primes. Equality requires exactly $m$ totally ramified visible
+primes with $e_\ell=1$, and $t_c$ visible primes of inertia
+order $p^c$ with $e_\ell=2$ for every $c<a$.
+\end{prop}
+
+\begin{proof}
+Restriction embeds $X_j$ into $X_a$ by the point hypothesis.
+Thus all these groups are finite and fixed pointwise.
+Corestriction onto $X_j$ is surjective by adjointness and the
+perfect Cassels--Tate pairings on these finite primary groups
+\cite{PS,MS}. The norm identity now gives
+\[
+                         \res X_j=p^{a-j}X_a.
+\]
+Take differences of the successive $p$-ranks in
+Lemma~\ref{fixed} to obtain \eqref{capacity}. At the top,
+the sum of the upper bounds $c(\ell)e_\ell$ on the base-$p$
+logarithms of the local orders in \eqref{norms} is exactly
+$\log_p|X_a|$. Hence every bound is attained.
+
+For the decomposition assertion, put $F=L_{a-1}$.
+Every ramified prime still ramifies in $L/F$ because its
+inertia contains the subgroup of order $p$. Relax the local
+conditions in $\Sel_p(E/F)$ at all primes $w$ over the ramified
+primes. At $w\mid\ell$ the relaxed quotient has dimension
+$e_w=\dim E(\F_w)[p]$. Indeed it consists of the tame readings
+with Frobenius eigenvalue $\#\F_w\equiv1\bmod p$.
+The obstruction space has dimension at most $\dim V_{a-1}$
+by self-duality and Poitou--Tate. The relaxed space therefore
+has dimension at least $\sum_w e_w$. Restriction is injective
+since $E[p](L)=0$, and takes this whole space into $V_a$,
+since the ramification index kills all tame readings. Hence
+\[
+              \sum_\ell e_\ell=\dim V_a
+                 \ \ge\ \sum_w e_w\ \ge\ \sum_\ell e_\ell .
+\]
+A visible prime has just one prime above it in $F$, and
+$e_w=e_\ell$. It has just one prime in $L$ as well.
+If $e_\ell=1$, Frobenius on $M$ is a nonidentity unipotent
+of order $p$, since the determinant is one. An initial residue
+degree divisible by $p$ would make $e_w=2$. Thus these primes
+are totally ramified. This proves the proposition.
+\end{proof}
+
+\section{The Selmer criterion in the leading family}\label{criteria}
+
+Assume $L$ has the splitting conditions of Section~\ref{statement},
+exactly $r$ visible primes, and all the local conclusions of
+Proposition~\ref{shape}. We do not yet assume \eqref{target}.
+Write $q_1,\ldots,q_m$ for its totally ramified visible primes
+and $v_1,\ldots,v_d$ for the other visible primes.
+For any visible prime $v$ and a tame reading $x\in M^{g_v}$
+with $g_v$ arithmetic Frobenius, let $z_v(x)\in H^1(\Q,M)$
+be the class with this tame reading at $v$ and locally
+Kummer everywhere else. It exists uniquely by the vanishing
+of the base Selmer group and its dual. This uses
+$\#\F_v\equiv1\bmod p$. At a $q_i$ fix a nonzero reading
+and write $z_i$ for the corresponding class.
+
+Use the Weil pairing and identify the order-$p$ subgroup
+of $\Q/\Z$ with $\F_p$. Define the $m$ by $m$ matrix $A$ by
+\begin{equation}\label{matform}
+ A_{ii}=0,\qquad
+ A_{ik}=\inv_{q_i}(z_i\ccup z_k)\quad(i\ne k).
+\end{equation}
+The local cup product of two classes via the Weil pairing
+is symmetric. Only $q_i,q_k$ can contribute to the global
+pairing, so $A_{ki}=-A_{ik}$. In particular $A$ is alternating
+in every characteristic. Rescaling any chosen class rescales
+the corresponding row and column. The empty matrix is
+nonsingular by convention.
+
+\begin{thm}\label{equiv}
+Under the stated local hypotheses, \eqref{target} holds if and
+only if $A$ is nonsingular.
+\end{thm}
+
+\subsection{Local readings and the first layer}
+
+At $q_i$ the invariants of $g_i=g_{q_i}$ form the line
+$\im(g_i-1)$ in $M$. The unramified readings form
+$M/(g_i-1)M$. They pair perfectly with the tame line.
+A class with pure tame reading in this line and Frobenius
+reading zero exists since $q_i\equiv1\bmod p$. Its pairing
+with itself is zero since it takes values in a single line.
+Consequently, at odd $p$, the unramified coordinate of
+$z_i$ is zero: its self-pairing vanishes by global
+reciprocity and equals twice the pairing of the two
+coordinates. Changing the Frobenius lift has no effect in
+$M/(g_i-1)M$.
+
+For $p=2$ let $\chi$ be the character of $L_1/\Q$.
+At $q_i$ the Kummer image for the twist $E^\chi$ is
+a line projecting isomorphically to the tame line.
+Indeed take the nonzero local two-torsion point $x$ and
+halve it on $E[4]$. Inertia negates the half on the twist,
+giving reading $x$, and the quotient of local points by
+two has order two. The unramified coordinate is that of
+$(g_i-1)\tilde x$ for a half $\tilde x$ of $x$ on $E[4]$,
+taken in $M/(g_i-1)M$. The sign of $\chi$ on a Frobenius
+lift only adds the class of $x$, which is zero in this
+quotient. If $a\ge2$ then $x$ has a rational half over
+$\Q_{q_i}$ by the local order condition, so the coordinate
+is zero.
+
+In fact $z_i$ has precisely the twisted Kummer coordinate
+at $q_i$ for $p=2$. Use the quadratic obstruction from $2[O]$,
+common to the twists, with polarization the local cup product
+\cite[\S5]{KR}. It vanishes on the original and the twisted
+Kummer images and satisfies global reciprocity. The
+obstruction of $z_i$ vanishes at $q_i$ since it vanishes
+everywhere else. Subtract the twisted class with the same
+tame reading. The difference is unramified, hence has zero
+obstruction. Polarizing forces this difference to pair to
+zero against the tame generator, so it is zero.
+
+Outside the $q_i$ the two-Selmer conditions for the twist
+at $p=2$ are unchanged. At the places of $S$ and infinity
+use splitting, at good unramified places use the unramified
+condition, and at other ramified places with $e_\ell=0$
+use $H^1(\Q_\ell,M)=0$. Thus in the basis of relaxed classes
+the twist conditions are exactly the off-diagonal equations
+in \eqref{matform}:
+\begin{equation}\label{twisteq}
+         \Sel_2(E^\chi/\Q)\simeq\ker A\qquad (p=2).
+\end{equation}
+
+\subsection{Sufficiency}
+
+Write $G_j=\Gal(L_j/\Q)$. Independently of ranks,
+inflation--restriction identifies $V_j^{G_j}$ with the
+base Selmer group relaxed at the primes ramified by level
+$j$. Indeed all their tame readings are killed by
+restriction, the good unramified conditions descend because
+inertia does not change, and the remaining places split.
+There is no rational $p$-torsion upstairs. The restricted
+single-prime classes therefore form a basis of the invariants.
+
+Suppose $A$ is nonsingular. First take $p$ odd, or $p=2$
+and $a\ge2$. Evaluate $V_j$ at the unique primes above the
+visible primes ramified by that level, in their unramified
+quotients. These targets have trivial $G_j$-action: powers
+of Frobenius act trivially on the quotient by Frobenius
+minus one at a totally ramified prime, and the coefficient
+module is split at the delayed primes. In both cases the
+unramified residue quotient is abelian.
+
+In the totally ramified rows and columns the matrix on the
+invariant classes is $A$ under the perfect local pairings.
+Indeed the diagonal is zero by the preceding calculation,
+and any adjustment to a Frobenius lift by inertia vanishes
+in the quotient. In a delayed row at $v$ the residue degree
+$p^{b(v)}$ kills all unramified readings modulo $p$.
+Write the field character with values in $\Z/n$, normalized
+locally so that $\theta(\tau_v)=p^{b(v)}$ on tame inertia.
+A Frobenius lift upstairs is
+$\phi_v^{p^{b(v)}}\tau_v^{-u_v}$, where $u_v$ represents
+$\theta(\phi_v)$, a unit because the decomposition group
+is full. The block from the two classes at this prime is
+therefore $-u_v I_2$. The full evaluation on invariants is
+block upper triangular with invertible diagonal. Its kernel
+on $V_j$ has no invariants and is zero by the fixed-vector
+property of finite $p$-groups. In particular all of $V_j$
+is fixed and
+\begin{equation}\label{dimensions}
+              \dim V_j=\sum_{b(\ell)<j}e_\ell .
+\end{equation}
+
+The action on $E(L)/pE(L)$ is trivial by the Kummer sequence.
+On a free $\Z_p$-module a finite $p$-group acting trivially
+modulo $p$ is trivial for odd $p$. At $2$ the squares of its
+elements act trivially. Indeed a nonidentity matrix
+$1+p^u D$ with $D$ nonzero modulo $p$ has the valuation
+of its difference from the identity increase by exactly
+one upon taking a $p$-th power, for $u\ge1$ at odd $p$
+and $u\ge2$ at two. At two first square to reach the latter
+range. Thus $E(L)=0$ for odd $p$. At two all points already
+lie over $L_1$, where the rank is zero by \eqref{twisteq}
+and the ordinary plus and minus decomposition.
+
+At $p=2$ the sum and difference isogenies between the
+restriction of scalars from $L_1$ and $E\times E^\chi$
+have composite multiplication by two. The two factors
+have zero two-primary groups, so $2X_1=0$. Since the norm
+to $\Q$ is zero, the involution acts trivially on $X_1$.
+This also proves sufficiency when $p=2$, $a=1$, directly
+from \eqref{twisteq}, the point calculation over $L_1$
+and Lemma~\ref{fixed}, without any assumption about a
+rational half at the visible primes.
+
+For completeness we exclude additional classes in the
+remaining layers, without assuming finiteness. For odd $p$
+take $j\ge1$, and at two take $j\ge2$. Let $\sigma$ generate
+$G_j$, $\tau=\sigma^{p^{j-1}}$, and $R=\sigma-1$ on $X_j$.
+By \eqref{dimensions} and the preceding argument $X_j[p]$
+is fixed, so $R$ lowers the exponent by at least one power
+of $p$. On elements killed by $p^u$, $u\ge2$, the relative
+norm satisfies
+\begin{equation}\label{normstep}
+       (1+\tau+\cdots+\tau^{p-1})x-px\in X_j[p^{u-2}].
+\end{equation}
+For odd $p$, expand in $\tau-1$. The linear coefficient
+$\binom p2$ is divisible by $p$ and all higher terms lower
+the exponent by two or more powers. At two, $\tau$ is a
+square and $\tau-1$ has the same two-step lowering property
+by expanding in $R$. Hence the kernel of this norm is
+exactly $X_j[p]$. Its image lies in $\res X_{j-1}$, so
+inductively
+\[
+ |X_j|\le |X_{j-1}|\,p^{\sum_{b(\ell)<j} e_\ell}.
+\]
+The product of these bounds equals the order of the fixed
+group in Lemma~\ref{fixed} by the local order assumptions.
+Equality follows, proving \eqref{target}.
+
+\subsection{Necessity}
+
+Assume \eqref{target}. At $p=2$, the group $X_1$ is finite
+and fixed, with $E(L_1)=0$. Identify $E^\chi$ with $E$ over
+$L_1$. Under this identification restriction after twisted
+corestriction is $1-\sigma$ on $X_1$, hence zero. Twisted
+restriction is injective by the vanishing of the point
+group. Twisted corestriction is therefore zero. By
+adjointness the image of the twisted primary group under
+restriction lies in the radical of the perfect pairing on
+$X_1$, so that image is zero. The twisted point group is
+zero as well, and \eqref{twisteq} proves necessity.
+
+For odd $p$ let $\chi:G_\Q\to\F_p$ be the first-layer
+character. If a nonzero vector lies in $\ker A$, the
+corresponding combination $z$ of the $z_i$ has zero
+unramified coordinate at every $q_i$, in the quotient by
+$g_i-1$. We will lift its restriction one step under the
+augmentation operator on $V_1$, contradicting the trivial
+action on $V_1=X_1[p]$.
+
+The class $\chi\ccup z\in H^2(\Q,M)$ is locally zero.
+At $q_i$ we may represent $z$ locally in its tame line.
+That line maps to zero on $H^2$ by local duality since the
+invariant line on the dual annihilates it under the Weil
+pairing. At other ramified primes of $L_1$ the local
+$H^1$ for $M$ vanishes. At the split places $\chi$ vanishes
+and elsewhere the cup is unramified with zero $H^2$.
+The global-to-local kernel in $H^2(\Q,M)$ is dual to the
+everywhere locally zero subgroup of $H^1(\Q,M^*)$, hence
+zero by the base Selmer vanishing. Take a continuous
+one-cochain $c$ with
+\[
+ c(gh)=c(g)+g c(h)+\chi(g)\,g z(h).
+\]
+Its restriction to $G_{L_1}$ is a cocycle.
+
+We spell out the local adjustment. At a place split in
+$L_1$, $c$ is locally a cocycle and we can demand the
+Kummer condition by subtracting a local class. At a good
+place unramified in $L_1$ outside $S$, both inputs are
+unramified and the same equation has an unramified solution
+since the unramified quotient has $p$-cohomological dimension
+one. The difference is a local cocycle. Only finitely many
+adjustments modulo Kummer are needed, since the continuous
+cochains factor through finite quotients. The comparison
+sequence and zero dual Selmer group provide a single global
+cocycle with these corrections and Kummer conditions elsewhere.
+Subtract it. At a ramified prime, good and away from $p$,
+inertia acts trivially on $M$. On a tame generator
+$\tau_0$ the corrected cochain satisfies
+\[
+ c(\tau_0^p)=p c(\tau_0)+\binom p2\chi(\tau_0)z(\tau_0)=0 .
+\]
+Wild inertia has no contribution. Thus the restriction is
+unramified at every such place and belongs to $V_1$.
+For $g$ with $\chi(g)=1$, the cochain equation gives
+$(g-1)[c|_{G_{L_1}}]=[z|_{G_{L_1}}]$ on cohomology, since
+the remaining term is a coboundary. The right side is
+nonzero by its base inertia readings and injective
+restriction. This is the desired contradiction and proves
+Theorem~\ref{equiv}.
+
+\section{Characters supported on primes with no local torsion}\label{invis}
+
+By Kronecker--Weber, fields of degree $n$ are counted by
+primitive Dirichlet characters of exact order $n$ with values
+in $\Z/n$, divided by $\eul(n)$. We use additive notation for
+the values. Since the conductor is prime to $p$, it is
+squarefree. Each prime factor $\ell$ contributes a nonzero
+character $\lambda:\F_\ell^\times\to\Z/n$ and its order is
+the inertia order. Write $U=\Z[S^{-1}]^\times$ and
+$P=\Hom(U,\Z/n)$. Splitting at $S$ and infinity is exactly
+the vanishing of the sum of the local readings in $P$.
+
+Call a prime outside $S$ with $e_\ell=0$ invisible. At a prime
+with $w(\ell)>0$ there are $w(\ell)$ nonzero local characters.
+Let $\HH\subseteq P$ be the subgroup generated by all their
+readings on $U$. For the delayed primes $v_1,\ldots,v_d$ we
+will also need the readings modulo $p$ on each $v_i$ of the
+other local characters. The full-decomposition condition
+is precisely that each of these total readings at $v_i$
+be nonzero modulo $p$. In fact the local ramified character
+there has image in $p\Z/n$, so there is no ambiguity from
+the choice of Frobenius lift. For a character supported on
+invisible primes write its combined readings as
+\[
+                        \lambda_{\rm tot}\in \HH\times\F_p^d .
+\]
+
+\begin{lem}\label{values}
+The group $\HH$ has order $H$ as specified in
+Section~\ref{statement}. The sum of the readings in $P$ of
+any $m$ full and $d$ delayed characters satisfying the leading
+local group conditions lies in $\HH$.
+\end{lem}
+
+\begin{proof}
+Use the perfect pairing of $P$ with $U/U^n$. For each
+$c\le a$ a unit $u$ annihilates all order-$p^c$ invisible
+characters precisely when it is a $p^c$-th power modulo
+every invisible prime $\ell\equiv1\bmod p^c$. This is a
+Chebotarev condition on the action on a radical over
+$K_c=\Q(\mu_{p^c})$ and on $M$. The image on $M$ over $K_c$
+is $\SLT(\F_p)$.
+
+For odd $p$ it suffices to take $c=a$. Every allowed radical
+action over $K_a$ can be combined with a matrix with no fixed
+vector on $M$. Indeed one can change the sign of a lift on
+$M$ without changing its radical action, using the two-primary
+part of a lift of $-I$ through an abelian $p$-kernel. Of
+$g,-g$ at least one has trace different from $2$. Thus
+$u^{1/n}\in K_a$ for an annihilating unit. The real root
+generates a real Galois extension since $K_a/\Q$ is abelian,
+and is the only real root. It is rational. The annihilator
+is trivial and $|P|=n^s$.
+
+At two let $\Delta=-611$. The two-torsion field has group
+$S_3$ and quadratic subfield $\Q(\sqrt\Delta)$, by the
+discriminant of the cubic of the two-torsion. Its intersection
+with $K_c$ is trivial since the latter is abelian and
+unramified at $13$. The fixed-point-free elements are the
+three-cycles. A $2$-power radical extension over $K_c$ has
+intersection with the two-torsion extension over $K_c$
+contained in $K_c(\sqrt\Delta)$. Thus all actions on the
+radical over $K_c(\sqrt\Delta)$ can be combined with a
+three-cycle. The test for $u$ is exactly
+\begin{equation}\label{sqrt}
+                 u^{1/2^c}\in K_c(\sqrt\Delta)
+                         \quad(1\le c\le a).
+\end{equation}
+For $c=a$, a root fixed up to sign under the quadratic
+involution lies in $K_a$ or is $\sqrt\Delta$ times an
+element of $K_a$: the ratio of conjugates is an $n$-th
+root of unity fixed by the involution, hence a sign.
+We may remove the factor $\Delta^{n/2}$ which itself
+passes all tests.
+
+Suppose then $u^{1/n}\in K_a$. For $a=1$ the class is
+trivial. For $a\ge2$ all odd valuations are multiples of
+$n$ by unramifiedness. The positive real $|u|^{1/n}$ lies
+in $\Q(\mu_{2n})$ and has only real conjugates there,
+so its square is rational. Up to $n$-th powers this leaves
+$\pm 1$ and $\pm 2^{n/2}$. For $a=2$, only $1,-4$
+have fourth roots in $\Q(i)$ and $-4$ fails the $c=1$
+test. For $a\ge3$ the field $K_a$ contains $\sqrt2$
+but no primitive $2n$-th root of unity, so exactly
+$1,2^{n/2}$ work, including at the lower levels.
+Thus the annihilator is generated by $\Delta^{n/2}$ and,
+when $a\ge3$, $2^{n/2}$. Since $|P|=2n^s$ this gives
+the stated order.
+
+At two the delayed characters vanish on these generators.
+At each full visible prime Frobenius is a transposition
+on $E[2]$, so the reading on $\Delta^{n/2}$ is $n/2$.
+Their number is even. When $a\ge3$ they are
+$1\bmod8$, so the readings on $2^{n/2}$ vanish as well.
+This proves the last assertion.
+\end{proof}
+
+\subsection{The prime weights}
+
+The function $w$ on primes has Chebotarev mean $\kappa$.
+Indeed the characters of order $p^c$ have weight $\eul(p^c)$
+when $\ell\equiv1\bmod p^c$. Conditional on this congruence
+the residual matrix is uniform in $\SLT(\F_p)$. There are
+$p^2$ matrices of trace $2$ there: besides the identity one
+chooses a fixed line and a nonzero map from the quotient to
+the line. Thus the fraction with no fixed vector is $\delta$,
+independent of $c$.
+
+The prime weights for a full visible position in the leading
+term have mean $1/n$. To see this, condition on
+$\ell\equiv1\bmod n$. In $\SLT(\Z/n)$ the determinant of
+$g-I$ is $2-\tr(g)$. If $g-I$ has rank one modulo $p$,
+a primitive fixed vector exists exactly when $\tr(g)=2$
+modulo $n$, by elementary divisors. The proportion is
+$1/p$ at the first level. Each lift to the next level
+with determinant one imposes one further independent linear
+condition for the trace, since $g$ modulo $p$ is nonscalar.
+Explicitly the derivative on lifts $g(I+p^j Z)$ is
+$\tr(gZ)$ on trace-zero matrices $Z$, nonzero as a functional.
+This gives $p^{-a}$ including at two. The congruence density
+cancels the number of characters. For a delayed position
+of inertia order $p^c$, the required condition is complete
+splitting on $E[p^c]$, giving weight of mean
+\[
+            \frac{\eul(p^c)}{|\GLT(\Z/p^c)|}
+                         =\frac1{|\SLT(\Z/p^c)|}.
+\]
+Full decomposition will be imposed separately.
+
+\section{Uniformity of the reading counts}\label{uniform}
+
+We prove the estimate needed when the delayed primes vary.
+Extend $w$ multiplicatively to squarefree integers, set it
+zero on nonsquarefree integers and $w(1)=1$. Denote
+$W(y)=\sum_{b\le y}w(b)$. We first record
+\begin{equation}\label{mean}
+   W(y)\sim\mathfrak C y(\log y)^{\kappa-1},
+   \qquad
+   \sum_{b\le y}\frac{w(b)}b
+       \sim \frac{\mathfrak C}{\kappa}(\log y)^\kappa .
+\end{equation}
+Here is a derivation including the normalization. By the
+prime number theorem for a fixed Chebotarev set,
+$\sum_\ell(w(\ell)-\kappa)/\ell$ converges, so the positive
+Euler product in Section~\ref{statement} converges. For
+$F(z)=\sum w(b)b^{-z}$ this gives
+\[
+              F(1+h)\sim \Gamma(\kappa)\mathfrak C h^{-\kappa}
+                          \quad(h\downarrow0)
+\]
+by factoring out $\zeta(1+h)^\kappa$.
+For clarity, the measures putting mass
+$w(b)b^{-1-1/T}/T^\kappa$ at $b^{-1/T}\in[0,1]$
+have $j$-th moments tending to
+$\Gamma(\kappa)\mathfrak C/(1+j)^\kappa$ for all $j\ge0$.
+These are the moments of the image of
+$\mathfrak C\, e^{-u} u^{\kappa-1}du$ under $u\mapsto e^{-u}$
+for $u>0$. Polynomial approximation gives weak convergence.
+Integrating $1/x$ on $[e^{-1},1]$ and taking $T=\log y$
+gives the second estimate of \eqref{mean}.
+
+To recover the first, for any multiplicative $f$ supported on
+squarefree integers with $|f|\le w$, the logarithmic identity is
+\begin{equation}\label{log}
+ \sum_{b\le y} f(b)\log b
+     =\sum_{u\le y} f(u)\sum_{\substack{\ell\le y/u\\\ell\nmid u}}
+                          f(\ell)\log\ell .
+\end{equation}
+For $w$, dropping coprimality gives the upper bound
+$O(y(\log y)^\kappa)$, using $\sum_{\ell\le z}\log\ell\ll z$.
+Splitting at $\sqrt y$ (or using $\sum_{u\le\sqrt y}w(u)/u$)
+yields $W(y)\ll y(\log(2y))^{\kappa-1}$. The error in
+dropping coprimality on the right of \eqref{log} is at most
+\[
+  \sum_{\ell\le\sqrt y} w(\ell)^2\log\ell\, W(y/\ell^2)
+        \ll y(1+(\log y)^{\max(\kappa-1,0)})=o(y(\log y)^\kappa).
+\]
+Replacing $\log b$ by $\log y$ also costs $o(y(\log y)^\kappa)$
+by partial summation. For $f=w$, the inner sum without
+coprimality is $\kappa y/u+o(y/u)$ as $y/u\to\infty$.
+Terms with $y/u$ bounded contribute $o(y(\log y)^\kappa)$
+by the second estimate. This proves \eqref{mean}.
+
+\subsection{A uniform form of Chebotarev}
+
+We will use the following observation twice. Suppose
+$0<\beta<\gamma<1$. Consider Galois fields of bounded degree
+over $\Q$, ramified only in a fixed finite set and at a
+bounded list of varying primes at most
+$\exp((\log X)^\beta)$. After discarding lists containing
+any member of a set of $O((\log X)^\beta)$ exceptional
+primes, Chebotarev prime counts in these fields, for
+$z\ge\exp((\log X)^\gamma)$, have the usual main term
+with relative error $o(1)$ uniformly, for every nonempty
+conjugacy class.
+
+Indeed the absolute discriminants are at most
+$Q=\exp(C(\log X)^\beta)$ with a fixed sufficiently large
+$C$ by the local different bound
+$d_{w}\le e_w'-1+e_w' v_\ell(e_w')$ in the upstairs
+valuation, where $e_w'$ denotes the ramification index.
+Theorem 1.1 of Thorner--Zaman \cite{TZ} applies since
+$\log z/\log Q\to\infty$. A real exceptional zero within
+$c/\log Q$ of one comes from a quadratic subfield for a
+sufficiently small constant depending on the degree bound,
+by Stark's theorem \cite[Theorem 2.6(c)]{MP}. By Landau--Page
+\cite[Lemma 2.1]{FMT} at most one primitive quadratic character
+of conductor at most $Q$ can give such a zero. Discard its
+prime divisors outside the fixed set. A discriminant supported
+only on the fixed set belongs to a fixed finite list of
+quadratic discriminants, none of which gives such a zero
+for all sufficiently large $X$. All remaining possible zero
+terms have relative size $o(1)$ uniformly. This proves the
+observation. It applies also to bounded class functions by
+linearity, with additive error $o(z/\log z)$, and to logarithmic
+prime weights by partial summation, using a slightly smaller
+$\gamma$ for the lower range. These estimates require no
+hypothesis on zeros.
+
+\subsection{Equidistribution on a finite group}
+
+\begin{lem}\label{mix}
+Suppose $v_i\le\exp((\log X)^\beta)$ for some fixed
+$0<\beta<1$. Exclude the exceptional primes of the preceding
+observation from the list of $v_i$, and keep the primes
+distinct and outside $S$. For $X^{1/2}\le y\le X$,
+the number of characters of conductor at most $y$ supported
+on invisible primes with any one prescribed value of
+$\lambda_{\rm tot}\in\HH\times\F_p^d$ is
+\[
+                   (1+o(1))\frac{W(y)}{Hp^d}
+\]
+uniformly for lists of delayed primes as above. Characters
+of order dividing $p^{a-1}$ are negligible.
+\end{lem}
+
+\begin{proof}
+For a character $\psi$ of the finite reading group, define
+$f(\ell)$ to be the sum of $\psi$ on the $w(\ell)$ possible
+local readings. Use the same multiplicative convention as
+for $w$. The coefficient sums are real by pairing opposite
+characters. Uniformly for $z\ge\exp((\log X)^\gamma)$ with
+any fixed $\beta<\gamma<1$ we have
+\begin{equation}\label{primeFourier}
+                \sum_{\ell\le z} f(\ell)\log\ell
+                      =\eta_\psi z+o(z).
+\end{equation}
+For the $S$-unit readings the relevant fields are fixed:
+take $E[p]$, $\mu_n$ and the $n$-th roots of generators
+of $U$. A power residue symbol describes the readings
+of all characters of a given order. Summing over the
+primitive choices makes the weight a class function,
+independent of the choice of a prime above $\ell$.
+For the extra readings only the order-$n$ characters
+contribute nonzero coordinates modulo $p$. Adjoin the
+$p$-th roots of the $v_i$ to the fixed field. Their
+actions are independent by valuations at these primes
+in the fixed field, which is unramified there. For
+$\ell\equiv1\bmod n$ this gives uniform independent
+readings in $\F_p^d$ conditional on the fixed-field
+Frobenius, for each primitive choice. This proves
+\eqref{primeFourier} with a mean independent of the list.
+
+If $\psi$ is nontrivial then $|\eta_\psi|<\kappa$.
+Indeed for a nontrivial factor on $\F_p^d$ the order-$n$
+part averages to zero and has positive weight. Otherwise
+use that the $S$-unit readings generate $\HH$, each local
+type occurring with positive prime density. The zero
+reading also has positive density: a lift over $\Q(\mu_n)$
+of a fixed-point-free residual element may be replaced by
+its prime-to-$p$ part to fix all the unit radicals while
+preserving the absence of eigenvalue one. Thus the triangle
+inequality is strict.
+
+Here the moduli vary, so we give the cancellation argument.
+For fixed $\gamma\in(\beta,1)$ put
+\[
+ D_\gamma=\limsup_{X\to\infty}
+      \sup_{\exp((\log X)^\gamma)\le y\le X}
+        \frac{|\sum_{b\le y}f(b)|}{W(y)},
+\]
+where the supremum also ranges over the allowed lists.
+For $\beta<\gamma_0<\gamma_1<1$, applying \eqref{log} and
+\eqref{primeFourier} gives
+\[
+                         D_{\gamma_1}
+                     \le\frac{|\eta_\psi|}{\kappa}D_{\gamma_0}.
+\]
+Indeed set $Z=\exp((\log X)^{\gamma_0})$. The range
+$u>y/Z$ has harmonic $w$-mass $o((\log y)^\kappa)$ by
+\eqref{mean}. The errors from coprimality and the log
+replacement were bounded above uniformly. The resulting
+main term is $\eta_\psi y\sum_{u\le y}f(u)/u$.
+Partial summation bounds the absolute harmonic sum by
+$(D_{\gamma_0}+o(1))\sum_{u\le y}w(u)/u$, since the initial
+range up to $Z$ is negligible. Division by $W(y)\log y$
+proves the inequality. Iterating over arbitrarily many
+fixed intermediate exponents gives $D_\gamma=0$, since
+$D_{\gamma_0}\le1$. Fourier inversion now proves the
+assertion. For the last statement omit the primitive
+order-$n$ factors from the prime weights. This reduces the
+mean by $\delta>0$ in \eqref{mean}, or leaves only the
+trivial character if $a=1$.
+\end{proof}
+
+\section{The distribution of the alternating matrix}\label{distribution}
+
+We explain the dependence between visible primes under harmonic
+weight. Let $L_X=\log\log X$. For a fixed interval
+$I=[\alpha,\beta]\subset(0,1)$ put
+\[
+           \jj(I)=\{\ell:\ \log\log\ell/L_X\in I\}.
+\]
+Order the visible positions by increasing prime and assign
+them intervals with positive gaps between successive intervals.
+For each position use weight $1/\ell$ times the number of
+local characters of the specified order satisfying the
+group conditions of Proposition~\ref{shape}. Here we impose
+only the conditions on Frobenius of the curve and the
+local order of the character. Splitting at $S$ and full
+decomposition at delayed primes are imposed later.
+
+\begin{lem}\label{matrix}
+Under these weights, the proportion of tuples for which
+the matrix \eqref{matform} is nonsingular tends to
+\[
+                       P_m=\prod_{i=1}^{m/2}(1-p^{1-2i}).
+\]
+The total mass without the matrix condition is asymptotic
+to the product over positions of
+$\delta_i |I_i|L_X$, with $\delta_i=1/n$ for full positions
+and $\delta_i=1/|\SLT(\Z/p^c)|$ for delayed positions of
+inertia order $p^c$.
+\end{lem}
+
+\begin{proof}
+The total mass follows by partial summation of the fixed
+prime densities. For a new full position, consider all
+earlier full primes $q_1,\ldots,q_h$. In the field
+$T=\Q(E[n])$ the corresponding cocycles are homomorphisms
+from $G_T$ to $M$. Their joint image is $M^h$. Indeed
+it is a $\GLT(\F_p)$-submodule. Inertia at each $q_i$
+is contained in $G_T$ by good reduction and gives a nonzero
+vector in just the $i$-th copy. Its conjugates span that
+copy by irreducibility. The common kernel cuts out a
+Galois extension of $\Q$, since conjugation on the
+restricted cocycles is the natural action on $M$. The
+degree is bounded and ramification is confined to $S$
+and the earlier full primes by the local Kummer conditions.
+
+Consequently, conditional on a prescribed Frobenius on
+$T$, the earlier cocycle values on its lifts are independent
+uniform elements of $M$ in the finite Galois group. Project
+to $M/(g-1)M$ at the new prime. Pairing each of these
+readings with the new nonzero tame reading gives independent
+uniform scalars. These are precisely the new entries of
+\eqref{matform}, up to the signs fixed by reciprocity.
+There is no choice of the still unknown diagonal in this
+argument.
+
+More explicitly one may average at each prime over a
+choice of embedding into an algebraic closure of its
+completion, with equal weights on primes of the finite
+Galois field above it, and over the $p-1$ nonzero tame
+readings. Chebotarev then counts elements uniformly:
+each conjugacy class has its usual density and conjugation
+distributes its elements equally. The unramified coordinate
+of a cocycle is well defined modulo $(g-1)M$. The tame
+reading may be normalized using a fixed primitive root of
+unity at that embedding, or averaged over all its nonzero
+choices. The local pairing is the same nonzero linear
+functional on each earlier reading for that choice.
+Changing the normalization only rescales the new row and
+column together. The final rank event is independent of
+the auxiliary choices.
+
+The observation in Section~\ref{uniform} applies uniformly
+because the intervals have gaps. For each stage exclude
+from the earlier intervals the prime divisors specified
+there. There are finitely many stages and the excluded
+harmonic mass is $o(1)$: the number of excluded primes
+is bounded by a fixed power of $\log X$, while each
+interval starts above $\exp((\log X)^\alpha)$ for some
+fixed $\alpha>0$. Partial summation gives the uniform
+distribution just described with an $o(1)$ error in the
+normalized weights. Sum successively over the tuple,
+or condition on each prefix. Since there are boundedly
+many entries, this yields the uniform alternating matrix
+law. Delayed primes do not affect its entries.
+
+For a uniform alternating form on $\F_p^m$, the first
+basis vector pairs nontrivially with the rest with
+probability $1-p^{1-m}$. Conditional on a nonzero first
+row, split off the resulting plane. The remaining alternating
+form is uniform, since the free lower block is uniform and
+elimination translates its entries. Induction gives $P_m$.
+This also covers the empty matrix.
+\end{proof}
+
+\section{Assembly of the main term}\label{assembly}
+
+Write $Q_0$ for the product of the visible primes. First,
+the number of characters with $k$ visible primes is
+\begin{equation}\label{upper}
+           O\big(X(\log X)^{\kappa-1}(1+L_X)^k\big)
+\end{equation}
+for fixed $k$, even if the group conditions are dropped.
+For $Q_0\le\sqrt X$, apply \eqref{mean} at $X/Q_0$ and
+sum reciprocal primes, with bounded local weights.
+If $Q_0>\sqrt X$ and $k>0$, one visible prime exceeds
+$X^{1/(2k)}$. Sum over that prime last, using
+$\pi(z)\ll z/\log X$ for $z\ge X^{1/(2k)}$. Summing
+$w(b)/b$ over the invisible part and reciprocal primes
+at the other $k-1$ positions gives \eqref{upper} with
+one fewer power of $1+L_X$. Thus only the leading case
+$k=r$ of Proposition~\ref{shape} is needed.
+
+For $r>0$ partition $[0,1]$ into $J$ intervals of equal
+length. Discard the end intervals, tuples with two
+positions in the same or consecutive intervals, and the
+finitely many primes with $\log\log\ell<0$. These parts
+together cost
+\[
+       O\big(X(\log X)^{\kappa-1}(J^{-1}L_X^r+O_J((1+L_X)^{r-1}))\big)
+\]
+by the preceding bounds and the prime harmonic sum on
+each interval. The constant on the $J^{-1}$ term can be
+taken independent of $J$: one specified end position or
+a specified adjacent pair costs proportion $O(1/J)$.
+For fixed $J$, all remaining tuples have $Q_0=X^{o(1)}$.
+Exclude also the sets of prime divisors required for
+Lemma~\ref{mix} and Lemma~\ref{matrix}; their cost is
+negligible as in the proof of the latter lemma.
+
+For each remaining tuple and choice of its visible
+characters, the required $S$-unit sum from the invisible
+part belongs to $\HH$ by Lemma~\ref{values}. At each
+delayed prime, one residue in $\F_p$ is excluded, determined
+by the other visible characters. Apply Lemma~\ref{mix}
+with $y=X/Q_0$. The number of choices of the invisible
+part satisfying all these requirements is uniformly
+\[
+             (1+o(1))\frac{(1-1/p)^d}{H}
+                \frac{\mathfrak C X(\log X)^{\kappa-1}}{Q_0}.
+\]
+The restriction to exact order $n$ changes this estimate
+by a relative $o(1)$, even when no visible prime has
+full inertia order. Theorem~\ref{equiv} leaves just the
+nonsingularity event, which depends only on the full
+visible primes.
+
+Temporarily labeling the $m$ full positions and the $t_c$
+positions of each delayed type, Lemma~\ref{matrix} now gives
+the leading factor
+\[
+           P_m\, n^{-m}\!\prod_{c<a}|\SLT(\Z/p^c)|^{-t_c}
+                  L_X^r
+\]
+times the volume of the allowed boxes, summing over all
+orders of the labels. This volume tends to one as
+$J\to\infty$ after taking $X\to\infty$. Undoing the labels
+divides by $m!\prod_{c<a}t_c!$, and passing from characters
+to fields divides by $\eul(n)$. This gives
+\eqref{asym}--\eqref{leading}. When $r=0$ the same conclusion
+follows directly from Lemma~\ref{mix} with the empty list
+and the arithmetic criterion. This proves Theorem~\ref{count}.
+
+\section{A finite test using quadratic twists}\label{sample}
+
+For $p=2$, $a=1$ and $S=\{2,13,47\}$, the accompanying
+\texttt{counting.gp} compares the nullity in \eqref{twisteq}
+with an independent calculation using \texttt{ell2cover}.
+We take positive squarefree conductors $D$ with $D\equiv1\bmod8$
+and $D$ square modulo $13,47$, formed entirely from primes
+$q$ with $\big(\frac{-611}{q}\big)=-1$. These primes have
+$e_q=1$ since Frobenius is a transposition. The table counts
+all such products of the indicated lengths up to the bounds.
+\[
+ \begin{array}{c|r|rrr|r}
+    \text{number of primes}&D\text{ bound}
+         &\dim=0&\dim=2&\dim=4&\text{disagreements}\\\hline
+    2&50\,000&87&77&0&0\\
+    4&10\,000\,000&160&166&2&0
+ \end{array}
+\]
+
+Here is the computation of a matrix entry. Use the cubic
+field $\Q(\alpha)$, $\alpha^3-4\alpha+10=0$, of class number
+one as in \cite[\S8]{Whole}. For a prime $q$ of type $(1,2)$
+choose a generator $s_q$ of the degree-one prime with norm $q$.
+Then $q/s_q$ has norm $q^2$ and odd valuation at the
+degree-two prime. Multiply if needed by the norm-one unit
+$3-21\alpha-8\alpha^2$ to make the coefficient of $\alpha$
+even. This is the single-prime class. Indeed existence is
+guaranteed by the comparison sequence. Under the cubic
+descent description it must have even valuations away from
+$q$, by the same argument as for the monic model in
+\cite[\S8]{Whole} with twist parameter one. At $q$ the
+unramified condition corresponds to all valuations even,
+by Kummer theory over the unramified cubic algebra.
+Square norm thus forces the stated parity vector at $q$.
+The only remaining ambiguity is the norm-one unit modulo
+squares, and the dyadic calculation there forces the chosen
+coefficient parity for a unit.
+
+At a second prime $q'$ of type $(1,2)$ the reading is
+unramified. The square-norm condition makes its two unit
+square classes agree under the norm from the unramified
+quadratic component. Hence it is nontrivial precisely if
+the value in the degree-one component is nonsquare. Evaluate
+the chosen polynomial at the unique root modulo $q'$ and
+use this bit as the off-diagonal entry. The script checks
+symmetry before computing the nullity. These samples test
+the arithmetic criterion. Their restricted prime factors
+and small bounds preclude a test of the leading constant.
+
+\section*{Scope and status}
+The family here requires split places, no new points, the
+entire primary group, and trivial Galois action. Counting
+with any of those conditions removed is a separate question.
+The matrix law in this proof concerns the leading family
+under the stated weights. No independence is assumed for
+the entries at comparable prime scales. Willy Nilsson
+prepared this draft with substantial AI assistance in
+discovery, proof development, writing and computation.
+The arguments are under review. The accompanying finite
+checks cover selected algebraic and counting steps.
+
+\begin{thebibliography}{99}
+\bibitem{BKR} L. Beneish, D. Kundu and A. Ray,
+\href{https://arxiv.org/abs/2107.09166}{Rank jumps and growth
+of Shafarevich--Tate groups for elliptic curves in
+$\Z/p\Z$-extensions}.
+
+\bibitem{KP} D. Keliher and S. W. Park,
+\href{https://arxiv.org/abs/2607.01126}{Distribution of Selmer
+ranks in prime cyclic extensions}.
+
+\bibitem{FMT} K. Ford, J. Maynard and T. Tao,
+\href{https://www.ford126.web.illinois.edu/wwwpapers/primegaps_chains.pdf}{Chains of large gaps between primes},
+Lemma 2.1.
+
+\bibitem{Graham} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00109v2}{The $p$-primary
+Tate--Shafarevich groups of elliptic curves in cyclic extensions
+and their invariant parts}, version 2 (2026).
+
+\bibitem{KR} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer ranks
+of quadratic twists of elliptic curves}.
+
+\bibitem{Ma} Y. Ma,
+\href{https://zenodo.org/records/25159227}{Exact Tate--Shafarevich
+$p$-primary groups in cyclic degree-$p$ extensions with no new
+points}, preprint (2026).
+
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+
+\bibitem{MP} M. R. Murty and K. L. Petersen,
+\href{https://www.math.fsu.edu/~aluffi/archive/paper443.pdf}{A Bombieri--Vinogradov theorem for all number fields},
+Theorem 2.6.
+
+\bibitem{Whole} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/35b5064f11c44d7031451ecda79947ef2d2c9ff7/research-notes/historical-problems/restriction-kernels/whole.pdf}{Prescribing the whole primary Tate--Shafarevich group of one elliptic curve}, research draft (2027).
+
+\bibitem{PS} B. Poonen and M. Stoll,
+\href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate
+pairing on polarized abelian varieties}.
+
+\bibitem{TZ} J. Thorner and A. Zaman,
+\href{https://arxiv.org/abs/1803.02823}{A unified and improved Chebotarev density theorem},
+Theorem 1.1.
+\end{thebibliography}
+\end{document}
