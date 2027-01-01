@@ -147,8 +147,45 @@ def layer_count():
     check(2*(1-Fraction(2,3))-1==Fraction(-1,3))
 
 
+def lift_sign_and_mask():
+    # c(gh) = c(g) + c(h) + chi(g) z(h) in the Heisenberg group.
+    triples = fails = cases = 0
+    for p in (3,5,7,11):
+        def mul(g,h):
+            x,y,c=g
+            a,b,d=h
+            return ((x+a)%p,(y+b)%p,(c+d+x*b)%p)
+        for u,v,w,r in product(range(p), repeat=4):
+            g=(1,u,v)
+            h=(0,w,r)
+            conjugate=mul(mul((p-1,(-u)%p,(u-v)%p),h),g)
+            delta=(conjugate[2]-r)%p
+            check(delta==(-w)%p)
+            fails += delta != w
+            triples += 1
+    print("Cochain sign tests, failures of the former positive sign:",triples,fails)
+    check(fails>0)
+    # Compute phases as exact coefficients of powers of a primitive p-th root.
+    for p in (2,3,5,7,11):
+        for a in range(2,5):
+            n=p**a
+            for z in range(1,p):
+                freq=[0]*p
+                for m in range(1,n):
+                    freq[(m*z)%p]+=1
+                check(freq[0]==n//p-1)
+                check(all(x==n//p for x in freq[1:]))
+                check(freq[0]-freq[1]==-1 and 1<n-1)
+                d=3 if p==2 else 2
+                check({(i%d,i*z%p) for i in range(d*p)}
+                      ==set(product(range(d),range(p))))
+                cases+=1
+    print("Single-radical phase and cyclic subgroup tests:",cases)
+
+
 if __name__=="__main__":
     symplectic()
     sl2()
     readings()
     layer_count()
+    lift_sign_and_mask()

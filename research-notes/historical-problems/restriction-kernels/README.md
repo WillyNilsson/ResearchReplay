@@ -24,6 +24,8 @@ The [finite checks](checks_binary.txt) verify the low-dimensional group-ring map
 
 **[Counting cyclic fields with a prescribed Tate–Shafarevich group at one prime](counting.pdf)** · [TeX](counting.tex) · [Python](check_counting.py) · [PARI/GP](counting.gp). For the same fixed curve, this draft counts fields of degree pᵃ, split at a prescribed set including 2, 13, 47, p and infinity, with no new points and an entire prescribed finite primary group B ⊕ B fixed pointwise. It gives a proposed leading constant. If B has t cyclic factors and f of them have order pᵃ, the power of log log X is t + f. The shorter factors are forced to enter in pairs at one prime. The paper proves a matrix test for the profiles that contribute the leading term.
 
+The 1 January correction changes the sign of the cohomology class in Theorem 4 of [the conductor paper](counting.pdf). The nonzero class gives the same contradiction with either sign, so no count changes. The revised Lemma 6 uses a single radical for each Fourier coefficient and now allows a small multiple of log log X many moving residue readings without exceptional lists. The count of groups still assumes a fixed target.
+
 The [quadratic computations](counting_gp.txt) compare the alternating matrix with a separate twist two-descent on 492 conductors. All nullities agreed. The [other checks](checks_counting.txt) cover matrix probabilities, prime weights, residue constraints and the local dimension bound. No numerical inference about the asymptotic is made. Read [the existence theorem](whole.pdf) first for the shorter argument. The new analytic and arithmetic proofs remain under review.
 
 ## Prescribing the whole primary group
