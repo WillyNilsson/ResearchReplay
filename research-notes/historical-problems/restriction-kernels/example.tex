@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\title{\bfseries Four quadratic twists and one unramified step\\[3pt]
+\large An explicit restriction diagram in a real biquadratic field}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the elliptic curve $y^2=x^3-361x-6859$, we compute the
+two-primary Tate--Shafarevich groups over all subfields of one real
+biquadratic field. The three quadratic fields have three different
+restriction kernels on the original group. In the diagonal quadratic
+field the original group survives and becomes the doubles of a group
+of type $(4,4)$. A single unramified quadratic step kills precisely
+those doubles. The arithmetic input over the rationals is a reproducible
+two-descent and Cassels pairing calculation in PARI/GP.
+\end{abstract}
+
+\section{The diagram}
+Write
+\[
+ E:y^2=x^3-361x-6859,\qquad
+ A=\Q(\sqrt{21}),\quad B=\Q(\sqrt{53}),\quad
+ K=\Q(\sqrt{1113}),\quad L=AB.
+\]
+Let $S(F)=\Sh(E/F)[2^\infty]$. In displays $(m,m)$ denotes
+$(\Z/m)^2$. Take $a,b$ to be the classes of the smooth completions
+of $y^2=f(x)$ and $y^2=g(x)$ respectively, where
+\[
+ f=-7x^4-32x^3-120x^2+104x+84,\qquad g=-19x^4-76x^3-76.
+\]
+The Jacobians are identified with $E$ by the two-covering maps.
+The calculation gives the following table.
+\[
+\begin{array}{c|c|c|c}
+ F&\rk E(F)&S(F)&\ker(S(\Q)\to S(F))\\ \hline
+ \Q&0&(2,2)&0\\
+ A&1&(2,2)&\langle a\rangle\\
+ B&1&(2,2)&\langle b\rangle\\
+ K&0&(4,4)&0\\
+ L&2&(2,2)&\langle a,b\rangle
+\end{array}
+\]
+Moreover $L/K$ is unramified at every place, the map $S(K)\to S(L)$
+is surjective with kernel $2S(K)=\res_{K/\Q} S(\Q)$, and each map
+from $S(A)$ or $S(B)$ to $S(L)$ has a kernel of order two and a
+different line as image. These statements concern the full
+two-primary groups. No conclusion on the odd parts is intended.
+
+\section{Rational input and the first kernels}
+Use $E_d$ for the quadratic twist of $E$ by $d$. The script
+\texttt{example.gp} uses \texttt{ellrank} and \texttt{ell2cover}
+in PARI/GP 2.19.1 \cite{pari}. The curves have trivial rational
+torsion. The three relevant entries of \texttt{ellrank} are
+\[
+\begin{array}{c|ccc}
+d&\text{lower rank}&\text{upper rank}&
+\dim_{\F_2}\Sh(E_d/\Q)[2]/2\Sh(E_d/\Q)[4]\\ \hline
+1&0&0&2\\21&1&1&0\\53&1&1&0\\1113&0&0&0
+\end{array}
+\]
+The two-Selmer dimensions are respectively $2,1,1,0$, using the
+documented upper bound formula. The first group $S(\Q)$ has dimension
+two and exponent two: the two-torsion has dimension two and none is a
+nonzero double of an element of order four. The other three rational
+two-primary groups vanish. The claims here use the descent and pairing
+outputs, not estimates of analytic ranks or BSD.
+
+The covering basis computed for $E$ has equations $f,g$ above.
+The script also checks the map identities after clearing denominators.
+Write $t_a,t_b$ for the corresponding Selmer classes. The degree-two
+system on either quartic is the map to the $x$-line. In fact the deck
+involution negates the second coordinate of the covering map to $E$,
+and its fixed points are exactly the four preimages of zero.
+Consequently local vanishing of the Selmer label is equivalent to a
+local branch point. The quartic discriminants equal $-2^{12}19^6\,23$.
+We have
+\[
+ f(0)=4\cdot21,\qquad 3^4g(-11/3)=19^2\cdot53.
+\]
+Thus $a$ dies in $A$ and $b$ in $B$. The point and its conjugate in
+each case form a fibre of the degree-two map. Equivalently, on the
+corresponding twist of the two-covering by the deck involution there
+is a rational point. Under the canonical identification of two-torsion
+the translation cocycle stays the same, so the two rational twist
+Selmer lines for $21$ and $53$ are precisely $\langle t_a\rangle$ and
+$\langle t_b\rangle$.
+
+At $7$ the polynomial $f$ has a simple root but $g$ has no projective
+root. At $53$ the roles are reversed. Reduction detects the nonzero
+labels and Hensel's lemma gives the zero readings.
+The degree-two norm test in the companion paper says that a class
+lost over a quadratic extension has a Selmer lift vanishing at all
+good odd ramified places. Here the lift is unique since
+$E(\Q)/2E(\Q)=0$. This gives the two asserted kernels, and none over
+$K$ since both primes ramify there. Over $L$ both classes die.
+The coprime fundamental discriminants $21,53$ give
+$\operatorname{disc}(L)=21\cdot53\cdot1113=1113^2$.
+As all fields are totally real, $L/K$ is everywhere unramified.
+
+\section{An order formula at two}
+We include the argument to specify exactly how much finiteness is
+needed. Compare the quadratic formula of Yu and its refinement in
+\cite[Theorem 2.1]{Qiu}. Let $Y/F$ be quadratic with character $\chi$,
+$V/F$ an elliptic curve, $V'=V^\chi$, and for this section write
+$S_V(F)=\Sh(V/F)[2^\infty]$. Assume $V(Y)[2]=0$ and both $S_V(F)$
+and $S_{V'}(F)$ finite. Set
+\[
+ c=\dim_{\F_2} V(Y)/(V(F)+V'(F)),\quad
+ \delta=\sum_v\dim_{\F_2}V(F_v)/\Nm V(Y\otimes_F F_v),\quad
+ r=\rk V(Y).
+\]
+Here $V'(F)$ is the anti-invariant subgroup. We claim
+\begin{equation}\label{ratio}
+ |S_V(Y)|=|S_V(F)|\,|S_{V'}(F)|\,2^{\delta-r+2c}.
+\end{equation}
+
+Indeed the sum and the two traces give reverse isogenies
+\[
+ V\times V'\ \xrightarrow{\ \Phi\ }\ R=\operatorname{Res}_{Y/F}V_Y
+ \ \xrightarrow{\ \Psi\ }\ V\times V'.
+\]
+Their two composites are doubling. In particular $S_V(Y)$ is finite
+since $2S_V(Y)$ and $S_V(Y)[2]$ are finite. The isogenies are dual
+under the product and restriction polarizations, as is visible from
+the sum and difference matrix over $Y$. The Cassels--Tate pairings
+on the two-primary parts are perfect, and hence
+$|\operatorname{coker}\Phi_*|=|\ker\Psi_*|$ there.
+
+Both kernels of isogenies are copies of $V[2]$. Write $w_-,w_+$ for
+their respective Selmer dimensions in the order $\Phi,\Psi$.
+The local condition for $\Phi$ is the intersection of the two
+Kummer images by projection to the two factors. It is also the
+Kummer image of the norm, by the formula for a lift of a local point
+of $R$ through $\Phi$. The condition for $\Psi$ is its orthogonal
+complement by local duality. Greenberg--Wiles, compared with the
+self-dual Kummer conditions for $V$, gives $w_+-w_-=\delta$.
+See \cite[Theorem 3.4 and Lemmas 4.3--4.5]{MP} for these local and
+global identities, valid over number fields. In particular $w_-$
+is the dimension of the intersection of the two ordinary Selmer
+groups in $H^1(F,V[2])$.
+
+The point indices of $\Phi,\Psi$ are $2^c,2^{r-c}$ since the point
+maps are injective and their composite is doubling. The isogeny
+sequences therefore give $|\ker\Phi_*|=2^{w_--c}$ and
+$|\ker\Psi_*|=2^{w_+-r+c}$. This proves \eqref{ratio}.
+We will use $c\le w_-$ and, when either point rank over $F$ vanishes,
+$c=0$. For the latter, each point on the rank-zero factor is
+divisible by two there, so subtracting half the corresponding trace
+places any given point in the opposite factor.
+
+
+\section{Evaluation and all upper edges}
+All fields in the diagram are disjoint from the cubic point fields
+of $E[2]$ by degree, so the two-torsion hypothesis applies. Over
+a quadratic extension the ranks add with the twist, giving the
+rank column. At good odd ramified places the local index dimension
+is $\dim V[2](F_v)$, by reduction and the inclusion of doubles.
+At good unramified places the norm is onto. In general for unramified
+quadratic extensions the norm on the identity component is onto:
+use Lang's theorem over the residue field and the surjectivity of
+residue trace on successive formal quotients, then completeness.
+Thus only the norm on the component group remains.
+
+For $E$ the bad primes are $2,19,23$. The Tamagawa numbers at $2,23$
+are one. At $19$ the model has type $I_0^*$ with Tamagawa number two.
+The geometric components modulo the identity form $(\Z/2)^2$,
+and Frobenius fixes exactly two elements. Hence it acts as a
+transposition on the three nonzero elements and $1+\frob$ maps the
+full group onto its invariants. All components are defined over the
+quadratic residue extension, and their points lift by Lang's theorem
+and smoothness. Thus the unramified local index at $19$ is zero as well.
+
+The root counts of $x^3-x+1$ at $3,7,53$ are $0,1,1$. These give
+two-torsion dimensions $0,1,1$ for every twist at the corresponding
+local fields. The value of $\delta$ for $E$ over $A,B,K$ relative to
+$\Q$ is therefore $1,1,2$, respectively. Here $c=0$ by rational rank
+zero. Formula~\eqref{ratio} gives group orders $4,4,16$.
+Each group of order four is $(2,2)$ by the alternating perfect pairing.
+The map $S(K)\to S(\Q)$ by norm is onto by adjointness and the
+injection from $\Q$. On $S(K)$, doubling is restriction of this norm
+because the twist $E_{1113}$ has zero two-primary group over $\Q$.
+Consequently $2S(K)$ has order four and exponent two. This gives
+$S(K)=(4,4)$.
+
+Next apply \eqref{ratio} to $V=E_{21}$ over $K/\Q$, with opposite
+twist $E_{53}$. Both initial groups vanish, and $c=0$ since
+$w_-=0$ by the two distinct twist lines. The rank over $K$ is two.
+All three primes $2,19,23$ split in $K$, and the only remaining
+possible contributions are at $3,7,53$. Even at bad odd primes the
+local index is bounded by the local two-torsion dimension since norms
+contain doubles. Thus $\delta\le2$. The positive integer on the left
+of \eqref{ratio} must be one. We have proved $S_{E_{21}}(K)=0$.
+
+Finally apply \eqref{ratio} to $E$ over $L/K$, whose twist over $K$
+is $E_{21}$. The rank is two, $c=0$ by rank zero over $K$, and
+$\delta=0$ since the extension is unramified and all bad primes of
+$E$ split in $K/\Q$ so the preceding local computation still applies.
+This gives $|S(L)|=4$, hence $S(L)=(2,2)$. On $S(K)$ the kernel
+of restriction is killed by two and contains $2S(K)$, proving
+surjectivity and the stated kernel. Corestriction to $K$ is injective
+by duality. It sends the image of $S(A)$ in $S(L)$ to the restriction
+to $K$ of the norm image from $A$ to $\Q$, by the double coset formula.
+That norm image is the orthogonal complement of $\langle a\rangle$,
+which equals $\langle a\rangle$ in the alternating plane $S(\Q)$.
+The same reasoning gives the other line $\langle b\rangle$ from $B$.
+Their restrictions to $K$ are distinct. This determines all the upper
+edges. In particular the kernel over $A$ is the image of $S(\Q)$
+there, and likewise over $B$.
+
+\section*{Reproduction and limits}
+Run \texttt{gp -q -f example.gp} and compare the entire output with
+the recorded transcript, rejecting any error. The script checks
+descent outputs, covering equations, local readings and field data.
+The group and restriction deductions are written arguments.
+The example depends on the correctness of the PARI/GP computations.
+Changing versions can change the models of the two-covers. This
+draft was prepared with substantial AI assistance and has no external
+referee certification.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{MP} A. Morgan and R. Paterson, \emph{On 2-Selmer groups of
+twists after quadratic extension}, \href{https://arxiv.org/abs/2011.04374}{arXiv:2011.04374}.
+\bibitem{pari} PARI/GP, \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html}{Elliptic curve functions},
+\texttt{ellrank}, \texttt{ell2cover}, \texttt{elllocalred}.
+\bibitem{Qiu} D. Qiu, \emph{On quadratic twists of elliptic curves and
+some applications of a refined version of Yu's formula},
+\href{https://arxiv.org/abs/1003.4393}{arXiv:1003.4393}.
+\end{thebibliography}
+\end{document}

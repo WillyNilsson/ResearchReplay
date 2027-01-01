@@ -1,0 +1,897 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\title{\bfseries Prescribing restriction kernels of Tate--Shafarevich groups over a fixed number field}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E/k$ be an elliptic curve over a number field and let $p$ be a prime.
+Under a residual image hypothesis, we construct linearly disjoint symmetric
+extensions of degree $p!$ which make specified classes of order $p$ vanish
+and preserve all other old classes modulo the forced relations.
+For independent Selmer lifts we determine the kernels over every intermediate
+field of their compositum. The criterion is whether the relevant subgroup
+projection has order prime to $p$. Without independence we prescribe all
+coordinate sums and compute local norm conditions on every interval.
+The construction works on the actual groups and on their quotients by
+divisible elements. A cyclic change of base of degree $\operatorname{lcm}(2,p)$
+makes the extension everywhere unramified while preserving these kernels.
+We also concentrate an arbitrary elementary kernel in a single unramified step of degree $p$ over a varying field. We give applications to rational points on genus-one curves and to
+simultaneous splitting of conics over one elliptic function field.
+\end{abstract}
+
+\section{The inverse problem}
+
+Given a locally soluble genus-one curve, over what field does it acquire
+a point? For several such curves we ask a more restrictive question.
+Can we make selected curves soluble, and certify that every other
+locally soluble curve with the same Jacobian that acquires a point
+does so for a prescribed reason? Even for two quadratic fields, their
+compositum has a third quadratic subfield, so answers for the two fields
+separately leave a genuine compatibility problem.
+
+Throughout, $k$ is a number field, $E/k$ an elliptic curve, $p$ a prime,
+$M=E[p]$, and $\Delta=\Gal(k(M)/k)$. Our hypothesis is
+\begin{equation}\label{residual}
+ M\text{ is absolutely irreducible over }\F_p,\qquad H^1(\Delta,M)=0 .
+\end{equation}
+This holds for full image. For odd $p$ use the central scalar $-1$ and
+for $p=2$ take invariants under the normal subgroup of order three in
+$\GL_2(\F_2)=\mathfrak S_3$. In the second case the condition is
+equivalent to full image. For a finite extension $F/k$ set
+\[
+ S(F)=\Sh(E/F)[p^\infty],\quad \bS(F)=S(F)/S(F)_{\divi},\quad
+ W_F=\Sel_p(E/F).
+\]
+Here $\Sh$ denotes the Tate--Shafarevich group and the divisible
+subgroup is taken inside it. Write $q_F:S(F)\to\bS(F)$ for projection and
+$\pi_F:W_F\to S(F)[p]$ for the Kummer surjection.
+Restrictions preserve divisibility. We write $\ker_F$ and $\overline{\ker}_F$
+for the two kernels of restriction from $k$ to $F$ with these conventions.
+
+\begin{thm}[Fixed field and all intermediate fields]\label{main}
+Assume \eqref{residual}. Let $t_1,\ldots,t_r\in W_k$ and
+$a_i=\pi_k(t_i)$. There are jointly linearly disjoint Galois extensions
+$L_i/k$ with group $\Sp$ and degree-$p$ subfields $F_i\subseteq L_i$.
+Write $L=\prod_i L_i$ for their compositum,
+$G=\Gal(L/k)=\prod_i \Sp$, and $\rho_i$ for the projections.
+\begin{enumerate}
+\item For every $I\subseteq\{1,\ldots,r\}$, both $F_I=\prod_{i\in I}F_i$
+and $L_I=\prod_{i\in I}L_i$ have restriction kernels
+\[
+             \langle a_i:i\in I\rangle,\qquad
+             q_k\langle a_i:i\in I\rangle
+\]
+on the actual and reduced groups respectively. Each $F_i$ splits the
+torsor of $a_i$. Repeated or dependent labels are allowed.
+\item If the $t_i$ are independent, then for every $H\le G$ one has
+\begin{equation}\label{formula}
+ \ker_{L^H}=\langle a_i:p\nmid|\rho_i(H)|\rangle,\qquad
+ \overline{\ker}_{L^H}=q_k(\ker_{L^H}).
+\end{equation}
+Independence of the $a_i$ suffices. For $p=2$ the index condition in
+\eqref{formula} says exactly that $L_i\subseteq L^H$.
+\item All places in any prescribed finite set can split completely in $L$,
+and $L$ can be linearly disjoint from any prescribed finite extension.
+There is also a cyclic $K/k$ of degree $\operatorname{lcm}(2,p)$ disjoint
+from the compositum of $L$ with that extension, split at the same places,
+such that $LK/K$ is everywhere unramified. For \emph{every} $B$ between
+$k$ and $L$, restriction from $B$ to $BK$ is injective on $S(B)$ and
+$\bS(B)$. Thus the stated kernels from $k$ are unchanged after adjoining $K$.
+\end{enumerate}
+\end{thm}
+
+Since $[F_I:k]=p^{|I|}$, the coordinate assertion gives an extension of
+degree $|C|$ with both specified kernels for every elementary abelian
+$C\le S(k)$. We make no minimality claim for several generators.
+In the binary case the actual kernel is also the kernel on the full
+Tate--Shafarevich group, by transfer. For odd $p$ we only control its
+$p$-part. The unramified assertion after changing base concerns classes
+defined over the old fields. New classes over $K$ can occur.
+
+A second conclusion, Theorem~\ref{norms}, describes a different
+invariant, the local norm condition on \emph{old Selmer labels},
+even without independence. It distinguishes sums of point equations
+from a single norm equation. For example, for independent labels in
+two quadratic fields, both classes vanish over the compositum, but no
+nonzero old Selmer label satisfies its local norm conditions everywhere.
+
+\paragraph{Context.}
+The restriction and corestriction problem for given extensions is treated
+in \cite{GA1,GA2}. For quadratic extensions see also \cite{Shiga}.
+Results on potential Tate--Shafarevich groups \cite{CS,Creutz} concern
+the supply of classes, and \cite{Rad} bounds discriminants of fields
+splitting individual curves. The Selmer and Frobenius methods are
+related to those used in Diophantine stability \cite{MR}. A single
+degree-two fibre producing a point on a twist is classical in nature.
+The simultaneous choice here has to exclude unintended losses, including
+those arising from new labels over previously constructed fields.
+Our unramified step uses the familiar tame base-change principle
+\cite{KK}. It is the preservation of the specified kernels in this
+step that requires extra choices. This paper is independent of our
+longer draft on arbitrary two-groups after variable base change.
+
+\section{A norm test that also works modulo divisibles}
+
+For a finite separable extension $Y/F$ of number fields of degree $d$,
+write $A=\operatorname{Res}_{Y/F}E_Y$, $i:E\to A$ for the diagonal,
+$N:A\to E$ for the sum, and $B=\ker N$. This kernel is connected,
+as is clear after base change to an algebraic closure.
+
+\begin{lem}\label{normtest}
+Suppose $p\mid d$ but $p^2\nmid d$. An element killed by restriction to
+$Y$ on either $S(F)$ or $\bS(F)$ is killed by $p$. It is represented
+by some $u\in W_F$ via $\pi_F$ or $q_F\pi_F$, respectively, with
+\begin{equation}\label{normtesteq}
+ u_v\in\delta_{p,F_v}\left(N\big(E(Y\otimes_F F_v)\big)\right)
+                      \qquad\text{at every }v .
+\end{equation}
+Here the norm on a product of fields is the sum of the local norms.
+\end{lem}
+\begin{proof}
+The exponent assertion follows by transfer. The isogenies
+\[
+ \Phi:E\times B\to A,\quad (x,b)\mapsto i(x)+b,\qquad
+ \Psi:A\to E\times B,\quad z\mapsto (Nz,dz-iNz)
+\]
+have both composites equal to multiplication by $d$.
+The kernel of $\Phi$ identifies with $E[d]$ by $x\mapsto(x,-i(x))$.
+Shapiro's identification is compatible with localization, and sends
+the map from the first factor to restriction. For an actual loss $a$
+we have $(a,0)\in\ker\Phi_*$ on Tate--Shafarevich groups.
+For a reduced loss choose a representative $a$ and write
+$\Phi_*(a,0)=d b$ with $b$ in the divisible part of
+$\Sh(A/F)[p^\infty]$. Then $(a,0)-\Psi_*b$ is in the actual kernel,
+with first coordinate representing the same reduced class.
+In both cases we have a locally trivial pair in the kernel with
+$p$-primary coordinates, killed by $d$ and hence by $p$.
+
+Lift the pair to $H^1(F,E[d])$ by the isogeny sequence. Locally it is
+the connecting class of $z_v\in A(F_v)$. Projection to the first
+coordinate of a lift through $\Phi$ gives a $d$-division point of $Nz_v$.
+Consequently the local class is $\delta_{d,F_v}(Nz_v)$.
+Apply $[d/p]:E[d]\to E[p]$ to the lift and multiply by the inverse of
+$d/p$ modulo $p$. Its image in $H^1(F,E)$ is the first coordinate, and
+its localizations satisfy \eqref{normtesteq}. This proves the claim.
+\end{proof}
+
+At a place of good reduction of residue characteristic different from
+$p$, a norm from a totally ramified extension of degree $p$ is divisible
+by $p$ in $E(F_v)$. Indeed its reduction is a $p$-multiple and
+multiplication by $p$ is invertible on the formal group.
+In particular the local label in \eqref{normtesteq} vanishes there.
+
+\begin{lem}[Passing through a degree prime to $p$]\label{down}
+Let $T/F$ have degree prime to $p$ and let $Y/T$ have degree $p$.
+A loss from $F$ over $Y$ on either group is represented by a label
+$w\in W_F$. At a good place $v\nmid p$ of $F$ where $M$ is split,
+$w_v=0$ if, for every $z\mid v$ in $T$, either $p\mid e(z/v)$ or
+$Y/T$ is totally ramified at $z$.
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{normtest} over $T$ and take $w=[T:F]^{-1}\cores_{T/F} u$
+with inverse modulo $p$. It represents the given loss by transfer.
+Kummer maps commute with the local sums of norms, so $w$ is Selmer.
+At a good place away from $p$ the Kummer image is unramified, by
+étaleness on the good model. For constant coefficients, corestriction
+of an unramified character multiplies the Frobenius value by $e(z/v)$,
+as follows from local reciprocity applied to an $F_v$-uniformizer.
+All terms therefore vanish under the stated alternatives.
+\end{proof}
+
+
+\section{Choosing the fields of prime degree}\label{geometry}
+
+\subsection{Local readings}
+We use two elementary consequences of \eqref{residual}.
+If $D/k$ is linearly disjoint from $k(M)$, the residual image over $D$
+is still $\Delta$. Independent labels $u_1,\ldots,u_s$ in $H^1(D,M)$
+give a surjection
+\begin{equation}\label{reading}
+ \Gal(\overline k/D(M))\longrightarrow M^s .
+\end{equation}
+Indeed, inflation from $\Delta$ has zero image in degree one, so
+restriction to this subgroup is injective. The image of the combined
+map is a submodule of the direct sum of simple modules $M^s$.
+Any proper submodule would be annihilated by a nonzero equivariant
+map to $M$, hence would give a scalar relation since
+$\End_\Delta(M)=\F_p$. Chebotarev now realizes prescribed zero and
+nonzero readings at good places of $D$ split in $D(M)$, avoiding any
+finite list. We may choose primes of absolute degree one, since the
+others have density zero. In particular when $D/k$ is Galois the
+underlying primes split completely in $D/k$.
+
+If $D/B$ is Galois and $M(D)=0$, then $H^1(B,M)\to H^1(D,M)$
+is injective by inflation-restriction. Thus we can test independence
+of labels over $B$ at places split in $D$, provided the residual image
+over $D$ is unchanged. For example, given $t\in W_k$ and
+$w\in W_B\setminus\langle \res_{B/k}t\rangle$ for
+$k\subseteq B\subseteq D$ with $D/k$ as in the preceding paragraph,
+one can find such a place where $t$ vanishes and $w$ does not.
+Finiteness of each Selmer group lets us test all such $w$ at once
+using finitely many distinct primes.
+
+\subsection{The torsor with its linear system}
+For $t\in W_k$ twist the pair $(E,\cO(p[0]))$ by the translation
+cocycle $t$ with values in $M$, initially regarding the second entry
+as a divisor class. Translation by a point of $M$ preserves this class.
+The resulting genus-one curve $X$ represents $\pi_k(t)$, and the
+resulting rational divisor class $\cL$ of degree $p$ is represented by
+a line bundle over $k$. Indeed its obstruction in $\Br(k)$ is zero
+locally since $X$ has points everywhere locally, and thus zero by the
+Brauer local-global theorem. If $O\in X(k_v)$ and
+$Q=[\cL-p[O]]\in E(k_v)$, then $\delta_p Q$ is the localization of
+$t$, up to the convention for the sign of a torsor cocycle. This follows
+by choosing a geometric origin $P$ with $p[P]\sim\cL$ and taking
+the cocycle of $P-O$. We use only generated lines and vanishing,
+so either consistent sign convention gives identical assertions.
+
+We choose a divisor in the projective space $|\cL|=\mathbf P^{p-1}$.
+The following local choices give nonempty open conditions on its
+reduced divisors.
+\begin{enumerate}
+\item Complete splitting is possible at every place. In coordinates
+with origin $O$, take $p$ distinct local points with sum $Q$. Choose
+the first $p-1$ freely off the finitely many proper equality loci and
+determine the last by the sum.
+\item Where $t_v=0$, a divisor giving any specified cyclic extension
+of degree $p$ is possible. Shift the origin so $Q=0$.
+In that extension take a point of trace zero with $p$ distinct
+conjugates. For instance, on a sufficiently small formal neighborhood
+of zero the elliptic logarithm identifies the norm with field trace.
+The trace-zero subspace contains nonzero elements and meets the base
+field only in zero. The conjugate orbit has sum zero.
+\item For $p>2$ one may impose one specified quadratic pair and
+$p-2$ split points. Choose the pair and $p-3$ points, then solve the
+sum condition for the last rational point. Distinctness is open and
+obtainable, also when $p=3$ since the conjugate pair is nonrational.
+\end{enumerate}
+At archimedean places we only request splitting. The assertions on
+openness follow from simple roots, local analytic inversion and
+Krasner's lemma.
+
+\begin{lem}[Ramification outside the prescriptions]\label{sieve}
+One can impose any finite list of the preceding conditions, adding
+complete splitting at the infinite places, places of residue
+characteristic at most $p$, and places of bad reduction, if these
+have not been prescribed otherwise. Away from the prescribed and
+added places, every nontrivial inertia in the permutation action on
+the divisor can be required to be a transposition.
+\end{lem}
+\begin{proof}
+Spread out the smooth curve, line bundle and complete linear system
+outside a finite set and require splitting at any further exceptional
+places. On a smooth geometric fibre the locus of divisors with fewer
+than $p-1$ distinct points has codimension at least two in the system.
+Indeed with $s\le p-2$ distinct points of specified multiplicities
+the weighted sum map to the elliptic curve has fibres of dimension
+$s-1$. There are finitely many multiplicity types. For $p=2$ the locus
+is empty. It is closed, as one also sees from the proper maps allowing
+coincident points.
+
+For clarity, we give the avoidance argument rather than imposing
+infinitely many independent conditions. Choose a rational point $b$
+of $|\cL|$ outside the bad locus on the generic fibre. Away from the
+original exceptional set its reductions avoid that locus except at
+finitely many primes. At those further primes prescribe a split
+divisor with distinct reductions. To justify this last choice,
+include at the outset the finitely many small residue fields for
+which there might be too few points. Over all other residue fields
+the genus-one curve has at least $q+1-2\sqrt q$ points, and the count
+of bad choices among the first $p-1$ points is $O_p(\#E(\F_q)^{p-2})$.
+Indeed a collision with the last point gives a doubling equation
+with at most four solutions once the other $p-2$ points are fixed.
+The points lift by smoothness and the sum condition.
+
+By weak approximation choose a second rational member $b'$
+satisfying the original local requirements and these extra ones.
+The line through $b,b'$ may be taken to miss the bad locus over
+$\overline k$: the cone from $b$ over that locus has dimension at
+most $p-2$. Its closure as a family of lines then misses the bad
+locus on every fibre outside another finite set, by properness.
+At the original places and the further primes where $b$ failed,
+use parameters sufficiently close to $b'$. At all remaining exceptional
+primes use parameters sufficiently close to $b$. Weak approximation
+on the line gives a reduced global member with the asserted conditions.
+At primes with one double point in the reduction, inertia can act
+only on the two points specializing there. At every other remaining
+prime it acts trivially.
+\end{proof}
+
+All prescribed nonsplit conditions below are at good places of large
+residue characteristic. We include the exceptional and small places
+for all $r$ systems in an initial finite split set. A totally ramified
+cyclic local field of degree $p$ is available at each auxiliary place
+split in $k(M)$, by the Weil pairing and tame local theory.
+
+\subsection{Simultaneous choices}
+Fix a finite Galois extension $P/k$ containing the desired avoidance
+field and $k(M)$. We now construct the $L_i$ in order. Write
+$D=L_1\cdots L_{i-1}$ at stage $i$, with $D=k$ at stage one.
+The induction will maintain linear disjointness of $D$ and $P$.
+
+\paragraph{Primes chosen before the induction.}
+For each nonempty $A\subseteq\{1,\ldots,r\}$ put
+$U_A=\langle t_j:j\in A\rangle\le W_k$.
+For every $u\in W_k\setminus U_A$, choose a distinct good prime $v$
+split in $k(M)$, outside all exceptional places, with
+\begin{equation}\label{readingsA}
+         (t_j)_v=0\quad(j\in A),\qquad u_v\ne0 .
+\end{equation}
+This is possible by \eqref{reading} applied to a basis of $U_A$ and
+$u$. Choose one totally ramified cyclic field of degree $p$ over $k_v$.
+At this prime, require the $j$th divisor to give this very field for
+all $j\in A$, and to split for all other indices. Thus decomposition
+and inertia coincide and form a cyclic group of order $p$, with
+generator a $p$-cycle in precisely the coordinates in $A$.
+All generators with this support are conjugate in $G$.
+No prime is needed for $A$ if $U_A=W_k$.
+
+\paragraph{Primes chosen at stage $i$.}
+For \emph{each} $B$ between $k$ and $D$ and
+$w\in W_B\setminus\langle(t_i)_B\rangle$, choose a fresh good prime
+of $k$ split in $D$ and $k(M)$, with $(t_i)_v=0$ and $w$ nonzero
+at a chosen place of $B$ above $v$. This uses the local readings over
+$D$. Require the $i$th divisor to give a totally ramified cyclic
+degree-$p$ field there. Also impose such a condition at one fresh
+prime split in $DP$ and in the finite Galois extension trivializing
+$t_i$. For odd $p$ impose one ramified quadratic pair and otherwise
+split points at a further fresh prime split in $DP$.
+Require complete splitting at previously ramified primes of $D$
+other than the preassigned primes \eqref{readingsA}. All remaining
+places in the initial split set keep their prescriptions.
+
+Choose the divisor using Lemma~\ref{sieve}. Its field $F_i$ has degree
+$p$ by the local condition. In the Galois closure $L_i$ the group
+contains a $p$-cycle and, for $p>2$, a transposition. It is $\Sp$:
+the conjugates of the transposition under the cycle give the edges
+of a connected graph on $p$ letters. For $p=2$ the cycle suffices.
+The intersection $L_i\cap DP$ is Galois and the inertia at the fresh
+transposition prime acts trivially on it. Since transpositions normally
+generate, the intersection is $k$. Use the fresh ramified quadratic
+prime for this argument when $p=2$. This proves disjointness.
+In the full composite the only nontrivial inertia orders are $2$ and
+$p$. Indeed the previously prescribed ramified fields coincide locally
+at shared primes, and elsewhere we separated the ramification.
+Every such prime is tame. At any prime with inertia of order $p$,
+each active degree-$p$ field is totally ramified and the corresponding
+$t_i$ vanishes locally. This last assertion also holds at any incidental
+quadratic ramification when $p=2$: with a local origin, the sum of
+the two conjugate points is a norm, divisible by two by good reduction.
+
+
+\section{Subgroups and the exclusion of extra losses}
+
+\begin{proof}[Proof of Theorem~\ref{main}, parts 1 and 2]
+We may replace any subgroup by its Sylow $p$-subgroup when testing
+kernels, by transfer for an extension of degree prime to $p$.
+Conjugation has no effect on the old classes. A Sylow $p$-subgroup
+of $\Sp$ has order $p$, so we may work throughout with a subgroup
+of the product of specified cycle groups, identified with $\F_p^r$.
+
+Proceed by induction at stage $i$, retaining the notation
+$D=L_1\cdots L_{i-1}$.
+Let $W\le\F_p^i$ be the subgroup to be tested and $V$ its projection
+to the first $i-1$ factors. Put $B=D^V$ and let $C$ be the chosen
+cycle group in the $i$th factor. There are two possibilities.
+If $W=V\times C$, the fixed field is $T=B L_i^C$ of degree
+$(p-1)!$ over $B$. It causes no further loss.
+
+Otherwise $W$ is the graph of a linear map $f:V\to C$. Then
+\[
+      B\ \subseteq\ T=B L_i^C\ \subseteq\
+      Y=(D L_i)^W,\qquad [T:B]=(p-1)!,\quad [Y:T]=p.
+\]
+We claim that any loss from $B$ to $Y$ on either group is represented
+by a scalar multiple of $(t_i)_B$. Take the label $w$ supplied by
+Lemma~\ref{down}. If $w$ is outside this line, there is a test place
+of $B$ for that very label from stage $i$. There $D$ is split and the
+inertia in the new factor is a group generated by a $p$-cycle.
+At any place of $T$ above it, this group, in the coordinates selected
+by a prolongation, either misses $C$ except at the identity, or equals
+$C$. In the first case $p$ divides the ramification index in $T/B$.
+In the second case the group $\{0\}\times C$ meets the graph trivially,
+so $Y/T$ is totally ramified there. Lemma~\ref{down} gives zero at the
+chosen place of $B$, a contradiction. This proves the claim on the
+entire groups over $B$, including labels first appearing over $B$.
+
+If $f=0$, $Y=B L_i$ contains $F_i$, so both kernel bounds are attained.
+In pulling them back to $k$ one simply adds $\langle a_i\rangle$
+or its projection to the kernel already obtained over $B$:
+subtract the corresponding multiple of the old class before applying
+the induction hypothesis. These cases prove the coordinate assertions
+for products of Galois closures, without independence. The fields
+$F_I$ lie in $L_I$ and already split the indicated torsors, proving
+the same statements for $F_I$.
+
+Now suppose the labels are independent and $f\ne0$.
+Choose $x\in V$ with $f(x)\ne0$ and let $A$ be its support.
+Since $i\notin A$, a prime of type \eqref{readingsA} was selected for
+$u=t_i$. Choose a prolongation with decomposition and inertia generated
+by $(x,0)$ in the first $i$ coordinates. This is possible by conjugacy
+in each factor. Its place on $B$ has completion $k_v$, since $x\in V$.
+The new field $L_i$ is split there. Thus at \emph{every} place of $T$
+over the chosen place of $B$ the inertia in $DL_i/T$ is generated by
+$(x,0)$, up to conjugation by $V\times\Sp$. Such conjugation fixes
+$(x,0)$. As $f(x)\ne0$, its image in $(V\times C)/W$ is nonzero.
+The degree-$p$ extension $Y/T$ is totally ramified at all these places.
+The label $w$ must vanish at the chosen place of $B$, but $(t_i)_B$
+does not. Thus $w=0$ and there is no further loss. This completes
+the induction. Finally the projection of a Sylow $p$-subgroup of $H$
+is a Sylow $p$-subgroup of $\rho_j(H)$, giving \eqref{formula}.
+\end{proof}
+
+\subsection{Unramified base change of bounded degree}
+\begin{proof}[Proof of Theorem~\ref{main}, part 3]
+The disjointness and splitting for $L$ have been arranged.
+Write $d=\operatorname{lcm}(2,p)$.
+For every $B$ between $k$ and $L$ and every nonzero $w\in W_B$
+select a fresh prime of $k$ split completely in $L$ and $k(M)$
+where $w$ is detected above it, as in \eqref{reading}.
+Require a cyclic degree-$p$ totally ramified completion of $K$ there.
+At each prime ramified in $L$ require a totally ramified cyclic
+completion of the inertia order. Such completions were exhibited
+above. At the specified split places require trivial local extension.
+For each prime $\ell\mid d$, add a separate fresh prime split in $LP$
+and containing $\mu_\ell$ locally, with a totally ramified cyclic
+local prescription of degree $\ell$.
+
+Apply Grunwald--Wang \cite[Theorem 2.2]{Wang} to these local characters of orders
+dividing $d$. No special case occurs since $8\nmid d$.
+The extra primes force order $d$ and disjointness from $LP$:
+each degree-$\ell$ subfield ramifies at its own extra prime.
+The resulting cyclic field $K$ absorbs the tame inertia of $L$ by
+Abhyankar's lemma \cite[Lemma 2.2]{KK}. At infinity we imposed
+splitting throughout.
+
+For a putative loss over $BK/B$ apply Lemma~\ref{normtest} with
+degree $d$. At the detecting place for its nonzero label, each local
+factor of $BK$ over $B$ is totally ramified of degree $p$, because
+$B$ was split there. Each norm is divisible by $p$ and so is their sum.
+This contradiction proves both injections simultaneously.
+\end{proof}
+
+\section{Local norm equations on all intervals}
+
+For $H\le J\le G$ define a subspace of the original labels by
+\[
+ \cN(J,H)=\left\{u\in W_k:
+  \res_{L^J/k}u\text{ is locally in }\delta_p
+  \left(\Nm_{L^H/L^J} E\right)\text{ everywhere}\right\}.
+\]
+The norm here, as before, includes all factors of the local algebra.
+For $\sigma\in G$ put $\supp(\sigma)=\{i:\rho_i(\sigma)\ne1\}$.
+Write $D_p(J,H)$ for the order-$p$ elements of $J$ having no fixed
+coset on $J/H$, or equivalently lying in no $J$-conjugate of $H$.
+
+\begin{thm}\label{norms}
+For the fields constructed above, with arbitrary $t_i$, one has
+\begin{equation}\label{normsformula}
+             \cN(J,H)=\bigcap_{\sigma\in D_p(J,H)}
+                              U_{\supp(\sigma)} .
+\end{equation}
+An empty intersection is $W_k$. This formula refers to the ramified
+tower before adjoining $K$.
+\end{thm}
+\begin{proof}
+Suppose $u$ fails membership on the right, witnessed by $\sigma$.
+Use the prime \eqref{readingsA} for $A=\supp(\sigma)$ and $u$,
+with prolongation having decomposition and inertia generated by
+$\sigma$. The selected completion of $L^J$ is $k_v$.
+The orbits on $J/H$ all have size $p$, so all local factors of $L^H$
+there are totally ramified of degree $p$. Their norms have zero
+Kummer image, whereas $u_v\ne0$.
+
+Conversely, at bad, archimedean and $p$-adic places everything is split.
+At a good place away from $p$, one local factor with ramification
+index prime to $p$ suffices for surjectivity of the norm modulo $p$.
+On reduction the norm is the residue-field norm multiplied by the
+ramification index. Finite-field norms on elliptic points are onto:
+the sum of the Frobenius powers is an isogeny, since its product with
+$\frob-1$ is $\frob^f-1$ for residue degree $f$, and a geometric
+preimage of a rational point is fixed by $\frob^f$. The formal group
+is $p$-divisible. If every local index is divisible by $p$, the inertia
+over $L^J$ has order $p$, with generator $\sigma$ acting without
+fixed points on $J/H$. Indeed the ramification indices are inertia
+orbit lengths on the embeddings of $L^H$. Every $t_i$ with
+$i\in\supp(\sigma)$ vanishes at the underlying place of $k$, by
+construction. Membership in $U_{\supp(\sigma)}$ implies that $u$ also
+vanishes there, which suffices.
+\end{proof}
+
+For $p=2$ regard the coordinate projections as linear forms
+$e_i^*$ on $G$. With independent labels, \eqref{normsformula} for
+$H<J$ is the span of the $t_i$ for which $e_i^*$ is one on
+$J\setminus H$. This requires $[J:H]=2$ and
+$\ker(e_i^*|_J)=H$. For index at least four the norm space is zero.
+In particular applying the degree-$p$ test of Lemma~\ref{normtest}
+unchanged to a degree-$p^2$ extension would give a false obstruction.
+
+\begin{cor}[A finite subgroup with no change of the original base]\label{allC}
+Under \eqref{residual}, let $C\le S(k)$ be any finite subgroup.
+There is an extension $F/k$ of degree $|C|$ with
+$\ker_F=C$ and $\overline{\ker}_F=q_k(C)$.
+One may require splitting at any given finite set of places and
+linear disjointness from any given finite extension.
+Moreover for a chain $0=C_0<C_1<\cdots<C_m=C$
+with successive indices $p$ one may realize every $C_i$ in a single
+tower of successive degrees $p$.
+\end{cor}
+\begin{proof}
+Start with the identity extension. At step $i$ the image of
+$C_i$ over the current field is cyclic of order $p$. Apply the
+one-coordinate assertion to a lift of a generator. Include the
+original residual and avoidance fields, after compositum with
+the current field, in the disjointness requirement. Thus the
+residual image is unchanged, and disjointness over $k$ follows
+by multiplication of degrees. For either kernel subtract a multiple
+of the chosen old generator to reduce to the previous step.
+\end{proof}
+
+
+\section{One unramified extension of prime degree}
+
+The all-subgroup calculation can concentrate a large kernel in just
+one unramified step. This needs a small change in the prime list.
+
+\begin{thm}\label{diag}
+Assume \eqref{residual} and fix an $r$-dimensional subspace
+$C\le\Sh(E/k)[p]$, $r\ge2$. There exist $k\subset F\subset L$ with
+$L/k$ Galois of group $(\Sp)^r$ and $L/F$ cyclic, everywhere
+unramified of degree $p$, such that the following hold.
+\begin{enumerate}
+\item Both original groups inject over $F$. Over $L$ their kernels
+are precisely $C$ and $q_k(C)$.
+\item One has
+\[
+ [F:k]=(p!)^r/p,\quad
+ \rk E(L)-\rk E(F)\ge(p-1)r,\quad
+ |\bS(F)|\ge |q_k(C)|^2 .
+\]
+When $p=2$ the bottom field $F/k$ is multiquadratic of degree
+$2^{r-1}$. The finite splitting and disjointness options remain
+available, so infinitely many jointly linearly disjoint realizations
+can be obtained.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Choose lifts of a basis of $C$. In constructing the fields of
+Theorem~\ref{main} omit the primes \eqref{readingsA} for the full
+support $A=[r]$. Such primes are never used in the proof of
+\eqref{formula}: the extra graph test at stage $i$ has support in
+$[i-1]$. At every remaining prime any inertia of order $p$ has
+proper support, including the incidental primes when $p=2$.
+Indeed we arranged no other shared ramification. Let $D$ be generated
+by a tuple of $p$-cycles in all coordinates and put $F=L^D$.
+No conjugate of $D$ meets any inertia nontrivially. At infinity
+everything splits. Formula~\eqref{formula} gives both injections
+and both top kernels.
+
+By inflation-restriction $C$ now injects into $H^1(D,E(L))$.
+The torsion of $E(L)$ has order prime to $p$, since $M(L)=0$.
+Put $\Lambda=E(L)/E(L)_{\rm tors}$, let $\sigma$ generate $D$, and
+put $\Lambda_0=\ker(1+\sigma+\cdots+\sigma^{p-1})$. Cyclic cohomology gives
+\[
+ H^1(D,E(L))=\Lambda_0/(\sigma-1)\Lambda,\qquad
+ |H^1(D,E(L))|\le
+   [\Lambda_0:(\sigma-1)\Lambda_0]=p^{\rk\Lambda_0/(p-1)} .
+\]
+The determinant follows from the cyclotomic polynomial at one, and
+$\rk\Lambda_0=\rk E(L)-\rk E(F)$. Finally $p\mid[F:k]$, so the image
+of $q_k(C)$ in $\bS(F)$ is isotropic for the perfect Cassels--Tate
+pairing by restriction-corestriction and adjointness \cite{PS}.
+This gives the last bound.
+\end{proof}
+
+The field $F$ here depends on the prescribed subgroup. The equality
+of kernels refers to the original group over $k$. The kernel on all
+classes over $F$ can be larger. No assertion of
+Theorem~\ref{norms} for the modified prime list is used.
+
+\section{Several chains and a sharp application}
+
+\begin{thm}[All sums of prescribed chains]\label{grid}
+Let $\cP$ be a finite set of primes where \eqref{residual} holds,
+and write $S_{\cP}$ for the corresponding primary sum in $\Sh$.
+For each of finitely many indices $i$ take a chain of finite subgroups
+\[
+  0=C_{i,0}<C_{i,1}<\cdots<C_{i,m_i}\le S_{\cP}(k).
+\]
+There are towers $k=F_{i,0}\subseteq\cdots\subseteq F_{i,m_i}$,
+jointly linearly disjoint at their tops, with
+$[F_{i,j}:k]=|C_{i,j}|$. At every multi-index $\mathbf j$ the kernel
+over the compositum $\prod_i F_{i,j_i}$ on the full original
+Tate--Shafarevich group is exactly $\sum_i C_{i,j_i}$, and on the
+quotient by its divisible subgroup it is exactly the projected sum.
+One may impose complete splitting at any finite list of places and
+joint linear disjointness from any prescribed finite extension.
+\end{thm}
+\begin{proof}
+Refine each chain to prime indices. During the construction keep the
+joint top field disjoint from one fixed Galois field containing the
+avoidance field and all the $k(E[p])$ for $p\in\cP$.
+Suppose the next step on one chain is to enlarge its current top $A$
+by degree $p$. Choose $a$ generating the next quotient, from its
+$p$-part. The old kernel statement on that chain gives a class of
+order $p$ over $A$. Lift it to $t\in\Sel_p(E/A)$.
+
+Consider every $B$ obtained by composing $A$ with one current level
+from each other chain, including the joint top. The residual image
+over all of them is unchanged by disjointness. For each
+$w\in\Sel_p(E/B)\setminus\langle t_B\rangle$, apply \eqref{reading}
+over $B$ itself to find an absolute degree-one good place detecting
+$w$ and killing $t_B$, split in $B(E[p])$. The completion of $A$ below
+is the same local field. Take distinct underlying primes and prescribe
+a totally ramified cyclic divisor of degree $p$ there for the system
+of $t$ over $A$. At an extra fresh prime split in the normal closure
+over $A$ of the current joint top, the auxiliary fields and the label
+field, prescribe the same ramification. Preserve the split conditions.
+The choices of Section~\ref{geometry} give a field $A'/A$ of degree
+$p$, linearly disjoint from the indicated auxiliary compositum by
+the extra local degree. At each selected place of $B$ the extension
+$BA'/B$ is totally ramified. Lemma~\ref{normtest} now shows that
+its kernel on $S(B)$ consists exactly of the span of $a_B$ and
+likewise after projection, even if $a_B=0$. Other primary parts
+inject by transfer. Pulling back adds just the new generator to
+the specified sum at every affected multi-index. Multiplication of
+degrees preserves joint disjointness. This proves the theorem.
+\end{proof}
+
+\subsection{Universal splitting patterns}
+Write $[n]=\{1,\ldots,n\}$. A property of subsets of $[n]$ is
+increasing if it persists under passage to larger subsets. Solubility
+over the compositum of the chosen fields is necessarily increasing.
+We require every increasing property at once, by varying the curve
+while keeping its Jacobian and the fields fixed.
+
+\begin{thm}[Sharp simultaneous realization]\label{boolean}
+Fix $n\ge1$. There are an elliptic curve $E/\Q$ and jointly linearly
+disjoint multiquadratic fields $D_1,\ldots,D_n$ over $\Q$ with the
+following property. For every increasing function
+$f:2^{[n]}\to\{0,1\}$ with $f(\varnothing)=0$, there is an everywhere
+locally soluble genus-one curve $X_f/\Q$ under $E$ of period two such
+that
+\begin{equation}\label{rule}
+ X_f\left(\prod_{i\in I}D_i\right)\ne\varnothing
+       \quad\Longleftrightarrow\quad f(I)=1 .
+\end{equation}
+This includes the constant zero function. All of these outcomes
+persist over a common quadratic field $K$ disjoint from their
+compositum, with $K\prod_i D_i/K$ everywhere unramified.
+The curves and fields can be chosen with
+\[
+  \dim_{\F_2}\Sh(E/\Q)[2]=2^n,\qquad
+  \dim_{\F_2}\ker\left(\Sh(E/\Q)[2]\to
+           \Sh\left(E/\textstyle\prod_{i\in I} D_i\right)[2]\right)
+                = 2^n-2^{n-|I|}.
+\]
+Both dimensions are the least possible, even allowing arbitrary
+number fields and arbitrary finite extensions in place of the displayed
+fields, for simultaneous realization by classes of order two.
+\end{thm}
+
+\begin{proof}
+For the lower bound let $A_I$ be the subspace lost over the $I$th
+compositum. For each $B\subseteq[n]$, the rule
+$f_B(I)=\mathbf 1_{I\not\subseteq B}$ has a representative $x_B$.
+These $2^n$ vectors are independent. Indeed, in a nonempty relation
+choose a member $B$ maximal under inclusion. Every other participating
+$x_C$ belongs to $A_B$, while $x_B$ does not. This is impossible.
+In particular $A_I$ contains the independent vectors with
+$I\not\subseteq B$, giving its stated lower bound.
+
+For existence take a twist of $y^2=x^3-x+1$. The cubic is irreducible
+by the rational root test and has discriminant $-23$, so the residual
+image at two is $\mathfrak S_3$ and remains so after twisting.
+By Smith \cite[Theorem 1.5]{Smith}, a positive proportion of the
+integer twist parameters have $r_2=2^n$ and $r_4=r_8=\cdots=0$.
+Indeed the initial alternating nullity has positive probability at
+each even value, and an alternating matrix of even size can be
+nonsingular. The initial positivity also follows by counting alternating
+forms with a prescribed radical and summing over the radicals:
+for fixed even $s$ and size $2m$ the count is
+\[
+ \genfrac{[}{]}{0pt}{}{2m}{s}_2\ 2^{\binom{2m-s}{2}}
+      \prod_{j=1}^{m-s/2}(1-2^{1-2j}).
+\]
+Here the first factor counts $s$-planes. The product is the
+nonsingular proportion, obtained by dividing the order of the
+general linear group by that of the symplectic group and by the
+number of alternating forms. Dividing the displayed count by
+$2^{\binom{2m}2}$ gives a positive limit. There is no rational
+two-torsion, so the Kummer sequences and these ranks give Mordell--Weil
+rank zero and $S(\Q)\simeq(\Z/2)^{2^n}$. In detail, the four-Selmer group has exponent at most two, since the
+rational torsion contributes nothing. Its Mordell--Weil subgroup
+rules out a free generator, and its quotient $\Sh[4]$ has no element
+of order four.
+No general finiteness assumption enters.
+
+Choose a basis $x_B$ indexed by all subsets. For every pair $(i,B)$
+with $i\notin B$ take a separate copy of a lift of $x_B$ in $W_\Q$.
+Apply Theorem~\ref{main}(1) at two to this list, and let $D_i$ be the
+compositum of the quadratic fields carrying index $i$. The kernel at
+$I$ has basis exactly the $x_B$ with $I\not\subseteq B$.
+In particular $[D_i:\Q]=2^{2^{n-1}}$. If $\mathcal M_f$ denotes the
+maximal subsets on which $f$ vanishes, set
+\[
+                       x_f=\sum_{B\in\mathcal M_f}x_B.
+\]
+This nonzero vector belongs to $A_I$ exactly when $I$ is contained in
+no member of $\mathcal M_f$, which is precisely $f(I)=1$. Its torsor
+satisfies \eqref{rule}. Theorem~\ref{main}(3) provides one $K$ for
+all $I$ and $f$.
+\end{proof}
+
+The minimum is for the dimensions of the old group and its kernels.
+The proof gives no minimum for the field degrees. The Boolean step is
+a linear span construction, related to monotone span programs
+\cite{KW}. Here one system of input spaces works for every output
+rule. For example when $n=2$, the two individual kernels have
+dimension two and their sum has dimension three in a four-dimensional
+space. One basis class becomes soluble over either field. The sum of
+the two classes exclusive to the respective fields needs both.
+Another class has no point even over the full compositum.
+
+\subsection{The same rules for conics on a single elliptic curve}
+\begin{cor}\label{conic}
+With $E,D_i,K$ as in Theorem~\ref{boolean}, one can choose for each
+$f$ a smooth family of conics over $E/\Q$ such that its generic
+conic acquires a rational point over $(\prod_{i\in I}D_i)(E)$ exactly
+when $f(I)=1$. The same holds after adjoining $K$. Every closed
+fibre has a point over its residue field, and every completion of
+$\Q(E)$ at a nontrivial absolute value splits the generic conic.
+\end{cor}
+\begin{proof}
+For $X=X_f$ take the Abel map $\Sym^2X\to\Pic^2 X$.
+The base has a rational point since $2[X]=0$, so choose an identification
+with $E$. The map is a smooth form of a projective line bundle by
+Riemann--Roch and descent \cite[\S4]{Litt}.
+Over any extension of constants, a point on $X$ gives a section by
+subtracting that point from each divisor class and taking the unique
+effective representative of degree one, then adding the point back.
+
+Conversely, a rational section extends over the smooth base by
+properness. The universal effective divisor gives a line bundle on
+$X\times E$ inducing the identity on the degree-two classes, after
+the chosen identification. Read in the other direction it gives
+$X\to\Pic^e E$ for some $e$, an isomorphism: over an algebraic closure,
+choose origins, subtract the degree contributions from the factors
+and compare with the normalized Poincar\'e bundle. The difference
+is pulled back from $E$ by the see-saw principle, so the transposed
+map differs from the principal polarization only by an isomorphism
+of Jacobians and translation. Since $\Pic^e E$ has a rational point,
+$X$ does also. This proves the claimed equivalence over every field
+of constants.
+
+Over every completion of $\Q$, $X$ has a point, so all specializations
+at closed points split over every completion of their residue fields.
+They split globally by the local-global theorem for conics, as in
+\cite[Proposition 3.1]{HS}. An absolute value nontrivial on $\Q$ gives
+a completed field containing a completion of $\Q$, so it splits the
+generic conic. An absolute value trivial on $\Q$ is centered at a
+closed point of the smooth proper curve if nontrivial on its function
+field. There the split fibre and smooth lifting give a point.
+\end{proof}
+
+
+\section*{Scope and provenance}
+This is a research draft by Willy Nilsson with substantial AI assistance
+in discovery, proofs, writing and checks. The accompanying finite
+computations test the subgroup reductions and examples. They do not
+prove arithmetic existence, certify priority or replace specialist
+review. The most sensitive point is the use of every local factor in
+Lemma~\ref{down} when excluding a nonzero graph. Theorem~\ref{boolean}
+uses a distribution theorem in the form stated in
+\cite{Smith}. None of Theorems~\ref{main}, \ref{norms} and \ref{grid}
+depends on it. The conic construction also arose in our study of
+the divisor tests in \cite{OA}. We make no claim to a first use of
+the Abel map or the norm isogeny.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{CS} P. L. Clark and S. Sharif, \emph{Period, index and potential
+Sha}, \href{https://arxiv.org/abs/0811.3019}{arXiv:0811.3019}.
+\bibitem{Creutz} B. Creutz, \emph{Potential Sha for abelian varieties},
+\href{https://arxiv.org/abs/1010.3349}{arXiv:1010.3349}.
+\bibitem{GA1} C. D. Gonz\'alez-Avil\'es, \emph{On Tate--Shafarevich
+groups of 1-motives}, \href{https://arxiv.org/abs/1601.04510}{arXiv:1601.04510}.
+\bibitem{GA2} C. D. Gonz\'alez-Avil\'es, \emph{The norm map and the
+capitulation kernel}, \href{https://arxiv.org/abs/1803.03574}{arXiv:1803.03574},
+\S6.
+\bibitem{HS} D. Harari and T. Szamuely, \emph{On Tate--Shafarevich
+groups of one-dimensional families of commutative group schemes over
+number fields}, \href{https://arxiv.org/abs/2110.13127}{arXiv:2110.13127}.
+\bibitem{KW} M. Karchmer and A. Wigderson, \emph{On span programs},
+\href{https://doi.org/10.1109/SCT.1993.336536}{Structure in Complexity Theory Conference, 1993}.
+\bibitem{KK} J. K\"onig, D. Neftin and J. Sonn, \emph{Unramified extensions
+over low degree number fields}, \href{https://arxiv.org/abs/1901.03985}{arXiv:1901.03985}.
+\bibitem{Litt} D. Litt, \emph{Zeta functions of curves with no rational
+points}, \href{https://arxiv.org/abs/1405.7380}{arXiv:1405.7380}.
+\bibitem{MR} B. Mazur and K. Rubin, \emph{Diophantine stability},
+\href{https://arxiv.org/abs/1503.04642}{arXiv:1503.04642}.
+\bibitem{OA} OpenAI, \emph{The arithmetic tensor curve}, XVI, \S4,
+\href{https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI}{December 2026 version}.
+\bibitem{PS} B. Poonen and M. Stoll, \emph{The Cassels--Tate pairing
+on polarized abelian varieties}, \href{https://arxiv.org/abs/math/9911267}{arXiv:math/9911267}.
+\bibitem{Rad} L. Radi\v cevi\'c, \emph{Capitulation discriminants of
+genus one curves}, \href{https://arxiv.org/abs/2212.00838}{arXiv:2212.00838}.
+\bibitem{Shiga} A. Shiga, \emph{Behaviors of the Tate--Shafarevich group
+of elliptic curves under quadratic field extensions},
+\href{https://arxiv.org/abs/2411.12316}{arXiv:2411.12316}.
+\bibitem{Smith} A. Smith, \emph{The distribution of $\ell^\infty$-Selmer
+groups in degree $\ell$ twist families},
+\href{https://arxiv.org/pdf/2207.05674\#page=4}{I, Theorem 1.5},
+and \href{https://arxiv.org/abs/2207.05143}{II}.
+\bibitem{Wang} S. Wang, \emph{Grunwald--Wang theorem, an effective
+version}, \href{https://arxiv.org/abs/1401.0389}{arXiv:1401.0389}.
+\end{thebibliography}
+\end{document}
