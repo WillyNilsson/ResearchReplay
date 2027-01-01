@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## An eight-torsion test for multiquadratic splitting
+
+[An eight-torsion criterion for prescribing Tate–Shafarevich kernels in elementary abelian two-extensions](eight.pdf) · [TeX](eight.tex) · [checks](check_eight.py)
+
+Suppose every endomorphism of the eight-torsion commuting with Galois acts on two-torsion as a ground-field endomorphism of the curve. For a list of r locally trivial classes killed by two, a multiquadratic extension of degree 2·4^r realizes the prescribed spans at all marked sublists, both on the entire original group and modulo its divisible subgroup. The sublist formula concerns the specified intermediate fields. Theorem 2 gives a relative version, and Corollary 11 permits arbitrary local open conditions in the moving point construction.
+
+The proof tests a possible lift to the four-Selmer group by reciprocity and an estimate for values of a binary cubic. It covers some cyclic cubic torsion actions where the earlier four-torsion test was inconclusive. The finite computations do not prove the sieve or the arithmetic conclusion.
+
 ## Galois towers with the original field fixed
 
 [Tate–Shafarevich restriction kernels in Galois two-extensions over a fixed field](ramified.pdf) · [TeX](ramified.tex) · [checks](check_ramified.py)
@@ -259,6 +267,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_eight.py > actual_eight.txt && diff -u checks_eight.txt actual_eight.txt
 python3 -I check_ramified.py > actual_ramified.txt && diff -u checks_ramified.txt actual_ramified.txt
 python3 -I check_fibres.py > actual_fibres.txt && diff -u checks_fibres.txt actual_fibres.txt
 python3 -I check_squareclasses.py > actual_squareclasses.txt && diff -u checks_squareclasses.txt actual_squareclasses.txt
@@ -325,6 +334,7 @@ tectonic products.tex
 tectonic squareclasses.tex
 tectonic fibres.tex
 tectonic ramified.tex
+tectonic eight.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

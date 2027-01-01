@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Eight-torsion in the multiquadratic construction
+
+[The eight-torsion criterion](eight.pdf) uses an obstruction to lifting a binary Selmer label on a twist. Compare [Shiga on quadratic extensions](https://arxiv.org/abs/2411.12316) and [Paterson on average Selmer sizes](https://arxiv.org/abs/2401.08828). They address changes of groups and average sizes. Here the curve is kept fixed and the original classes lost at specified subextensions are prescribed. The sieve uses the [number field Mertens estimate of Garcia and Lee](https://arxiv.org/abs/2007.10313). The comparison with the earlier [biquadratic construction](blocks.pdf) is in Section 1. This is a draft and a selective literature comparison.
+
 ## Prescribed kernels at the normal intermediate fields
 
 [González-Avilés](https://arxiv.org/abs/1601.04510) proves finiteness of kernels and cokernels of restriction for 1-motives. His [norm comparison](https://arxiv.org/abs/1803.03574) treats capitulation in a given extension. [Shiga](https://arxiv.org/abs/2411.12316) analyzes how locally trivial groups can change in quadratic extensions. [Kim and Yu](https://arxiv.org/abs/2612.30264v1) obtain large summands by varying the twist. Here the prescription concerns exactly which classes on the original curve disappear in one Galois tower. [Faltings](https://doi.org/10.1007/BF01388432) supplies a finite precision bound on equivariant maps. I found no matching theorem in these comparisons. This is a preliminary literature screen and the proof is a research draft.
