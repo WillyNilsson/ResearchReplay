@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A complete classification over the rationals for 571a1
+
+[Restriction kernels for 571a1 over the rationals](biquadratic.pdf) · [source](biquadratic.tex) · [40 biquadratic examples](plane-check.gp) · [output](plane-check.txt) · [degree-eight comparison](rank-three.gp) · [output](rank-three.txt) · [independent rational checks](verify_571.py) · [output](checks_571.txt)
+
+**No change of ground field.** For this curve, a list of three quadratic kernels in a biquadratic extension occurs precisely when at least one is zero or two are equal lines. Every subspace containing their sum can occur at the top. That leaves 116 of the 150 ordered diagrams allowed by inclusion and transfer. The classification holds separately for actual kernels and kernels modulo divisible elements. Each positive example realizes both at once. Ramification is allowed.
+
+In degree eight we give two extensions with matching kernels on all 14 nontrivial proper subfields. Their corresponding twists agree on local two-Kummer images at every place, global two-Selmer spaces and rational point labels. The top kernels nevertheless differ. Two calculations explain the difference, one with an explicit half-sum of four points and one with Cassels–Tate pairings. Section 6 gives successive tests for a given multiquadratic extension, for any elliptic curve over a number field and with the permitted bottom-field labels supplied.
+
+The two PARI/GP scripts are parts of the proposed proof. The Python script checks the square classes, points and finite tables independently of the PARI algorithms. It does not recompute the descent bounds or modular symbols. These are research drafts. The inverse classification over an arbitrary fixed field remains open.
+
 ## What fails over a fixed bottom field
 
 [A Cassels–Tate obstruction to prescribing restriction kernels over a fixed number field](obstruction.pdf) · [source](obstruction.tex) · [PARI/GP checks](obstruction.gp) · [expected output](checks_obstruction.txt) · [finite checks](check_obstruction.py) · [expected output](checks_obstruction_linear.txt)
@@ -149,6 +159,9 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+gp -fq plane-check.gp > actual_plane.txt 2>&1 && diff -u plane-check.txt actual_plane.txt
+gp -fq rank-three.gp > actual_rank_three.txt 2>&1 && diff -u rank-three.txt actual_rank_three.txt
+python3 -I verify_571.py > actual_571.txt && diff -u checks_571.txt actual_571.txt
 python3 -I check_obstruction.py > actual_obstruction_linear.txt && diff -u checks_obstruction_linear.txt actual_obstruction_linear.txt
 gp -fq obstruction.gp > actual_obstruction.txt && diff -u checks_obstruction.txt actual_obstruction.txt
 python3 -I check_allfields.py > actual_allfields.txt && diff -u checks_allfields.txt actual_allfields.txt
@@ -183,6 +196,7 @@ tectonic conditions.tex
 tectonic regular.tex
 tectonic allfields.tex
 tectonic obstruction.tex
+tectonic biquadratic.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
