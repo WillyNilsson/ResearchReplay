@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Full symmetric action on two-torsion
+
+[Dihedral splitting fields for Tate–Shafarevich classes with full residual image](dihedral.pdf) · [TeX](dihedral.tex) · [checks](check_dihedral.py)
+
+For full S₃ action on the points killed by two, every finite two-primary subgroup can be the exact loss in a Galois two-extension of the original field. There are relative and chain versions and simultaneous results on the quotient by divisible elements. Theorem 2 gives one top field for all compatible subgroup diagrams of a fixed two-group with the same final kernel. The unramified marked extensions in that theorem may have different bottom fields.
+
+The proof uses the [two-prime incidence estimate](incidence.pdf). It handles relations among the conjugate classes. For intermediate-field transfers it uses a second pair of fibres, with local readings separating the labels. The finite checks exercise the signed groups, cochain cancellation and small profiles.
+
 ## Two prescribed prime factors and simultaneous character tests
 
 [Two prime factors of a quartic norm and simultaneous quadratic character tests](incidence.pdf) · [TeX](incidence.tex) · [checks](check_incidence.py)
@@ -295,6 +303,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_dihedral.py > actual_dihedral.txt && diff -u checks_dihedral.txt actual_dihedral.txt
 python3 -I check_incidence.py > actual_incidence.txt && diff -u checks_incidence.txt actual_incidence.txt
 python3 -I check_trees.py > actual_trees.txt && diff -u checks_trees.txt actual_trees.txt
 python3 -I check_wide.py > actual_wide.txt && diff -u checks_wide.txt actual_wide.txt
@@ -369,6 +378,7 @@ tectonic eight.tex
 tectonic wide.tex
 tectonic trees.tex
 tectonic incidence.tex
+tectonic dihedral.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

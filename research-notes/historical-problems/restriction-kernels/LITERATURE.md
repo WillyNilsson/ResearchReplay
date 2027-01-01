@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Full symmetric action
+
+[The dihedral argument](dihedral.pdf) replaces the real-place and rank qualifications appearing in earlier constructions of normal splitting fields here. The local translation pencil is related to the construction in [the biquadratic draft](blocks.pdf). The analytic input is [the two-prime argument](incidence.pdf). The neutral extensions for the common-top theorem are from [the lifting draft](lift.pdf). Compare [the fixed-group obstruction](obstruction.pdf) for the distinction between fixing a base and fixing both base and group.
+
 ## Two prime factors with simultaneous residue constraints
 
 [Maynard](https://arxiv.org/abs/1507.05080), Theorem 1.1, includes prime values for incomplete quartic norms in three variables over the rationals. A closer two-polynomial antecedent is [Dartyge and Maynard](https://arxiv.org/abs/2212.03381), Theorem 4.1, on localized factors of a quartic norm with a divisibility condition on a quadratic form splitting into linear factors over an extension. [Kai](https://arxiv.org/abs/2209.11816) treats prime elements with congruence and archimedean conditions. In [the incidence argument](incidence.pdf) the second polynomial is a nonsingular ternary form, the two new norm factors have prescribed Frobenius, and the tests range over selections from an eligible prime support. The argument supplies the estimates used for these additional conditions. No claim of priority for an incomplete-norm sieve is intended.
