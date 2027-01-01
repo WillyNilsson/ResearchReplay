@@ -2,6 +2,12 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Every subfield and relative kernels
+
+[The transfer formula](trees.pdf) uses [the simultaneous quadratic construction](ramified.pdf) and [the embedding theorem](lift.pdf). The key comparison with earlier work is between computing a capitulation kernel for a given extension and realizing a prescribed system at every subfield of a constructed extension. [González-Avilés](https://arxiv.org/abs/1803.03574) treats norm and capitulation maps. [Shiga](https://arxiv.org/abs/2411.12316) analyzes restriction cokernels and torsion sizes for quadratic extensions. [Kim and Yu](https://arxiv.org/abs/2612.30264v1) study large direct summands under twisting. [Mazur and Rubin](https://arxiv.org/abs/1503.04642) study stability of rational points. I did not identify this minimum-orbit realization theorem in those sources. The search was targeted and does not settle priority.
+
+The result uses rational two-torsion. The choice of precision relies on [Faltings](https://doi.org/10.1007/BF01388432). It is important to distinguish a chosen ambient action over the original field, a given group over a possibly enlarged field, and a given group directly over the original field. The latter is subject to [additional restrictions](obstruction.pdf).
+
 ## Point norms and prescribed old classes
 
 The [multiquadratic paper](wide.pdf) distinguishes the absolute norm group from the subgroup of the relative norm defect represented by old points. For restriction and norms compare [González-Avilés](https://arxiv.org/abs/1803.03574), for small splitting fields [Radičević](https://arxiv.org/abs/2212.00838), and for Selmer groups [Paterson](https://arxiv.org/abs/2401.08828) and [Kim and Yu](https://arxiv.org/abs/2612.30264v1). The comparison with our [earlier point-norm work](lift.pdf) is in Section 1. The proof uses the [two-character construction](blocks.pdf) for some exceptional actions over the rationals and [a separate eight-torsion argument](eight.pdf) for arbitrary labels. The latter uses [the rational precision bound](leaves.pdf) in its application to all elliptic curves over the rationals. A targeted search did not locate the simultaneous prescription. This does not establish priority.

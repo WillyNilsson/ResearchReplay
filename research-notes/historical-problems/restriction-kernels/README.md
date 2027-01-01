@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Every subfield of a Galois two-extension
+
+[Tate–Shafarevich kernels at every subfield of a Galois two-extension](trees.pdf) · [TeX](trees.tex) · [checks](check_trees.py)
+
+For an elliptic curve over a number field with a rational point of order two, Theorem 1 constructs a Galois tower in which every intermediate field loses exactly the old classes forced by the marked splitting fields, transfer and ground endomorphisms. No normality of that intermediate field is needed. The weight of a mark is the **smallest orbit size** on its embeddings. Section 5 explains with a class of order four why merely checking which marks are contained would fail. The theorem also gives the entire relative kernel between the intersections of any one subfield with two stages of the tower. It works simultaneously modulo the divisible subgroup.
+
+Theorem 5 fixes a finite two-group and a top kernel. A single ambient Galois two-extension of the original field realizes every compatible diagram with this top via different everywhere unramified subextensions. Corollary 6 instead uses one enlarged bottom for all diagrams, allowing different tops. For elementary groups and binary classes that bottom can be Galois. These diagrams concern classes from the original field. Arbitrary prescriptions for a prescribed group directly over the original field can fail.
+
+The central arithmetic input is [simultaneous detection](ramified.pdf), Proposition 6 and Corollary 7. The unramified application also uses [the lifting theorem](lift.pdf). The computations check finite actions and transfers, including the counterexample. They do not prove the number-field arguments.
+
 ## Which classes split and which points are norms?
 
 [Splitting fields and point norms for elliptic curves in multiquadratic extensions](wide.pdf) · [TeX](wide.tex) · [checks](check_wide.py)
@@ -277,6 +287,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_trees.py > actual_trees.txt && diff -u checks_trees.txt actual_trees.txt
 python3 -I check_wide.py > actual_wide.txt && diff -u checks_wide.txt actual_wide.txt
 python3 -I check_eight.py > actual_eight.txt && diff -u checks_eight.txt actual_eight.txt
 python3 -I check_ramified.py > actual_ramified.txt && diff -u checks_ramified.txt actual_ramified.txt
@@ -347,6 +358,7 @@ tectonic fibres.tex
 tectonic ramified.tex
 tectonic eight.tex
 tectonic wide.tex
+tectonic trees.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
