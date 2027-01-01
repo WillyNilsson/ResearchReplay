@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Typical fields and the effect of ordering
+
+**[Direct factors of Tate–Shafarevich groups in almost all cyclic extensions](density.pdf)** · [TeX](density.tex) · [Python](check_density.py) · [PARI/GP](density.gp). This draft concerns any fixed positive-dimensional abelian variety A over a number field and any fixed degree n ≥ 2. In conductor order we obtain, outside an exceptional proportion bounded by a negative power of log X, Galois-fixed direct factors of every prime-power order dividing n, each with multiplicity at least a constant times log log X. They split in the actual and reduced groups, pair with factors for the dual and can be chosen compatibly in all layers. No bound on the growth of the Mordell–Weil rank is assumed.
+
+In discriminant order, for the smallest prime p dividing n and H of order p, the analogous factors are copies of the regular module over the field of p elements for the quotient G/H. The entire p-rank has order log log X. In composite degree, the number of independent fixed copies of the cyclic group of order n now has an exponentially decaying upper tail. The two orderings are genuinely different.
+
+The [finite checks](checks_density.txt) include an independent enumeration of points and 8-torsion over four finite fields, the two-height and regular-module calculations, and every binary symmetric matrix of size at most five grouped by its off-diagonal entries. The [GP calculation](density_gp.txt) gives the same two matrix ranks. On y² = x³ − x the proposal gives a fixed elementary subgroup of dimension at least eight splitting off over the quadratic field with radicand 10364239203. The scripts verify the local inputs and linear algebra. The Cassels–Tate and density arguments are written proofs awaiting review.
+
 ## Counting by field discriminant
 
 **[Counting cyclic fields by discriminant with a prescribed primary group](bydiscriminant.pdf)** · [TeX](bydiscriminant.tex) · [Python](check_bydiscriminant.py) · [PARI/GP](bydiscriminant.gp). For the fixed curve of conductor 611, this draft counts cyclic fields of degree pᵃ, a ≥ 2, with no new points and a prescribed group B ⊕ B killed by pᵃ, subject to the stated splitting conditions. We obtain a proposed asymptotic for trivial action in all cases. With unrestricted action a bound on the number of cyclic factors of order greater than p suffices. It allows arbitrarily many order-p factors and covers every fixed B for all sufficiently large a. Only the number of pairs of order p contributes to the exponent of the iterated logarithm. At odd p, each additional such pair reduces the limiting trivial-action fraction by a factor p² in the proved range.
@@ -99,6 +107,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_density.py > actual_density.txt && diff -u checks_density.txt actual_density.txt
+gp -q -f density.gp > actual_density_gp.txt 2>&1 && diff -u density_gp.txt actual_density_gp.txt
 python3 -I check_bydiscriminant.py > actual_bydiscriminant.txt && diff -u checks_bydiscriminant.txt actual_bydiscriminant.txt
 gp -q -f bydiscriminant.gp > actual_bydiscriminant_gp.txt 2>&1 && diff -u bydiscriminant_gp.txt actual_bydiscriminant_gp.txt
 python3 -I check_binary.py > actual_binary.txt && diff -u checks_binary.txt actual_binary.txt
@@ -119,6 +129,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic density.tex
 tectonic bydiscriminant.tex
 tectonic binary.tex
 tectonic actions.tex

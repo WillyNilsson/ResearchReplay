@@ -2,6 +2,12 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Direct factors in almost all cyclic extensions
+
+* [Ouyang–Xie](https://doi.org/10.1112/S0010437X22007734) obtain unbounded n-rank in cyclic degree n, with bounded Mordell–Weil rank in their prime-power construction. See also the comparison on [pages 2 and 25 of Kim–Yu](https://arxiv.org/pdf/2612.30264#page=25). The [new draft](density.pdf) asks for split summands of specified orders in almost every field without a bound on ranks. It also distinguishes the two field orderings. [Beneish–Kundu–Ray](https://arxiv.org/abs/2107.09166) study rank jumps and growth in prime degree. [Morgan–Paterson](https://arxiv.org/abs/2011.04374) obtain distribution results for a different family, varying the twist over a fixed quadratic field. [Shiga](https://arxiv.org/abs/2411.12316) compares quadratic extensions and twists.
+* The local input is a Cassels–Tate computation with lifts to level p² or higher. Compare [Poonen–Stoll, §12.2](https://arxiv.org/abs/math/9911267) and [Morgan–Smith, §3](https://arxiv.org/abs/2103.08530). The analytic input in the moving fields is [Thorner–Zaman, (1.4) and Theorems 1.1 and 1.4](https://arxiv.org/pdf/1803.02823). The sign for a generator and the size of the lower field discriminant enter separately. The explicit quadratic test uses a block of the classical Rédei matrix. See [Wang, §2](https://arxiv.org/abs/1508.06552).
+* No full p-rank limit law or optimal constant is asserted by this draft. The related [two-step laws](finite-groups/blocks.pdf) pursue finer distributions under different hypotheses. Priority and correctness remain open to independent review.
+
 ## Ordering the fields by discriminant
 
 * [The discriminant count](bydiscriminant.pdf) concerns a prescribed full primary group and zero points over one fixed elliptic curve in degree pᵃ. [Wood](https://arxiv.org/abs/0811.3774) explains the distinction between local probabilities with conductor and discriminant orderings. We hold the old ramification fixed until the final sum and use only fixed-field equidistribution except in the unrestricted elementary quartic case. The latter uses the moving-prime matrix argument of the conductor draft.
