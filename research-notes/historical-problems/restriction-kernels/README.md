@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Exact kernels at degree two and independent fields
+
+[Many quadratic fields with a prescribed Tate–Shafarevich restriction kernel](quadratics.pdf) · [TeX](quadratics.tex) · [checks](check_quadratics.py)
+
+For full symmetric action on the two-torsion, Theorem 1 isolates a chosen order-two class in the smallest possible degree. For each fixed relative window \( (1-\eta)X < N\mathfrak d\le X\) the proof gives \(\gg\sqrt X\log\log X\) jointly independent quadratic fields with that exact kernel, and the projected kernel modulo divisible classes. The same holds for the endomorphism span with cyclic cubic action when all residual endomorphisms are geometric. The proof permits finite splitting conditions, avoidance and simultaneous tests over finitely many old fields.
+
+The counting argument gives sharp orders by parameter height for double covers with four branch points. A separate construction controls kernels, global norms and local norms throughout a multiquadratic field. The higher-order corollary improves the normal degree bound in [the fixed-field paper](fixedtop.pdf) in these two cases. Only that corollary requires the longer construction. For arbitrary curves the quadratic statement gives explicit upper and lower bounds on the kernel. The unrestricted exact classification in varying Galois two-extensions remains a separate theorem. The computations are finite diagnostics.
+
 ## Prescribed old extensions and many diagrams at once
 
 [Prescribing Tate–Shafarevich kernels in a given two-extension](sections.pdf) · [TeX](sections.tex) · [checks](check_sections.py)
@@ -329,6 +337,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_quadratics.py > actual_quadratics.txt && diff -u checks_quadratics.txt actual_quadratics.txt
 python3 -I check_sections.py > actual_sections.txt && diff -u checks_sections.txt actual_sections.txt
 python3 -I check_fixedtop.py > actual_fixedtop.txt && diff -u checks_fixedtop.txt actual_fixedtop.txt
 python3 -I check_cubic.py > actual_cubic.txt && diff -u checks_cubic.txt actual_cubic.txt
@@ -411,6 +420,7 @@ tectonic dihedral.tex
 tectonic cubic.tex
 tectonic fixedtop.tex
 tectonic sections.tex
+tectonic quadratics.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
