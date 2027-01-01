@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Prescribed kernels at the normal intermediate fields
+
+[González-Avilés](https://arxiv.org/abs/1601.04510) proves finiteness of kernels and cokernels of restriction for 1-motives. His [norm comparison](https://arxiv.org/abs/1803.03574) treats capitulation in a given extension. [Shiga](https://arxiv.org/abs/2411.12316) analyzes how locally trivial groups can change in quadratic extensions. [Kim and Yu](https://arxiv.org/abs/2612.30264v1) obtain large summands by varying the twist. Here the prescription concerns exactly which classes on the original curve disappear in one Galois tower. [Faltings](https://doi.org/10.1007/BF01388432) supplies a finite precision bound on equivariant maps. I found no matching theorem in these comparisons. This is a preliminary literature screen and the proof is a research draft.
+
 ## Odd products of actual twisting characters
 
 The [affine span draft](fibres.pdf) uses [Morgan's cochain description and variation](https://msp.org/ant/2019/13-4/ant-v13-n4-p03-s.pdf#page=20), [Milne's Poitou–Tate duality](https://www.jmilne.org/math/Books/ADTnot.pdf), [Klagsbrun–Mazur–Rubin, Proposition 5.8](https://arxiv.org/pdf/1111.2321#page=14) and [Mazur–Rubin](https://arxiv.org/abs/0904.3709). [Costa and Lozano-Robledo, Theorem 1.2](https://arxiv.org/pdf/2610.31925#page=2) construct independent positive-rank twists over the rationals with prescribed root numbers. Here we prescribe an odd product and a label, with no bound on length. The equivalence depends on [the quartic paper](squareclasses.pdf), while necessity and the obstruction examples can be read independently of its sieve. No priority claim is made.

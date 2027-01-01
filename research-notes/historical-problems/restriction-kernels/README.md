@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Galois towers with the original field fixed
+
+[Tate–Shafarevich restriction kernels in Galois two-extensions over a fixed field](ramified.pdf) · [TeX](ramified.tex) · [checks](check_ramified.py)
+
+For an elliptic curve over any number field with a rational point of order two, the possible kernels over Galois two-extensions are exactly the finite two-primary subgroups stable under the endomorphisms defined over that field. The same extension has precisely the projected kernel after passage modulo divisible elements. No higher torsion, rank or finiteness hypothesis is made. The extensions can be chosen disjoint from a given finite field extension and completely split at any prescribed finite list of places.
+
+Theorem 2 refines any increasing prescription into single-generator steps. At **every intermediate field Galois over the ground field**, the kernel is exactly the one at the last marked field contained in it. Section 6 also proves this for old classes from each earlier mark. The construction chooses the group and uses ramification. It does not prescribe arbitrary diagrams for a given group, and a smaller nonnormal field can split the class. The proof uses a simultaneous descent and a sieve for quartic values over number fields. The finite checks test only selected ingredients.
+
 ## Which quadratic fields can be combined?
 
 [Odd products of quadratic splitting fields and a Cassels–Tate obstruction](fibres.pdf) · [TeX](fibres.tex) · [checks](check_fibres.py)
@@ -251,6 +259,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_ramified.py > actual_ramified.txt && diff -u checks_ramified.txt actual_ramified.txt
 python3 -I check_fibres.py > actual_fibres.txt && diff -u checks_fibres.txt actual_fibres.txt
 python3 -I check_squareclasses.py > actual_squareclasses.txt && diff -u checks_squareclasses.txt actual_squareclasses.txt
 python3 -I check_products.py > actual_products.txt && diff -u checks_products.txt actual_products.txt
@@ -315,6 +324,7 @@ tectonic families.tex
 tectonic products.tex
 tectonic squareclasses.tex
 tectonic fibres.tex
+tectonic ramified.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
