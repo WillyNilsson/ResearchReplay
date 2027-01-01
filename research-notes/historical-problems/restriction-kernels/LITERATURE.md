@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Finite splitting tests over one number field
+
+[Clark, Proposition 19 and Corollary 20](https://www.numdam.org/item/JTNB_2006__18_1_29_0.pdf#page=23) compare domination of genus-one curves with multiplication of Weil–Châtelet classes for a common non-CM Jacobian. The finite-field-extension test here allows different Jacobians, simultaneous sources and a fixed degree. It does not answer the question of elementary equivalence of the function fields. The argument uses [Milne, Abelian Varieties, I.3.2](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=18) for extension of rational maps, and ordinary Hilbert irreducibility for the version with finite covers. The sources must be everywhere locally soluble in this proof. No priority determination is intended.
+
 ## Integral lattices and ranks of twists
 
 [Vavasour and Wuthrich](https://arxiv.org/abs/2306.13365) study integral Mordell–Weil modules, and [Paterson](https://arxiv.org/abs/2401.08828) studies two-Selmer dimensions in multiquadratic extensions. The construction here uses the companion papers on fixed-field Galois two-extensions and their intermediate fields. The elementary binary support lemma is a Reed–Muller weight gap, covered by the stronger [Kasami–Tokura classification](https://cir.nii.ac.jp/crid/1870302167870395904). The five-sign example is an abstract support calculation. A rank-zero twist with two-Selmer dimension one in these examples would require an infinite two-primary Tate–Shafarevich group, and no such example is claimed.

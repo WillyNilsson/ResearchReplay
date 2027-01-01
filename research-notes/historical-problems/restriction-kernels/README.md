@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Several elliptic curves and a finite splitting test
+
+[Finite splitting fields of genus-one curves and simultaneous Tate–Shafarevich kernels](families.pdf) · [TeX](families.tex) · [checks](check_families.py)
+
+Fix any number field. On a finite list of elliptic curves, a tuple of finite subgroups occurs as the simultaneous restriction kernels precisely when all homomorphisms over the ground field carry each subgroup into the corresponding one. One field works across the list. The projected statement holds as well.
+
+Suppose the source curves have genus one and points everywhere locally. Every finite extension giving points to all of them gives a point to another genus-one curve exactly when there is a morphism to it from their product. Testing one specified degree suffices. The last theorem gives closed points with prescribed local approximation, control of the kernels and connected fibres on any finite list of finite étale covers of a dense open. The field need not be Galois.
+
 ## What individual twist ranks decide
 
 [Maximal restriction kernels and the integral lattice of the compact Selmer group](lattices.pdf) · [TeX](lattices.tex) · [checks](check_lattices.py)
@@ -221,6 +229,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_families.py > actual_families.txt && diff -u checks_families.txt actual_families.txt
 python3 -I check_lattices.py > actual_lattices.txt && diff -u checks_lattices.txt actual_lattices.txt
 python3 -I check_leaves.py > actual_leaves.txt && diff -u checks_leaves.txt actual_leaves.txt
 python3 -I check_orbit_rank.py > actual_orbit_rank.txt && diff -u checks_orbit_rank.txt actual_orbit_rank.txt
@@ -277,6 +286,7 @@ tectonic mixed.tex
 tectonic orbit_rank.tex
 tectonic leaves.tex
 tectonic lattices.tex
+tectonic families.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
