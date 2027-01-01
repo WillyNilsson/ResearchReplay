@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Integral lattices and ranks of twists
+
+[Vavasour and Wuthrich](https://arxiv.org/abs/2306.13365) study integral Mordell–Weil modules, and [Paterson](https://arxiv.org/abs/2401.08828) studies two-Selmer dimensions in multiquadratic extensions. The construction here uses the companion papers on fixed-field Galois two-extensions and their intermediate fields. The elementary binary support lemma is a Reed–Muller weight gap, covered by the stronger [Kasami–Tokura classification](https://cir.nii.ac.jp/crid/1870302167870395904). The five-sign example is an abstract support calculation. A rank-zero twist with two-Selmer dimension one in these examples would require an infinite two-primary Tate–Shafarevich group, and no such example is claimed.
+
 ## The fixed-field tower
 
 [Radicevic](https://arxiv.org/abs/2212.00838) treats small discriminants of fields splitting an individual genus-one curve. [Vavasour and Wuthrich](https://arxiv.org/abs/2306.13365) study capitulation and the integral module in a given extension. This construction prescribes the entire simultaneous kernel at a fixed bottom field. It treats primary orders recursively instead of assuming local detection on higher torsion. [Faltings's isogeny theorem](https://doi.org/10.1007/BF01388432) gives a finite precision constant. The rational uniform estimates use the cyclic isogeny degree list in [Chiloyan and Lozano-Robledo, Theorem 4.6](https://arxiv.org/pdf/2001.05616#page=8). Sharpness of these constants is separate from the optimal extension degree. The full normal closure and unramified variants are different questions.

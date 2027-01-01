@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## What individual twist ranks decide
+
+[Maximal restriction kernels and the integral lattice of the compact Selmer group](lattices.pdf) · [TeX](lattices.tex) · [checks](check_lattices.py)
+
+For the multiquadratic construction using one-dimensional two-Selmer groups, this gives the full integral compact Selmer lattice with its marked classes. It computes the actual kernel and point norms in every subfield from the ranks of the individual quadratic twists. The formulas allow relations between the classes and loss of order upon projection to the reduced group. No assumption of finiteness of the Tate–Shafarevich group is used. The required twist ranks themselves are inputs, and the construction assumes full two-torsion image and odd two-Selmer dimension. The initial result on a saturated lattice under maximal-order loss applies much more widely.
+
 ## A fixed ground field with arbitrary torsion image
 
 [Prescribing Tate–Shafarevich restriction kernels over a fixed number field](leaves.pdf) · [TeX](leaves.tex) · [checks](check_leaves.py)
@@ -215,6 +221,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_lattices.py > actual_lattices.txt && diff -u checks_lattices.txt actual_lattices.txt
 python3 -I check_leaves.py > actual_leaves.txt && diff -u checks_leaves.txt actual_leaves.txt
 python3 -I check_orbit_rank.py > actual_orbit_rank.txt && diff -u checks_orbit_rank.txt actual_orbit_rank.txt
 python3 -I check_normal.py > actual_normal.txt && diff -u checks_normal.txt actual_normal.txt
@@ -269,6 +276,7 @@ tectonic normal.tex
 tectonic mixed.tex
 tectonic orbit_rank.tex
 tectonic leaves.tex
+tectonic lattices.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

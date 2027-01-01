@@ -1,0 +1,1004 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\dual}{^\vee}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Weil}{\operatorname{Res}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\av}{\mathbf E}
+\newcommand{\card}{\#}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Qp}{\Q_2}
+\newcommand{\Zp}{\Z_2}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\cut}{\mathcal R}
+\newcommand{\family}{\mathcal F}
+\newcommand{\mass}{\mathcal W}
+\newcommand{\sub}{\subseteq}
+\newcommand{\ox}{O_{\exp}(1)}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\GalM}{\mathcal D}
+\newcommand{\imr}{\operatorname{im}}
+\newcommand{\cyc}{\mathcal H}
+\newcommand{\charF}{\chi}
+\newcommand{\nr}{\mathfrak d}
+\newcommand{\tb}{\operatorname{Tbnd}}
+\newcommand{\Tam}{\operatorname{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\ordr}{\operatorname{ord}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Kb}{\overline{\mathcal K}}
+\newcommand{\sbar}{\overline{S}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\MW}{\mathcal E}
+\newcommand{\Ab}{\mathcal A}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\lin}[1]{\langle #1\rangle}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\title{\bfseries Maximal restriction kernels and the integral\\
+lattice of the compact Selmer group}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a locally trivial class of order $p^d$ die over an extension
+of degree $p^d$. In the absence of rational $p$-torsion
+in the normal closure, we show that the lattice of points contains
+a saturated copy of the augmentation kernel on the embeddings.
+For a Galois extension it is a direct summand. We obtain the same
+conclusion for the compact Selmer group and losses modulo divisible
+classes. A multiquadratic construction realizes a full integral
+decomposition, including marked point traces and cyclic losses.
+For every subfield we compute the actual restriction kernel and
+the norm on rational points from the ranks of individual quadratic
+twists, using a finite integral calculation on the characters.
+No finiteness hypothesis on the Tate--Shafarevich group is needed.
+\end{abstract}
+\tableofcontents
+
+\section{A constraint from the degree}\label{general}
+
+Let $A$ be an abelian variety over a number field $k$.
+For any finite extension $B/k$, write
+\[
+ S(B)=\Sha(A/B),\qquad \sbar(B)=S(B)/S(B)_{\divi},
+                    \qquad q_B:S(B)\longrightarrow\sbar(B).
+\]
+Here $S$ denotes the subgroup of the Weil--Ch\^atelet group
+of classes soluble at all completions. Write $\K(B/k)$ and
+$\Kb(B/k)$ for the restriction kernels on $S$ and $\sbar$.
+At a prime $p$ consider
+\[
+  \MW(B)=A(B)\otimes\Z_p,\qquad
+  \T(B)=\varprojlim_s\Sel_{p^s}(A/B),
+\]
+with transition maps induced by multiplication by $p$ on torsion.
+Rank of the second module means $\Z_p$-rank. By the Kummer
+sequence these modules are linked by
+\begin{equation}\label{seq}
+  0\longrightarrow\MW(B)\longrightarrow\T(B)
+                    \longrightarrow T_p S(B)\longrightarrow0 .
+\end{equation}
+The inverse limit is exact since the point terms have surjective
+transition maps. The last term is free of finite rank, since
+$S(B)[p]$ is finite and only the divisible part contributes.
+In particular $\MW(B)$ is saturated in $\T(B)$. For these facts see
+also \cite{Milne}. A submodule of a lattice is saturated if its
+quotient has no torsion.
+
+For a finite set $X$ write
+\[
+   I(X)=\ker\big(\Z_p[X]\xrightarrow{\epsilon}\Z_p\big),
+                           \qquad \epsilon([x])=1 .
+\]
+When a group acts on $X$, it acts on this augmentation kernel.
+Use $I(G)$ for the left regular action of a group on itself.
+
+
+\begin{thm}\label{necessary}
+Let $L/k$ have degree $n=p^e>1$, let $F/k$ be its normal closure,
+$G=\Gal(F/k)$ and $X=\Hom_k(L,F)$. Assume $A(F)[p]=0$.
+Use either of the two rows
+\[
+  \begin{array}{c|c}
+       \text{restriction kernel}&\text{lattice }\Lambda(B)\\ \hline
+       \K(L/k)&\MW(B)\\
+       \Kb(L/k)&\T(B)
+  \end{array}
+\]
+and suppose the indicated kernel contains $(\Z/n)^r$.
+There is a saturated $G$-submodule of $\Lambda(F)$ of the form
+\begin{equation}\label{incl}
+                \Lambda(k)\ \oplus\ I(X)^r ,
+\end{equation}
+with the natural inclusion on the first factor. If $p\nmid [F:L]$,
+in particular if $L/k$ is Galois, the $I(X)^r$ term is a direct summand as a
+$\Z_p[G]$-module with a complement containing $\Lambda(k)$.
+Consequently
+\[
+        \rk_{\Z_p}\Lambda(F)-\rk_{\Z_p}\Lambda(k)
+                      \ \ge\ r(n-1).
+\]
+For every $B=F^J$ the corresponding lower bound is
+$r(\#(J\backslash X)-1)$.
+\end{thm}
+
+In particular the bound for $B=L$ in the nonnormal case counts
+orbits of a point stabilizer. The stronger bound $r(n-1)$
+belongs to the normal closure. The theorem concerns a subgroup
+of maximal \emph{exponent} relative to the degree. It does not
+assert that the entire kernel has order $n^r$.
+
+\subsection{Two descent facts}
+
+All the lattices are free under the torsion hypothesis. For
+$B\subseteq F$ the projection of $\T(B)$ at level $m=p^a$
+induces an injection
+\begin{equation}\label{level}
+      \T(B)/m\hookrightarrow\Sel_m(A/B)
+\end{equation}
+whose image consists of the classes with divisible
+Weil--Ch\^atelet image. Indeed in \eqref{seq} the map on the
+last term modulo $m$ identifies it with $S(B)_{\divi}[m]$,
+and on the first it gives $A(B)/m$. Compare the two exact
+sequences by Kummer theory. In particular reduction of
+$\MW(B)$ gives precisely the point labels.
+
+For either lattice one has
+\begin{equation}\label{inv}
+                  \Lambda(B)=\Lambda(F)^{\Gal(F/B)} .
+\end{equation}
+This holds for points by flatness of $\Z_p$ and for the compact
+Selmer group as follows. Invariant cohomology classes at all
+levels descend uniquely by inflation--restriction and
+$A(F)[p]=0$. They descend compatibly. At each place the local
+Weil--Ch\^atelet images of the descended classes are killed
+by the local degree by transfer, since they vanish upstairs.
+Their compatibility under multiplication by $p$ forces all of
+them to vanish. This proves \eqref{inv} without assuming that
+local restriction at a single finite level is injective.
+
+
+\begin{proof}[Proof of Theorem~\ref{necessary}]
+Let $x_j$ generate the displayed subgroup as a direct sum of
+cyclic groups of order $n$. Choose $s_j\in\Sel_n(A/k)$ lifting
+them, in the second row lifting first to $S(k)[n]$ by divisibility.
+By the respective loss assumption choose $m_j\in\Lambda(L)$
+reducing to $\res s_j$ at level $n$. View all these in $\Lambda(F)$.
+For $x\in X$ put $m_{j,x}=g m_j$ if $g$ induces $x$. These
+vectors have the same reduction modulo $n$ since $s_j$ comes
+from $k$. We have an integral $G$-map
+\[
+  f_j:I(X)\longrightarrow\Lambda(F),\qquad
+                  \sum b_x[x]\longmapsto
+                       \frac{1}{n}\sum b_xm_{j,x}.
+\]
+Let $x_0$ be the given embedding and $N_X=\sum_x[x]$. The vector
+\[
+   z_j=f_j(N_X-n[x_0])=\frac1n\sum_x m_{j,x}-m_j
+\]
+is the difference of an invariant vector and $m_j$. Indeed the
+average is integral by the congruence and belongs to $\Lambda(k)$
+by \eqref{inv}.
+
+Modulo $p$ the $m_j$ are independent even modulo the reductions
+of $\Lambda(k)$. Otherwise by \eqref{level} and injectivity of
+restriction on $H^1(k,A[p])$ a nontrivial combination of the
+reductions of $s_j$ would be represented by $\Lambda(k)$.
+Its image in the relevant group is the same combination of
+$(n/p)x_j$, impossible. The $z_j$ have the same independence.
+
+A Sylow $p$-subgroup of $G$ acts transitively on $X$. To see
+this take one containing a Sylow subgroup of a point stabilizer
+and compare orders. In characteristic $p$, its invariants in
+$I(X)/p$ are exactly the line of $N_X$. Any nonzero kernel of
+the map from \eqref{incl} given by inclusion and the $f_j$
+modulo $p$ would contain a nonzero invariant. This contradicts
+the independence just proved and saturation of $\Lambda(k)$.
+Thus the integral map is injective with saturated image.
+
+Suppose $p\nmid[F:L]$ and put $H=\Gal(F/L)$. Choose $\Z_p$-linear forms $\ell_i$ on $\Lambda(F)$
+vanishing on $\Lambda(k)$ and with $\ell_i(z_j)=\delta_{ij}$.
+They exist by the independence modulo $p$. Average over $H$ to make them $H$-invariant,
+which preserves these values since $H$ fixes the $z_j$.
+Define the $G$-maps
+\[
+ \Phi_i(v)=\sum_{gH\in G/H}\ell_i(g^{-1}v)[gH].
+\]
+The augmentation vanishes since multiplying it by $|H|$ gives the form applied to an invariant vector.
+On the invariant lines of $I(X)^r/p$ the composite
+$\Phi f$ is the identity since the reductions of $z_j$ are invariant
+and the displayed coefficients are $\delta_{ij}$ there.
+Thus its kernel modulo $p$ is zero by the same invariant test.
+It is an automorphism over $\Z_p$, so $(\Phi f)^{-1}\Phi$ is
+a retraction killing the old lattice. The rank bounds follow
+from \eqref{inv} since the orbit sums in $\Z_p[X]^J$ have one
+augmentation constraint.
+\end{proof}
+
+
+\begin{rem}
+For arbitrary $H$ the displayed copies of $I(X)$ split off
+equivariantly with a complement containing the old lattice
+if and only if the $z_j$ are independent modulo $p$ in
+the torsion-free quotient of the $H$-coinvariants of
+$\Lambda(F)/\Lambda(k)$. Sufficiency follows by choosing
+the forms there, without averaging. For necessity take
+the coefficient at $[H]$ of each component of the retraction.
+These forms factor through that quotient, and their pairing
+matrix on the $z_j$ is $(1-n)$ times the identity.
+\end{rem}
+
+
+
+
+\subsection{Context}
+
+Integral structures contain information lost on taking ranks
+alone. Vavasour and Wuthrich \cite{VW} investigate the integral
+Galois modules of points at odd primes using arithmetic data.
+Paterson \cite{Pat} studies average dimensions of two-Selmer
+groups for a given multiquadratic field. Bartel and Morgan \cite{BM} study
+Selmer distributions in sparse families of quadratic twists.
+For a general additive rank bound without a maximal-order
+hypothesis and the classification at minimum rank, see
+\cite{Rank}. We use the augmentation
+kernel as a necessary part of a lattice attached to a prescribed
+loss, and next construct extensions where the entire compact
+lattice and the positions of specified classes are determined.
+No novelty is asserted for the underlying augmentation sequence
+or the general use of integral representations in descent.
+
+\section{Realizing a marked decomposition at two}\label{construct}
+
+We now take $p=2$ and an elliptic curve $E/k$ with
+\begin{equation}\label{S3}
+         \Gal(k(E[2])/k)=\mathfrak S_3,\qquad
+                   \dim_{\F_2}\Sel_2(E/k)\ \text{odd}.
+\end{equation}
+
+Take a nonempty finite family of positive integers $e_i$,
+write $n_i=2^{e_i}$, $V_i=\F_2^{e_i}$, $V=\prod_i V_i$ and
+$M=\max_i n_i$. Take
+\[
+  s_i\in\Sel_{n_i}(E/k),\qquad x_i=[s_i]\in S(k),\qquad
+                   a_i=(n_i/2)s_i\in\Sel_2(E/k),
+\]
+using square brackets for the image in $S$ and multiplication
+on coefficients for the last map. Require that the $a_i$ be
+independent as Selmer classes. The $x_i$ may be zero, may satisfy
+relations and may have smaller orders after projection by $q_k$.
+The case with no coordinates just gives $T=k$.
+
+\subsection{The lattice with its congruences}
+
+For an elementary abelian two-group $D$ write $N_D=\sum_{g\in D}[g]$,
+let $1$ denote its identity and set
+\[
+   z_D=[1]-N_D/|D|,\qquad
+   J(D)=\{v\in\Q_2[D]:\epsilon(v)=0,\ 
+                  v_g-v_{g'}\in\Z_2\ \text{for all } g,g'\}.
+\]
+This is the image of the regular integral lattice under subtraction
+of the mean. Every element $v$ is uniquely specified by its vector
+in $\Q_2[D]$, and
+\begin{equation}\label{weights}
+ J(D)= I(D)+\Z_2 z_D,\qquad
+ c_D:J(D)/I(D)\xrightarrow{\sim}\Z_2/|D|\Z_2,\qquad z_D\mapsto1 .
+\end{equation}
+Indeed, for $w\in\Z_2[D]$ the coefficient $c_D$ of
+$w-\epsilon(w)N_D/|D|$ is $\epsilon(w)$ modulo $|D|$.
+For the trivial group $J=I=0$.
+
+Use $\Z_2(\rho)$ for the lattice of rank one on which
+$g$ acts by $(-1)^{\rho(g)}$. A nonzero binary character of
+$V$ is pure if it factors through one $V_i$, and mixed otherwise.
+Let $s_i^{(M)}$ denote $s_i$ included at level $M$ by the
+map on coefficients $E[n_i]\hookrightarrow E[M]$.
+This inclusion has \emph{no} multiplier on $S$, and on
+compact representatives it multiplies by $M/n_i$.
+
+Define $\mathcal L$ by taking the following submodule of a
+rational direct sum (coordinate modules are inflated to $V$):
+\begin{equation}\label{model}
+ \begin{split}
+  u&\in M^{-1}\T(k),\qquad v_i\in J(V_i),\qquad
+                      w_\rho\in\Z_2(\rho)\quad(\rho\text{ mixed}),\\
+  &\hspace{12mm}(Mu\bmod M)+\sum_i c_{V_i}(v_i)s_i^{(M)}=0
+                                    \quad\text{in }\Sel_M(E/k).
+ \end{split}
+\end{equation}
+Here and below reduction of compact classes uses \eqref{level}.
+The congruence is a finite calculation with the original Selmer
+classes. It records exactly the divisibility relations lost by
+working over $\Q_2$ alone.
+
+
+\begin{thm}\label{decomp}
+There is a marked multiquadratic extension $T/k$ with group $V$,
+split at any prescribed finite set of places and disjoint from
+any given finite extension, such that every nontrivial sign
+$\rho$ of $V$ has $\dim\Sel_2(E^\rho/k)=1$, and
+\begin{equation}\label{decompformula}
+           \T(T)\ \simeq\ \mathcal L
+\end{equation}
+as $\Z_2[V]$-modules. The marking has these properties.
+\begin{enumerate}
+\item The old compact group maps by restriction to the $u$-coordinate.
+\item The restriction of $s_i$ is represented modulo $n_i$
+by $n_i z_{V_i}$ in the $i$-th augmentation kernel alone.
+\end{enumerate}
+For each prescribed epimorphism $G\twoheadrightarrow V$ from a finite
+supersolvable group, $T$ can be chosen together with a proper lift, preserving kernels and multiplying point
+norms by relative degrees as specified in
+Section~\ref{formula}. The lattice in \eqref{decompformula}
+is at the quotient field $T$.
+\end{thm}
+\subsection{Data from the field construction}
+
+We use the construction by Selmer lines throughout
+\cite[Section 6]{Mixed}, including the first bit of each factor.
+For clarity we record precisely what is used. It applies to the
+independent $a_i$, including point labels, under \eqref{S3}.
+All fields remain disjoint from $k(E[2])$. Write $T_i$ for
+the subfield corresponding to the single coordinate group $V_i$.
+Just before a new bit $\chi$ of the $i$-th factor is added, let
+$P$ be the field already built and $F$ its factor $i$ part.
+Use $W_\theta(B)=\Sel_2(E^\theta/B)$ in the common cohomology on
+$E[2]$. At this step there is a label $t$ on $F$ with corestriction
+$a_i$ to $k$, and $Z=\F_2[\Gal(F/k)]t$ is regular. We have
+\begin{align}
+  &\dim W_{\chi+\eta}(k)=1\qquad(\eta\in\Gal(P/k)^*),\label{lines}\\
+  & W_0(P)\cap W_\chi(P)=Z .\label{intersection}
+\end{align}
+The second assertion follows since $Z$ is on both curves
+and all common labels vanish at the ramified test primes.
+For $\eta$ nontrivial on $\Gal(P/F)$ the generators of the
+lines \eqref{lines} are independent modulo $Z$ on restriction
+to $P$, by the alternating matrix construction
+\cite[Section 3]{Mixed}. These are exactly the mixed
+characters introduced at this stage.
+
+
+At successive steps of factor $i$, numbered $j=1,\ldots,e_i$,
+the higher class at level $n_i/2^{j-1}$ minus a twist class
+$c_j$ at this same level restricts to the next class
+under inclusion from level $n_i/2^j$. The last difference
+restricts to zero. This is the subtraction in
+\cite[Section 6]{Normal} and \cite[Section 5]{Mixed}.
+Each $c_j$ has divisible image on $E^\chi/F$. It lifts by
+\eqref{level} to a member of its compact Selmer group.
+After restriction and untwisting this gives $v_j\in\T(T_i)$,
+negated by an element of $V_i$ fixing $F$ and changing the
+new square root. In particular its norm to $k$ is zero.
+Consequently
+\begin{equation}\label{mi}
+ m_i=\sum_{j=1}^{e_i}2^{j-1}v_j\in\T(T_i),\qquad
+           N_i m_i=0,\qquad m_i\bmod n_i=\res s_i .
+\end{equation}
+The coefficients appear because inclusion from level $n_i/2^{j-1}$
+into level $n_i$ on a compact Selmer representative multiplies
+it by $2^{j-1}$. These identities hold over $T_i$ itself,
+even if the fields for other factors have already been chosen.
+
+\begin{proof}[Proof of Theorem~\ref{decomp}]
+Each nonzero character occurs once in \eqref{lines}, at its
+last bit in the construction order. By \eqref{seq}, absence
+of rational two-torsion and alternation on the finite reduced
+two-primary group, the compact Selmer rank of each such twist
+is one. Indeed its two-Selmer line has divisible image and
+is the reduction of its compact group. The sign isogeny,
+or the decomposition into rational characters using \eqref{inv}
+for each twist, gives
+\[
+                   \rk_{\Z_2}\T(T)=\rk_{\Z_2}\T(k)+|V|-1 .
+\]
+This equals the rank of $\mathcal L$.
+
+
+Use the following smaller lattice, which imposes integrality
+separately before the congruence in \eqref{model}:
+\[
+ B=\T(k)\oplus\bigoplus_i I(V_i)\oplus
+                         \bigoplus_{\rho\ {\rm mixed}}\Z_2(\rho).
+\]
+Map $B$ to $\T(T)$ by restriction on the first term, by
+\[
+  f_i:\ \sum b_g[g]\longmapsto
+                      \frac1{n_i}\sum_{g\in V_i} b_g\,g m_i
+\]
+on the augmentation kernels, and by a generator of the
+compact group of the twist, restricted and untwisted,
+on each mixed line. In this expression and below we use
+natural restriction to $T$. The maps $f_i$ are integral by
+\eqref{mi} and send $n_i z_{V_i}$ to $m_i$ by trace zero.
+The resulting map $f$ extends rationally to $\mathcal L$,
+and takes integral values there. Indeed $Mf(u,v,w)$ reduces
+at level $M$ to the restriction of the left hand side of the
+congruence in \eqref{model}, which is zero. Use \eqref{level}.
+
+We record two independence facts. The $s_i^{(M)}$ generate
+a direct sum of groups of orders $n_i$. Their order-two
+reductions are independent by hypothesis and inclusion on
+cohomology is injective by absence of rational two-torsion.
+Thus a vector in $\mathcal L$ with $u=0$ belongs to $B$.
+Moreover the reductions of the mixed generators are independent
+in $\Sel_2(E/T)$ modulo $\res\Sel_2(E/k)$. In construction order
+all previously introduced labels, including the old ones, lie
+in $W_0(P)$. The new mixed labels lie in $W_\chi(P)$ and are
+independent modulo $Z$, so use \eqref{intersection} and
+injectivity on further restriction. For this comparison
+the twist identifications all coincide on two-torsion.
+
+
+It remains to show that $f$ on $\mathcal L$ is an isomorphism.
+Any nonzero kernel modulo two would contain a nonzero invariant.
+Take an invariant vector in the kernel, represented by
+$l=(u,v,w)$. For every $g\in V$ we have $(g-1)l\in2\mathcal L$.
+After dividing by two the old component is zero, so the result
+is in $B$. Each $v_i$ therefore has all coefficient differences
+in $2\Z_2$, i.e.\ $v_i/2\in J(V_i)$. Reducing the congruence
+in \eqref{model} to level two gives $Mu\in 2\T(k)$.
+
+Now $M f(l)/2$ is zero modulo $M$. Its reduction is the sum
+of the restriction of
+\begin{equation}\label{oldrel}
+        (Mu/2\bmod M)+\sum_i c_{V_i}(v_i/2)s_i^{(M)}
+                                  \quad\text{in }\Sel_M(E/k)
+\end{equation}
+and the mixed labels with coefficients $w_\rho\bmod 2$ included
+from level two. Thus \eqref{oldrel} is killed by two, using
+injectivity of restriction on cohomology. It comes from
+$\Sel_2(E/k)$. In detail, by the coefficient sequence it comes
+from $H^1(k,E[2])$ since reduction to level $M/2$ followed by
+inclusion is multiplication by two, and that inclusion is
+injective. Its lift has the same locally trivial image in $S$.
+For $M=2$ the conclusion is immediate. Independence of the
+mixed labels and injectivity of inclusion over $T$ now give
+$w_\rho\in2\Z_2$ for all $\rho$ and \eqref{oldrel} zero.
+Hence $l/2\in\mathcal L$. This proves injectivity modulo two
+and therefore the isomorphism by equality of ranks. For a prescribed lift use the choices of \cite[Section 6]{Mixed}
+for a Sylow two-subgroup of $G$, which maps onto $V$ by index.
+Then apply \cite[Theorem 1]{Lift} to $G$. A finite list can be
+handled simultaneously by taking the fibre product over $V$,
+since a subgroup of a finite product of supersolvable groups
+is supersolvable.
+\end{proof}
+
+\subsection{Two basic types of summands}
+
+Partition the coordinates into $A_0,B_0$. Suppose $q_k x_i$
+for $i\in A_0$ have exact orders $n_i$ and generate their direct
+sum. For $i\in B_0$ take $s_i=\delta_{n_i}P_i$ for old points
+independent modulo two. Then
+\begin{equation}\label{basic}
+ \T(T)\simeq U_0 \oplus\bigoplus_{i\in A_0} I(V_i)
+   \oplus\bigoplus_{i\in B_0}\Z_2[V_i]
+   \oplus\bigoplus_{\rho\ {\rm mixed}}\Z_2(\rho),
+\end{equation}
+where $\T(k)=U_0\oplus\bigoplus_{i\in B_0}\Z_2P_i$ and $P_i$
+corresponds to $N_{V_i}$. Indeed projecting \eqref{model} to
+the reduced group forces all the coefficients $c_{V_i}$ on
+$A_0$ to vanish. For $i\in B_0$ the additional generator
+$P_i/n_i-z_{V_i}$, together with its translates, gives the
+regular lattice. Its translates generate all coordinate
+differences by subtraction, and its trace is $P_i$.
+Such a complement $U_0$ exists by \eqref{seq}. The case of
+one $A_0$ coordinate and no other factors attains the lower
+bound in Theorem~\ref{necessary} for the compact group.
+
+
+\section{An exact test using ranks}\label{formula}
+
+For any $H\le V$ put $Y=T^H$, $d=[Y:k]$ and
+\[
+  D_i= V_i/\pr_i H,\qquad h_i=|D_i|=[Y\cap T_i:k].
+\]
+Call a nontrivial sign $\rho$ of $V$ active if $\rk E^\rho(k)=1$.
+Otherwise its rank is zero by \eqref{lines}. No assumption is
+made about these ranks. For a character of $D_i$ use the same
+word by inflation. For $w\in\Z_2[D_i]$ put
+$\widehat w(\rho)=\sum_{g}(-1)^{\rho(g)}w_g$.
+Define the integer $b_i=b_i(Y)$ by
+\begin{equation}\label{index}
+ 2^{b_i}\Z_2=
+ \left\{\epsilon(w): w\in\Z_2[D_i],\
+     \widehat w(\rho)=0\ \text{for all inactive nontrivial }
+                         \rho\in D_i^*\right\}.
+\end{equation}
+This ideal contains $h_i$ by taking $w=N_{D_i}$, so
+$0\le b_i\le\log_2 h_i$. The trivial character is always
+allowed in this calculation.
+
+\begin{thm}\label{ranks}
+For the fields of Theorem~\ref{decomp} the following hold
+simultaneously for all $Y$:
+\begin{align}
+  \K(Y/k)&=\sum_i 2^{b_i}\frac{n_i}{h_i}\lin{x_i},
+                                          \label{actual}\\
+  \Kb(Y/k)&=\sum_i \frac{n_i}{h_i}\lin{q_k x_i}.
+                                          \label{reduced}
+\end{align}
+For the norm on points put
+\[
+   \mathcal D_Y=\sum_i 2^{b_i}\frac{n_i}{h_i}
+                         \lin{s_i^{(M)}}\ \subseteq\Sel_M(E/k).
+\]
+Using $\delta_M$ for the Kummer map on $\MW(k)$, with kernel
+$M\MW(k)$, we have
+\begin{equation}\label{norm}
+        \Nm_{Y/k}\MW(Y)=\frac{d}{M}\,\delta_M^{-1}(\mathcal D_Y)
+                                  \ \subseteq\MW(k).
+\end{equation}
+The right hand side is integral since $d$ kills $\mathcal D_Y$.
+For rational points this equality determines the exact norm
+subgroup by taking the inverse image in $E(k)$. In the situation
+of \eqref{basic} this reads
+\[
+   \Nm_{Y/k} E(Y)=d E(k)+
+                \sum_{i\in B_0} 2^{b_i}(d/h_i)\Z P_i .
+\]
+In particular no mixed rank enters any of these formulas.
+
+For the proper lift $U/k$ with group $G$ and quotient
+$\pi:G\to V$, take $H'\le G$ and $H=\pi(H')$. The kernels
+from $k$ at $U^{H'}$ are the same as those at $Y$, and
+the norm group is multiplied by $[U^{H'}:Y]$.
+\end{thm}
+
+\subsection{Taking invariants}
+
+By \eqref{seq} and \eqref{inv}, $\MW(T)$ is the intersection
+of $\mathcal L$ with the rational space consisting of the
+old $\MW(k)\otimes\Q_2$ and the active nontrivial signs.
+Here rational tensor products of lattices are over $\Z_2$.
+Indeed each nontrivial eigenspace of the compact group has
+dimension one, with point dimension equal to the rank of the
+corresponding twist. This observation avoids a separate
+integral decomposition theorem for the points.
+
+To take $H$-invariants, identify vectors on $D_i$ with vectors
+on $V_i$ by repeating coefficients on each coset of $\pr_i H$.
+Under this identification $J(V_i)^{\pr_i H}=J(D_i)$ and likewise
+for $I$. If $\widetilde v$ is the repeated vector, then
+\begin{equation}\label{repeat}
+        c_{V_i}(\widetilde v)=(n_i/h_i)c_{D_i}(v)
+                                                 \bmod n_i
+\end{equation}
+by the augmentation description of \eqref{weights}. The
+mixed signs contribute only those trivial on $H$. A vector
+in $J(D_i)$ lies in the sum of the active sign spaces exactly
+when its nontrivial inactive coefficients vanish in the Fourier
+transform. Its possible $c_{D_i}$ then form
+$2^{b_i}\Z_2/h_i\Z_2$, by subtracting the mean in
+\eqref{index}. With no rank restriction all values occur.
+
+
+\begin{proof}[Proof of Theorem~\ref{ranks}]
+For \eqref{norm} the trace of an invariant vector is $d u$,
+since every nontrivial sign appearing in the invariant vector
+gives zero under the trace from $Y$. For a point, $Mu$ belongs
+to $\MW(k)$ by saturation. Its Kummer image must lie in
+$\mathcal D_Y$ by \eqref{model} and \eqref{repeat}. Conversely
+for any such $Mu$ choose the required active vectors independently
+on each $D_i$ to give the negative of that image. Set the mixed
+part to zero. This yields a point in the completed lattice.
+The cokernel of the trace on rational points is killed by
+$d$, so completion detects it. The special formula follows by
+projecting to the reduced group as for \eqref{basic}.
+
+Here is a direct proof of both kernel formulas from the lattice.
+It also explains why no extra combinations occur. Take
+$N=\max(M,d)$. Restriction kernels are killed by $d$.
+Use $\Lambda=\MW$ in \eqref{actual} and $\Lambda=\T$ in
+\eqref{reduced}. Represent a class in the kernel by
+$s\in\Sel_N(E/k)$, lifting through $q_k$ in the second case
+as in Theorem~\ref{necessary}. There exists $l=(u,v,w)\in
+\Lambda(Y)$ with $l\bmod N=\res s$. For $g\in V$ we have
+$(g-1)l\in N\mathcal L$ by \eqref{level}. The old component
+of $(g-1)l/N$ is zero, so it belongs to $B$ as in the
+proof of Theorem~\ref{decomp}. Consequently
+\[
+           v_i/N\in J(D_i),\qquad
+           w_\rho\in (N/2)\Z_2 .
+\]
+In this formula $v_i$ is written on $D_i$. Each repeated
+$v_i$ now lies in $I(V_i)$, so \eqref{model} implies
+$u\in\T(k)$, hence $u\in\Lambda(k)$.
+
+
+Subtract from $s$ the level-$N$ reduction of $u$ and the sum
+\begin{equation}\label{oldsum}
+          \sum_i (n_i/h_i)c_{D_i}(v_i/N) s_i^{(N)} ,
+\end{equation}
+where the superscript again means inclusion. Indeed the
+reduction of $N z_{V_i}$ is exactly the restricted $s_i^{(N)}$,
+by the marking, and the remaining $N I(V_i)$ terms vanish
+at this level. By \eqref{repeat} the restriction of the
+difference is just the sum of the mixed terms, coming from
+level two. The argument of \eqref{oldrel}, now with $N$ in
+place of $M$, shows that this difference is zero. In either
+row the reduction of $u$ has zero image in the relevant
+group. Taking images in \eqref{oldsum} proves the required
+upper bounds. Conversely for any allowed coefficient take
+$v_i/N$ in $J(D_i)$ with that coefficient, supported on the
+active signs for the point row. The vectors $v_i$ so obtained
+give a representative with $u=w=0$ in $\Lambda(Y)$ for the
+restriction of \eqref{oldsum}. This proves both equalities.
+
+The lift assertion follows from the injection on both groups
+over $Y$ and the relative trace formula of
+\cite[Theorem 1]{Lift}, using transitivity of trace.
+\end{proof}
+
+
+\subsection{How many powers of two survive?}
+
+Write $D=D_i$, $h_i=2^a$, $b=b_i$. A cyclic coordinate of
+full order, independent of the others in the actual group,
+contributes exactly $2^{a-b}$ to the size of the actual
+kernel. Its reduced contribution has size $2^a$ if the same
+independence and order hold after projection. The following
+tests use just the shape of the active set.
+\begin{itemize}
+\item $b=0$ if and only if all nontrivial signs are active.
+Indeed a single zero Fourier coefficient forces even augmentation.
+\item If a subspace of the dual of dimension $s$ has every
+nontrivial member active, then $a-b\ge s$. Use the indicator
+of its annihilator for $w$. Thus $a-b=0$ exactly when there
+are no active signs.
+\item If all nontrivial members of a subspace of dimension $t$
+are inactive, then $b\ge t$. The sums of $w$ on the $2^t$
+cosets of its annihilator are equal, by Fourier inversion.
+\end{itemize}
+In particular the full actual loss of an independent coordinate
+at its own field is equivalent to positive rank for
+\emph{each} nontrivial sign of that coordinate. The mixed signs
+are immaterial. A failure for the fields constructed here
+would give a twist with two-Selmer dimension one and rank zero,
+hence an infinite two-primary Tate--Shafarevich group by
+\eqref{seq}. We do not assert that any such twist exists.
+
+
+
+\subsection{A norm consequence}
+
+Take one point $P\in E(k)\setminus2E(k)$, one coordinate of
+any positive dimension $e$ and $s_1=\delta_{2^e}P$.
+There are infinitely many pairwise disjoint choices of $T/k$
+as above, chosen successively. On every subfield $Y$ the
+point $P$ is everywhere locally a norm and
+\[
+  \min\{j>0:jP\in\Nm_{Y/k}E(Y)\}=2^{b_1(Y)} .
+\]
+In fact the regular module in \eqref{basic} has $P$ as trace
+of a compact Selmer element over $T$. By transitivity the
+same holds over $Y$. Localize such an element at level $d$
+and use compatibility of Kummer and trace. This expresses $P$
+as a local trace modulo $d$ at every place, and the sum of
+local traces contains $d$ times the whole local point group.
+The minimum follows from \eqref{norm} since $P$ is primitive
+at two. Equivalently a failure of the local-to-global norm
+principle for this particular point in this construction is
+exactly the presence of a rank-zero nontrivial sign of $Y$.
+More generally, prescribing several point directions in
+\eqref{basic} gives the same test separately on their own
+coordinate fields.
+
+\section{Checks and scope}
+
+
+\section{The character index and the number of active signs}
+\label{indexapp:section}
+
+Use additive notation in this section and denote the basis element
+of the identity by $[0]$. Let $D$ be an elementary abelian two-group of dimension $a$ and
+$D^*=\operatorname{Hom}(D,\F_2)$. For a subset
+$A\subseteq D^*\setminus\{0\}$ write $A^c$ for its complement
+among the nontrivial signs, and write $\chi_\rho(g)=(-1)^{\rho(g)}$.
+Define
+\[
+  L_A=\left\{w\in\Z_2[D]:
+                 \sum_g w_g\chi_\rho(g)=0\quad(\rho\in A^c)\right\},
+  \qquad
+  \epsilon(L_A)=2^{b(A)}\Z_2,\qquad
+  \lambda(A)=a-b(A),
+\]
+where $\epsilon$ denotes augmentation. Thus $b$ is the character
+index used for a coordinate of the point lattice, and $\lambda$
+counts the powers of two surviving for an independent coordinate
+of full order.
+
+\begin{prop}\label{indexapp:dual}
+One has $b(A)+b(A^c)=a$. In particular $\lambda(A)=b(A^c)$.
+If $A$ is nonempty, $\lambda(A)=1$ precisely when $A$ is
+contained in an affine hyperplane avoiding zero. For
+$D=D_1\times D_2$ and
+$\{0\}\cup A=(\{0\}\cup A_1)\times(\{0\}\cup A_2)$ one has
+\[
+     b(A)=b(A_1)+b(A_2),\qquad
+     \lambda(A)=\lambda(A_1)+\lambda(A_2).
+\]
+\end{prop}
+\begin{proof}
+The ordinary coefficient pairing of $w\in L_A$ and
+$w'\in L_{A^c}$ equals $\epsilon(w)\epsilon(w')/2^a$ by
+orthogonality of characters. This gives $b(A)+b(A^c)\ge a$.
+Conversely $L_A$ is saturated, being cut out by linear equations.
+Extend the integral functional $\epsilon/2^{b(A)}$ on it to
+$\Z_2[D]$, and represent the extended functional by
+a coefficient vector $w'$. Testing on the signs in $A$ shows
+$w'\in L_{A^c}$. Testing on the constant vector gives
+$\epsilon(w')=2^{a-b(A)}$, proving equality.
+
+For nonempty $A$, a vector $w'\in L_{A^c}$ of augmentation
+two satisfies $\sum_{\rho(g)=1}w'_g=1$ for every $\rho\in A$.
+Thus $g_0=\sum_g(w'_g\bmod2)g$ satisfies $\rho(g_0)=1$ for
+all $\rho\in A$. Conversely $[0]+[g_0]$ works for such a
+$g_0$, and the nonempty set $A$ forces even augmentation on
+$L_{A^c}$. The final assertion follows since
+$L_A=L_{A_1}\otimes_{\Z_2}L_{A_2}$. Indeed the tensor
+product is saturated by choosing integral complements to its
+two factors, and the rational spaces agree by the character
+description.
+\end{proof}
+
+The next elementary lemma is the first weight gap for binary
+Reed--Muller codes in dual form. See Kasami and Tokura
+\cite{KT} for the more general low-weight classification.
+\begin{lem}\label{indexapp:gap}
+Let $S\subseteq\F_2^a$ be nonempty and suppose that
+$\sum_{x\in S}P(x)=0$ in $\F_2$ for every polynomial
+of degree less than $s$, with $s\ge0$. Then $|S|\ge2^s$.
+If $|S|<3\cdot2^{s-1}$, the set $S$ is an affine $s$-flat.
+\end{lem}
+\begin{proof}
+The claims for $s=0$ are immediate. For $s>0$ the cardinality
+is even. Choose an affine hyperplane splitting $S$ into two
+nonempty parts. Each part satisfies the analogous condition
+for $s-1$, by multiplying by the indicator of its half. The
+first bound follows by induction. Under the strict bound,
+one part has size less than $3\cdot2^{s-2}$, so by induction
+it is an affine $(s-1)$-flat $L$. The other part $B$ has
+size less than $2^s$. No affine form vanishing on $L$ can
+split $B$. Otherwise that form and its sum with the indicator
+of the half containing $B$ cut out two nonempty subsets of $B$,
+each satisfying the condition for $s-1$ and hence having
+size at least $2^{s-1}$. Thus $B$ is contained in a coset of
+the direction space of $L$, and the first bound makes it that
+entire coset. The union is an affine $s$-flat.
+\end{proof}
+
+\begin{thm}\label{indexapp:count}
+Write $\lambda=\lambda(A)$. Then
+\[
+                         2^\lambda\le 1+|A|.
+\]
+If $1+|A|<3\cdot2^{\lambda-1}$, the set $\{0\}\cup A$
+contains a subspace of dimension $\lambda$. In particular
+equality in the first bound holds exactly when $\{0\}\cup A$
+is a subspace.
+\end{thm}
+\begin{proof}
+Choose $w\in L_A$ of augmentation $2^{b(A)}$, and write
+\[
+             w_g=2^{-s}\sum_{\rho\in D^*} c_\rho\chi_\rho(g)
+\]
+with $s\ge0$ minimal and $c_\rho\in\Z_2$. The constant
+coefficient gives $c_0=2^{s-\lambda}$ and $s\ge\lambda$.
+The support $S$ of the odd $c_\rho$ is nonempty and lies in
+$\{0\}\cup A$.
+
+Choose dual binary coordinates and expand
+$\chi_\rho(g)=\prod_{i:\rho_i=1}(1-2g_i)$ on the Boolean cube.
+The coefficients of the resulting multilinear polynomial for
+$w_g$ are integral, by taking successive finite differences
+of its integral values at zero. Thus
+\[
+               \sum_\rho c_\rho\prod_{i\in J}\rho_i
+                         \ \in\ 2^{s-|J|}\Z_2
+                                      \qquad(|J|<s).
+\]
+Modulo two this is exactly the hypothesis of
+Lemma~\ref{indexapp:gap} for $S$. We have
+$1+|A|\ge |S|\ge2^s\ge2^\lambda$. Under the strict bound on
+$1+|A|$ we have $s=\lambda$, so $0\in S$, and the lemma
+makes $S$ a linear subspace of dimension $\lambda$.
+Conversely if $\{0\}\cup A$ is a subspace of dimension $u$,
+the indicator of its annihilator belongs to $L_A$ and has
+augmentation $2^{a-u}$. This gives $\lambda\ge u$ and equality
+follows from the first bound.
+\end{proof}
+
+\begin{rem}
+Both the gap and the possible difference from the largest
+dimension of a subspace contained in $\{0\}\cup A$ can be
+seen explicitly. In dimension four put
+$A_0=\{e_1,e_2,e_3,e_4,e_1+e_2+e_3+e_4\}$ in the dual.
+There is no full plane in $\{0\}\cup A_0$, and
+\[
+          w_g=\left(1-\sum_{\rho\in A_0}\chi_\rho(g)\right)/4
+\]
+is integral since the number of minus signs is even.
+Its augmentation is four, and Theorem~\ref{indexapp:count}
+gives $\lambda(A_0)=2$. Taking the Cartesian product of
+$\{0\}\cup A_0$ with $\F_2^{u-2}$ and removing zero
+gives $\lambda=u$ at $1+|A|=3\cdot2^{u-1}$ for every $u\ge2$,
+without a full $u$-dimensional subspace. More generally the
+$r$-fold product of $\{0\}\cup A_0$, with zero removed, has
+$\lambda=2r$ whereas its largest full subspace has dimension
+$r$. For the latter bound project a putative subspace to the
+$r$ factors. These examples concern the integral calculation
+and assert no arithmetic realization of a rank pattern.
+\end{rem}
+
+\subsection{An application independent of the field construction}
+
+Let $D$ act on a $\Z_2$-lattice $M$. Use $A$ for the
+set of nontrivial signs in $M\otimes\Q_2$ with positive
+multiplicity. Then
+\[
+      2^{\lambda(A)} H^1(D,M)=0 .
+\]
+Indeed if $c$ represents a class killed by $n=2^e$, take
+$m\in M$ with $(g-1)m=n c(g)$. For every $w\in L_{A^c}$ the
+vector $wm$ is invariant and is congruent to $\epsilon(w)m$
+modulo $nM$. The relation shows that $\epsilon(w)c$ is a
+coboundary. Use Proposition~\ref{indexapp:dual}. This gives a
+support-dependent upper bound on the exponent even in the
+presence of multiplicities. It is optimal for each nonempty
+support $A$. Let $\operatorname{pr}$ be rational projection onto
+the sum of the sign spaces in $A$ in the regular representation.
+Take $M=\operatorname{pr}(\ker\epsilon)$, using the integral
+augmentation kernel in $\Z_2[D]$. The cocycle
+$g\mapsto\operatorname{pr}([g]-[0])$ takes values in $M$.
+Its multiple by $d$ is a coboundary if and only if
+$d\operatorname{pr}([0])\in M$, because the projected rational
+space has no invariants. This is equivalent to the existence
+of $w\in\Z_2[D]$ with $\operatorname{pr}(w)=0$ and
+$\epsilon(w)=d$. The possible $d$ thus form exactly
+$\epsilon(L_{A^c})=2^{\lambda(A)}\Z_2$. Extra copies
+of the sign lattices give any prescribed positive multiplicities
+on $A$ without reducing this exponent.
+
+\section{Scope and checks}
+
+The first theorem uses neither the field construction nor
+an assumption on the full Galois image. The realization and
+the rank test use the Selmer-line construction of
+\cite{Normal,Mixed} with \eqref{S3}. They do not assert
+that arbitrary rank patterns occur. The norm calculation
+in an auxiliary lift uses the specific lifts in \cite{Lift}.
+Run \texttt{python3 -I check\_lattices.py} for finite checks
+of the character index, repeated coefficients and the example.
+They do not prove the number-field results.
+This is a research draft prepared with substantial AI assistance.
+No claim of priority, peer review or formal certification is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Rank}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/80ac6695f106315aceefa881b6b02b285e86390f/research-notes/historical-problems/restriction-kernels/orbit_rank.pdf}
+{Lattice points and the rank required by a restriction kernel},
+companion working draft.
+\bibitem{KT}
+T. Kasami and N. Tokura,
+\href{https://cir.nii.ac.jp/crid/1870302167870395904}
+{On the weight structure of Reed--Muller codes},
+IEEE Trans. Inform. Theory (1970).
+\bibitem{Milne}
+J. S. Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}
+{Arithmetic Duality Theorems}, second edition, 2006, Chapter I.
+\bibitem{VW}
+T. Vavasour and C. Wuthrich,
+\href{https://arxiv.org/abs/2306.13365}
+{Mordell--Weil group as Galois modules}, arXiv:2306.13365.
+\bibitem{Pat}
+R. Paterson,
+\href{https://arxiv.org/abs/2401.08828}
+{2-Selmer Groups over Multiquadratic Extensions}, arXiv:2401.08828.
+\bibitem{BM}
+A. Bartel and A. Morgan,
+\href{https://arxiv.org/abs/2508.14026v2}
+{Hasse principle in twist families and distributions of $2$-Selmer groups},
+arXiv:2508.14026v2.
+\bibitem{Normal}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/main/research-notes/historical-problems/restriction-kernels/normal.pdf}
+{Prescribing restriction kernels of arbitrary two-power exponent
+over a fixed number field}, companion working draft,
+especially Sections 2--6.
+\bibitem{Lift}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/main/research-notes/historical-problems/restriction-kernels/lift.pdf}
+{Preserving restriction kernels and minimizing point norms in
+finite embedding problems}, companion working draft.
+\bibitem{Mixed}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/main/research-notes/historical-problems/restriction-kernels/mixed.pdf}
+{All intermediate kernels in a product of multiquadratic
+splitting fields}, companion working draft.
+\end{thebibliography}
+\end{document}
