@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Which classes split and which points are norms?
+
+[Splitting fields and point norms for elliptic curves in multiquadratic extensions](wide.pdf) · [TeX](wide.tex) · [checks](check_wide.py)
+
+For every elliptic curve over the rationals, a nonzero locally trivial class killed by two can first disappear at the top of a multiquadratic extension of **any prescribed rank at least two**. This minimum is internal to the extension. There are simultaneous versions for lists, with exact kernels at every subfield. Theorem 4 also specifies the entire point norm group and the labels represented by points of norm zero, including the torsion term.
+
+Theorems 2 and 5 give a different conclusion. Two disjoint multiquadratic fields can each preserve the entire old group on their own. Together they realize any decreasing prescription of binary kernels with zero at the bottom, in an everywhere unramified extension of one of those fields. Independently one can prescribe the old free point directions which are norms at half the relative degree. One enlarged bottom can serve all such prescriptions of a given rank. It cannot generally be replaced by the rationals themselves.
+
+The binary restriction matters. This does not classify higher-order losses for a specified elementary group. The arbitrary-rank route through [the eight-torsion criterion](eight.pdf) uses widths at least three. In particular the unramified and point-norm results over the rationals do not need the prime-values preprint used for certain lists of smaller widths. The scripts check finite models only.
+
 ## An eight-torsion test for multiquadratic splitting
 
 [An eight-torsion criterion for prescribing Tate–Shafarevich kernels in elementary abelian two-extensions](eight.pdf) · [TeX](eight.tex) · [checks](check_eight.py)
@@ -267,6 +277,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_wide.py > actual_wide.txt && diff -u checks_wide.txt actual_wide.txt
 python3 -I check_eight.py > actual_eight.txt && diff -u checks_eight.txt actual_eight.txt
 python3 -I check_ramified.py > actual_ramified.txt && diff -u checks_ramified.txt actual_ramified.txt
 python3 -I check_fibres.py > actual_fibres.txt && diff -u checks_fibres.txt actual_fibres.txt
@@ -335,6 +346,7 @@ tectonic squareclasses.tex
 tectonic fibres.tex
 tectonic ramified.tex
 tectonic eight.tex
+tectonic wide.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

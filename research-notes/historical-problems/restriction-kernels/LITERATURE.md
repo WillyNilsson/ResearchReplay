@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Point norms and prescribed old classes
+
+The [multiquadratic paper](wide.pdf) distinguishes the absolute norm group from the subgroup of the relative norm defect represented by old points. For restriction and norms compare [González-Avilés](https://arxiv.org/abs/1803.03574), for small splitting fields [Radičević](https://arxiv.org/abs/2212.00838), and for Selmer groups [Paterson](https://arxiv.org/abs/2401.08828) and [Kim and Yu](https://arxiv.org/abs/2612.30264v1). The comparison with our [earlier point-norm work](lift.pdf) is in Section 1. The proof uses the [two-character construction](blocks.pdf) for some exceptional actions over the rationals and [a separate eight-torsion argument](eight.pdf) for arbitrary labels. The latter uses [the rational precision bound](leaves.pdf) in its application to all elliptic curves over the rationals. A targeted search did not locate the simultaneous prescription. This does not establish priority.
+
 ## Eight-torsion in the multiquadratic construction
 
 [The eight-torsion criterion](eight.pdf) uses an obstruction to lifting a binary Selmer label on a twist. Compare [Shiga on quadratic extensions](https://arxiv.org/abs/2411.12316) and [Paterson on average Selmer sizes](https://arxiv.org/abs/2401.08828). They address changes of groups and average sizes. Here the curve is kept fixed and the original classes lost at specified subextensions are prescribed. The sieve uses the [number field Mertens estimate of Garcia and Lee](https://arxiv.org/abs/2007.10313). The comparison with the earlier [biquadratic construction](blocks.pdf) is in Section 1. This is a draft and a selective literature comparison.
