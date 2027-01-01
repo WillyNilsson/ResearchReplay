@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Biquadratic fields over the rationals for every elliptic curve
+
+[Prescribing losses in biquadratic fields with the ground field fixed](blocks.pdf) ([source](blocks.tex), [checks](check_blocks.py), [output](checks_blocks.txt)). Given any elliptic curve over the rationals and one locally trivial class killed by two, a biquadratic field loses exactly its span. Each of the three quadratic fields loses nothing. This holds for the actual group and its quotient by divisible elements. There is no assumption on the torsion action, rank or finiteness. Ramification is allowed.
+
+For lists, one marked biquadratic block per entry gives an exact formula at **every** subfield, including mixed subfields. An entry contributes when its entire block is present. The list theorem covers all rational curves except possibly some twists of y² = x³ + 16x. Section 8 gives a further list criterion and an explicit matrix bound there. The single-entry result has no exception. Theorem 3 gives sufficient conditions over other number fields.
+
 ## Sharp growth over a fixed field and compatible decompositions
 
 [Direct summands and bounded ranks in cyclic extensions](summands.pdf) · [TeX](summands.tex) · [finite checks](check_summands.py) · [expected output](checks_summands.txt)
@@ -179,6 +185,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_blocks.py > actual_blocks.txt && diff -u checks_blocks.txt actual_blocks.txt
 python3 -I check_summands.py > actual_summands.txt && diff -u checks_summands.txt actual_summands.txt
 python3 -I check_lift.py > actual_lift.txt && diff -u checks_lift.txt actual_lift.txt
 python3 -I check_norm_488.py > actual_norm_488.txt && diff -u checks_norm_488.txt actual_norm_488.txt
@@ -223,6 +230,7 @@ tectonic obstruction.tex
 tectonic biquadratic.tex
 tectonic lift.tex
 tectonic summands.tex
+tectonic blocks.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

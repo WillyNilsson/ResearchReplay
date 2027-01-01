@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Biquadratic blocks with fixed ground field
+
+The problem is to choose a field for which the entire original restriction kernel is a prescribed subgroup, controlling proper and mixed subfields too. [Yu](https://doi.org/10.5831/HMJ.2015.37.1.1) computes a ratio of orders under a finiteness hypothesis. [Shiga](https://arxiv.org/abs/2411.12316) studies quadratic restriction and growth. [Paterson](https://arxiv.org/abs/2401.08828) studies Selmer groups over multiquadratic fields. [Radičević](https://arxiv.org/abs/2212.00838) treats splitting-field discriminants for individual genus-one curves of odd index. These are relevant comparisons. The targeted search did not establish priority for the simultaneous fixed-field statements. See [the draft](blocks.pdf) for precise hypotheses, proofs and the remaining list exception.
+
 ## Cyclic summands, exact Selmer changes and fixed Galois extensions
 
 The [summands draft](summands.pdf) builds on known growth of potential classes and cyclic n-ranks. [Ouyang and Xie](https://doi.org/10.1112/S0010437X22007734) already obtain unbounded n-rank in cyclic degree n, with bounded Mordell–Weil rank for prime powers, as described in [Kim and Yu, before Corollary 6.4](https://arxiv.org/pdf/2612.30264v1#page=25) and [Graham, page 3](https://hexagonmath.org/pdf/2612.00109v2#page=3). Direct access to the full journal text was limited. [Kim and Yu, Corollary 4](https://arxiv.org/pdf/2612.30264v1#page=4) already give unbounded elementary factors for quadratic twists of elliptic curves. For a single elliptic curve their input plus the transfer in Section 4 suffices for unbounded order-four factors over quadratic extensions.
