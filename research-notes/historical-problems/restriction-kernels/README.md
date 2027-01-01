@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A classification for cyclic towers
+
+**[Fixed Tate–Shafarevich groups at odd primes in cyclic extensions of minimal degree](odd.pdf)** · [TeX](odd.tex) · [checks](check_odd.py). This is the latest proposed generalization. Theorem 1 works over any number field with vanishing p-Selmer and sufficiently large image on the indicated torsion, for each odd p including 3. Every finite abelian p-group B killed by pᵃ occurs as the full fixed p-primary group in cyclic degree pᵃ. In every degree pʲ layer the whole primary group is free over ℤ/pʲ, with rank the smallest even integer at least the generator rank of B. The point group stays unchanged.
+
+Theorem 2 combines this with [the earlier construction at two](universal.pdf) and [the joint image calculation](support.pdf). On the single curve y² + y = x³ − x + 1 and in degree n equal to the exponent of B, the whole fixed groups can be B[d] at **every divisor d of n** exactly when the two-primary generator rank is even. This includes every odd-order group. The necessary parity is a condition for the tower, and need not be a condition on an isolated top layer.
+
+A single unpaired generator defeats the old test. Proposition 6 uses a second local reading controlled by a central coordinate in a Heisenberg group. Lemma 7 derives an additional restriction at three by lifting to level nine. These two steps and the character choices in Lemma 4 are the first places to try to break the proof. [Graham](https://hexagonmath.org/pdf/2612.00109v2) already realizes arbitrary fixed p-groups in a different degree range. The arithmetic existence claims are written proofs under review.
+
 ## The exact number of ramified primes
 
 **[How many primes must ramify?](support.pdf)** · [TeX](support.tex) · [checks](check_support.py). Keep the group, curve, minimal degree and full tower conditions of [the fixed-group paper](universal.pdf). Let 2r be the largest primary generator rank. For r ≥ 2 the proposed minimum is r even when many different primes divide the degree. There is one correction if both bad primes must split, under the stated local conditions. When the two-primary part has rank 2r and exactly one factor of order two, the minimum rises to r + 1. The proof uses a fourth-power obstruction and simultaneous choice of residue and Selmer data. The general r = 1 case without that correction is open here.
@@ -46,6 +54,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_odd.py > actual_odd.txt && diff -u checks_odd.txt actual_odd.txt
 python3 -I check_support.py > actual_support.txt && diff -u checks_support.txt actual_support.txt
 python3 -I check_universal.py > actual_universal.txt && diff -u checks_universal.txt actual_universal.txt
 gp -q -f universal.gp > actual_universal_gp.txt 2>&1 && diff -u universal_gp.txt actual_universal_gp.txt
@@ -54,6 +63,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic odd.tex
 tectonic support.tex
 tectonic universal.tex
 tectonic discriminants.tex
