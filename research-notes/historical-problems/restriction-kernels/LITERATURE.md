@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Period four and linear factors
+
+[Clark](https://arxiv.org/abs/math/0604263) constructs curves without abelian points when local solubility is omitted. Our proof uses local solubility throughout. It also uses [Bhargava's formulation of the geometric sieve, Theorem 3.3](https://arxiv.org/pdf/1402.0031#page=11) and [the Steinitz lemma as surveyed by Bárány](https://iuuk.mff.cuni.cz/~samal/DS/steinitz.pdf#page=3). Searches on abelian points, multiquadratic splitting, quartic descent and products of linear expressions did not establish priority. A tower of two quadratic steps in general has a dihedral closure in the nonnormal case. The period-four conclusion here gives an elementary abelian extension, with no bound on its degree.
+
 ## Products of splitting fields
 
 This extends the single-chain construction in [the companion paper on families](families.pdf) to independent towers and their mixed subfields. The group-theoretic ingredients are the block correspondence for transitive actions and Goursat's lemma. The binary example uses the classes and pairing in [Fisher, Example 3.4](https://arxiv.org/pdf/2208.14977#page=4). The individual-curve special case for independent binary classes overlaps our earlier [multiquadratic argument](mixed.pdf). We make no priority claim for it.

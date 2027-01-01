@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Actual multiquadratic splitting for period four
+
+[Multiquadratic points on locally soluble genus-one curves of period four](squareclasses.pdf) · [TeX](squareclasses.tex) · [checks](check_squareclasses.py)
+
+Every locally soluble genus-one curve of period dividing four over any number field acquires a point in a multiquadratic extension. There are no assumptions on ranks or torsion images. A single such field works for any finite list, with local splitting and disjointness. Iterating gives at most $\lceil e/2\rceil$ elementary abelian layers for period $2^e$, with every layer field Galois over the original field. This proves actual splitting. The field may also split other classes. The rank of the elementary abelian group is unbounded by this argument.
+
+The local-to-global lemma on linear factors in a quartic algebra requires a common length parity when open sets are prescribed. The paper includes a counterexample without it. Both applications have the required parity.
+
 ## Combining independent splitting fields over the original ground field
 
 [Independent splitting fields and the kernels at every subfield of their compositum](products.pdf) · [TeX](products.tex) · [checks](check_products.py)
@@ -235,6 +243,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_squareclasses.py > actual_squareclasses.txt && diff -u checks_squareclasses.txt actual_squareclasses.txt
 python3 -I check_products.py > actual_products.txt && diff -u checks_products.txt actual_products.txt
 python3 -I check_families.py > actual_families.txt && diff -u checks_families.txt actual_families.txt
 python3 -I check_lattices.py > actual_lattices.txt && diff -u checks_lattices.txt actual_lattices.txt
@@ -295,6 +304,7 @@ tectonic leaves.tex
 tectonic lattices.tex
 tectonic families.tex
 tectonic products.tex
+tectonic squareclasses.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
