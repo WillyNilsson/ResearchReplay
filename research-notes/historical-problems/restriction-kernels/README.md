@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Cyclic cubic action on two-torsion
+
+[Tate–Shafarevich restriction kernels with cyclic cubic action on two-torsion](cubic.pdf) · [TeX](cubic.tex) · [checks](check_cubic.py)
+
+Over a given Galois two-extension where the two-torsion field has relative degree three, one can prescribe any finite chain of two-primary kernels stable under the field symmetries and the endomorphisms there. Each new top is Galois over the original ground field. This includes the case where the original action is symmetric and becomes cyclic over the given field. The conclusions apply both to actual classes and to their images modulo divisible elements.
+
+In general some symmetries of the two-torsion do not come from endomorphisms of the curve. The draft uses higher divisions of point labels to eliminate these extra symmetries. When all the residual maps do come from endomorphisms, Section 10 gives a shorter construction. For one order-two generator over the ground field in that case, degree eight suffices for its endomorphism span. The finite checks include examples with relations over the field of four elements that are invisible over the binary field.
+
 ## Full symmetric action on two-torsion
 
 [Dihedral splitting fields for Tate–Shafarevich classes with full residual image](dihedral.pdf) · [TeX](dihedral.tex) · [checks](check_dihedral.py)
@@ -303,6 +311,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_cubic.py > actual_cubic.txt && diff -u checks_cubic.txt actual_cubic.txt
 python3 -I check_dihedral.py > actual_dihedral.txt && diff -u checks_dihedral.txt actual_dihedral.txt
 python3 -I check_incidence.py > actual_incidence.txt && diff -u checks_incidence.txt actual_incidence.txt
 python3 -I check_trees.py > actual_trees.txt && diff -u checks_trees.txt actual_trees.txt
@@ -379,6 +388,7 @@ tectonic wide.tex
 tectonic trees.tex
 tectonic incidence.tex
 tectonic dihedral.tex
+tectonic cubic.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

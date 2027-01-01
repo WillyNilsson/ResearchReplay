@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Cyclic cubic action and division of labels
+
+[The cyclic cubic draft](cubic.pdf) applies the Tate-module endomorphism theorem of [Faltings](https://doi.org/10.1007/BF01388432) to distinguish true endomorphisms from maps at finite precision. It combines the [incidence estimate](incidence.pdf) and [dihedral descent](dihedral.pdf) with an integral system of relations between pairs of points. The resulting argument treats cyclic cubic action over the specified field even if the original action was symmetric. The degree-eight bound for a single generator with geometric residual maps is an upper bound.
+
 ## Full symmetric action
 
 [The dihedral argument](dihedral.pdf) replaces the real-place and rank qualifications appearing in earlier constructions of normal splitting fields here. The local translation pencil is related to the construction in [the biquadratic draft](blocks.pdf). The analytic input is [the two-prime argument](incidence.pdf). The neutral extensions for the common-top theorem are from [the lifting draft](lift.pdf). Compare [the fixed-group obstruction](obstruction.pdf) for the distinction between fixing a base and fixing both base and group.
