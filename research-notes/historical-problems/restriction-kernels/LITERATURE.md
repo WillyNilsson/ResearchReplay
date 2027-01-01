@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Products of splitting fields
+
+This extends the single-chain construction in [the companion paper on families](families.pdf) to independent towers and their mixed subfields. The group-theoretic ingredients are the block correspondence for transitive actions and Goursat's lemma. The binary example uses the classes and pairing in [Fisher, Example 3.4](https://arxiv.org/pdf/2208.14977#page=4). The individual-curve special case for independent binary classes overlaps our earlier [multiquadratic argument](mixed.pdf). We make no priority claim for it.
+
 ## Finite splitting tests over one number field
 
 [Clark, Proposition 19 and Corollary 20](https://www.numdam.org/item/JTNB_2006__18_1_29_0.pdf#page=23) compare domination of genus-one curves with multiplication of Weil–Châtelet classes for a common non-CM Jacobian. The finite-field-extension test here allows different Jacobians, simultaneous sources and a fixed degree. It does not answer the question of elementary equivalence of the function fields. The argument uses [Milne, Abelian Varieties, I.3.2](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=18) for extension of rational maps, and ordinary Hilbert irreducibility for the version with finite covers. The sources must be everywhere locally soluble in this proof. No priority determination is intended.

@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Combining independent splitting fields over the original ground field
+
+[Independent splitting fields and the kernels at every subfield of their compositum](products.pdf) · [TeX](products.tex) · [checks](check_products.py)
+
+For arbitrary elliptic curves, build one tower per prescribed primary class. The normal closures are independent. Inside the compositum of the chosen towers, the kernel at any field is already explained by its intersections with the individual towers. This works for repeated classes, for sums of images on other curves, and after quotienting by divisible classes. The shorter binary towers include a Galois result for independent classes of order two and curves with full residual image. Independent towers of greater height are generally nonnormal. There is no assertion here about additional subfields of their normal closures.
+
 ## Several elliptic curves and a finite splitting test
 
 [Finite splitting fields of genus-one curves and simultaneous Tate–Shafarevich kernels](families.pdf) · [TeX](families.tex) · [checks](check_families.py)
@@ -229,6 +235,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_products.py > actual_products.txt && diff -u checks_products.txt actual_products.txt
 python3 -I check_families.py > actual_families.txt && diff -u checks_families.txt actual_families.txt
 python3 -I check_lattices.py > actual_lattices.txt && diff -u checks_lattices.txt actual_lattices.txt
 python3 -I check_leaves.py > actual_leaves.txt && diff -u checks_leaves.txt actual_leaves.txt
@@ -287,6 +294,7 @@ tectonic orbit_rank.tex
 tectonic leaves.tex
 tectonic lattices.tex
 tectonic families.tex
+tectonic products.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

@@ -1,0 +1,926 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\setcounter{tocdepth}{1}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ZZ}{\mathbb Z_p}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\EndG}{\operatorname{End}_{\Ga_k}}
+\newcommand{\corf}{\operatorname{cor}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\NmC}{\mathcal N}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\resK}{K}
+\newcommand{\Y}{\mathcal Y}
+\title{\bfseries Independent splitting fields and the kernels\\
+at every subfield of their compositum}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k$ be a number field and let $x_i$ be locally trivial
+primary classes on elliptic curves $E_i/k$. We construct
+independent splitting fields $L_i$ over $k$ with a formula
+for every intermediate field $Y$ of their compositum.
+On any elliptic curve in a given finite list, a class
+vanishes over $Y$ precisely when it is a sum of images
+under homomorphisms of the prescribed multiples of $x_i$.
+The multiples depend only on $Y\cap L_i$.
+This holds with arbitrary torsion actions, repeated classes
+and relations between classes. The kernels modulo divisible
+classes are their projections. Each $L_i$ is a tower with
+the full iterated symmetric wreath group on its embeddings.
+In the irreducible two-torsion case with independent labels
+and no extra residual maps we obtain a Galois extension for
+binary classes, with one quadratic field per label.
+\end{abstract}
+
+\section{The fields and the formula}
+
+Write $S_A(F)=\Sha(A/F)$ for the group of locally trivial
+classes on an elliptic curve $A$ over a number field $F$, and
+put $\pi_{A,F}:S_A(F)\to\bS_A(F)=S_A(F)/S_A(F)_{\divi}$ for
+the quotient by its maximal divisible subgroup. For $D/F$
+finite let $K_A(D/F)$ and $\bar K_A(D/F)$ be the restriction
+kernels in these two groups respectively.
+
+
+Fix a number field $k$ with algebraic closure $\bar k$ and a
+finite collection $\calB$ of elliptic curves over $k$.
+Choose a finite list
+\[
+  E_i\in\calB,\qquad x_i\in S_{E_i}(k),\qquad
+             p_i^{e_i}x_i=0,\qquad e_i\ge1,\quad 1\le i\le r .
+\]
+The $p_i$ are primes. Neither the orders nor the curves nor the
+classes need be distinct. One may use an exponent higher than
+needed. For a pair of curves $E,A$ write $c_p(E,A)$ for the
+least $c\ge0$ such that for every $a>c$, every equivariant map
+$E[p^a]\to A[p^a]$ agrees on $E[p^{a-c}]$ with a member of
+$\Hom_k(E,A)$. This is finite by the integral Hom comparison
+of \cite[Lemma 5]{Family}, using Faltings's theorem and Smith
+normal form. It is zero precisely when every equivariant map
+on $p$-torsion is induced by a homomorphism over $k$. Set
+\[
+ c_i=\max_{A\in\calB}c_{p_i}(E_i,A),\qquad
+                    h_i=e_i+c_i+1 .
+\]
+Some values of $h_i$ can be reduced as detailed below.
+
+\begin{thm}\label{main}
+There are finite extensions $L_i/k$ with the following properties.
+\begin{enumerate}
+\item Each $L_i$ is the last field in a chain
+\[
+      k=F_{i,0}\subset F_{i,1}\subset\cdots\subset F_{i,h_i}=L_i,
+                 \qquad [F_{i,j}:k]=p_i^j ,
+\]
+listing all its intermediate fields. The Galois group of its normal closure $N_i$
+acts on the embeddings through the full automorphism group
+of a rooted tree of height $h_i$ with $p_i$ children at each
+internal vertex. The $N_i$ are jointly linearly disjoint over $k$.
+\item Write $L=L_1\cdots L_r$. For every $k\subseteq Y\subseteq L$
+write $Y\cap L_i=F_{i,\ell_i}$. For every $A\in\calB$,
+\begin{align}
+  K_A(Y/k)&=\sum_{i=1}^r
+               \Hom_k(E_i,A)\,p_i^{h_i-\ell_i} x_i ,
+                                      \label{eq:product}\\
+  \bar K_A(Y/k)&=\pi_{A,k} K_A(Y/k).
+                                      \label{eq:product-red}
+\end{align}
+In particular the two kernels at $Y$ already occur at the
+compositum of the $Y\cap L_i$.
+\item One can prescribe complete splitting at any finite list
+of places of $k$ and require $N_1\cdots N_r$ disjoint from any
+given finite extension over $k$.
+\end{enumerate}
+\end{thm}
+
+
+Here $\Hom_k(E,A)y$ denotes the subgroup of images $f_*y$.
+The theorem controls the original classes at every subfield
+of $L$. It makes no claim that the same formula holds in the
+larger normal closure. In particular for $p_i=2$ and $h_i>1$
+the individual field is nonnormal. If $p_i=2$ for all
+$i$, the normal closure is a two-extension.
+
+\begin{thm}[Shorter towers]\label{short}
+The following reductions can be made simultaneously.
+\begin{enumerate}
+\item For $p_i=2$ and $c_i>0$ take $h_i=e_i+c_i$.
+\item For $p_i$ odd and $c_i=0$ take $h_i=e_i$ if
+$E_i[p_i]$ is irreducible and $x_i$ has order $p_i^{e_i}$.
+\item Choose a set $I$ of indices with $p_i=2$ and $c_i=0$.
+Choose $s_i\in\Sel_{2^{e_i}}(E_i/k)$ representing $x_i$ and put
+$t_i=2^{e_i-1}s_i\in\Sel_2(E_i/k)$. Let $k_2$ be the compositum
+of $k(A[2])$ for $A\in\calB$. If
+\begin{equation}\label{eq:together}
+       (t_i)_{i\in I}:\Gal(\bar k/k_2)\longrightarrow
+                        \bigoplus_{i\in I}E_i[2]
+                      \quad\text{is onto},
+\end{equation}
+take $h_i=e_i$ for all $i\in I$.
+\end{enumerate}
+\end{thm}
+
+On the indicated Galois group the $t_i$ are homomorphisms
+independent of representatives. Here is a convenient sufficient
+criterion for~\eqref{eq:together}.
+
+\begin{lem}\label{ind}
+Suppose all $E_i[2]$ for $i\in I$ are irreducible and $c_i=0$.
+Order $I$ so that for each $j\in I$,
+\[
+  2^{e_j-1}x_j\notin
+       \sum_{\substack{i\in I\\i<j}}
+       \Hom_k(E_i,E_j)2^{e_i-1}x_i .
+\]
+Then \eqref{eq:together} holds.
+\end{lem}
+\begin{proof}
+The group $G=\Gal(k_2/k)$ is contained in a product of symmetric
+groups of degree three. Its intersection $D$ with the product
+of their alternating subgroups is normal of odd order with
+elementary two-quotient. The projection of $D$ to each
+irreducible source factor contains the order-three subgroup.
+Thus $E_j[2]^D=0$, and inflation--restriction gives
+$H^1(G,E_j[2])=0$.
+
+
+The joint image in \eqref{eq:together} is a $G$-submodule.
+At a first failure of surjectivity the projection onto the
+preceding direct sum is onto. Its kernel is a submodule of the
+last irreducible factor, hence zero. Thus $t_j$ on the torsion
+kernel is a sum of equivariant images of the preceding $t_i$.
+The relation holds in cohomology over $k$ by the vanishing just
+proved. Since $c_i=0$, all the maps are induced by actual
+homomorphisms. Passing to locally trivial classes contradicts
+the assumed condition.
+\end{proof}
+
+\begin{cor}\label{binary}
+Suppose $E/k$ has full symmetric action on the three nonzero
+points of $E[2]$. Fix independent classes
+$x_1,\ldots,x_r\in S_E(k)[2]$. There is an elementary abelian
+extension $L/k$ of degree $2^r$ generated by quadratic fields
+$L_i$ such that
+\[
+       K_E(Y/k)=\langle x_i:L_i\subseteq Y\rangle
+                          \quad(k\subseteq Y\subseteq L).
+\]
+The reduced kernel is the image of this span. At the same
+time one can preserve the entire original groups and their
+reduced groups on any given finite list of elliptic curves
+whose two-torsion modules are not isomorphic to $E[2]$.
+\end{cor}
+\begin{proof}
+The equivariant endomorphisms of $E[2]$ are scalars.
+A nonzero equivariant map to another two-torsion module would
+be an isomorphism by irreducibility. Thus $c_i=0$, and the
+last part of Theorem~\ref{short} applies by Lemma~\ref{ind}.
+All the maps to the additional targets kill each $x_i$
+by factorization through multiplication by two.
+\end{proof}
+
+The assertion on the original curve in this corollary can also
+be obtained by the quadratic steps of \cite{Mixed}.
+Here neither Selmer parity nor a point-rank hypothesis occurs.
+For example choose the two independent classes on the curve
+of Cremona label 571a1 exhibited by Fisher
+\cite[Example 3.4]{Fisher}. Its two-division cubic
+$4x^3-4x^2-3716x-42379$ is irreducible over $\Q_2$
+by its Newton slope and has discriminant $-16\cdot571$.
+Thus one may kill these two classes separately in two quadratic
+fields while keeping the original group injective in the third
+quadratic field. Any fixed finite list of curves with a rational
+point of order two can simultaneously be protected even at
+the top.
+
+
+\section{Subgroups and the last quadratic step}\label{group}
+
+Let $W$ be the automorphism group of the full rooted tree
+of height $h\ge1$ with $p$ children at each internal vertex,
+and let $D$ stabilize a chosen leaf. The subgroups $U$ between
+$D$ and $W$ are the stabilizers of the successive vertices on
+the path to that leaf. Indeed a block through the leaf lying
+in its last fibre is a singleton or the whole fibre, by
+primitivity of the symmetric group. A block meeting two last
+fibres is a union of last fibres, since the symmetric group
+supported in any one of them fixes an outside point of the
+block and hence preserves it. Proceed by induction with the
+tree of height $h-1$. Apply the block--subgroup correspondence.
+
+Let $U$ stabilize the path vertex at depth $\ell$. If $\ell<h$,
+the quotient of $U$ by the normal closure of $D$ in $U$ is
+trivial for odd $p$ and of order two for $p=2$. In fact the
+kernel of the action on the subtree under that vertex belongs
+to $D$. Within the subtree the leaf stabilizer contains all
+automorphisms supported under any child other than the child
+on the path. Its normal closure contains these groups for
+every child. The remaining quotient is the symmetric group
+on $p$ letters modulo the normal closure of a point stabilizer.
+In the binary case the surviving map records the permutation
+of the next two children. Its nonzero element can be lifted
+to a single interchange at the vertex, identifying the two
+subtrees by the labels of the subsequent digits. For $\ell=h$
+the quotient is trivial.
+
+Use subscripts for different trees, and put $W'=\prod_{j<i}W_j$
+and $D'=\prod_{j<i}D_j$. For any subgroup $U'\subseteq W'$
+containing $D'$ write $U_j$ for its projections. Then
+\[
+  \prod_{j<i}\langle D_j^{U_j}\rangle
+            \ \subseteq\ \langle (D')^{U'}\rangle .
+\]
+Indeed each individual conjugation can be performed by an
+element of $U'$ with the desired projection, acting on an
+element supported in just one coordinate. Thus every character
+$U'\to\F_2$ trivial on $D'$ is detected, if nonzero, by an
+element of $U'$ having in each coordinate either the identity
+or a single interchange as above in a binary tree. To see
+this, replace the coordinates of an element where the character
+is one by these representatives. All the corrections belong
+to the displayed product.
+
+
+Assume now that the normal closures for the first $i$ fields
+are independent with groups $W_j$ as in the theorem.
+Let $P$ denote the compositum of the preceding normal closures
+and $L'$ the compositum of their chosen leaves $L_j$.
+For any $Y\subseteq L'L_i$ containing $k$ put
+\[
+          B=Y\cap P=Y\cap L',\qquad
+          F=Y\cap N_i=Y\cap L_i=F_{i,\ell}.
+\]
+There are only two possibilities.
+\begin{enumerate}
+\item $Y=BF$.
+\item $p_i=2$, $\ell<h_i$ and $Y/BF$ is quadratic with
+character
+\begin{equation}\label{mixed}
+       \chi|_{BF}+\eta|_{BF},
+       \quad \chi\text{ defining }F_{i,\ell+1}/F,\quad
+       0\ne\eta:\Gal(P/B)\to\F_2,\quad \eta|_{D'}=0.
+\end{equation}
+\end{enumerate}
+Here restriction of $\eta$ includes inflation.
+Indeed the subgroup fixing $Y$ projects onto $U'=\Gal(P/B)$
+and $U_i=\Gal(N_i/F)$, and contains $D'\times D_i$. By
+Goursat's lemma it is the fibre product over a common quotient
+of the projected groups killing the respective leaf stabilizers.
+The assertion follows from the one-tree calculation.
+We call the second possibility a mixed step. We shall force
+both relative kernels at every such step to be zero.
+
+\section{Setting up local conditions}\label{places}
+
+Order the indices with $I$ in Theorem~\ref{short} first.
+For a source write $E=E_i$, $p=p_i$, $e=e_i$, $c=c_i$,
+$h=h_i$. Call the construction with $h=e$ short. The other
+constructions start with a step of zero input. We use $F$
+for a current prefix of the source tower and $F^+$ for its
+successor. Write $\Ga_F=\Gal(\bar k/F)$. At a stage with
+level $n=pm$ and a Selmer cocycle $T$ on $E[n]$, put $t=mT$.
+
+
+\subsection{The successive points and labels}
+
+We recall the elementary construction of
+\cite[Section 3]{Family}. The torsor $X_t$ has a geometric
+coordinate in $E$ with action $u\mapsto gu+t(g)$. The invariant
+class of $p[0]$ gives a linear system $\mathbf P^{p-1}$ over
+$F$, since the obstruction in $\Br(F)$ vanishes by local
+solubility. A divisor in it has sum of coordinates zero.
+Choose a degree-$p$ field point of this system, meaning an
+$F$-rational divisor which is a single closed point of degree
+$p$. Denote its field by $F^+$ and the geometric coordinate
+of the point by $u$. If $mu'=u$, the next label
+\begin{equation}\label{lower}
+            T'=\res_{F^+/F}T+\dd u',\qquad \dd u'(g)=gu'-u',
+\end{equation}
+has values in $E[m]$ and represents the restriction of $[T]$
+in $S_E(F^+)$. It is a Selmer cocycle. On a split branch, moving
+$u$ by a rational local point $R$ adds $\delta_m R$ to the
+local label.
+
+In a short construction start at $n=p^e$ with a fixed Selmer
+lift $s_i$ of $x_i$, then use \eqref{lower} at all steps.
+In a construction with zero input start at $n=p^h$ with $T=0$.
+Let $F_{i,1}$ be its point field and $Q$ its point on $E$
+of trace zero. With $a=h-1\ge e$ use at the second step
+\begin{equation}\label{initial}
+      T=\res_{F_{i,1}/k}s_i+\delta_{p^a}Q ,
+                         \qquad n=p^a ,
+\end{equation}
+including the coefficients of $s_i$ in $E[p^a]$. Then
+apply \eqref{lower} successively. These instructions for the
+labels take place over the individual towers, without any
+previous $L_j$ in the ground field.
+
+
+Throughout protect the requested splitting places, the infinite
+places, those above the primes used and the places of bad
+reduction for any curve. Require complete splitting there
+and, for the zero-input step, require $Q$ in $p^a E(k_v)$
+on every branch there. This is possible in the local system
+using small points. Keep the product of normal closures
+disjoint from a fixed finite Galois extension $D/k$ containing
+the given avoidance field, all needed torsion fields of all
+the curves and fields recording the cocycles $s_i$. A recording
+field is one through which both the cocycle and the action
+on its coefficients factor. The conditions on local divisors
+below are open about separable divisors. They can be imposed
+together by weak approximation.
+
+We use \cite[Lemma 8]{Family} at each step, including $P$ in
+the disjointness requirement for the current tower. Explicitly,
+at a fresh place of $k$ split in the preceding normal closures,
+$D$, the normal closure of the prefix and a field recording
+the current label, require a totally ramified point on one
+branch of the prefix. At another such place impose a ramified
+quadratic pair and $p-2$ split points on one branch and split
+divisors on all others. The first prime gives transitivity
+in prime degree over the compositum of the earlier fields.
+The isolated transposition at the second generates, by
+conjugation, the full symmetric group in its fibre and then
+in every fibre. The upper bound from the rooted tree is
+therefore attained even after base change to $PD$.
+These primes also allow disjointness over $F$ from any given
+finite extension of $F$, by splitting in its normal closure
+when choosing them.
+
+\subsection{Inertia in the preceding product}\label{reserve}
+
+For every $i$ and every $g$ of the abstract group $W'$ reserve
+a separate finite prime of $k$ split in $D$ and away from the
+protected places. At this prime require that, in $P/k$, the
+decomposition and inertia groups are both $\langle g\rangle$
+at an appropriate branch, and that the $i$-th tower is split
+completely. These conditions must be arranged already in
+the preceding towers.
+
+
+Here is the local realization. Choose the prime also split
+on the roots of unity of order $|g|$ and of residue
+characteristic prime to $|g|$. Use one totally ramified
+cyclic local extension of that degree with a chosen generator.
+In each earlier tree prescribe the action of this same
+generator to equal the component of $g$. Recursively, the
+completion at a vertex is the fixed field of its stabilizer.
+The required degree-$p_j$ \'etale algebra there is the
+one given by the action of that stabilizer on the children.
+All coordinates may be chosen in the formal group with
+trace zero, since the current label can be kept locally zero
+as a class. In fact the initial cocycles are zero there.
+Once the label is zero, use a local change of trivialization
+by a torsion point to take the zero representative. In the
+formal group use the logarithm on a small neighbourhood of
+zero and take a generic element of trace zero in the specified
+\'etale algebra. Its geometric entries are distinct. After
+base change to an algebraic closure, equality of two entries
+is a proper subspace of the sum-zero hyperplane, also for
+degree two. Unique division in the formal group then keeps
+the next label zero by \eqref{lower} or \eqref{initial}.
+Equivalently one can carry the actual zero cocycle locally
+at each stage by taking the formal division point. The
+resulting decomposition action on the full set of leaves
+is faithful on the chosen cyclic group. The resulting
+element is specified up to conjugacy in each tree, which
+suffices since the product group is full. A branch over the
+prime may be chosen to realize $g$ itself.
+
+\subsection{Additional primes for mixed steps}\label{reserve-two}
+
+For $p_i=2$ and a step after a prefix of depth $\ell$, write
+$t$ for that step's residual label. Unless this is the initial
+zero-input step, do the following. For each nontrivial $g\in W'$
+with at most one interchange in each earlier binary tree and
+identity on all odd trees, choose two further primes of $k$.
+At both require the following conditions.
+
+\begin{enumerate}
+\item All residual two-torsion splits and the prime is good
+of odd residue characteristic for all curves.
+\item In $P$ the decomposition group equals the inertia group
+$\langle g\rangle$ on a marked branch.
+\item The $i$-th tower splits completely. On one branch of
+the prefix the values of $t$ at the two primes, on the
+respective marked Frobenius elements, give a basis of $E[2]$.
+\end{enumerate}
+
+For $\ell>0$ take the primes split in $D$ and arrange the earlier
+inertia as in \S\ref{reserve}. In the current tower use a split
+divisor at each step. The point at the preceding step can be
+varied on one branch to give any desired value of $t$ by
+\eqref{lower} or \eqref{initial}. Indeed the Kummer map at
+level two identifies the local quotient by twice the points
+with unramified cohomology, here identified with $E[2]$.
+The sum condition is met by the remaining point. Distinctness
+is obtained inside the prescribed open. At the step using $t$
+itself, a split divisor still exists even though $t$ is
+nonzero locally as a label. The torsor is locally soluble,
+and in any rational coordinate the sum of the two points
+is prescribed. Avoid the finitely many coincidences.
+
+For $\ell=0$ the current index belongs to $I$, so all preceding
+towers are also short binary towers. Take the primes by
+Chebotarev and \eqref{eq:together}, with the desired value
+of $t_i$ and with $t_j$ zero for every earlier $j$. For this
+use a marked Frobenius in the joint recording field over $k_2$.
+The higher labels $s_j$ need not vanish there. The points
+on the current tower again cause no problem since that tower
+splits. To realize the earlier involutions, use a common
+ramified quadratic extension of the completion. For an
+identity component split every step. For an interchange
+at depth $b$, split all levels through depth $b$ and arrange
+that the residual label on the chosen branch for the next
+step is zero.
+
+ At depth zero this was imposed on $t_j$. At
+positive depth use the preceding point freedom, exactly as
+above. On this one branch take a ramified pair in the chosen
+quadratic extension. Use split divisors on all other branches
+and split all further steps over their respective completions.
+This gives a single interchange up to conjugacy, since the
+subtrees above the exchanged vertices are split over that
+quadratic extension.
+
+All the prime lists above are finite and fixed before starting
+the towers. For a basis reading the embeddings on the current
+prefix can be chosen independently of the branch realizing
+$g$ on the previous normal closures. Indeed the closures are
+disjoint and the current prefix splits at these primes.
+The residual torsion markings can be held fixed in this
+choice, since $P$ is disjoint from the compositum of $D$
+and the current normal closure. To preserve the reading it
+suffices to fix the embedding of $Fk_2$. Indeed for any
+$\sigma\in\Ga_{Fk_2}$ and a marked Frobenius $\gamma$ on
+which the residual torsion splits, the cocycle identity gives
+$t(\sigma\gamma\sigma^{-1})=t(\gamma)$. No disjointness
+from recording fields of all later labels is required.
+
+\subsection{Surjectivity at the later levels}\label{onto}
+
+At a step of positive depth, with $n=p^a>1$ and current label
+$T$ over $F$, arrange
+\begin{equation}\label{onto-eq}
+    T(\Ga_{PF k_n})=E[n],\qquad
+                  k_n=k(A[n]:A\in\calB).
+\end{equation}
+Choose two new good places split in the recording field at
+the preceding step, $P$, all required torsion fields and, for
+\eqref{initial}, the recording field of $s_i$. At the
+preceding step choose split divisors giving basis values of
+$(n/p)T$ on two marked branches. This uses the same point
+freedom, now at level $p$, and the fact that the base is
+split on $E[p]$. Over the kernel in~\eqref{onto-eq} the
+cocycle is a homomorphism, and surjectivity modulo $p$
+suffices. For a first short binary step the analogous assertion
+at level two follows from \eqref{eq:together} and disjointness
+from the recording field. At the first short odd step we will
+only use the residual fields of a pair of curves.
+
+
+\section{Comparison over every preceding field}\label{compare}
+
+We give the descent argument in detail to account for classes
+appearing over earlier fields. For $B$ between $k$ and $L'$
+put $R=BF$ and $R^+=BF^+$. In this section $A$ denotes a
+target in $\calB$. Write
+\[
+        \HH_d=\Hom_{\Ga_k}(E[d],A[d]),\qquad \HH_1=0 .
+\]
+Disjointness gives these same Hom groups over $F,R,PF$
+at every required level.
+
+\subsection{The local test at a single step}
+
+Use either the actual pair $n=pm,T$ with the surjectivity
+condition~\eqref{onto-eq} or $T=0$, or the pair $p,t$ alone.
+For the latter use the notation $n=p$, $m=1$, $T=t$ in
+this subsection. The two uses have the same residual divisor.
+For $z\in S_A(R)$ and $h_0\in\HH_m$ suppose that $h_0T'$
+is Selmer over $R^+$ and
+\begin{equation}\label{eq:agree}
+         z|_{R^+}=[h_0T']\quad\text{in }S_A(R^+)
+                  \text{ or modulo }S_A(R^+)_{\divi}.
+\end{equation}
+We will use the claim
+\begin{equation}\label{eq:comp}
+ \begin{split}
+ &\text{there is }h_1\in\HH_n\text{ extending }h_0
+       \text{ with }h_1T\text{ Selmer and}\\
+ &\hspace{18mm} z=[h_1T]\quad\text{in }S_A(R)
+                     \text{ or modulo }S_A(R)_{\divi},
+ \end{split}
+\end{equation}
+when $T$ is surjective in the indicated sense. For $T=0$
+the conclusion is $z=0$ in the respective group. The optional
+extra assertion for $p=2$ will be specified below.
+
+
+Before taking the divisor, for every $B,A,h_0$ list all Selmer
+cocycles $w$ on $A[n]$ over $R$ with
+\[
+                        pw=h_0(pT)
+\]
+as cocycles. There are finitely many by Selmer finiteness.
+For each one admitting a witness
+\begin{equation}\label{witness}
+   \gamma\in\Ga_{PF},\qquad T(\gamma)=0,\qquad
+            w(\gamma)\notin(\gamma-1)A[p],
+\end{equation}
+take a separate good prime of $F$ with that marked Frobenius
+in a finite Galois field over $F$ containing $PF$ and recording
+the data. The prime splits in $PF/F$. In particular we may
+use the indicated branch on $R$ even though $B/k$ need not
+be normal. At the prime of $F$ require a totally ramified
+degree-$p$ point with all its conjugates reducing to the
+origin. This is possible since $T$ vanishes as a cocycle on
+the marked local group. The trace-zero choice in the formal
+group is open. The same local condition holds at the marked
+branch on $R$.
+
+We recall why these tests suffice to produce a $w$ with
+no witness, using the normalized comparison in
+\cite[Proposition 9]{Family}. For $C=E,A$ write $U_C$ for
+the Weil restriction of $C_{R^+}$ to $R$, $i_C$ for diagonal,
+$N_C$ for sum and $V_C=\ker N_C$. Put $X_0$ equal to the
+tuple of geometric coordinates of the chosen point. Then
+\[
+       \dd X_0=-i_E(mT),\qquad N_EX_0=0 .
+\]
+Choose $R_0\in V_E$ over $\bar k$ with $mR_0=X_0$. The
+componentwise coefficient map gives
+\[
+        b=h_0(i_ET+\dd R_0)\in Z^1(R,U_A[m]),
+                       \qquad N_A b=h_0(pT).
+\]
+Its class under Shapiro corresponds to $[h_0T']$.
+
+
+For actual agreement the difference $(i_A)_* z-[b]$ is zero.
+In the reduced case choose a divisible $p$-th part $\lambda$
+of that difference on $\Sha(U_A/R)$. Replace $z$ by
+$z'=z-(N_A)_*\lambda$, so the new difference is represented by
+the image of $\beta=([p]-i_A N_A)_*\lambda$ on $V_A$.
+Use $z'=z,\ \beta=0$ in the actual case. At the cocycle level,
+after a diagonal adjustment we get
+\begin{equation}\label{normal}
+       i_A w=b+\beta_0+\dd D_0,\qquad
+       D_0\in V_A(\bar k),\qquad pw=h_0(pT),
+\end{equation}
+where $\beta_0$ represents $\beta$ and $w$ represents $z'$.
+Indeed start with a primitive $D$ in $U_A$ for the difference
+and subtract from $D$ the diagonal of a $p$-th part of $N_A D$,
+making the matching coboundary adjustment on $A$. Taking the
+sum then gives the last identity. Thus $w$ is killed by $n$
+and is Selmer by local triviality of $z'$.
+
+At a witness prime, $X_0$ has a rational formal $m$-division
+point of sum zero. Its difference from $R_0$ lies in $V_E[m]$,
+so $b$ is locally a coboundary with primitive in $V_A$.
+Consequently $i_Aw$ is locally a coboundary on $V_A$ by
+\eqref{normal}. Here $w$ is unramified with values in $A[p]$
+and must itself be a coboundary on $A[p]$. Indeed write
+$w=\dd u$ locally on $A$ by the unramified Kummer description.
+Subtracting the $V_A$ primitive from $i_Au$ shows $pu$ is
+a local norm. A norm at a good totally ramified prime of
+degree $p$ away from $p$ reduces to a $p$-multiple.
+
+By unique $p$-division on the formal group, $pu$ is a
+$p$-multiple locally. This contradicts~\eqref{witness}.
+Thus $w$ has no witness.
+
+For later use the same calculation with $m=1$ gives a
+statement independent of any chosen point. For an arbitrary
+degree-$p$ field extension of $R$, an actual or reduced loss
+has a representative in $\Sel_p(A/R)$ vanishing at every
+good prime away from $p$ totally ramified in that extension.
+Indeed take $b=0$ in \eqref{normal}. This is a statement
+about one suitable representative, not every Selmer lift.
+
+\subsection{From the witnesses to comparison}
+
+Over $PF$ the proof is a factorization on torsion. For a
+surjective input put $J=\Ga_{PF k_n}$, or use the joint
+torsion field of the pair $E,A$ if only this pair is needed.
+Over $J$ the cochains are homomorphisms, and the absence of
+a witness gives $\ker(T|_J)\subseteq\ker(w|_J)$.
+Thus $w|_J=h_1 T|_J$. Conjugation gives equivariance, and
+$pw=h_0(pT)$ gives $h_1|_{E[m]}=h_0$, since $T(J)=E[n]$.
+The difference
+\[
+                          d=w-h_1T
+\]
+takes values in $A[p]$. It vanishes on $J$. Given
+$\gamma\in\Ga_{PF}$ multiply it on the left by an element
+of $J$ cancelling $T(\gamma)$. This preserves $d(\gamma)$
+and the action on $A[p]$. It follows that
+$d(\gamma)\in(\gamma-1)A[p]$ for every $\gamma\in\Ga_{PF}$.
+For $T=0$ the same conclusion holds directly with $d=w$.
+In either case $d$ restricts to a coboundary on $A[p]$ over
+$PF$. Indeed it vanishes on the kernel of the residual action,
+and a Sylow $p$-subgroup of a subgroup of $\GL_2(\FF)$ is
+cyclic or trivial. Restriction to it detects first cohomology
+by transfer.
+
+
+Over $R=BF$ the class of $d$ is inflated from
+$\Gal(PF/R)=\Gal(P/B)$ with coefficients $A[p](PF)=A[p](k)$.
+The last equality follows from disjointness and implies the
+action is trivial. We therefore have a homomorphism, which
+is zero. For every $g\in\Gal(P/B)$ choose the place in
+\S\ref{reserve} with the marked inertia and decomposition
+group $\langle g\rangle$. The branch of $B$ underneath it
+has completion $k_v$, since the decomposition group fixes $B$.
+The current prefix $F$ splits at $v$. Thus the indicated
+inertia survives in $PF/R$. Both $w$ and $T$ are unramified
+there by their Selmer conditions at good primes away from $p$.
+Since inertia acts trivially on torsion, $d$ vanishes on it
+even as a cocycle. This proves the assertion without assuming
+in advance that $h_1T$ is Selmer. Now $h_1T$ represents $z'$
+and is Selmer. We have proved \eqref{eq:comp}.
+
+\subsection{The initial zero step and short towers}
+
+For the optional saving $h=e+c$ at $p=2,\ c>0$ the zero-input
+comparison gives one further fact. If $h_0\delta_mQ$ is Selmer
+and represents an old class over $BF^+$ as in \eqref{eq:agree},
+then $h_0$ lifts to $\HH_{2m}$. To apply
+\cite[Proposition 14]{Family} impose its additional primes
+over $F=k$ split in $P$, possible by disjointness from the joint
+torsion fields. Specifically, for every element of the joint
+level-$2m$ image and every fixed point of that element on $E[2]$,
+take a totally ramified pair reducing to this fixed point.
+The preceding argument has already made $w$ in \eqref{normal}
+a coboundary on $A[2]$ over $B$. Therefore $b$ is locally a
+coboundary on $V_A$ at all the added places, the precise
+input to the lifting calculation in that proposition.
+
+All marked local fields are unchanged on passing to the
+indicated branch of $B$. Hence the calculation over $B$
+gives the lift, which belongs to $\HH_{2m}$ by disjointness.
+
+At every step of a short tower we only need the residual
+comparison with $t$. At positive depth this label is surjective
+on the kernel over $PF$ of the residual action by
+\eqref{onto-eq}. For the first short binary step this follows
+from~\eqref{eq:together}. For the first short odd step,
+$M=E[p]$ is irreducible and $t$ has nonzero image in $S_E(k)$
+by the exact order condition. As in \cite[Corollary 13]{Family},
+$H^1(\Gal(k(M)/k),M)=0$, so $t$ maps the kernel of the action
+on $M$ onto $M$. It still does so on the joint kernel with
+$A[p]$. Otherwise, by irreducibility it would vanish there,
+although no subgroup of $\GL_2(\FF)$ has a quotient of order
+$p^2$. The disjointness of $P$ from the torsion and recording
+field gives the same assertion over $P$. This justifies using
+the pair field for the residual comparison.
+
+\section{The kernels}
+
+\subsection{Mixed steps}
+
+Take $p_i=2$. In addition to the tests for the full input,
+at every step impose those for the residual pair $2,t$ over
+every $R=BF$, using fresh primes split in $PF/F$. These use
+$t(\gamma)=0$, even if the full $T(\gamma)$ is nonzero.
+Let $Y/R$ be as in \eqref{mixed}. At the marked primes of the
+residual tests $\eta$ is split, so $Y/R$ is totally ramified.
+Any actual or reduced loss has a Selmer representative $w$
+at level two vanishing at all such primes by the observation
+after \eqref{normal}. Thus $w$ has no residual witness. The
+factorization and inertia argument gives $w=0$ in cohomology
+at an initial zero-input step. Otherwise
+\[
+                        w=h_1t\text{ in } H^1(R,A[2])
+                          \qquad(h_1\in\HH_2).
+\]
+
+
+By \S\ref{group}, $\eta$ is nonzero on an element $g$ of
+the kind in \S\ref{reserve-two}. Use the two places there
+with decomposition and inertia group $\langle g\rangle$ on
+the chosen branches of $P$. The corresponding completion
+of $B$ is the ground completion. Choose on $F$ the specified
+split branches carrying the two basis readings. Now $\chi$
+is split and $\eta$ ramifies on both marked branches of $R$.
+Thus $w$ vanishes there too. All residual torsion splits at
+these places, so $h_1$ kills both basis vectors and is zero.
+We have proved the stronger relative assertion
+\[
+                        K_A(Y/R)=\bar K_A(Y/R)=0 .
+\]
+
+\subsection{Unmixed prefixes}
+
+For any $B\subseteq L'$ containing $k$ and $0\le \ell\le h$
+we claim
+\begin{equation}\label{relative}
+  K_A(BF_{i,\ell}/B)
+        =\Hom_k(E,A)\,p^{h-\ell}(x_i|_B),
+\end{equation}
+with its projection for the reduced kernel.
+
+In a short tower the residual comparison at each step bounds
+the relative losses by the images of $t$ under $\HH_p$.
+These maps come from actual homomorphisms since $c=0$.
+At the step from depth $j-1$ to $j$ the current $[t]$ is
+the restriction of $p^{h-j}x_i$ by \eqref{lower} and hence
+dies over the next field. This proves equality at each step.
+Subtract the indicated images from a class coming from $B$
+and apply the preceding step inductively. This proves
+\eqref{relative} in both versions.
+
+
+In a tower with zero input the first step is injective by
+the zero comparison with $h_0=0$. Let $a=h-1$ and suppose
+that $z$ over $B$ is lost at $\ell=1+d$ in the actual or
+reduced sense. In the latter case take a representative over
+$B$. Reverse the last $d$ comparisons \eqref{eq:comp}, starting
+with the zero map at level $p^{a-d}$. At each step the new
+coefficient map extends the old one and the new representative
+is Selmer. At the end we have
+\[
+  z|_{BF_{i,1}}=[fT],\qquad f\in\HH_{p^a},\qquad
+              f|_{E[p^{a-d}]}=0
+\]
+in the appropriate group, with $T$ as in \eqref{initial}.
+Even before lifting $f$, the class $fs_i$ is Selmer over $B$.
+Indeed all protected places split, and $Q$ is locally divisible
+by $p^a$ there, so we may use the Selmer condition of $fT$
+on a split branch. Elsewhere we have good reduction away from
+$p$ and the coefficient map preserves unramified classes.
+By subtraction $f\delta_{p^a}Q$ is Selmer and represents the
+restriction of $z-[fs_i]$ in the indicated group. Thus the
+zero comparison gives $z=[fs_i]$ in that group.
+
+In the ordinary construction $a=e+c$. When $a=e+c-1$ the
+additional lifting calculation extends $f$ to level $p^{e+c}$.
+Either way, on $E[p^e]$ it agrees with a homomorphism
+$\alpha:E\to A$ over $k$. The displayed vanishing makes
+$\alpha$ factor through multiplication by $p^{\min(e,a-d)}$.
+This bounds the kernel by \eqref{relative}. The reverse
+inclusion follows from \eqref{lower}, since the restriction
+of $x_i$ now has a representative of level $p^{a-d}$.
+The argument needs no lower bound for the order of $x_i|_B$.
+
+
+\begin{proof}[Conclusion of Theorems~\ref{main} and \ref{short}]
+Proceed by induction on the number of sources. Decompose
+$Y$ as in \S\ref{group}. By the mixed-step result we may
+replace $Y$ by $BF$. Every contribution in \eqref{relative}
+is the restriction of the corresponding combination over
+$k$. Subtract that combination from a class lost over $BF$
+and use the induction hypothesis over $B$. The intersections
+with all the earlier $L_j$ are the same for $B$ as for $Y$.
+This proves both formulas. The construction in \S\ref{places}
+proves the field assertions.
+\end{proof}
+
+\section{Choosing the points as well}\label{hilbert}
+
+Choose genus-one torsors $X_i$ representing $x_i$, and set
+$X=\prod X_i$. The following consequence retains the full
+independence and all the subfield formulas.
+
+\begin{cor}\label{points}
+Let $U\subseteq X$ be nonempty open. Give finitely many
+integral finite \'etale covers of $U$, and at finitely many
+places nonempty local open sets in $X(k_v)$. The fields in
+Theorems~\ref{main} and~\ref{short} can be chosen with a
+closed point $P_*\in U$ whose residue field is $L$, of degree
+$\prod_i p_i^{h_i}$, such that the $i$-th coordinate generates
+$L_i$ over $k$, each indicated cover has connected fibre there,
+and each local open is met at a branch over its place.
+The places in the last requirement split completely in $L$.
+\end{cor}
+\begin{proof}
+At the last step of tower $i$, over the prefix $F$, the
+torsor of the last residual label is isomorphic to $X_i$
+over $F$, by \eqref{lower} and \eqref{initial}. Take this step
+to choose the $i$-th point. The field of its coordinate over
+$k$ is $L_i$, since it is not defined over the penultimate
+field and that field contains every proper intermediate field.
+
+
+After the earlier choices the current covers are integral
+over a nonempty open of the remaining product over $L'F$.
+At steps choosing no coordinate, retain integrality by making
+the new field over $F$ disjoint from the normal closures over
+$F$ of the relative constant fields, including $L'F$.
+This is available at the fresh degree test in \S\ref{places}.
+For the final step use the incidence proof in
+\cite[Lemma 16]{Family}. Over $L'F$ the incidence variety
+of the degree-$p$ system is a projective bundle over the
+current torsor. Thus its product with the remaining curves
+and the pullbacks of the covers are integral on the relevant
+opens. Project the later factors generically finitely to an
+affine space. After shrinking, we have finite \'etale maps to
+an open of the divisor parameter space times that affine space
+over $L'F$. Compose these maps with projection to the same
+parameter space over $F$, removing the image of the omitted
+closed subset. This projection is finite \'etale, and the total
+spaces are still integral over $F$.
+Hilbert irreducibility with the prescribed local conditions
+now gives a parameter over $F$ whose fibres are fields.
+For fixed divisor parameter one connected fibre over the
+affine parameter forces connectedness over its entire
+nonempty open, since each component surjects. This keeps
+the covers integral over the remaining product after taking
+the point field. At the requested split places prescribe each
+coordinate inside a product of local opens contained in the
+given open, as in \cite[Theorem 15]{Family}. The independence
+of the fields allows these branch choices simultaneously.
+\end{proof}
+
+
+\section*{Scope and checks}
+For example, one may take the same order-four class twice,
+using the longer construction for both entries. The extension
+then contains two independent fields splitting that class,
+and every subfield meeting both fields trivially preserves
+all old classes on every target. No independence of the two
+copies in the original group is required. The preliminary
+field in a longer tower is a step \emph{inside} the individual
+extension. The common ground field stays fixed.
+
+The accompanying script \texttt{check\_products.py} enumerates
+subgroups containing the chosen leaf stabilizers in small
+products of permutation groups. It checks the description of
+the mixed step, including the detection of its character by
+single interchanges. These finite checks are independent of
+the existence argument. The proofs are offered as a research
+draft, developed with substantial AI assistance in discovery,
+checking and exposition. They have not been independently
+refereed or formally verified. No priority claim is made.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Family} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/fb4fa4422266af08d6b3b33841e5363affb60fe2/research-notes/historical-problems/restriction-kernels/families.pdf}
+{Finite splitting fields of genus-one curves and simultaneous
+Tate--Shafarevich kernels}, working draft, January 2027.
+\bibitem{Fisher} T. Fisher,
+\href{https://arxiv.org/abs/2208.14977}
+{On binary quartics and the Cassels--Tate pairing}.
+\bibitem{Mixed} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/9071f8e5749b978721d3e2789bb443e2e5c8b3d7/research-notes/historical-problems/restriction-kernels/mixed.pdf}
+{All intermediate kernels in a product of multiquadratic
+splitting fields}, working draft, January 2027.
+\end{thebibliography}
+\end{document}
