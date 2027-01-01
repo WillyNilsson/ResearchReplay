@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## The fixed-field tower
+
+[Radicevic](https://arxiv.org/abs/2212.00838) treats small discriminants of fields splitting an individual genus-one curve. [Vavasour and Wuthrich](https://arxiv.org/abs/2306.13365) study capitulation and the integral module in a given extension. This construction prescribes the entire simultaneous kernel at a fixed bottom field. It treats primary orders recursively instead of assuming local detection on higher torsion. [Faltings's isogeny theorem](https://doi.org/10.1007/BF01388432) gives a finite precision constant. The rational uniform estimates use the cyclic isogeny degree list in [Chiloyan and Lozano-Robledo, Theorem 4.6](https://arxiv.org/pdf/2001.05616#page=8). Sharpness of these constants is separate from the optimal extension degree. The full normal closure and unramified variants are different questions.
+
 ## Rank bounds for first cohomology and splitting fields
 
 [Edixhoven, Remark 4.6 and Corollary 4.7](https://arxiv.org/pdf/alg-geom/9410020#page=10) record Xarles's question about noncyclic groups next to the cyclic estimate. [Bosch and Xarles, pp. 483–485](https://mat.uab.es/~xarles/components.pdf#page=25) give the full sum for cyclic groups and a smaller weight for solvable groups. [A December 2026 preprint](https://www.alphaxiv.org/abs/2612.lattice-cohomology-rank-bound) treats one class through order $p^4$ for abelian $p$-groups. The argument here uses [Bernstein–McMullen polynomiality](https://arxiv.org/abs/1509.02254), with a proof included. It gives the additive rank estimate at every exponent, the Sylow equality classification, and both actual and reduced kernel consequences. The assertions on toric subquotients do not extend here to the potentially good terms of Bosch and Xarles. No claim is made to resolve every spectral version or to establish priority from a search.

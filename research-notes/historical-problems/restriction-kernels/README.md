@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## A fixed ground field with arbitrary torsion image
+
+[Prescribing Tate–Shafarevich restriction kernels over a fixed number field](leaves.pdf) · [TeX](leaves.tex) · [checks](check_leaves.py)
+
+Keep **any** number field $k$ and **any** elliptic curve over it. A subgroup occurs as the exact kernel over some finite extension if and only if it is finite and stable under endomorphisms defined over $k$. Over a field with a real place, finiteness alone suffices. The construction also gives exactly the projected kernel modulo divisible classes. A prescribed increasing chain can be marked in a tower of prime-degree steps accounting for every intermediate field. One can impose finite local splitting and disjointness. Under absolute irreducibility at the relevant primes the total degree can be the order of the subgroup. There are explicit bounds over the rationals without any such hypothesis.
+
+The top field here need **not** be Galois. For a two-primary subgroup its normal closure is a two-extension, and its group is determined, but the normal closure may split additional classes. For an arbitrary preassigned group over the original field there are obstructions even at order four. See the separate Galois and biquadratic results below.
+
 ## A sharp rank constraint over the original field
 
 [Lattice points and the rank required by a restriction kernel](orbit_rank.pdf) · [TeX](orbit_rank.tex) · [checks](check_orbit_rank.py)
@@ -207,6 +215,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_leaves.py > actual_leaves.txt && diff -u checks_leaves.txt actual_leaves.txt
 python3 -I check_orbit_rank.py > actual_orbit_rank.txt && diff -u checks_orbit_rank.txt actual_orbit_rank.txt
 python3 -I check_normal.py > actual_normal.txt && diff -u checks_normal.txt actual_normal.txt
 python3 -I check_mixed.py > actual_mixed.txt && diff -u checks_mixed.txt actual_mixed.txt
@@ -259,6 +268,7 @@ tectonic blocks.tex
 tectonic normal.tex
 tectonic mixed.tex
 tectonic orbit_rank.tex
+tectonic leaves.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

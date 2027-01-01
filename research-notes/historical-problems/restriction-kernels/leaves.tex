@@ -1,0 +1,1464 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\setcounter{tocdepth}{1}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ZZ}{\mathbb Z_p}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\EndG}{\operatorname{End}_{\Ga_k}}
+\newcommand{\corf}{\operatorname{cor}}
+\title{\bfseries Prescribing Tate--Shafarevich restriction kernels\\
+over a fixed number field}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E$ be an elliptic curve over a number field $k$. The kernels
+of restriction from $\Sha(E/k)$ to finite extensions of $k$ are
+exactly its finite $\End_k(E)$-stable subgroups. Given such a
+subgroup $C$, one can take a tower of prime-degree steps using only
+the primes dividing $|C|$. The restriction kernel modulo divisible
+elements is exactly the image of $C$. Both kernels can be specified
+along a chain, and the tower can exhaust all intermediate fields.
+We allow prescribed local splitting and disjointness and give
+explicit degree bounds over $\Q$. No assumption on finiteness,
+reduction type or the torsion image is needed.
+
+The main step is a descent on Selmer representatives. Across a
+degree-$p$ field we lift a map of $p^{a-1}$-torsion to one of
+$p^a$-torsion. Fixing the multiple of a cocycle before making
+ramification tests reduces the cohomological detection problem to
+level $p$, even at arbitrarily high exponents.
+\end{abstract}
+\tableofcontents
+
+\section{The classification}\label{intro}
+Fix an elliptic curve $E$ over a number field $k$ and put
+$\OO=\End_k(E)$. For every finite extension $F/k$ write
+\[
+ S(F)=\Sha(E/F),\qquad \bS(F)=S(F)/S(F)_{\divi},\qquad
+ \pi_F:S(F)\longrightarrow\bS(F),
+\]
+where the denominator is the maximal divisible subgroup inside
+the locally trivial group. Denote the two restriction kernels
+from $k$ to $F$ by $K(F)$ and $\bar K(F)$ respectively.
+The problem is to split prescribed locally soluble torsors
+without splitting any further classes from $k$. We keep $k$ as
+the bottom field.
+
+\begin{thm}\label{main}
+Let $C\subset S(k)$ be any finite $\OO$-stable subgroup. There is
+a tower
+\begin{equation}\label{tower}
+           k=F_0\subset F_1\subset\cdots\subset F_s=L
+\end{equation}
+with the following properties.
+\begin{enumerate}
+\item Every successive degree is a prime dividing $|C|$, and
+\[
+                       K(L)=C,\qquad \bar K(L)=\pi_k C .
+\]
+\item At every stage $\bar K(F_i)=\pi_k K(F_i)$. One can include
+any given increasing chain of $\OO$-stable subgroups ending in $C$
+among the kernels $K(F_i)$.
+\item Every intermediate field of $L/k$ occurs in \eqref{tower}.
+The normal closure has the full iterated imprimitive wreath product
+of the symmetric groups of the successive degrees in its action
+on the embeddings of $L$.
+\item Any finite set of places of $k$ can be split completely
+throughout, and the normal closure can be taken linearly disjoint
+from any prescribed finite extension of $k$.
+\end{enumerate}
+\end{thm}
+
+For $C=0$ we take the empty tower. Repeated marks may use the same stage. If $k$ has a real embedding
+then $\OO=\Z$, by the action of endomorphisms on the tangent
+space and the classification of elliptic endomorphism algebras.
+Thus in this case finiteness is the only condition on $C$.
+
+\begin{cor}\label{class}
+The kernels of restriction to arbitrary finite extensions of $k$
+on either $S(k)$ or $\bS(k)$ are precisely the finite
+$\OO$-stable subgroups of the respective group.
+\end{cor}
+\begin{proof}
+Restriction commutes with the endomorphisms and transfer kills
+the kernel by the degree. Bounded-exponent subgroups of $S(k)$
+are finite by Selmer finiteness. The same holds for $\bS(k)$,
+since a class killed by $n$ lifts to one killed by $n$ by
+correcting the lift in the divisible subgroup. Lift generators
+of a prescribed reduced kernel in this way. Their $\OO$-span
+is finite, as it has bounded exponent, and projects onto the
+prescribed subgroup. Apply Theorem~\ref{main}.
+\end{proof}
+
+\subsection{The degree and the successive kernels}
+For each prime $p$ let $c_p$ be the smallest nonnegative integer
+such that for every $a>c_p$ we have
+\begin{equation}\label{precision}
+ h\in\EndG(E[p^a])\quad\Longrightarrow\quad
+ h|_{E[p^{a-c_p}]}=\alpha|_{E[p^{a-c_p}]}
+                            \text{ for some }\alpha\in\OO .
+\end{equation}
+Here $\Ga_k=\Gal(\bar k/k)$. Lemma~\ref{smith} proves finiteness
+and gives a description by elementary divisors. Set
+$G_p=\Gal(k(E[p])/k)$ and let $I_p$ be the image in $S(k)$ of
+\[
+           \Sel_p(E/k)\cap
+                     \operatorname{inf}H^1(G_p,E[p]).
+\]
+Put $\varepsilon_p=1$ if $c_p=0$ and $I_p\ne0$, and put
+$\varepsilon_p=0$ otherwise.
+
+\begin{thm}\label{degree}
+For a prescribed chain $0=C_0\subseteq\cdots\subseteq C_t=C$
+in Theorem~\ref{main} with $C\ne0$, choose nonzero generators
+of the $p$-primary part of each $C_j/C_{j-1}$ as an $\OO$-module.
+Lift them to the $p$-primary part of $C_j$. Write $r_p$ for the
+total number of chosen generators at $p$ and $b_p$ for the sum of
+the exponents $e$ of their orders $p^e$ \emph{in their respective
+quotients}. Order the generators within each quotient arbitrarily
+and let $p_0$ be the prime of the first generator. For every
+$p\mid |C|$ we may take
+\begin{equation}\label{bound}
+       v_p([L:k])=b_p+c_p r_p+\mathbf1_{\{p=p_0\}}\varepsilon_p .
+\end{equation}
+If $\varepsilon_{p_0}=1$, first take one degree-$p_0$ step adding
+nothing to either kernel. Then proceed in the order of the
+chain, treating the generators for each quotient in any order.
+For a lifted generator $x$ of quotient order $p^e$, take
+$e+c_p$ steps, indexed in descending order by
+$l=e+c_p-1,\ldots,0$. The kernel from $k$ at step $l$ is the
+previous kernel plus $\OO p^l x$, and the reduced kernel is its
+projection.
+
+If $E[p]$ is irreducible then $\varepsilon_p=0$. If it is
+absolutely irreducible then also $c_p=0$.
+\end{thm}
+
+Thus at most one preliminary step is needed for the entire chain.
+Corollary~\ref{interleave} below allows interleaving steps of
+different generators. In particular a chain inside a cyclic
+subgroup can use the same degree as a single prescription.
+
+One can always choose generators from cyclic decompositions
+of the successive quotients as abelian groups. This gives
+$b_p=\log_p |C[p^\infty]|$, independently of the marks.
+Thus if all relevant residual actions are absolutely irreducible,
+degree $|C|$ suffices for every chain. For cyclic $C$ this degree
+is minimal by transfer.
+
+\begin{cor}\label{rational}
+For $k=\Q$ one has
+\[
+        c_2\le2,\qquad c_3,c_5\le1,\qquad c_p=0\quad(p\ge7).
+\]
+In particular $b_2+2r_2$ bounds the exponent of two in the
+degree with arbitrary prescribed local splitting. At three
+and five the corresponding bound is $b_p+r_p$. For $p\ge7$
+one may take $b_p+1$, or $b_p$ if $p\equiv1\bmod 3$.
+\end{cor}
+
+\subsection{Method}
+For background on norms and capitulation see \cite{GA}, and
+on fields splitting a single genus-one curve see \cite{Rad}.
+In the present problem one upper bound comes from norm tests
+at totally ramified primes of good reduction. If one applies
+these tests across a high-degree extension all at once, one
+may need to detect nonzero cohomology classes on higher torsion
+by restricting them to cyclic subgroups. This detection can
+fail in local-global divisibility problems \cite{DP}.
+
+We instead compare representatives across one degree-$p$ step.
+Suppose the restriction of an old class is represented by a
+map on $p^{a-1}$-torsion applied to a newly constructed Selmer
+class. The sum map on the Weil restriction determines the
+$p$-multiple of an old representative \emph{as a cocycle}.
+This leaves a discrepancy with values in $E[p]$. At this level
+detection on cyclic subgroups always holds. We obtain both a
+representative of the old class and a lift of the map to
+$p^a$-torsion. Iteration and \eqref{precision} reduce the
+possible losses to actual endomorphisms and contributions
+from auxiliary points. A further local calculation at a point
+of trace zero lifts the map by one more level. In particular
+this saves one step for each generator when $c_p>0$.
+
+\section{Selmer representatives and endomorphisms}\label{prelim}
+
+\subsection{Torsion and local conditions}
+For a finite extension $F/k$ set $\Ga_F=\Gal(\bar k/F)$. Use
+continuous cohomology and the Kummer exact sequence
+\begin{equation}\label{Kummer}
+ 0\longrightarrow E(F)/nE(F)\xrightarrow{\delta_n}
+ \Sel_n(E/F)\longrightarrow S(F)[n]\longrightarrow0.
+\end{equation}
+Call a Selmer representative a label. For a label $T$ write
+$[T]$ for its image in $S(F)$. We sometimes use the same
+notation for the label and a chosen cocycle. We put $E[1]=0$
+and $\Sel_1(E/F)=0$.
+
+For $m\mid n$ the inclusion $E[m]\subset E[n]$ preserves the
+image of a label in $S(F)$. Multiplication by $n/m$ on
+coefficients sends a level-$n$ label to one at level $m$
+whose image in $S(F)$ is multiplied by $n/m$. It sends the
+label of a point to the label of the \emph{same} point. We use
+both conventions below.
+
+At any finite place $v$ of good reduction away from $n$, the
+local Kummer subgroup of $H^1(F_v,E[n])$ is the unramified
+subgroup. Indeed, the formal group is uniquely $n$-divisible,
+the torsion is unramified, and Lang's theorem over the residue
+field gives the assertion on reduction. At a place split on
+$E[n]$ this identifies the local Kummer subgroup with $E[n]$
+by evaluation at arithmetic Frobenius. We call such an
+evaluation a reading. We use the usual Kummer and reduction
+facts as in \cite{Sil,Milne}.
+
+Fix a prime $p$ and write $M=E[p]$. For any finite Galois
+module $V$, we call the restriction of a cocycle to the
+absolute Galois group of the field splitting $V$ its restriction
+to the torsion kernel when $V$ is a torsion module. This
+restriction is a homomorphism, independent of the representative.
+
+\begin{lem}\label{detect}
+If $d\in Z^1(F,M)$ satisfies $d(g)\in(g-1)M$ for every
+$g\in\Ga_F$, then $d$ is a coboundary.
+\end{lem}
+\begin{proof}
+The cocycle vanishes on the kernel of the action, so it
+descends to a subgroup of $\GL_2(\FF)$. Its restriction to
+every cyclic subgroup is a coboundary. A Sylow $p$-subgroup
+has order at most $p$, and restriction to it is injective on
+first cohomology by transfer.
+\end{proof}
+
+\subsection{The precision in the endomorphism comparison}
+\begin{lem}\label{smith}
+The integer $c_p$ in \eqref{precision} exists. Let $V=T_pE$,
+$D=\End_{\ZZ}(V)$ and
+$\rho:\Ga_k\to\GL(V)$. Choose $g_1,\ldots,g_l$ in $\Ga_k$
+such that their matrices generate $\ZZ[\rho(\Ga_k)]$ as a
+$\ZZ$-module. Then $c_p$ is the largest valuation of a
+nonzero elementary divisor of
+\begin{equation}\label{commutator}
+       D\longrightarrow D^l,\qquad
+       H\longmapsto
+       \big(H\rho(g_j)-\rho(g_j)H\big)_{j=1}^l ,
+\end{equation}
+taking zero for an empty list.
+\end{lem}
+\begin{proof}
+The matrix algebra in question is the $\ZZ$-span of the
+image, since the image is a group. It is a submodule of the finite free $\ZZ$-module $D$, so the
+indicated finite list exists. The integral kernel of
+\eqref{commutator} is $\OO\otimes\ZZ$ by the isogeny theorem
+of Faltings \cite{Faltings,AV}. For the integral statement one
+can also use the rational theorem and saturation. An element
+of $\OO$ killing $E[p^b]$ factors over $k$ through $[p^b]$
+and hence belongs to $p^b\OO$. In particular the integral
+endomorphism lattice is saturated after completion.
+
+Identify $E[p^a]$ with $V/p^aV$. A lift $H\in D$ of a map
+commuting with the Galois action modulo $p^a$ has image in
+$p^aD^l$ under \eqref{commutator}. In Smith coordinates,
+its components outside the kernel are divisible by $p^{a-c}$
+for $a>c$, where $c$ is the largest valuation above. Approximate
+the kernel component by an element of $\OO$ modulo $p^{a-c}$.
+This proves \eqref{precision}. If $c>0$, a basis vector for
+an elementary divisor of valuation $c$ commutes modulo $p^c$
+but is outside the reduction of the kernel modulo $p$.
+Thus no smaller constant works.
+\end{proof}
+
+When $\OO=\Z$ we have the convenient equivalent description
+\begin{equation}\label{primitive}
+ c_p=\max\big(\{0\}\cup
+ \{a\ge1:\text{some }h\in\EndG(E[p^a])
+                      \text{ is nonscalar on }M\}\big).
+\end{equation}
+Indeed this follows from the same Smith coordinates. Absolute
+irreducibility of $M$ forces $\OO=\Z$ and $c_p=0$ by Schur's
+lemma and saturation.
+
+\section{Prime-degree divisors and the normal closure}\label{geometry}
+
+\begin{lem}[Local choices on a genus-one curve]\label{divisors}
+Let $B/F$ be an elliptic curve, $t\in\Sel_p(B/F)$ and $X$
+the twist of $B$ by translations by a cocycle for $t$.
+There is a rational complete linear system of degree $p$ on $X$.
+In this system we can impose the following conditions simultaneously
+at distinct places.
+\begin{enumerate}
+\item At a finite place where $t_v=0$, the divisor can be a
+single totally ramified point of degree $p$, or a ramified
+quadratic pair and $p-2$ rational points.
+\item At any place the divisor can split into distinct rational
+points with one point in any specified nonempty local open.
+\end{enumerate}
+One extra place of the first type ensures the global divisor is
+a field point. At a place where the cocycle has been trivialized
+by a $p$-torsion translation, the totally ramified point in the
+first assertion can be taken arbitrarily close to the translated
+origin, with any given totally ramified field of degree $p$.
+\end{lem}
+\begin{proof}
+Over $\bar F$ use a coordinate $x$ on $B$ in which the action
+is $x\mapsto\sigma x+t_\sigma$. The class of $p[0]$ is invariant
+since $pt_\sigma=0$. Its descent obstruction in $\Br(F)$ dies
+at every place by local solubility of $X$ and the
+Picard--Brauer exact sequence. Brauer reciprocity therefore gives
+a line bundle over $F$. Riemann--Roch gives the complete system
+$\mathbf P^{p-1}$, with weak approximation. In any local coordinate
+based at a rational point of $X$ membership in the system prescribes
+the sum of the $p$ points. A translation by $p$-torsion does
+not change that sum.
+
+At a trivialized place use a small nonzero trace-zero element in
+the given degree-$p$ field. The formal exponential sends it to
+a point of trace zero. It has $p$ distinct conjugates since the
+degree is prime, the exponential is injective near zero and a
+nonzero base element cannot have trace zero. This also supplies
+a ramified quadratic pair when $p=2$. For $p>2$ choose a ramified
+quadratic pair and $p-2$ rational points completing the sum.
+When $p=3$ the single remaining point is rational and distinct
+from the pair.
+
+For complete splitting choose the first $p-1$ points freely and
+use the last to meet the sum. Coincidences exclude proper closed
+subsets of the product, including just finitely many halves of
+the sum for $p=2$. A nonempty local open is Zariski dense here,
+also at infinity. This argument also allows the sum constraint to
+be met inside an open subgroup if the target sum belongs to it
+and one chooses all the free points there. Near a reduced divisor
+the local fields and the individual branches persist, by the
+étale ordering cover and local continuity of separable factors.
+Thus the conditions are open and can be approximated simultaneously.
+\end{proof}
+
+We will also need a version for labels at a higher level. We give
+the cocycle formula since it explains the freedom retained during
+the induction.
+
+\begin{lem}[Descending a level]\label{lower}
+Suppose $T\in\Sel_{p^a}(B/F)$, $a\ge1$, and take
+$t=p^{a-1}T$. Use representatives with this equality on cocycles.
+Let $Y/F$ be given by a divisor of Lemma~\ref{divisors} and $x$
+the coordinate on $B$ of its $Y$-point. Thus
+$\dd x=-t$ on $\Ga_Y$, where $\dd x(\sigma)=\sigma x-x$.
+If $a>1$, choose $x'$ with $p^{a-1}x'=x$. Then
+\begin{equation}\label{descend}
+                  T'=\res_{Y/F}T+\dd x'
+\end{equation}
+is a $B[p^{a-1}]$-valued Selmer cocycle with the same
+Weil--Ch\^atelet image as $\res T$. At a split branch, changing
+$x$ by a local point $Q$ changes the reduction of $T'$ to level
+one by $\delta_p Q$. For $a=1$ the class of $\res t$ is
+$\delta_p(-p x)$ with $-p x\in B(Y)$.
+\end{lem}
+\begin{proof}
+Multiplication by $p^{a-1}$ annihilates the right side of
+\eqref{descend}. Changing $x'$ changes the cocycle by a
+coboundary at the new level. The unchanged locally trivial
+image gives Selmer membership. A change of $x$ by $Q$ adds
+$\delta_{p^{a-1}}Q$ to the class, proving the local assertion.
+The last formula follows from $\dd(-x)=t$.
+\end{proof}
+\begin{lem}[Independent symmetric groups]\label{wreath}
+At every step above, and at steps made by polynomial approximation,
+one may arrange the assertions about the normal closure and
+intermediate fields in Theorem~\ref{main}. At an individual step
+one can also keep the new field disjoint over the current field
+from any given finite extension of it.
+\end{lem}
+\begin{proof}
+Let $W$ be the normal closure of the current field $F/k$ and
+let $D/k$ be a fixed finite Galois avoidance field, enlarged at
+the start to include all fixed torsion fields we wish to protect.
+Assume $W\cap D=k$. Choose two fresh finite places of $k$ split
+completely in $WD$, in the normal closure of the extra extension
+of $F$, and in that of a finite field recording the current
+cocycle and torsion actions. At the first impose total ramification
+of degree $p$ at one branch of $F$. At the second impose a
+ramified quadratic pair with the rest split at one branch of $F$
+and complete splitting at every other branch. Lemma~\ref{divisors}
+applies, since all relevant cocycles vanish locally at these places.
+The first condition preserves degree $p$ after the stated base
+changes.
+
+Write $W'$ for the new normal closure over $k$, which contains
+$W$. Over $WD$ the action of $\Gal(W'D/WD)$ on the $p$ sheets
+above each embedding of $F$ is transitive, by the first place
+and conjugation. Inertia at the second place is a transposition
+supported in a single fibre. Here distinct embeddings of $F$
+give distinct branches at the chosen split place. By conjugation
+over $k$ every fibre has such a transposition. In a transitive
+action of prime degree the conjugates of a transposition connect
+all letters, since the connected components of their edges form
+an invariant partition. Those conjugates generate the full
+symmetric group and are still supported in just that fibre.
+Thus
+\[
+           \Gal(W'D/WD)=\prod_{\Hom_k(F,\bar k)}\mathfrak S_p .
+\]
+This is already the upper bound on $\Gal(W'/W)$. The action
+over $k$ consequently fills the wreath product by order, and
+$[W'D:D]=[W':k]$. This proves disjointness and the induction.
+
+A block containing a fixed leaf is either contained in its last
+fibre, in which case it is a singleton or that fibre, or meets
+two fibres. In the latter case the symmetric group supported
+in any fibre met by the block fixes a point of the block outside
+the fibre. It therefore preserves the block, which must be
+a union of whole fibres. Projection gives a block one stage
+earlier. Induction and the correspondence between blocks through
+a leaf and subgroups containing its stabilizer give exactly
+the fields of the tower.
+\end{proof}
+
+\begin{rem}[Compatible local identifications]\label{emb}
+To record a cocycle on a finite module we take a finite Galois
+extension through which both the action and the cocycle factor.
+When prescribing Frobenius values at split branches we first fix
+embeddings of the current recording field at the selected places.
+We keep the new field disjoint over the current field from this
+recording field by Lemma~\ref{wreath}. Thus each specified embedding
+and each selected branch of the new field extend simultaneously
+to the compositum, by linear disjointness. This lets us read
+values in one fixed global copy of the torsion module, even when
+the desired values at different primes must be independent.
+The same convention applies to split descendants of a given
+local test. For a finite tower one can maintain disjointness
+by including the compositum with the original recording field
+in the individual-step choices.
+\end{rem}
+\section{Lifting the torsion map across one step}\label{recursive}
+
+Fix a number field $F$ reached so far, let $a\ge1$ and put
+\[
+        n=p^a,\qquad m=p^{a-1},\qquad M=E[p].
+\]
+Write $\mathcal E_d(F)=\End_{\Ga_F}(E[d])$ for $d\ge1$.
+For the zero module $\mathcal E_1(F)$ consists of the zero map.
+A label $T\in\Sel_n(E/F)$ will be called surjective if
+\begin{equation}\label{onto}
+              T(\Ga_{F(E[n])})=E[n].
+\end{equation}
+This property is independent of the chosen cocycle.
+
+\begin{prop}[One-step comparison]\label{onestep}
+Let $T\in\Sel_n(E/F)$ be surjective or zero. Fix a representative
+cocycle, using the zero cocycle in the latter case. Put $t=mT$.
+One can choose a degree-$p$ field $Y/F$ by a divisor of
+Lemma~\ref{divisors} on the torsor of $t$, with the following
+property. Write $T'\in\Sel_m(E/Y)$ for the label in
+Lemma~\ref{lower}, taking $T'=0$ for $m=1$.
+
+Suppose $h\in\mathcal E_m(F)$, the label $h_*T'$ is Selmer,
+and $z\in S(F)$ satisfies
+\begin{equation}\label{agreement}
+        \res_{Y/F}z=[h_*T']\qquad\text{in }S(Y)
+                         \quad\text{or modulo }S(Y)_{\divi}.
+\end{equation}
+If $T$ is surjective there is $h'\in\mathcal E_n(F)$ with
+$h'|_{E[m]}=h$, such that $h'_*T$ is Selmer and
+\begin{equation}\label{back}
+               z=[h'_*T]\qquad\text{in }S(F)
+                         \quad\text{or modulo }S(F)_{\divi},
+\end{equation}
+respectively. If $T=0$, then $z$ is zero in the corresponding
+group.
+
+These assertions hold simultaneously for all $h,z$. The choices
+of Lemma~\ref{wreath} and prescribed complete splitting, with
+one open condition on a split branch as in Lemma~\ref{divisors},
+are available. If $m>1$ we may require $T'$ surjective.
+\end{prop}
+
+The proposition includes a useful case where $T=0$ but $T'$
+is surjective. A point of degree $p$ on $E$ with trace zero
+is then used to construct the field. The next label is its
+Kummer label at level $m$. The conclusion applies to all
+equivariant maps of that torsion applied to the point label,
+even when such maps are not induced by endomorphisms of $E$.
+
+\subsection{The tests}
+Fix $h\in\mathcal E_m(F)$ and consider every
+$w\in Z^1(F,E[n])$ representing a Selmer class with
+\begin{equation}\label{multiple}
+                           p w=h(pT)
+\end{equation}
+as cocycles. There are finitely many $w$ because the Selmer
+group and the group of coboundaries at this finite level
+are finite. If there is a $g\in\Ga_F$ for which
+\begin{equation}\label{failure}
+              T(g)=0,\qquad w(g)\notin(g-1)M ,
+\end{equation}
+choose one. The first condition and \eqref{multiple} put
+$w(g)$ in $M$.
+
+\begin{lem}\label{no-failure}
+If there is no such $g$, then in the surjective case $h$ extends
+to an $h'\in\mathcal E_n(F)$ with $w$ cohomologous to $h'T$.
+In the zero case $w$ is a coboundary.
+\end{lem}
+\begin{proof}
+For $T=0$ we have $p w=0$, so Lemma~\ref{detect} gives the
+result. Suppose \eqref{onto} holds. On $J=\Ga_{F(E[n])}$ the
+cocycles $w,T$ are homomorphisms. Any $g\in J$ with $T(g)=0$
+has $w(g)=0$, by absence of \eqref{failure}. By surjectivity
+there is a unique endomorphism $h'$ of $E[n]$ with
+$w|_J=h'T|_J$. Conjugation equivariance on $J$ makes $h'$
+equivariant over $F$. For every $v\in E[n]$, \eqref{multiple}
+gives $p h'(v)=h(pv)$, so $h'$ extends $h$.
+
+The cocycle $d=w-h'T$ has values in $M$ and vanishes on $J$.
+For any $g\in\Ga_F$, choose $u\in J$ with $T(u)=-T(g)$.
+Then $T(ug)=0$, $d(ug)=d(g)$ and $ug$ has the same action as
+$g$ on $M$. The absence of \eqref{failure} at $ug$ gives
+$d(g)\in(g-1)M$. Lemma~\ref{detect} proves the assertion.
+\end{proof}
+
+For each pair $h,w$ admitting \eqref{failure}, take a fresh
+place $v$ of good reduction away from $p$ with a marked
+Frobenius equal to the chosen $g$ in a finite Galois quotient
+recording the torsion action, $T$ and $w$. Use Chebotarev,
+avoiding all ramification of the recording field, the prescribed
+places and earlier choices of primes. We can choose the branch
+of the recording field so that the Frobenius equals the
+specified element of the conjugacy class. The cocycle
+$T$ is \emph{identically} zero on the decomposition group
+in this marking. The same holds for $t=mT$, so we may use the
+original geometric coordinate on the torsor.
+
+Choose a degree-$p$ divisor by Lemma~\ref{divisors}, using
+total ramification at each test place, with all geometric
+coordinates reducing to the origin. Impose also the prescribed
+splitting and wreath choices. For $m>1$ use two additional good
+primes split in a field recording $E[n],T$. On a split branch
+at each of them choose the reading of the level-$p$ reduction
+of $T'$ to be a member of a fixed basis of $M$, using the two
+different members. This is possible by Lemma~\ref{lower},
+the unramified Kummer description and Remark~\ref{emb}. These
+readings ensure that $T'$ on $\Ga_{Y(E[m])}$ has image mapping
+onto $M$ under multiplication by $m/p$. The image is a subgroup
+of $E[m]$ and hence all of $E[m]$, by reduction modulo $p$.
+
+\subsection{The sum and the diagonal}
+For this $Y$ let
+\[
+ U=\Res_{Y/F}E_Y,\qquad N:U\to E,\qquad i:E\to U,\qquad
+ A=\ker N,\qquad j:A\hookrightarrow U ,
+\]
+where $N$ is the sum and $i$ the diagonal. Thus $Ni=[p]$
+and $A$ is connected, as can be seen over $\bar k$. We use
+the inclusion $i:M\to A$ as well. Shapiro identifies
+$\Sha(U/F)$ with $S(Y)$ by the local decomposition of the
+Weil restriction. Under this identification $i_*$ is
+restriction. We first record the local consequence of total
+ramification.
+
+\begin{lem}\label{local-norm}
+At a test place $v$, the map
+\[
+         H^1(F_v,M)\xrightarrow{i_*}H^1(F_v,A)
+\]
+is injective on the unramified subgroup.
+\end{lem}
+\begin{proof}
+Let $u$ be an unramified cocycle with $iu=\dd L$ for
+$L\in A(\overline{F_v})$. Since unramified classes are
+local Kummer classes, write $u=\dd V$ on $E$ for a geometric
+$V$ with $pV\in E(F_v)$. Then $iV-L\in U(F_v)$ has sum
+$pV$. At a totally ramified prime of degree $p$ all conjugates
+of a point have the same reduction, rational over the ground
+residue field. The sum therefore reduces to a $p$-multiple.
+Good reduction and unique $p$-divisibility of the formal group
+give $pV\in pE(F_v)$. Thus $u$ is a coboundary in $M$.
+\end{proof}
+
+\subsection{Fixing the multiple as a cocycle}
+\begin{proof}[Proof of Proposition~\ref{onestep}]
+Let $X\in U(\bar k)$ be the tuple of the geometric coordinates
+of our divisor, indexed by embeddings of $Y$. These are conjugate
+points for the translation action on the torsor. In the ordinary
+Galois action on $U$ this gives
+\begin{equation}\label{tuple}
+                   \dd X=-i t,\qquad NX=0 .
+\end{equation}
+Indeed, for every $\sigma$ the coordinate at $\sigma\iota$ is
+$\sigma X_\iota+t(\sigma)$, which gives the first identity.
+The second is the geometric sum condition of the linear system
+$p[0]$. Choose $R\in A(\bar k)$ with $mR=X$. The cocycle
+$iT+\dd R$ takes values in $U[m]$ by \eqref{tuple}. Applying
+$h$ componentwise gives a cocycle
+\begin{equation}\label{b}
+            b=h(iT+\dd R)\in Z^1(F,U[m]),\qquad Nb=h(pT).
+\end{equation}
+This action of $h$ is equivariant, including the permutation of
+the coordinates, and preserves the kernel of the sum on torsion.
+The distinguished coordinate of $R$ is an $m$-division point of
+the distinguished coordinate of $X$. By Lemma~\ref{lower} and
+Shapiro, the class of $b$ in $H^1(F,U)$ is exactly the image
+of $h_*T'$.
+
+Suppose \eqref{agreement} holds. Write $[b]$ for that class
+on $U$. In the actual case take $z'=z$ and $\beta=0$. In the
+reduced case choose $d_0\in\Sha(U/F)_{\divi}$ with
+\[
+                          p d_0=i_*z-[b]
+\]
+and put
+\[
+             z'=z-N_*d_0,\qquad
+             \beta=([p]-iN)_*d_0\in\Sha(A/F)_{\divi}.
+\]
+Here $[p]-iN$ has target $A$. In both cases
+\begin{equation}\label{cohomology}
+                 i_*z'=[b]+j_*\beta,\qquad \pi_F z'=\pi_F z .
+\end{equation}
+Take cocycles $\alpha$ of $z'$ on $E$ and $\beta_0$ of
+$\beta$ on $A$. By \eqref{cohomology} there is $D\in U(\bar k)$
+with $i\alpha=b+j\beta_0+\dd D$. Choose $V\in E(\bar k)$ with
+$pV=ND$. Write $w=\alpha-\dd V$ and $D_0=D-iV$. Then
+\begin{equation}\label{cochains}
+             i w=b+j\beta_0+\dd D_0,\qquad D_0\in A(\bar k).
+\end{equation}
+Taking the sum in \eqref{cochains} gives $p w=h(pT)$
+\emph{as cocycles}. In particular $w$ has values in $E[n]$.
+Its image in $H^1(F,E)$ is the locally trivial class $z'$, so
+$w$ represents a Selmer class. This places $h,w$ on the finite
+list considered before choosing $Y$.
+
+Suppose the pair admitted \eqref{failure} and take its test
+place. The cocycle $T$ is identically zero there.
+By construction $X$ is an $F_v$-point of $U$ all of whose
+coordinates are in the formal group. Take its unique formal
+$m$-division $e$. Its sum is zero by \eqref{tuple} and
+uniqueness of formal division. Thus $R-e\in A[m]$. Locally
+\eqref{b} now gives
+\[
+                   b=\dd\big(h(R-e)\big)
+\]
+in the kernel of the sum. The local cocycle $w$ has values
+in $M$ by \eqref{multiple}. It is unramified by choice of
+the test place. Equation \eqref{cochains} and local triviality
+of $\beta$ show that its image in $H^1(F_v,A)$ is zero.
+Lemma~\ref{local-norm} makes it a coboundary in $M$, contrary
+to \eqref{failure} on the marked Frobenius.
+
+Consequently Lemma~\ref{no-failure} applies. In the surjective
+case $h'_*T$ represents the class of $w$ at level $n$ and
+therefore is Selmer with image $z'$. In the zero case $z'=0$.
+These are exactly the asserted conclusions.
+\end{proof}
+
+\begin{rem}
+The two special uses of the sum are different. Choosing $R$
+in the connected kernel gives $Nb=h(pT)$ exactly. Adjusting
+$\alpha$ and $D$ together then fixes $p w$ exactly. A relation
+only between their Weil--Ch\^atelet images would leave the
+level of the discrepancy in \eqref{failure} undetermined.
+\end{rem}
+
+\subsection{One more level at a point of trace zero}
+The zero-input case of Proposition~\ref{onestep} has a further
+consequence. Although the surjectivity argument of
+Lemma~\ref{no-failure} is unavailable, the torsion map itself
+can still be lifted. This uses a second set of ramified primes.
+
+\begin{prop}\label{zero}
+In Proposition~\ref{onestep} take $T=0$, $m>1$. The degree-$p$
+field $Y/F$ and point $Q\in E(Y)$ of trace zero, with
+$T'=\delta_m Q$, may be chosen so that every $h\in\mathcal E_m(F)$
+occurring in \eqref{agreement} extends to an element of
+$\mathcal E_n(F)$. All the other conclusions of the proposition
+remain valid.
+\end{prop}
+\begin{proof}
+Put $G=\Gal(F(E[n])/F)$. For every $g\in G$ and every
+$U_0\in M^g$ take a fresh place $v$ of good reduction away
+from $p$ with marked Frobenius $g$. Here $U_0$ is an
+$F_v$-rational point of order dividing $p$. Add these places
+to the construction, requiring total ramification of degree
+$p$ and $Q$ reducing to $U_0$. This is allowed in the system
+$p[0]$ by translating the formal choice by $U_0$. Use separate
+places for all the tests in the earlier proof, which still
+require reduction to zero.
+
+Suppose \eqref{agreement} holds. With the notation of
+\eqref{tuple}--\eqref{cochains}, $X$ is now $Q$ regarded as
+a point of $U(F)$ and $b=h\,\dd R$, where $R\in A(\bar k)$
+satisfies $mR=Q$. Thus $b$ itself takes values in $A[m]$.
+The earlier tests made $w$ a coboundary in $M$, by
+Lemma~\ref{no-failure}. In \eqref{cochains} its diagonal is
+therefore a coboundary in $A$. Since $\beta$ is locally
+trivial on $A$, this proves
+\begin{equation}\label{localb}
+                       [b]_v=0\quad\text{in }H^1(F_v,A)
+\end{equation}
+at every place, also for the reduced agreement.
+
+Work at the additional place for $g,U_0$ and put $K=F_v$.
+Choose $S\in E[n]$ with $mS=U_0$, and let $j_1$ denote
+inclusion into one geometric coordinate of $U$. The unique
+formal $m$-division point $e$ of $Q-iU_0$ is rational over $K$
+and has sum zero. We may use the local choice
+\[
+                        R=iS+e-j_1(pS).
+\]
+Indeed $NR=0$ and $mR=Q$, so it differs from the original
+choice by an element of $A[m]$. The local cocycle $\dd S$
+has values in $E[m]$ and is unramified. Write $h\,\dd S=\dd V$
+on $E$ for a geometric point $V$, by the local Kummer
+description. As a cocycle on $U$ the local representative is
+then
+\[
+                 b=\dd\big(iV-j_1(h(pS))\big).
+\]
+Here $j_1$ need not be defined over $K$. We use that $h$
+is equivariant on the full permutation module and that
+$j_1(pS)$ is $m$-torsion. By \eqref{localb} we can subtract a
+primitive in $A$ to obtain a rational point of $U(K)$ with
+sum $pV-h(pS)$. The local norm calculation of
+Lemma~\ref{local-norm} gives
+\[
+                           pV-h(pS)\in pE(K).
+\]
+
+Take any linear lift $\widetilde h$ of $h$ to $E[n]$.
+Then $V-\widetilde h S$ is a $p$-division point of this
+rational point. The value of its Kummer cocycle at the
+marked Frobenius belongs to $(g-1)M$. On the other hand
+this value is
+\begin{equation}\label{commtest}
+     h(gS-S)-(g\widetilde hS-\widetilde h S)
+                      =(\widetilde h g-g\widetilde h)S .
+\end{equation}
+For $g\in G$ the difference
+$\widetilde h-g\widetilde h g^{-1}$ vanishes on $E[m]$ and
+has image in $M$. Define $D(g)\in\End(M)$ by
+\[
+             \big(\widetilde h-g\widetilde h g^{-1}\big)P
+                         =D(g)(mP)\qquad(P\in E[n]).
+\]
+This is a cocycle for the conjugation action on $\End(M)$.
+Its values have trace zero. In compatible bases its matrix is
+obtained from the difference of two conjugate matrices modulo
+$n$ by dividing by $m$ and reducing modulo $p$.
+Since $g U_0=U_0$, \eqref{commtest} gives
+\begin{equation}\label{fix-test}
+                   D(g)U_0\in(g-1)M\qquad(U_0\in M^g).
+\end{equation}
+
+For $g$ acting trivially on $M$ this says $D(g)=0$.
+Consequently $D$ descends to the residual image. We show
+that it is a coboundary there. It suffices by transfer to
+check a Sylow $p$-subgroup, which is trivial or cyclic of
+order $p$. In the latter case write a generator as an upper
+unipotent matrix in a suitable basis. Its fixed line and
+the image of $g-1$ both equal the first coordinate line.
+Thus \eqref{fix-test} says that $D(g)$ is upper triangular.
+The traceless upper triangular matrices are exactly the
+image of
+\[
+                       L\longmapsto L-gLg^{-1}
+                  \quad\text{on }\End(M).
+\]
+Indeed the inclusion is direct and the kernel has dimension
+two, being the centralizer of a nonidentity unipotent. This
+also holds in characteristic two. Hence the restriction
+of $D$ to this cyclic group is a coboundary.
+
+We have proved $D(g)=L-gLg^{-1}$ on all of $G$ for a single
+$L\in\End(M)$. Subtracting $P\mapsto L(mP)$ from
+$\widetilde h$ gives an equivariant extension of $h$.
+\end{proof}
+
+\section{Construction along the marked chain}\label{primary}
+
+We prove Theorem~\ref{degree}, including the assertions of
+Theorem~\ref{main}. Fix the lifted generators and their order
+in the chain. For a lifted generator $x$ of quotient order
+$p^e$, the image at the start of its block is killed by
+$p^e$ since $p^e x$ belongs to the preceding mark. Its order
+there may be smaller. No independence of the generators is
+needed.
+
+Enlarge the original Galois avoidance field to include all
+the finite torsion fields used below. At a given $p$ it
+suffices to include the level $1+\max(e+c_p)$ over the
+generators for that prime. Thus the images of the actions
+at the required levels stay unchanged. All maps in
+$\mathcal E_d$ considered over a current field at those levels
+are equivariant already over $k$. Require complete splitting
+at every bad place, at infinity and at the places over all
+primes dividing $|C|$, in addition to the requested splitting
+set. We call these the protected places. We use
+Lemma~\ref{wreath} at every step with the original $k$.
+
+\subsection{Reversing a sequence of steps}
+We first record a direct consequence of
+Proposition~\ref{onestep}. Suppose $P$ is a current field
+and $T$ a surjective label at level $p^a$ over $P$. Use
+$a$ successive steps of that proposition, taking the new
+label at every step and keeping it surjective if the next
+coefficient module is nonzero. After $d$ steps, $1\le d\le a$,
+the restriction of $[T]$ is represented at level $p^{a-d}$
+and hence killed by $p^{a-d}$. At $d=a$ it is zero.
+
+Conversely every loss from $P$ to the field after $d$ steps
+has a representative over $P$ of the form
+\begin{equation}\label{block}
+     h_* T,\qquad h\in\mathcal E_{p^a}(k),\qquad
+                    h|_{E[p^{a-d}]}=0
+\end{equation}
+on the actual group, or its projection on the reduced group.
+Indeed start at that field with the zero map on the remaining
+level. Apply Proposition~\ref{onestep} backwards. The old
+class at every comparison is the restriction of the class
+from $P$, and every new representative supplied is Selmer.
+Each map extends the preceding one, so the resulting map
+vanishes on the whole indicated submodule. This proves
+\eqref{block}.
+
+\subsection{A positive precision constant}
+Suppose $c=c_p>0$. At the start of a generator $x$ of
+quotient order $p^e$, write $F$ for the current field.
+Take $s\in\Sel_{p^e}(E/F)$ representing the restriction of
+$x$. Put
+\[
+                        a=e+c-1,\qquad m=p^a .
+\]
+In particular $a\ge e\ge1$. Use Proposition~\ref{zero} over
+$F$, with $n=pm$ and initial label zero. This gives
+a degree-$p$ field $Y$ and a point $Q\in E(Y)$ of trace zero.
+The step is injective on both old groups, by comparison with
+the zero map. This realizes the first index $l=a$, since
+$p^a x$ already dies over $F$.
+
+At all protected places require every branch of $Q$ to be
+in $mE(F_v)$. This open subgroup contains the prescribed sum
+zero, so Lemma~\ref{divisors} applies. At two further good
+primes split in a field recording $s$ and $E[m]$ give
+$\delta_p Q$ on one split branch each the two readings of
+a basis of $M$. Use the embeddings of Remark~\ref{emb}.
+Then the label
+\begin{equation}\label{initial}
+                 T=\res_{Y/F}s+\delta_m Q\in\Sel_m(E/Y)
+\end{equation}
+is surjective. Here we include the coefficients of $s$ in
+$E[m]$. At the two chosen branches the first term has zero
+readings and the second gives a basis upon reduction to
+level $p$, ensuring surjectivity on the torsion kernel.
+
+Apply the preceding sequence to $T$ over $Y$. After $d$ more
+steps the restriction of $x$ is killed by $p^{a-d}$. Suppose
+$z\in S(F)$ is lost at that field, exactly or on the reduced
+group. By \eqref{block} the restriction of $z$ to $Y$ is
+represented in the relevant group by $h_*T$ with $h$ on
+$E[m]$ vanishing on $E[p^{a-d}]$. The label $h_*s$ is Selmer
+over $F$. Indeed at the protected places each branch is split
+and the point term in \eqref{initial} vanishes locally.
+Everywhere else an equivariant map takes unramified classes
+to unramified classes. The same reasoning gives the Selmer
+condition for $h_*\delta_m Q$ on $Y$.
+
+Now $z-[h_*s]$ agrees over $Y$ with the image of
+$h_*\delta_m Q$, exactly or modulo divisibles. The zero-input
+comparison gives $z=[h_*s]$ in the relevant group. Moreover
+Proposition~\ref{zero} extends $h$ equivariantly to
+$E[pm]=E[p^{e+c}]$. Consequently \eqref{precision} makes
+$h|_{E[p^e]}$ the restriction of some $\alpha\in\OO$.
+The vanishing in \eqref{block} forces this endomorphism to
+kill $E[p^{\min(e,a-d)}]$. It is therefore divisible in
+$\OO$ by $p^{\min(e,a-d)}$, by factorization through
+multiplication. It follows that
+\[
+              [h_*s]=\alpha[s]\in\OO p^{a-d}[s],
+\]
+including the zero case $a-d\ge e$. This proves both
+relative kernels from $F$, at every index of this block.
+The cost is $1+a=e+c$ steps.
+
+\subsection{Zero precision constant and no inflated error}
+Suppose $c_p=0$. Every residual equivariant endomorphism is
+induced by $\OO$. In particular the residual image $G_p$ does
+not act solely by scalars, since its commuting algebra has
+dimension $\operatorname{rank}_{\Z}\OO\le2$. Thus for every
+submodule $W\subseteq M$, an equivariant map $W\to M$
+extends to an equivariant endomorphism of $M$. Only a line
+needs checking. Its image lies in that same line, since
+otherwise the two independent lines would carry the same
+character, making the entire action scalar. We can then use
+a scalar endomorphism.
+
+If $I_p=0$, a single step realizes the desired addition at
+each index $l=e-1,\ldots,0$. Indeed at the current field $F$
+the restriction of $p^l x$ is killed by $p$ by the previous
+steps. Use any $T\in\Sel_p(E/F)$ representing it, without
+requiring surjectivity. In the proof of
+Proposition~\ref{onestep} with $n=p$, $m=1$, all the tests
+and cochain identities before the use of
+Lemma~\ref{no-failure} apply unchanged. Thus the chosen
+field splits $[T]$ and any actual or reduced loss has a
+Selmer representative $w$ with
+\[
+           T(g)=0\quad\Longrightarrow\quad
+                      w(g)\in(g-1)M\qquad(g\in\Ga_F).
+\]
+On $J=\Ga_{F(M)}$, $w$ therefore factors through $T$ by
+an equivariant map $T(J)\to M$. Extend that map to $M$,
+and take an inducing $\alpha\in\OO$. The difference
+$w-\alpha T$ is Selmer and vanishes on $J$, hence is inflated
+from $H^1(G_p,M)$. This same inflation over $k$ is Selmer.
+At protected places use complete splitting, and at every
+other place of $k$ the inflation is unramified at a prime
+of good reduction away from $p$. As $I_p=0$, the difference
+has zero image on $E$ already over $k$ and therefore over
+$F$. This proves that the two relative kernels are precisely
+$\OO[T]$ and its projection.
+
+For later use we check that $H^1(G_p,M)=0$ whenever $M$
+is irreducible. If $p\nmid |G_p|$, use averaging. For odd
+$p\mid |G_p|$, take a nonidentity unipotent and a conjugate
+with different fixed line, which exists by irreducibility.
+Their powers in the basis of the two lines give both elementary
+root groups. Hence $G_p$ contains $\SL_2(\FF)$ and in
+particular $-1$. Comparing a cocycle on $(-1)g$ and $g(-1)$
+shows that $2$ kills cohomology. For $p=2$, an irreducible
+image of even order is $\mathfrak S_3$. Its normal subgroup
+of order three has no invariants and vanishing positive
+cohomology on $M$, giving the result by inflation--restriction.
+This proves the assertion about $\varepsilon_p$ in the theorem.
+
+One can describe a necessary condition for $I_p\ne0$ more
+explicitly. After the preceding paragraph only the reducible
+case with $p\mid |G_p|$ needs checking. In upper triangular
+coordinates let $\chi_1,\chi_2$ be the two diagonal characters.
+The upper unipotent group $U$ is normal of order $p$ and
+restriction to it is injective on first cohomology. For $p=2$
+and a generator $u$ of $U$, the kernel and image of $u-1$
+coincide, giving $H^1(U,M)=0$. For odd $p$ the norm of $U$
+on $M$ is zero and
+\[
+                       H^1(U,M)=M/(u-1)M .
+\]
+Conjugation on this line is by $\chi_2^2/\chi_1$. Indeed the
+quotient contributes $\chi_2$ and inverse conjugation of the
+generator contributes $\chi_2/\chi_1$. A nonzero restriction
+must be invariant. Thus $I_p\ne0$ forces $p$ odd and
+$\chi_1=\chi_2^2$, so the determinant is the cube of a character.
+Over $\Q$ the cyclotomic determinant is onto, which rules this
+out when $p\equiv1\bmod3$.
+
+\subsection{One point for all primes with a possible inflated error}
+For every prime $p$ with $\varepsilon_p=1$ it suffices to have
+a point $Q$ defined over the current field with $\delta_p Q$
+surjective. Indeed at each index $l=e-1,\ldots,0$ take any
+label $s$ at level $p$ representing the current image of
+$p^l x$. As before that image is killed by $p$. We may take
+\begin{equation}\label{shared}
+                      T=s+\lambda\delta_p Q
+\end{equation}
+surjective with $\lambda\in\Z$. On the torsion kernel the
+image of each such label is a $G_p$-submodule. Each maximal
+proper submodule of $M$ can contain that image for at most
+one $\lambda\bmod p$, by subtraction and surjectivity of
+the point label. There are fewer than $p$ such submodules.
+Indeed $G_p$ contains a nonscalar element, so there are at
+most two invariant lines, and at $p=2$ two such lines would
+make the action trivial. In the irreducible case there is
+just the zero maximal submodule. Hence some $\lambda$ makes
+the image all of $M$.
+
+Apply Proposition~\ref{onestep} with $n=p$ to \eqref{shared}.
+Every relative loss is represented by $h_*T$ with $h$ induced
+by an element of $\OO$ since $c_p=0$. The point term then
+contributes zero on $E$. Hence the relative kernel is exactly
+the restriction of $\OO p^l x$, and the reduced kernel is its
+projection. The lower inclusions follow from splitting the
+torsor of $T$.
+
+We produce a point with all these surjectivities in the
+\emph{first} degree-$p_0$ step. If $\varepsilon_{p_0}=1$,
+use the preliminary step of the theorem, applying
+Proposition~\ref{onestep} with zero input and $n=p_0$.
+This step is injective on both old groups and gives a point
+$Q$ of trace zero. If $\varepsilon_{p_0}=0$, simply perform
+the first step of the first generator as described above.
+Its divisor on a translation torsor has a coordinate $y$
+on $E$ with $\dd y$ valued in $E[p_0]$ over the resulting
+field. Take $Q=-p_0 y$, a rational point over that field.
+In this latter case all primes needing a point differ from $p_0$.
+
+For each required $p$ use two further fresh good primes split
+in a field recording the initial cocycle and $E[p]$, with
+residue characteristics away from $pp_0$. On a split branch
+at each prime prescribe the reading of $\delta_p Q$ to give
+the two members of a basis of $M$. In the preliminary step
+this uses the free choice of a branch on $E$ with the other
+branches completing the prescribed sum. In the other case
+the initial translation cocycle is zero locally and multiplication
+by $-p_0$ is invertible on $E(k_v)/pE(k_v)$, so the freedom
+to prescribe the coordinate $y$ suffices. All primes are
+distinct and these choices are compatible with the earlier
+ones. Use the fixed embeddings in Remark~\ref{emb}. Through
+all subsequent steps protect the recording fields of these
+point labels by relative disjointness. Their restrictions
+then remain surjective as needed.
+
+There are two further situations where the preliminary step
+at $p_0$ can be omitted even when $\varepsilon_{p_0}=1$.
+If a point of $E(k)$ already has surjective label at $p_0$,
+protect that label throughout. Alternatively, suppose that
+$I_{p_0}\subseteq\OO p_0^{e-1}x$ for the first generator $x$
+of order $p_0^e$. Apply the level-$p_0$ argument with arbitrary
+label for $p_0^{e-1}x$. Its inflated difference contributes at
+most $I_{p_0}$, already included in the desired first kernel.
+At all further steps the restriction of $I_{p_0}$ is zero,
+so that argument continues to work. In either situation
+use the first generator step to supply a point for the other
+primes as above.
+
+\subsection{Completion of the construction}
+The preliminary step, when used, is injective on both
+groups. At each subsequent block the calculation gives the
+relative kernels from its starting field at every intervening
+level. Suppose the old kernels from $k$ at that starting
+field are $D$ and $\pi_kD$. If the new relative kernels
+are the restriction of $\OO p^l x$ and its projection,
+their preimages from $k$ are
+\[
+                   D+\OO p^l x,\qquad \pi_k(D+\OO p^l x).
+\]
+This proves the claimed filtration by induction. At the end
+of every marked quotient the lifted generators give exactly
+the required next subgroup. All costs use the orders in the
+quotients, so summing the steps gives \eqref{bound}. Lemma~\ref{wreath} gives the promised intermediate fields, normal
+closure and disjointness. This proves Theorems~\ref{main}
+and~\ref{degree}.
+
+\subsection{Interleaving generators}
+The preceding construction charges the precision constant for
+each generator used in a marked quotient. For some chains one
+can reduce that number.
+
+\begin{cor}\label{interleave}
+Choose generators of each $C[p^\infty]$ itself as an $\OO$-module,
+of orders $p^{e_i}$ with $e_i>0$, and use the counts $b_p,r_p$ for
+these generators. Interleave the individual steps of their
+blocks in any order preserving the order inside each block.
+Then \eqref{bound} still suffices, taking $p_0$ to be the
+prime of the first generator started. At every stage the
+kernel from $k$ equals
+\[
+                        \sum_i\OO p^{e_i+c_{p_i}-d_i}x_i ,
+\]
+where the $i$-th generator $x_i$ has prime $p_i$ and $d_i$
+steps of its block have been performed. The reduced kernel
+is its projection. In particular any chain given by such sums
+with nondecreasing $d_i$ can be marked at this cost.
+\end{cor}
+\begin{proof}
+While a block is paused, keep the recording field of its
+current label disjoint in every intervening step. This
+preserves the surjectivity needed when the block resumes.
+The lower inclusions follow from the current level of each
+label, or the initial order for a block not yet started.
+
+For the upper inclusion go backwards from the specified stage.
+We give details because the relative kernel of an entire
+block cannot be invoked when its steps are interleaved. At
+the current stage of the backwards argument write the
+restriction of the old loss, after subtracting contributions
+already accounted for over $k$, as a sum of images of
+transformed labels on the paused blocks with $c_{p_i}>0$.
+Here each label is acted on by an equivariant map of its
+current torsion module and the resulting label is Selmer.
+Use the same convention after projection in the reduced case.
+Initially all these maps are zero on the respective remaining
+levels $p_i^{e_i+c_{p_i}-d_i}$.
+
+When reversing a step of one generator, the terms for all
+other generators are restrictions from the preceding field.
+Indeed these labels were simply restricted at the step,
+and their maps are already equivariant downstairs. The
+transformed labels are Selmer downstairs since every protected
+place splits and elsewhere the untransformed labels are
+unramified at good places away from their torsion primes.
+First subtract all these other terms over the preceding field.
+For a step with $c_p=0$ the relative calculation accounts
+for the remainder by an old multiple of the corresponding
+generator. For an ordinary descent step with $c_p>0$, apply
+Proposition~\ref{onestep} to lift that generator's map while
+keeping the other maps unchanged. When the initial trace-zero
+step of that block is reached, its map still vanishes on the
+original remaining level. The proof using \eqref{initial} and
+Proposition~\ref{zero} now applies to the remainder after
+the other subtractions. This accounts for a term from the
+indicated summand over $k$ and removes the block. The same
+argument with zero map applies if only its first step was taken.
+
+After all the blocks, any preliminary step is injective, so
+the total old loss lies in the displayed sum, or its projection
+in the reduced case. To mark a given chain of such sums,
+increase the counts from one specified tuple to the next
+one coordinate at a time.
+\end{proof}
+
+\section{The constants over the rationals}\label{overq}
+We prove Corollary~\ref{rational}. Here $\OO=\Z$ and we may
+use \eqref{primitive}. We use the classification of rational
+cyclic isogeny degrees, in the form of \cite[Theorem 4.6]{CLR}.
+In particular the largest allowed powers of $2,3,5$ are
+respectively $16,27,25$, and no $p^2$ for $p\ge7$ occurs.
+
+\subsection{Two independent cyclic directions}
+Suppose that $E[p^a]$ decomposes as the direct sum of two
+Galois-stable cyclic subgroups of order $p^a$. Then some
+elliptic curve over $\Q$ has a rational cyclic isogeny of
+degree $p^{2a}$. Indeed take the two quotients by the indicated
+subgroups and compose the dual of the first quotient with the
+second quotient. In a lifted basis $e_1,e_2$ of $T_pE$, the
+two quotient lattices are
+\[
+  \ZZ p^{-a}e_1+\ZZ e_2,\qquad
+  \ZZ e_1+\ZZ p^{-a}e_2 .
+\]
+In these coordinates the composite acts by $p^a$ from the
+first to the second, with cyclic cokernel of order $p^{2a}$.
+Here we use the elementary lattice convention that quotienting
+by a finite subgroup in $(T_pE\otimes\Q_p)/T_pE$ enlarges the
+lattice by its inverse image. This follows by identifying the
+rational Tate modules by the quotient isogeny and examining
+the kernel on the quotient by the lattices.
+
+Let $\tau$ be complex conjugation. Its eigenvalues on the
+rational Tate module are $1,-1$ by its order and determinant.
+For odd $p$ the two projectors $(1\pm\tau)/2$ are integral.
+An $h$ as in \eqref{primitive} is diagonal in this eigenbasis,
+with diagonal entries distinct modulo $p$. Commutation with
+$h$ forces every Galois element to be diagonal modulo $p^a$.
+The two directions above therefore exist. The isogeny
+classification gives $a\le1$ for $p=3,5$ and excludes positive
+$a$ for $p\ge7$.
+
+At $p=2$ we need to exclude a map $h$ commuting modulo eight
+whose reduction modulo two is nonscalar. If $\tau$ is trivial
+modulo two then both projectors are again integral. In the
+eigenbasis the off-diagonal entries of $h$ are divisible by
+four by commutation with $\tau$. Its diagonal entries thus
+differ modulo two. The characteristic polynomial has two
+distinct roots modulo two, lifting to roots with unit difference
+modulo eight. The resulting two projectors for $h$ give two
+independent Galois-stable cyclic groups of order eight, contrary
+to the exclusion of degree $64$.
+
+\subsection{Nontrivial conjugation at two}
+Suppose now that $\tau$ acts nontrivially on $E[2]$. It has a
+cyclic vector on $T_2E$, since a vector and its conjugate
+can be taken independent modulo two. Its centralizer modulo
+eight is therefore $(\Z/8)[\tau]$, as follows by prescribing
+the image of that vector. A candidate $h$ has the form
+$a+b\tau$ with $b$ odd. Thus every Galois element commutes
+with $\tau$ modulo eight. In particular the line of $\tau$-fixed
+two-torsion is rational.
+
+Quotient $E$ by this line to obtain $B$. In the basis $v,\tau v$
+above the quotient lattice has basis
+\[
+             f_1=(v+\tau v)/2,\qquad f_2=(v-\tau v)/2 .
+\]
+These are eigenvectors of $\tau$. In these coordinates
+\[
+  T_2 B=\Z_2^2,\qquad T_2 E=\{(x,y)\in\Z_2^2:x\equiv y\pmod2\}.
+\]
+Write the action of a Galois element on $T_2 B$ as
+$\left(\begin{smallmatrix}u&b\\ c&v'\end{smallmatrix}\right)$.
+The commutator with $\tau$ applied to $(1,1)$ has coordinates
+$(-2b,2c)$ up to simultaneous sign. It belongs to $8T_2 E$.
+It follows for every element that
+\begin{equation}\label{parity}
+           b,c\in4\Z_2,\qquad b/4\equiv c/4\pmod2 .
+\end{equation}
+In particular $B$ has full rational two-torsion. Enlarging
+its lattice by $f_i/2$ gives another curve with full rational
+two-torsion, for each $i=1,2$. Enlarging instead by $f_i/4$
+gives curves $B_1,B_2$ with the \emph{same} two-torsion field.
+Indeed in the respective enlarged bases the actions modulo
+two are lower and upper unipotent, with entries $c/4$ and
+$b/4$ modulo two. These characters agree by \eqref{parity}.
+
+\subsection{The two terminal two-torsion fields}
+We show that this equality of fields is impossible. In an
+equation with three real roots, call the smallest and largest
+roots the outer roots. For a curve with full rational
+two-torsion, the two real eigendirections modulo two correspond
+to the outer roots. In fact enlarging the lattice along either
+eigendirection preserves triviality of $\tau$ modulo two.
+For a root translated to zero in
+\[
+                        y^2=x(x^2+A x+B')
+\]
+the quotient by that root has equation
+\begin{equation}\label{quotient}
+                  y^2=x\big(x^2-2A x+A^2-4B'\big),
+\end{equation}
+with dual kernel at zero, by the usual two-isogeny formula
+\cite{Sil}. Its other roots are $A\pm2\sqrt{B'}$. The product
+$B'$ of the differences from the original root is negative
+exactly at the middle root. This identifies the two real
+eigendirections. After a first quotient the dual kernel is
+the opposite outer root, as is also seen below. The next
+quotient along the same lattice direction uses the other
+outer root, since the composite is cyclic of degree four.
+
+Write the roots of $B$ as $0,a,b$ after translation, with
+$0<a<b$. Full rational two-torsion on both first quotients
+implies $ab$ and $b(b-a)$ are squares, by \eqref{quotient}.
+Thus we may write
+\[
+            a=\lambda m^2,\qquad b=\lambda h^2,\qquad
+            m^2+n^2=h^2 ,
+\]
+where $\lambda>0$ is rational and $m,n,h$ are positive
+integers with $\gcd(m,n)=1$. Indeed the ratios $a/b$ and
+$(b-a)/b$ are rational squares, so clear the denominators of
+the corresponding unit-circle point. The roots on the first
+quotient by the smallest root are
+\[
+              -\lambda(h+m)^2,\quad -\lambda(h-m)^2,\quad 0 ,
+\]
+and on the first quotient by the largest they are
+\[
+                    0,\quad\lambda(h-n)^2,\quad\lambda(h+n)^2 .
+\]
+Applying \eqref{quotient} at the outer root other than zero
+in each case shows that the terminal two-torsion fields, in
+some order, are
+\[
+                        \Q(\sqrt{mh}),\qquad \Q(\sqrt{nh}).
+\]
+For example, the product of differences at the smallest root
+on the first list is $4\lambda^2(h+m)^2hm$.
+Equality of the fields implies $mn$ is a square, also when
+both fields are trivial. Since $m,n$ are coprime they would
+both be squares.
+
+For completeness, a solution in positive integers of
+$r^4+s^4=t^2$ is impossible by descent. Take one with minimal
+$t$, necessarily primitive, and take $r$ odd and $s$ even
+by reduction modulo four. The primitive right triangle gives
+\[
+        r^2=u^2-v^2,\qquad s^2=2uv,\qquad t=u^2+v^2
+\]
+with $u,v$ coprime, $u$ odd and $v$ even. The parity follows
+also from $r^2$ modulo four. Hence $u=A_0^2$ and $v=2B_0^2$.
+The primitive right triangle with legs $r,v$ and hypotenuse
+$u$ gives $v=2cd$, $u=c^2+d^2$ for coprime $c,d$. Now
+$cd=B_0^2$, so both are squares, giving another solution to
+the initial equation with right-hand parameter $A_0<t$.
+This contradiction proves $c_2\le2$ and finishes the proof of
+Corollary~\ref{rational}, using also the determinant observation
+in Section~\ref{primary}.
+
+\begin{rem}
+The bounds on the precision constants over $\Q$ are attained.
+For instance $E:y^2=x(x-9)(x-25)$ has full rational two-torsion,
+and so do the quotients by the two outer roots, since the
+products of differences are $225$ and $400$. In a lifted
+basis for those two lines both off-diagonal entries of each
+Galois element are therefore divisible by four. Thus there
+is a nonscalar invariant projector modulo four and $c_2=2$.
+For $p=3,5$ the middle vertex of a rational cyclic
+$p^2$-isogeny has two independent rational order-$p$ directions,
+giving $c_p=1$. Existence of those isogenies follows from the
+same classification. These examples concern the constants
+in \eqref{precision}. We make no general sharpness assertion
+for the extension degrees.
+\end{rem}
+
+
+
+\subsection{Reading the constant from a rational equation}
+
+The exceptional cost at two can be recognized without computing
+the action on higher torsion. Squares in this test are taken in
+$\Q$. All the displayed equations here are nonsingular.
+
+\begin{prop}\label{rootcriterion}
+For $E/\Q$, $c_2=0$ exactly for full image on $E[2]$.
+One has $c_2=2$ exactly in one of the following two cases.
+\begin{enumerate}
+\item All three roots are rational. After translation write
+$E:y^2=x(x-a)(x-b)$ with $0<a<b$. Both $ab$ and $b(b-a)$
+are squares.
+\item There is only one real root. It is rational and in the
+equation $E:y^2=x(x^2+A x+B)$ based there, both $B$ and
+$4B-A^2$ are squares.
+\end{enumerate}
+In all other cases except full image one has $c_2=1$.
+For $p=3,5$ one has $c_p=1$ precisely when $E[p]$ admits
+two independent stable lines.
+\end{prop}
+\begin{proof}
+Every proper subgroup of $\GL_2(\F_2)$ is cyclic and has a
+nonscalar commuting endomorphism. The full group has only
+scalars. Use \eqref{primitive}. The claim at odd primes follows
+from the projectors already used and the bounds of
+Corollary~\ref{rational}.
+
+If complex conjugation is trivial modulo two, a nonscalar
+reduction of an endomorphism commuting modulo four must be
+diagonal with distinct eigenvalues in the real eigenbasis,
+by the same calculation as for modulus eight. Thus every
+Galois element is trivial modulo two, and there are two
+independent stable cyclic directions at level four. Equivalently
+both outer quotients have rational two-torsion of rank two.
+Indeed, for a basis lifting the two outer lines, trivial
+action modulo two on the lattice enlarged by the half of
+the first basis vector means the lower left entry is divisible
+by four. The other quotient tests the upper right entry in
+the same way. These conditions give a commuting projector
+modulo four, and \eqref{quotient} gives precisely the two
+square tests.
+
+If complex conjugation $\tau$ is nontrivial modulo two,
+commutation of a nonscalar reduction at level four is
+equivalent to commutation of $\tau$ itself with the whole
+image modulo four, by the cyclic vector calculation.
+In particular its fixed line must be rational. Thus it
+suffices to treat the equation in the second case. Form the
+quotient by its rational root, with the two eigenvectors
+$f_1,f_2$ as before. In the notation of \eqref{parity},
+commutation is now equivalent to
+\[
+             b,c\in2\Z_2,\qquad b/2\equiv c/2\pmod2
+\]
+for each Galois element. This follows by applying the
+commutator to $(1,1)$ and $(1,-1)$, a basis for the old
+lattice. The first condition means the quotient has full
+rational two-torsion. The second says its two outer
+quotients have the same two-torsion field, by the same
+basis calculation as before, enlarging by halves.
+
+By \eqref{quotient} the three new roots are $u=A-2\sqrt B$,
+$0$ and $v=A+2\sqrt B$, with $u<0<v$. Thus the first
+condition is equivalent to $B$ being a square. The two
+outer quotients then have two-torsion fields obtained by
+adjoining the square roots of $(-u)(v-u)$ and $v(v-u)$.
+Equality, including when both fields are trivial, says
+$-uv=4B-A^2$ is a square. This proves both directions.
+\end{proof}
+
+\section*{Scope and provenance}
+Run \texttt{python3 -I check\_leaves.py} for finite tests of the
+matrix conditions, the two real configurations and the block
+systems. These calculations are independent of the existence
+arguments over number fields.
+
+
+The restriction kernels in this paper are taken from the fixed
+ground field. The constructions use ramification at auxiliary
+primes and can allow new locally trivial classes upstairs. For
+a two-primary prescription the normal closure is a two-extension.
+The result on its Galois group does not specify the restriction
+kernel over the normal closure itself. The classification of
+the individual kernels and the simultaneous prescription
+$\bar K(L)=\pi_k K(L)$ leave open which other pairs of actual
+and reduced kernels can occur together.
+
+This research draft by Willy Nilsson used substantial AI
+assistance in developing the methods, finding and checking
+the cohomological descent and degree bounds, and writing the
+proofs. The arguments are offered for independent mathematical
+scrutiny. They have not been formally verified or independently
+refereed. No priority claim is made.
+
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{CLR}
+G. Chiloyan and A. Lozano-Robledo,
+\href{https://arxiv.org/abs/2001.05616}{A classification of
+isogeny-torsion graphs of $\Q$-isogeny classes of elliptic curves},
+Theorem 4.6.
+\bibitem{DP}
+R. Dvornicich and L. Paladino,
+\href{https://doi.org/10.1007/s40879-022-00567-z}
+{Local-global questions for divisibility in commutative algebraic
+groups}, Eur. J. Math. \textbf{8} (2022), S599--S628.
+\bibitem{Faltings}
+G. Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze
+f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366, with
+\href{https://doi.org/10.1007/BF01388572}{correction}.
+\bibitem{GA}
+C. D. Gonz\'alez-Avil\'es,
+\href{https://arxiv.org/abs/1803.03574}{The norm map and the
+capitulation kernel}, \S6.
+\bibitem{AV}
+J. S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/AV110.pdf}
+{Abelian Varieties}, course notes, Chapter II.
+\bibitem{Milne}
+J. S. Milne,
+\href{https://www.jmilne.org/math/Books/ADTnot.pdf}
+{Arithmetic Duality Theorems}, second edition (2006).
+\bibitem{Rad}
+L. Radi\v cevi\'c,
+\href{https://arxiv.org/abs/2212.00838}
+{Capitulation discriminants of genus one curves}, arXiv:2212.00838.
+\bibitem{Sil}
+J. H. Silverman,
+\href{https://doi.org/10.1007/978-0-387-09494-6}
+{The Arithmetic of Elliptic Curves}, second edition, Graduate
+Texts in Mathematics \textbf{106}, Springer (2009).
+\end{thebibliography}
+\end{document}
