@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Ordering the fields by discriminant
+
+* [The discriminant count](bydiscriminant.pdf) concerns a prescribed full primary group and zero points over one fixed elliptic curve in degree pᵃ. [Wood](https://arxiv.org/abs/0811.3774) explains the distinction between local probabilities with conductor and discriminant orderings. We hold the old ramification fixed until the final sum and use only fixed-field equidistribution except in the unrestricted elementary quartic case. The latter uses the moving-prime matrix argument of the conductor draft.
+* [Graham](https://hexagonmath.org/pdf/2612.00109v2) describes invariant groups and realizes particular full groups in high layers. [Keliher–Park](https://arxiv.org/abs/2607.01126) treat a prime-degree distribution problem for Selmer groups with different hypotheses. The dimension bounds in Sections 3–4 of the new draft concern the cost of each prime with inertia of order p even when the primary group has nontrivial action. The scope beyond the stated range is open. No priority claim is made.
+
 ## The binary constant
 
 * The [binary draft](binary.pdf) proposes a separate proof for the characteristic-two constant. The difficult additional step is lifting a locally strict residual class through a further quadratic layer using the module of a cyclic quartic extension. The proof uses Poitou–Tate duality, Shapiro's lemma, the relative twist and the matrix calculation in the companion papers. The three explicit quartic examples are independent of this additional lifting step.

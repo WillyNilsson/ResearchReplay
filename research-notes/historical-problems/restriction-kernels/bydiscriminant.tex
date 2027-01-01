@@ -1,0 +1,870 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\SLT}{\mathrm{SL}_2}
+\newcommand{\GLT}{\mathrm{GL}_2}
+\newcommand{\ppart}{[p^\infty]}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\triv}{\mathrm{triv}}
+\newcommand{\abst}{\mathrm{abs}}
+\newcommand{\eul}{\varphi}
+\newcommand{\corstr}{\operatorname{cor}}
+\newcommand{\dd}{\mathrm{disc}}
+\newcommand{\high}{\mathrm{hi}}
+\newcommand{\low}{\mathrm{lo}}
+\newcommand{\vis}{\mathrm{vis}}
+\newcommand{\oldev}{\mathrm{old}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\omega}
+\newcommand{\ordp}{\operatorname{ord}_p}
+\title{\bfseries Counting cyclic fields by discriminant\\with a prescribed primary group}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E$ be the elliptic curve $y^2+y=x^3-x+1$.
+We count cyclic fields of degree $p^a$, $a\ge2$, on which
+the point group stays zero and the whole $p$-primary
+Tate--Shafarevich group is a specified pair of groups
+of exponent dividing $p^a$. We give an asymptotic for
+trivial Galois action in all cases. With unrestricted action
+we obtain an asymptotic in a range allowing arbitrarily many
+elementary divisors of order $p$. This range eventually
+includes every fixed target as $a$ increases.
+Only the number of pairs of order exactly $p$ contributes
+to the exponent of the iterated logarithm. The proof uses
+a bound for residual evaluations in a cyclic extension and
+a comparison of the last norm on classes killed by $p^2$
+with the Jordan blocks on classes killed by $p$.
+\end{abstract}
+
+\section{Discriminant and conductor give different counts}
+
+Fix a prime $p$, an integer $a\ge2$ and a finite set $S$
+of rational primes containing $2,13,47,p$. Write
+\[
+  n=p^a,\qquad P=p^{a-1},\qquad
+  B=\bigoplus_{c=1}^a(\Z/p^c)^{t_c},
+  \qquad t=t_1,\qquad b=2\sum_{c=2}^a t_c.
+\]
+Write $X_D=\Sh(E/D)\ppart$ for a number field $D$.
+We count cyclic fields $L/\Q$ of degree $n$ split at $S$
+and infinity with
+\begin{equation}\label{target}
+    |\dd(L)|\le X,\qquad E(L)=0,\qquad X_L\simeq B\oplus B .
+\end{equation}
+Let $N_{\abst}(X)$ count all of these fields, and
+$N_{\triv}(X)$ those with trivial action on $X_L$.
+The two counts concern finite primary groups. We assume
+no finiteness of the other primary parts. Put
+\[
+  Y=X^{1/(n-P)},\qquad \delta=1-\frac{p}{p^2-1}.
+\]
+
+\begin{thm}\label{count}
+For all these data there is a positive finite constant
+$C_{\triv}$ such that
+\begin{equation}\label{asy}
+  N_{\triv}(X)\sim C_{\triv}\,
+         Y(\log Y)^{\delta-1}(\log\log Y)^t .
+\end{equation}
+The same formula with subscript $\abst$ and a positive
+finite $C_{\abst}$ holds in the following range:
+\begin{equation}\label{range}
+ \begin{cases}
+     b\le P-3 & p\text{ odd},\\
+     b\le P/2-2 & p=2,\ a\ge3,\\
+     b=0 & p=2,\ a=2 .
+ \end{cases}
+\end{equation}
+The constants are given by convergent series in
+Section~\ref{constants}.
+\end{thm}
+
+For instance in cyclic degree $25$ the unrestricted
+formula permits one pair of order $25$ and any number of
+pairs of order five. In degree $125$ it permits up to
+eleven pairs of orders $25$ and $125$ in total, again
+with no bound on $t$. At any fixed prime, both formulas
+apply to every fixed $B$ once the degree is sufficiently large.
+
+Under a conductor bound $Y$, the corresponding power of
+$\log Y$ in \cite{Count,Act,Bin} is $a\delta-1$, and that
+of $\log\log Y$ is $2t_a+\sum_{c<a}t_c$. Here the differing
+discriminant costs of inertia groups separate the problems.
+A prime of inertia order $p^c$ costs
+\[
+      \ell^{\wt_c},\qquad
+      \wt_c=\frac{1-p^{-c}}{1-p^{-1}}
+\]
+in the bound $Y$, by the tame discriminant formula.
+Only $\wt_1$ equals one. This is the least-inertia phenomenon
+in abelian field counts. The arithmetic question is how
+many such primes can contribute nonzero local torsion.
+An upper bound for the \emph{total} number of contributing
+primes, as in \cite{Act}, does not by itself give the
+iterated logarithm in \eqref{asy}.
+
+\section{The last step of the tower}\label{last}
+
+For $D\subseteq L$ put $V_D=\Sel_p(E/D)$ and $M=E[p]$.
+Choose a generator $\sigma$ of $\Gal(L/\Q)$ and put
+$T=\sigma-1$ on any of the groups in the tower.
+Write $F$ for the degree-$P$ subfield. A ramified prime
+$\ell$ is called \emph{old} if ramified in $F$ and
+\emph{new} otherwise. The new primes have inertia order
+$p$. A ramified prime is \emph{visible} if
+$e_\ell=\dim E(\F_\ell)[p]$ is positive. Write $v$ for
+the number of new visible primes.
+
+We recall the arithmetic inputs. For this curve
+$E(\Q)=0$, $\Sh(E/\Q)=0$, the residual image is
+$\GLT(\F_p)$ at every prime, and the curve has no torsion
+over abelian extensions of $\Q$, as in \cite{Whole,Count}.
+For any ramified prime, $\ell\equiv1\bmod p$. The
+residual Frobenius of a visible prime is unipotent,
+and an invisible prime remains invisible after every
+$p$-power residue extension. At a good prime away from
+$p$ the Kummer condition is unramified. We use the
+Poitou--Tate comparison sequence and Cassels--Tate
+adjunction as in \cite{MS,PS}. We give the dimension
+details to distinguish the two local conditions used below.
+
+Let $D\subsetneq D'\subseteq L$ and suppose a set of
+places of $D$ consists of all the places ramifying in
+$D'/D$. Let $s$ be the sum of $\dim E(\F_w)[p]$ there and
+$J$ the kernel of evaluation of $V_D$ in the unramified
+quotients at those places. Then
+\begin{equation}\label{relax}
+       \dim V_{D'}^{\Gal(D'/D)}=s+\dim J .
+\end{equation}
+Indeed, invariant classes descend uniquely by
+inflation--restriction, since $M(D')=0$. At an unramified
+place the condition descends by unchanged inertia, and
+the bad, $p$-adic and infinite places split. At a ramified
+place restriction kills all tame readings. The resulting
+relaxed Selmer space over $D$ has dimension $\dim V_D+s$
+less the rank of the obstruction map on these readings.
+By duality this rank equals the rank of evaluation on $V_D$.
+This proves \eqref{relax}. All subextensions used here
+are cyclic, so every prime ramified in $D'/\Q$ ramifies
+in $D'/D$ if $D$ is a proper subfield.
+
+Call the map
+\begin{equation}\label{eval}
+     V_F\longrightarrow
+        \bigoplus_{w\mid\ell,\ \ell\ \oldev}
+                    M/(g_w-1)M
+\end{equation}
+old evaluation, where $g_w$ is residue Frobenius. The same
+summands occur for the tame quotients up to duality.
+Only surjectivity of \eqref{eval} is required below.
+It can be tested over $F$ before choosing any new prime.
+
+\section{How many new primes can contribute?}\label{howmany}
+
+\begin{lem}\label{newrank}
+Let $K$ be a subfield of degree $Q$, a power of $p$ with
+$Q\ge2$, and suppose $T^cV_K=0$ for some $0\le c\le Q-2$.
+Let $\ell$ be a new visible prime unramified in $K$.
+Put $h$ equal to the number of places over it, $f=Q/h$,
+and $s_\ell=\sum_{w\mid\ell}\dim E(\F_w)[p]$. The rank
+$r_\ell$ of evaluation on $V_K$ at these places satisfies
+\[
+             s_\ell-r_\ell\ge 2 .
+\]
+If $c\le Q-3$ equality requires $h=1$. If $h=1$ the
+evaluation is zero and $s_\ell=2$.
+\end{lem}
+
+\begin{proof}
+Put $R=\F_p[t]/t^Q$, the group algebra of $\Gal(K/\Q)$,
+where $1+t$ denotes the generator. By Shapiro use cocycles on
+$\Q$ with values in $D=M\otimes R$ with diagonal action.
+Multiplication by $t$ corresponds to $T$ up to an invertible
+factor, depending on the convention for the regular action.
+Each class in question has a representative in $t^{Q-c}D$.
+Indeed $t^c z=du$ for some zero-cochain $u$.
+The reduction of $u$ modulo $t^cD$ is invariant and hence
+zero, since this quotient is filtered by copies of $M$ with
+$M^{G_\Q}=0$. Subtracting a coboundary makes $t^c z=0$
+pointwise. The representative remains unramified at $\ell$
+since the coefficients there are unramified.
+
+Write $g$ for the original residual Frobenius and $\alpha$
+for the image of Frobenius in the group ring. When $f=1$,
+evaluation projects the Frobenius value modulo $(g-1)$,
+so $s_\ell=Q e_\ell$ and $r_\ell\le c e_\ell$. When $f>1$
+we have $g^f=1$, $s_\ell=2h$. All readings are determined
+by the value on the $f$-th power of Frobenius, using all
+the cosets of the decomposition group. This value is
+\[
+              (\alpha g-1)^{f-1}z(\phi_\ell)
+\]
+by the geometric sum identity in characteristic $p$.
+Indeed the local Shapiro maps evaluate at the corresponding
+conjugates of $\phi_\ell^f$, followed by projection to
+components. The action of $\phi_\ell^f$ on $D$ is trivial,
+so conjugation here just changes coordinates.
+
+The element $r=\alpha-1$ is $t^h$ times a unit. If $g=1$
+the rank bound is $2(c-Q+h)_+$. For a nontrivial
+unipotent the matrix of the operator in a Jordan basis is
+\[
+  \begin{pmatrix}
+     r^{f-1}&(f-1)\alpha r^{f-2}\\0&r^{f-1}
+  \end{pmatrix}.
+\]
+It is equivalent over $R$ to $\diag(r^{f-2},0)$, since
+$(f-1)\alpha$ is a unit and $r^f=0$. Thus in both cases
+\begin{equation}\label{evbound}
+            r_\ell\le (2h-(Q-c))_+ .
+\end{equation}
+This proves every assertion, including $Q=2,c=0$.
+Here $x_+=\max(x,0)$.
+\end{proof}
+
+For the unrestricted count assume \eqref{range} and exclude
+the quartic case for now. Take $K=F$ when $p$ is odd and
+the index-two subfield of $F$ when $p=2$. Set
+\[
+     Q=[K:\Q]=
+          \begin{cases}P &p\text{ odd},\\ P/2 &p=2.\end{cases}
+\]
+Thus $b\le Q-2$ throughout and $b\le Q-3$ at odd $p$.
+
+\begin{lem}\label{normbound}
+Assume \eqref{target}, put $V=V_L$, $D=\dim V=b+2t$,
+and let $\rho=\rk(T^Q|_V)$. If $\rho\le b$, then
+\[
+         b\le\dim V_F+\rho,\qquad \dim V_F\le b ,
+\]
+where the first inequality is strict if $\rho>0$.
+\end{lem}
+
+\begin{proof}
+Since $E(L)=0$, restriction embeds $X_F$ in $X_L$ and
+$V_F=X_F[p]$. Both primary groups are finite, so
+corestriction is onto by adjunction and the perfect
+pairings. Thus $X_F=N X_L$, with
+$N=1+\sigma^P+\cdots+\sigma^{(p-1)P}$.
+The largest Jordan length on $V$ is at most $Q+\rho$.
+This is less than $(p-1)P$ by the choice of $Q$ and $b$.
+Consequently $N=T^{(p-1)P}=0$ on $V$. Its adjoint is
+itself and $V$ is dual to $X_L/pX_L$, so
+$X_F\subseteq pX_L$. This gives the second inequality.
+
+For the other direction take $x\in X_L[p^2]$. Since
+$(pX_L)[p]$ has dimension $b$ we have $T^b x\in V$. We claim
+\begin{equation}\label{lift}
+             Nx=px+T^{(p-1)P}x .
+\end{equation}
+For $p=2$ the intermediate binomial coefficients of
+$(1+T)^P$ are divisible by four except at $P/2$.
+There $2T^{P/2}x=0$ as $b\le P/2$. This proves the claim
+in this case. For odd $p$ put $u=\sigma^P-1$. Then
+$u=T^P+pA(T)$ with an integral polynomial $A$.
+We have $pu x=0$, so $Nx=px+u^{p-1}x$. In expanding the
+last term all corrections vanish: those with two factors
+$p$ vanish on $x$, and the linear one has a factor
+$pT^{(p-2)P}$, which also kills $x$. This gives \eqref{lift}.
+
+Every element of $(pX_L)[p]$ is $px$ for such an $x$.
+Equation \eqref{lift} therefore gives
+\[
+         (pX_L)[p]\ \subseteq\
+          V_F+T^{(p-1)P-b} V .
+\]
+The exponent on the right is strictly greater than $Q$.
+The second summand has dimension at most $\rho$, strictly
+less if $\rho>0$ by nilpotence. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{upper}
+Under \eqref{target} and the stated range, $v\le t$.
+If $v=t$, every new visible prime is inert in $F$, and
+\begin{equation}\label{lowerdata}
+       E(F)=0,\qquad X_F\simeq pB\oplus pB,\qquad
+       \text{old evaluation is onto}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Suppose $v\ge t$. Apply \eqref{relax} over $K$.
+Every new visible prime contributes at least two to the
+sum of local dimensions, by splitting or by the unipotent
+calculation. Thus $D-\rho\ge 2v$, so $\rho\le b$.
+Lemma~\ref{normbound} applies. It gives $\dim V_F\le b$,
+and $V_K$ injects into $V_F$.
+
+In the odd case start with $V_F=V_K$ and relax first at
+the new primes. In the binary case start with $V_K$
+relaxed at the old primes. This is precisely $V_F$
+by \eqref{relax} and its proof, since $T^Q V_F=0$.
+On adding the new primes, the increase in dimension in
+either case is at least $\sum_{\ell\ \mathrm{new}}
+(s_\ell-r_\ell)$ over visible primes. Indeed the extra
+rank of the obstruction map is at most the sum of the
+individual ranks on $V_K$. In the odd case relaxation
+at the old primes can only increase the dimension further.
+Lemma~\ref{newrank} with $c=b$ gives
+\[
+              b+2t=D\ge \rho+\dim V_F+2v\ge b+2v .
+\]
+Thus $v=t$, $\rho=0$ and $\dim V_F=b$. Furthermore
+$X_F=pX_L$ as subgroups. To see the reverse inclusion
+to the one already proved, \eqref{lift} gives
+$N x=px$ on $X_L[p^2]$ since now $T^Q V=0$. Hence
+$\ker N=V$ by taking multiples of any element of higher
+order. Comparing orders proves the equality.
+
+Apply \eqref{relax} once more, now over $F$ itself.
+Here Lemma~\ref{newrank} has $Q$ replaced by $P$ and
+$b\le P-3$, including the binary case. Strictness for a
+noninert prime would give $D>b+2v$. Thus all new visible
+primes are inert, and their evaluations on $V_F$ vanish.
+The equality of dimensions now says exactly that old
+evaluation is onto.
+\end{proof}
+
+\section{Converse and fixed action}\label{converse}
+
+\begin{lem}\label{finish}
+Suppose $E(F)=0$, $X_F$ is finite and $T^P V_L=0$.
+When $p=2$ suppose also $T^{P/2} V_L=0$. Then $E(L)=0$,
+$X_L$ is finite and $pX_L\simeq X_F$.
+\end{lem}
+
+\begin{proof}
+A nonzero point group would be a nonzero torsion-free
+lattice with $\sigma$ acting through the primitive
+$n$-th roots, since there are no $F$-points. Over $\Z_p$
+this lattice would be free over the discrete valuation
+ring $\Z_p[\zeta_n]$ by torsion-freeness. Modulo $p$ it
+would give a Jordan block of length $(p-1)P$ inside
+$V_L$ by Kummer theory, contrary to the hypotheses.
+Thus $V_L=X_L[p]$.
+
+Write $\tau=\sigma^P$. For odd $p$, $\tau-1$ kills $V_L$
+and hence lowers orders by a factor of at least $p$ on
+the nonzero elements of $X_L$. Expanding the norm $N$
+in $\tau-1$ gives $Nx=px$ for every $x$ killed by $p^2$.
+For $p=2$ the same conclusion follows from
+$\tau-1=2(\sigma^{P/2}-1)+(\sigma^{P/2}-1)^2$.
+Hence $\ker N=V_L$ as before. The image is contained
+in the finite restricted $X_F$ and Selmer finiteness
+gives finiteness of $X_L$. Corestriction is now onto,
+so $X_F\simeq X_L/V_L\simeq pX_L$.
+\end{proof}
+
+\begin{prop}\label{con}
+In the range of Proposition~\ref{upper}, for a field with
+$v=t$, the group and point assertions in \eqref{target}
+are equivalent to \eqref{lowerdata} and inertness in $F$
+of all new visible primes.
+\end{prop}
+
+\begin{proof}
+It remains to show sufficiency. Write
+$U=V_L^{\Gal(L/F)}=\ker(T^P|_{V_L})$.
+By Lemma~\ref{newrank} over $F$ every class of $V_F$ has
+zero readings at the new visible primes. Old evaluation
+is onto, so the tame readings of every relaxed class vanish
+at all old primes by reciprocity. At the new primes they
+are arbitrary by the comparison sequence. Thus, equivariantly,
+\[
+     0\longrightarrow V_F\longrightarrow U
+       \longrightarrow \bigoplus_{\ell\ \mathrm{new\ visible}}
+                    M_\ell\longrightarrow0 .
+\]
+Each $M_\ell$ is a two-dimensional space of tame readings
+with $T^2=0$. Indeed the place is unique and the action
+is given by a power of its unipotent Frobenius, with the
+tame twist trivial since $\ell\equiv1\bmod p$. We obtain
+$\dim U=b+2t$, $T^{b+2}U=0$. Since $b+2<P$, a Jordan
+block of length $P$ or greater in $V_L$ is impossible.
+Hence $U=V_L$. At two $b+2\le P/2$ as well.
+Lemma~\ref{finish} gives $pX_L\simeq pB\oplus pB$.
+Its $p$-rank together with $\dim V_L=b+2t$ determines
+all elementary divisors of $X_L$.
+\end{proof}
+
+\begin{prop}\label{trivial}
+For arbitrary $b$, a field satisfies the point and group
+assertions of \eqref{target} with trivial action if and only
+if the following conditions hold.
+\begin{enumerate}
+\item Condition \eqref{lowerdata} holds, with trivial action on
+$X_F$.
+\item There are $t$ new visible primes, all inert in $F$
+and split on $M$.
+\item For every old visible prime $\ell$ of inertia order
+$p^c$ in $L$, $E(\F_\ell)$ contains
+$(\Z/p^c)^{e_\ell}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Recall the local formula from \cite[Lemma 2]{Count}.
+If $E(L)=0$, the fixed part of $X_L$ is isomorphic to
+\begin{equation}\label{local}
+     \bigoplus_{\ell\ \mathrm{ramified}}
+                    E(\F_\ell)/p^{c(\ell)}E(\F_\ell).
+\end{equation}
+This uses the base vanishing, Poitou--Tate, local norm
+duality and surjectivity of the finite-field norm. It also
+applies to each subfield with its own inertia orders.
+Necessity of the stated prime conditions follows from
+\cite[Proposition 3]{Count}. Indeed corestriction is onto,
+so $X_F=pX_L$ under restriction. Differences of ranks in
+\eqref{local} throughout the tower give
+$\sum_{c(\ell)=c} e_\ell=2t_c$. Comparing orders forces
+every local factor to be maximal. By \eqref{relax} over
+$F$, the sum of all local dimensions over $F$ cannot exceed
+the sum over $\Q$. This forces one place over each visible
+prime and no increase of its dimension, so at each new
+visible prime $e_\ell=2$. All of $V_F$ comes from relaxed
+classes over $\Q$ at the old primes. Its readings at the
+new visible primes vanish by residue degree $P$ and
+splitting on $M$. Formula \eqref{relax} now forces
+surjectivity of old evaluation.
+
+Conversely, these same zero readings and old surjectivity give
+$\dim U=b+2t$ for $U=\ker(T^P|_{V_L})$ as before. All new
+tame readings can be realized over $\Q$ by the base Selmer
+vanishing, since each new visible prime splits on $M$.
+Their restrictions provide all the new readings over $F$
+as inertia is unchanged. Along with $V_F$ they span $U$.
+Thus $T U=0$, so $V_L=U$ since $P\ge2$.
+Lemma~\ref{finish} gives the required group and point
+statements. To see the entire action, apply \eqref{local}
+over $F$ and $L$. The old visible primes have total
+$e_\ell$ equal to $b$ by the fixed group over $F$, and
+their local orders increase by a factor of $p^{e_\ell}$
+each by the last condition. The new primes multiply the
+order by $p^{2t}$. This accounts for $|X_L|$ and proves
+that the entire group is fixed.
+\end{proof}
+
+\paragraph{The exceptional quartic case.}
+If $p=2$, $a=2$, $b=0$, the bound $v\le t$ follows
+from \cite[Section 3]{Act} and equality leaves no old
+visible primes. Conversely assume there are no old visible
+primes, so $V_F=0$ by \eqref{relax} and the existence of
+nonzero invariants in every nonzero module for a finite
+$p$-group in characteristic $p$. For $v=t$ the criterion
+of \cite[Sections 4--5]{Bin} applies. Write $h$ for the
+number of new primes of type $e_\ell=1$. The other $t-h$
+must be inert in $F$. Form the alternating $h$ by $h$
+matrix $A$ over $\F_2$ of the mutual cup readings of
+the single-prime labels on the type-one positions as
+in \cite{Bin}. Write $s_i=1$ for inertness of the
+$i$-th such prime in $F$, and $s_i=0$ otherwise.
+The remaining necessary and sufficient test is
+\begin{equation}\label{quartic}
+                    \det(A+\diag(s))\ne0 .
+\end{equation}
+Only this special case of the discriminant argument
+requires the distribution of a matrix on moving primes.
+It uses no higher-layer lifting step.
+
+\section{Constants and a conditional distribution}\label{constants}
+
+We specify the series using only the field one step below
+and finitely many local tests in each summand. Some inputs
+are group conditions on that field. The series need not
+give an efficient algorithm for its numerical evaluation.
+
+By Kronecker--Weber count characters to $\Z/n$ of exact
+order $n$, divided by $\eul(n)$. Their conductors are
+squarefree and outside $S$. Write the character uniquely as
+\[
+                            \theta+P\lambda ,
+\]
+where $\theta$ has local factors only of orders $p^c$
+with $2\le c\le a$, at least one of order $p^a$, and
+$\lambda$ takes values in $\F_p$ with disjoint support.
+Thus $\theta$ records exactly the old primes and determines
+$F$ by reduction modulo $P$. Sum over such $\theta$ with
+$F$ split at $S$ and infinity. Set
+\[
+   R(\theta)=\prod_{\ell\in\supp\theta}\ell^{\wt_{c(\ell)}},
+ \qquad
+   w(\ell)=
+     \begin{cases}
+         p-1&\ell\notin S,\quad\ell\equiv1\bmod p,\quad e_\ell=0,\\
+         0&\text{otherwise}.
+     \end{cases}
+\]
+Here $e_\ell$ is defined as before for all eligible primes.
+The discriminant condition is
+$R(\theta)\operatorname{cond}(\lambda)\le Y$.
+Let $U_S=\Z[S^{-1}]^\times$. The reading of $\theta$ on
+$U_S$ is divisible by $P$, so division by $P$ defines
+$\xi_\theta\in\Hom(U_S,\F_p)$. The condition at $S$ and
+infinity for $L$ is $\lambda|_{U_S}=-\xi_\theta$.
+Define
+\[
+ \mathfrak C_1=\frac{1}{\Gamma(\delta)}
+     \prod_\ell (1-\ell^{-1})^\delta(1+w(\ell)/\ell),
+ \qquad
+ A_\theta=\frac{1}{R(\theta)}
+     \prod_{\ell\in\supp\theta}(1+w(\ell)/\ell)^{-1}.
+\]
+The product in $\mathfrak C_1$ is in increasing prime order.
+Its convergence and positivity follow from the fixed-field
+prime number theorem as in \cite[Section 5]{Count}.
+
+For each type $\star\in\{\triv,\abst\}$ restrict the old
+characters as follows:
+\begin{itemize}
+\item For $\triv$, impose conditions 1 and 3 of
+Proposition~\ref{trivial}.
+\item For $\abst$, impose \eqref{lowerdata}. In the exceptional
+quartic case impose just that all old primes are invisible.
+\end{itemize}
+Call the resulting set $\Theta_\star$. Put
+\[
+      u_1=\frac{1-1/p}{p},\qquad
+      u_2=\frac{1-1/p}{p(p^2-1)},\qquad
+      H=p^{|S|}.
+\]
+For odd $p$ take $I_\theta(j)=1$. For $p=2$ take
+\[
+         I_\theta(j)=\mathbf 1_{\xi_\theta(-611)=j\bmod 2}.
+\]
+For trivial action set $W_{\triv}(\theta)=I_\theta(0)u_2^t/t!$.
+For unrestricted action in the nonexceptional range put
+\[
+       W_{\abst}(\theta)=
+             \sum_{j=0}^t I_\theta(j)
+              \frac{u_1^j u_2^{t-j}}{j!(t-j)!}.
+\]
+In the exceptional quartic case replace $u_1^j$ by
+$2^{-j}P_j$, where $P_j$ is the probability that a
+uniform symmetric $j$ by $j$ matrix over $\F_2$ is
+nonsingular, with $P_0=1$.
+Then the constants of Theorem~\ref{count} are
+\begin{equation}\label{const}
+        C_\star=
+           \frac{\mathfrak C_1}{\eul(n)H}
+                 \sum_{\theta\in\Theta_\star} A_\theta W_\star(\theta).
+\end{equation}
+
+\begin{cor}\label{ratio}
+For odd $p$ in \eqref{range}, the limiting fraction of
+fields with trivial action among those counted without the
+action constraint is
+\[
+            p^{-2t}
+          \frac{\sum_{\theta\in\Theta_{\triv}} A_\theta}
+               {\sum_{\theta\in\Theta_{\abst}} A_\theta}.
+\]
+The quotient of sums depends on $pB$, $p$, $a$ and $S$,
+independently of $t$. For $pB=0$ the fraction is exactly
+$p^{-2t}$ in the limit.
+\end{cor}
+
+More precisely, under the unrestricted count choose a
+character uniformly among the $\eul(n)$ generators for
+each field. At odd $p$, in the limit the old character
+has weights proportional to $A_\theta$ on $\Theta_{\abst}$.
+Independently draw $J$ from the binomial distribution with
+parameters $t,1-p^{-2}$. The limiting fixed group is
+\[
+      \left(\bigoplus_{\ell\in\supp\theta}
+           E(\F_\ell)/p^{c(\ell)}E(\F_\ell)\right)
+                      \oplus(\Z/p)^{2t-J}.
+\]
+Indeed $J$ counts new type-one primes and \eqref{local}
+applies. These assertions follow from the termwise count
+below and $u_1/u_2=p^2-1$. When $pB=0$ the admissible old
+characters are exactly those with all old primes invisible
+in both sums, by \eqref{relax} over $\Q$. In particular
+this example imposes no restriction on the number of
+elementary factors.
+
+\section{Proof of the asymptotic}\label{analytic}
+
+\paragraph{The moving part with fixed old character.}
+First hold $\theta$ fixed. The $S$-unit readings generated
+by invisible characters of order $p$ have order $H$.
+For odd $p$ these are all possible readings. For $p=2$
+the subgroup is the annihilator of $-611$ modulo squares,
+since $\Q(\sqrt{-611})$ is the quadratic subfield of the
+two-torsion field. These statements follow from
+\cite[Lemma 5]{Count} at exponent $p$. At two each new
+type-one prime contributes one to this last bit by its
+transposition Frobenius, and each new type-two prime
+contributes zero. This proves the indicator $I_\theta$.
+
+With the finitely many old primes excluded, the number
+of choices for the invisible part up to conductor $z$
+giving any one admissible reading is asymptotic to
+\begin{equation}\label{invis}
+     \frac{\mathfrak C_1}{H}
+       \prod_{\ell\in\supp\theta}(1+w(\ell)/\ell)^{-1}
+                  z(\log z)^{\delta-1}.
+\end{equation}
+This is the fixed-reading, empty-list case of
+\cite[Lemma 6]{Count}. Deleting finitely many primes
+does not change the generated reading group since each
+available reading occurs on a positive-density Chebotarev
+set. The mean-value argument is unchanged with these
+prime weights set to zero, giving the indicated Euler
+factors. No exact-order condition on the invisible
+part is needed here.
+
+For new visible primes, the local order-$p$ character
+multiplicity $p-1$ cancels the congruence density.
+Conditional on that congruence, Frobenius is uniform
+in $\SLT(\F_p)$. The nonidentity unipotents and identity
+have probabilities $1/p$ and $1/(p(p^2-1))$ respectively.
+Inertness in $F$ has probability $1-1/p$ independently.
+In fact the first degree-$p$ quotient of $F$ ramifies
+at an old prime outside $S$, while $\Q(M)$ is unramified
+there. This gives linear disjointness and proves the means
+$u_1,u_2$ by Chebotarev.
+
+For the exceptional quartic case the type-one weight
+before testing inertness is $1/2$. In \eqref{quartic}
+the diagonal bits are independent and uniform in the
+limiting harmonic sum, and $A$ is independently uniform
+alternating. Here is why the extra fixed field causes
+no change to \cite[Lemma 7]{Count}. Adjoin $F$ to the
+fixed torsion field in that proof. The quadratic character
+of $F$ is disjoint from the torsion field by ramification.
+Every nonzero linear combination of the preceding
+single-prime cocycles still has nonzero inertia at one
+of their own primes, where the enlarged fixed field is
+unramified. The translation image is therefore the same
+product of copies of $M$ by simplicity and scalar
+endomorphisms. The degrees remain bounded for fixed
+$\theta,t$ and the extra ramified primes are fixed.
+The separated intervals and exceptional-prime exclusions
+in that lemma give the same conditional uniformity, with
+the additional prescribed Frobenius on $F$. Thus the
+probability of \eqref{quartic} is $P_j$ for $j$ type-one
+primes, as stated.
+
+\paragraph{Summation.}
+For clarity, the upper bound for a moving part with
+at most $k$ visible primes of conductor at most $z\ge1$
+is
+\begin{equation}\label{ub}
+      O_k\big(z(\log(2z))^{\delta-1}(1+\log\log(3z))^k\big).
+\end{equation}
+This bound is independent of $\theta$ by dropping the
+excluded primes and reading constraints. For a visible
+product at most $\sqrt z$ it follows by summing the
+invisible estimate and reciprocal primes. For a larger
+product one visible prime is at least $z^{1/(2k)}$.
+Summing it last with the prime number theorem and using
+$\sum_{m\le z}w(m)/m\ll(\log(2z))^\delta$ with squarefree
+multiplicative weights saves one power of $1+\log\log(3z)$.
+This also gives the required bound at $k=0$ using only
+the first case.
+
+It suffices for fixed $\theta$ to retain $v=t$, by
+\eqref{ub} and the arithmetic bounds above. For $t>0$
+the tuples with any visible prime greater than
+$\exp((\log z)^{1-\varepsilon})$ cost
+$O(\varepsilon)$ of the scale in \eqref{ub} as
+$z\to\infty$, by the same argument and the prime
+harmonic sum. On the remaining tuples the visible
+product is $z^{o(1)}$, so \eqref{invis} applies uniformly
+after dividing $z=Y/R(\theta)$ by that product.
+The reciprocal-prime sums give the specified means
+times $\log\log z$ at each position as $\varepsilon$
+tends to zero. Repetitions cost one fewer logarithm.
+In the quartic matrix case use the separated intervals
+of \cite[Section 7]{Count} first, and let their mesh
+tend to zero afterwards. Undoing the labels of each
+type gives the factorials. When $t=0$ use
+\eqref{invis} directly. This proves the contribution
+of each fixed $\theta$ in \eqref{const}.
+
+For some $\epsilon>0$ depending on $p$ we have
+$\sum_\theta R(\theta)^{-1+\epsilon}<\infty$, even
+without the arithmetic restrictions, by the Euler
+product since $(1-\epsilon)\wt_2>1$ and local
+multiplicities are bounded. For $R(\theta)\le\sqrt Y$
+the bound \eqref{ub} divided by the scale in \eqref{asy}
+is $O(1/R(\theta))$. For $R(\theta)>\sqrt Y$ the
+total contribution before normalization is
+$O(Y^{1-\epsilon/2}(1+\log\log(3Y))^t)$, again by
+\eqref{ub}. This justifies summation of the asymptotics
+without any uniformity in the old field.
+
+Finally, at least one field with trivial action and
+all the prescribed conditions exists by \cite{Whole},
+taking the required splitting set. Its old part belongs
+to $\Theta_{\triv}$ and $I_\theta(0)=1$, since all new
+visible primes split on $M$. Hence both constants are
+positive wherever asserted. This proves Theorem~\ref{count}.
+
+\section{Examples and limits of the bounds}\label{examples}
+
+Here are three degree-$25$ examples with the same
+degree-five subfield. Let $p=5$, $S=\{2,5,13,47\}$,
+$q=142501$ and fix the character taking the generator
+$11$ at $q$ to $1$ in $\Z/25$. Add a character at
+$\ell$ taking the generator $h$ there to $5j$.
+\[
+\begin{array}{r|rr|c|c}
+\ell &h& j & E(\F_\ell) &\ell\text{ inert in }F\\ \hline
+8761 &23&4 &\Z/8680&\text{yes}\\
+779111&11&2 &\Z/156035\oplus\Z/5&\text{yes}\\
+368231&17&4 &\Z/368895&\text{no}
+\end{array}
+\]
+The three fields split at $S$ and infinity. Indeed the
+first character's values on $S$ in the order shown are
+$5(3,2,0,0)$ and the second cancels them.
+The order of $E(\F_q)$ is $142273$, so $q$ is invisible.
+Thus $V_F=0$. Each discriminant has absolute value
+$q^{24}\ell^{20}$ by the conductor--discriminant formula.
+The first two fields have zero points and
+$X_L=(\Z/5)^2$ by Proposition~\ref{con}. Their fixed
+groups have orders five and $25$, respectively, by
+\eqref{local}. The last field cannot satisfy both
+conclusions, despite having the same bottom field and
+the same two inertia orders. The companion GP file
+checks the local data, including examples in degrees
+eight and nine. It does not compute $X_L$ directly.
+
+The local bound in Lemma~\ref{newrank} fails as an
+operator bound at $c=Q-1$. At an inert place with
+nonidentity unipotent Frobenius, the operator there has
+rank one on $tD$, so the local dimension minus this rank
+is only one. Also the binary polynomial identity
+\eqref{lift} need not hold modulo $(4,2T^{P/2+1})$,
+since the coefficient of $T^{P/2}$ in $(1+T)^P$ is
+two modulo four. Neither test produces an arithmetic
+counterexample to the asymptotic outside its stated range.
+
+\section*{Scope and status}
+Wood \cite{Wood} shows why independence of local events
+under conductor ordering should not simply be transferred
+to discriminant ordering. Here the old character is kept
+fixed until the last summation. The local formula for
+fixed classes is closely related to Graham's
+\cite{Graham}. His realization in high cyclic layers and
+the Selmer distributions in prime degree of Keliher
+and Park \cite{KP} address different questions. Our count
+conditions on the entire primary group and zero points.
+Outside \eqref{range} we have proved only the trivial-action
+asymptotic here. In particular we do not claim that
+$v\le t$ holds without a range or action condition.
+
+This is a research draft by Willy Nilsson with substantial
+AI assistance in discovery, derivation, writing and checks.
+The new evaluation and norm bounds require independent
+review. Finite tests of these bounds do not verify the
+duality arguments or analytic estimates.
+
+\begin{thebibliography}{99}
+\bibitem{Graham} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00109v2}{The $p$-primary
+Tate--Shafarevich groups of elliptic curves in cyclic extensions
+and their invariant parts}, preprint, 2026.
+
+\bibitem{KP} D. Keliher and S. W. Park,
+\href{https://arxiv.org/abs/2607.01126}{Distribution of Selmer
+ranks in prime cyclic extensions}, preprint, 2026.
+
+\bibitem{Bin} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/e50c5f880cbc91454050f50f699f39cd67ffe0e1/research-notes/historical-problems/restriction-kernels/binary.pdf}{The binary constant for prescribed groups in cyclic towers}, research draft (2027).
+
+\bibitem{Act} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/c2669e069e0189427cf4e7763ab77b6abf19494a/research-notes/historical-problems/restriction-kernels/actions.pdf}{Counting prescribed primary groups without prescribing the Galois action}, research draft (2027).
+
+\bibitem{Count} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/9d7d17951ee8d3c81afc212eafc06908c052a864/research-notes/historical-problems/restriction-kernels/counting.pdf}{Counting cyclic fields with a prescribed Tate--Shafarevich group at one prime}, research draft (2027).
+
+\bibitem{Whole} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/35b5064f11c44d7031451ecda79947ef2d2c9ff7/research-notes/historical-problems/restriction-kernels/whole.pdf}{Prescribing the whole primary Tate--Shafarevich group of one elliptic curve}, research draft (2027).
+
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate
+pairing for finite Galois modules}.
+
+\bibitem{PS} B. Poonen and M. Stoll,
+\href{https://arxiv.org/abs/math/9911267}{The Cassels--Tate
+pairing on polarized abelian varieties}.
+
+\bibitem{Wood} M. M. Wood,
+\href{https://arxiv.org/abs/0811.3774}{On the probabilities
+of local behaviors in abelian field extensions}.
+\end{thebibliography}
+\end{document}

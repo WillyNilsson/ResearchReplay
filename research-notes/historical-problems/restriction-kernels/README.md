@@ -4,6 +4,12 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Counting by field discriminant
+
+**[Counting cyclic fields by discriminant with a prescribed primary group](bydiscriminant.pdf)** · [TeX](bydiscriminant.tex) · [Python](check_bydiscriminant.py) · [PARI/GP](bydiscriminant.gp). For the fixed curve of conductor 611, this draft counts cyclic fields of degree pᵃ, a ≥ 2, with no new points and a prescribed group B ⊕ B killed by pᵃ, subject to the stated splitting conditions. We obtain a proposed asymptotic for trivial action in all cases. With unrestricted action a bound on the number of cyclic factors of order greater than p suffices. It allows arbitrarily many order-p factors and covers every fixed B for all sufficiently large a. Only the number of pairs of order p contributes to the exponent of the iterated logarithm. At odd p, each additional such pair reduces the limiting trivial-action fraction by a factor p² in the proved range.
+
+The [operator tests](checks_bydiscriminant.txt) check the truncated Frobenius ranks and the last norm on classes killed by p², including failures beyond the stated local bounds. The [nine character tests](bydiscriminant_gp.txt) include two degree-25 fields with the same degree-five subfield. The proposed full five-primary groups agree, while their fixed parts have orders five and 25. A third example shows why inertness matters. The field checks verify local inputs. The global group assertions depend on the written proofs.
+
 ## The remaining constant at two
 
 **[The binary constant for prescribed groups in cyclic towers](binary.pdf)** · [TeX](binary.tex) · [Python](check_binary.py) · [PARI/GP](binary.gp). This follow-up proposes the missing leading constant for cyclic degree 2ᵃ. In degree four, among the indicated fields whose whole two-primary group is a pair of order four, the predicted proportion with trivial action is 1/3. The criterion requires two correlated binary matrix tests in degree four and an additional test in higher degrees. The lifting argument in Section 3, needed for degree eight and higher, deserves separate adversarial review.
@@ -91,6 +97,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_bydiscriminant.py > actual_bydiscriminant.txt && diff -u checks_bydiscriminant.txt actual_bydiscriminant.txt
+gp -q -f bydiscriminant.gp > actual_bydiscriminant_gp.txt 2>&1 && diff -u bydiscriminant_gp.txt actual_bydiscriminant_gp.txt
 python3 -I check_binary.py > actual_binary.txt && diff -u checks_binary.txt actual_binary.txt
 gp -q -f binary.gp > actual_binary_gp.txt 2>&1 && diff -u binary_gp.txt actual_binary_gp.txt
 python3 -I check_actions.py > actual_actions.txt && diff -u checks_actions.txt actual_actions.txt
@@ -109,6 +117,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic bydiscriminant.tex
 tectonic binary.tex
 tectonic actions.tex
 tectonic counting.tex
