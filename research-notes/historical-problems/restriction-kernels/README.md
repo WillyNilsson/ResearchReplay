@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Which patterns of disappearing classes are possible?
+
+[Local Kummer conditions and prescribed restriction kernels for elliptic curves](conditions.pdf) · [source](conditions.tex) · [finite tests](check_conditions.py) · [curve calculations](conditions.gp)
+
+Start with an elliptic curve over a number field and mark which of its old locally soluble torsors should acquire a point at each intermediate field. The proposed classification allows an everywhere unramified extension with any finite Galois group after changing its bottom field. It treats the old groups and their quotients by divisible elements. [The earlier geometric proof](finite-groups/exact.pdf) is a dependency, and [the transfer proof](finite-groups/transfer.pdf) is also used for mixed group orders.
+
+For a finite two-group and a number field with a real place, the original compatibility rules suffice whenever the curve has no rational point of order two. The test also covers examples with one or three such points. It uses local Kummer subspaces to distinguish endomorphisms of the curve from extra symmetries of its torsion. For a curve with complex multiplication a line can pass the index rules but fail endomorphism stability. No assumption on torsion is needed to preserve all old classes. This gives no general prescription over a preassigned ground field.
+
 ## Higher powers of two in quadratic families
 
 [Higher Selmer groups and the orders of Tate–Shafarevich factors in quadratic families](profiles.pdf) · [source](profiles.tex) · [finite checks](check_profiles.py) · [integral and prime calculations](profiles.gp)
@@ -117,6 +125,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_conditions.py > actual_conditions.txt && diff -u checks_conditions.txt actual_conditions.txt
+gp -q -f conditions.gp > actual_conditions_gp.txt 2>&1 && diff -u conditions_gp.txt actual_conditions_gp.txt
 python3 -I check_profiles.py > actual_profiles.txt && diff -u checks_profiles.txt actual_profiles.txt
 gp -q -f profiles.gp > actual_profiles_gp.txt 2>&1 && diff -u profiles_gp.txt actual_profiles_gp.txt
 python3 -I check_density.py > actual_density.txt && diff -u checks_density.txt actual_density.txt
@@ -141,6 +151,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic conditions.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

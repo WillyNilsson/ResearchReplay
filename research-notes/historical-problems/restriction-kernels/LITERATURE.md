@@ -2,6 +2,14 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Prescribed restriction diagrams
+
+The [local Kummer draft](conditions.pdf) changes the exclusion of unintended kernels in [the earlier construction](finite-groups/exact.pdf) and the detection argument for [preservation](finite-groups/transfer.pdf). At a prime p, the use of cyclic detection comes from the order of the p-Sylow subgroup of GL₂ over the field of p elements and restriction–corestriction. The [corestriction paper](finite-groups/levels.pdf) already uses such a test under additional hypotheses. The nonsplit places, ramified tag permutations and local tests on residual endomorphisms are the changes to audit in Proposition 7.
+
+[González-Avilés, Section 6](https://arxiv.org/abs/1803.03574) treats the capitulation kernel for a given extension. [Radičević, Theorems 1.2–1.3](https://arxiv.org/abs/2212.00838) studies discriminant bounds for splitting one genus-one curve. [König, Neftin and Sonn](https://arxiv.org/abs/1901.03985) concern unramified realizations and ramification. The inverse question here requires simultaneous exact kernels for all subgroups, with the bottom allowed to change. These comparisons do not settle priority.
+
+[Fisher, Example 3.4](https://arxiv.org/pdf/2208.14977#page=4) is the source of the 571a1 example. The additional calculations use [PARI's documented 2-descent and pairing routine](https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html#ellrank). The five short arithmetic examples check that the cases are nonvacuous. The finite Python tests cover lines, cocycles, tree coefficients and permutation coordinates. Neither test constructs or verifies the global extensions in the proof.
+
 ## Higher Selmer groups and exact orders
 
 * [Koymans–Smith, §§2, 6 and Example 7.9](https://arxiv.org/abs/2606.31649v1) supply the normalized moment theorem with weights for a fixed module. They already use an isogeny-class maximum in treating ranks of twists. The [profile draft](profiles.pdf) proposes a maximum over the intermediate quotients of each **specified** isogeny, including kernels that change under twisting. The main checks are the extra submodules after induction, the local inverse image of the zero condition, the passage from boxes to discriminants and the reduction to two isogenies at a maximizing quotient. The higher levels depend on this input.
