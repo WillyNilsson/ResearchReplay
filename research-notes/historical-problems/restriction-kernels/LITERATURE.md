@@ -2,6 +2,10 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Setting the target of an exact restriction theorem
+
+[Bruin](https://arxiv.org/abs/math/0209162), Theorem 1.2 and Corollary 1.3, already gives quadratic towers splitting a single specified class of two-power order. Taking normal closures and composita also gives Galois two-extensions splitting finite lists when extra losses are allowed. Section 7 includes explicit quadratic examples. [Banwait, Caro and Chidambaram](https://arxiv.org/abs/2601.21519), Theorem 1.6, address minimality of a visibility object in degree equal to the period. Our [fixed-base](fixedtop.pdf) and [given-extension](sections.pdf) questions require an upper inclusion on the entire old group as well as splitting designated classes. In the second problem the normal closure and behavior at every old subfield also matter. The earlier [all-fields draft](allfields.pdf) does not impose a two-group on the normal closure. These comparisons do not establish priority.
+
 ## Exact kernels at a fixed base
 
 [The fixed-field draft](fixedtop.pdf) prescribes the actual subgroup that becomes trivial and its simultaneous image modulo divisibility, allowing the group of the Galois two-extension to vary. [González-Avilés](https://arxiv.org/abs/1803.03574) treats kernels and norms. [Shiga](https://arxiv.org/abs/2411.12316) studies the cokernel and growth, [Creutz](https://arxiv.org/abs/1010.3349) potential locally trivial classes, [Kim and Yu](https://arxiv.org/abs/2612.30264) large direct factors, and [Graham](https://hexagonmath.org/pdf/2612.00109v2) invariant parts over cyclic extensions under additional hypotheses. These answer different questions. [Mazur and Rubin](https://arxiv.org/abs/1503.04642) address Diophantine stability of points. The infinite result also involves the field properties studied by [Checcoli and Fehm](https://arxiv.org/abs/2005.10609). The comparisons are a literature screen and do not establish priority.

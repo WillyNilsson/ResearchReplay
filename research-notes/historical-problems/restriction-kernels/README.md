@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Prescribed old extensions and many diagrams at once
+
+[Prescribing Tate–Shafarevich kernels in a given two-extension](sections.pdf) · [TeX](sections.tex) · [checks](check_sections.py)
+
+Theorem 1 starts with a given Galois two-extension. For an elliptic curve with **no rational point of order two**, the proposed theorem specifies exactly which classes over each old intermediate field disappear after one disjoint change of base. The compositum is Galois of two-power degree over the original field. The marked extension becomes unramified. The proof uses the [dihedral](dihedral.pdf), [cyclic cubic](cubic.pdf) and [lifting](lift.pdf) arguments.
+
+With the initial extension free to be chosen, Theorems 6 and 8 work for **every** elliptic curve. They realize any compatible prescription on the original group inside a Galois two-extension, and all diagrams with a common top kernel in one unramified extension. Proposition 7 tests partial data by an explicit least family. Corollary 9 instead fixes a common enlarged bottom and allows the tops to differ. For a fixed original bottom and freely chosen Galois group, see [the classification](fixedtop.pdf). For the obstruction when both are fixed, see [the biquadratic example](biquadratic.pdf).
+
 ## A classification with the ground field fixed
 
 [Which locally soluble genus-one curves split in a Galois two-extension?](fixedtop.pdf) · [TeX](fixedtop.tex) · [checks](check_fixedtop.py)
@@ -321,6 +329,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_sections.py > actual_sections.txt && diff -u checks_sections.txt actual_sections.txt
 python3 -I check_fixedtop.py > actual_fixedtop.txt && diff -u checks_fixedtop.txt actual_fixedtop.txt
 python3 -I check_cubic.py > actual_cubic.txt && diff -u checks_cubic.txt actual_cubic.txt
 python3 -I check_dihedral.py > actual_dihedral.txt && diff -u checks_dihedral.txt actual_dihedral.txt
@@ -401,6 +410,7 @@ tectonic incidence.tex
 tectonic dihedral.tex
 tectonic cubic.tex
 tectonic fixedtop.tex
+tectonic sections.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
