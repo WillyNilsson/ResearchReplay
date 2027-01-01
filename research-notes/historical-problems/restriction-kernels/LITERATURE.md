@@ -2,6 +2,14 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Fixed-base lifts and cyclic layers
+
+The [marked lifting draft](lift.pdf) uses [Harpaz and Wittenberg, Corollary 4.7](https://arxiv.org/pdf/2206.13832#page=15) and [Lagarde, Theorem 3.3](https://arxiv.org/pdf/2506.02600v1#page=10) for finite stabilizers. The pairing computation uses [Poonen and Stoll, §12.2](https://arxiv.org/pdf/math/9911267#page=35). The draft proves the compatibility with the prescribed corestriction and the simultaneous changes of the pairings.
+
+For one elliptic curve in degree two, [Kim and Yu, Propositions 3.5, 5.2 and 6.3](https://arxiv.org/abs/2612.30264v1) imply the basic Selmer and point norm assertions by iteration. The [simultaneous nonvanishing theorem in OpenAI’s December preprint](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex#L7069-L7093) includes a large-prime range and gives actual stability of the point groups there. Its [proof](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex#L7145-L7157) uses the separate finiteness preprint. The lifting draft does not require that result.
+
+[Ouyang and Xie](https://doi.org/10.1112/S0010437X22007734) already obtained unbounded growth in cyclic extensions. For the scope of their higher-degree assertions this comparison relies on [Kim and Yu, p. 25](https://arxiv.org/pdf/2612.30264v1#page=25) and [Graham, p. 3](https://hexagonmath.org/pdf/2612.00109v2#page=3). Counting elements alone cannot distinguish direct summands of specified orders from subgroups of larger cyclic factors. [Checcoli and Fehm](https://arxiv.org/abs/2005.10609) and [Widmer](https://arxiv.org/abs/1205.2491) are relevant to the field construction and Northcott property. No priority claim is intended.
+
 ## Prescribed biquadratic kernels and a triquadratic comparison
 
 [The 571a1 classification](biquadratic.pdf) uses [Fisher, Example 3.4](https://arxiv.org/abs/2208.14977) for the original plane and the two-twist formula of [Morgan](https://doi.org/10.2140/ant.2019.13.839) for the obstruction. For the arithmetic checks see [the PARI technical description of ellrank](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html#ellrank), [modular symbols](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Modular_symbols.html) and [Kato, Corollary 14.3](https://www.numdam.org/item/AST_2004__295__117_0.pdf#page=120). The binary degree and support calculation in Section 6 uses ordinary Reed–Muller code facts. The application is to the possible leading terms of the kernel of the sign isogeny on twist cocycles.

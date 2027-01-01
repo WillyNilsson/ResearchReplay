@@ -4,6 +4,16 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Preserving a diagram over the original number field
+
+[Preserving restriction kernels and minimizing point norms in finite embedding problems](lift.pdf) · [TeX](lift.tex) · [finite checks](check_lift.py)
+
+Start with a marked extension already realizing a pattern of losses of locally soluble classes. If the marking lifts to the larger group at all, even nonsurjectively, one can make that lift surjective and keep the original pattern at **every subgroup**. This works for any kernel with a series of cyclic factors normal in the larger group, including every epimorphism of finite two-groups. The base field is unchanged. The proof treats finite lists of abelian varieties with arbitrary torsion actions.
+
+Theorem 1 also controls point norms along the specified chains. With a split cyclic construction, including all finite abelian groups, all old points can be local norms and only degree multiples global norms. Further results give division of old classes, independent new direct summands, and a single tame abelian extension of finite local degrees with a countably infinite direct sum of copies of Q/Z as the locally trivial group of every positive-dimensional abelian variety over it.
+
+These are proposed written proofs. Preserving an existing pattern does not imply that every pattern can start over a prescribed field. See the 571a1 calculation below. The degree-488 example concerns point norms only. The [standard-library calculation](check_norm_488.py) and [PARI calculation](norm_488.gp) independently test the 487 nontrivial character values exactly.
+
 ## A complete classification over the rationals for 571a1
 
 [Restriction kernels for 571a1 over the rationals](biquadratic.pdf) · [source](biquadratic.tex) · [40 biquadratic examples](plane-check.gp) · [output](plane-check.txt) · [degree-eight comparison](rank-three.gp) · [output](rank-three.txt) · [independent rational checks](verify_571.py) · [output](checks_571.txt)
@@ -159,6 +169,9 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_lift.py > actual_lift.txt && diff -u checks_lift.txt actual_lift.txt
+python3 -I check_norm_488.py > actual_norm_488.txt && diff -u checks_norm_488.txt actual_norm_488.txt
+gp -fq norm_488.gp > actual_gp_norm_488.txt && diff -u norm_488.txt actual_gp_norm_488.txt
 gp -fq plane-check.gp > actual_plane.txt 2>&1 && diff -u plane-check.txt actual_plane.txt
 gp -fq rank-three.gp > actual_rank_three.txt 2>&1 && diff -u rank-three.txt actual_rank_three.txt
 python3 -I verify_571.py > actual_571.txt && diff -u checks_571.txt actual_571.txt
@@ -197,6 +210,7 @@ tectonic regular.tex
 tectonic allfields.tex
 tectonic obstruction.tex
 tectonic biquadratic.tex
+tectonic lift.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
