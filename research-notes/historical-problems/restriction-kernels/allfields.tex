@@ -1,0 +1,948 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\dual}{^\vee}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Weil}{\operatorname{Res}}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\av}{\mathbf E}
+\newcommand{\card}{\#}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Qp}{\Q_2}
+\newcommand{\Zp}{\Z_2}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\cut}{\mathcal R}
+\newcommand{\family}{\mathcal F}
+\newcommand{\mass}{\mathcal W}
+\newcommand{\sub}{\subseteq}
+\newcommand{\ox}{O_{\exp}(1)}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\GalM}{\mathcal D}
+\newcommand{\imr}{\operatorname{im}}
+\newcommand{\cyc}{\mathcal H}
+\newcommand{\charF}{\chi}
+\newcommand{\nr}{\mathfrak d}
+\newcommand{\tb}{\operatorname{Tbnd}}
+\newcommand{\Tam}{\operatorname{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\height}{\operatorname{ht}}
+\newcommand{\ordr}{\operatorname{ord}}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bX}{\overline{\Sh}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\epsp}{\varepsilon_p}
+\newcommand{\older}[2]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/8db008ed66b9097b1f828130759d5c5bfe82b7d1/research-notes/historical-problems/restriction-kernels/#1.pdf}{#2}}
+
+\newcommand{\WS}{\mathrm{H}}
+\newcommand{\Rk}{\mathcal R}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\rc}{\mathrm{r}}
+\title{\bfseries Restriction kernels at every level\\of a given Galois extension}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N/D$ be any finite Galois extension of number fields, and
+$E/D$ any elliptic curve. We propose a classification of the
+families of finite subgroups of the Tate--Shafarevich groups over
+all intermediate fields that become exactly the kernels under
+one disjoint extension of $D$. Stability under the field operations
+and under the actual endomorphisms at each field suffices. The
+extension may be split at a prescribed finite set of places.
+It realizes the projected kernels on the groups modulo divisible
+elements as well. There is no assumption on a torsion image or on
+the finiteness of the full Tate--Shafarevich group. The main new
+step is to express the prescription by transfers from the top after
+a preliminary change preserving all the old groups. Independent
+classes obtained by ramification prevent these transfers from
+imposing additional relations downstairs. We use the geometric
+specialization in the working papers \cite{Exact,Local,Regular}.
+\end{abstract}
+
+\section{The inverse problem}
+
+For a number field $F$ containing $D$, put
+\[
+ S(F)=\Sh(E/F)=
+ \ker\bigg(H^1(F,E)\longrightarrow\prod_v H^1(F_v,E)\bigg),
+ \qquad \bS(F)=S(F)/S(F)_{\divi}.
+\]
+Write $q$ for projection modulo the maximal divisible subgroup.
+Thus the elements under consideration represent torsors which
+have a point at every completion. Restriction, corestriction and
+endomorphisms carry divisible subgroups into divisible subgroups.
+The $p$-primary subgroup of $\bS(F)$ is finite by Selmer
+finiteness and the structure of torsion groups with finite
+$p$-torsion. It carries the perfect Cassels--Tate pairing.
+
+Fix $N/D$ finite Galois of group $G$. Set $R_H=N^H$ for $H\le G$
+and $\OO=\End_N(E)$, so $\End_{R_H}(E)=\OO^H$. We require
+subgroups $C_H\subset S(R_H)$ to be finite and to satisfy
+\begin{equation}\label{system}
+\begin{aligned}
+ g C_H &= C_{gHg^{-1}},& \OO^H C_H &\subseteq C_H,\\
+ \res_{R_J/R_H} C_H &\subseteq C_J,&
+ \cores_{R_J/R_H} C_J &\subseteq C_H\qquad (J\le H).
+\end{aligned}
+\end{equation}
+The action on endomorphisms can be nontrivial. In particular we
+do not assume that complex multiplication, when present, is
+defined over $D$.
+
+\begin{thm}\label{main}
+The finite systems \eqref{system} are precisely the families
+realizable as follows. There is a finite $D'/D$, linearly disjoint
+from $N$ over $D$, such that simultaneously for every $H\le G$
+\begin{align}
+  \ker\big(S(R_H)\longrightarrow S(R_HD')\big)&=C_H,\nonumber\\
+  \ker\big(\bS(R_H)\longrightarrow\bS(R_HD')\big)&=q C_H.
+                                                        \label{want}
+\end{align}
+One can require $D'$ to be disjoint from any prescribed finite
+extension containing $N$ and split completely at any prescribed
+finite set $\Sigma$ of places of $D$. Apart from the primes
+dividing the orders of the $C_H$, at most two further prime
+divisors of $[D':D]$ are needed. They can avoid any fixed finite list.
+\end{thm}
+
+Necessity on $S$ follows by functoriality and the base-change
+formula for corestriction in the disjoint squares. The degree
+kills the kernel and $S(F)[m]$ is finite for every $m\ge1$.
+We prove sufficiency. It is an existence assertion with both
+kernel equalities imposed. We do not claim that every extension
+has its reduced kernels equal to the projections of its actual ones.
+
+The distinction from \cite{Regular} is essential. There the
+initial extension is chosen to avoid the torsion fields and all
+the classes start at one field. Here $N$ may itself contain the
+division fields at arbitrarily high prescribed levels. The
+subgroups over $R_H$ need not be generated by restrictions from
+$D$ or by traces from $N$. The field diagram is fixed at the
+start, but the proof still makes a common change $D'/D$. This
+does not assert that a prescribed unramified extension can be
+constructed over the original bottom with no change.
+
+For instance if $N/D$ is quadratic and $x\in S(D)$ has order two
+and vanishes in $S(N)$, it may be necessary to kill its class at
+$D$ without killing any old class at $N$. For $\End_D(E)=\Z$ this
+is the system $C_G=\langle x\rangle$, $C_1=0$. Merely killing
+transfers from $C_1$ cannot do this. The procedure below introduces
+a new class at the top which transfers to $x$ and whose cyclic
+group misses the old group.
+
+\section{Creating room for independent transfers}
+
+At a fixed prime $p$, first consider simultaneous changes of all
+the fields. At each step we may protect a finite normal extension
+of the current bottom, including the current top, the chosen
+disjointness field and a field defining every geometric
+endomorphism. We require the new bottom disjoint from this
+extension. Thus the group $G$ and the rings $\OO^H$ remain
+unchanged. All assertions of injection below are on both $S$
+and $\bS$. After a change we use the natural identifications of
+the earlier groups with their images when the maps are injective.
+
+\begin{lem}[Division]\label{divide}
+Let $a\ge 0$. One can make a change $D_1/D$ by $a$ steps of
+degree $p$, preserving all the groups by injection at every step
+and satisfying
+\[
+  \res_{R_HD_1/R_H} S(R_H)[p^\infty]
+                \subseteq p^a S(R_HD_1)[p^\infty]\qquad(H\le G).
+\]
+In addition to the splitting and disjointness above one can
+require total ramification through the entire tower at any finite
+list of extra finite places outside $\Sigma$.
+\end{lem}
+\begin{proof}
+At a current field $F=R_H$ choose a separate good finite prime
+away from $p$ of absolute degree one detecting each nonzero class of
+$\Sel_p(E/F)$, by \cite[Lemma 4]{Local}. To recall the reason,
+a cocycle locally a coboundary on all cyclic subgroups of a finite
+acting group is zero on the kernel of the action. Its descended
+class vanishes on a cyclic Sylow $p$-subgroup of the image in
+$\GL_2(\F_p)$ and therefore everywhere by transfer. Apply
+Chebotarev to the action and cocycle together. Make the choices
+over distinct primes of the current bottom and avoid the other
+specifications. These degree-one branches have the same completion
+as the prime below.
+
+Take a monic polynomial of degree $p$ by weak approximation,
+Eisenstein at the primes below the tests, at all required ramification
+primes and at a spare prime split in the protected field. Require
+complete splitting at the prescribed split places. The spare
+ensures disjointness. At each detecting branch the extension
+$F'/F$ is totally ramified. A local point norm has zero reduction
+modulo $pE(F_v)$ by good reduction and divisibility in the formal
+group. The restriction criterion of \cite[Lemma 5]{Local} therefore
+gives both injections at $p$. At other primes use transfer.
+Likewise $\cores_{F'/F}\Sel_p(E/F')=0$, since the corestriction of
+a local Kummer class is the Kummer class of a norm.
+
+Now $\cores_{F'/F}\bS(F')[p]=0$. Indeed a reduced class killed by
+$p$ lifts to an actual class killed by $p$ after correction in the
+divisible subgroup, and hence to a Selmer class. By adjunction
+for the Cassels--Tate pairing \cite[Proposition 2.16]{Fisher}
+all restricted reduced classes at $p$ are divisible by $p$.
+The same is true on $S$ by another correction in the divisible
+subgroup. Repeat, dividing the previous preimages. The spare primes
+at later steps are chosen for the updated composita.
+\end{proof}
+
+We will use freedom in the ramification list to produce copies of
+the regular permutation module. If $a>0$, set $m=p^a$. Call the
+top after this change $B=ND_1$.
+
+\begin{lem}[Independent translates]\label{free}
+In Lemma~\ref{divide} one can simultaneously require any fixed
+finite number of classes $v_i\in S(B)[m]$ such that
+\begin{equation}\label{ind}
+ \sum_i\sum_{g\in G} d_{i,g} g v_i
+    \ \in\ q^{-1}\big(\res_{B/N}\bS(N)\big)
+ \quad\Longrightarrow\quad d_{i,g}\in m\OO\quad\text{for all }i,g,
+ \qquad d_{i,g}\in\OO .
+\end{equation}
+The same implication holds for membership in the image of
+$S(N)$. Here and below a sum indexed by $i,g$ uses the finite
+list of $i$ and all $g\in G$.
+\end{lem}
+
+\begin{proof}
+We give a proof of the required part of the ramification
+construction in \cite[Sections 2--4]{Growth}. Only total
+ramification and the degree $m$ of $B/N$ are used for this part,
+so $D_1/D$ need not be Galois.
+
+\smallskip\noindent\emph{Choosing primes.}
+Take a finite Galois extension $L/D$ containing $N$, $E[m^2]$
+and $\mu_{m^2}$. Include in an exceptional set all bad, infinite,
+$p$-adic and ramified places and all prior specifications.
+Use a $D$-invariant ray modulus of $L$, supported over that set,
+large enough that a generator congruent to one there is an
+$m^2$-th power at all those completions. Choose $t+1$ primes
+$V_1,\ldots,V_{t+1}$ of $L$ of absolute degree one over distinct
+primes of $D$ split in $L$, trivial in that ray class group,
+where $t$ is the desired number of classes. Write
+$(\pi_i)=V_i$ with the ray conditions, and $w_i=V_i|_N$.
+At $V_j$, for $j>i$, require arithmetic Frobenius on the
+$m^2$-th roots of all $\tau\pi_i$, $\tau\in\Gal(L/D)$, to have
+multiplier one except when $j=i+1$ and $\tau=1$, in which case
+require a fixed primitive root $\zeta$ of order $m^2$.
+
+These choices are successive. The elements used so far have
+distinct valuations one at distinct primes and valuation zero
+at each other's primes. Kummer theory gives the full product
+of cyclic groups. Each factor is its inertia group at the
+corresponding prime, the other factors being unramified there.
+Thus the product extension is disjoint over $L$ from the ray
+class field, and Chebotarev gives the next prime. Include all the
+underlying primes of $D$ in the total ramification list of
+Lemma~\ref{divide}.
+
+\smallskip\noindent\emph{Local readings.}
+For each $c\in E[m^2]$ define
+\[
+ z_i(c)=\cores_{L/N}\big(\kappa_{m^2}(\pi_i)\otimes c\big)
+                 \ \in H^1(N,E[m^2]),
+\]
+using the map $\mu_{m^2}\to E[m^2]$ sending $\zeta$ to $c$.
+It is locally zero over the exceptional places and unramified
+elsewhere except at $w_i$, with inertia value $c$ there for a
+compatible tame generator. This follows by the formula for
+restriction of a corestriction at a split prime. Away from the
+exceptional places and the support of the generator, unramified
+classes are Kummer and transfer preserves that property. At
+$w_j$ for $j>i$ the reading of $g z_i(c)$ is $c$ for $j=i+1$,
+$g=1$, and zero otherwise, by the Frobenius choices. The same
+statement after translating both the places and the classes by
+any fixed element of $G$ uses the transported bases.
+
+The restrictions $[m]z_i(c)|_B$ are Selmer at level $m$.
+At the sole possible ramification prime a tame generator now
+maps to the $m$-th power of a base generator in the relevant
+quotient. Write $u_i(c)$ for the image in $S(B)[m]$.
+
+\smallskip\noindent\emph{Which classes are invisible?}
+At the unique prime of $B$ above $w_j$, read the unramified
+value on Frobenius of a label in $\Sel_m(E/B)$. The coefficients
+are split there. We claim this reading kills both
+\[
+        [m]\Sel_{m^2}(E/B)\quad\text{and}\quad
+        \res_{B/N}\Sel_m(E/N).
+\]
+For the first, cup $z_j(c')|_B$ with any $W\in\Sel_{m^2}(E/B)$
+using the Weil pairing and take the sum of local invariants.
+All terms vanish away from this prime by the zero conditions
+and unramifiedness. At the prime, inertia of the first factor
+has value $m c'$ and the second factor is unramified.
+The local invariant is the pairing of $m c'$ with $W(\Frob)$
+up to a unit depending on the choice of tame generator. This is
+the usual local reciprocity calculation of a uniformizer against
+an unramified character in constant dual bases. Reciprocity
+forces it to vanish for all $c'$, so $[m]W(\Frob)=0$.
+For the second assertion cup $[m]z_j(c')$ with a label in
+$\Sel_m(E/N)$ downstairs. There the inertia values exhaust $E[m]$,
+so the reading is zero. Total ramification leaves the residue
+field unchanged. Both arguments apply at every conjugate place.
+
+These readings consequently descend to $\bS(B)[m]$. Indeed
+Kummer point labels lift to level $m^2$. If the image of a
+label lies in $m S(B)$, choose an $m$-th part, necessarily
+killed by $m^2$, and lift that part to $\Sel_{m^2}$. The
+difference after multiplication by $m$ is a point label.
+This includes the case of divisible image. Finally
+$\bS(N)\hookrightarrow\bS(B)$ by Lemma~\ref{divide}. Hence
+an element of its image killed by $m$ has a representative in
+$\Sel_m(E/N)$ by correction in the divisible subgroup, so has
+zero readings as well.
+
+\smallskip\noindent\emph{Independence.}
+For each $i=1,\ldots,t$ take $c_i$ with $[m]c_i\in E[m]$ having
+annihilator $m\OO$ in $\OO$. In the integer case take $c_i$ of
+exact order $m^2$, so that $[m]c_i$ has order $m$. In the quadratic case $E[m]$ is free of rank
+one over $\OO/m\OO$ by the cyclic vector argument in
+\cite[Theorem 2]{Regular}, also at conductor primes. Take
+$v_i=u_i(c_i)$. Test \eqref{ind} first at the translates of
+$w_{t+1}$. Only the corresponding translates of $v_t$ give
+nonzero readings, and each reading has annihilator $m\OO$.
+The corresponding coefficients are therefore in $m\OO$ and
+their terms vanish. Work backwards through the translates of
+$w_t,\ldots,w_2$. This proves \eqref{ind}.
+\end{proof}
+
+\section{Replacing a prescription by classes at the top}
+
+This is the descent step. We use only a bounded number of
+generators for each $C_H[p^\infty]$. Omit zero entries. We may take
+a full list of nonzero elements or any list whose closure under \eqref{system} is the desired
+$p$-primary system. Write its entries as $x_i\in S(R_{H_i})$
+of orders $p^{b_i}$ and set
+\[
+       s_i=v_p(|H_i|),\qquad s=\max_i s_i,\qquad
+       n_i=|H_i|/p^{s_i}.
+\]
+An empty input requires no work at this prime.
+Fix an integer $c\ge0$. Primes different from $p$ may be
+suppressed in group calculations. In particular multiplication
+by $n_i$ is invertible on every group in use.
+
+\begin{prop}[Top generators]\label{top}
+A change $D_1/D$ as in Lemma~\ref{divide} of degree $p^{s+c}$
+suffices to obtain elements
+\[
+       \widetilde y_i\in S(R_{H_i}D_1)[p^\infty],\qquad
+       |H_i|\widetilde y_i=\res x_i,\qquad
+       \widetilde y_i\in p^c S(R_{H_i}D_1).
+\]
+Write $F_J=R_JD_1$, $B=ND_1$ and
+$u_i=\res_{B/F_{H_i}}\widetilde y_i$. Put
+\[
+       U=\sum_{i,g}\OO\, g u_i\subseteq S(B),\qquad
+       U_J=\cores_{B/F_J} U.
+\]
+Then the preimages of $U_J$ and $qU_J$ on the old groups
+$S(R_J)$ and $\bS(R_J)$ are exactly $C_J[p^\infty]$ and
+$q(C_J[p^\infty])$ for all $J$.
+\end{prop}
+
+\begin{proof}
+Put $m=p^{s+c}$ and use Lemmas~\ref{divide} and \ref{free}, the
+latter with sufficiently many independent classes as specified
+below. When $s=0$ no independent classes are needed.
+First choose $y_i$ with $|H_i|y_i=\res x_i$ and $y_i$ divisible
+by $p^c$, using the divisions and the inverse of $n_i$.
+
+In $\bS(B)$ add to the image of $\bS(N)$ the $\OO$-span of all
+$g q\res y_i$, writing $W$ for the resulting subgroup.
+We need independent classes modulo $W$. In the quotient by the
+old image, the added subgroup has at most
+\[
+               r=(\#\{i\})|G|\rk_{\Z}\OO
+\]
+generators over $\Z$. Start with $r+\#\{i\}$ independent blocks
+in Lemma~\ref{free}, a block being the $\OO$-span of the
+$G$-translates of a single class. Their sum is direct modulo
+the old image. Its intersection there with the added subgroup
+has $p$-torsion of dimension at most $r$. Projection on at most
+$r$ blocks is injective on that $p$-torsion. Indeed if the
+current kernel is nonzero choose a block seeing a nonzero vector
+in it. Discard those blocks. The sum of the others has zero
+intersection with the added subgroup, since any nonzero
+intersection would have nonzero $p$-torsion.
+
+For each $s_i>0$ take a different remaining block generator and
+multiply by $m/p^{s_i}$ to obtain $v_i$. Set $v_i=0$ when
+$s_i=0$. Each $v_i$ is killed by $p^{s_i}$ and is divisible by
+$p^c$. In the quotient by $W$ the translates $g q v_i$ are
+independent with coefficients modulo $p^{s_i}\OO$. Define
+\[
+     \widetilde y_i=y_i+\cores_{B/F_{H_i}} v_i,\qquad
+     u_i=\res y_i+\sum_{h\in H_i}h v_i.
+\]
+Multiplication by $|H_i|$ kills the added term, as required.
+In particular $\cores_{B/F_{H_i}}u_i=\res x_i$.
+
+The $U_J$ form a system closed under all the operations of
+\eqref{system}, by the projection and double coset formulas.
+They contain the required images, since they contain the
+generators at their marked fields. For the reverse inclusion
+we work simultaneously on the actual and reduced groups.
+
+Fix $J$ and take $w\in U_J$ such that $qw$ comes from $\bS(R_J)$.
+For each $i$, take $g$ running through representatives of
+$J\backslash G/H_i$ and put $K=J\cap gH_i g^{-1}$, with this
+dependence on $i,g$ understood. There is an expression
+\begin{equation}\label{dc}
+ w=\sum_{i,g}\cores_{F_K/F_J}
+     \left(d_{i,g}\,\res_{F_K/gF_{H_i}}g\widetilde y_i\right),
+                  \qquad d_{i,g}\in\OO^K .
+\end{equation}
+Indeed $u_i$ is $H_i$-invariant. Absorb left $J$-translates
+in the trace into the coefficients by conjugation. For a term
+$\cores_{B/F_J}(a g u_i)$ first transfer to $F_K$. The coefficient
+becomes $\sum_{k\in K}{}^ka\in\OO^K$ by the projection formula.
+This identity holds on cohomology, even if restriction to $B$ has
+a kernel. Apply the cup-product projection formula to degree zero
+in $\End_{\bar D}(E)$ and degree one in $E(\bar D)$ with the
+evaluation pairing.
+
+Restrict \eqref{dc} to $B$, project by $q$ and work modulo $W$.
+The result is zero and equals
+\[
+          \sum_{i,g}\ \sum_{j\in J/K}\ \sum_{h\in H_i}
+                         {}^j d_{i,g}\, jgh\, qv_i .
+\]
+For each $i$ the elements $jgh$ run over $G$ exactly once.
+Thus $d_{i,g}\in p^{s_i}\OO$ by independence. Since $\OO$ is
+torsion-free, $(p^{s_i}\OO)^K=p^{s_i}\OO^K$, even at a ramified
+prime of a nonmaximal order. Write $d_{i,g}=p^{s_i}d'_{i,g}$
+with $d'_{i,g}\in\OO^K$. Return to the equality \eqref{dc}
+\emph{before} restriction. There
+\[
+        d_{i,g}\,\res g\widetilde y_i
+             =d'_{i,g}\,\res g(n_i^{-1}x_i).
+\]
+Here $d'_{i,g}$ is already an endomorphism over the original
+$R_K$. By \eqref{system} each term after transfer is the restriction
+of an element of $C_J[p^\infty]$. Hence $w$ itself lies in the
+required actual image. Using injectivity on each of the two old
+groups proves both preimage statements.
+\end{proof}
+
+\begin{rem}
+It would be incorrect to infer the last conclusion from the
+restriction to $B$ alone. The field $B/F_J$ may kill classes.
+The independent translates force divisibility of the coefficients
+in an equality written \emph{over $F_J$}. This is what permits
+returning to that equality.
+\end{rem}
+
+\section{Specialization with sources over the top field}
+
+Use $N/D$, $R_J$ again for the current tower and work at $p$.
+Suppose $A/N$ is an abelian variety. It need not descend to $D$.
+Let $z_i\in\Sh(A/N)[p^\infty]$ be finitely many classes.
+Suppose a finite list $\mathcal L$ of maps $A\to E$ over $N$
+induces a spanning set of
+\begin{equation}\label{lift}
+                  \Hom_{\Gamma_N}(A[p],E[p]),
+             \qquad \Gamma_F=\Gal(\bar D/F).
+\end{equation}
+Define $U$ as the subgroup of $S(N)$ generated by all translates of
+$f_*z_i$ for $f\in\mathcal L$, and $U_J=\cores_{N/R_J}U$.
+
+\begin{lem}\label{kill}
+One disjoint base change realizes the exact kernels $U_J$ and
+$q U_J$ on all the current groups. The local requirements of
+Theorem~\ref{main} are available. The degree uses $p$ and at
+most two additional sufficiently large primes. Its $p$-valuation
+can be taken minimal for the problem of obtaining a point on
+$\prod_i\Weil_{N/D} X_i$ subject to splitting at $\Sigma$,
+where $X_i$ represents $z_i$.
+\end{lem}
+
+\begin{proof}
+Put $P=\prod_i\Weil_{N/D}A$, $X=\prod_i\Weil_{N/D} X_i$ and
+let $z\in\Sh(P/D)[p^\infty]$ be its class. We first identify the
+relevant coefficient maps. With $R=R_J$, decomposition into
+$J$-orbits gives
+\[
+  \Hom_{\Gamma_R}(P[p],E[p])
+  \ \simeq\ \bigoplus_i\ \bigoplus_{g\in J\backslash G}
+      \Hom_{\Gamma_N}(({}^g A)[p],E[p]).
+\]
+In each orbit there is one free choice at its representative.
+The stabilizer in $\Gamma_R$ is $\Gamma_N$. The same decomposition
+holds for the actual homomorphisms of abelian varieties by summing
+the transported maps over each orbit. Consequently every row on
+the left lifts to a map $\Phi:P_R\to E_R$ with
+\begin{equation}\label{row}
+                \Phi_*\res_{R/D} z\in U_J .
+\end{equation}
+Indeed on a representative we may use an integral combination of
+the conjugated maps from $\mathcal L$. On cohomology the sum over
+its orbit is the corestriction of the corresponding image of
+$ {}^g z_i$ by Shapiro. This includes nonsplit coordinates, with
+no division by a stabilizer order. The property persists after
+a change disjoint from the $D$-normal closure of $N(A[p],E[p])$.
+
+We detail the application of the proof of \cite[Lemma 5]{Regular}
+since its statement uses a source over the bottom. The geometric
+inputs are the following ones from \cite[Sections 3--5, 7--8]{Exact}
+and \cite[Sections 2--3]{Local}.
+\begin{enumerate}
+\item
+Start with a rational polynomial tree of depth $r$ on $X$ after
+a disjoint auxiliary change prime to $p$, with split orderings
+above $\Sigma$. Here $r$ is the minimum in the statement. A tree
+of depth zero is a point of $X$. At each higher depth one uses a
+monic separable degree-$p$ polynomial and, over its algebra, a tree
+of the next smaller depth. Whole leaves are points of $X$.
+\item
+At positive depth one can prepare the tree, after an auxiliary
+change, with full ordering group $H_r$, the iterated symmetric
+wreath group on $n=p^r$ leaves. Its ordering field $K/D$ is
+disjoint from the protected extension. Use current names after
+all field changes. Arrange single inertia transpositions at
+each depth at separate good primes split in the protected field.
+At other such split primes with split orderings, move just one
+leaf through each unramified Kummer basis reading of $P[p]$.
+These are the first three preparations in \cite[Section 3.1]{Local},
+applied to the entire variety $P$.
+\item
+At any finite list of sufficiently large good places where $K$
+splits and all the whole-leaf differences are in $pP(D_v)$,
+one can pass to a child of depth $r-1$ over an extension of
+degree of $p$-valuation one, disjoint from the protected field.
+Every local ramification index there is divisible by $p$.
+This uses local motion on $P$ and smoothing a chain on the
+polynomial parameter variety. It does not require $N$ to split.
+A spare split place ensures the child field and disjointness.
+All split orderings at $\Sigma$ persist. The auxiliary
+degrees can use the same two extra primes with protection on
+both groups of the target at those primes.
+\end{enumerate}
+
+These geometric inputs require a locally soluble torsor of
+$p$-power order under an abelian variety and conditions on the
+target at the auxiliary primes. They impose no simplicity
+condition on $P[p]$. For the preparation use split good places of
+the entire joint division field for $P[p]$ and $E[p]$, included
+in the protection. At these places
+$P(D_v)/p\simeq H^1_{\rm ur}(D_v,P[p])=P[p]$
+by good reduction and Frobenius evaluation. We now explain how to
+choose places in item 3 to detect all unwanted losses.
+
+Take $L=KN(P[p],E[p])$. For the leaves $P_1,\ldots,P_n\in X(K)$
+use the cocycle
+\[
+          \theta=(\delta_p(P_j-P_1))_{2\le j\le n}
+              \quad\text{on }\Gamma_K\text{ with values in }P[p]^{n-1}.
+\]
+It is a surjection on $\Gamma_L$. At the displaced-leaf places
+one can put the displaced leaf in any position except the first
+while fixing the torsion coordinates, by disjointness and
+transitivity. Evaluation of the restricted cocycle then realizes
+each basis vector in each slot separately.
+
+Fix $w\in\Sel_p(E/R)$ and suppose it cannot be detected, off
+some finite set, at a degree-one branch $R_u=D_v$ with $v$
+as in item 3. On $\Gamma_L$ both readings are homomorphisms.
+Chebotarev over $L$ using absolute degree-one primes shows
+that $w$ kills $\ker(\theta|_{\Gamma_L})$. Otherwise the
+corresponding Frobenius would give exactly such a test. Hence
+$w|_{\Gamma_L}$ factors uniquely through $\theta|_{\Gamma_L}$
+by a linear map on $P[p]^{n-1}$. Insert at slot one the negative
+sum of the coefficients, expressing the map by a row of $n$
+coefficients of sum zero. This removes the dependence on the
+chosen origin. Conjugation by $\Gamma_R$ permutes the leaves
+and acts on the coefficients, since taking differences removes
+translations on the torsor. Uniqueness forces the row to be
+invariant. The ordering group acts transitively and independently
+of the torsion actions, so each coefficient is the same map
+$f:P[p]\to E[p]$, equivariant over $R$. Take an actual lift
+$\Phi$ with \eqref{row}.
+
+The sum of the $n$ leaves is a $D$-point on the $n$-fold
+contracted sum of $X$. Its fibre under multiplication by $p$
+on the $(n/p)$-fold sum gives a label
+$t\in H^1(D,P[p])$ mapping to $(n/p)z$. This is a Selmer label
+by local solubility. Over $K$ it is the Kummer class of the sum
+of the differences from $P_1$, using $(n/p)P_1$ as origin on
+the smaller contracted sum. Thus
+\[
+          w_0=\Phi_*\res_{R/D}t\in\Sel_p(E/R)
+\]
+agrees with $w$ on $\Gamma_L$, and over $KR$ is given by the
+constant row applied to $\theta$.
+
+Over $KR$, the difference $w-w_0$ inflates from $\Gal(L/KR)$.
+If nonzero, its class is detected on some cyclic subgroup by
+\cite[Lemma 4]{Local}, applied to the two-dimensional target.
+Lift the detecting element to $\gamma\in\Gamma_{KR}$ and choose
+$\eta\in\Gamma_L$ with $\theta(\eta)=-\gamma^{-1}\theta(\gamma)$.
+Then $\theta(\gamma\eta)=0$ and the inflated reading is unchanged.
+Chebotarev over $KR$ on a common finite quotient gives absolute
+degree-one primes with these readings modulo Frobenius minus
+one. The ordering field splits and the specified branch of $R$
+has degree one. The local differences are in $pP(D_v)$, and
+$w_0$ vanishes there. This contradicts the choice of $w$.
+
+The residual discrepancy over $R$ now comes from
+$\Hom(H_r,E[p](R))$ by disjointness. Both labels are unramified
+at the transposition places. Inertia acts trivially on the target
+there and the indicated inertia elements normally generate $H_r$.
+Thus $w=w_0$ over $R$. Its image in $S(R)$ belongs to $U_J$ by
+\eqref{row}.
+
+For each remaining label in each of the finitely many Selmer
+groups choose a separate detecting branch, avoiding previous
+choices. Apply item 3. The ramification criterion
+\cite[Lemma 5]{Local} gives a single Selmer representative for
+each actual or reduced loss, vanishing at all its indicated tests.
+It must have the form just proved. Thus a step loses at most
+the current images of $U_J,q U_J$. Repeat on the same list of
+source torsors after restriction. Taking preimages preserves the
+upper bound on the losses, since transfer commutes with these
+disjoint base changes. At depth zero all sources have points
+so all the indicated images die. This proves both equalities,
+and the degree valuation is exactly the starting depth.
+\end{proof}
+
+\section{Proof of the classification}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Treat the prime components separately. For each required $p$ use
+\cite[Theorem 2]{Regular} for $E$ over \emph{the given field $N$}.
+It supplies $h\le 2$, $c=c_p\ge0$, an abelian variety $A/N$ and
+isogenies
+\[
+           E^h\xrightarrow{j} A\xrightarrow{\lambda} E^h,
+                  \qquad\lambda j=[p^c],
+\]
+such that the components $\lambda_l$, postcomposed by an integral
+basis of $\OO$, give the spanning list \eqref{lift}. Include the
+components themselves. Recall why the field of construction matters.
+The lattice of the source, via $\lambda$, is the left regular
+module of $\Z_p[\rho_{E,p}(\Gamma_N)]$ on the Tate module,
+realized by its columns when $\OO=\Z$ and by evaluation on a
+cyclic vector when $\OO$ is quadratic. The equality of ranks
+needed here follows from the semisimplicity and endomorphism
+theorems of Faltings \cite{Faltings,Milne}. A homomorphism
+out of the regular module is determined by the image of one.
+No condition on the action over $D$ or on $N\cap D(E[p])$
+occurs.
+
+From the outset protect the normal closures over $D$ of the
+joint residual fields of these sources and targets over $N$,
+a field defining the endomorphisms, and the prescribed field.
+Also protect the residual fields over $N$ for the target at two
+sufficiently large auxiliary primes, chosen as in
+\cite[Section 8]{Exact}. The nonidentity scalars needed there
+are available over $N$ by the homothety theorem
+\cite[Theorem 3.1]{GM}, and hence over all its subfields in
+the tower. Disjointness preserves these joint images over each
+updated top. The same two primes suffice throughout.
+
+Apply Proposition~\ref{top} for the current $p$ with this $c$.
+Choose $a_i\in S(F_{H_i})[p^\infty]$ with
+$p^c a_i=\widetilde y_i$. Use the following source classes
+over the new top $B$:
+\[
+             z_i=j_*(\res_{B/F_{H_i}}a_i,0,\ldots,0).
+\]
+The first component of $\lambda$ takes $z_i$ to $u_i$ and
+the others to zero. With the indicated postcompositions the
+top group to be killed in Lemma~\ref{kill} is therefore precisely
+$U$ in Proposition~\ref{top}. Apply that lemma to $B/D_1$.
+Taking preimages through the preliminary change proves the two
+required equalities on the original $p$-primary groups.
+
+Prior steps at other primes have degree prime to $p$, so
+the input system for this step is the injective image of the
+original $p$-system, also on the reduced groups. All subsequent
+changes similarly preserve the groups at this prime by transfer.
+The two auxiliary primes are protected in the specialization,
+and all other primes outside the prescription are harmless by
+transfer. This proves \eqref{want}.
+\end{proof}
+
+\begin{cor}[A degree estimate]\label{degree}
+Take a generating list of nonzero classes as in
+Proposition~\ref{top}. At a prime of the prescription, suppose
+every place of $\Sigma$ splits completely in the generator fields
+$R_{H_i}$ for that prime. Then a sufficient bound is
+\begin{equation}\label{bound}
+       v_p([D':D])\ \le\
+       s+c_p+\sum_i [G:H_i]\,(b_i+s_i+c_p).
+\end{equation}
+The integer $c_p$ comes from the regular source over $N$ and
+can be replaced by zero whenever the endomorphisms over $N$
+span the equivariant maps on $E[p]$. In that case simply use
+$A=E$ and $j=\lambda=\mathrm{id}$ instead of the regular lattice.
+\end{cor}
+\begin{proof}
+The preliminary change has cost $s+c_p$. The elliptic class $a_i$
+has order $p^{b_i+s_i+c_p}$ by the formula for $\widetilde y_i$
+and the initial injection. Its genus-one torsor over $F_{H_i}$
+has an effective finite \'etale divisor of this degree split at
+the required places. The degree component of the Picard scheme
+has a rational point by the period. Its Brauer obstruction is
+zero by local points and reciprocity. Approximate sections of the
+resulting line bundle with distinct split local zeros as in
+\cite[Section 1]{Exact}. Weil restriction of this divisor from
+$F_{H_i}$ to $D_1$ gives a finite \'etale scheme of degree
+$p^{[G:H_i](b_i+s_i+c_p)}$. Indeed it becomes a product of the
+conjugate schemes over a separable closure. It splits completely
+at all places above $\Sigma$ because the generator fields split
+there. The product over $i$
+splits all the $a_i$ on the corresponding algebras and hence
+gives points on the required source torsors after Weil restriction
+from $B$. At least one field factor has degree valuation at most
+the valuation of the total degree, by summing degrees. Use the
+minimum in Lemma~\ref{kill}. No optimality is asserted.
+\end{proof}
+
+Theorem~\ref{main} itself has no such restriction on $\Sigma$.
+One must distinguish the local splitting of a divisor over
+$F_{H_i}$ from splitting of its Weil restriction. Over a nonsplit
+quadratic local field a split pair has four geometric choices
+after Weil restriction, of which two are interchanged.
+
+\begin{rem}[An upper bound with arbitrary local splitting]
+In the general case add a finite local correction $v_p(e)$ to
+the right of \eqref{bound}, defined as follows. In the product of
+the Weil restrictions of the elliptic torsors let $Z$ be the
+product of the finite \'etale schemes above, of degree $d$.
+Choose a smooth projective geometrically integral curve $C$
+through $Z$ by sufficiently ample sections and Bertini with
+simple base points. In dimension one take the ambient curve.
+For each prescribed completion $F$ of $D_1$, $Z$ has at least
+one $F$-point $Q$ by the choice of split divisors over each
+field factor upstairs. In the local Jacobian let $H_F$ be
+the subgroup generated by $[P-Q]$ for $P\in C(F)$. Set
+\[
+ e=\mathop{\rm lcm}_{F}\ 
+       \ord\big([Z-dQ]\bmod H_F\big)
+\]
+with value one for the empty list.
+
+Here $H_F$ is open. Indeed for positive genus a tuple of length
+the genus gives a submersive Abel sum by successive independent
+evaluation of differentials near $Q$. In genus zero this is
+automatic. Moreover every element of $H_F$ is represented by a
+sum of a uniformly bounded number of such differences, at a
+submersive tuple. To see this let $V$ be a nonempty open set
+of sums at submersive tuples of fixed length. Nonnegative sums
+are dense in $H_F$, since the closure of a submonoid in a compact
+group contains the inverses by recurrence. Translates of $V$ by
+these sums cover $H_F$. Compactness gives a finite subcover,
+proving the bound. In particular $e$ is finite.
+
+For every sufficiently large multiple $l$ of $e$, represent
+$l[Z-dQ]$ with $ld$ terms at each completion, padding by $Q$.
+Coincidences can be removed in the smooth fibre of the sum map.
+For two equal entries, opposite nonzero tangent vectors give
+a fibre direction transverse to the diagonal in characteristic
+zero. We obtain simple split divisors locally in $|lZ|$.
+Approximate the sections globally and take a field factor of
+degree valuation at most $v_p(ld)$. We may take $v_p(l)=v_p(e)$.
+This gives the asserted bound by Lemma~\ref{kill}, without using
+the other prime factors of $l$ in the final degree. The correction
+depends on the curve and the local divisor classes. It is zero
+when the original $Z$ is completely split there.
+\end{rem}
+
+\section{Several curves at the same time}
+
+\begin{cor}\label{multiple}
+Let $E_i/D$ be a finite list of elliptic curves with
+$\Hom_N(E_i,E_j)=0$ for $i\ne j$. Theorem~\ref{main} holds for
+independently specified systems on all the curves with the same
+field $D'$. The two auxiliary primes are shared. No independence
+of division fields is required.
+\end{cor}
+
+\begin{proof}
+Protect also a field defining all endomorphisms of the product.
+Use all the targets in the finite detecting sets of
+Lemma~\ref{divide}. In Lemma~\ref{free} take the union of the
+required ramification lists, chosen disjointly. Independence is
+needed separately on each target, so the proof applies unchanged.
+Use a common $s$ and $c$ large enough for all curves.
+
+For the simultaneous source put $V_i=T_pE_i$,
+$\OO_i=\End_N(E_i)$, and use $h_i=2$ if $\OO_i=\Z$, otherwise
+$h_i=1$. The algebra generated by the joint image on $\bigoplus_i V_i$
+is
+\[
+             \RR=\Z_p[(\rho_{E_i,p})_i(\Gamma_N)].
+\]
+Over $\Q_p$ its span is the product of the individual rational
+algebras. Indeed the commutant is $\prod_i\OO_i\otimes\Q_p$
+by Faltings applied to the product. Its centralizer preserves
+each component by the coordinate idempotents, giving the product
+assertion by the double centralizer theorem \cite[Corollary 21.7]{Milne}.
+Consequently the images of $\RR$ under simultaneous column
+evaluation and cyclic-vector evaluation form a full lattice
+in $\bigoplus_i V_i^{h_i}$ isomorphic to the left regular module.
+
+Take $c$ such that this lattice contains $p^c$ times the ambient
+lattice. Just as in \cite[Theorem 2]{Regular}, divide
+$\prod_i E_i^{h_i}$ by $p^{-c}$ times the lattice modulo the
+ambient one, and use the map back induced by multiplication by
+$p^c$. In the resulting source $A$, a map $A[p]\to E_i[p]$
+equivariant over $N$ is given by evaluation at one, hence by a
+sum of the components of the map back to $E_i^{h_i}$ followed
+by endomorphisms in $\OO_i$. Classes pushed in from the other
+factors therefore have zero image under the chosen lifts.
+
+Take all the source classes on this single $A$. In
+Lemma~\ref{kill} use the union of the detecting lists for all
+targets on the same polynomial tree. For each of them the rows
+just computed give the required containment, while depth zero
+kills every chosen class. The same proof gives the result.
+\end{proof}
+
+If curves are isogenous over $N$, arbitrary independent choices
+can fail by functoriality. The corollary does not classify systems
+in that setting. For a single curve no such qualification is
+needed.
+
+\paragraph{Scope and dependencies.}
+The proposed proof uses the earlier drafts for specialization
+and the construction of the regular source. Sections 2--3
+above, in particular the replacement by top generators, do
+not use that specialization. The classification needs no
+initialization of an unramified extension, no inverse Galois
+assertion over $D$, and no claim that the original groups exhaust
+the new ones. The statement for a single prescribed extension
+is distinct from constructing an extension over a fixed bottom
+with specified loss on that bottom alone. For background on
+restriction and capitulation for an existing extension, see
+\cite[Section 6]{GA}. For the splitting problem for one torsor
+with discriminant control, see \cite{Rad}.
+
+\begin{thebibliography}{99}
+\bibitem{Faltings}
+G. Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze
+f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366, with correction.
+\bibitem{Fisher}
+T. Fisher,
+\href{https://www.dpmms.cam.ac.uk/~taf1000/papers/ctp.pdf}{The
+Cassels--Tate pairing and the Platonic solids}, Proposition 2.16.
+\bibitem{GM}
+A. Galateau and C. Mart\'inez,
+\href{https://arxiv.org/abs/1710.04577}{A bound for the torsion
+on subvarieties of abelian varieties}, Theorem 3.1.
+\bibitem{GA}
+C. D. Gonz\'alez-Avil\'es,
+\href{https://arxiv.org/abs/1803.03574}{The norm map and the
+capitulation kernel}.
+\bibitem{Milne}
+J. S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/AV110.pdf}{Abelian
+Varieties}, Section 21.
+\bibitem{Growth}
+W. Nilsson,
+\older{growth}{Direct summands of Tate--Shafarevich groups in
+cyclic extensions}, research draft, Sections 2--4.
+\bibitem{Exact}
+W. Nilsson,
+\older{finite-groups/exact}{Exact restriction kernels throughout
+finite Galois extensions}, research draft, Sections 3--5, 7--8.
+\bibitem{Local}
+W. Nilsson,
+\older{conditions}{Local Kummer conditions and prescribed
+restriction kernels for elliptic curves}, research draft,
+Sections 2--3.
+\bibitem{Regular}
+W. Nilsson,
+\older{regular}{Prescribing restriction kernels for elliptic
+curves without hypotheses on the torsion action}, research draft,
+Theorem 2 and Lemma 5.
+\bibitem{Rad}
+L. Radi\v cevi\'c,
+\href{https://arxiv.org/abs/2212.00838}{Capitulation discriminants
+of genus one curves}.
+\end{thebibliography}
+\end{document}

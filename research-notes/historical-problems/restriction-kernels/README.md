@@ -4,6 +4,14 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Every intermediate field in a given tower
+
+[Restriction kernels at every level of a given Galois extension](allfields.pdf) · [source](allfields.tex) · [group calculations](check_allfields.py) · [expected output](checks_allfields.txt)
+
+Start with **any given finite Galois extension** and mark classes separately over each intermediate field, including the top. One common disjoint extension of the bottom is allowed. The proposed classification uses restriction, transfer, conjugation and stability under the endomorphisms available at the respective fields. There is no condition on the torsion action, even when the given extension contains the division fields. The theorem includes the quotients by divisible elements. Several curves can be treated together if they are pairwise nonisogenous over the top.
+
+The key new step is Proposition 4. It makes the prescribed groups come from transfers of classes at the top after a preliminary extension which preserves all old groups. The proof uses a ramification calculation from [the cyclic growth paper](growth.pdf), [the integral source](regular.pdf) and [geometric specialization](finite-groups/exact.pdf). The split-place hypothesis in the simpler degree estimate matters. A separate local correction applies when those places need not split in the generator fields. The accompanying checks exercise transfer in nonabelian groups and integral endomorphism coefficients. They do not prove the number-field statements. This is a working paper.
+
 ## One enlarged bottom, chosen before the pattern
 
 [Prescribing restriction kernels for elliptic curves without hypotheses on the torsion action](regular.pdf) · [source](regular.tex) · [finite checks](check_regular.py) · [expected output](checks_regular.txt)
@@ -133,6 +141,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_allfields.py > actual_allfields.txt && diff -u checks_allfields.txt actual_allfields.txt
 python3 -I check_regular.py > actual_regular.txt && diff -u checks_regular.txt actual_regular.txt
 python3 -I check_conditions.py > actual_conditions.txt && diff -u checks_conditions.txt actual_conditions.txt
 gp -q -f conditions.gp > actual_conditions_gp.txt 2>&1 && diff -u conditions_gp.txt actual_conditions_gp.txt
@@ -162,6 +171,7 @@ python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
 tectonic conditions.tex
 tectonic regular.tex
+tectonic allfields.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
