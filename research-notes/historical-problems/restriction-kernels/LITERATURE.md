@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## The binary constant
+
+* The [binary draft](binary.pdf) proposes a separate proof for the characteristic-two constant. The difficult additional step is lifting a locally strict residual class through a further quadratic layer using the module of a cyclic quartic extension. The proof uses Poitou–Tate duality, Shapiro's lemma, the relative twist and the matrix calculation in the companion papers. The three explicit quartic examples are independent of this additional lifting step.
+* The asymptotic also depends on the uniform estimates in the conductor paper below. Prior work on quadratic twists, relative Selmer groups and cyclic extension families must be distinguished from the claim about a fixed abstract primary group ordered by conductor. No priority claim is made.
+
 ## The count with unrestricted action
 
 * [The actions draft](actions.pdf) is a continuation of the conductor calculation. It uses the previous paper's uniform estimates and the arithmetic criterion at the first layer. Conditional on the specified abstract group and zero points, it proposes a limiting joint law for the fixed subgroup and the residual action at odd primes. The distribution is over cyclic fields ordered by conductor. It differs from varying an auxiliary prime with the other ramified primes held fixed.

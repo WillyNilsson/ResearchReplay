@@ -4,9 +4,15 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## The remaining constant at two
+
+**[The binary constant for prescribed groups in cyclic towers](binary.pdf)** · [TeX](binary.tex) · [Python](check_binary.py) · [PARI/GP](binary.gp). This follow-up proposes the missing leading constant for cyclic degree 2ᵃ. In degree four, among the indicated fields whose whole two-primary group is a pair of order four, the predicted proportion with trivial action is 1/3. The criterion requires two correlated binary matrix tests in degree four and an additional test in higher degrees. The lifting argument in Section 3, needed for degree eight and higher, deserves separate adversarial review.
+
+The [finite checks](checks_binary.txt) verify the low-dimensional group-ring maps, probabilities, local lifts, and three explicit quartic examples. The [GP transcript](binary_gp.txt) checks those fields and the bottom quadratic twists independently. At conductors 156,017 and 47,009 the proposed top groups agree, with different fixed subgroups. The field of conductor 67,889 passes the first test and fails the second. Its bottom group alone does not determine the answer.
+
 ## Dropping the condition on field symmetries
 
-**[Counting prescribed primary groups without prescribing the Galois action](actions.pdf)** · [TeX](actions.tex) · [Python](check_actions.py) · [results](checks_actions.txt). This uses the conductor paper below. With zero points and the abstract primary group prescribed, it gives the same order of growth even when field symmetries may permute the classes. At odd primes it gives a proposed exact limiting law for the fixed subgroup, including the proportion of fields in which every class is fixed. For example, in cyclic degree nine the latter proportion is 1/9 for a pair of order three and also 1/9 for a pair of order nine. The proof bounds losses through a tower by disjoint intervals of Jordan blocks, then evaluates the remaining classes over the first degree-p layer. The proof gives bounds up to constants at two in degree four and above. It does not extend the odd-prime law there.
+**[Counting prescribed primary groups without prescribing the Galois action](actions.pdf)** · [TeX](actions.tex) · [Python](check_actions.py) · [results](checks_actions.txt). This uses the conductor paper below. With zero points and the abstract primary group prescribed, it gives the same order of growth even when field symmetries may permute the classes. At odd primes it gives a proposed exact limiting law for the fixed subgroup, including the proportion of fields in which every class is fixed. For example, in cyclic degree nine the latter proportion is 1/9 for a pair of order three and also 1/9 for a pair of order nine. The proof bounds losses through a tower by disjoint intervals of Jordan blocks, then evaluates the remaining classes over the first degree-p layer. The argument in this paper gives bounds up to constants at two in degree four and above. The separate binary draft addresses the constant.
 
 ## A proposed asymptotic by conductor
 
@@ -85,6 +91,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_binary.py > actual_binary.txt && diff -u checks_binary.txt actual_binary.txt
+gp -q -f binary.gp > actual_binary_gp.txt 2>&1 && diff -u binary_gp.txt actual_binary_gp.txt
 python3 -I check_actions.py > actual_actions.txt && diff -u checks_actions.txt actual_actions.txt
 python3 -I check_counting.py > actual_counting.txt && diff -u checks_counting.txt actual_counting.txt
 gp -q -f counting.gp > actual_counting_gp.txt 2>&1 && diff -u counting_gp.txt actual_counting_gp.txt
@@ -101,6 +109,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic binary.tex
 tectonic actions.tex
 tectonic counting.tex
 tectonic whole.tex
