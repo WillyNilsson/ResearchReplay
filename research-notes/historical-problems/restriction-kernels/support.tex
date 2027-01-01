@@ -1,0 +1,773 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 1 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{1 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\redSh}{\overline\Sh}
+\newcommand{\Ga}{\Gamma}
+\title{\bfseries How many primes must ramify?\\
+Fixed Tate--Shafarevich groups in minimal degree}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a single elliptic curve over the rationals we study
+the number of ramified primes needed to realize prescribed
+fixed Tate--Shafarevich groups throughout a cyclic tower.
+The degree is the exponent of the prescribed group. Assume
+each nonzero primary part has even generator rank, with
+largest such rank $2r$. For $r\ge2$ the minimum is $r$,
+with one possible correction if both bad primes must split.
+The correction is exactly one when the two-primary part
+has maximal generator rank and just one cyclic factor of
+order two. The lower bound in this case is a quartic
+residue obstruction. For the upper bound we make the
+different primary towers use the same primes. We keep
+the points unchanged and determine the full corresponding
+primary group at each prime-power layer.
+\end{abstract}
+
+\section{The minimum}
+
+Throughout,
+\[
+           E/\Q:\ y^2+y=x^3-x+1,\qquad
+           \Delta=-611=-13\cdot47.
+\]
+Write $\Sh(F)=\Sh(E/F)$ and $\redSh(F)=\Sh(F)/\Sh(F)_{\rm div}$.
+Let $B$ be a nonzero finite abelian group of exponent $n$.
+For $p^a\Vert n$ write
+\[
+  B_p=\bigoplus_{j=1}^{2t_p}\Z/p^{b_{p,j}},\quad
+  1\le b_{p,j}\le a,\quad \max_j b_{p,j}=a,\qquad
+  r=\max_{p\mid n}t_p.
+\]
+Thus we assume even generator rank separately at every
+prime. Put $t_2=0$ if $n$ is odd. Define $\eta=1$ if
+$t_2=r$ and exactly one of the $b_{2,j}$ is $1$, and
+put $\eta=0$ otherwise. We count prime-power factors
+in the elementary divisor decomposition, with multiplicity.
+
+In a cyclic extension $K/\Q$ of degree $n$, let $K_d$
+be its degree-$d$ subfield and write $C_d=\Gal(K_d/\Q)$.
+The requirements are
+\begin{align}
+  \Sh(K_d)^{C_d}&\ \xrightarrow{\ \sim\ }\
+  \redSh(K_d)^{C_d}\simeq B[d] && (d\mid n),\label{fix}\\
+  E(K_{p^j})&=0,\qquad
+  \Sh(K_{p^j})[p^\infty]\simeq(\Z/p^j)^{2t_p}
+    && (1\le j\le a,\ p^a\Vert n).\label{all}
+\end{align}
+The first arrow is induced by projection. We count finite
+rational primes ramifying in $K$. Fix a finite set $S$ of
+places which must split completely, including infinity and
+the primes dividing $n$ other than $13,47$. Always require
+$13,47$ to be unramified. Either or both can be put in $S$.
+We also allow a prescribed finite extension from which
+$K$ must be disjoint.
+
+\begin{thm}\label{min}
+Set $\delta=\eta$ if both $13,47$ belong to $S$, and
+$\delta=0$ otherwise. Every field satisfying
+\eqref{fix}--\eqref{all} under these local conditions
+has at least $r+\delta$ ramified primes. Infinitely many
+jointly linearly disjoint such fields exist with
+\[
+                         \max(2,r+\delta)
+\]
+ramified primes, all tame and totally ramified in at least
+one primary tower. In particular for $r\ge2$, and also
+when $\delta=1$, the bounds coincide.
+\end{thm}
+
+For instance $B=(\Z/2)\oplus(\Z/4)^3$ requires three primes
+with both bad primes split. Two suffice if we allow one
+bad prime to be unramified without prescribing its Frobenius.
+For $(\Z/2)^2\oplus(\Z/4)^2$ two suffice even with both
+bad primes split. Adding any odd-order group of even primary
+generator ranks at most four to either example leaves
+those answers unchanged. For $r=1$, $\delta=0$ the theorem
+leaves a choice between one and two. We do not settle the
+general single-prime problem.
+
+This is a refinement of \cite[Theorem 1]{U}. The degree
+$n$ is minimal by transfer since $\Sh(\Q)=0$. Graham
+\cite[Theorem 1]{G} already obtained sharp tame support
+for fixed groups in sufficiently large $p$-power degrees
+at eligible large primes, with more general generator
+ranks and analytic nonvanishing. The question here concerns
+minimal degree, simultaneous primary parts, fixed groups
+throughout the tower, and a binary obstruction. The
+homogeneous prime-power case with $r\ge2$ follows from
+\cite[Theorem 10]{Growth}. We use its idea of retaining
+free edge data after the diagonal readings are fixed.
+
+\section{The additional prime at two}\label{lower}
+
+We recall from \cite[\S\S2,6]{U} that $E$ has trivial
+rational points and Tate--Shafarevich group, full image
+on each $E[p^k]$, and no torsion over abelian fields.
+For $F=K_{p^j}$ the vanishing $E(F)=0$ gives, by
+inflation--restriction, Poitou--Tate duality and local
+Tate duality,
+\begin{equation}\label{loc}
+ \Sh(F)^{\Gal(F/\Q)}
+ \simeq\bigoplus_{q\ \mathrm{ramified\ in}\ F}
+    \left(\widetilde E(\F_q)/e_q\widetilde E(\F_q)\right)^\vee,
+\end{equation}
+where $e_q$ is the ramification index and the dual has
+values in $\Q/\Z$. Indeed each ramified place is good
+of residue characteristic different from $p$. Norms
+through the unramified part are onto, and through the
+totally ramified part reduce to multiplication by $e_q$
+on the special fibre. More explicitly the norm on the
+reduction is $e_q$ times the finite-field norm from the
+residue extension, and the formal kernel is $p$-divisible.
+
+The unramified bad places cause no extra term, including
+if the residue characteristic is $p$. The model has
+multiplicative type $I_1$ at each, still $I_1$ after
+unramified extension. The special fibre of the N\'eron
+model is connected. Norm on the points of the special
+fibre over a finite extension of finite fields is onto by
+Lang's theorem and cyclic cohomology. On the successive
+formal quotients the norm is the surjective residue-field
+trace. Successive lifting and completeness give surjectivity
+on points. This proves the claimed extension of the split
+case of \cite{U}.
+
+Each summand in \eqref{loc} has at most two generators.
+Applying this in degree $p$ proves the lower bound $r$.
+Suppose now that $t_2=r$ and there are only $r$ primes.
+In degree two each must contribute two generators. Each
+therefore splits on $E[2]$, and its inertia projects onto
+$C_2$. Hence it is totally ramified in the cyclic field
+$K_{2^a}$ where $2^a\Vert n$. If exactly one $b_{2,j}$
+equals one, we have $a\ge2$ and all these $q$ are $1\bmod4$.
+By \eqref{loc} in degree $2^a$, at exactly one of them
+the two-primary group in the residue field has just one
+cyclic factor of order two and its other factor has order
+at least four. At all the others both factors have order
+at least four.
+
+\begin{lem}\label{quartic}
+At the exceptional prime $\Delta$ is a square but not
+a fourth power. At all the other primes it is a fourth power.
+\end{lem}
+\begin{proof}
+Write $(y+1/2)^2=(x-\alpha)(x-\beta)(x-\gamma)$ in the
+residue field. Draw an edge for each difference of roots
+which is a nonsquare. The order of the roots does not
+matter since $-1$ is a square. A vertex is isolated exactly
+when its nonzero point of order two is twice a rational
+point. For necessity use the duplication formula
+\[
+ x(2P)-\alpha=
+ \frac{((x(P)-\alpha)^2-(\alpha-\beta)(\alpha-\gamma))^2}
+      {4(y(P)+1/2)^2}
+\]
+and its permutations. For sufficiency, if
+$\alpha-\beta=u^2$ and $\alpha-\gamma=v^2$, take
+$x(P)=\alpha+uv$ and $y(P)+1/2=uv(u+v)$.
+The exceptional graph has one isolated vertex, hence
+one edge. The others have three isolated vertices.
+Since $\Delta=16((\alpha-\beta)(\beta-\gamma)(\gamma-\alpha))^2$,
+the result follows.
+\end{proof}
+
+A primitive character cutting out the quartic subfield has
+a local factor of order four at every ramified prime and
+is unramified elsewhere. On $\Delta$ these factors all
+give $1$ except for one $-1$, by Lemma~\ref{quartic}.
+But the character is trivial at $-1,13,47$ if infinity
+and both bad primes split. This is a contradiction, proving
+the sharper lower bound. In particular the two-prime quartic
+example in \cite[\S7]{U} is optimal under its splitting
+conditions.
+
+There is also a necessary parity condition on the tower
+problem itself. If one drops the even generator hypothesis
+but retains \eqref{fix} and $2\mid n$, the rank of $B[2]$
+must be even. In the quadratic layer $1+\sigma=0$ on
+$\Sh$ by transfer, so the fixed reduced two-primary group
+is the two-torsion of the reduced two-primary group.
+The reduced two-primary group is finite with a perfect alternating
+Cassels--Tate pairing. Its two-rank is even.
+
+
+\section{Joint choice of Frobenius and splitting data}\label{joint}
+
+Put $m=n$ for odd $n$ and $m=\operatorname{lcm}(n,4)$
+otherwise. Set
+\[
+  F=\Q(E[m]),\qquad
+  D=\Q(\mu_m,\sqrt[n]{s}:s=-1\ \text{or a finite prime in }S).
+\]
+The composite $FD$ is Galois. Frobenius over $\Q(\mu_m)$
+records the power residues needed for the characters.
+We need the following independence statements. Write
+$G=\Gal(FD/\Q)$ and $H=\Gal(F/\Q)$. A matrix at one
+prime means identity on every other primary factor of $E[m]$.
+For the binary factor write $\Ga(k)$ for the kernel of
+reduction modulo $2^k$ inside $\SL_2(\Z/2^{v_2(m)})$.
+For $g\in\Ga(1)$ put
+\[
+ D(g)=\frac{g-I}{2}\bmod 2=\begin{pmatrix}a&b\\ c&a\end{pmatrix},
+ \qquad \partial(g)=a+b+c\in\F_2 .
+\]
+This notation $D(g)$ for a matrix is distinguished from
+the field $D$. Both maps are additive under multiplication
+in $\Ga(1)$.
+
+\begin{lem}\label{jointlem}
+The following choices may be made over $\Q(\mu_m)$.
+\begin{enumerate}
+\item For odd $p\mid n$ every determinant-one matrix
+congruent to $I$ modulo $p$ can be lifted to $G$ trivially
+on $D$. A matrix without nonzero fixed vectors modulo $p$
+can also be so lifted.
+\item At two every $g\in\Ga(1)$ with $\partial(g)=0$
+can be lifted trivially on $D$. If at least one bad prime
+is omitted from $S$, the same holds for all of $\Ga(1)$.
+A matrix acting by a three-cycle on the nonzero vectors
+of $E[2]$ can always be lifted trivially on $D$.
+\item Without any omission, for a list of matrices in
+$\Ga(1)$ with sum of $\partial$ equal to zero one can
+choose lifts whose actions on $D$ multiply to one. Each
+of these lifts fixes the odd-primary radicals
+$s^{1/p^{v_p(n)}}$ for all odd $p\mid n$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+A prime on a group denotes its derived group. We first
+check that $H'$ contains the product of the derived groups
+of the individual general linear groups. For $\ell\ge5$
+dividing $m$, the subgroup of the $\ell$-factor supported
+there alone is normal, with quotient also a quotient of
+the joint image on the other factors. This follows by
+lifting an element of that other image and taking the
+$\ell$-component modulo the supported subgroup. A
+subdirect product of the other general linear groups has
+composition factors among theirs, by induction, projecting
+off one factor and taking the kernel, normal in that
+factor. None is the simple group $\operatorname{PSL}_2(\F_\ell)$.
+Indeed the congruence kernels are prime-power groups,
+the determinant quotients are abelian, the groups at
+two and three are solvable, and the orders of the
+remaining projective simple groups are distinct.
+The quotient in question is therefore solvable. The
+special linear group over $\Z/\ell^{v_\ell(m)}$ is
+perfect: commutation with $\diag(2,1/2)$ gives all upper
+and lower elementary matrices since $3$ is a unit.
+It follows that the whole special linear group is
+supported on this factor and lies in $H'$.
+
+On the two and three factors alone, when present, the
+joint projection is the full product. Inertia at $13$
+gives a unit transvection on either with identity on the
+other, by the separate primary components of tame
+inertia and $v_{13}(\Delta)=1$. Conjugate using the full
+individual images to get both special linear groups,
+then use the cyclotomic determinant. Commutators in this
+projection lift to $H'$ with determinant one elsewhere.
+Remove the other components by the supported groups
+just proved. This proves the claim on $H'$.
+
+Because $D/\Q$ is metabelian, $G''$ acts trivially on $D$
+and maps onto $H''$. At odd $p$ the first derived group
+of the general linear group is special linear, by
+commutation with $\diag(2,1)$. Its derived group contains
+the principal level-$p$ subgroup. Indeed commutation with
+$\diag(1+p,(1+p)^{-1})$ gives elementary matrices of
+level $p$, and conjugates of their powers span each
+successive traceless layer. In detail the conjugates of
+$E_{12}$ include, up to sign, $E_{21}$ and a matrix
+with nonzero diagonal, so they span the three-dimensional
+traceless space. This generates by descending through the
+finite filtration. At three one can also take a commutator
+of
+\[
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+It is $-I$ modulo three. For $p\ge5$ use $-I$ itself.
+
+For the binary factor let $A$ be the first derived group
+of the general linear group. Its reduction contains a
+three-cycle. It contains $\Ga(1)$ by commutation with
+$\diag(-1,1)$, giving the upper elementary matrix of
+parameter $-2$, and by the same conjugate spanning
+argument at all levels. In the traceless binary layer the
+three nonzero nilpotents form a basis, cyclically permuted
+by the three-cycle. Their sum is $I$, and their individual
+$\partial$ values are one. Commutation with the three-cycle
+therefore gives the plane of even sums at every level.
+At each level $k\ge2$ the commutator of elementary matrices
+of opposite types with parameters $2$ and $2^{k-1}$
+gives $I+2^k I$ modulo $2^{k+1}$. These two observations
+give $\Ga(2)\subset A'$ and put all of $\ker\partial$
+in $\Ga(1)$ inside $A'$. This also proves conjugation
+invariance of $\partial$ by permutation of the basis.
+
+To lift a three-cycle on $E[2]$, take a lift in $G'$ of
+a supported element and take its three-primary part.
+Its action on $D$ is a translation of three-power order
+over $\Q(\mu_m)$. Choose $s\in G$ inducing a transposition
+on $E[2]$ and fixing all the three-power roots of unity
+in $\mu_m$. This is possible since the sign field
+$\Q(\sqrt{-611})$ is disjoint from the three-power
+cyclotomic field. Commuting $s$ with the lift now kills
+its action on $D$ and preserves a nontrivial three-cycle
+modulo two. Indeed conjugation on the translations acts
+through the cyclotomic character.
+
+For part 3, lift a supported upper transvection of parameter
+two in $G'$ and take its two-primary part $u$. Its binary
+matrix still has $\partial=1$, and it acts trivially on
+the odd-primary radicals. Pair the entries of the list
+having $\partial=1$ and use $u,u^{-1}$ on each pair.
+Correct to the exact desired matrices by $G''$ using
+$\ker\partial$. The restrictions to $D$ cancel.
+
+Finally let $l\in\{13,47\}$ be omitted from $S$.
+A two-primary inertia element at $l$ gives a unit
+transvection on the binary factor and acts trivially on
+the odd factors other than possibly $l$. It fixes
+the two-power roots of the listed $s$ and the two-power
+roots of unity, since the corresponding field is
+unramified at $l$. Commute it with a lift of $\diag(-1,1)$
+in a transvection basis. The binary component has
+$\partial=1$. The commutator still fixes the binary
+radicals, as their field with roots of unity is Galois.
+Remove the $l$-component by $G''$ if necessary and take
+the two-primary part. The result is trivial on all of $D$
+and has $\partial=1$. Together with $\ker\partial$ this
+gives the last assertion of part 2.
+\end{proof}
+
+\section{Choosing the local types}\label{types}
+
+Write $T=\max(2,r+\delta)$. We will choose $T$ distinct
+rational primes $q_i$, one per position, all $1\bmod m$.
+For each $p^a\Vert n$ use positions $1,\ldots,t_p$ as
+marked primes, and if $t_p<T$ use position $t_p+1$
+as an extra prime for $p$. At other positions omit the
+$p$-character entirely. Every position is used.
+
+Pair the exponents at each $p$, writing $(b,c)$ with
+$b\le c$. At two pair the entries equal to one together
+as far as possible. On $E[p^a]$ require at a marked prime
+a matrix $g$ of determinant one congruent to $I$ modulo
+$p$, with $g-I$ of truncated Smith valuations $b,c$.
+For odd $p$ and also for $p=2$, $a\ge2$, take initially
+\begin{equation}\label{formg}
+               g=\begin{pmatrix}1&p^b\\p^c&1+p^{b+c}\end{pmatrix}.
+\end{equation}
+At $p=2$, $a=1$, prescribe $I$ on $E[4]$. At every extra
+position for $p$ take a matrix without nonzero fixed vectors
+on $E[p]$. At an unused position take the identity at $p$.
+
+For $p=2$, $a\ge2$, the choices are as follows in a single
+basis modulo two. For $b>1$ we have $D(g)=0$. For $b=1<c$
+we have $D(g)=J=E_{12}$ and $\partial=1$. For $(1,1)$
+we have a choice. Conjugate \eqref{formg} so that $D(g)=I+J$,
+which has $\partial=0$ (the original $D(g)$ exchanges the
+coordinates). Or take $g=-I$, so that $D(g)=I$ and
+$\partial=1$. The Smith valuations are unchanged. Thus
+all $D_i=D(g_i)$ at marked primes are upper triangular
+with constant diagonal $\epsilon_i$, and at least one has
+$\epsilon_i=0$ since some $c=a$ or $a=1$.
+
+We may make the total action on $D$ of the local
+Frobenii trivial in the following precise sense. At odd
+$p$ lift all choices trivially on $D$ by Lemma~\ref{jointlem}.
+The binary lifts can also be taken trivial on $D$ if a
+bad prime is omitted from $S$. Otherwise arrange an even
+sum of $\partial$. A pair $(1,1)$ allows us to change
+the parity if $a\ge2$. If the sum would still be odd,
+there is just one exponent one. In this case $t_2<T$,
+by definition of $\delta$. Use a compensating element
+of $\Ga(1)$ of $\partial=1$ at the extra binary position,
+multiplying there by the fixed-vector-free lift of the
+three-cycle. This multiplication retains the three-cycle
+modulo two. Now apply part 3 of the lemma. This realizes
+all desired elements in $G$ so that every odd-primary
+radical is fixed everywhere, and the product of the
+actions on the binary radicals at the positions using
+the binary character is trivial.
+
+
+\section{Keeping the pairwise choices free}\label{edges}
+
+We recall the Selmer test of \cite[\S\S3--6]{U}.
+At a position $i$ used for $p$ take the character
+$\chi_{p,i}$ of order $p^a$ and conductor $q_i$
+given by the power residue symbol with the selected
+embedding. Use a single root coordinate for each $p$.
+Characters have additive notation. By Section~\ref{types},
+$\chi_p=\sum_i\chi_{p,i}$ vanishes at the indicated
+finite primes and at $-1$ in $S$. Indeed its value
+there is read off from the action on the corresponding
+$p^a$-th root. At a marked position choose a tame
+generator $\tau_i$ with $\chi_{p,i}(\tau_i)=1$ and
+a Frobenius lift $\sigma_i$ with $\chi_{p,i}(\sigma_i)=0$.
+This last choice ensures that the diagonal below depends
+only on the individual prime and its local choices.
+Write
+\[
+  h_{ij}=\chi_{p,j}(q_i)\bmod p\quad(i\ne j),\qquad
+  s_i=\chi_p(\sigma_i)\bmod p=\sum_{j\ne i}h_{ij}.
+\]
+Only positions used for $p$ occur in this sum. At two
+$h_{ij}=h_{ji}$ by quadratic reciprocity.
+
+For $M=E[p]$, let $z_i(x)$ be the unique class in
+$H^1(\Q,M)$ with tame reading $x\in M$ at a marked
+prime and locally Kummer everywhere else. Existence
+and uniqueness follow from $\Sel_p(E/\Q)=0$ and
+Poitou--Tate duality. On marked positions write
+$U_{ij}x=z_j(x)(\sigma_i)$ and $U_i=U_{ii}$. The
+reciprocity argument of \cite[\S3]{U} gives
+\[
+ \begin{array}{ll}
+ U_{ij}=0\ \Longrightarrow\ U_{ji}=0
+                       & (p\text{ odd},\ i\ne j),\\
+ U_{ij}=uI\ \Longrightarrow\ U_{ji}=uI
+                       & (p=2,\ i\ne j),\\
+ U_i=D_i+\lambda_i I\quad(\lambda_i\in\F_2)&(p=2).
+ \end{array}
+\]
+The last formula uses the quadratic obstruction for
+$2[O]$ and the Frobenius on halves of the local points
+of order two. It applies also to the conjugated choice
+in Section~\ref{types}.
+
+\begin{lem}\label{edgelem}
+For each position one can fix values of all of its
+diagonal readings $U_i$ at marked primes, such that
+the following choices can then be made simultaneously.
+For odd $p$ all off-diagonal $U_{ij}$ vanish and the
+$h_{ij}$ are arbitrary in both directions. At two the
+off-diagonal $U_{ij}$ can be any symmetric array of
+scalar matrices, and the $h_{ij}$ any symmetric array
+of bits, independently. The primes can avoid an
+arbitrary finite list.
+\end{lem}
+
+\begin{proof}
+First suppose finitely many candidate primes of the
+various positions have been selected. We show that
+a new candidate of any given position can be added
+with all its pairwise data to the existing candidates
+of other positions prescribed. We retain at most one
+embedding and one set of choices per rational prime.
+Keep new primes away from the finite ramification
+sets of all earlier classes and from $FD$'s ramification.
+All candidates are taken good and away from $m$.
+
+Over $FD$ consider, for a given $p$,
+\begin{enumerate}
+\item the restrictions to $G_{FD}$ of the $z_i(x)$
+for a basis of $M$ at each earlier marked prime,
+\item the degree-$p$ characters of the earlier used
+primes, obtained by reduction of $\chi_{p,i}$,
+\item for odd $p$ the Kummer readings on $\sqrt[p]{q_i}$
+for the earlier used primes.
+\end{enumerate}
+These are homomorphisms to elementary abelian $p$-groups.
+Their joint image is the full product. In fact it is
+a $G$-submodule. The three types of targets are $M$,
+the trivial module and the cyclotomic module $\F_p(1)$.
+For odd $p$ these are pairwise nonisomorphic simple
+modules, with endomorphism fields $\F_p$. For $p=2$
+the last type is omitted. For each type a scalar
+relation is impossible by inertia at the individual
+earlier primes, unramified in $FD$. For the first type,
+the two basis labels there have linearly independent
+readings. For the other types their corresponding
+ramified character is nonzero on inertia.
+Since a direct sum of simple modules is semisimple,
+a proper joint image would give a nonzero map to
+one of the simple modules vanishing on that image.
+This proves the assertion. Products at distinct $p$
+are independent by their coprime orders.
+
+It follows that in lifting the prescribed element
+of $G$ for the new prime we can prescribe all the
+needed translations. At a marked position the action
+on $M$ is trivial, so the first type sets exactly
+the desired earlier labels evaluated at the new
+Frobenius. The reverse readings follow by reciprocity.
+The second type sets the earlier characters at the
+new prime. The third sets the new character at the
+earlier primes, with the embedding determining the
+root coordinates. At two that reverse relation is
+already quadratic reciprocity. Chebotarev gives
+infinitely many such primes with embeddings realizing
+the chosen element. Conjugacy alone poses no problem
+since we choose an embedding for each prime.
+
+Here are details of the selection of diagonal readings,
+which cannot simply be specified by Chebotarev. Build
+a countable collection of candidates, in $T$ parts
+according to position, by repeatedly using the preceding
+extension step. Schedule all finite prescriptions to
+earlier candidates, repeating each infinitely often.
+Thus any vertex type (part) and any finite prescription
+of edge data to vertices in other parts have infinitely
+many realizing vertices of that type. Color each
+vertex by its finite tuple of diagonal readings.
+We can restrict the collection to make the color
+constant in each part, retaining the extension property.
+
+Indeed, for a color in one part, if it realizes every
+finite prescription infinitely often, restrict that
+part to this color. Otherwise fix a finite prescription
+having only finitely many witnesses of that color.
+Discard the vertices used in this prescription and
+those finitely many witnesses, and restrict the given
+part to the vertices satisfying the prescription.
+The extension property persists: for a new vertex
+of the restricted part append the fixed prescription,
+whose vertices have been discarded. For any other
+part only finitely many of its own vertices were
+discarded. This eliminates the color. Repetition
+finishes since there are finitely many parts and
+colors. Finally choose one prime per part successively
+to match the requested edges. This proves the lemma.
+\end{proof}
+
+\section{The binary matrix condition}
+
+By \cite[\S\S5--6]{U} the two conditions we need
+at each $p$ are
+\begin{align}
+  \mathcal M&=(U_{ij})-\diag(s_i I)\quad\text{invertible},\label{Mtest}\\
+  \mathcal M-\diag(D_i)&\quad\text{invertible if }p=2.\label{Dtest}
+\end{align}
+Only marked positions occur in these matrices. For odd
+$p$, choose the $s_i$ separately to avoid the at most
+two roots of $\det(U_i-sI)$. Each row has a freely
+usable directed edge because the number of used
+positions is at least two.
+
+At two write
+\[
+ \mathcal M=A\otimes I_2+\diag(D_i),\qquad
+ A_{ii}=\lambda_i-s_i,\quad A_{ij}I_2=U_{ij}\ (i\ne j).
+\]
+Since all $D_i$ are upper triangular with diagonal
+$\epsilon_i$, it is sufficient that both $A$ and
+$A+\diag(\epsilon_i)$ be invertible. If an extra prime
+is used, its incident edges $h$ give every possible
+vector of marked slopes. Otherwise the possible vectors
+are precisely those of even sum: put an edge from a
+fixed vertex to each of the others carrying that other's
+bit. In the latter case we must therefore prescribe
+$\tr A=\sum_i\lambda_i$. The following little refinement
+is useful here.
+
+\begin{lem}\label{trace}
+Let $t\ge2$ and let $\epsilon$ be any binary vector of
+length $t$ with at least one zero. For either prescribed
+trace there is a symmetric binary matrix $A$ such that
+$A$ and $A+\diag(\epsilon)$ are invertible.
+\end{lem}
+\begin{proof}
+On a pair or triple of ones we can use respectively
+\[
+ P=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ Q=\begin{pmatrix}0&1&0\\1&0&1\\0&1&1\end{pmatrix}.
+\]
+Each remains invertible on addition of the identity.
+Use $[1]$ for an unused zero. If there are no ones,
+switch between $P$ and $I_2$ on two zeros to change
+the trace. If there is one one, or at least three,
+use
+$\left(\begin{smallmatrix}0&1\\1&c\end{smallmatrix}\right)$
+on flags $(0,1)$, varying $c$, and partition remaining
+ones into pairs and triples. If there are exactly two
+ones, use on $(0,1,1)$ either $[1]\oplus P$ or
+\[
+             \begin{pmatrix}0&1&1\\1&0&0\\1&0&1\end{pmatrix}.
+\]
+The determinants before and after toggling the last two
+diagonal entries are one, and the traces differ.
+\end{proof}
+
+If $t_2=1$ the extra prime is available, the flag
+is zero, and $A=[1]$ suffices. Otherwise apply
+Lemma~\ref{trace}. Choose the scalar edges of the
+$U_{ij}$ and the character edges $h_{ij}$ accordingly
+by Lemma~\ref{edgelem}. This proves
+\eqref{Mtest}--\eqref{Dtest} simultaneously for all
+the required primes.
+
+
+\section{Completing the construction}
+
+Take the compositum of the fields defined by the
+$\chi_p$. It has cyclic degree $n$ since these
+characters have coprime orders. The selected positions
+are exactly its ramified primes, by their nontrivial
+inertia readings. Every prime-degree subfield has
+some ramified prime outside the prescribed finite
+exclusion list. Including ramification of the normal
+closure of a protected field in this list therefore
+gives disjointness. Earlier choices can likewise be
+protected to obtain joint disjointness.
+
+For clarity we describe how the criterion in \cite{U}
+applies, in particular when one bad prime does not
+split. In a layer $L=K_{p^j}$ of positive height,
+there are no points of order $p$ by the abelian
+torsion calculation. The fixed $p$-Selmer classes
+are exactly the restrictions of the relaxed labels
+$z_i$ at marked positions. Indeed inflation--restriction
+identifies the fixed cohomology on $E[p]$ with the
+base cohomology. The Kummer condition downstairs is
+necessary at unramified places since local restriction
+on Weil--Ch\^atelet groups is injective there, by
+norm surjectivity as in Section~\ref{lower}. At the
+extra position the base local cohomology vanishes,
+and at a marked prime total ramification kills the
+modulo-$p$ inertia reading. The restriction of all
+the remaining Kummer conditions is automatic.
+
+Frobenius evaluation at the marked primes upstairs
+takes the fixed labels to $\mathcal M$ in
+\eqref{Mtest}. Its target has trivial action.
+The kernel on the full Selmer group would have
+a nonzero fixed vector if nonzero. Thus the whole
+group has dimension $2t_p$ and trivial action.
+For odd $p$ this gives trivial action on the free
+part of the points and on the Tate module of the
+divisible $p$-part, since the level-$p$ congruence
+subgroup has no $p$-power torsion. For $p=2$ these
+actions factor through the first quadratic layer.
+The quadratic twist there has zero two-Selmer by
+\eqref{Dtest}. At an unramified bad prime the Kummer
+condition on the twist is the same unramified condition:
+the residue characteristic is odd and both curves have
+type $I_1$. Explicitly, a point is divisible by two over
+the maximal unramified extension by reduction to the
+connected torus and lifting. The Kummer image and the
+unramified cohomology both have dimension
+$\dim_{\F_2}E(\Q_v)[2]$, by reduction and the
+kernel--cokernel equality for Frobenius minus one
+on inertia invariants. This verifies the only local
+change in the two-Selmer test.
+
+As in \cite[\S6]{U}, these statements kill both the
+rank and the divisible primary subgroup, by transfer
+to the base at odd $p$ and by the quadratic isogenies
+and transfer to the quadratic layer at two. Restriction
+on the finite primary groups is injective and its
+adjoint corestriction is surjective. The relative norm
+has image $p$ times the upper group: the generator acts
+trivially modulo $p$ by duality, so the relative norm
+is multiplication by $p$ modulo $p^2$ for odd $p$ and
+also at two above the first layer. In the first quadratic
+layer the group is killed by two by the isogenies.
+Induction on $j$ now gives \eqref{all}. Formula
+\eqref{loc} gives the required fixed groups in these
+layers by the elementary divisors of $g-I$. Passing
+to composite degrees uses restriction and division
+of corestriction by the prime-to-$p$ degree on both
+actual and reduced groups. Primes not dividing the
+degree contribute no invariants by transfer to $\Q$.
+This proves \eqref{fix} and completes
+Theorem~\ref{min}.
+
+\section*{Status and scope}
+Research draft by Willy Nilsson with substantial AI
+assistance. The script \texttt{check\_support.py}
+tests the finite matrix, character and residue arguments.
+The proof of the global existence assertion is a written
+argument depending on \cite{U}. It has not been formally
+verified. There is no assertion of analytic nonvanishing
+over the constructed fields, or of finiteness of the
+whole Tate--Shafarevich group in composite degree.
+
+\begin{thebibliography}{9}
+\bibitem{G} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00109v2}{The $p$-primary
+Tate--Shafarevich groups of elliptic curves in cyclic extensions
+and their invariant parts}, v2 (2026).
+\bibitem{U} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/5b83aeca984bd561ed9562e23ae4bcf696495e85/research-notes/historical-problems/restriction-kernels/universal.pdf}{Prescribing the fixed Tate--Shafarevich group of one elliptic curve},
+research draft (2027).
+\bibitem{Growth} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/de2105931ede57e200172fc6421e63247d543a77/research-notes/historical-problems/restriction-kernels/growth.pdf}{Direct summands of Tate--Shafarevich groups in cyclic extensions},
+research draft (2027).
+\end{thebibliography}
+\end{document}

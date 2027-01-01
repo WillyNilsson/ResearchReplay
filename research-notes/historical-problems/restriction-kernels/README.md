@@ -4,6 +4,10 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## The exact number of ramified primes
+
+**[How many primes must ramify?](support.pdf)** · [TeX](support.tex) · [checks](check_support.py). Keep the group, curve, minimal degree and full tower conditions of [the fixed-group paper](universal.pdf). Let 2r be the largest primary generator rank. For r ≥ 2 the proposed minimum is r even when many different primes divide the degree. There is one correction if both bad primes must split, under the stated local conditions. When the two-primary part has rank 2r and exactly one factor of order two, the minimum rises to r + 1. The proof uses a fourth-power obstruction and simultaneous choice of residue and Selmer data. The general r = 1 case without that correction is open here.
+
 ## Prescribing a whole fixed group
 
 **[Prescribing the fixed Tate–Shafarevich group of one elliptic curve](universal.pdf)** · [TeX](universal.tex) · [Python](check_universal.py) · [PARI/GP](universal.gp). For the single curve y² + y = x³ − x + 1, the proposed construction realizes a finite abelian group B as the full fixed group in cyclic degree equal to its exponent n. This degree is minimal. The hypothesis is an even number of generators for each primary part. Their orders can be unequal. The fixed groups at every intermediate degree d are B[d]. In the pure prime-power towers the proof also determines all rational points and the entire corresponding primary group.
@@ -42,6 +46,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_support.py > actual_support.txt && diff -u checks_support.txt actual_support.txt
 python3 -I check_universal.py > actual_universal.txt && diff -u checks_universal.txt actual_universal.txt
 gp -q -f universal.gp > actual_universal_gp.txt 2>&1 && diff -u universal_gp.txt actual_universal_gp.txt
 python3 -I check_discriminants.py > actual_discriminants.txt && diff -u checks_discriminants.txt actual_discriminants.txt
@@ -49,6 +54,7 @@ python3 -I check_growth.py > actual_growth.txt && diff -u checks_growth.txt actu
 python3 -I check.py > actual.txt && diff -u checks.txt actual.txt
 python3 -I check_c8.py > actual_c8.txt && diff -u checks_c8.txt actual_c8.txt
 gp -q -f example.gp > actual_gp.txt 2>&1 && diff -u example.txt actual_gp.txt
+tectonic support.tex
 tectonic universal.tex
 tectonic discriminants.tex
 tectonic growth.tex

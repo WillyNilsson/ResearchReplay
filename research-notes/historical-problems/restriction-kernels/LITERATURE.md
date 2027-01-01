@@ -2,6 +2,11 @@
 
 Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Minimal ramification in the whole tower
+
+* [Graham](https://hexagonmath.org/pdf/2612.00109v2) already obtains sharp tame support in a large-degree setting, where the base prime may also ramify. The precise hypotheses matter. [The present draft](support.pdf) counts all finite ramified primes under prescribed splitting, demands no new points and the specified groups in the pure towers, and keeps the degree minimal. It combines different primary parts on the same support. The extra-prime obstruction at two is proved by halving the three points of order two in the residue field and evaluating a quartic character on the discriminant. Under these conditions it cannot be discarded in the cases in Theorem 1. No uniqueness or priority claim follows from this comparison.
+* The theorem relies on the written arguments in [the fixed-group draft](universal.pdf), including the arithmetic of the curve and the local quadratic obstruction. The new checks test trace choices, the attainable edge sums, congruence subgroups through modulus 32, and all split good primes congruent to one modulo four below 8,000 using an independent doubling test.
+
 ## Exact fixed groups in minimal cyclic degree
 
 * [Graham, Theorems 1 and 9](https://hexagonmath.org/pdf/2612.00109v2) treats the fixed group by local norms and realizes arbitrary finite abelian p-groups for non-CM curves of analytic rank zero at sufficiently large eligible primes, in all sufficiently large p-power degrees. His theorem also gives sharp tame support and analytic nonvanishing. Neither the general realization question nor the local norm principle starts here. The proposed distinction in [the new draft](universal.pdf) is the smallest possible cyclic degree, every prime including two and three on one explicit curve, simultaneous primary parts, and the complete tower. The construction imposes even generator rank in each primary part. It does not settle minimal degrees for all groups. [Ma](https://zenodo.org/records/25159227) is relevant for exact prime-degree groups.
