@@ -4,6 +4,18 @@ Willy Nilsson · Research drafts with substantial AI assistance · 1 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+## Galois two-extensions over the original number field
+
+[Prescribing restriction kernels of arbitrary two-power exponent over a fixed number field](normal.pdf) · [TeX](normal.tex) · [finite checks](check_normal.py)
+
+For full Galois image on the two-torsion and a real place, every finite two-primary subgroup of the reduced Tate–Shafarevich group is the exact restriction kernel of a Galois two-extension. For an order $2^r$ subgroup, degree $2^r$ suffices in odd two-Selmer dimension. The second construction uses degree $2^{2r+1}$ and a local parity condition, available at a real place. Theorem 11 gives the complete reduced two-primary groups of the auxiliary twists at every intermediate level.
+
+[All intermediate kernels in a product of multiquadratic splitting fields](mixed.pdf) · [TeX](mixed.tex) · [finite checks](check_mixed.py)
+
+In the odd case a choice of cyclic summands gives one field per summand. In any subfield, the loss from that summand has order exactly the degree of the intersection with its own field. Mixed steps give no additional losses. Section 6 gives the corresponding prescription through any marked elementary quotient of a finite two-group, also for supersolvable groups.
+
+Both papers distinguish the actual group from its quotient by divisible elements. The exact reduced statements and actual upper bounds use no finiteness hypothesis. An explicit finite list of rank-one inputs suffices for equality on the actual groups. First quadratic steps supplied by a pencil in the second paper give actual loss without that assumption. Ramification is allowed. These statements do not imply that every transfer-compatible diagram can occur over a fixed field. See [the obstruction](obstruction.pdf) and [the biquadratic example](biquadratic.pdf) below. All papers in this folder are working drafts.
+
 ## Biquadratic fields over the rationals for every elliptic curve
 
 [Prescribing losses in biquadratic fields with the ground field fixed](blocks.pdf) ([source](blocks.tex), [checks](check_blocks.py), [output](checks_blocks.txt)). Given any elliptic curve over the rationals and one locally trivial class killed by two, a biquadratic field loses exactly its span. Each of the three quadratic fields loses nothing. This holds for the actual group and its quotient by divisible elements. There is no assumption on the torsion action, rank or finiteness. Ramification is allowed.
@@ -187,6 +199,8 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_normal.py > actual_normal.txt && diff -u checks_normal.txt actual_normal.txt
+python3 -I check_mixed.py > actual_mixed.txt && diff -u checks_mixed.txt actual_mixed.txt
 python3 -I check_blocks.py > actual_blocks.txt && diff -u checks_blocks.txt actual_blocks.txt
 python3 -I check_summands.py > actual_summands.txt && diff -u checks_summands.txt actual_summands.txt
 python3 -I check_lift.py > actual_lift.txt && diff -u checks_lift.txt actual_lift.txt
@@ -233,6 +247,8 @@ tectonic biquadratic.tex
 tectonic lift.tex
 tectonic summands.tex
 tectonic blocks.tex
+tectonic normal.tex
+tectonic mixed.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
