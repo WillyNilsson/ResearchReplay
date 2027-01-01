@@ -22,6 +22,14 @@ Start here for the varying-base problem. Section 7 removes the solvability restr
 
 Sections 2–5 transfer finite Selmer norm obstructions from Sylow models. Section 6 gives consequences for all intermediate fields of the initial extension, including integral retractions of Mordell–Weil groups and growth of the reduced Tate–Shafarevich group. Section 6.6 gives a separate transfer principle for exact Selmer norm images without residual assumptions.
 
+## Prescribed bottom degree and exact divisibility
+
+**[Unramified extensions of prescribed degrees and exact divisibility in Tate–Shafarevich groups](coprime.pdf)** · [TeX](coprime.tex)
+
+Under local detection (L), Theorem 1 preserves all original groups over an everywhere unramified extension of arbitrary finite group. The varying bottom can have any sufficiently large admissible degree, including a single large prime. The paper computes the normal closure group and forces vanishing of the Selmer norm at the degree of every intermediate field.
+
+Section 5 treats an elliptic curve with special linear image at the specified finite levels. It gives the position of the old reduced group inside a direct summand, exact corestriction images at all higher levels in formula (S), and a pairing result for long factors. Section 6 combines this construction with the first paper to remove the group-order term from the upper bound on the bottom valuations. It applies in particular to the curve in [the fixed-group manuscript](../universal.pdf).
+
 ## Earlier varying-base argument
 
 **[Unramified extensions with prescribed restriction diagrams](unramified.pdf)** · [TeX](unramified.tex)
@@ -51,4 +59,6 @@ pdflatex -halt-on-error filtrations.tex
 pdflatex -halt-on-error filtrations.tex
 pdflatex -halt-on-error transfer.tex
 pdflatex -halt-on-error transfer.tex
+pdflatex -halt-on-error coprime.tex
+pdflatex -halt-on-error coprime.tex
 ```
