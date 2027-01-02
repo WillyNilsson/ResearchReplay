@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Smooth generation by derived blow-ups](derived/)
+
+General cuts on a derived blow-up reduce the nonsmooth locus on closed fibers. An exceptional self-intersection recovers the original class integrally. This gives smooth generators over Noetherian semilocal bases with smooth projective target, and over fields for smooth quasiprojective targets. Together with the jet calculation it gives the coefficient comparison over every field in both derived theories.
+
+[PDF](derived/derived.pdf) · [Sources and checks](derived/README.md)
+
 ### [Jet spaces and integral coefficients of smooth cobordism](jets/)
 
 The characteristic-prime calculation uses an action on jets of length $p$, its degeneration to additive translation and an intersection supported on the zero section. It yields an integral comparison for the smooth cycle presentation over fields. The passage to derived generators requires a separate argument.
