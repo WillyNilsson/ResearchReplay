@@ -6,6 +6,20 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## Which paired groups with involution occur over a given quadratic extension?
+
+[Manuscript](involutions.pdf) · [TeX](involutions.tex) · [Finite checks](check_involutions.py) · [Expected output](checks_involutions.txt)
+
+Fix **any** quadratic extension $W/k$ of number fields. The proposed criterion for a finite symplectic abelian two-group $X$ with involutive isometry $\sigma$ to be the paired two-primary Tate–Shafarevich group over $W$ of a curve over $k$ is
+
+$$
+\langle x,\sigma x\rangle=0\qquad (x\in X).
+$$
+
+Theorem 1 proposes one quadratic twist family for all such actions over the specified extension. Theorem 2 prescribes both ground groups, the two injective restrictions, every relation between their images, the pairings, both corestrictions and the action, down to the sharp local distance. Theorem 3 gives an exact test within a prescribed family with full symmetric group on the three roots over $W$, for rank-zero twists over $W$. Corollary 15 works out the family $y^2+y=x^3-x^2$ over the rationals. For $W=\mathbb Q(\sqrt5)$ this family alone suffices for every admissible action. See the statement for the excluded discriminant field and the obstruction at other fields.
+
+The test for the action itself imposes no torsion-image hypothesis. The construction uses irreducible two-torsion. The diagram theorem treats injective individual maps, which can still have large common images. Positive upper prime density is per assignment after preparation. These are written arguments with finite checks. The new proofs have not been formally certified or externally refereed.
+
 ## The three-prime input for moving the roots
 
 [Three prime elements](ray.pdf) · [TeX](ray.tex) · [Checks](check_ray.py) · [Expected output](checks_ray.txt)
@@ -413,6 +427,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_involutions.py > actual_involutions.txt && diff -u checks_involutions.txt actual_involutions.txt
 python3 -I check_ray.py > actual_ray.txt && diff -u checks_ray.txt actual_ray.txt
 python3 -I check_uniform.py > actual_uniform.txt && diff -u checks_uniform.txt actual_uniform.txt
 python3 -I check_higher.py > actual_higher.txt && diff -u checks_higher.txt actual_higher.txt
@@ -516,6 +531,7 @@ tectonic prescribed.tex
 tectonic higher.tex
 tectonic uniform.tex
 tectonic ray.tex
+tectonic involutions.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
