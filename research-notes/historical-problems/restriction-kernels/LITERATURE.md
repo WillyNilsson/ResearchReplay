@@ -2,6 +2,12 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Fixing the entire multiquadratic extension
+
+For the cohomological restriction kernel see [Maarefparvar, Lemma 5.4 and Remark 5.5](https://arxiv.org/pdf/2202.04922#page=8). [Morgan and Paterson](https://arxiv.org/abs/2011.04374) and [Paterson](https://arxiv.org/abs/2401.08828) treat Selmer groups and local norm terms in field extensions. [Shiga](https://arxiv.org/abs/2411.12316) studies the restriction cokernel and growth in quadratic extensions. In the [prescribed-field paper](prescribed.pdf) the curve varies with the two fields fixed. The proposed classification concerns the full systems under the rank, torsion and finiteness hypotheses in (1). Its existence direction depends on the [simultaneous paper](boundary.pdf), including the arithmetic realization of a localization image.
+
+The binary graph Laplacian for the primes in Theorem 5 is the classical Rédei matrix. The narrow class group rank formula and the liftability test for class group characters are standard genus theory. See [Stevenhagen, §3](https://arxiv.org/pdf/1806.06250#page=5). The additional claim is that maximal losses on the cyclic subgroups force that particular diagram of elliptic restriction kernels, with a residue-field exception at 5. Neither the global classification nor the comparison has had independent human expert review.
+
 ## Prescribed groups on a fixed space of twists
 
 The [simultaneous paper](boundary.pdf) uses the geometry of [Poonen and Rains](https://arxiv.org/abs/1009.0287) and the [Klagsbrun–Mazur–Rubin parity identity](https://arxiv.org/abs/1111.2321). [Bartel and Morgan](https://arxiv.org/abs/2508.14026) study Selmer distributions with splitting constraints, including systematic classes and moments. [Smith](https://arxiv.org/abs/2207.05143) gives much deeper distribution results in individual twist families. Our finite averaging argument concerns attainable local images and has no norm-ordered density conclusion.

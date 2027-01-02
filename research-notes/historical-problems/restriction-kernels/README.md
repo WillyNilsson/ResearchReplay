@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## A finite classification when both fields are fixed
+
+[Prescribed multiquadratic fields](prescribed.pdf) · [TeX](prescribed.tex) · [Local checks](check_prescribed.py) · [Expected output](checks_prescribed.txt) · [Class group checks](prescribed.gp) · [Expected output](prescribed_gp.txt)
+
+Fix both fields in a multiquadratic extension $W/k$ and vary the elliptic curve. Assume full rational two-torsion, rank zero over $W$, no point of order four over $W$, and finite two-primary Tate–Shafarevich group there. Theorem 1 gives a finite necessary and sufficient test for the **whole labelled restriction kernels** between every pair of intermediate fields. Realizing curves can have exactly four points upstairs. Over the rationals the subgroups of rank at most three determine all the others. The construction uses [the simultaneous twisting paper](boundary.pdf), Theorem 9.
+
+For a prescribed quadratic field $k(\sqrt d)$ the entire two-dimensional kernel is possible precisely when $d$ is a sum of two squares in $k$. Either way a line is possible. Corollary 4 also prescribes the pairing and elementary sizes. Theorem 5 forces a graph Laplacian for composita of prime quadratic fields with full cyclic kernels. Corollary 6 identifies which narrow class group characters lift modulo four through the image of restriction. Theorem 7 gives the single-direction criterion over the rationals, using a finite dyadic table. The programs include the local table, a degree-eight obstruction and a four-rank comparison for 255 quadratic fields. These are research drafts. The global results depend on written proofs.
+
 ## Prescribed groups on every twist in a fixed multiquadratic field
 
 [Simultaneous quadratic twists](boundary.pdf) · [TeX](boundary.tex) · [Finite checks](check_boundary.py) · [Expected output](checks_boundary.txt)
@@ -381,6 +389,8 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_prescribed.py > actual_prescribed.txt && diff -u checks_prescribed.txt actual_prescribed.txt
+gp -fq prescribed.gp > actual_prescribed_gp.txt && diff -u prescribed_gp.txt actual_prescribed_gp.txt
 python3 -I check_boundary.py > actual_boundary.txt && diff -u checks_boundary.txt actual_boundary.txt
 python3 -I check_characters.py > actual_characters.txt && diff -u checks_characters.txt actual_characters.txt
 python3 -I check_descent.py > actual_descent.txt && diff -u checks_descent.txt actual_descent.txt
@@ -475,6 +485,7 @@ tectonic joint.tex
 tectonic descent.tex
 tectonic characters.tex
 tectonic boundary.tex
+tectonic prescribed.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
