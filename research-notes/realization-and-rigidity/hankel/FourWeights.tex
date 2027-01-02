@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Hankel determinants and finite monodromy for four elliptic weights},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Finite monodromy for four elliptic weights}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sf}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\Af}{\operatorname{Alt}_{\mathrm{fin}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\dt}{\operatorname{det}}
+\title{\textbf{\color{ink}Hankel determinants and finite monodromy\\ for four elliptic weights}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We express the pre-modular forms for the Darboux--Treibich--Verdier
+equations as block Hankel determinants of derivatives of the
+Kronecker function. For a single weight $n$ the determinant
+has size $\lceil n/2\rceil$. We compute the vanishing orders
+at the cusps by separating two pairs of sites and eliminating
+Fourier modes. This gives a direct proof of the cusp exponents
+in the integral Lam\'e count of Chen, Kuo and Lin, and a count
+for arbitrary four weights on tori with labelled half-periods.
+For nonzero weights every exact period order $L\ge5$ occurs
+somewhere, with the sole exception of $L=6$ for a single
+weight one. We give criteria for orders three and four.
+We also give an elementary proof of the period area law that
+works on the moving elliptic KdV locus.
+\end{abstract}
+
+\section{Statement of the count}
+Let $E=\C/(\Z+\Z\tau)$ with $\Im\tau>0$, and label the points
+of order dividing two by
+\[
+           (h_0,h_1,h_2,h_3)=(0,1,\tau,1+\tau)/2 .
+\]
+Write $\wp,\zeta,\Sigma$ for the Weierstrass functions of this
+lattice. Fix four nonnegative integers $n_i$, not all zero.
+We study the equation
+\begin{equation}\label{DTV}
+       y''=(B+U)y,\qquad
+       U(z)=\sum_{i=0}^3 n_i(n_i+1)\wp(z-h_i) .
+\end{equation}
+All solutions are meromorphic on $\C$ by local parity.
+The two periods act by commuting determinant-one matrices.
+A finite period image of order $L>2$ is diagonal in a common
+basis and has characters $\chi,\chi^{-1}$, with
+\[
+        \chi(1)=e^{-2\pi\ii s},\qquad \chi(\tau)=e^{2\pi\ii t},
+        \qquad (t,s)\in(\R/\Z)^2
+\]
+of exact order $L$. We count the order in $\SL_2$, before
+passing to projective monodromy.
+
+Let $N_{\boldsymbol n}(L)$ count pairs $(\tau,B)$ giving this
+order, modulo homotheties preserving the marked origin and the
+labels, or equivalently modulo
+\[
+     (\tau,B)\longmapsto
+     \left(\frac{a\tau+b}{c\tau+d},(c\tau+d)^2 B\right),
+       \qquad \begin{pmatrix}a&b\\ c&d\end{pmatrix}\in\Gamma(2).
+\]
+No further identification is made for equal weights. Put
+\begin{align*}
+ a_i&=\begin{cases}(n_i+1)/2& n_i\text{ odd},\\
+                     -n_i/2& n_i\text{ even},\end{cases}
+ & M&=\sum_i\frac{n_i(n_i+1)}2=\sum_i(2a_i^2-a_i),\\
+ U_{ij}&=(a_i+a_j)(a_i+a_j-1),&
+ V_{ij}&=(a_i-a_j)^2 .
+\end{align*}
+Let $\mathcal P$ consist of the three partitions $ij\mid kl$
+of the sites into pairs. Write
+$\Psi(L)=L^2\prod_{p\mid L,\ p\ {\rm prime}}(1-p^{-2})$ and
+take Euler's totient $\varphi(L/2)$ to be zero for odd $L$.
+
+\begin{thm}\label{count}
+For every $L>2$,
+\begin{equation}\label{number}
+ \begin{split}
+ N_{\boldsymbol n}(L)
+    ={}&\frac{M\Psi(L)}4
+       -\frac{\varphi(L)}2\sum_{ij\mid kl\in\mathcal P}
+                                 \max(U_{ij},U_{kl})\\
+       &-\varphi(L/2)\sum_{ij\mid kl\in\mathcal P}
+                                 \max(V_{ij},V_{kl}).
+ \end{split}
+\end{equation}
+\end{thm}
+
+\begin{cor}\label{orders}
+The complete list of absences, up to permutation, is as follows.
+\begin{itemize}
+\item Order $3$ is absent precisely for
+$(a_0,a_1,a_2,a_3)=(x,b,b,b)$ with $x\in\{0,3b,3b-1\}$.
+\item Order $4$ is absent precisely for
+$(n_0,n_1,n_2,n_3)=(l,k,k,k)$ with $k=0$ or $|k-l|=1$.
+\item Among orders $L\ge5$, only $6$ can be absent, and it is
+absent precisely for $(n_0,n_1,n_2,n_3)=(1,0,0,0)$.
+\end{itemize}
+\end{cor}
+
+For example, the counts in orders three through eight are
+$2,0,6,0,12,6$ for $(1,0,0,0)$ and $26,20,92,54,198,160$
+for $(1,2,3,4)$. Level two removes orbifold weights from the
+calculation. For the one-weight family the count on unlabelled
+tori has the familiar elliptic-point corrections.
+
+\subsection{Relation to earlier work}
+For a single weight, Chen, Kuo and Lin \cite[Theorems 1.1--1.3]{DB}
+proved the count conjectured by Dahmen and Beukers. A central
+difficulty was computing the cusp orders without explicit forms
+in high weight. Their argument uses Painlev\'e VI and a count
+via dessins. For geometric approaches in the classical case
+see also \cite{Wu,Finite}. We recover their individual cusp orders by a
+determinant computation. The four-weight formula uses the
+interaction of the two pairs in each cusp partition.
+
+Lin and Wang \cite[\S4]{LW} compute the pre-modular forms by
+eliminating the energy between covering formulas. Chen, Kuo
+and Lin \cite[Theorem 2.4]{CKL} give the four-weight construction. If needed, translate a nonzero
+weight to the origin by a half-period.
+Wang \cite[Appendix A]{Wang} explains an obstruction to a
+low-degree approach by addition identities. Our variables are
+Laurent coefficients of one meromorphic function with prescribed
+multipliers. Their determinant uses neither accessory-parameter
+elimination nor a low-degree addition identity. We use the
+linear conditions underlying the reconstruction of \cite{Inv}
+and prove the counting argument here directly.
+
+\section{An area identity from two logarithms}\label{area}
+For complex $(t,s)$ modulo $\Z^2$ the same multiplier convention
+will be used. Away from sign characters choose either ordering
+locally and logs $P=-2\pi\ii s$, $R=2\pi\ii t$. Chen and Lin
+\cite[Theorem 1.2 and Remark 1.3]{CL} prove the area formula
+for \eqref{DTV} and ask about moving elliptic KdV poles.
+Compare the geometric calculation of Chou, Wang and Wu
+\cite[Lemma 2.2]{CWW} and the moving symplectic form in
+\cite[\S1.4.2]{GLE}. We give a proof by holomorphic extension
+and the high-energy asymptotic.
+
+\begin{thm}\label{area-law}
+Let $\tau$ and distinct sites $b_j$ vary holomorphically on
+a complex parameter manifold. Suppose
+\[
+           U=\sum_j m_j(m_j+1)\wp(z-b_j),
+                  \qquad m_j\in\Z_{\ge0},
+\]
+has trivial local monodromy in $y''=(B+U)y$ for every $B$.
+Then on the product with the energy line, wherever the
+characters are distinct,
+\begin{equation}\label{area-eq}
+    \dd P\wedge\dd R=\tfrac12\dd B\wedge\dd\tau,\qquad
+    \dd\tau\wedge\dd B=8\pi^2\dd t\wedge\dd s.
+\end{equation}
+In particular when $\tau$ is a local coordinate, variations of
+the sites at fixed $\tau,B$ in this family do not change the
+characters. The hypothesis holds if at each $b_j$ the first
+$m_j$ odd Taylor coefficients of the regular part of $U$
+vanish, the elliptic KdV conditions in \cite[(1.16)]{CL}.
+\end{thm}
+\begin{proof}
+The last sufficient condition follows by the Frobenius recurrence
+at exponents $-m_j,m_j+1$. The odd coefficients below the
+resonance vanish and the resonant obstruction at step $2m_j+1$
+is zero.
+
+We first record uniform asymptotics. Write $B=k^2$ and
+$M_*=\sum_j m_j(m_j+1)/2$. For large $|k|$, on finitely many
+overlapping sectors one may choose the ordering and the logs
+so that
+\begin{equation}\label{high}
+ P=k-M_*\eta_1/k+O(k^{-2}),\qquad
+ R=\tau k-M_*\eta_2/k+O(k^{-2}),
+\end{equation}
+where $\eta_1,\eta_2$ are the zeta quasi-periods on $1,\tau$.
+Indeed choose a period basis $\alpha,\beta$ on each sector
+with $\Re(k\omega)\ge c_0|k|$ for
+$\omega=\alpha,\beta,\alpha+\beta$ and a fixed $c_0>0$.
+This is possible locally in direction by completing a primitive
+period and adding a large integral multiple of it to the other.
+Shrink the parameter neighborhood as needed. For each of these
+periods use a straight segment missing the poles. Local triviality
+makes the trace independent of its starting point.
+
+In the basis $(1,k)^t,(1,-k)^t$ of the first-order system the
+matrix is $\operatorname{diag}(k,-k)$ plus
+$\frac{U}{2k}\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$.
+The trace to first order in the iterated integral is
+\[
+ e^{k\omega}+e^{-k\omega}
+     +\frac{e^{k\omega}-e^{-k\omega}}{2k}
+                          \int_z^{z+\omega}U(\xi)\,\dd\xi .
+\]
+The remaining terms are $O(e^{\Re(k\omega)}|k|^{-2})$ by
+bounding each free propagator over fraction $r$ of the segment
+by $e^{r\Re(k\omega)}$ and summing the exponential series.
+The integral is $-2M_*\eta_\omega$. The large eigenvalues
+on the two basis periods belong to the same character by the
+growth of the trace on their sum. Taking their logs and changing
+basis proves \eqref{high}. The estimates are uniform on a
+neighborhood, so after a slight shrinking they can be
+differentiated by Cauchy's estimates, gaining a power of
+$|k|^{-1}$ for a $k$ derivative.
+
+Now $\dd P\wedge\dd R$ is independent of the choices.
+It extends holomorphically in $B$ even at simultaneous sign
+eigenvalues. Indeed take local traceless matrix logarithms
+$X,Y$ of the two monodromies after removing the respective
+signs. They exist by the holomorphic logarithm near eigenvalue
+one, including for nontrivial Jordan blocks. At nearby distinct
+characters they have the form $X=pS$, $Y=rS$, with
+$S^2=I$, where $p,r$ are the scalar logs up to sign and
+additive constants. Thus
+\[
+          \tfrac12\operatorname{tr}(\dd X\wedge\dd Y)
+                   =\dd p\wedge\dd r=\dd P\wedge\dd R ,
+\]
+using $\operatorname{tr}(S\,\dd S)=0$ and the vanishing trace
+of a commutator. This gives the extension, since distinct
+characters are dense by \eqref{high}.
+
+The coefficients of this form in the energy and parameter
+coordinates are entire in $B$. By \eqref{high} their limits
+at infinity are those of $\tfrac12\dd B\wedge\dd\tau$.
+Here the $k^{-1}$ coefficients depend only on $\tau$, so
+the product of $k\,\dd\tau$ with the other parameter derivatives
+of $P$ tends to zero. Liouville's theorem proves \eqref{area-eq}.
+Where $\dd\tau\ne0$, its first equality gives identical
+annihilators for the two nonzero decomposable two-forms,
+proving the assertion about the sites.
+\end{proof}
+
+\section{The determinant of the local conditions}
+Set
+\[
+  \sigma=t+s\tau,\qquad c=t\eta_1+s\eta_2,\qquad
+  Z=\zeta(\sigma)-c.
+\]
+At present take $\sigma\notin\Lambda$. The meromorphic function
+\[
+             F(z)=e^{cz}\frac{\Sigma(z-\sigma)}
+                                    {\Sigma(-\sigma)\Sigma(z)}
+\]
+has the prescribed multipliers by $\tau\eta_1-\eta_2=2\pi\ii$
+and residue one at zero. Put
+$I_i=\{n_i-1,n_i-3,\ldots\}\cap\Z_{\ge0}$ and form the square
+matrix
+\begin{equation}\label{jets}
+        H_{ik,jl}=(-1)^l F^{(k+l)}(h_i-h_j),
+                   \qquad k\in I_i,\quad l\in I_j .
+\end{equation}
+At $i=j$ take the indicated derivative at zero of $F(z)-1/z$.
+Keep a common order of the row and column indices. Define
+\begin{equation}\label{normal}
+       C_{\boldsymbol n}
+       =\prod_i\det\left(\frac{(-1)^{k+1}}{k+l+1}
+                    \right)_{k,l\in I_i},\qquad
+       \mathcal Z_{\boldsymbol n}(t,s;\tau)=\det H/C_{\boldsymbol n}.
+\end{equation}
+Empty determinants are one. All factors are nonzero since
+$(1/(k+l+1))$ is a Gram matrix of monomials on $[0,1]$.
+
+\begin{thm}\label{hankel}
+Expression \eqref{normal} is the pre-modular form of
+\cite[Theorem 2.4]{CKL}, monic of degree $M$ in $Z$ at fixed
+$\sigma,\tau$. For $(t,s)\notin\frac12\Z^2$ it vanishes
+precisely when \eqref{DTV} has these period data, with a unique
+energy. Every such zero is simple in $\tau$ at fixed $(t,s)$
+on $\sigma\notin\Lambda$.
+\end{thm}
+
+\begin{proof}
+\textbf{The linear space.}
+Let $\mathcal V$ consist of meromorphic functions on $\C$ with
+multipliers $\chi$, poles bounded by $\sum_i n_i[h_i]$ and
+the first $n_i$ odd Taylor coefficients of
+$x^{n_i}f(h_i+x)$ zero at every site. Equivalently, the forbidden
+powers in $f(h_i+x)$ are $-n_i+1,-n_i+3,\ldots,n_i-1$.
+The negative ones prescribe that its principal parts be
+linear combinations of those of
+$(-1)^l F^{(l)}(z-h_j)$, $l\in I_j$. Each of these has a
+single principal term at its own site. The degree-zero
+bundle with these multipliers has class $[\sigma]-[0]$
+and hence no nonzero holomorphic section. Consequently the
+principal parts determine $f$, and its remaining constraints
+are exactly the rows of \eqref{jets}, with the Taylor
+coefficients multiplied by the row factorials.
+
+The operator $\partial_z^2-U$ preserves $\mathcal V$.
+The leading power cancels by the indicial equation. For
+each forbidden output power the input power two steps higher
+is forbidden as well, except for $n_i+1$, whose indicial
+coefficient is zero. The regular part of $U$ is even.
+Thus a nonzero kernel gives an eigenfunction of this operator
+and a corresponding energy $B$. Conversely a solution with the
+given character belongs to $\mathcal V$ by local parity.
+
+\smallskip\noindent
+\textbf{Uniqueness and simplicity.}
+Suppose $\chi^2\ne1$. For any nonzero $f\in\mathcal V$ the
+column $u_f=(f(z),f(-z))^t$ satisfies the character pair and
+swap reflection. At $h_i$ the reflection about $h_i$ has
+constant eigenlines and the two components have orders at
+least $-n_i,n_i+1$ in the respective lines. Thus
+$\det(u_f',u_f)$ is elliptic without poles, hence constant.
+It is nonzero since the characters differ. For another
+$g\in\mathcal V$, $\det(u_f,u_g)$ is elliptic without poles
+and vanishes at the sites. It is zero. Hence $u_g$ is a
+function times $u_f$, and comparing the constant Wronskians
+shows that function is constant. The kernel has dimension
+one and the energy is unique.
+
+If the determinant had a multiple zero in $\tau$, take the
+infinitesimal variation $\tau+\epsilon$, $\epsilon^2=0$, keeping
+$t,s$ fixed. The kernel over the dual numbers would be free of
+rank one by the invertible minor of corank one and the vanishing
+of the determinant modulo $\epsilon^2$. The same principal-part
+description and invariance hold over the dual numbers. In
+particular, the absence of holomorphic sections follows by
+reduction and then by taking the coefficient of $\epsilon$.
+The eigenfunction would therefore persist with an infinitesimal
+variation of $B$ and unchanged character. Period eigenvalues
+in this ordering vary holomorphically, by a simple eigenvalue
+on at least one period. The resulting nonzero tangent vector
+annihilates both logs, contradicting Theorem~\ref{area-law}.
+
+\smallskip\noindent
+\textbf{Identification and normalization.}
+At fixed $\sigma$, write $F(z)=e^{-Zz}F_0(z)$ with
+$F_0(z)=e^{\zeta(\sigma)z}\Sigma(z-\sigma)/
+(\Sigma(-\sigma)\Sigma(z))$. Remove the exponentials at the
+sites by row and column scaling of total determinant one.
+Entries with $i\ne j$ have degree at most $k+l$ in $Z$.
+Entries with $i=j$ have leading term
+$(-1)^{k+1}Z^{k+l+1}/(k+l+1)$, obtained from the simple pole.
+Since $\sum_i\sum_{k\in I_i}(2k+1)=M$, the leading coefficient
+is exactly $C_{\boldsymbol n}$. For a general $\sigma$, the
+covering theorem \cite[Theorem 2.4]{CKL}, also summarized in
+\cite[Theorem 2.1]{CL}, gives $M$ distinct roots of the
+monic pre-modular polynomial, corresponding to the realized
+characters. Thus the two monic polynomials agree, and the
+identity extends to all $\sigma\notin\Lambda$. The count
+below uses only the direct determinant properties.
+\end{proof}
+
+\subsection{Single-weight evaluation}
+For $\boldsymbol n=(n,0,0,0)$ put
+$I=\{n-1,n-3,\ldots\}\cap\Z_{\ge0}$. With
+$\mu_k=k![z^{k+1}](zF(z))$, only even $k$ needed, the formula is
+\begin{equation}\label{hank}
+     \mathcal Z_n=
+       \frac{\det(\mu_{k+l})_{k,l\in I}}
+            {\det(-1/(k+l+1))_{k,l\in I}} .
+\end{equation}
+This is a Hankel determinant after putting $I$ in increasing
+order. It can be evaluated using
+\[
+  (\log(zF(z)))'=c+\zeta(z-\sigma)-\zeta(z)+1/z .
+\]
+Thus only the Laurent series of $\wp$ and its differential
+equation are needed. For instance with $X=\wp(\sigma)$ and
+$Y=\wp'(\sigma)$ the first three expressions are
+\begin{align*}
+ \mathcal Z_1={}&Z,\qquad
+ \mathcal Z_2=Z^3-3XZ-Y,\\
+ \mathcal Z_3={}&Z^6-15XZ^4-20YZ^3+
+             (27g_2/4-45X^2)Z^2-12XYZ-5Y^2/4 .
+\end{align*}
+They agree with \cite[Examples 4.7--4.8]{LW}.
+The accompanying script \texttt{hankel.py} gives all coefficients
+through $n=6$. In particular the $3$-by-$3$ determinant for $n=5$
+starts and ends as
+\[
+ \mathcal Z_5=Z^{15}-105XZ^{13}-455YZ^{12}+\cdots+
+       \frac7{16}Y^3(-4X^3+325Xg_2+4375g_3).
+\]
+Here $Y^2=4X^3-g_2X-g_3$.
+
+\section{Two horizontal sites}\label{trig}
+The cusp calculation needs a trigonometric determinant.
+Keep just one group $G$ of two horizontal sites, at $0,1/2$,
+with weights $n_i,n_j$ respectively. For any kernel $f$ with
+principal part $1/z$ at zero, use notation $H_G(f)$ for its
+matrix \eqref{jets} at these sites, with regularization as there.
+The notation is linear, taking ordinary derivatives for regular
+summands. Define
+\begin{align*}
+ D_{G,\epsilon}&=a_i+(-1)^\epsilon a_j,\qquad \epsilon=0,1,\\
+ L_{G,0}&=\max(D_{G,0}-1,-D_{G,0}),\qquad
+ L_{G,1}=|D_{G,1}|.
+\end{align*}
+In particular
+\begin{equation}\label{degree-trig}
+  M_G:=\sum_{b\in G}n_b(n_b+1)/2
+    =L_{G,0}(L_{G,0}+1)+L_{G,1}^2=U_{ij}+V_{ij}.
+\end{equation}
+
+\begin{lem}\label{trig-roots}
+For $f_v(z)=\pi e^{\pi\ii v z}/\sin\pi z$,
+$\det H_G(f_v)$ is a polynomial of degree $M_G$ in $v$.
+Its only possible roots are the integers
+\[
+                v=\pm(2l+1-\epsilon),
+              \qquad l\ge0,\quad\epsilon=0,1,
+\]
+with multiplicity $\max(L_{G,\epsilon}-l,0)$ at each,
+counting zero only once.
+\end{lem}
+\begin{proof}
+The normalization argument of Theorem~\ref{hankel} gives
+polynomiality and degree by removing the exponentials.
+For $\epsilon=0,1$ let
+\[
+     h^{(0)}(z)=\pi\cot\pi z,\qquad
+     h^{(1)}(z)=\pi\csc\pi z,\qquad
+     \delta={\bf1}_{\epsilon=0}.
+\]
+Assign the index $(j,k)$ at horizontal position
+$\rho_j/2$, $\rho_j=0,1$, the sign
+$b=(-1)^{k+\epsilon\rho_j}$. The excess of plus over minus
+indices is $D_{G,\epsilon}$. The matrix $H_G(h^{(\epsilon)})$
+is skew-symmetric and supported between opposite signs. This
+uses oddness at zero and the parity after a half shift, odd for
+cotangent and even for cosecant. A constant kernel has matrix
+a multiple of $U U^t$, where $U$ is the indicator of derivative
+order zero. When $\epsilon=0$, $U$ is in the plus space.
+Thus
+\[
+                 H_G(h^{(\epsilon)}+C)
+\]
+has nullity at least $L_{G,\epsilon}$ if $C=0$ for $\epsilon=1$,
+with arbitrary $C$ for $\epsilon=0$. One can take this many
+common left and right null vectors within the larger sign
+space and orthogonal to $U$ when $\epsilon=0$.
+
+Write $\ell$ for positive frequencies in $\Z+\epsilon/2$,
+and $\ell\le_* l$ for the first $l$ of these. The identity
+\begin{equation}\label{shifted}
+  f_{2l+1-\epsilon}(z)=
+    h^{(\epsilon)}(z)+\delta\pi\ii+
+        2\pi\ii\sum_{\ell\le_*l} e^{2\pi\ii\ell z}
+\end{equation}
+follows by a geometric sum. Every frequency adds a matrix
+of rank at most one. Hence the determinant vanishes to at least
+the claimed order by the rank bound. Negative integers follow
+by transposition since $f_{-v}(z)=-f_v(-z)$. Summing the
+lower multiplicities gives exactly \eqref{degree-trig}.
+\end{proof}
+
+Take $C\ne0$ if $\epsilon=0$ and $C=0$ otherwise.
+We record the equality case of the rank argument. Set
+$T_G=H_G(h^{(\epsilon)}+C)$ and for frequency $\ell$ let
+\[
+     (R_{G,\ell})_{j,k}
+          =(2\pi\ii\ell)^k e^{\pi\ii\ell\rho_j}.
+\]
+Thus $R_{G,-\ell}=bR_{G,\ell}$ on sign $b$, and a positive
+exponential in \eqref{shifted} gives
+$R_{G,\ell} R_{G,-\ell}^t$. These are complex transposes.
+
+\begin{cor}\label{ker}
+Write $L=L_{G,\epsilon}$, $a=1$ if $D_{G,\epsilon}>0$
+and $a=-1$ otherwise. The left and right kernels of $T_G$
+coincide in a space of dimension $L$ in sign $a$.
+The restrictions of $R_{G,\ell}^t$, $\ell\le_*L$, form a basis
+of its dual. If $\epsilon=0$, this space annihilates $U$.
+\end{cor}
+\begin{proof}
+For $C=\delta\pi\ii$ the assertion follows from invertibility
+in \eqref{shifted} at $l=L$ and the common kernel constructed
+in the proof. A change of nonzero $C$ for $\epsilon=0$ is
+realized by congruence with reciprocal scalars on the two
+sign spaces, so preserves the assertions.
+\end{proof}
+
+\section{Orders at the cusp}\label{cusp}
+Let $q=e^{2\pi\ii\tau}$, $d=e^{2\pi\ii t}$.
+At infinity the horizontal groups are $A=(0,1)$, $B=(2,3)$,
+the latter translated by $\tau/2$. Within each group the
+horizontal coordinates are $0,1/2$. In this section $A,B$ name
+groups, and do not denote the energy. Let $P_G(v)$ denote
+$\det H_G(f_v)$ divided by the two normalizing factors in
+\eqref{normal}. Lemma~\ref{trig-roots} determines it explicitly,
+with leading coefficient $(-\pi\ii)^{M_G}$.
+
+\begin{thm}\label{orders-cusp}
+If $0<\Re s<1$, $\Re s\ne1/2$, the limit of
+$\mathcal Z_{\boldsymbol n}$ as $\Im\tau\to\infty$ with bounded
+real part is $P_A(1-2s)P_B(1-2s)\ne0$.
+For $s=\epsilon/2$, $\epsilon=0,1$, $d\ne\pm1$, set
+$L=\max(L_{A,\epsilon},L_{B,\epsilon})$ and
+$\delta=1-\epsilon$. Then
+\begin{equation}\label{ord}
+          \ord_q\mathcal Z_{\boldsymbol n}=L(L+\delta)/2 .
+\end{equation}
+More precisely, abbreviate $D_G=D_{G,\epsilon}$ and put
+\[
+     X=|D_A+D_B-\delta|,\quad Y=|D_A-D_B|,
+                         \quad v_*=2L+\delta .
+\]
+Then the leading coefficient is
+\begin{equation}\label{lead}
+      (-1)^L d^{-L}(1-d)^{X-\delta}(1+d)^Y P_A(v_*)P_B(v_*).
+\end{equation}
+\end{thm}
+\begin{proof}
+\textbf{The strip expansion.}
+For $0<\Im z<\Im\tau$,
+\begin{equation}\label{strip}
+       F(z)=-2\pi\ii\sum_{\ell\in\Z-s}
+            \frac{e^{2\pi\ii\ell z}}{1-d^{-1}q^\ell}.
+\end{equation}
+One obtains the coefficient by integrating
+$F(z)e^{-2\pi\ii\ell z}$ horizontally and shifting by $\tau$,
+using the residue at the intervening pole. In particular with
+$0<\Re s<1$ the positive-real-part frequencies give in the
+limit the kernel $f_{1-2s}$ within each group. The remaining
+terms after removing this geometric sum tend to zero normally
+on compact horizontal neighborhoods, including all required
+derivatives of the regular parts. Between the groups the
+kernel and those derivatives tend to zero by the half shift
+in \eqref{strip}, and $F(z-\tau/2)=d^{-1}F(z+\tau/2)$.
+The first assertion follows from Lemma~\ref{trig-roots}.
+
+Now take $s=\epsilon/2$. With $e_\ell(z)=e^{2\pi\ii\ell z}$
+and positive frequencies as in Section~\ref{trig},
+\eqref{strip} gives
+\begin{align}
+ F(z)={}&h^{(\epsilon)}(z)+C
+  +2\pi\ii\sum_{\ell>0}q^\ell
+   \left(\frac{d e_{-\ell}(z)}{1-dq^\ell}
+          -\frac{d^{-1}e_\ell(z)}{1-d^{-1}q^\ell}\right), \label{diag}\\
+ F(z+\tau/2)={}&C-\delta\pi\ii
+  +2\pi\ii\sum_{\ell>0}q^{\ell/2}
+   \left(\frac{d e_{-\ell}(z)}{1-dq^\ell}
+          -\frac{e_\ell(z)}{1-d^{-1}q^\ell}\right), \label{off}\\
+ C={}&\delta\pi\ii\,\frac{1+d}{1-d}.\nonumber
+\end{align}
+These series can be differentiated termwise near the horizontal
+differences after extracting the indicated trigonometric kernel.
+
+\smallskip\noindent
+\textbf{Scaling the deficient group.}
+Assume $L=L_{A,\epsilon}$. The groups may be exchanged by
+translating the four sites by $\tau/2$ and taking new lifts,
+which conjugates the matrix up to a simultaneous permutation.
+Write $a=1$ if $D_A>0$, and $a=-1$ otherwise.
+Let $N=\ker T_A$. Choose the basis of $N$ dual to the first
+$L$ frequency restrictions of Corollary~\ref{ker}, and complete
+by a sign-homogeneous complement $W$. Apply the corresponding
+congruence to the full matrix. Divide the row and column of
+the basis vector for $\ell$ by $q^{\ell/2}$. The total
+determinant factor extracted is
+\[
+                   q^{\sum_{\ell\le_* L}\ell}
+                   =q^{L(L+\delta)/2}.
+\]
+All entries have finite limits. For a scaled index the
+constant block annihilates $N$, and the frequency terms
+project only on its own first mode or on frequencies above
+the first $L$, by the dual basis and the identity
+$R_{A,-\ell}=a R_{A,\ell}$ upon restriction. In particular
+the $N,W$ and $W,N$ limiting blocks vanish.
+
+\smallskip\noindent
+\textbf{Eliminating $W$.}
+The limiting $W,W$ block $T_W$ is invertible. For $\epsilon=0$,
+write $U_W$ for the restriction of the covector $U^t$
+to $W$, transposed. The excess of plus over minus indices
+on $W$ is $1$ if $D_A>0$ and zero otherwise. For any nonzero
+$C$ the only same-sign entries come from $C U_W U_W^t$ on
+the plus space. Hence $\det T_W$ is proportional to $C$ in
+the first case and constant in the second. Its logarithmic
+derivative gives
+\[
+           U_W^t T_W^{-1}U_W=
+     \begin{cases}1/C&D_A>0,\\0&D_A\le0 .\end{cases}
+\]
+The cross-group couplings on $W$ come only from the constants
+in \eqref{off} and its translate by $-\tau$. Thus elimination
+replaces $C$ in the $B,B$ block by
+\[
+ C'=C-d^{-1}(C-\pi\ii)^2 U_W^t T_W^{-1}U_W
+           =\pi\ii\,\frac{a-d}{a+d}\qquad(\epsilon=0).
+\]
+For $\epsilon=1$ all these constant terms are zero and
+$C'=0$. No other blocks change.
+
+\smallskip\noindent
+\textbf{Eliminating the scaled modes.}
+The $N,N$ block is diagonal with entries
+$2\pi\ii a(d-d^{-1})$. For each of its modes abbreviate
+$R_+=R_{B,\ell}$, $R_-=R_{B,-\ell}$. The corresponding $N,B$
+row and $B,N$ column from \eqref{off} are respectively
+\[
+    2\pi\ii(a R_+^t-d^{-1}R_-^t),\qquad
+    2\pi\ii(d R_--a R_+).
+\]
+For a $B$ entry of row sign $b$ and column sign $b'$ the
+contribution of this Schur complement, in units of the entry
+of $2\pi\ii R_+R_+^t$, is
+\[
+ -\frac{db+d^{-1}b'-a(bb'+1)}{d-d^{-1}}
+  =\begin{cases} b'&b'=-b,\\
+                 b\,r_b&b'=b,\end{cases}
+             \qquad r_b=\frac{ab-d}{ab+d}.
+\]
+Since $r_+r_-=1$, choose reciprocal square roots.
+The remaining block is exactly $H_B(f_{v_*})$ after congruence
+by the scalars $\sqrt{r_b}$ on the two sign spaces. Indeed
+the nonconstant trigonometric part is supported between
+opposite signs, the constant is $C'=\delta\pi\ii r_+$, and
+the positive modes of \eqref{shifted} have coefficients $b'$
+in the same units. This block is invertible by
+Lemma~\ref{trig-roots} because $L\ge L_{B,\epsilon}$.
+This proves \eqref{ord}.
+
+\smallskip\noindent
+\textbf{The constant.}
+The congruence in the remaining group contributes $r_+^{D_B}$.
+To compare the $A$ determinant with $\det H_A(f_{v_*})$ use
+\eqref{shifted} in the same basis of $N,W$. Its $N,N$ block
+is diagonal with entries $2\pi\ii a$. Eliminating these entries
+removes the rank-$L$ update on $W$ exactly, since each mode
+has just its own nonzero row and column on $N$. The remaining
+block is $T_W$ at $C=\delta\pi\ii$. Thus the total ratio to
+$P_A(v_*)P_B(v_*)$ after normalizing is
+\[
+   (d-d^{-1})^L
+       \left(\frac{1+d}{1-d}\right)^{\delta{\bf1}_{D_A>0}}
+       r_+^{D_B}.
+\]
+With $D_A=aL+\delta{\bf1}_{D_A>0}$ and
+$L\ge L_{B,\epsilon}$ this simplifies to \eqref{lead}.
+\end{proof}
+
+In the one-weight case $L_{A,0}=\lfloor n/2\rfloor$ and
+$L_{A,1}=\lceil n/2\rceil$, taking the nonzero weight at
+the origin. Thus the orders at $s=0,1/2$ are
+$\frac12\lfloor n/2\rfloor(\lfloor n/2\rfloor+1)$ and
+$\frac12\lceil n/2\rceil^2$, respectively. These give
+\cite[Theorem 1.3]{DB} on the torsion locus, now with explicit
+leading coefficients. The same paper also gives a recursive
+construction using Painlev\'e VI \cite[Theorems 4.16, 4.18]{DB}.
+
+\section{Valence and exact orders}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Take the product of \eqref{normal} over \emph{all} ordered
+characters of exact order $L$, including both orientations.
+There are $\Psi(L)$ of them by inclusion-exclusion. The
+product is modular of weight $M\Psi(L)$ for $\Gamma(2)$.
+Indeed rescaling the lattice by $\lambda$ scales the kernel
+with residue one by $\lambda^{-1}$ in the rescaled variable,
+and the derivative orders give total factor $\lambda^{-M}$.
+Changing the period basis permutes the characters. The labels
+are preserved by $\Gamma(2)$, and changing the lifts of the
+sites only conjugates the matrix by diagonal factors.
+Holomorphy in the upper half-plane follows from
+$\sigma\notin\Lambda$ for these real characters. Holomorphy
+at every cusp follows from Theorem~\ref{orders-cusp} with
+the labels permuted. The product is nonzero as a modular form.
+
+The group modulo $\{\pm I\}$ has index six in the full
+projective modular group, is torsion-free and has three cusps
+of width two. Each cusp chooses a nonzero horizontal point of
+order two, hence one partition $ij\mid kl$ by its translation
+orbits. At this cusp $\varphi(L)$ ordered characters have $s=0$.
+When $L$ is even, $2\varphi(L/2)$ have $s=1/2$, and the
+latter count is zero for odd $L$. By \eqref{ord} and the width
+the product's cusp order is
+\[
+        \varphi(L)\max(U_{ij},U_{kl})
+           +2\varphi(L/2)\max(V_{ij},V_{kl}).
+\]
+Subtract the three orders from the total valence
+$M\Psi(L)/2$. Every interior zero of each individual factor
+is simple by Theorem~\ref{hankel}. A fixed period character
+determines a unique energy, and each realization contributes
+its two distinct orientations to the product. Dividing the
+remaining count by two gives \eqref{number}.
+\end{proof}
+
+\subsection{Projective order depends on only two integers}
+Let $g$ be the arithmetic genus of the spectral curve of
+\eqref{DTV}, as in \cite[(1.6)]{CL}. Put
+\[
+ x_0=\left|1-\sum_i a_i\right|,\qquad
+ x_j=|a_0+a_j-a_k-a_l|,\quad \{j,k,l\}=\{1,2,3\}.
+\]
+Then
+\begin{equation}\label{had}
+        \sum x_i^2=2M+1,\qquad \sum x_i=2g+1 .
+\end{equation}
+The first identity is the four-term Hadamard identity applied
+to $a_i-1/4$. For the second, the numbers $4x_i$ are the
+absolute signed sums of $2n_j+1$ with product of signs
+$(-1)^{\sum n_j}$, taken up to overall sign. Indeed
+$4a_j-1=(-1)^{n_j+1}(2n_j+1)$. For clarity, write
+$y_0\ge y_1\ge y_2\ge y_3$ for the decreasing rearrangement
+of $2n_j+1$. The sum of the $x_i$ is
+$\max(y_0,(y_0+y_1+y_2-y_3)/2)$ for even $\sum n_i$ and
+$\max(y_0,\sum_i y_i/2)$ for odd $\sum n_i$, exactly the
+genus formula.
+
+Write $\mathcal U,\mathcal V$ for the two sums of maxima in
+\eqref{number}. For the partition $0j\mid kl$ the contributions
+are $((x_0+x_j)^2-1)/4$ and $(x_k+x_l)^2/4$, respectively.
+Consequently
+\begin{equation}\label{sums}
+  \mathcal U=\frac{M-1+(2g+1)x_0}{2},\qquad
+  \mathcal U+\mathcal V=M+g(g+1).
+\end{equation}
+
+\begin{cor}\label{proj}
+The number with exact \emph{projective} period order $R\ge2$,
+using the same marking, is
+\[
+                  M\Psi(R)-\big(M+g(g+1)\big)\varphi(R).
+\]
+\end{cor}
+\begin{proof}
+For odd $R$ add the counts of orders $R,2R$. For even $R$ take
+only order $2R$. In either case \eqref{sums} gives the stated
+formula.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{orders}]
+For each partition $U_{ij}+V_{ij}+U_{kl}+V_{kl}=M$, so
+$\mathcal U+\mathcal V\le3M$. For $L\ge7$ we have
+$\Psi(L)/4>3\max(\varphi(L)/2,\varphi(L/2))$.
+Indeed $\Psi(L)/\varphi(L)=L\prod_{p\mid L}(1+1/p)$, which
+suffices at once for odd $L$ or $4\mid L$ and exceeds $12$
+for $L\equiv2\bmod4$, $L\ge10$. At $L=5$ equality to zero
+would require every $V_{ij}$ zero and the smaller $U$ in
+each pairing zero. The first requires identical weights and
+the second then forces them all zero. At $L=6$ absence requires
+every $U_{ij}=0$. This means each pair of weights is adjacent
+or both are zero. With four sites and nonzero data it forces
+one weight one and the rest zero, which does give absence.
+
+At $L=4$ the count is the sum over partitions of the
+\emph{smaller} $U$ and the smaller $V$. Vanishing of all the
+latter requires at least three equal weights, since otherwise
+one can form two disjoint unequal pairs. Vanishing of the
+former now gives exactly the stated condition.
+
+Finally $N_{\boldsymbol n}(3)=2M-\mathcal U$. Choosing one
+edge from each of the three opposite edge pairs of a tetrahedron
+gives either a star or a triangle. Thus the count is the
+minimum of $2M$ minus the three chosen $U$'s. Write $x$ for
+the $a$-value at the center of the star or the omitted vertex
+of the triangle, and $b_1,b_2,b_3$ for the others, with
+$S=\sum b_i$. The two expressions are respectively
+\[
+ (x-S)(x-S+1)+\sum_{i<j}(b_i-b_j)^2,\qquad
+ 2x(2x-1)+\sum_{i<j}(b_i-b_j)^2 .
+\]
+Both are nonnegative on integers and their equality cases
+give the list.
+\end{proof}
+
+\section{Complex data on the missing fiber}\label{fiber}
+The condition $\sigma\notin\Lambda$ is automatic for the finite
+orders counted above. It matters for arbitrary complex data.
+We give a local regularization because it also supplies a
+polynomial test at the missing fiber.
+
+Translate $t,s$ by integers so that the fiber in question is
+$\sigma=0$. Regard $\sigma,c$ as independent variables for
+fixed $\tau$. Write $H_0$ for the matrix \eqref{jets} built
+from $e^{cz}\zeta(z)$, and put
+\[
+        u_{ik}=c^k e^{ch_i},\qquad
+        v_{jl}=(-c)^l e^{-ch_j}.
+\]
+\begin{prop}\label{missing}
+The expression $\sigma\mathcal Z_{\boldsymbol n}$ extends
+holomorphically to this fiber and there equals
+\[
+    \frac{1}{C_{\boldsymbol n}}
+                \det\begin{pmatrix} H_0&u\\ v^t&0\end{pmatrix}.
+\]
+It is a polynomial in $c$ with leading term
+$(-1)^{M+1}M c^{M-1}$. On the nonsign locus its zero set is
+exactly the realized period data, with simple vanishing in
+$\tau$ at fixed $t,s$.
+\end{prop}
+\begin{proof}
+Locally
+$F(z)=e^{cz}(-1/\sigma+\zeta(z)+O(\sigma))$.
+Put $\widehat F=F+e^{cz}/\sigma$ and let $\widehat H$ be its
+regularized matrix. Then
+\[
+ \sigma\det H=\det\begin{pmatrix}\widehat H&u\\v^t&\sigma\end{pmatrix}.
+\]
+For a column of coefficients $(x,b)$ the corresponding function
+is
+\[
+       \sum_{j,l} x_{jl}(-1)^l\widehat F^{(l)}(z-h_j)+b e^{cz}.
+\]
+The lower row expresses its multiplier condition. Indeed the
+difference on translation by $\omega$ from the prescribed
+multiplier $\chi(\omega)=\exp(c\omega-\eta_\omega\sigma)$
+is
+\[
+    e^{cz}\frac{e^{c\omega}-\chi(\omega)}{\sigma}
+                       (v^t x+\sigma b).
+\]
+The prefactor after division by $\sigma$ is a unit for at
+least one period near zero. Any function with these principal
+parts and multipliers is represented this way. For $\sigma\ne0$
+this follows from the construction of $H$, while at $\sigma=0$
+the sum of residues of $e^{-cz}f$ forces $v^t x=0$ and the
+free holomorphic summand is $b e^{cz}$. The upper rows are
+the remaining jets. Thus the same kernel and uniqueness proof
+applies. For simplicity of a zero we only need the forward
+construction over the dual numbers. A multiple determinant zero
+would lift a nonzero kernel vector, giving a function with
+the required infinitesimal data. Its image under the operator
+minus its original eigenvalue is divisible by the infinitesimal
+parameter, and the coefficient belongs to the original
+one-dimensional kernel. This gives the forbidden infinitesimal
+change of energy as before.
+
+For the degree, remove the site exponentials by conjugation
+and take out $c^k$ and $(-c)^l$ on the rows and columns.
+The upper left block becomes $c$ times the direct sum of
+$C_i=(1/(k+l+1))_{k,l\in I_i}$ plus a bounded matrix as
+$c\to\infty$, and the borders are ones. All entries before
+power scaling are polynomials after the exponentials cancel.
+The unbordered leading coefficient after normalization is
+$(-1)^M$. The border therefore gives leading coefficient
+$(-1)^{M+1}\sum_i {\bf1}^t C_i^{-1}{\bf1}$, omitting empty
+blocks. To evaluate the sum for one block expand
+\[
+   1-\prod_{k\in I_i}\frac{z-k}{z+k+1}
+                   =\sum_{l\in I_i}\frac{b_l}{z+l+1}.
+\]
+Values at $k\in I_i$ give $C_i b={\bf1}$ and the coefficient
+at infinity gives $\sum b_l=\sum(2k+1)=n_i(n_i+1)/2$.
+\end{proof}
+
+\subsection{The distinction between two zero tests}
+For complex $(t,s)\notin\frac12\Z^2$ with $t+s\tau_0=0$,
+we have $s\ne0$. At a realized point,
+$\sigma\mathcal Z_{\boldsymbol n}$ and $\sigma$ both have
+a simple zero in $\tau$ with $t,s$ fixed. Consequently the
+meromorphic one-variable value of $\mathcal Z_{\boldsymbol n}$
+at $\tau_0$ is finite and \emph{nonzero}. At an unrealized
+point it is a pole. In particular the zero test for the
+meromorphic function differs from taking the closure of its
+zero divisor away from the fiber.
+
+This affects the literal meromorphic interpretation of
+\cite[Definition 1.4 and Theorem 1.6]{CL}. In Step~1 of the
+proof there, continuity in the parameters is invoked at a
+point where a quotient may have simultaneous vanishing of
+numerator and denominator. Our comparison is with the
+identified arXiv version only. The regularized section answers
+the geometric question at that fiber. The distinction does
+not affect real parameters.
+
+\paragraph{A direct test with weight three.}
+Take $\tau_0=\ii$, $\lambda>0$ with
+$\lambda^4=3g_2(\ii)/4$, and
+\[
+           s=-\lambda/(2\pi\ii),\qquad t=-\ii s.
+\]
+At $\tau_0$ the function
+\[
+         e^{\lambda z}
+            \left(-\tfrac12\wp'(z)-\lambda\wp(z)+\lambda^3/3\right)
+\]
+solves \eqref{DTV} for the single weight $3$ at zero and
+$B=5\lambda^2$ by direct differentiation. Its two multipliers
+are $e^\lambda$ and $e^{\ii\lambda}$. Yet the explicit polynomial
+$\mathcal Z_3$ above, also in \cite[(1.19)]{CL}, gives
+\[
+              \lim_{\tau\to\ii}\mathcal Z_3(t,s;\tau)
+                                  =-10\lambda^6 .
+\]
+Indeed with $b=2\pi\ii s$ and $Z=\zeta(\sigma)-\eta_1\sigma+b$
+its Laurent expansion in $\sigma$ is
+\begin{align*}
+ \mathcal Z_3
+  ={}&\frac{3b(4b^4-3g_2)}{2\sigma}\\
+    &+\frac{4b^6-120b^4\eta_1-33b^2g_2+18\eta_1g_2-27g_3}{4}
+        +O(\sigma).
+\end{align*}
+Use $\sigma=s(\tau-\ii)$, $g_3(\ii)=0$ and
+$g_2'(\ii)=(2\ii/\pi)\eta_1(\ii)g_2(\ii)$ from the
+Eisenstein series differential equations. The derivative
+of the pole numerator is essential.
+
+\paragraph{Reproducibility.}
+The scripts \texttt{hankel.py}, \texttt{cusps.py} and
+\texttt{fiber.py} use exact arithmetic. The cusp test expands
+all entries directly in $q^{1/4}$ through the predicted order,
+then evaluates the determinant without the two eliminations.
+It compares both the order and initial coefficient in 1040 cases,
+using $d=2,3$ and both horizontal signs. The absence criteria
+are compared with the formula in 10912 cases. These tests are
+finite checks of the calculations.
+
+\begin{thebibliography}{99}
+\bibitem{CKL}
+Z.~Chen, T.-J.~Kuo and C.-S.~Lin,
+\emph{The geometry of generalized Lam\'e equation, II:
+Existence of pre-modular forms and application}, \arx{1807.07745v1}.
+\bibitem{DB}
+Z.~Chen, T.-J.~Kuo and C.-S.~Lin,
+\emph{Proof of a conjecture of Dahmen and Beukers on counting
+integral Lam\'e equations with finite monodromy}, \arx{2105.04734v1}.
+\bibitem{CL}
+Z.~Chen and C.-S.~Lin,
+\emph{Monodromy of generalized Lam\'e equations with
+Darboux--Treibich--Verdier potentials: A universal law},
+\arx{2404.01879v1}.
+\bibitem{GLE}
+Y.-C.~Chou, C.-L.~Wang and P.-S.~Wu,
+\emph{A theory of generalized Lam\'e curves}, \arx{2604.21880v3}.
+\bibitem{CWW}
+Y.-C.~Chou, C.-L.~Wang and P.-S.~Wu,
+\emph{Hemisphere rigidity and moduli of unitary integral
+Lam\'e equations}, \arx{2612.42250v1}.
+\bibitem{LW}
+C.-S.~Lin and C.-L.~Wang,
+\emph{Mean field equations, hyperelliptic curves and modular
+forms: II}, \arx{1502.03295v3}.
+\bibitem{Inv}
+W.~Nilsson, with substantial AI assistance,
+\emph{A Wronskian inverse for generalized Lam\'e equations and
+the failure of uniqueness},
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/4d4e64143897b07e8cb29924e3ba5e1bfaabc994/research-notes/realization-and-rigidity/apparent/InverseData.pdf}{research draft, revision 4d4e641}, 2027.
+\bibitem{Wang}
+C.-L.~Wang,
+\emph{Algebraic methods in periodic singular Liouville equations},
+\arx{2604.22175v1}.
+\bibitem{Wu}
+P.-S.~Wu,
+\emph{A simple proof of Dahmen's conjectures}, \arx{2211.03067v2}.
+\bibitem{Finite}
+Y.-C.~Chou, C.-L.~Wang and P.-S.~Wu,
+\emph{Characterization and enumeration on Lam\'e equations with
+finite monodromy}, \arx{2402.16286v1}.
+\end{thebibliography}
+\end{document}

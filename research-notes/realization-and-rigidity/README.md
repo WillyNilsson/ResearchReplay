@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Hankel determinants and finite monodromy for four elliptic weights](hankel/)
+
+A determinant of local derivatives yields a proposed exact count for every finite period order on tori with labelled half-periods. The projective count depends only on the total triangular weight and the spectral genus. The paper also treats moving elliptic KdV poles and a subtle complex specialization in the monodromy test.
+
+[PDF](hankel/FourWeights.pdf) · [Theorem guide and exact checks](hankel/README.md)
+
 ### [Counting ordinary multiple values of the elliptic Wronskian](multiples/)
 
 The proposed generic count of configurations with exactly $m$ transverse equations approaches $2^{m(m-1)}/m!$ with exponentially small relative error. A third-order calculation distinguishes extra branches sharing the same limiting value. The proof uses the inverse problem below.
