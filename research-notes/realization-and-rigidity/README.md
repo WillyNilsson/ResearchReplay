@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Monodromy and lines on self-associated intersections of diagonal quadrics](gale/)
+
+The Gale involution splits the full sign character into two pieces whose ranks differ by $2^g$. A family of lines realizes the smaller piece in dimension $g-2$. The simultaneous monodromy calculation gives a proposed proof of the generalized Hodge conjecture for a very general member and of the rational Hodge conjecture for all its powers in odd dimension. The even-dimensional power question reduces to determinant classes.
+
+[PDF](gale/Gale.pdf) · [LaTeX](gale/Gale.tex) · [Sources and checks](gale/README.md)
+
 ### [Differential independence of gamma functions](gamma/)
 
 A rank formula over the full field of one-periodic meromorphic functions with the argument variable adjoined. This addresses the algebraic case of Di Vizio and Pellarin’s Question D and extends to arguments from first-order differential equations under a joint transcendence-degree hypothesis. The proof uses finite Laplace integrals and specialization on a compact curve.
