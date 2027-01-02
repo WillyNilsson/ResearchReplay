@@ -1,0 +1,679 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Alternating monodromy and the inverse Floquet problem},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Alternating monodromy and the inverse Floquet problem}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sf}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\Af}{\operatorname{Alt}_{\mathrm{fin}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\textbf{\color{ink}Alternating monodromy and the inverse\\Floquet problem}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider analytic continuation of the energies solving
+$X(E)=2\cosh S$ along loops in the complex $S$-plane. For a class
+of entire Floquet traces we determine the full group from periods
+and critical values of a differential on a hyperelliptic curve.
+The group contains independent finitary alternating groups on its
+orbits. All remaining constraints are binary linear relations between
+the signs. For the one-gap Lam\'e equation the group is generically
+symmetric, but is exactly alternating for infinitely many pairwise
+nonisomorphic elliptic curves with suitable markings. We also prescribe
+arbitrary stationary multipliers in this family. Longer periods
+give examples in which permutations on different orbits must have
+even total sign parity. The rule applies also to the closed-parity
+cases of a companion study of Heun's equation.
+\end{abstract}
+\noindent\textit{Status.} Proposed arguments for review. No priority claim
+or formal verification.
+
+\section{Which permutations does analytic continuation give?}
+Suppose $X$ is entire and satisfies
+\begin{equation}\label{asym}
+       X(K^2)=2\cosh K+O\big(e^{|\Re K|}/|K|\big)
+                       \qquad(|K|\to\infty)
+\end{equation}
+uniformly in angle. We use \emph{closed loops in $S$} for
+\begin{equation}\label{eq}
+                          X(E)=2\cosh S .
+\end{equation}
+In particular translating $S$ by $2\pi\ii$ does not close a path.
+Remove from the $S$-plane the inverse images under $2\cosh$ of
+$\pm2$ and all critical values of $X$. Base the loops at a large
+positive real $R$. At this base label the energies by $n\in\Z$
+using
+\[
+           E_n=K_n^2,\qquad K_n=R+2\pi\ii n+O(|R+2\pi\ii n|^{-1}).
+\]
+Denote their permutation group by $G$. For an infinite set $I$,
+$\Sf(I)$ denotes its permutations of finite support and $\Af(I)$
+their even subgroup. We give details justifying the labelling and
+continuation below.
+
+Our finite-data hypothesis is
+\begin{equation}\label{finite}
+            X^2-4\ \text{has only finitely many zeros of odd order}.
+\end{equation}
+Even zeros of arbitrarily high energy are allowed. The following
+result is a rule in terms of exact complex periods. It need not
+decide equality of two transcendental numbers from decimal input.
+
+\begin{thm}\label{main}
+Assume \eqref{asym} and \eqref{finite}. Let $P$ be the monic
+squarefree polynomial on the odd-order zeros, each used once.
+Then $\deg P=2g+1$ for some $g\ge0$. Write
+\[
+ X^2-4=P H^2,\qquad C:\ w^2=P(E),
+ \qquad \lambda=\frac{X+Hw}{2},\qquad \Omega=\frac{\dd\lambda}{\lambda}
+                           =\frac{Q(E)}{2w}\,\dd E
+\]
+on the smooth complete curve $C$ punctured at infinity.
+Here $H$ is entire and its sign can be taken so $Q$ is a monic
+polynomial of degree $g$.
+Let $d\ge0$ generate the subgroup of $\Z$ given by
+$(2\pi\ii)^{-1}\int_\gamma\Omega$ over closed paths on the
+punctured curve.
+
+If $g=0$, then $d=0$ and $G$ is trivial. If $g>0$, then
+$d>0$, the orbits are the classes modulo $d$, and
+\begin{equation}\label{between}
+   \prod_{j\bmod d}\Af(j+d\Z)\ \subseteq\ G\
+                    \subseteq\ \prod_{j\bmod d}\Sf(j+d\Z).
+\end{equation}
+The quotient by the left side is computed as follows.
+Take a branch point $B$ of $C\to\mathbf P^1$ with $X(B)=2$,
+and use the $2g$ zeros $Z$ of $\Omega$, counted with multiplicity.
+Set
+\[
+           s_Z=\int_B^Z\Omega \quad\bmod 2\pi\ii d\Z.
+\]
+For each distinct class of the $s_Z$ modulo $2\pi\ii\Z$ choose
+a representative $s$. In $\F_2^d$ form the vector
+\begin{equation}\label{signs}
+        v_s=\sum_{Z:\ s_Z\equiv s\bmod 2\pi\ii}
+                 e_{(s_Z-s)/(2\pi\ii)\bmod d},
+\end{equation}
+using unit coordinate vectors $e_j$. Then $G$ is the inverse
+image under the orbitwise sign map of the binary span of the
+$v_s$ and all their cyclic shifts. Here sign is written additively.
+\end{thm}
+
+For $g>0$, the integer $d$ is also the largest $k\ge1$ for
+which $X=2T_k(F/2)$ with $F$ entire and $T_k$ the Chebyshev
+polynomial of the first kind. For $d=1$ the rule has a short
+form. The group is symmetric if any critical logarithm modulo
+$2\pi\ii$ has odd total multiplicity as a value on the zeros of
+$\Omega$, and alternating otherwise.
+
+\paragraph{Context.}
+The interest in actual continuation in the exponent comes from
+\cite[p.~10]{bb}, as in the companion draft \cite{sheets}.
+That draft handles the case of at least one open parity for the
+regular Heun equation by infinitely many isolated transpositions.
+Here the finite-data assumption covers its other case, including
+exceptional moduli. For background on the classical finite-gap
+calculation of monodromy by hyperelliptic integrals see
+\cite[\S7]{tak}. We use the word period for an integral of
+$\Omega$ and also for a marked period of a differential equation,
+specifying the differential when needed.
+The invariant here is finer than irreducibility modulo translation
+of quasimomentum, as discussed in \cite[Introduction]{liu}.
+Our Lam\'e example uses the critical-point equation studied in
+\cite[Lemma~3.2 and Theorem~3.10]{hhv}. We include a direct
+construction of infinitely many moduli and compute the permutation
+groups there.
+
+\section{A group lemma}
+\begin{lem}\label{shift}
+Let $G_0\le \Sf(\Z)$ be a nontrivial subgroup normalized by
+the shift $n\mapsto n+1$. Then \eqref{between} holds for $G_0$
+with some $d\ge1$, and its orbits are the classes modulo $d$.
+\end{lem}
+\begin{proof}
+Choose a nonidentity element with finite support $A$.
+Its translate by $\max A-\min A$ has support meeting $A$ in
+a single point. Their commutator is one three-cycle. Indeed
+the cycles not involving that point commute across the two
+permutations, and for cycles through $x$ the commutator cycles
+$x$ and its two successors.
+
+Form a hypergraph on $\Z$ with an edge for the support of every
+single three-cycle belonging to $G_0$. On a connected component
+these cycles generate the full finitary alternating group. To see
+this, start with a triple and add triples meeting the current
+finite union. Given the alternating group on that union, a new
+cycle sharing two vertices gives all required cycles on the
+enlargement by conjugating and inverting. In the case of a
+single shared vertex $x$, conjugating $(x\,y\,z)$ gives
+$(x'\,y\,z)$ for another old vertex $x'$. Multiplying one cycle
+by the inverse of the other gives a cycle on two old vertices
+and one new one, reducing to the previous case. Any finite set
+in the component is reached by finitely many such steps.
+
+Connectedness is a translation-invariant equivalence relation,
+so the components are cosets of a subgroup of $\Z$, nonzero
+because there is a triple. Thus each is infinite. Every element
+of $G_0$ permutes the components by conjugation and has finite
+support, hence preserves each of them. This proves the lemma.
+\end{proof}
+
+\section{Continuation and the normalized spectral curve}
+\subsection{High energies}
+We recall the elementary parts of the continuation argument of
+\cite[\S4]{sheets}. Cauchy estimates allow differentiation of the
+error in \eqref{asym} with the same bound in $K$. Off small
+disks about $\pi\ii\Z$ the main term in the derivative,
+$2\sinh K$, dominates for large $|K|$. Within each sufficiently
+high disk Rouch\'e's theorem gives just one simple critical point
+and two roots counted with multiplicity of
+$X(K^2)=2(-1)^m$ at the disk centered at $\pi\ii m$. These
+counts give the same energies for opposite disks. By \eqref{finite}
+the two roots must coalesce at all high indices. Thus the
+set of critical values is finite. Comparison on the circles
+$|K|=\pi(n+1/2)$ gives the same counts as for $2\cosh K$ for
+each of the values $\pm2$. In $E$ the total multiplicity inside
+the corresponding circles is odd for $+2$ and even for $-2$,
+since the free trace has one simple root at $E=0$ for $+2$
+and all other roots double. Thus $P$ has the asserted odd
+degree and a branch point $B$ as in the statement exists.
+
+There is no escaping path $E\to\infty$ with $X(E)$ tending
+to a finite value. A continuous square root $K$ along the tail
+of such a path has bounded real part by \eqref{asym}. This
+would give convergence of $2\cosh K$. Inside a fixed vertical
+strip, the preimage of a sufficiently small disk around the limit
+lies in disjoint bounded neighborhoods of the preimages of its
+center, by periodicity and compactness modulo the period. A
+connected tail cannot escape in these neighborhoods. Thus every
+local inverse continues along every path avoiding the critical
+values. Indeed at a proposed stopping point any bounded subsequence
+of the lift has a convergent subsequence and a local inverse
+continues the path from some sufficiently late point. In the
+absence of such a subsequence one has an escaping path as above.
+The argument for a final radial approach to an excluded value
+uses a local power map in place of a local inverse.
+
+For $\Re K$ large take the root of $u+u^{-1}=X(K^2)$
+asymptotic to $e^K$, with logarithm $p(K)=K+O(1/|K|)$.
+If $\Re S\ge R$ large then all solutions have $|\Re K|\ge R/2$.
+Take $\Re K>0$. The equations $p(K)=S+2\pi\ii n$ account
+for all the solutions, with one simple solution per label by
+Rouch\'e's theorem on circles of radius $1/4$. Thus translating
+$S$ vertically by $2\pi\ii$ near the base induces the shift on
+labels. Continuing a loop translated by that period, with the
+corresponding outward and return vertical paths, shows that $G$
+is normalized by the shift.
+
+On any compact loop in the allowed $S$-plane, $S$ stays a
+positive distance from $\pi\ii\Z$. For large $|n|$, comparison
+on uniformly small circles about $S+2\pi\ii n$ gives a unique
+root of $X(K^2)=2\cosh S$ there throughout the loop. It comes
+back to itself. This shows $G\subseteq\Sf(\Z)$.
+
+\subsection{A polynomial differential}
+The entire function $(X^2-4)/P$ has only zeros of even order.
+Choose its entire square root $H$. Then $\lambda$ never vanishes
+on $C^\circ=C\setminus\{\infty\}$, since the involution
+$w\mapsto-w$ takes it to its inverse. Differentiating
+$X=\lambda+\lambda^{-1}$ gives
+$\Omega=X'(E)\dd E/(H w)$. The function $2X'/H$ is entire,
+since $m-1\ge\lfloor m/2\rfloor$ at a zero of $X^2-4$
+of order $m$. On the circles $|K|=\pi(n+1/2)$,
+$|X(K^2)^2-4|$ is bounded below by a positive constant times
+$e^{2|\Re K|}$ by \eqref{asym} and separation from $\pi\ii\Z$.
+Consequently
+\[
+             |2X'/H|=O\left(|P(E)|^{1/2}/|K|\right)=O(|E|^g).
+\]
+Cauchy estimates give a polynomial $Q$ of degree at most $g$,
+and comparison along the positive real ray gives degree $g$
+with leading coefficient one for a choice of sign of $H$.
+
+Thus $\Omega$ extends with just one double pole, at infinity,
+of zero residue. Its $2g$ zeros include multiplicities on
+the curve itself. Its periods are integral multiples of
+$2\pi\ii$ by the logarithmic expression. If all vanish, a
+single-valued primitive has just one simple pole and gives a
+degree-one map to the sphere. Hence $d=0$ implies $g=0$.
+Conversely when $g=0$ the punctured curve is simply connected
+and $d=0$.
+
+\subsection{The signs on the actual sheets}
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Use the smooth logarithmic covering
+\[
+           \widetilde C=\{(A,S)\in C^\circ\times\C:
+                                        e^S=\lambda(A)\}.
+\]
+Over allowed $S$ its projection to the $S$-plane is exactly
+the inverse problem. Indeed $w=(2e^S-X)/H$ is uniquely determined
+there. Components of $\widetilde C$ are indexed by
+\begin{equation}\label{comp}
+             j=\frac{1}{2\pi\ii}
+                  \left(\int_B^A\Omega-S\right)\quad\bmod d .
+\end{equation}
+This follows by lifting paths to logarithms, including loops
+at $B$ realizing every period multiple of $2\pi\ii d$.
+For $d=0$ use integer indices without reduction. Deleting the
+preimages of the forbidden values of $S$ does not disconnect
+any component, since these preimages are locally discrete.
+Thus the components give exactly the orbits. Vertical continuation
+from $R$ to $R+2\pi\ii$ followed by subtraction of $2\pi\ii$
+in the second coordinate increases $j$ by one. It also increases
+the energy label by one. So \eqref{comp} and the label agree
+up to a common translation modulo $d$.
+
+For $d=0$ all orbits are singletons. For $d>0$ the group is
+nontrivial and Lemma~\ref{shift} gives \eqref{between}.
+At a zero $Z$ of order $m_Z$ of $\Omega$, the projection of
+$\widetilde C$ to the log coordinate has ramification index
+$m_Z+1$ at every lift. Everywhere else it is unramified. In
+particular this calculation already incorporates the base change
+at $S\in\pi\ii\Z$, even if the original trace is critical there.
+More explicitly, a zero of $X-2\varepsilon$ of order $2r$
+gives two points with $\Omega$ of order $r-1$ each. Order
+$2r+1$ gives one point with $\Omega$ of order $2r$. These
+orders follow by expanding $\lambda+\lambda^{-1}$ at
+$\lambda=\varepsilon$ for $\varepsilon=\pm1$.
+The contribution to local permutation parity at a lift is $m_Z$
+modulo two in the component \eqref{comp}.
+There are no additional cycles from infinity. Indeed a lifted
+radius tending to a finite $S$ has $X(E)$ tending to a finite
+value. If it has no bounded subsequence in the energy plane we
+obtain the escaping path ruled out above. Otherwise a limit point
+on $\widetilde C$ exists by properness of $C^\circ\to\C_E$
+and boundedness of $S$. A local power chart there traps the
+tail along the radius. Shrinking a small puncture loop down the
+radius therefore gives just the cycles of the local power charts,
+with every other sheet fixed.
+
+The excluded logarithms form a locally finite set. Every loop
+is a product of based small loops around them by exhaustion by
+disks. Their signs do not depend on the approach paths since
+the group preserves its orbits. Taking all logarithms above one
+critical multiplier gives all cyclic shifts of \eqref{signs},
+so the common translation of component labels is immaterial.
+This proves the rule.
+\end{proof}
+
+\begin{prop}\label{cheby}
+For every $k\ge1$, one has $k\mid d$ if and only if
+$X=2T_k(F/2)$ for some entire $F$.
+\end{prop}
+\begin{proof}
+If $k\mid d$, the expression $u=\exp(k^{-1}\int_B^A\Omega)$
+is single-valued on $C^\circ$ and $u^k=\lambda$. The involution
+fixes $B$ and negates $\Omega$, so sends $u$ to its reciprocal.
+Hence $u+u^{-1}$ descends to an entire function $F$ of $E$,
+including at the finite branch points, giving the factorization.
+Conversely use the polynomial $U_{k-1}$ of the second kind,
+so that $X^2-4=(F^2-4)U_{k-1}(F/2)^2$. The meromorphic function
+$Hw/U_{k-1}(F/2)$ has square $F^2-4$ and hence is holomorphic
+on $C^\circ$. Putting
+\[
+            u=\tfrac12\left(F+\frac{Hw}{U_{k-1}(F/2)}\right)
+\]
+gives $u^k=\lambda$ by the Chebyshev identities. Consequently
+all winding numbers are divisible by $k$.
+\end{proof}
+
+\paragraph{Finite data in the Heun case.}
+For a regular Heun equation in the elliptic normalization
+of \cite{sheets}, when both parities are closed, its Theorem~4
+gives $P$ by retaining the roots of odd multiplicity in the
+product of the two polynomial obstructions for each sign, then
+combining the signs. This applies also at collisions.
+The remaining polynomial $Q$ can be read from just the first
+$2g$ inverse orders of the formal Riccati period. In fact for
+$E=K^2$ on the growing sheet,
+\[
+   \frac{\dd p}{\dd K}=\frac{KQ(K^2)}{\sqrt{P(K^2)}}.
+\]
+Use the square root asymptotic to $K^{2g+1}$ on the positive
+real ray. Taking the nonnegative powers in the Laurent expansion
+of $K^{-1}\sqrt{P(K^2)}\,\dd p/\dd K$ recovers $Q(K^2)$.
+The expansion of $p$ there follows by the strip argument in
+\cite[\S1]{energy}, with differentiation on a smaller sector.
+These potentials are even at each pole, as required for that
+application. Alternatively $Q$ is determined by $g+1$ evaluations
+of $2X'/H$ away from the zero set, using a consistent choice of $H$.
+No assertion about deciding collisions by finite-precision
+integration is needed.
+
+\section{A Lam\'e family with alternating monodromy}
+Use the lattice $\Lambda=\Z+\Z\tau$, $\Im\tau>0$. Write $\wp$,
+$\zeta$ and $\sigma$ for the Weierstrass functions, and
+$\eta=\zeta(z+1)-\zeta(z)$. Consider the equation
+\begin{equation}\label{lame}
+            f''(x)=\big(E+2\wp(x)\big)f(x)
+\end{equation}
+on a straight translate of period one avoiding the poles.
+Let $X$ be its monodromy trace. Define
+\[
+             p(a)=\zeta(a)-\eta a,\qquad
+             p(a+1)=p(a),\qquad p(a+\tau)=p(a)-2\pi\ii.
+\]
+We use the last identity in the normalization of the Legendre
+relation for complete periods.
+
+\begin{thm}\label{lamecase}
+The permutation group for \eqref{lame} is $\Af(\Z)$ if there
+exists $a$ with
+\[
+                    \wp(a)=-\eta,\qquad p(a)\in\pi\ii\Z,
+\]
+and $\Sf(\Z)$ otherwise. All rectangular markings $\tau\in\ii\R_{>0}$
+give the symmetric group. The alternating case occurs on a discrete
+set of markings containing infinitely many pairwise nonisomorphic
+elliptic curves.
+\end{thm}
+\begin{proof}
+The trace is entire by the linear equation. Estimate \eqref{asym}
+follows by variation of constants in coordinates $(f,f'/K)$,
+where the perturbation of the free propagator has coefficient
+$O(1/|K|)$ on the path, and the free propagator on a subinterval
+of length $t$ has norm $e^{t|\Re K|}$. Gronwall gives the
+uniform error. Hermite's solution
+\[
+            \frac{\sigma(x-a)}{\sigma(x)\sigma(-a)}
+                      \exp(\zeta(a)x)
+\]
+has energy $E=\wp(a)$ and multiplier $e^{p(a)}$, by the
+Weierstrass addition and translation formulas. This is the
+classical formula used in \cite[\S3]{hhv}, with a choice of sign
+for the multiplier. It gives
+\[
+                        X(\wp(a))=2\cosh p(a).
+\]
+The three nonzero half-periods map to the odd-order zeros
+of $X^2-4$. In fact $p(a)$ there lies in $\pi\ii\Z$ and the
+local expansion after subtracting that value is odd in the
+local parameter. The map $\wp$ has ramification index two there.
+Away from those points all zeros are even by the same trace
+formula and the absence of ramification. Thus the curve of
+Theorem~\ref{main} is this torus, with $\Omega=\dd p$ up to
+sign and $d=1$.
+
+The zeros of $\dd p$ are exactly the two solutions of
+$\wp(a)=-\eta$, counted with multiplicity. This is also the
+critical-point equation in \cite[Lemma~3.2]{hhv}. At a double
+zero there is just one cycle of length three. At two simple
+zeros their logarithms are opposite modulo $2\pi\ii$. Thus
+their two contributions in \eqref{signs} cancel exactly when
+$p(a)\in\pi\ii\Z$. For $\tau$ positive imaginary, the function
+$p(u+\tau/2)+\pi\ii$ on real $u$ is real by conjugation and
+quasiperiodicity, odd and nonconstant of period one. Its positive
+maximum and negative minimum exhaust the critical points, giving
+the symmetric case.
+
+The alternating condition is $X(-\eta)^2=4$, a holomorphic
+equation in $\tau$ by the trace formula or local choice of
+pole-free path. The rectangular case excludes an identity.
+To construct infinitely many solutions we arrange a double
+zero of $\dd p$ at $h=(1+\tau)/2$. Use
+\[
+  \vartheta_3(z,\tau)=\sum_{n\in\Z}
+                e^{\pi\ii n^2\tau+2\pi\ii nz},\qquad
+  F(\tau)=\partial_\tau\log\vartheta_3(0,\tau).
+\]
+The logarithmic derivative in $z$ of $\vartheta_3$ is
+$p(h+z)+\pi\ii$. Indeed their poles, residues and changes by
+periods agree by the Jacobi product, and both vanish at zero.
+By the heat equation this gives
+\[
+                  p'(h)=4\pi\ii F(\tau).
+\]
+Poisson summation gives
+$\vartheta_3(0,-1/z)=(-\ii z)^{1/2}\vartheta_3(0,z)$, so
+$F(-1/z)=z^2(F(z)+1/(2z))$.
+
+For a positive integer $N$ put
+\[
+          z=2N+\tfrac12+\frac{\ii}{\pi}\log(8\pi N)+v .
+\]
+Uniformly for $|v|\le1/2$ one has
+\[
+   4N\left(F(z)+\frac{1}{2z}\right)
+                \longrightarrow 1-e^{\pi\ii v}.
+\]
+In fact $F(z)=2\pi\ii e^{\pi\ii z}+O(e^{-2\pi\Im z})$
+in this region. By Rouch\'e's theorem for large $N$ there is
+one simple zero with $v\to0$, yielding a simple zero of
+$F(\tau)$ at $\tau=-1/z$. The corresponding $z$ have imaginary
+parts tending to infinity. After integer translation into the
+usual modular strip they lie in the fundamental domain, so
+there are infinitely many nonisomorphic curves. At each,
+$p(h)=-\pi\ii$ and $p'(h)=0$ as required.
+\end{proof}
+
+\begin{lem}\label{explicit}
+For every $N\ge32$ the preceding construction gives exactly
+one zero in $|v|<1/4$, counted with multiplicity.
+\end{lem}
+\begin{proof}
+Put $q=e^{\pi\ii z}$, $r=|q|$. Here $r\le e^{\pi/4}/(8\pi N)
+<0.09/N$. For $r\le0.01$ the theta series gives
+\[
+  |\vartheta_3(0,z)-1|\le 2r/(1-r),\qquad
+  \sum_{n\ge2} n^2r^{n^2}\le\frac{r(1+r)}{(1-r)^3}-r\le 5r^2.
+\]
+It follows from the quotient of the derivative series and the
+series that $|F(z)-2\pi\ii q|\le60r^2$. The error in the
+comparison with $1-e^{\pi\ii v}$ after multiplying by $4N$
+is at most
+\[
+       \frac{1.944}{N}+
+       \frac{0.75+\pi^{-1}\log(8\pi N)}{2N-0.75}<0.13
+       \qquad(N\ge32).
+\]
+On $|v|=1/4$ Taylor's inequality gives
+$|1-e^{\pi\ii v}|\ge1+\pi/2-e^{\pi/4}>0.37$.
+This proves the claim by Rouch\'e's theorem.
+\end{proof}
+
+\section{Prescribing a stationary multiplier}
+The same construction at the cusp can prescribe an arbitrary
+critical \emph{value}, with two distinct simple critical points.
+It will allow us to handle even the shortest nonprimitive periods.
+
+\begin{thm}\label{prescribe}
+For every $u\in\C$ there are infinitely many nonisomorphic
+elliptic curves with a marking $\tau$ and a point $a$ satisfying
+\[
+          p'_\tau(a)=0,\qquad p''_\tau(a)\ne0,\qquad
+                           p_\tau(a)+\pi\ii=u .
+\]
+Equivalently we can prescribe any nonzero critical multiplier
+at a simple zero of the differential.
+\end{thm}
+\begin{proof}
+Use the preceding $z=z_N(v)$, $\tau=-1/z$,
+$h=(1+\tau)/2$ and set $a=h+t/(2\pi z)$. The Jacobi
+transformation
+\[
+ \vartheta_3(x,-1/z)=(-\ii z)^{1/2}
+                e^{\pi\ii z x^2}\vartheta_3(zx,z)
+\]
+gives the following locally uniform limit on $\C^2_{v,t}$,
+also valid for the derivatives on compact subsets.
+\begin{align*}
+ L_N(v,t)&=p_{-1/z}(a)+\pi\ii\\
+         &=\ii t+z\,\frac{\partial_1\vartheta_3(t/(2\pi),z)}
+                             {\vartheta_3(t/(2\pi),z)}
+           \ \longrightarrow\ L(v,t)=\ii(t-e^{\pi\ii v}\sin t).
+\end{align*}
+Indeed $e^{\pi\ii z}=\ii e^{\pi\ii v}/(8\pi N)$ and the numerator
+in the ratio has first term $-4\pi e^{\pi\ii z}\sin t$.
+The denominator tends to one.
+
+Solve $L=u$, $\partial_t L=0$ by choosing
+\[
+             t-\tan t=u/\ii,\qquad
+             e^{\pi\ii v}=\frac1{\cos t},
+             \qquad \sin t\ne0 .
+\]
+When $u/\ii$ is real and nonzero there is such a $t$ in
+$(-\pi/2,\pi/2)$ by monotonicity. For an arbitrary target
+put $b=(m+1/2)\pi$ and $t=b+w/b$. As the integer $m$ tends
+to infinity, $(t-\tan t-u/\ii)/b$ tends uniformly to $1+1/w$
+on a small closed disk around $-1$. This gives the required
+solution by Rouch\'e's theorem.
+
+At the chosen solution both $L_v$ and $L_{tt}$ are nonzero.
+Thus the Jacobian of $(L,L_t)$ is invertible. The equations
+$L_N=u$, $\partial_tL_N=0$ have nearby solutions for all
+sufficiently large $N$, with $\partial_t^2L_N\ne0$. For instance,
+subtract the discrepancy from $(u,0)$ multiplied by the inverse
+limiting Jacobian from the two input coordinates. This is a
+contraction on a sufficiently small closed ball about the limiting
+solution for $N$ large and takes the ball into itself.
+Again $\Im z\to\infty$ gives infinitely many isomorphism classes.
+\end{proof}
+
+\subsection{Local degrees in the modulus}
+Let $W(\tau)=X_\tau(-\eta_\tau)$, the trace at the critical
+energy of the differential. We have just shown that every
+complex value has infinitely many preimages. We record the
+ramification as well.
+\begin{prop}\label{local}
+The only critical values of $W$ in the upper half-plane of
+markings are $\pm2$. At each point over these values the local
+degree is two for distinct critical points of $p$ and three for
+a double critical point. Both degrees occur over both values.
+\end{prop}
+\begin{proof}
+Write $f(x,\tau)=p_\tau(h+x)+\pi\ii
+=\partial_x\log\vartheta_3(x,\tau)$. The heat equation gives
+\[
+            4\pi\ii f_\tau=f_{xx}+2ff_x .
+\]
+At a simple stationary point there is a holomorphic stationary
+section in $\tau$. The derivative of the stationary value of $f$
+is $f_{xx}/(4\pi\ii)\ne0$. The claim follows from
+$W=-2\cosh f$ there.
+
+At a double critical point take the corresponding half-period
+$a_0(\tau)$ and $g(y,\tau)=p_\tau(a_0+y)-p_\tau(a_0)$.
+The half-period value is constant. By oddness one can write
+\[
+        g=A(\tau)y+B(\tau)y^3+O(y^5).
+\]
+At the marking in question $A=0$, $B\ne0$, since $\wp'$ has
+a simple zero at a half-period. Differentiate the heat identity
+once in $x$ and evaluate along $x=a_0-h$. Both $f_x$ and
+$f_{xx}$ vanish at the point, so $4\pi\ii A'=6B$ there.
+The stationary equation has $y^2=-A/(3B)+O(A^2)$ and at
+such a point $g=-2B y^3+O(y^5)$. Thus $W$ differs from its
+half-period value by a term of exact order three in $A$.
+
+Theorem~\ref{prescribe} gives degree two over both values.
+Lemma~\ref{explicit} gives degree three over $-2$. To get
+degree three over $2$ use $a_0=1/2$, for which $p_\tau(1/2)=0$
+and $p'_\tau(1/2)=4\pi\ii\partial_\tau\log\vartheta_2(0,\tau)$.
+Here $\vartheta_2$ uses the summation indices $\Z+1/2$ in
+the series for $\vartheta_3$. The identity follows by the
+same logarithmic derivative and heat equation argument as
+before, since the zeros of $\vartheta_2$ are at $1/2$ modulo
+the lattice. Under $z\mapsto-1/z$, Poisson summation now gives
+$\vartheta_2(0,-1/z)=(-\ii z)^{1/2}\vartheta_4(0,z)$, where
+$\vartheta_4(0,z)=\vartheta_3(0,z+1)$. Replace $1/2$ by
+$-1/2$ in $z_N(v)$. The limiting comparison with
+$1-e^{\pi\ii v}$ is unchanged, producing the desired markings.
+\end{proof}
+
+\section{Parity constraints between orbits}
+An equality of two critical multipliers can also link signs on
+different infinite orbits. We give an example for every integer $D\ge2$.
+\begin{thm}\label{coupled}
+For the marked period one of
+\[
+         f''(x)=\left(E+2D^2\wp_\tau(Dx)\right) f(x)
+\]
+the orbits are the $D$ classes modulo $D$. For each $D\ge2$
+there are infinitely many nonisomorphic elliptic curves with a
+marking $\tau$ for which the full group is
+\[
+ \left\{(g_j)_{j\bmod D}\in\prod_{j\bmod D}\Sf(j+D\Z):
+                   \prod_{j\bmod D}\operatorname{sgn}(g_j)=1\right\}.
+\]
+Thus an odd permutation on one orbit can be paired with an odd
+permutation on any other orbit, but cannot occur by itself.
+\end{thm}
+\begin{proof}
+Scaling the spatial coordinate and taking $D$ periods gives
+$E=D^2\wp(a)$ and trace $2\cosh(Dp(a))$. The argument of
+Theorem~\ref{lamecase} still gives the same punctured torus and
+the differential $D\,\dd p$ up to sign. In particular $d=D$.
+The marked period here is deliberately nonprimitive when $D>1$.
+
+Use Theorem~\ref{prescribe} with $u=\pi\ii/D$ and write $a=h+x$.
+The two critical points $h\pm x$ are distinct and
+simple. Their logarithms for the marked period differ by exactly
+$2\pi\ii$ with these lifts. They therefore give one vector up
+to cyclic shift, $e_0+e_1$, in \eqref{signs}. Its shifts span
+the even-sum subspace. Apply Theorem~\ref{main}.
+\end{proof}
+
+The same proof with $\pi\ii r/D$ for $r\in\Z$
+gives the span of the shifts of $e_0+e_r$. This imposes one
+even-sum condition on each class modulo $\gcd(r,D)$.
+For a rectangular modulus the two critical logarithms have
+opposite nonzero real parts and give the full product of symmetric
+groups. At any of the double stationary markings of Lemma~\ref{explicit} one gets the product of alternating
+groups.
+
+\paragraph{Scope.}
+The classification assumes the uniform estimate \eqref{asym}
+and finitely many odd zeros. It describes continuation of the
+classical inverse trace, and makes no assertion about continuing
+an integral-equation contour. The examples concern complex
+moduli. In the last construction the period is marked in the
+original energy problem, including the factor $D$.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bb} J.~Baerman, G.~Bonori, G.~Ravazzini and J.~Teschner,
+\emph{Solving Heun's Equation Through a Non-Linear Integral Equation},
+\arx{2612.11899v2}.
+\bibitem{hhv} W.~A.~Haese-Hill, M.~A.~Halln\"as and A.~P.~Veselov,
+\emph{On the Spectra of Real and Complex Lam\'e Operators},
+SIGMA \textbf{13} (2017), 049, \arx{1609.06247v4}.
+\bibitem{liu} W.~Liu,
+\emph{Irreducibility of the Bloch variety for periodic Schr\"odinger
+operators in arbitrary dimension}, \arx{2609.16763v1}.
+\bibitem{sheets} W.~Nilsson, \emph{Continuation of Heun accessory parameters},
+companion research draft, January 2027, Sections 3--4 and 6--7.
+\bibitem{energy} W.~Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/tree/3beaf46450bf5c3a3727143742b35356a6bc581e/research-notes/realization-and-rigidity/periods}{\emph{Energy rigidity for two elliptic periods}},
+research draft, January 2027.
+\bibitem{tak} K.~Takemura,
+\emph{Integral transformation of Heun's equation and some applications},
+\arx{1008.4007v2}.
+\end{thebibliography}
+\end{document}

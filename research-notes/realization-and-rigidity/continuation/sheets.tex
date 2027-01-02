@@ -1,0 +1,966 @@
+% Standalone research draft. Build with pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=22pt,headsep=13pt]{geometry}
+\usepackage{xcolor,hyperref,bookmark,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{1E3447}
+\definecolor{link}{HTML}{125D76}
+\definecolor{rulecolor}{HTML}{A4B8C0}
+\hypersetup{
+  pdftitle={Continuation of Heun accessory parameters},
+  pdfauthor={Willy Nilsson, with substantial AI assistance},
+  pdfsubject={Floquet sheets, high critical values and resonant gap closure},
+  colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Continuation of Heun accessory parameters}}
+\fancyhead[R]{\small\color{ink}Willy Nilsson}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sfm}{\mathfrak S_{\rm fin}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\renewcommand{\Re}{\Real}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{link}\textsc{Research draft}\enspace$\cdot$\enspace January 2027}\par
+  \vspace{8pt}
+  {\fontsize{20}{24}\selectfont\bfseries\color{ink}Continuation of Heun accessory parameters}\par
+  \vspace{5pt}
+  {\large Floquet sheets, high critical values and resonant gap closure}\par
+  \vspace{10pt}
+  {\large Willy Nilsson}\par
+  \vspace{2pt}
+  {\small With substantial AI assistance. No claim of priority or independent verification.}
+\end{center}
+
+\begin{abstract}
+Fix a regular Heun equation apart from its accessory parameter, and prescribe
+the eigenvalues of one separating monodromy. Which inverse branches can one
+reach by continuing the logarithm of the eigenvalue? Outside an explicitly
+specified exceptional set, the answer is every branch, with every finite
+permutation realizable. On part of the exceptional set there are two independent
+families, distinguished by parity. We give a finite polynomial test.
+When both parities of high gaps close, we determine the group near the
+cusp and outside a discrete set of moduli. A Fricke conic
+determines the exponentially small high critical values, including the first
+term after a leading cancellation. Separately, a two-dimensional Schur
+complement proves fixed-resonance criteria for gap closure and scalar
+monodromy at small cross-ratio. Those criteria also apply to a family of
+confluent equations.
+\end{abstract}
+
+\section{The question and the result}
+
+Baerman, Bonori, Ravazzini and Teschner \cite[p.~10, after (2.9)]{bb}
+suggest that distinct accessory parameters with the same monodromy
+eigenvalues should be related by continuation in the exponent, at least
+for small cross-ratio. We address their regular Heun problem directly by
+continuing the inverse of an entire trace. The result concerns the exponent
+in the complex plane. Translating the exponent by a period is \emph{not}
+allowed as an identification of endpoints. This distinction matters even
+for a free equation, whose inverse sheets are separate parabolas. Compare
+irreducibility modulo translations in the Bloch variety problem
+\cite[Theorem~1.1 and the preceding discussion]{liu}.
+
+Use periods $1,\tau$ with $\Im\tau>0$, set $\Lambda=\Z+\Z\tau$, and write
+$\wp=\wp_\Lambda$. Label the four half-periods by
+\[
+ h_\infty=0,\qquad h_1=\tfrac12,\qquad
+ h_0=\tfrac{\tau}{2},\qquad h_t=\tfrac{1+\tau}{2}.
+\]
+For complex $\mu_j$ consider
+\begin{equation}
+ f''(\xi)=\left(E+\sum_{j=\infty,1,0,t}
+                   (\mu_j^2-\tfrac14)\wp(\xi-h_j)\right) f(\xi).
+ \label{eq:elliptic}
+\end{equation}
+For a primitive $T\in\Lambda$, take the transfer matrix on a generic straight
+segment of displacement $T$ and denote its trace by $X_T(E)$. These
+segments give a single trace. The two strips between the rows of half-periods
+are exchanged by $\xi\mapsto-\xi$, which also reverses the displacement.
+The matrix has determinant one, hence $X_{-T}=X_T$. In particular write
+$X=X_1$. We study
+\begin{equation}
+                 X(E)=2\cosh S.                                      \label{eq:disp}
+\end{equation}
+Section~\ref{sec:normal} gives the conversion to the sphere. In the
+convention of \cite{bb}, $S=2\pi\ii(\sigma-\tfrac12)$ and $E$ is affine
+in their accessory parameter with nonzero slope.
+
+Introduce four numbers $r_j$ by
+\begin{equation}
+ (\mu_1,\mu_\infty,\mu_t,\mu_0)
+       =(r_1+r_2,r_1-r_2,r_3+r_4,r_3-r_4).
+ \label{eq:masses}
+\end{equation}
+Count indices with multiplicity. Call the odd parity \emph{open} if fewer
+than two $r_j$ are integers, and the even parity open if fewer than two
+$r_j$ lie in $\tfrac12+\Z$. A parity failing its test is called closed.
+The meaning in terms of actual high gaps will follow in
+Proposition~\ref{prop:high}. Changing signs of the $\mu_j$ preserves
+these counts.
+
+Let $\mathcal B$ be the plane with $\pm2$ and all critical values of $X$
+removed. We use loops in
+$\Sigma=\{S:2\cosh S\in\mathcal B\}$ based at a sufficiently large
+positive $R$. At this base all energies are simple and indexed by $n\in\Z$
+via
+\[
+ E_n=K_n^2,\qquad K_n=R+2\pi\ii n+O(1/|R+2\pi\ii n|).
+\]
+Write $\sfm(I)$ for the permutations of $I$ moving finitely many elements.
+
+\begin{theorem}\label{thm:main}
+Suppose at least one parity is open. The monodromy group of
+\eqref{eq:disp} on the labelled inverse sheets is
+\[
+ \begin{cases}
+ \sfm(2\Z)\times\sfm(2\Z+1),& X+2\text{ is the square of an entire function},\\
+ \sfm(\Z), & \text{otherwise}.
+ \end{cases}
+\]
+In particular an open odd parity suffices for the second case. For a closed
+odd parity, Theorem~\ref{thm:finite} reduces the square test to two
+Frobenius polynomials of explicitly bounded degree.
+\end{theorem}
+
+When both parities close, Theorem~\ref{thm:both} gives the group for
+all sufficiently large $\Im\tau$ and off a discrete set of moduli,
+including a case of trivial monodromy.
+
+For instance, on taking $r_1=r_2=0$ and $r_3,r_4$ generic there
+are two families. Replacing $r_1$ by $1$ makes the group the full
+$\sfm(\Z)$ at every $\tau$. The choice $r_1=2$ retains the Fricke
+parameters of the first example, yet gives the full group near the cusp.
+More generally, at sufficiently small nonzero cross-ratio
+with the standard marking at zero and the $r_j$ fixed, the square
+condition holds precisely when at least two $r_j$ vanish. These facts
+are proved in Section~\ref{sec:finite}.
+
+The proof of Theorem~\ref{thm:main} occupies
+Sections~\ref{sec:normal}--\ref{sec:loops}. Theorem~\ref{thm:resonance}
+in Section~\ref{sec:resonance} addresses the distinct question of a fixed
+resonance at small cross-ratio, including confluences. It proves at
+the level of ordinary differential equations the two spectral criteria
+suggested in \cite[\S3.3]{jp}. It also gives the leading splitting when
+exactly one mass factor vanishes. We do not analyze continuation of an
+integral-equation contour or convergence of an instanton resummation.
+
+\section{Normalization and elementary trace estimates}\label{sec:normal}
+
+For $j=1,0,t$ write $e_j=\wp(h_j)$. Use
+\[
+  x=\frac{\wp(\xi)-e_0}{e_1-e_0},\qquad
+  t=\frac{e_t-e_0}{e_1-e_0},\qquad
+  (x')^2=4(e_1-e_0)x(x-1)(x-t).
+\]
+Here $t$ is the marked cross-ratio, with $t\to0$ as $\Im\tau\to\infty$.
+For $Y''=V(x)Y$ on the sphere take
+\begin{equation}
+ \begin{split}
+ V(x)&=\sum_{j=0,1,t}\frac{\theta_j^2-\tfrac14}{(x-j)^2}
+       +\frac{\theta_\infty^2-\theta_0^2-\theta_t^2-\theta_1^2+\tfrac12}
+                    {x(x-1)}
+       +\frac{(1-t)\mathcal E}{x(x-1)(x-t)},\\
+ \theta_j&=\mu_j/2 .
+ \end{split}                                                    \label{eq:bb}
+\end{equation}
+This is \cite[(1.1b)]{bb}. The substitution $f=Y(x(\xi))/\sqrt{x'(\xi)}$
+gives coefficient $(x')^2 V(x)-\{x,\xi\}/2$, where braces denote the
+Schwarzian. Its only poles are double, with coefficients
+$\mu_j^2-\tfrac14$ and zero residues by evenness around the half-periods.
+It therefore gives \eqref{eq:elliptic}, with
+$E=4(e_1-e_0)(1-t)\mathcal E+\text{constant}$.
+
+A line parallel to $T$ on the double cover projects to a simple curve
+separating the two pairs of branch points differing by $T/2$. In particular
+the $1$-curve gives the annular class around $0,t$ near the cusp, continued
+with its marking. One can see this near the cusp from
+$x(\xi)\to1/\sin^2(\pi\xi)$ on bounded sets, so a line of large fixed
+positive height winds once around the small pair. Locally at a branch
+point the descended solutions $f$ have exponents
+$\tfrac14\pm\mu_j/2$. Multiplication by $\sqrt{x'}$ changes the scalar
+monodromy factor by $\ii$ at each finite branch point and by
+$\exp(-3\pi\ii/2)=\ii$ at infinity. Thus the trace on the sphere for
+the separating curve is $-X_T$ and the four local traces are
+$a_j=-2\cos\pi\mu_j$. This also fixes the sign in \eqref{eq:disp}.
+
+Set
+\begin{align*}
+ P&=a_1a_\infty+a_ta_0,&
+ Q&=a_1a_t+a_\infty a_0,&
+ H&=a_1a_0+a_\infty a_t,&
+ D&=\sum_j a_j^2+\prod_j a_j.
+\end{align*}
+For the rest of this section and the next, use $x,y,z$ for the traces
+$X_1,X_{-\tau},X_{1-\tau}$. The usual four-holed sphere trace relation
+\cite[\S\S2.2--2.3 and 2.8--2.10]{mpt}, applied to this triangle of
+slopes and the preceding signs, gives
+\begin{equation}
+     x^2+y^2+z^2-xyz+Px+Qy+Hz+D-4=0.                          \label{eq:fricke}
+\end{equation}
+This polynomial identity also holds for resonant local exponents.
+
+Each $X_T$ is entire in $E$. For any fixed primitive $T$ and $|K|\to\infty$,
+\begin{equation}
+       X_T(K^2)=2\cosh(KT)+O(e^{|\Re(KT)|}/|K|),               \label{eq:volterra}
+\end{equation}
+uniformly in angle. Indeed, parametrize the segment by $s\in[0,1]$.
+In coordinates $(f,f'/K)$ the free propagator has norm
+$O(e^{s|\Re(KT)|})$, and the added coefficient matrix has norm
+$O(1/|K|)$. Iterating variation of constants gives the estimate, with
+entireness in the original coordinates. Fixed $K$-derivatives of the
+error satisfy the same bound by Cauchy's estimate. All these estimates
+are locally uniform in the equation parameters by moving the segment
+slightly if necessary.
+
+\section{High critical values from a conic}\label{sec:high}
+
+Let $q=\exp(\pi\ii\tau)$. For $\eps=\pm1$ set
+\begin{equation}
+ L_\eps=Q+\eps H,\qquad M_\eps=D+2\eps P-H^2/4.                 \label{eq:constants}
+\end{equation}
+If $L_\eps\ne0$, set $(\ell,c)=(1,L_\eps)$. If $L_\eps=0$ and
+$M_\eps\ne0$, set $(\ell,c)=(2,M_\eps)$. These are exactly the open
+cases for $(-1)^m=\eps$. In fact, writing $(a,b,c_0,d)=(a_1,a_\infty,a_t,a_0)$,
+\[
+ L_\eps=(a+\eps b)(c_0+\eps d),\qquad
+ M_\eps=(1-b^2/4)(c_0+\eps d)^2\quad\text{if } a+\eps b=0 .
+\]
+The two pairs can be interchanged. Now
+$a+b=-4\cos(\pi r_1)\cos(\pi r_2)$ and
+$a-b=4\sin(\pi r_1)\sin(\pi r_2)$. When $a+\eps b=0$,
+$b^2=4$ precisely when both indices of that pair contribute to the
+parity count.
+
+\begin{proposition}\label{prop:high}
+All but finitely many critical points of $X$ are simple, with one
+$E_m=K_m^2$ for each sufficiently large positive integer $m$ and
+$K_m=\pi\ii m+O(1/m)$. For $\eps=(-1)^m$ their values are
+\begin{equation}
+ X(E_m)=
+ \begin{cases}
+  2\eps+\eps c q^{m\ell}(1+O(1/m)),& \text{open parity},\\
+  2\eps,& \text{closed parity}.
+ \end{cases}                                                     \label{eq:crit}
+\end{equation}
+In the open case the two nearby roots of $X(K^2)=2\eps$ are simple and
+their difference in $K$ is
+$2\sqrt{-c}\exp(\pi\ii\tau m\ell/2)(1+O(1/m))$ up to sign. In the
+closed case the roots coincide. Each sufficiently high open critical
+value is isolated and attained at just one critical energy.
+\end{proposition}
+
+\begin{proof}
+Put $\Delta(K)=X(K^2)$. By \eqref{eq:volterra},
+$\Delta'=2\sinh K+O(e^{|\Re K|}/|K|)$. Off fixed small disks about
+$\pi\ii\Z$ the main term dominates at large $|K|$. Within each high
+disk Rouch\'e's theorem gives one simple zero, at distance $O(1/m)$
+from its center. The opposite disk represents the same energy. The
+same comparison counts two zeros of $\Delta-2\eps$ in the relevant
+disk.
+
+On $|K-\pi\ii m|\le 2$ with $m\to+\infty$ we have, uniformly,
+\[
+ y=e^{-K\tau}(1+O(1/m)),\qquad z=e^{K(1-\tau)}(1+O(1/m)),\qquad x=O(1).
+\]
+Use the large root $b_*$ of $b_*+b_*^{-1}=y$ and write $J=y^2-4$.
+Completing the square in \eqref{eq:fricke} gives
+\begin{align}
+  x_0&=(2P+yH)/J,\qquad z_0=(yP+2H)/J,\qquad
+  U=\frac{z-z_0-b_*^{-1}(x-x_0)}{b_*-b_*^{-1}}, \nonumber\\
+  x&=x_0+U+\frac{F}{U},\qquad
+  F=1+\frac{Qy+D}{J}+\frac{P^2+H^2+yPH}{J^2}.                 \label{eq:conic}
+\end{align}
+Here $U=e^K(1+O(1/m))$ and $F=1+O(1/y)$. With the square root
+near one choose $p=\log(U/\sqrt F)=K+O(1/m)$. Thus
+$p'=1+O(1/m)$ on the unit disk about $\pi\ii m$.
+The following cancellation is exact.
+\begin{equation}
+ F-(1-\eps x_0/2)^2=\frac{L_\eps y+M_\eps}{J}.                 \label{eq:cancel}
+\end{equation}
+Consequently $g=x_0+2\eps(\sqrt F-1)$ vanishes identically in a closed
+parity. In the open case $g=\eps c y^{-\ell}(1+O(1/y))$ and
+$g'=O(|q|^{m\ell})$ by Cauchy's estimate.
+
+Write $w=p-\pi\ii m$. Then
+\[
+          \Delta=2\eps+g+2\eps\sqrt F(\cosh w-1).
+\]
+At $K_m$, $w=O(1/m)$. Differentiation first gives
+$w(K_m)=O(|q|^{m\ell})$ in the open case and $w(K_m)=0$ in the
+closed case, since the coefficient of the linear term in $w$ tends to
+$2\eps$. Substitution gives \eqref{eq:crit}. Also
+$\Delta''(K_m)=2\eps+O(1/m)$ and the third derivative is bounded
+nearby. Taylor expansion on the scale
+$\exp(\pi\ii\tau m\ell/2)$ and Rouch\'e's theorem at each of the two
+simple limiting zeros give the splitting. Finally, within each open
+parity the moduli of the displacements from $2\eps$ have successive
+ratio tending to $|q|^{2\ell}<1$. Opposite parities approach different
+limits, and the finitely many remaining critical values cannot coincide
+with the high open ones beyond some index.
+\end{proof}
+
+\section{Which permutations arise?}\label{sec:loops}
+
+The next argument uses only \eqref{eq:volterra} for $T=1$ and the
+high critical point and value information of
+Proposition~\ref{prop:high}. In particular the topological steps apply
+without any assumption of real potential or ordered real gaps.
+
+\subsection*{Regular continuation and labels}
+
+The removed set in the value plane is closed and countable, with finite
+accumulation possible only at $\pm2$. There are no finite asymptotic
+values of $X$. Indeed, a continuous curve $E\to\infty$ with $X(E)$
+convergent would admit on a tail a continuous lift $K^2=E$. Equation
+\eqref{eq:volterra} first bounds $|\Re K|$, then gives convergence of
+$2\cosh K$. In this strip the preimage of a sufficiently small disk
+about the limit is contained in disjoint bounded neighborhoods of the
+preimages of its center, by periodicity and compactness modulo the
+period. A connected escaping tail is impossible.
+
+Thus each local inverse continues along every path in $\mathcal B$.
+For clarity, at a possible first failure, any bounded subsequence of
+lifted points has a convergent subsequence and gives a local inverse
+at the limiting regular value. Once the lift enters its neighborhood
+late enough, uniqueness extends it. In the absence of such a subsequence
+we would have a finite asymptotic value. The same argument for a path
+ending at an isolated critical value uses a finite local power map in
+place of the regular inverse. In particular a small loop about an
+isolated value with just one simple critical point acts by a single
+transposition. To see the fixed sheets, approach the center radially
+on each sheet, shrink the loop along the radius, and use homotopy
+invariance. Each sheet approaching a regular preimage is fixed, and
+exactly two approach the simple critical point, by reverse continuation.
+These statements pull back to $\Sigma$. Its complement is again closed
+and countable. Paths between any two allowed points can avoid it, also
+within any specified connected open neighborhood of a path. This
+follows by joining points locally with two segments through a point
+off countably many lines. A continuation through regular germs over
+excluded values can likewise be perturbed away from them in a finite
+chain of inverse charts.
+
+For $\Re K$ large let $p(K)$ be the logarithm of the large multiplier,
+so that $\Delta(K)=2\cosh p(K)$. Solving the quadratic and taking the
+small logarithm of the ratio to $e^K$ gives
+$p(K)=K+O(1/|K|)$ uniformly. For $\Re S\ge R$ large every root of
+\eqref{eq:disp} has $|\Re K|\ge R/2$ by \eqref{eq:volterra}. Choose
+the sign with $\Re K>0$. Then $p(K)=S+2\pi\ii n$ for a unique $n$.
+Rouch\'e's theorem on circles of radius $1/4$ about $S+2\pi\ii n$
+gives one simple root for each $n$, hence the consistent labelling
+\[
+           K_n(S)=S+2\pi\ii n+O(1/|S+2\pi\ii n|).
+\]
+On a compact loop in $\Sigma$, $S$ stays a positive distance from
+$\pi\ii\Z$. For large $|n|$, comparison with
+$2\cosh K-2\cosh S$ on small circles about $S+2\pi\ii n$ gives a
+unique simple root there throughout the loop. Hence the loop fixes
+all sufficiently large labels in absolute value.
+
+\subsection*{Single transpositions at prescribed distances}
+
+Let $n_+>n_-$, put $m=n_+-n_-$ and $j=-(n_++n_-)$. Assume $m$ is
+sufficiently large and its parity is open. We will realize the
+transposition $(n_+,n_-)$ alone. First move vertically from $R$ to
+$R+\pi\ii j$ with the consistent labels above. Write $S=\pi\ii j+w$,
+so the target value is $2\eps\cosh w$, $\eps=(-1)^m$. At $w=R$
+the roots $K_{n_+}$ and $-K_{n_-}$ are near
+$\pi\ii m+R$ and $\pi\ii m-R$, respectively.
+
+Take $0<\delta\ll1$ fixed and decrease $w$ from $R$ to $\delta$.
+In a thin tube about this compact interval, the two roots remain near
+$\pi\ii m\pm w$ by \eqref{eq:volterra} and Rouch\'e's theorem, with
+errors tending to zero. Detours within the tube avoid all forbidden
+values. Next, throughout $|w|<2\delta$, the disk
+$|K-\pi\ii m|<1/2$ contains exactly two roots counted with
+multiplicity. Indeed compare on its boundary to
+$2\eps(\cosh(K-\pi\ii m)-\cosh w)$ with $\delta$ chosen small.
+The map $K\mapsto E$ is injective there. The critical value $X(E_m)$
+has two simple preimages under $w\mapsto2\eps\cosh w$ near zero.
+Approach one of them inside this disk in $w$, encircle it once on a
+small loop and retrace the approach. Proposition~\ref{prop:high} and
+the isolated-value argument above show that precisely the two specified
+sheets are exchanged. The threshold on $m$ is independent of $j$, as
+the target after the vertical move depends only on $w$ and the parity.
+
+\subsection*{Parity and the last obstruction}
+
+Transpositions along the edges of a connected graph generate the full
+finitary symmetric group of its vertices. All sufficiently large odd
+distances generate $\Z$, and all sufficiently large even distances
+generate $2\Z$. Thus we are done if the odd parity is open, since then
+$X+2$ has simple zeros. Otherwise the even parity is open and the group
+already contains the two independent parity factors.
+
+If $X+2=h^2$ with $h$ entire, then
+$h(E)/(2\cosh(S/2))$ is an invariant sign on each continued sheet in
+$\Sigma$. For $\Re K$ large we have
+$h(K^2)=\pm2\cosh(p(K)/2)$ with a common choice of sign. The invariant
+therefore distinguishes even from odd labels.
+
+Conversely, if $X+2$ is not a square it has a zero of odd order, by
+the elementary square-root criterion on the plane. There is also a
+simple zero of $X-2$ by openness of the even parity. In the $E$-plane
+take two loops based at $E_0(R)$, each going to, encircling and returning
+from one of the indicated points, with $X(E)\in\mathcal B$ throughout.
+A small circle with radius avoiding the countable forbidden set works
+even if other forbidden points accumulate at its center. For the lift
+through $2\cosh S$ the first loop induces a reflection
+$S\mapsto-S+2\pi\ii j_1$ with $j_1$ odd, the second one such a reflection
+with $j_2$ even. Indeed the target loops wind an odd number of times
+about $-2$ and $2$, respectively, on their small circular portions.
+Conjugation by a deck transformation of $2\cosh$ preserves the parity
+of the reflection index. Their concatenation therefore lifts from $R$
+to $R+2\pi\ii j$ for odd $j$, returning the energy to $E_0(R)$. Closing
+vertically in the right half-plane sends this energy to a sheet of
+odd label. Conjugate a transposition within one parity by this mixing
+permutation, taking the second index far enough to be fixed. This
+gives a transposition between parities and proves
+Theorem~\ref{thm:main}. \qed
+
+\section{Fixed resonances at small cross-ratio}\label{sec:resonance}
+
+Here $N\ge1$ is fixed, $t$ is small and $\eta^2=t$. This part is independent
+of the conic argument. It concerns spectral degeneracy of analytic
+differential equations. For complex parameters we call the separation of
+the two accessory parameters at the resonant multiplier a gap, with no
+meaning assigned to its sign. A closed gap may still have just one
+independent Floquet solution.
+
+Put $m_i=r_i-\tfrac12$ and $D_x=x\partial_x$. Start with
+\begin{equation}
+ \begin{split}
+ \mathcal L={}&x(D_x-m_1)(D_x-m_2)+\frac{t}{x}(D_x+m_3)(D_x+m_4)
+      -(1+t)D_x^2\\
+    &+t(m_1+m_2-m_3-m_4)D_x-t(m_1m_2+m_3m_4)+(t-1)u .
+ \end{split}                                                       \label{eq:jacobi}
+\end{equation}
+This is \cite[(2.19)]{jp} with $\hbar=1$ and their $q$ denoted by $t$,
+after multiplication by $x(x-t)(x-1)$. The local exponents of
+$\mathcal L\psi=0$ at $0,t,1,\infty$ are, respectively,
+\[
+ (-m_3,-m_4),\quad (0,1+m_3+m_4),\quad
+ (0,1+m_1+m_2),\quad (-m_1,-m_2).
+\]
+Removing the first derivative therefore gives \eqref{eq:bb} with
+\eqref{eq:masses} and $\mathcal E=u+\text{constant}$. Indeed the
+first-derivative coefficient in monic form is independent of $u$.
+Its residues at $0,t$ sum to one. The gauge removing it multiplies
+annular monodromy by $-1$. Consequently the trace for $\psi$ on
+$|t|<|x|<1$ is exactly $X(E)$, and
+\begin{equation}
+               E=4(e_1-e_0)(1-t)u+C(\tau).                        \label{eq:energy}
+\end{equation}
+
+We also include all the decouplings of \cite[\S2.3]{jp}. Retain any
+subsets $I_+\subseteq\{1,2\}$ and $I_-\subseteq\{3,4\}$ of masses.
+For the omitted indices use temporary masses tending to infinity with
+products $P_+$ and $P_-$ in the respective groups. In
+\eqref{eq:jacobi} substitute
+\[
+           x=\eta z/P_+,\qquad t_{\rm old}=t/(P_+P_-).
+\]
+Take coefficientwise limits and write $D_z=z\partial_z$. In every
+case, including no omissions, the result has form
+\begin{equation}
+ \eta z A(D_z)+\eta z^{-1}B(D_z)+d(D_z,t,u),\qquad
+ \begin{cases}
+  A(v)=(-1)^{2-|I_+|}\displaystyle\prod_{i\in I_+}(v-m_i),\\
+  B(v)=\displaystyle\prod_{i\in I_-}(v+m_i).
+ \end{cases}                                                       \label{eq:decouple}
+\end{equation}
+Here $d$ is the limit of the diagonal terms, polynomial of degree at
+most two in $v$, holomorphic in $t,u$, with $d(v,0,u)=-v^2-u$.
+The coefficient of $D_z^2$ is nonvanishing near $|z|=1$ for small
+$|\eta|$. The monodromy around that circle has determinant one by
+the residue calculation and continuity. This also follows by taking
+the indicated limits on the circle. Its trace at $t=0$ is
+$2\cosh(2\pi\sqrt u)$.
+
+For each retained mass define
+\[
+   p_N(m)=\prod_{k=1-N/2}^{N/2}(m+k),\qquad
+   P_N(\delta)=\prod_{i\in I_+}p_N(m_i-\delta)
+                  \prod_{i\in I_-}p_N(m_i+\delta)
+\]
+with step one. Let $s$ count the retained indices at which $p_N$
+vanishes, so $s=\operatorname{ord}_{\delta=0}P_N(\delta)$.
+Set $C_N=((N-1)!)^2$.
+
+\begin{theorem}\label{thm:resonance}
+For fixed masses and $N\ge1$, for all sufficiently small $0<|t|$ there
+are exactly two roots in $u$, counted with multiplicity, near $-N^2/4$
+at which the Floquet multiplier is $(-1)^N$.
+\begin{itemize}
+ \item If $s=0$, the difference of the two roots, up to sign, is
+ $2\eta^N\sqrt{P_N(0)}/C_N\,(1+O(\eta))$.
+ \item If $s=1$, the difference, up to sign, is
+ $t^N P_N'(0)/(N C_N^2)\,(1+O(t))$.
+ \item If $s\ge2$, the two roots coincide.
+\end{itemize}
+The monodromy is scalar at a resonant root if and only if at least
+one vanishing index lies in each of $I_+$ and $I_-$.
+\end{theorem}
+
+Thus \cite[(3.78), (3.83)]{jp} describe the closure and scalar loci
+for this small-$t$, fixed-parameter spectral question. The quantifiers
+do not assert the absence of other collisions if masses are allowed
+to vary with $t$. No statement on separate partition functions is
+required.
+
+\begin{proof}
+Put $\nu=N/2$. Allow the multiplier to vary as
+$(-1)^N e^{2\pi\ii\delta}$, expanding solutions on the circle in
+$z^{j+\delta}$ for $j\in\nu+\Z$. The corresponding operator maps
+the Sobolev space of order two to $L^2$, represented by the respective
+weighted and unweighted square-summable sequences. Its column at $j$
+has diagonal $d(j+\delta,t,u)$, upper step to $j+1$ equal to
+$\eta A(j+\delta)$, and lower step to $j-1$ equal to $\eta B(j+\delta)$.
+A kernel vector is equivalent to an ordinary Floquet solution. Indeed,
+the coefficient of the highest derivative never vanishes on the
+circle, so the equation gives smoothness and then analytic continuation
+by the local ordinary differential equation.
+
+Remove the two indices $-\nu,\nu$. At $(\eta,\delta,u)=(0,0,-\nu^2)$
+the remaining operator is invertible, with bounded inverse into the
+order-two space since its diagonal is $\nu^2-j^2$. The perturbation is
+small in the stated operator norm, so its inverse is holomorphic near
+this point by a Neumann series. Elimination gives a $2$ by $2$ Schur
+complement with diagonal entries $b_-,b_+$ and determinant
+\begin{equation}
+   \mathcal D=b_-b_+-t^N P_N(\delta)/C^2,                           \label{eq:schur}
+\end{equation}
+where $C$ is the determinant of the finite intervening block
+$-\nu<j<\nu$, equal to one for $N=1$. At the basepoint,
+$C=\prod_{k=1}^{N-1}k(N-k)=C_N$. Indeed the exterior half-lines affect
+only the diagonal. The off-diagonal entries are
+$(-1)^{N-1}\eta^N/C$ times the products of the upward steps without
+$\eta$ from $-\nu$ to $\nu$ and the downward steps from $\nu$ to $-\nu$,
+respectively. This follows by the corner cofactors of the intervening
+tridiagonal matrix, or the direct steps for $N=1$. The upper sign in
+$A$ accounts for missing masses, giving exactly the two groups of
+factors in $P_N$. Both diagonals and $C$ are even in $\eta$ by alternating
+signs on the lattice. In particular
+\[
+ b_\pm=-(\pm\nu+\delta)^2-u+O(t),\qquad
+ (\partial_\delta b_-,\partial_\delta b_+)|_{\delta=0}
+                        =(N,-N)+O(t).
+\]
+
+The crucial identity is
+\begin{equation}
+       \partial_\delta\mathcal D(u,t,0)=h(u,t)\mathcal D(u,t,0)
+             \quad\text{for some holomorphic }h .                  \label{eq:even}
+\end{equation}
+At $t=0,u=-\nu^2$, the zero in $\delta$ has order two. By Weierstrass
+preparation, $\mathcal D$ is a unit times a monic quadratic in $\delta$.
+The set of its two small roots is symmetric under $\delta\mapsto-\delta$
+because a monodromy of determinant one has reciprocal multipliers.
+Thus the linear coefficient vanishes, also for a repeated root. This
+proves \eqref{eq:even}. The trace at $t=0$ has a quadratic contact with
+$2(-1)^N$ as a function of $u$ at $-\nu^2$. Consequently both the
+trace equation and \eqref{eq:schur} at $\delta=0$ have two nearby
+roots counted with multiplicity, the same since the zero sets agree.
+
+Let $u_-(t)$ and $u_+(t)$ be the simple zeros of the two respective
+diagonals at $\delta=0$. When $s\ge1$ these are the two resonant roots.
+At $u=u_-$, \eqref{eq:even} gives
+\[
+        (\partial_\delta b_-)\,b_+=t^N P_N'(0)/C^2
+             \qquad(\delta=0,\ s\ge1).
+\]
+Thus $u_+=u_-$ if $s\ge2$. Otherwise, since
+$\partial_u b_+=-1+O(t)$, this gives the stated splitting for $s=1$.
+For $s=0$, the same calculation using \eqref{eq:even} gives
+$b_+(u_-,t,0)=O(t^N)$. Substitute $u=u_-+\eta^N v$ in
+\eqref{eq:schur} at $\delta=0$ and divide by $t^N$. The result is
+$v^2-P_N(0)/C_N^2+O(\eta)$ for bounded $v$, giving the first formula.
+Finally the two-dimensional kernel required for scalar monodromy
+is equivalent to a zero Schur matrix. Its two off-diagonals vanish
+exactly under the stated two-group condition, and in that case the
+diagonal zeros coincide.
+\end{proof}
+
+\section{A finite test for the square}\label{sec:finite}
+
+We give the test for both signs. The monodromy theorem only needs
+$\eps=-1$. A closed parity means that at least two of the $r_j$
+belong to
+\[
+             \mathcal I_{-1}=\Z,\qquad
+             \mathcal I_{+1}=\tfrac12+\Z .
+\]
+Choose two such indices with smallest absolute values $a\le b$,
+counting ties. Permute the $r_j$ so they occupy positions 1 and 2,
+and use \eqref{eq:masses} for the transformed potential. This operation
+preserves the full trace $X(E)$, as explained below. The new
+$\mu_1,\mu_\infty$ have integer absolute values $d_1,d_\infty$,
+in some order $a+b,b-a$.
+
+At $h_j$ for $j=1,\infty$ write the transformed potential without $E$ as
+\[
+       (d_j^2-\tfrac14)v^{-2}+\sum_{i\ge0}U_{2i}v^{2i},
+                   \qquad v=\xi-h_j.
+\]
+Write $d=d_j$. If $d=0$ put $\mathcal A_j=1$. Otherwise start with
+$f_0=1$, and form
+\begin{equation}
+ R_n=E f_{n-1}+\sum_{i=0}^{n-1}U_{2i} f_{n-1-i},\qquad
+ f_n=\frac{R_n}{4n(n-d)}\quad (1\le n<d).                       \label{eq:frob}
+\end{equation}
+Take $\mathcal A_j(E)$ to be $R_d$ normalized to be monic. This
+polynomial has degree $d$, as follows immediately by induction.
+
+\begin{theorem}\label{thm:finite}
+For a closed parity and every $\tau$ in the upper half-plane there is
+an entire function $G$ of $E$ with
+\begin{equation}
+             X(E)-2\eps=\mathcal A_1(E)\mathcal A_\infty(E)G(E)^2.
+                                                                    \label{eq:finite}
+\end{equation}
+Thus $X-2\eps$ is a square exactly when the displayed polynomial product
+is a square. For fixed $r_j$ and sufficiently large $\Im\tau$,
+the product is square-free, of degree $2b$.
+\end{theorem}
+
+\begin{proof}
+\emph{The permutation.}
+Takemura's trace symmetry \cite[Theorem~6.3]{tak} in our notation allows
+\[
+      \mu\longmapsto
+      \wt\mu-\tfrac12\Big(\sum_j\wt\mu_j\Big)(1,1,1,1),
+          \qquad \wt\mu_j=\pm\mu_j.
+\]
+Indeed in that theorem $l'_j=\mu_j-\tfrac12$,
+$\alpha'_j=\tfrac12+\wt\mu_j$ and the new $l_j$ equals
+$\alpha'_j-\sum_i\alpha'_i/2$ at the same energy (his spectral
+variable is $-E$). Equivalently we may reflect in any vector with four
+entries $\pm1$, since sign changes leave the potential unchanged.
+In \eqref{eq:masses} swapping $r_1,r_3$ is the reflection in
+$(1,1,-1,-1)$ in the displayed order of the $\mu$'s. Swaps within
+either pair just change signs, so arbitrary permutations are available.
+
+\emph{Divisibility.}
+For each of the two integer indices the local sphere monodromy $M_j$
+has the form
+\[
+   M_j=\sigma_j I+\mathcal A_j N_j,\qquad
+   \sigma_j=-(-1)^{d_j},\qquad \tr N_j=0
+\]
+with holomorphic matrices in $E$ and locally in $\tau$, in a common
+frame. Indeed, when $d>0$, substitution of
+$v^{1/2-d}\sum f_n v^{2n}$ gives exactly \eqref{eq:frob}. At the
+exceptional step $n=d$ the missing term is supplied by the larger
+solution times $\log v$ with coefficient $R_d/(2d)$, since the
+indicial derivative at the larger exponent is $2d$. One may put the
+free regular coefficient at this step equal to zero. The resulting
+Frobenius basis depends holomorphically on the parameters and has
+nonzero constant Wronskian. Descending to the sphere changes the
+half-turn multiplier and the logarithmic increment by fixed factors.
+This proves the divisibility, including multiplicities. For $d=0$ the
+claim just subtracts the scalar part.
+
+Use paths for which the enclosing loop is the product of these two
+local loops. Since $-\sigma_1\sigma_\infty=\eps$ we obtain
+\[
+       X-2\eps=-\mathcal A_1\mathcal A_\infty\tr(N_1 N_\infty).
+\]
+In particular the quotient by the polynomials in \eqref{eq:finite} is
+entire, with holomorphic parameter dependence. We must prove that every
+zero of the quotient has even order.
+
+\emph{Near the cusp.}
+We record the uniformity needed to pass from fixed $N$ to all energies.
+As $\Im\tau\to\infty$ the potential along $\xi=s+\tau/4$,
+$0\le s\le1$, converges uniformly to
+\[
+               V_*=-\frac{\pi^2}{3}\sum_j(\mu_j^2-\tfrac14)
+\]
+for the transformed $\mu_j$. Also $e_1-e_0\to\pi^2$.
+These limits follow at once by summing the defining lattice series
+by horizontal rows, using
+$\sum_{n\in\Z}(z+n)^{-2}=\pi^2/\sin^2(\pi z)$ and exponential decay
+in the imaginary direction. The coefficients in \eqref{eq:frob}
+remain bounded and have limits. The constant $C(\tau)$ in
+\eqref{eq:energy} likewise has a limit by evaluating the transformed
+normal equation at $\xi=1/4$, where $x\to2$ and $x'$ has a nonzero
+limit. Comparing the two limiting traces as functions of $u$ gives
+$C\to -V_*$, since
+\[
+   2\cosh\sqrt{4\pi^2u+C_{\rm lim}+V_*}=2\cosh(2\pi\sqrt u)
+\]
+identically. The equality forces zero shift, for example by taking
+large positive $u$.
+
+Thus in the coordinate $K_*^2=E+V_*$ the limiting trace is
+$2\cosh K_*$. For all sufficiently high $N$ the two zeros counted
+with multiplicity of $X-2(-1)^N$ in
+$|K_*-\pi\ii N|<1/4$ persist uniformly near the cusp by
+\eqref{eq:volterra} applied with the shifted potential. There are no
+other high zeros apart from their negatives, by the same comparison
+off the disks. For each of the finitely many remaining positive $N$,
+the count follows by compact convergence. At $N=0$ there is one
+simple root in energy for $\eps=+1$. There are no extra roots on the
+remaining compact set. For fixed $N$, the limiting $u$ is $-N^2/4$,
+as required by Theorem~\ref{thm:resonance}.
+
+For every positive $N$ with $(-1)^N=\eps$, the number of vanishing
+indices in that theorem equals the number of $r_i\in\mathcal I_\eps$
+with $|r_i|\le(N-1)/2$. Hence for $N<2b+1$ the two roots are simple
+for small nonzero $t$. For $N\ge2b+1$ they coincide, at first for
+each fixed $N$ sufficiently near the cusp. The latter assertion holds
+simultaneously for all the high disks throughout a common cusp
+neighborhood. Indeed the squared difference of the two roots in a
+fixed disk is holomorphic there, by contour integration of the first
+two power sums. It vanishes identically by its vanishing on a smaller
+open neighborhood for that $N$. Shrink the common neighborhood to
+handle the finitely many low disks as well.
+
+It remains to locate the polynomial roots. At $t=0$ the limiting
+sphere equation has just three singularities, with exponent differences
+$\nu$ at $0$, $d$ at the chosen point and $d'$ at the other point
+of $\{1,\infty\}$, where $\nu^2=-4u$. This follows also from
+\eqref{eq:jacobi} at $t=0$ by the indicial equation at zero.
+Move the chosen point to $1$, interchanging $1,\infty$ by
+$x\mapsto x/(x-1)$ if necessary. After removing the chosen
+powers $x^{(1-\nu)/2}(1-x)^{(1-d)/2}$ in normal form, the
+hypergeometric equation in $1-x$ has parameters
+\[
+       A=(1-d-\nu+d')/2,\quad B=(1-d-\nu-d')/2,\quad C=1-d .
+\]
+For $d>0$ its Frobenius obstruction is proportional to
+$(A)_d(B)_d$, with $(A)_d=A(A+1)\cdots(A+d-1)$. This is the usual
+one-step hypergeometric recurrence up to the vanishing denominator.
+The obstruction is proportional to the limiting polynomial
+$\mathcal A_j$ in the affine energy coordinate. Indeed a regular
+change of parameter and a nonvanishing gauge preserve the logarithmic
+coefficient up to the ratio of leading factors of the two solutions.
+Here the local square coordinate on the torus gives the additional
+fixed factor two in the logarithm. For this argument only
+the zero set of the obstruction is needed. The possible
+zeros therefore have
+\[
+          \nu^2=(1-d+d'+2k)^2,\qquad 0\le k<d .
+\]
+All lie at the low resonance indices $N<2b+1$ of the indicated
+parity, including possibly $N=0$. Hence for small $t$ all polynomial
+roots lie in low disks. The number of simple trace zeros there in the
+energy plane is $2b$, counting the central root once if present.
+The polynomial product has exactly this degree and divides the trace
+difference. It therefore takes all these simple zeros and no others.
+The quotient has only even zeros near the cusp.
+
+\emph{Continuation in $\tau$.}
+Join a cusp point just treated to any prescribed $\tau$ by a compact
+path in the upper half-plane. On a connected neighborhood of this path
+with compact closure, \eqref{eq:volterra} holds uniformly and all
+polynomial roots are bounded. For every sufficiently large integer $n$
+the circles
+$|E|=\pi^2(n+\tfrac12)^2$ are free of zeros of the quotient, uniformly
+on this neighborhood, by comparison with $2\cosh K-2\eps$.
+Inside any such circle form the monic polynomial of all quotient zeros
+counted with multiplicity. Its degree is constant and its coefficients
+are holomorphic by the argument principle and Newton identities. Being
+a square is a closed polynomial condition on monic polynomials of
+fixed even degree. Indeed equating coefficients from the leading
+term downwards first determines the putative monic square root
+polynomially and then tests the remaining coefficients. The condition
+holds near the cusp point and hence on the connected neighborhood.
+Letting $n$ increase proves the required evenness, and the entire
+square root exists.
+\end{proof}
+
+For the odd parity, $2b=0$ exactly when two $r_j$ vanish. This proves
+the small-cross-ratio assertion in Section~1, including the case of
+open odd parity by Proposition~\ref{prop:high}. For the example
+$r_1=1,r_2=0$, $r_3,r_4$ generic nonzero, both degrees are one.
+The constant coefficients of the polynomials differ up to sign by
+$(\mu_t^2-\mu_0^2)(e_t-e_0)\ne0$, by \eqref{eq:frob}. Thus they
+never have a common root. Changing $r_1$ from $0$ to $2$ leaves
+each $a_j$ unchanged but gives $2b=4$, proving the last comparison.
+
+\section{When both parities close}\label{sec:both}
+
+There are now two integer $r_j$ and two in $\tfrac12+\Z$. Write $b_-$
+and $b_+$ for the larger absolute values in those two pairs, respectively.
+All but finitely many of the critical values equal $2$ or $-2$. We use
+the remaining values.
+
+\begin{theorem}\label{thm:both}
+Suppose both parities are closed.
+\begin{enumerate}
+\item If $b_-=0$ and $b_+=1/2$, the group is trivial for every $\tau$.
+\item In every other case, for all $\tau$ outside a discrete subset
+of the upper half-plane, the group is $\sfm(\Z)$ if $b_->0$ and
+$\sfm(2\Z)\times\sfm(2\Z+1)$ if $b_-=0$.
+The stated groups hold in a full neighborhood $\Im\tau>T$ of the cusp
+for some $T$ depending on the parameters.
+\end{enumerate}
+The possible exceptional set in part 2 can be taken to be the collision
+locus of a finite collection of moving critical values with one another
+or with $\pm2$, as made precise below.
+\end{theorem}
+
+\begin{proof}
+In part 1 permute so that each pair in \eqref{eq:masses} has a zero
+and an entry of absolute value $1/2$. All potential coefficients then
+vanish. Takemura's symmetry gives $X(E)=2\cosh\sqrt E$ for the original
+equation, with the single-valued inverse sheets $(S+2\pi\ii n)^2$.
+
+For part 2 first take $\Im\tau$ sufficiently large. In the coordinate
+$K_*^2=E+V_*$ of the preceding proof, the convergence to the free trace
+on compact sets includes convergence of derivatives. The derivative
+estimate from \eqref{eq:volterra} is uniform near the cusp. Hence every
+critical point is simple, one near each $K_*=\pi\ii N$, $N\ge1$,
+where opposite values of $K_*$ represent the same energy. There is no
+critical energy at the central disk since the limiting derivative in
+energy is nonzero there. By the uniform disk argument in
+Section~\ref{sec:finite}, in each parity $\eps$ the critical values are
+$2\eps$ for $N\ge2b_\eps+1$. The remaining positive indices of that
+parity give two distinct simple roots of $X-2\eps$ each.
+
+For one of these remaining indices write $s_N=0$ or $1$ for its
+count in Theorem~\ref{thm:resonance}. The displacement of the
+critical value from $2\eps$ has magnitude asymptotic to a positive
+constant times $|t|^{N(1+s_N)}$. Indeed factor $X-2\eps$ locally as
+$(E-E_+)(E-E_-)G(E)$, where $G$ tends to a holomorphic unit by
+compact convergence on the boundary of the disk. Its derivative
+is uniformly bounded on a smaller disk. The critical energy therefore
+differs from the midpoint of the two roots by $O(|E_+-E_-|^2)$.
+Now use \eqref{eq:energy} and Theorem~\ref{thm:resonance}.
+Within each parity these exponents of $|t|$ strictly increase, since
+$s_N$ is nondecreasing. All moving values are thus distinct and
+different from $\pm2$ near the cusp.
+
+If $b_->0$, index $m=1$ is among these remaining indices. If $b_-=0$
+in part 2, then $b_+>1/2$ and $m=2$ is among them. For either chosen
+$m$ the transposition construction of Section~\ref{sec:loops} works
+at that \emph{fixed} distance by taking $\Im\tau$ large. More
+explicitly, use $K_*$ instead of $K$ and fix $R$ sufficiently large
+uniformly near the cusp. In the right half-plane the two coordinates
+give the same labels since $K_*=K+O(1/|K|)$ there. On a tube about
+$\delta\le w\le R$ use convergence to the free trace on the compact
+sets near $\pi\ii m\pm w$. On $|w|<2\delta$ count the two roots in
+$|K_*-\pi\ii m|<1/2$ by the same convergence. This disk maps injectively
+to energy also for $m=1$. The estimates are uniform in the vertical
+translation index $j$, which affects the target only by parity. The
+isolated critical value therefore gives every transposition at distance
+$m$. For $m=1$ this suffices. For $m=2$ it generates exactly the
+two parity factors, with mixing impossible by
+Theorem~\ref{thm:finite} since $b_-=0$.
+
+To propagate the generators, work first over a connected relatively
+compact open subset of the upper half-plane. The estimates in
+Proposition~\ref{prop:high} are uniform here since $\Im\tau$ is bounded
+below and the three segments can be chosen locally uniformly. Thus
+outside a sufficiently large energy circle all critical values equal
+$\pm2$. The circle can be chosen free of critical points throughout
+the subset by taking $|E|=\pi^2(n+\tfrac12)^2$ for large $n$. Form the
+monic polynomial of critical values inside this circle, counted with
+the multiplicities of zeros of $X'$. Its coefficients are holomorphic
+by integrating $X^k X''/X'$ on the circle to obtain the power sums.
+Remove the maximal powers of $(z-2)$ and $(z+2)$ dividing this
+polynomial in the value variable $z$ \emph{identically} on the subset.
+The resulting polynomials agree on overlaps. Indeed larger circles
+add only fixed factors at $\pm2$, and identically vanishing coefficients
+on an open part extend by the identity theorem. We obtain a global
+monic polynomial $D_\tau(z)$ of fixed degree. Near the cusp its roots
+are exactly the moving values just described. It follows that
+\[
+           D_\tau(2)D_\tau(-2)\operatorname{disc}_z D_\tau
+\]
+is holomorphic and nonzero there, with discriminant one in degree one.
+
+Join a cusp point to a given point off the zero set by a compact path
+avoiding it. Along that path the roots of $D_\tau$ move without collision
+and avoid $\pm2$. Choose the same sufficiently large base $R$ throughout,
+so the right half-plane labelling holds uniformly. Transport any one of
+the generating loops by moving its projection in the trace plane with
+these roots, fixing $\pm2$ and $2\cosh R$. Such a continuous motion by
+homeomorphisms is obtained in short steps by moving each root within
+a small disk disjoint from the other marked points. Lift the projected
+loops through $2\cosh$ starting at $R$. They remain closed by homotopy
+lifting. For each label, continuation on these loops induces a locally
+constant endpoint label. Indeed one covers a given lifted energy path
+by finitely many regular inverse charts, valid also for nearby parameters.
+Thus each prescribed transposition persists at the endpoint of the
+parameter path. The finitary upper bound of Section~\ref{sec:loops} and
+the same square obstruction finish the proof.
+\end{proof}
+
+\clearpage
+\section{Scope and related results}
+
+For associated Lam\'e potentials Khare and Sukhatme
+\cite{ks} obtain zero-gap results by methods for periodic equations.
+Hemery and Veselov \cite{hv} study semifinite-gap examples involving
+Whittaker--Hill potentials and their Darboux transforms. These real
+spectral questions are closely related to the distinction between the
+two parities here. The present arguments work directly with complex
+trace functions. The square test uses the isospectral symmetry in
+\cite{tak}, whose treatment also relates apparency to polynomial-type
+solutions.
+
+When both parities are closed, Theorem~\ref{thm:both} leaves open in
+this paper the group at a possible discrete set of moduli. The
+fixed-resonance result for confluent equations by itself gives no
+classification of their global continuation groups.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bb} J.~Baerman, G.~Bonori, G.~Ravazzini and J.~Teschner,
+\emph{Solving Heun's Equation Through a Non-Linear Integral Equation},
+\arx{2612.11899v2}.
+\bibitem{hv} A.~D.~Hemery and A.~P.~Veselov,
+\emph{Whittaker--Hill equation and semifinite-gap Schr\"odinger operators},
+\arx{0906.1697v2}.
+\bibitem{jp} S.~Jeong and T.~Pedroni,
+\emph{Split Heun functions via blown-up surface defects},
+\arx{2607.24920v2}.
+\bibitem{ks} A.~Khare and U.~Sukhatme,
+\emph{Some Exact Results for Mid-Band and Zero Band-Gap States of
+Associated Lam\'e Potentials}, \arx{quant-ph/0105044v1}.
+\bibitem{liu} W.~Liu,
+\emph{Irreducibility of the Bloch variety for periodic Schr\"odinger
+operators in arbitrary dimension}, \arx{2609.16763v1}.
+\bibitem{mpt} S.~Maloni, F.~Palesi and S.~P.~Tan,
+\emph{On the character variety of the four-holed sphere},
+\arx{1304.5770v1}.
+\bibitem{tak} K.~Takemura,
+\emph{Integral transformation of Heun's equation and some applications},
+\arx{1008.4007v2}.
+\end{thebibliography}
+
+\end{document}

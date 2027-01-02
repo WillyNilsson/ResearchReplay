@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Heun accessory parameters and inverse Floquet groups](continuation/)
+
+Two approaches to following the energies over closed loops of the Floquet exponent. The first uses high-energy transpositions and a square obstruction for Heun’s equation. The second computes all permutation constraints from a differential on a curve when the odd branch data are finite. Examples include an alternating group and a constraint linking the signs on two different orbits.
+
+[Heun PDF](continuation/sheets.pdf) · [Inverse Floquet PDF](continuation/Inverse.pdf) · [Sources and checks](continuation/README.md)
+
 ### [A walk sum and an antiperiodic Hill gap](walks/)
 
 A proposed exact answer to Djakov and Mityagin’s Question 6. The walk sum is too small for the suggested lower bound. A change of variables in the differential equation nevertheless gives the spectral conclusion, along with the size of the gap and the two projection norms.
