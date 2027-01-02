@@ -6,6 +6,12 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## The three-prime input for moving the roots
+
+[Three prime elements](ray.pdf) · [TeX](ray.tex) · [Checks](check_ray.py) · [Expected output](checks_ray.txt)
+
+For a number field $k$ the equation $a+c=b$ can be solved with prescribed local conditions and one new prime in each variable in its own specified Frobenius conjugacy class, subject to abelian reciprocity. Theorem 1 retains elements in auxiliary fields witnessing the exact norm equations. This is the version for varying the three differences of the roots of an elliptic curve. The quantitative conclusion is a lower bound with all data fixed. The proof uses Kai's Theorem 13.1. The checks include all 27 triples of unoriented form classes of discriminant $-47$ in the rational example. They illustrate the prime conditions and the finite identities, leaving the asymptotic proof to the manuscript.
+
 ## A single preparation and arbitrary heights of the kernel
 
 [One varying prime](uniform.pdf) · [TeX](uniform.tex) · [Checks](check_uniform.py) · [Expected output](checks_uniform.txt)
@@ -407,6 +413,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_ray.py > actual_ray.txt && diff -u checks_ray.txt actual_ray.txt
 python3 -I check_uniform.py > actual_uniform.txt && diff -u checks_uniform.txt actual_uniform.txt
 python3 -I check_higher.py > actual_higher.txt && diff -u checks_higher.txt actual_higher.txt
 python3 -I check_prescribed.py > actual_prescribed.txt && diff -u checks_prescribed.txt actual_prescribed.txt
@@ -508,6 +515,7 @@ tectonic boundary.tex
 tectonic prescribed.tex
 tectonic higher.tex
 tectonic uniform.tex
+tectonic ray.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

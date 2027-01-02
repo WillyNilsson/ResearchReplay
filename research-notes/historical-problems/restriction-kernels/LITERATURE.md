@@ -2,6 +2,10 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Prime triples with norm witnesses
+
+[Three prime elements](ray.pdf) is a supporting argument for the fixed-field classification. [Kai, Theorem 13.1](https://arxiv.org/pdf/2306.16983v5#page=56) supplies the simultaneous prime asymptotic on fixed systems after inverting a finite set of primes. We apply it in the fields above and below, first to cubes and then to a weighted comparison of three summands. [Zhu, Sections 10.1–10.2](https://hexagonmath.org/pdf/2612.08145v1#page=38) is a close predecessor for relative norm maps, polynomial phases and three forms. Zhu's Lemma 10.2 uses weights on cyclic subgroups up to conjugacy. The ray version used here retains witnesses for individual classes. Over the rationals compare [Kane, Theorem 2](https://arxiv.org/pdf/1009.1368#page=3) and [Frei and Tinková, Theorem 1.4 and Corollary 1.6](https://arxiv.org/pdf/2408.17441v3#page=4), including [their discussion of earlier results](https://arxiv.org/pdf/2408.17441v3#page=49). The rational illustration in the note makes no priority claim.
+
 ## A single preparation and the placement of marked classes
 
 [Van Rijn, Theorem 1.1](https://hexagonmath.org/pdf/2612.12593v1#page=1) already obtains a single preparation and a varying prime for multiple assignments on a constructed list of twists of a particular curve over $\mathbb Q$. In [uniform.pdf](uniform.pdf) the base number field and the full character space are specified in advance. Theorem 2 also prescribes the embedding of the whole kernel for a fixed quadratic extension, including two marked classes surviving to arbitrarily high levels. The individual heights of the classes do not by themselves determine the labelled pairing data.
