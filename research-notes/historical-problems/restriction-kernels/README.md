@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## Prescribed groups on every twist in a fixed multiquadratic field
+
+[Simultaneous quadratic twists](boundary.pdf) · [TeX](boundary.tex) · [Finite checks](check_boundary.py) · [Expected output](checks_boundary.txt)
+
+Fix any multiquadratic extension $W/k$ of number fields, including its bottom and top fields. Choose any nonnegative even dimension for each quadratic character, including the trivial character. Theorem 1 constructs a single elliptic curve such that on each twist the **entire** two-primary Tate–Shafarevich group over $k$ is elementary of the prescribed dimension. The only points over $W$ are the four rational two-torsion points. Every restriction between intermediate fields is injective, including after quotient by the maximal divisible subgroup. Theorem 2 gives the construction within a fixed twist family under a four-torsion hypothesis and the necessary parity conditions.
+
+Over a field of degree $N$ inside $W$ the largest possible order of a cyclic factor is bounded by $2N$. Proposition 10 realizes the maximum multiplicity given by the sum of the corresponding ground dimensions. Theorem 12 determines all simultaneous orders in terms of prime counts and gives a converse when those counts are sufficiently large. It gives the full isomorphism type at quadratic level for these examples. Proposition 13 computes the minimum number of Galois module generators upstairs. The final formula reduces the remaining cyclic multiplicities in a quadratic step to filtered intersections and pairings downstairs. Theorem 4 on prescribing localization images and Theorem 9 on keeping systematic classes also apply to nonzero restriction kernels. The checks test finite equations, pairings, orthogonal spaces and the order parameters. The arithmetic results are proposed written proofs.
+
 ## The characters of a prescribed extension
 
 [Quadratic characters](characters.pdf) · [TeX](characters.tex) · [Finite checks](check_characters.py) · [Expected output](checks_characters.txt)
@@ -373,6 +381,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_boundary.py > actual_boundary.txt && diff -u checks_boundary.txt actual_boundary.txt
 python3 -I check_characters.py > actual_characters.txt && diff -u checks_characters.txt actual_characters.txt
 python3 -I check_descent.py > actual_descent.txt && diff -u checks_descent.txt actual_descent.txt
 python3 -I check_joint.py > actual_joint.txt && diff -u checks_joint.txt actual_joint.txt
@@ -465,6 +474,7 @@ tectonic inflation.tex
 tectonic joint.tex
 tectonic descent.tex
 tectonic characters.tex
+tectonic boundary.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
