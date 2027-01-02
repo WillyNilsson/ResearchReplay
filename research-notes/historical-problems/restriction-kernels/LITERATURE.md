@@ -2,6 +2,10 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Common extensions for quadratic twists
+
+[Frengley, Propositions 3.6–3.7 and Table 3.1](https://arxiv.org/pdf/2111.05813#page=7) studies congruences between quadratic twists, including an extra level for the discriminant twist. [Morgan and Paterson](https://arxiv.org/abs/2011.04374) vary twists over a fixed quadratic extension. [Bartel and Morgan](https://arxiv.org/abs/2508.14026) study twist families, local solubility and Selmer distributions. The [joint draft](joint.pdf) fixes finitely many twists, selects one common extension and controls all original classes that acquire points. It uses higher torsion to remove binary intertwiners that do not lift to morphisms over the field of a transfer. Corollary 11 applies Frengley’s classification over the rationals, then uses the descent of centralizers to handle intermediate fields in every two-extension. Its example proving the level sharp is [Frengley’s Theorem 1.3](https://arxiv.org/pdf/2111.05813#page=3). The first alternative of the list theorem builds directly on [the multiquadratic draft](inflation.pdf).
+
 ## Prescribed multiquadratic extensions and visibility
 
 [Bruin](https://arxiv.org/pdf/math/0209162#page=2) already splits individual binary classes and iterates. [Fisher, Theorem 1.2](https://arxiv.org/pdf/2605.31488#page=2) makes any two binary classes visible in one abelian surface. [Banwait, Caro and Chidambaram, Theorem 1.6](https://arxiv.org/pdf/2601.21519#page=4) obtain a minimal object in the visibility category for one class. The [multiquadratic draft](inflation.pdf) prescribes the entire visible subgroup at every intermediate field using one Weil restriction. Its dimension can be large. The proof uses the earlier simultaneous detection, independent transfers and neutral lifts, and does not settle the analogous normal two-extension question for every prescribed non-elementary group.

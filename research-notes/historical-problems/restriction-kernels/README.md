@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## Several elliptic curves and their quadratic twists
+
+[Joint kernels](joint.pdf) · [TeX](joint.tex) · [Finite checks](check_joint.py) · [Expected output](checks_joint.txt)
+
+For a finite family of quadratic twists of a single curve, one Galois two-extension can prescribe the whole kernel on every old Tate–Shafarevich group. Use finite two-primary subgroups compatible with all morphisms over the ground field. For distinct quadratic characters and a non-CM curve the choices are independent, even when the binary planes are identical. The fields can also be chosen for a chain of systems. The same statements hold with a prescribed normal two-extension as starting field and the additional Galois stability there.
+
+The more general list theorem assumes that all members have a rational point of order two or that one Galois element acts as a three-cycle on every binary plane. The second alternative includes any three curves without rational two-torsion. Theorem 3 covers all intermediate fields of a prescribed two-extension in the second case, and of a prescribed multiquadratic extension in the first. Theorem 4 treats prescribed two-group profiles from the one ground field after a change of bottom in either case. For non-CM twists over the rationals with no rational two-torsion the torsion-map criterion works at level 64 over the entire old tower, and level 32 does not always suffice (Corollary 11). The finite computations test the use of distinct planes, prime markings and higher torsion. These are proposed written proofs using the earlier drafts.
+
 ## Every old field of a given multiquadratic extension
 
 [Prescribed Tate–Shafarevich kernels over multiquadratic fields](inflation.pdf) · [TeX](inflation.tex) · [checks](check_inflation.py)
@@ -349,6 +357,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_joint.py > actual_joint.txt && diff -u checks_joint.txt actual_joint.txt
 python3 -I check_inflation.py > actual_inflation.txt && diff -u checks_inflation.txt actual_inflation.txt
 python3 -I check_quadratics.py > actual_quadratics.txt && diff -u checks_quadratics.txt actual_quadratics.txt
 python3 -I check_sections.py > actual_sections.txt && diff -u checks_sections.txt actual_sections.txt
@@ -435,6 +444,7 @@ tectonic fixedtop.tex
 tectonic sections.tex
 tectonic quadratics.tex
 tectonic inflation.tex
+tectonic joint.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
