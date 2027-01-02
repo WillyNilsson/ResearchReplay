@@ -2,6 +2,12 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## A single preparation and the placement of marked classes
+
+[Van Rijn, Theorem 1.1](https://hexagonmath.org/pdf/2612.12593v1#page=1) already obtains a single preparation and a varying prime for multiple assignments on a constructed list of twists of a particular curve over $\mathbb Q$. In [uniform.pdf](uniform.pdf) the base number field and the full character space are specified in advance. Theorem 2 also prescribes the embedding of the whole kernel for a fixed quadratic extension, including two marked classes surviving to arbitrarily high levels. The individual heights of the classes do not by themselves determine the labelled pairing data.
+
+The finite argument uses [Smith I, Proposition 7.9](https://arxiv.org/pdf/2207.05674v2#page=51) and the pairing formalism of [Morgan and Smith, Theorem 1.3 and Definition 3.2](https://arxiv.org/pdf/2103.08530v3#page=11). The new comparison in Sections 6–8 records only the difference of the two top lifts together with the lower data. Section 9 uses conditional discrepancy to freeze the same auxiliary choice for all targets. Compare [Tong](https://hexagonmath.org/2612.04853v1) for constraints on first forms. These comparisons do not settle priority.
+
 ## Higher powers on a prescribed space of twists
 
 The finite method in [higher.pdf](higher.pdf) builds on [Smith I, §§4 and 7–8](https://arxiv.org/pdf/2207.05674v2#page=49) and the first-descent construction in [boundary.pdf](boundary.pdf). It uses the higher pairings, signatures and integral relations on products. The scalar discrepancy estimate is a special case of Smith's Proposition 7.9. [Smith II](https://arxiv.org/abs/2207.05143) gives much deeper distribution results in individual twist families. An application of a one-module theorem to a product would require checking additional hypotheses. The draft tests exactly the separate alternating matrices. See [Morgan and Smith, Theorem 1.3, Example 1.4](https://arxiv.org/pdf/2103.08530v3#page=5) for finite-module pairings and [their field-change paper, Corollary 4.9](https://arxiv.org/pdf/2206.13403#page=14) for adjunction.
