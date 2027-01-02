@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Cyclic interpolation and local cobordism coefficients](interpolation/)
+
+An integral approach to Annala's Conjecture 1.1 for all Noetherian local rings, including mixed characteristic. Cyclically permuted tuples specialize to jets. The resulting quotient gives divisibility at every prime for smooth classes in the additive theory. Combined with [smooth generation](derived/), this is a proposed proof for both universal precobordism and cobordism.
+
+[PDF](interpolation/Interpolation.pdf) · [Proof guide, source and checks](interpolation/README.md)
+
 ### [Smooth generation by derived blow-ups](derived/)
 
 General cuts on a derived blow-up reduce the nonsmooth locus on closed fibers. An exceptional self-intersection recovers the original class integrally. This gives smooth generators over Noetherian semilocal bases with smooth projective target, and over fields for smooth quasiprojective targets. Together with the jet calculation it gives the coefficient comparison over every field in both derived theories.

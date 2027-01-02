@@ -1,0 +1,1330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Cyclic interpolation and local cobordism coefficients},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cyclic interpolation and local cobordism coefficients}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\A}{\mathbf A}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Laz}{\mathbb L}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cycle}[3]{[#1\longrightarrow #2\,;\,#3]}
+\newcommand{\groupA}{\mathcal A}
+\newcommand{\draft}[3]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/#1/research-notes/realization-and-rigidity/#2}{\emph{#3}}}
+\newcommand{\pre}{\underline{\Omega}}
+\newcommand{\B}{\mathsf B}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\uv}{\mathcal B}
+\newcommand{\Ad}{\mathcal A}
+\newcommand{\Cd}{\mathcal C}
+\newcommand{\wt}[2]{[\,#1\,;\,#2\,]}
+\newcommand{\wtc}[3]{[\,#1\to #2\,;\,#3\,]}
+\newcommand{\mult}{\operatorname{e}}
+\newcommand{\Char}{\operatorname{char}}
+\title{\textbf{\color{ink}Cyclic interpolation and local coefficients\\ of derived algebraic cobordism}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an integral calculation of the coefficients of
+geometric derived algebraic cobordism over a Noetherian
+local ring. The main construction joins cyclically permuted
+tuples to truncated jets, including across mixed characteristic.
+It uses a finite flat group over the nodal chart
+$uv=\zeta_\ell-1$, a quotient described by graded algebras,
+and a derived intersection avoiding the nonfree part of a
+scaling action. The fixed locus contributes a toric
+multiplicity prime to $\ell$. This proves divisibility of
+smooth projective classes modulo positive homological Lazard
+coefficients. The passage to all generators uses an integral
+smooth generation argument by exceptional self-intersection
+in a companion draft. Together the arguments give the
+Lazard isomorphism for connected nonempty Noetherian
+semilocal rings, both for universal precobordism and for
+cobordism.
+\end{abstract}
+
+\noindent\textit{Status.} Proposed proof for independent
+scrutiny. The reduction in~\cite{Smooth} and the divisibility
+calculation here are separate research arguments. There is
+no claim of priority, external verification or formalization.
+
+\section{The coefficient problem}
+
+We work in the conventions of Annala~\cite[Section 2.3]{GT}.
+Write $\pre^*$ for the universal precobordism with derived
+double point relations and $\Omega^*$ for its further
+quotient by the decomposition relations. Write $\Laz^*$ for
+the Lazard ring, concentrated in nonpositive cohomological
+degrees, and $\Laz_j=\Laz^{-j}$. All base rings are classical.
+
+\begin{thm}\label{main}
+Let $S$ be the spectrum of a nonzero Noetherian semilocal
+ring, with $S$ connected. With the smooth generation theorem
+of~\cite[Theorem 1]{Smooth}, the canonical maps
+\[
+             \Laz^*\longrightarrow \pre^*(S)
+                            \longrightarrow\Omega^*(S)
+\]
+are isomorphisms.
+\end{thm}
+
+For a local ring the composite is precisely the map in
+\cite[Conjecture 1.1, p.~353]{GT}. No regularity or
+restriction on the residue characteristic is assumed.
+In particular, these arguments do not require a resolution
+theorem in positive characteristic. For a disconnected
+semilocal spectrum apply the statement on its connected
+components. This question concerns the geometric cohomology
+of~\cite{GT}. The coefficient problem for the motivic
+spectrum $\mathrm{MGL}$ is separate, cf.~\cite{Chen}.
+
+Put
+\[
+        \B^*(T)=\pre^*(T)/\Laz_{>0}\pre^*(T),\qquad
+        \B_d(T)=\B^{-d}(T).
+\]
+Here $\Laz_{>0}$ uses homological degrees. The formal group
+law on $\B^*$ is additive. On a projective quasismooth
+$T\to S$ let $[T]$ denote the pushforward of $1$, and
+$\wt{T}{\beta}$ the pushforward of a class $\beta$ on $T$,
+with line bundles in products standing for first Chern classes.
+These conventions will also be used for other specified
+bases. Our main result independent of smooth generation is
+as follows.
+
+\begin{thm}\label{divide}
+Let $S$ be any Noetherian semilocal spectrum and let $X\to S$
+be smooth projective of constant relative dimension $d>0$.
+Then
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em]
+\item $d!\,[X]=0$ in $\B_d(S)$,
+\item for every prime $\ell$, $[X]$ belongs to
+$\ell\,\B_d(S)_{(\ell)}$ after localization at $\ell$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Theorem 1 of~\cite{Smooth} applied to the identity of $S$
+gives additive generation of $\pre^{-d}(S)$ by smooth
+projective $S$-schemes of relative dimension $d$, hence
+vanishing for $d<0$. In degree zero such a scheme is
+finite \'etale. Its class is the rank times the unit, by
+the monogenic calculation recalled below.
+ Consequently for
+$d>0$ the \emph{whole} group $\B_d(S)_{(\ell)}$ is
+$\ell$-divisible and killed by $d!$. Iterating divisibility
+$v_\ell(d!)$ times gives zero. This holds for every prime,
+so $\B_d(S)=0$. It follows by induction on $d$ that the first
+map of Theorem~\ref{main} is surjective, since the error in
+lifting from the additive quotient is a finite sum of
+positive Lazard multiples of strictly smaller homological
+degrees. The second map is a quotient, and the composite
+is injective by~\cite[Proposition 2.23]{GT}.
+\end{proof}
+
+\subsection*{Outline and relation to earlier work}
+The argument follows the fixed-point approach to degree
+formulas, in particular the use of deformation to normal
+data in Rost~\cite[Sections 4--5]{Rost}. See also
+Haution~\cite{Haution} for restrictions obtained by
+equivariant methods, with different coefficient theories
+and characteristic assumptions. In the field calculations
+of~\cite{Cyclic,Jets}, the two inputs were permutation
+of factors on $X^\ell$ away from characteristic $\ell$ and
+translation of length-$\ell$ jets in that characteristic.
+For the local problem we need to bring both into a
+single projective construction.
+
+After adjoining $\zeta=\zeta_\ell$, consider the $\ell$
+points with coordinates
+\[
+  0,\ v,\ (1+\zeta)v,\ \ldots,\
+              (1+\cdots+\zeta^{\ell-2})v,\qquad uv=\zeta-1.
+\]
+Taken with their monic equation they form a finite flat
+group $D$ even when the points collide. Maps out of $D$
+give the cyclic tuples on one chart and maps out of
+$\mu_\ell$ on another. Keeping the common boundary allows
+us to compactify. The price is a scaling action with
+stabilizers at infinity, all of order prime to $\ell$.
+A projective auxiliary factor makes it possible to avoid
+them by a derived intersection of degree prime to $\ell$.
+
+Near the constant maps we use a resolution of the quotient
+built from the weight modules. The construction uses no
+normalization of the base. On the resolution a character
+line $M$ satisfies
+\[
+             M^{-\ell}=\cO(E),\qquad E=\sum n_i E_i.
+\]
+The right hand side is supported over the constant maps.
+Here and below $M^{-1}$ denotes the dual. Put
+$a=(\ell-1)d$. In the additive theory the intersection
+\[
+         \sum_i n_i\,\wt{E_i}{c_1(M^{-1})^{a-1}}
+\]
+can be computed on the quotient itself by toric fiber
+degrees. Its value is $[X]$ times a unit at $\ell$.
+This avoids any regular model for a ramified cyclic cover,
+and makes the failure of smoothness at the outer boundary
+harmless. We give the proof of this local calculation
+before constructing the global family.
+
+\section{Additive calculations}\label{additive}
+
+All the schemes on which we use cohomology are
+quasiprojective over a Noetherian ring of finite Krull
+dimension. We use the orientation, nilpotence, splitting
+principle, Whitney formula, Euler class of a derived zero
+scheme and projective bundle theorem of
+\cite[Construction 2.11 and Theorems 2.12, 3.4, 4.7, 4.11,
+4.14, 4.15, 5.10]{Chern}.
+Quasismooth maps of classical schemes are lci. Pushforward
+along a projective quasismooth map is composition, and the
+projection formula and derived base change follow on
+representatives. They pass to $\B^*$ by linearity over the
+coefficient ring. The projective bundle basis passes to the
+quotient as well. In particular a line class can be cut
+using any section, retaining the derived structure on its
+zeros. We use quotient projective bundles, so
+$\PP_T(A)$ parametrizes quotient lines of $A$.
+
+\subsection{Projective spaces and bundles}
+For $r>0$ the class of $\PP^r_T$ over $T$ is zero in
+$\B^{-r}(T)$. Indeed write $\xi,\eta$ for the hyperplane
+classes on the two factors of
+$\PP^r_T\times_T\PP^r_T$. The diagonal is cut regularly by
+the map from the universal kernel of the first factor to
+the quotient of the second. Its top Chern class, by Whitney
+and the additive law, is
+\[
+                        \sum_{j=0}^r\xi^j\eta^{r-j}.
+\]
+Push along the first projection. We get
+$1=\sum_{j=0}^r\xi^j[\PP^j_T\to T]$ by coordinate cuts,
+proving the assertion in the projective bundle basis.
+
+For a bundle $A$ of rank $r$ on $T$, with projection
+$q:\PP_T(A)\to T$ and hyperplane class $\xi$, we get
+\begin{equation}\label{pf}
+       q_!(\xi^j)=0\quad(0\le j<r-1),\qquad
+       q_!(\xi^{r-1})=1 .
+\end{equation}
+Indeed, by twisting we may take $A$ globally generated.
+If $\cO^m\to A$ has kernel $K$, the regular realization
+of $\PP_T(A)$ in $\PP_T^{m-1}$ has class
+$c_{m-r}(K^\vee\otimes\cO(1))$. This is a monic polynomial
+in the ambient hyperplane class with coefficients pulled
+from $T$. The trivial bundle result gives~\eqref{pf},
+unchanged by twisting since only lower powers are added.
+In particular, when we introduce a flag tower and insert
+the product of the top relative hyperplane powers, the
+evaluation is unchanged.
+
+For $T$ smooth projective over $S$ and $Z$ a smooth closed
+subscheme over $S$ of positive relative codimension, blowing
+up $Z$ preserves the evaluation of all pulled back classes.
+Compare the fibers at $0,1$ on
+$\Bl_{Z\times 0}(T\times\PP^1)$. The fiber at zero is the
+sum of the blow-up and a projective bundle over $Z$ of
+positive relative dimension. These are smooth over $S$,
+as follows in relative smooth coordinates. The two
+components contribute additively and the latter term
+vanishes by~\eqref{pf}. This proof works in families over
+any such base.
+
+\subsection{Finite changes of base}\label{extension}
+
+For a monic polynomial of degree $b$ over $S$, the
+corresponding finite free scheme $S'\to S$ is projective
+lci and its class is $b$. Indeed it is the divisor of the
+homogenized polynomial on $\PP^1_S$. There $c_1(\cO(b))$
+equals $b$ times the point class, even before passing to
+$\B$ since the square of that class is zero. Hence
+pullback followed by pushforward multiplies by $b$.
+This also applies to the cyclotomic polynomial
+$\Phi_\ell$ of degree $\ell-1$, without an \'etaleness
+assumption.
+
+We will make finitely many open choices in affine spaces
+over the residue fields of the semilocal base. Given a
+nonempty open over each of these fields, for every
+sufficiently large $b$ one can make all choices after a
+monogenic finite \'etale extension of rank $b$. Use a monic
+polynomial reducing to an irreducible polynomial at each
+finite residue field and to a product of distinct linear
+factors at each infinite one. Lift its coefficients by the
+Chinese remainder theorem. The discriminant is a unit.
+A nonempty principal open of affine space has a rational
+point over every sufficiently large finite extension, by
+the elementary bound on the number of zeros of a
+polynomial. Lift choices again by the Chinese remainder
+theorem. For annihilation take two consecutive ranks and
+transfer. For divisibility at $\ell$ take one rank prime to
+$\ell$.
+
+For example, a finite \'etale scheme of constant rank $n$
+becomes monogenic by this procedure. The condition for the
+first $n$ powers, starting with $1$, to be a basis is open
+and nonempty on the geometric fibers by separation of the
+$n$ points. Lift such generators to the finite algebra and
+use Nakayama's lemma. The calculation on $\PP^1$ and
+transfer give class $n$ already on the original base.
+Here rank zero is immediate.
+
+\subsection{The factorial bound}
+We include the relative form of the argument of
+\cite[Proposition 8]{Cob}, since the ambient scheme can be
+singular. An immersion $i:X\hookrightarrow P$ of smooth
+projective $S$-schemes, closed of constant codimension
+$c>0$, gives
+\begin{equation}\label{kos}
+                  \wt{P}{c_c(i_*\cO_X)}
+                     =(-1)^{c-1}(c-1)![X] .
+\end{equation}
+Use Chern classes of perfect complexes via $K_0$ of vector
+bundles and the Whitney formula. The complexes used here
+are perfect by regular immersion, with finite vector bundle
+resolutions by quasiprojectivity. Their restrictions in
+$K_0$ are derived.
+
+Indeed take $\Bl_{X\times 0}(P\times\PP^1)$ and the sheaf
+of the strict transform $X\times\PP^1$ on it. At $1$ the
+restriction gives $i_*\cO_X$, and at zero the strict
+transform misses $\Bl_X P$ and meets the other component
+\[
+           q:C=\PP_X(N^\vee_{X/P}\oplus\cO)\longrightarrow X
+\]
+transversely in the section with quotient $\cO$.
+All statements hold in the chart in which the base
+parameter generates the exceptional ideal. Additivity on
+the fiber divisors, with the Chern class inserted, thus
+computes the left hand side on $C$ using the class of
+that section. It is $\lambda_{-1}(V^\vee)$ for
+$V=q^*N_{X/P}\otimes\cO(1)$.
+For roots $x_i$ of $V$ the total Chern polynomial of
+this Koszul class is
+\[
+        \prod_{I\subset\{1,\ldots,c\}}
+                    (1-t\textstyle\sum_{i\in I}x_i)^{(-1)^{|I|}} .
+\]
+The coefficient of $t^c$ is
+$(-1)^{c-1}(c-1)!\prod_i x_i$. Take a logarithm in a
+rational polynomial series ring and use inclusion-exclusion
+to cancel all terms missing a variable. The result is an
+integral polynomial identity before evaluation. Now
+$\prod_i x_i=c_c(V)$ cuts the section itself,
+proving~\eqref{kos}.
+
+For smooth projective $X$ of dimension $d>0$ over $S$,
+we may embed in $\PP^{2d+1}_S$ after the extensions
+above. Start with any embedding in higher dimension.
+On each closed geometric fiber the closure of the union
+of secants and tangent lines has dimension at most $2d+1$.
+A general linear projection to the desired space therefore
+embeds. Lift the matrices over the chosen semilocal base.
+There is no base locus by properness. The locus of
+positive-dimensional fibers of the projective map misses
+all closed fibers, hence is empty by properness. Thus the
+map is finite, and the cokernel of the map of structure
+sheaves is zero by reduction on the closed fibers and
+Nakayama's lemma. It is a closed immersion.
+
+Here $P=\PP^{2d+1}_S$ and $c=d+1$. The group $K_0(P)$ of
+perfect complexes is generated by twists of the trivial
+bundle and locally constant ranks, by the projective bundle
+theorem and freeness of constant-rank projectives over a
+semilocal ring. Equivalently, resolve the diagonal by the
+Koszul complex above and project, using perfectness of
+proper smooth direct images of perfect complexes. Thus
+$c_c(i_*\cO_X)$ is a multiple of the $c$-th hyperplane
+power on each base component. Its evaluation is zero
+since $d>0$. By~\eqref{kos} and transfer this proves
+Theorem~\ref{divide}(i).
+
+\section{A local calculation on a cyclic quotient}\label{toric}
+
+Fix a prime $\ell$ and a smooth scheme $J/S$ acted on by
+$\mu_\ell$. We will use the following situation in a
+neighborhood of the fixed locus. There are invariant affine
+charts with finite quotient by the degree-zero rings.
+The fixed scheme $F$ is smooth projective over $S$. Its relative
+dimension is $d$. The action is free on its complement, and on the conormal
+bundle of $F$ the weights
+\[
+           w=(w_1,\ldots,w_a)=(1,\ldots,\ell-1)
+                              \ \text{repeated }d\text{ times}
+\]
+occur, with $a=(\ell-1)d>0$. We use weights on functions,
+by substitution. The construction below is local around
+$F$, and will extend by the identity off $F$.
+In particular $J$ need not be proper.
+
+Write $Z_1=J/\mu_\ell$ near $F$. It contains $F$ as a
+closed subscheme, by exactness of passing to degree zero
+in the $\Z/\ell$-grading. Write $B_j$ for the weight-$j$
+summand of the finite direct image of $\cO_J$. On the
+free locus $B_1$ is a line with a specified trivialization
+of its $\ell$-th power, by descent along a torsor.
+For a free finite locally free action on an affine scheme
+we use~\cite[Tag 07S7]{Stacks}. The torsor quotient is affine
+here by Chevalley's affineness theorem applied to
+the finite surjection from the affine scheme
+\cite[Tag 01ZT]{Stacks}, and its ring is
+the invariant ring.
+
+\begin{prop}\label{local}
+There is a projective modification $Y_1\to Z_1$, an
+isomorphism off $F$, and a line $M$ on $Y_1$ extending
+$B_1$ there. The scheme $Y_1$ is smooth over $S$ and
+multiplication extends to
+\[
+             b:M^\ell\longrightarrow\cO_{Y_1},
+             \qquad \operatorname{div}(b)=E=\sum_\rho n_\rho E_\rho .
+\]
+The $E_\rho$ are smooth projective over $S$ and map into $F$.
+For the monomial ideal
+\[
+ I=(x^m:m\in\Z_{\ge0}^a,\ \langle m,w\rangle\equiv1\bmod\ell)
+\]
+in a polynomial ring over a field, let $\mult(I)$ denote
+its Hilbert--Samuel multiplicity at the origin. Then in
+$\B_d(S)$,
+\begin{align}
+  \sum_\rho n_\rho\,
+        \wt{E_\rho}{c_1(M^{-1})^{a-1}}
+      &=(-1)^{a-1}\mult(I)[F],\label{sum}\\
+  \mult(I)\prod_{i=1}^a w_i&\equiv 1 \pmod{\ell}.
+                                                    \label{congruence}
+\end{align}
+\end{prop}
+
+\subsection{Charts and the fan}
+
+\'Etale locally at the fixed scheme we may use the linear
+model, with affine coordinates of weights $w_i$ and further
+invariant parameters. Here is a justification for varying
+and possibly nonreduced base. On an invariant affine open
+at a fixed point choose regular functions homogeneous for
+the grading, with relative differentials a basis on the
+residue space. This is possible by homogeneous projection
+and the given weights. Invariant coordinates give the
+remaining directions. They define an equivariant \'etale
+map to the affine model on a neighborhood of the point.
+It is strongly \'etale there, meaning that the quotients
+are \'etale locally related and the original map is pulled
+back from this map of quotients.
+
+For this last fact one can work after strict henselization
+on the model quotient. The finite preimage of a geometric
+fixed point in the model has a unique underlying point
+since all nonzero weight coordinates have invariant
+$\ell$-th powers. The corresponding finite algebra over
+the strictly henselian local ring is local strictly
+henselian. An \'etale neighborhood with this distinguished
+point has a component isomorphic to that local scheme,
+by the henselian lifting property and separatedness
+of the chart. The component is invariant since the lift
+through the chosen point is unique, also after replacing
+the base by the finite algebra of $\mu_\ell$ and checking
+on each local factor. In more detail, the two maps from
+the product of the group with the model to the chart
+agree on the geometric closed points by fixedness, and
+their equalizer is open and closed by \'etaleness and
+separatedness. The section image is open and closed on
+the base-changed \'etale chart. Passing to invariants
+commutes with this flat localization and with taking that
+invariant summand. The quotient map is therefore \'etale
+at the distinguished point.
+ The finite comparison to the
+pullback is an isomorphism there, hence after shrinking.
+Here one may shrink around a fixed point by invariant
+principal opens since the quotient is finite with a
+singleton topological fiber there. This argument uses no
+regularity of $S$.
+
+Ignoring the invariant parameters, the quotient of the
+model is given by the positive orthant in the lattice
+\[
+             N'=\Z^a+\Z w/\ell\ \subset\Q^a.
+\]
+Indeed its character monoid consists of the nonnegative
+integral exponents of weight zero. For $j\ne0$ write
+\[
+ \mathcal S_j=\{m\in\Z_{\ge0}^a:\langle m,w\rangle\equiv j\bmod\ell\},
+ \qquad h_j(z)=\min_{m\in\mathcal S_j}\langle m,z\rangle .
+\]
+Set $h_0=0$. Consider the common fan of linearity of the
+$h_j$ in the orthant. The minimum uses a finite list by
+reducing each coordinate modulo $\ell$. We recall two
+features of this fan from~\cite[Section 3]{Cyclic}.
+
+For $a\ge2$ an old coordinate ray has primitive vector
+$e_i$ in $N'$. All other rays are interior, and their
+primitive vectors $z$ satisfy
+\begin{equation}\label{ray}
+                        z_i=h_{w_i}(z)\quad\text{for all }i.
+\end{equation}
+Indeed, suppose $z_i>h_{w_i}(z)$, and choose minimizers
+$m_j$ throughout a full cone containing $z$.
+None involves $x_i$, since replacing a factor $x_i$ by
+$x^{m_{w_i}}$ lowers its cost at $z$. The cone contains
+$e_i$, and lowering $z_i$ to $h_{w_i}(z)$ keeps the vector
+in the cone. This follows by the same replacement for
+every occurrence of $x_i$ in any candidate monomial.
+Extremality now forces the coordinate ray. If any
+coordinate vanishes then all the minima vanish by powers
+of that coordinate, proving interiority for the other rays.
+
+On such a full cone, for every old ray $e_i$ in it the form
+$e_i^*-m_{w_i}$ is integral on $N'$, dual to $e_i$ on
+the old rays, and zero on the interior rays. Thus the
+cone is a product of the old free factors and the face
+spanned by the interior rays, also as a lattice cone.
+Subdivide the fan of those faces projectively to make it
+regular, retaining the free factors. All new rays still
+satisfy~\eqref{ray}, by linearity. One may first use
+barycentric stars to make the cones simplicial. If a
+maximal-multiplicity cone is nonregular, choose a nonzero
+lattice point of its half-open fundamental parallelepiped.
+Subdivide at its primitive ray in the smallest face
+containing it. In each affected full cone the replacements
+have smaller multiplicity by expansion of the determinant
+in that column. The common free factors do not affect this
+test. Iteration terminates.
+
+Denote the final fan by $\Sigma$. There is an integral
+concave piecewise linear function $h$ with this fan of
+linearity, nonnegative and vanishing on the old coordinate
+rays. Start with $\sum_{j\ne0}\ell h_j$. For a star centered
+at $z'$ perturb on each affected cone $\sigma$ by a small
+positive rational multiple of
+$\max\{t\ge0:x-tz'\in\sigma\}$, extended by zero on the
+other cones. This retains strict bends across prior walls,
+and one clears denominators. For $a=1$ the original ray
+already gives the regular fan and counts as interior.
+Equation~\eqref{ray} holds, and one may use
+$h=\sum_{j\ne0}\ell h_j$.
+
+\subsection{Gluing over a singular base}\label{filtration}
+
+A normalized blow-up on the total space could modify the
+base. Instead construct its desired relative replacement
+directly. Index the interior rays of $\Sigma$ by $\rho$
+and their primitive vectors by $z_\rho$. For each ray and
+each bound $b'\ge0$ use the ideal on $Z_1$ generated by the
+images of multiplications
+\[
+        B_{j_1}\otimes\cdots\otimes B_{j_s}
+                       \longrightarrow\cO_{Z_1},
+      \qquad
+        \sum j_i=0\text{ in }\Z/\ell,\quad
+        \sum h_{j_i}(z_\rho)\ge b' .
+\]
+An empty product is allowed. Call it $I_\rho(b')$.
+Near $F$ these are precisely the ideals of invariant
+monomials $x^m$ with $\langle m,z_\rho\rangle\ge b'$.
+Indeed all products have the required bound. Conversely
+one may take the individual coordinates as factors
+by~\eqref{ray}. The calculation commutes with the \'etale
+charts of quotients above. Off $F$ these ideals are the
+unit ideal by the torsor property.
+
+Take $Y_1$ to be relative Proj of
+\begin{equation}\label{algebra}
+         \bigoplus_{r\ge0}\ \bigcap_\rho
+                         I_\rho\big(r h(z_\rho)\big).
+\end{equation}
+This algebra is of finite type by the rational polyhedral
+monoid lemma on the charts. Its model Proj is the toric
+modification for $\Sigma$ over the given base. To see it
+explicitly, use on each full cone $\sigma$ the integral
+linear form $m_\sigma$ giving $h$ there. It dominates $h$
+on the whole orthant. The corresponding degree-one
+monomials cover Proj since their convex hull plus the
+positive orthant gives the polyhedron of forms dominating
+$h$. This convex description follows by taking the
+minimum on each nonnegative linear functional. A suitable
+power of each positive-degree monomial is therefore in
+the ideal they generate, by clearing denominators. On
+the chart led by $m_\sigma$, subtract $r m_\sigma$ in
+degree $r$ to obtain exactly the dual monoid of $\sigma$
+in $(N')^\vee$. The inequalities off $\sigma$ follow for
+$r$ sufficiently large by strictness there. These charts
+are polynomial rings over the base, with the indicated
+invariant parameters, by regularity of the cones. A
+Veronese gives projectivity. The construction extends
+over any larger space on which we wish to leave the
+complement of $F$ unchanged, by using the unit ideals
+there.
+
+For a fixed $\rho$, increase its bound in~\eqref{algebra}
+by one in each degree. The resulting graded ideal sheaf
+defines the corresponding relative Cartier divisor $E_\rho$.
+In the model this is the same dual monoid computation
+with positive order on that ray if present and the unit
+ideal otherwise. Thus the divisors are individually
+defined and smooth over $S$. They map scheme-theoretically
+to $F$, since every invariant monomial involving a normal
+coordinate has strictly positive order on an interior
+ray. As $Y_1$ is projective over $Z_1$, these divisors
+are projective over $F$.
+
+Take $M$ to be the image of the pullback of $B_1$ in the
+open direct image of the line off the exceptional locus.
+On each above chart a monomial $x^{m_1}$ minimizing $h_1$
+throughout the cone is a frame. All other weight-one
+monomials are multiples of it by regular invariant ratios
+on that chart. Its $\ell$-th power has order
+$n_\rho=\ell h_1(z_\rho)>0$ on $E_\rho$, and zero on each
+old non-interior ray present. It is a nonzerodivisor even
+over a nonreduced base. This proves the frame assertion
+and the asserted extension of multiplication since the
+complement of the boundary is schematically dense. It
+also verifies compatibility with products by arbitrary
+base parameters on the model.
+
+\subsection{Reduction to ordinary degrees}
+
+To prove~\eqref{sum}, form the deformation to the normal
+bundle of $F$ in $J$ over $\PP^1_S$. Blow up $F\times0$
+and remove the strict transform of $J\times0$. The fixed
+scheme is $F\times\PP^1$, with the same weights. In the
+chart at $0$ one replaces the normal coordinates $x_i$ by
+$x_i/t_0$ for the deformation parameter $t_0$. This chart
+description is compatible with equivariant \'etale maps,
+since in a neighborhood of the fixed scheme the latter
+is cut out by the nonzero weight parameters. The action
+is free off the fixed scheme, including on the punctured
+normal fibers. Invariant affine charts for the relative
+quotient suffice. Over an invariant affine open of $J$,
+the parameter chart at zero is affine, obtained by
+adjoining the ideal of $F$ divided by $t_0$. For the deformation we use these charts near the fixed
+scheme and the product charts away from the zero parameter.
+They give the usual open gluings on taking invariants. Indeed an
+invariant open is saturated for a finite group quotient
+and it is covered by invariant localizations. This follows
+by using the norm of a function avoiding an orbit, as in
+Section~\ref{quot}.
+
+Consequently the construction of $E_\rho,M$ in the family
+gives smooth projective $E_\rho$ over the parameter and
+compatible line bundles, by the model calculation. For projectivity one can use the same Veronese
+of~\eqref{algebra} on both parameter charts. The linear
+system agrees on their overlap by the intrinsic weight
+description, and each divisor lies scheme-theoretically
+over the projective fixed scheme. Only these supported
+schemes need be projective. Compare the
+two fiber divisors at $1$ and $0$ on each total $E_\rho$,
+with the remaining markings. Thus we may compute on the
+normal bundle.
+
+Pull back the normal bundle to the product over $F$ of
+full flags of its character parts. With the top markings
+of~\eqref{pf} this preserves the evaluations on the
+$E_\rho$, since the same flag towers pull back to them.
+Split each filtration by deformation over $\PP^1$.
+For an extension one multiplies its extension class by
+the affine parameter and uses rescaling of the subbundle
+off zero to glue to the constant family around infinity.
+These are equivariant deformations within individual
+weights. Locally they are products of the same model with
+the parameter space. Comparing the supported fiber
+divisors as above justifies the splitting.
+
+After this step each $E_\rho$ is a bundle with smooth
+projective split toric fiber of dimension $a-1$. Its
+structure group acts through the coordinate torus by the
+line bundle transitions. The line $M^{-1}$ is torus
+linearized, as is evident from the monomial frames.
+On such a toric bundle $P\to B$ of relative dimension $r$
+a linearized line with first Chern class $y$ satisfies
+\begin{equation}\label{toruseval}
+          \wt{P}{y^r\beta}
+               =\deg(y_{\rm fib}^r)\,\wt{B}{\beta},
+\end{equation}
+where $\beta$ is pulled from the base. We give details
+for this use over $S$.
+
+A positive-dimensional such bundle with only base markings
+evaluates to zero. This uses just the fan form of toric
+weak factorization. Two smooth projective fans for the
+same torus are joined through smooth projective fans by
+smooth star subdivisions and their inverses. One may use
+the characteristic-zero equivariant weak factorization
+theorem~\cite[Theorem 0.3.1]{AKMW} on the toric birational
+map over $\mathbf C$ identical on the open torus, as explained
+in~\cite[Lemma 4]{Cyclic}. The invariant centers are
+disjoint unions of orbit closures. This gives a statement
+about fans, so the resulting steps are available over
+$S$, including after forming associated bundles. Compare
+with the standard fan of projective space by blow-up
+invariance and~\eqref{pf}. For a toric orbit closure one
+uses its own effective torus for this comparison. The
+original split torus acts through it.
+
+Write $y$ as an integral sum of invariant divisor markings
+and a base marking. Indeed a torus eigenframe on the dense
+torus of the fiber has its divisor on the boundary and
+transforms by a character under the transition torus.
+Such an eigenframe exists by taking a vector over the
+identity and extending its stabilizer character to the
+split torus, then translating. A product of distinct
+boundary markings cuts the corresponding orbit closure
+bundle, or is zero when the rays span no cone. For a
+repeated ray among rays spanning a cone, use a character
+taking value one there and zero on the other rays present.
+It exists by regularity. Its divisor relation expresses
+one copy of this repeated marking in terms of other rays
+and a base marking. This decreases repetitions. All terms
+left with fewer than $r$ distinct fiber markings vanish
+by the preceding paragraph, and the same reduction on the
+fiber computes its ordinary degree. This proves~\eqref{toruseval}
+and allows the flag markings to be removed at the end.
+
+It remains to compute a single integer. Work over a field
+on the toric fiber model for the quotient of $\A^a$.
+The ideal $J_0$ downstairs generated by products of $\ell$
+weight-one functions is primary at the origin and pulls
+to $I^\ell$ upstairs. On our resolution it is
+$\cO(-E)$ by the monomial frames. In ordinary intersection
+theory put
+\[
+  C=\sum_\rho n_\rho
+           \deg_{E_\rho} c_1(M^{-1})^{a-1}.
+\]
+Using $\ell c_1(M^{-1})=E$ gives
+\[
+         \ell^{a-1} C
+             =\deg E^a
+             =(-1)^{a-1}\mult(J_0).
+\]
+Here the degree uses the supported intersection, cutting
+by $E$ first. The second equality follows by projection
+to the ordinary blow-up of $J_0$. On that blow-up the
+exceptional divisor is $\Proj\operatorname{gr}_{J_0}$,
+and its negative normal line is the tautological
+$\cO(1)$ of degree $\mult(J_0)$ in top dimension, by the
+Hilbert polynomial.
+
+The finite map upstairs has degree $\ell$, since the
+invariant character lattice has index $\ell$. On blowing
+up $I^\ell$ upstairs the map to the blow-up downstairs
+is proper of the same generic degree and pulls the
+exceptional divisor to its counterpart. Apply the
+projection formula to the supported intersection to obtain
+\[
+           \ell\mult(J_0)=\mult(I^\ell)=\ell^a\mult(I).
+\]
+Thus $C=(-1)^{a-1}\mult(I)$. All cancellations of powers
+of $\ell$ in this calculation are in \emph{ordinary
+integers}. No cancellation in $\B_d(S)$ has been made.
+This proves~\eqref{sum}.
+
+\subsection{The congruence}
+For completeness we recall the Newton polyhedron
+argument of~\cite[Lemma 8]{Cyclic}. The multiplicity of
+$I$ is the normalized volume under the compact boundary
+of its Newton polyhedron. Indeed the count of monomials
+outside $I^m$ has leading term the Euclidean covolume
+times $m^a$, by lattice point approximation. For the
+comparison with dilation of the polyhedron, if $I$ has
+$b$ monomial generators, rounding the coefficients of
+a convex combination down shows that lattice points in
+the $(m+b)$-dilate belong to $I^m$, while the exponents
+in $I^m$ belong to the $m$-dilate.
+
+Triangulate the compact boundary using its vertices, and
+cone to the origin. Every nonzero vertex used has
+weight $1$ modulo $\ell$. In each determinant, oriented
+positively and with these vertices as columns, replace
+the last row by the sum of all rows weighted by $w_i$.
+This multiplies the determinant by $w_a$ and gives a row
+of ones modulo $\ell$. Expansion on that row cancels
+interior faces in pairs. Faces on any coordinate
+hyperplane other than the last give zero. On the last
+hyperplane the signs are positive, since the omitted
+vertex is on the positive side and the original determinant
+was positive. The resulting total is the multiplicity
+for the first $a-1$ weights, as restriction to that
+hyperplane gives exactly their Newton polyhedron. In one
+variable the generating exponent is inverse to its
+weight modulo $\ell$. This proves~\eqref{congruence}
+and finishes Proposition~\ref{local}.
+
+\section{An interpolation over the cyclotomic base}\label{interp}
+
+For Theorem~\ref{divide}(ii) fix a prime $\ell$. By
+Section~\ref{extension} we can make the monogenic extension
+by $\Phi_\ell$ and transfer back at the end. Denote the
+new semilocal base again by $S$, the distinguished root by
+$\zeta$, and put $\pi=\zeta-1$. Write
+\[
+ [0]=0,\qquad [j]=1+\zeta+\cdots+\zeta^{j-1}
+           \quad(1\le j<\ell).
+\]
+The differences $[j]-[i]$ for $j\ne i$ are units. In
+the universal cyclotomic ring this follows because
+$(1-\zeta^b)/(1-\zeta)$ has an inverse given by the
+geometric sum from an inverse of $b$ modulo $\ell$.
+This also covers $\ell=2$.
+
+\subsection{The family of group schemes}
+Take
+\begin{equation}\label{node}
+   \uv=\Spec_S\cO_S[u,v]/(uv-\pi),\qquad
+   D=\Spec_{\uv}\cO_{\uv}[t]\big/\prod_{j=0}^{\ell-1}
+                                      (t-[j]v).
+\end{equation}
+The base chart $\uv$ is flat lci of relative dimension one,
+by the monic leading monomial $uv$. The law and character
+\begin{equation}\label{law}
+  t\oplus s=t+s+uts,\qquad
+  \chi(t)=1+ut
+\end{equation}
+make $D$ a finite flat commutative group of rank $\ell$
+with character in $\mu_\ell$. Indeed over the universal
+cyclotomic domain before base change, $\uv$ is integral
+and on $v\ne0$ this is addition of the section indices
+modulo $\ell$, since $1+u[j]v=\zeta^j$. The equations and
+identities hold everywhere by freeness in the monic
+variables, including $\chi^\ell=1$ and the inverse
+$-t\chi^{\ell-1}$. They hence hold after arbitrary base
+change. Over $u\ne0$ the character identifies $D$ with
+$\mu_\ell$. At $u=v=0$ we have characteristic $\ell$
+and $D=\alpha_\ell$. Thus the three descriptions include
+the common boundary even for a nonreduced base.
+
+Let $H=\Res_{D/\uv}(X\times_S D)$, the scheme of maps from
+$D$ to $X$ over $S$ with parameters in $\uv$. We use
+\[
+  x(t)\longmapsto x(t\oplus s),\qquad
+  (x(t),u,v)\longmapsto (x(\lambda t),\lambda u,\lambda^{-1}v)
+\]
+for the $D$-action and scaling by $\lambda\in\Gm$.
+The latter transports the former by $s\mapsto\lambda^{-1}s$
+and preserves the character $\chi$. Thus scaling acts on
+the translation quotient and on the line of
+$\chi$-functions wherever the action is a torsor.
+
+The scheme $H$ is smooth over $\uv$ of relative dimension
+$\ell d$. It is affine over $X^\ell$ by evaluation on
+the $\ell$ sections. Here are details valid at the
+collision. A finite set in a projective scheme over an
+affine Noetherian base lies in a common affine open,
+by avoiding the corresponding homogeneous primes in
+positive degree. One can choose a form separately in the
+intersection of all but one of the incomparable primes
+and outside the remaining one, using a homogeneous coordinate outside it
+to ensure positive degree. Equalize degrees by powers and add. For comparable primes it suffices to keep
+the larger ones. The images of the sections cover $D$
+topologically after every base change. Consequently the
+opens $U^\ell$ for common affine opens $U$ cover the tuple
+space, and their preimages are exactly maps into $U$.
+On such an open use algebra generators of $U$, assigning
+to each a polynomial
+\[
+                       x(t)=\sum_{j=0}^{\ell-1} c_j t^j
+\]
+and imposing its relations by reduction modulo the monic
+equation. This gives affine charts and their open
+gluings. Smoothness follows by infinitesimal lifting for
+the smooth affine scheme $U$ applied on the finite free
+domain. Its tangent space of sections on that domain has
+fiber dimension $\ell d$.
+
+\subsection{Translation orbits}
+A geometric map has a nontrivial translation stabilizer
+precisely when it is constant. When $v\ne0$ this is the
+prime cyclic permutation on tuples. At $v=0$ the domain
+is $t^\ell=0$ in characteristic $\ell$. The tangent vector
+to translation of a map in coordinates is
+$(1+ut)x'(t)$. This is nonzero for a nonconstant jet,
+so its stabilizer has zero tangent space and only the
+identity geometric point. It is therefore trivial.
+Triviality on the open of nonconstant maps follows
+scheme-theoretically by finiteness of the stabilizer,
+its identity section and Nakayama's lemma. The locus of
+constant maps is closed, as is also seen from the $c_j$
+for $j>0$.
+
+On $u\ne0$ remove scaling by setting $u=1$, so $v=\pi$.
+We obtain
+\[
+           J=\Res_{\mu_\ell/S}(X\times_S\mu_\ell)
+\]
+with $\mu_\ell$ acting by translations. Its fixed scheme
+is exactly $X$, since a translation-invariant map factors
+through the base by evaluation at the identity, with
+this argument valid on all test schemes. Along $X$ the
+relative tangent space of maps is the tangent bundle of
+$X/S$ tensored with functions on $\mu_\ell$, containing
+each character once in that last factor. The constants
+give the tangent of $X$. Thus the conormal weights have
+the list in Proposition~\ref{local}, independently of
+the choice of sign convention.
+
+\section{Projective quotient and the boundary}\label{quot}
+
+\subsection{The norm map and the invariant algebra}
+Choose a projective embedding $X\hookrightarrow\PP^m_S$.
+The product of $\ell$ linear forms in $m+1$ variables gives
+a finite map
+\[
+              X^\ell\longrightarrow Q
+                  =\PP_S(\text{degree-$\ell$ forms})
+\]
+with the target convention understood as projective
+classes of forms. The map is proper with finite geometric
+fibers by unique factorization. The resulting affine map
+$H\to Q$ is invariant under translation and scaling.
+Indeed the product on the section values is the norm
+of the universal linear form on $D$, up to a change of
+trivialization. Locally over a test base one may trivialize
+the pulled back line on the finite domain. This is
+possible over local rings by semilocality and then by
+spreading. The determinant of multiplication by a
+polynomial in $t$ is the product over the displayed
+sections. Filter the algebra by successive products of
+the linear factors in~\eqref{node}. Each quotient is free
+of rank one with $t$ acting by the corresponding section,
+by monic division. This determinant identity holds even
+when sections coincide. A change of trivialization
+multiplies the result by a unit. Translation preserves
+the determinant, and scaling transports the sections.
+
+Write $H=\Spec_Q\Cd$ and let $\Ad=\Cd^D$ for translation
+invariants. This is a graded subalgebra for scaling, with
+$u$ of degree one and $v$ of degree $-1$. We record three
+finiteness facts.
+
+\begin{enumerate}[leftmargin=2em]
+\item The degree-zero algebra $\Cd_0$ is finite over $Q$.
+First take the grading relative to the invariant map for
+\emph{scaling} to $X^\ell$. On the charts above each
+$c_j$ has degree $j$, so the degree-zero part is generated
+by all $c_jv^j$, since $uv=\pi$. These are recovered from
+the section values by the invertible Vandermonde matrix
+on the $[i]$. Thus the degree-zero algebra on $X^\ell$
+is a quotient of its structure sheaf. Push along the
+finite map to $Q$.
+\item The extension $\Ad\subset\Cd$ is finite. For any
+function use the characteristic polynomial of its
+translate as a function on the finite free group.
+Its coefficients are invariant, and the original function
+satisfies this polynomial by evaluation at the identity.
+Use finite type of $\Cd$ to conclude. By the
+Artin--Tate lemma $\Ad$ is of finite type over $Q$,
+and $\Ad_0$ is finite by the first assertion.
+\item The nonnegative part $\Ad_{\ge0}$ is of finite
+type, by applying the rational polyhedral monoid lemma
+to a finite set of homogeneous generators and the
+nonnegative degree inequality. Thus
+\[
+             V=\Spec_Q\Ad,\qquad Z=\Proj_Q\Ad_{\ge0}
+\]
+are schemes and $Z$ is projective over $S$. For the last
+assertion one can pass to a common Veronese generated in
+degree one over $\Ad_0$ and use projectivity over the
+finite scheme $\Spec_Q\Ad_0$.
+\end{enumerate}
+
+We give a few details on the use of invariants. They
+commute with flat localization in invariant functions as
+the kernel of a difference of two maps. The finite map
+$H\to V$ has geometric fibers consisting topologically of
+one translation orbit. To separate two proposed orbits
+in a fiber choose a function zero on one and nonvanishing
+on the other, and take its norm along $D$.
+ To use
+geometric coefficients in this argument, lift a function
+on the finite geometric fiber to a linear combination of
+functions on an affine chart with scalar parameters.
+Before specializing the scalars the norm has coefficients
+in the invariant ring, since adjoining indeterminates is
+flat. After specialization it takes the same value at
+all points of the fiber, a contradiction. This argument
+does not require invariants to commute with reduction
+modulo a prime.
+
+On the saturated open of nonconstant maps $H\to V$ is
+therefore a $D$-torsor. Indeed work on invariant affine
+localizations in that open, use the free quotient of
+\cite[Tag 07S7]{Stacks}, and identify it with the
+invariant spectrum as in Section~\ref{toric}. On $u\ne0$
+we can instead first normalize $u=1$, obtaining the
+diagonalizable quotient $J/\mu_\ell$ times $\Gm$. This
+follows by the explicit product decomposition by scaling
+and its compatibility with translation. The invariant
+affine charts for $J$ required earlier are supplied by
+the map to $Q$.
+
+\subsection{Positive degrees and scaling}
+Write $V^+$ for the open where some homogeneous function
+of positive degree is nonzero, locally over $Q$. Its
+preimage in $H$ is
+\begin{equation}\label{positive}
+     H^+=\{u\ne0\}\ \cup\ \{\text{nonconstant maps}\}.
+\end{equation}
+Indeed, on a common affine chart the generators of
+positive weight are $u$ and the $c_j$ for $j>0$. This
+test works locally over $Q$. To see this, on the finite
+preimage of an affine open of $Q$ in the tuple space
+one may localize at a degree-zero function to fit into
+the common affine chart, then clear the denominator.
+This proves the criterion for $\Cd$. For a function of
+positive degree $b$ the $i$-th coefficient of its orbit
+characteristic polynomial belongs to $\Ad_{ib}$ by
+compatibility with scaling. At least one of the
+positive-degree coefficients is nonzero wherever the
+function is nonzero. This gives~\eqref{positive}.
+
+At nonconstant maps $V^+$ is smooth of relative dimension
+$\ell d$ over $\uv$. Indeed the torsor map is faithfully
+flat and finite, so flatness over $\uv$ descends, as does
+regularity on the fibers after every field extension.
+Use finite presentation and dimension of the finite cover.
+
+\begin{lem}\label{slices}
+The natural map $V^+\to Z$ has a cover on the target
+by quotient charts of the following kind. Use a positive
+homogeneous function $f$ of degree $b$ with $b$ invertible
+on the chart and prime to $\ell$, and put $V_f^1=(f=1)$.
+Then
+\[
+ V^+_{f\ne0}=\Gm\times^{\mu_b} V_f^1,\qquad
+                   Z_f=V_f^1/\mu_b .
+\]
+In particular the quotient is geometric and all scaling
+stabilizers have order prime to $\ell$.
+\end{lem}
+\begin{proof}
+For any positive degree $b$ the first formula follows by
+taking a $b$-th root of $f$ in the flat topology and
+rescaling to the slice. The second follows since the
+invariant ring on the slice is the degree-zero part of
+$\Ad[1/f]$. It is also the degree-zero part of
+$\Ad_{\ge0}[1/f]$ since a numerator of an element of
+degree zero has nonnegative degree. The finite
+diagonalizable quotient is geometric. These charts for
+all $b$ give a surjective map and cover $Z$.
+
+Where $u\ne0$ take $b=1$. At $u=0$ we have characteristic
+$\ell$. If $v\ne0$ the stabilizer is trivial by its weight
+$-1$. At $u=v=0$ lift a geometric point to an
+$\alpha_\ell$-orbit of nonconstant jets. In affine
+coordinates take $j$ the largest index of a nonzero
+nonconstant coefficient in any coordinate. Translation
+by $s$ substitutes $t+s$ and leaves this coefficient
+unchanged. If scaling fixes the image in the quotient,
+after a flat extension it differs on the lift by
+translation, by the torsor description. Consequently the
+scaling parameter satisfies $\lambda^j=1$, also on
+nonreduced test rings over this geometric point. Here
+$1\le j<\ell$. This accounts for the group scheme
+stabilizer.
+
+On any affine homogeneous chart the stabilizer is
+$\mu_n$, where $n$ is the greatest common divisor of
+the degrees of homogeneous functions nonvanishing at
+the point. Indeed its defining equations are
+$\lambda^j=1$ for precisely those degrees. At $u=0$
+some such degree is therefore prime to $\ell$, and
+it may be made positive by multiplying by a power
+divisible by $\ell$ of a nonvanishing positive-degree
+function. This gives a chart as claimed after restricting
+to the open where $b$ is a unit. The conditions are
+invariant along orbits. This proves the lemma.
+\end{proof}
+
+\subsection{Inserting the fixed-locus modification}
+
+The constant maps on the chart $u=1$ give a closed
+subscheme $F=X$ of $Z$, since it is closed in that chart
+and proper over $S$. Use Proposition~\ref{local} there,
+extending by the identity off $F$. This gives a projective
+$Y\to Z$ by~\eqref{algebra}, hence $Y$ is projective
+over $S$. Put $\widetilde V=V^+\times_Z Y$. On the
+$u\ne0$ chart this is $\Gm\times Y_1$, and off the
+fixed locus it has not changed. It is flat lci over $S$
+of relative dimension $\ell d+1$, by smoothness over
+$\uv$ on the unmodified open and smoothness over $S$
+on the modified chart.
+
+On $\widetilde V$ there is an equivariant line, again
+denoted $M$, with equivariant isomorphism
+\begin{equation}\label{line}
+               M^{-\ell}\simeq\cO\Big(\sum n_\rho E_\rho\Big),
+\end{equation}
+where $E_\rho$ denotes also the lifted divisor. Use
+the character functions for $\chi$ on the free
+translation quotient, and the line of
+Proposition~\ref{local} on $u=1$, transported by scaling.
+The two definitions and their multiplication maps agree
+on the overlap by~\eqref{law}. Crucially, away from the
+constant maps the power is trivial even at $u=0$,
+where $\chi$ is trivial on the translation group.
+Only descent of the associated line of a torsor is
+being used there.
+
+\section{Removing stabilizers by a derived intersection}\label{avoid}
+
+Take a finite cover as in Lemma~\ref{slices}, using
+$\Gm\times Y_1$ on the modified chart. Off that chart
+we may restrict slices to the complement of $F$, refining
+by affine opens of their quotients. Choose
+\[
+                        N>2\ell d.
+\]
+Let scaling act on $\PP^N$ with weights $0,1,\ldots,N$.
+Form the ordinary quotient scheme
+\[
+                P=(\widetilde V\times\PP^N)/\Gm
+                       \longrightarrow Y.
+\]
+On each slice $U$ of order $b$ this means
+$(U\times\PP^N)/\mu_b$ over $U/\mu_b$. The charts
+glue since they are geometric quotients with invariant
+structure sheaves, and restrict to the corresponding
+quotients on saturated opens. More explicitly the quotient
+on the lifted chart is computed on the slice by the
+contracted product of Lemma~\ref{slices}. The same
+holds after adjoining the projective factor with its
+diagonal action. To see the transition explicitly,
+take degrees $b,c$ for two slices $f=1$, $g=1$.
+On the first where $g\ne0$, adjoin a scalar $\lambda$
+with $\lambda^c g=1$. Scaling by $\lambda$ maps this
+common refinement to the second slice. The two
+projections are torsors for $\mu_c$ and $\mu_b$,
+with commuting actions. The projective point changes
+by the same scaling. Taking the quotient by both finite
+actions gives the same scheme on the overlap, and
+multiplication of scalars gives the cocycle condition.
+One may work over a common affine open of $Q$ and
+further restrict by quotient opens, so these assertions
+also cover the refinements and the overlap with $u=1$.
+
+Here are projectivity and freeness details. On an affine
+slice the quotient on a standard projective chart is
+the spectrum of invariants of the affine chart under
+$\mu_b$. These glue on the overlaps by localizing at
+the $b$-th powers of the coordinate ratios. The quotient
+is also the relative Proj of the invariant homogeneous
+coordinate algebra over $U/\mu_b$ by those same charts.
+The surjection from
+$U\times\PP^N$ is finite, and the quotient is proper
+over $U/\mu_b$. For a common multiple $m_0$ of
+the finitely many $b$, prime to $\ell$, $\cO_{\PP^N}(m_0)$
+with its scaling linearization descends to a line on $P$.
+Indeed each homogeneous coordinate to the $m_0$-th power
+is an invariant local frame on the corresponding slice
+chart. On overlaps the descent is unique by invariant
+functions, or by taking invariant direct images from
+the product. The descended line is relatively ample over
+$Y$, as can be checked on the affine charts of $Y$
+after the finite surjections. Thus $P$ is projective
+over $S$. On the $u=1$ region it is simply
+$Y_1\times\PP^N$ with this line the ordinary
+$\cO_{\PP^N}(m_0)$.
+
+Let $P^{\rm f}$ be the open of free orbits. Its inverse
+image is a $\Gm$-torsor. Indeed on a slice we first have a
+free finite \'etale $\mu_b$-torsor and then the contracted
+product with $\Gm$. The complement is closed as seen on
+these finite quotients by taking the images of the fixed
+loci of all nonidentity elements after \'etale splitting.
+On $P^{\rm f}$ the line and divisors of~\eqref{line}
+therefore descend. This open is flat lci of relative
+dimension $\ell d+N$ over $S$. On the preimage this
+holds with one more dimension by the construction of
+$\widetilde V$, and one can check the assertion locally
+using triviality of a multiplicative group torsor
+on Zariski opens.
+
+On each closed geometric fiber over $S$ the complement of
+$P^{\rm f}$ has dimension at most
+\[
+                         \ell d+\lfloor N/2\rfloor<N .
+\]
+Indeed each slice has fiber dimension at most $\ell d$
+by the contracted product description and the dimension
+of $\widetilde V$. A nontrivial stabilizer in the product
+fixes a projective point under some subgroup of order
+$r\ge2$ of the slice group. The nonzero coordinates
+of this point have indices in one congruence class
+modulo $r$, giving dimension at most $\lfloor N/2\rfloor$.
+Here all nontrivial subgroups are included.
+
+Tensor the descended relatively ample line with the
+pullback of a high power of an ample line on $Y$, and
+then take a sufficiently high power prime to $\ell$.
+This gives a very ample line $A$ over $S$ with
+\[
+                A|_{Y_1\times\PP^N}
+                    =A_1\boxtimes\cO_{\PP^N}(m),
+                         \qquad \ell\nmid m.
+\]
+We can take $N$ sections with common zeros disjoint from
+the entire nonfree locus, after a monogenic \'etale base
+extension of rank prime to $\ell$ if needed. Indeed
+incidence with that locus imposes $N$ independent
+conditions at each fixed geometric point and its dimension
+is strictly smaller than $N$ on each closed fiber. Choose
+over these fibers by Section~\ref{extension}. The
+intersection with the nonfree locus is then empty over
+$S$ by projectivity. Retain all notation after this
+possible base change.
+
+Take $W$ the \emph{derived} common zero scheme. Its
+truncation is projective over $S$ and it carries the
+restricted ample line. It lies in $P^{\rm f}$, hence it
+is quasismooth over $S$ of virtual dimension $\ell d$
+and is projective in the conventions of~\cite{GT}.
+No smoothness of the chosen intersection is required.
+The whole region $u\ne0$ is in the free open, in
+particular each $E_\rho\times\PP^N$ is an ordinary
+Cartier divisor there. Pull~\eqref{line} to $W$ and
+compute in $\B_d(S)$. We obtain
+\begin{align}
+  \ell\,\wt{W}{c_1(M^{-1})^a}
+      &=\sum_\rho n_\rho
+         \wt{E_\rho\times\PP^N}{c_1(A)^N
+                                c_1(M^{-1})^{a-1}}
+                                                        \notag\\
+      &=m^N\sum_\rho n_\rho
+                   \wt{E_\rho}{c_1(M^{-1})^{a-1}}
+                                                        \notag\\
+      &=m^N(-1)^{a-1}\mult(I)[X] .                      \label{finish}
+\end{align}
+The first equality uses additivity and the derived section
+formula. Namely the derived pullback of a divisor to $W$
+can equally be computed by restricting the $N$ equations
+of $W$ to that divisor. Thus all terms on the right
+are evaluated on smooth projective schemes even though
+$P^{\rm f}$ need not be proper. For the second equality
+$c_1(A)=c_1(A_1)+m\xi$ on this chart, and only the
+$\xi^N$ term contributes by~\eqref{pf}. The last equality
+is Proposition~\ref{local} on $u=1$.
+
+The coefficient of $[X]$ in~\eqref{finish} is prime to
+$\ell$ by~\eqref{congruence}. Transfer across the two
+possible base extensions multiplies $[X]$ by ranks prime
+to $\ell$, including the rank $\ell-1$ of the cyclotomic
+extension. This proves Theorem~\ref{divide}(ii) and
+completes the argument.
+
+\section{Examples, checks and dependencies}
+
+For $\ell=3$ and $d=1$, $I=(x,y^2)$ and $\mult(I)=2$.
+In the quotient lattice take the rays
+$(2/3,1/3)$ and $(1/3,2/3)$ between the coordinate
+rays. Adjacent pairs give lattice bases and the two
+exceptional curves have self-intersection $-2$ on the
+surface model. Their coefficients in $E$ are $2,1$.
+Thus $E^2=-6$, and the degree for~\eqref{sum} is $-2$.
+This illustrates why it is important to use $a-1$
+copies of $M^{-1}$ and one copy of the exceptional
+divisor. The self-intersection alone could vanish
+modulo the very prime under investigation.
+
+The first accompanying script tests~\eqref{node} with
+$u=v=w$, $\zeta=1+w^2$ in
+\[
+             (\Z/\ell^2)[w]\big/\Phi_\ell(1+w^2)
+\]
+for $\ell=2,3,5$. It keeps the monic group parameters,
+checks multiplication and the character, and compares
+determinant norms and translated section products.
+This includes rings where the evaluation points do
+not separate the fibers. It also checks the bound on
+the nonfree locus for small dimensions. A second script
+independently counts monomials outside powers of $I$
+and invariant monomials outside powers of $J_0$ in nine
+small examples. For instance for $\ell=5,d=2$, the last
+three eighth differences of the two length sequences
+are $156$ and $12\,187\,500$ respectively, with ratio
+$5^7$. These are
+consistency checks on explicit identities. The gluing,
+Chern operations and generation step require the
+written arguments.
+
+For independent review the dependency on~\cite{Smooth}
+is confined to the deduction of Theorem~\ref{main}.
+Sections~\ref{additive}--\ref{avoid} give
+Theorem~\ref{divide} directly. They use the ideas of
+\cite{Cob,Cyclic,Jets}, but need neither a field
+coefficient isomorphism nor a resolution of the jet
+compactification over a field. In particular no passage
+from a generic point to a local ring by continuity is
+used. The proof does not compare the two bivariant
+theories on general morphisms or give a localization
+sequence for either theory.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AKMW} D.~Abramovich, K.~Karu, K.~Matsuki and J.~W{\l}odarczyk,
+\emph{Torification and factorization of birational maps},
+J. Amer. Math. Soc. 15 (2002), 531--572, \arx{math/9904135v4}.
+\bibitem{Chern} T.~Annala, \emph{Chern classes in
+precobordism theories}, \arx{1911.12493v2}.
+\bibitem{GT} T.~Annala, \href{https://doi.org/10.2140/gt.2023.27.351}{\emph{Algebraic
+Spivak's theorem and applications}}, Geom. Topol. 27 (2023),
+351--396. Numbering refers to the published version.
+\bibitem{Chen} X.~Chen and H.~Ding, \emph{Comparison of Lazard
+ring and diagonal of algebraic cobordism}, \arx{2612.15456v1}.
+\bibitem{Haution} O.~Haution, \emph{Dimension of fixed loci
+of diagonalizable groups via algebraic cobordism},
+\arx{2602.17451v1}, especially Section 1.3.5.
+\bibitem{Cob} W.~Nilsson, with AI assistance, \draft{2fcc095b1407886d04966716ba64b686b725f0e2}{cobordism/cobordism.pdf}{Curvilinear projections and coefficients of algebraic cobordism},
+research draft, January 2027.
+\bibitem{Cyclic} W.~Nilsson, with AI assistance, \draft{467934c8b8f20a03004e2a8a809e4b18b7411768}{cyclic/cyclic.pdf}{Cyclic covers, cobordism coefficients and middle pairings},
+research draft, January 2027.
+\bibitem{Jets} W.~Nilsson, with AI assistance, \draft{a8f4baed8d9da7c9d1f956e974c413dd06bdd20a}{jets/jets.pdf}{Jet spaces and integral coefficients of smooth cobordism},
+research draft, January 2027.
+\bibitem{Smooth} W.~Nilsson, with AI assistance, \draft{6c3fc5e0748c7d89b4ff5d626d37950613d9f4fb}{derived/derived.pdf}{Smooth generation by derived blow-ups},
+research draft, January 2027.
+\bibitem{Rost} M.~Rost, \href{https://www.math.uni-bielefeld.de/~rost/data/bd.pdf}{\emph{Notes on the Degree Formula}}, December 2001.
+\bibitem{Stacks} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/07S7}{Tag 07S7},
+free finite locally free actions, and
+\href{https://stacks.math.columbia.edu/tag/01ZT}{Tag 01ZT},
+affineness under finite surjections.
+\end{thebibliography}
+\end{document}
