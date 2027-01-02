@@ -1,0 +1,1537 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 2 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{2 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\mc}{\mathcal}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\nulli}{\operatorname{null}}
+\newcommand{\co}{\mathrm d}
+\newcommand{\ch}{\chi}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\bx}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\err}{\operatorname{err}}
+\title{Prescribing higher two-primary groups\\on a fixed space of quadratic twists}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $W/k$ be a fixed multiquadratic extension of number fields.
+For each character of its Galois group choose any finite abelian
+two-group with perfect alternating pairing. We give a construction
+of one elliptic curve over $k$ whose quadratic twists by those
+characters have the prescribed two-primary Tate--Shafarevich groups,
+with only the four rational two-torsion points over $W$.
+This extends a first-descent result in a companion manuscript.
+We use separate sets of primes to detect entries of higher
+Cassels--Tate pairings and a finite version of Smith's method of
+relations on products. The construction also prescribes the
+multiplicities of the cyclic factors longer than the field degree
+over every intermediate field. For any fixed quadratic extension we can instead require a
+one-dimensional restriction kernel at any height permitted by
+the prescribed ground group.
+\end{abstract}
+
+\section{The results}
+Fix a finite multiquadratic extension $W/k$ of number fields.
+The trivial extension is allowed. Put $G=\Gal(W/k)$ and
+$V=G^\vee=\Hom(G,\F_2)$, viewed also in $k^\times/k^{\times2}$.
+Write $X_2(E/F)=\Sh(E/F)[2^\infty]$. For every $i\in V$ fix
+\begin{equation}\label{h:targets}
+ B_i=\bigoplus_{a=1}^L(\Z/2^a\Z)^{2e_{i,a}},\qquad
+ r_{i,j}=2\sum_{a\ge j} e_{i,a},\qquad r_{i,L+1}=0
+\end{equation}
+with $L\ge1$ and arbitrary nonnegative multiplicities, set to
+zero for $a>L$. Equivalently
+we can prescribe any finite abelian two-group with a perfect
+alternating $\Q/\Z$-valued pairing. Pair a point of maximum order
+with a point pairing to a generator at that order and split off
+the resulting hyperbolic plane. Iteration proves existence and
+uniqueness of the displayed type with its pairing.
+
+\begin{thm}\label{h:main}
+There are infinitely many geometrically distinct non-CM elliptic
+curves $E/k$ with full rational two-torsion $M$ for which
+\begin{equation}\label{h:result}
+ E(W)=M,\qquad X_2(E^i/k)\simeq B_i\qquad(i\in V)
+\end{equation}
+as paired groups. For each twist, restriction on Tate--Shafarevich
+groups is injective between every pair of intermediate fields,
+also modulo maximal divisible subgroups. All intermediate
+two-primary groups are finite.
+
+Moreover, let $F=W^H$, $N=[F:k]$ and $U=H^\perp\subseteq V$
+in the character sense. Simultaneously for all $F$ and $i$,
+the sum of twisted restrictions gives an isomorphism of paired groups
+\begin{equation}\label{h:mult}
+ \bigoplus_{\eta\in U} X_2(E^{i+\eta}/k)
+       \ \xrightarrow{\ \sim\ }\ N X_2(E^i/F).
+\end{equation}
+Here the right-hand side has the normalized pairing
+$b_N(Nx,Ny)=\langle x,Ny\rangle$, with brackets denoting
+Cassels--Tate. In particular the number of cyclic summands of order $2^a N$
+upstairs is $2\sum_{\eta\in U}e_{i+\eta,a}$ for every $a\ge1$.
+\end{thm}
+
+For instance, take any prescribed quadratic field $W/\Q$.
+We may require the ground two-primary group to be
+$(\Z/8\Z)^2$ and the group of the opposite twist to be
+$(\Z/4\Z)^4$. Over $W$ this gives two cyclic factors of order
+sixteen, four of order eight, and no other factors of order
+greater than two. The ordinary pairing
+on restrictions is scaled by the degree.
+
+\begin{thm}\label{h:fixed}
+Let $A/k$ have full rational two-torsion $M$. Suppose that
+$\dim\Sel_2(A^i/k)$ is even for every $i\in V$, and that
+\begin{equation}\label{h:alg}
+ \text{the unital $\F_2$-algebra generated by }
+ \rho(\Gal(\bar k/W))\text{ is }\End_{\F_2} M ,
+\end{equation}
+where $\rho(\sigma)T=\sigma(\tfrac12 T)-\tfrac12 T$ on $A[4]$.
+Then infinitely many common quadratic twists $E=A^u$ satisfy
+\eqref{h:result}, \eqref{h:mult} and the restriction and finiteness
+conclusions of Theorem~\ref{h:main}. The twist $u$ can be required
+to be trivial locally at any prescribed finite set of places.
+
+After a preparation depending on the targets, the ramified primes
+of $u$ outside a fixed finite set can all be held fixed except
+one. The remaining prime can range through a set of positive
+upper density among the primes of $k$ ordered by norm.
+\end{thm}
+
+Twisting changes $\rho$ only by a scalar-valued function.
+The hypotheses on $A$ are needed in our first descent.
+We do not claim they are necessary for the conclusions. In
+Theorem~\ref{h:main} the curve can vary and we use no hypotheses
+on the fields beyond those stated.
+
+Here is a second kind of prescription. For a finite abelian two-group
+$B$ and $0\ne z\in B[2]$, the height of $z$ is the largest $t$
+for which $z\in 2^t B$. Its possible values in \eqref{h:targets}
+are exactly $a-1$ with $e_{i,a}>0$.
+
+\begin{thm}\label{h:line}
+Let $W/k$ be any quadratic extension with character $\chi$.
+Fix $B_0,B_\chi$ as in \eqref{h:targets} and any $b$ with
+$e_{0,b}>0$. There are infinitely many geometrically distinct
+non-CM curves with full rational two-torsion satisfying
+\eqref{h:result} and
+\[
+ \ker\big(\Sh(E/k)\longrightarrow\Sh(E/W)\big)
+        =\langle z\rangle,\qquad z=[\chi T],\qquad
+                   \operatorname{ht}_{B_0}(z)=b-1 ,
+\]
+where $T$ is a prescribed nonzero label of the ordered two-torsion.
+The opposite twist has zero kernel. The same holds on the groups
+modulo divisibles. With the normalized pairing, $2X_2(E/W)$
+is the orthogonal sum of $B_0$ and $B_\chi$ with one pair of
+order $2^b$ in $B_0$ replaced by one of order $2^{b-1}$, dropping
+it if $b=1$.
+\end{thm}
+
+For example, one can take $B_0=(\Z/2^b\Z)^2$ and $B_\chi=0$
+for arbitrarily large $b$. The entire kernel has order two, yet
+for $b>1$ it is invisible in $B_0/2B_0$. The construction also
+applies to any attainable single marked line in the companion
+classification of fixed multiquadratic fields \cite{Pres}.
+
+\subsection{Comparison and strategy}
+For individual twist families the work of Smith
+\cite{SmI,SmII} is much stronger than a finite existence statement.
+Our question concerns simultaneous prescriptions within one
+\emph{given} space of characters, including the trivial character,
+with the same varying twist on every factor. Related simultaneous
+problems were studied by Burungale and Tian \cite[Part III, especially Section 8.3]{BT}
+and Tong \cite{Tong}. For the first pairing and the construction of
+large elementary summands see Kim and Yu \cite[Sections 3 and 6]{KY}.
+An especially close precedent is van Rijn \cite[Theorems 1.1 and 4.1]{Rijn}.
+For an elliptic curve over $\Q$ of conductor 431 he prescribes
+several paired groups of bounded exponent with a common varying prime.
+There the twist factors are prepared depending on the numbers of
+pairs and the level bound. His Theorem 1.1 keeps that preparation
+fixed for all assignments within those parameters.
+Here $W/k$ is fixed independently of the targets and the entire
+character space is used. Our one-prime assertion permits the
+preparation to depend on the assignment.
+
+The companion manuscript \cite{Sim} treats elementary groups and
+is an essential input. Its proof provides a first Selmer group
+on each factor and sufficiently many primes with each joint inertia
+pattern. To lift to higher levels we adapt the relations, governing
+cocycles and combinatorial argument of Smith
+\cite[Sections 7--8]{SmI}. We give the details because a product
+of twists is not automatically covered by a single-module
+distribution theorem. In particular a pair of vectors supported
+on different factors always has zero cross pairing. The tests
+needed here are exactly the linear functionals on the separate
+alternating matrices. When the first systematic spaces vanish, every nonzero
+test can be detected inside one factor. With marked classes we
+describe explicitly which tests this method detects.
+
+For each possible test direction we use one set of varying
+primes, disjoint from the other sets. A cocycle induced from a
+multiquadratic field lets us insert any binary function of these
+choices into a weighted sum of higher pairings. Lower pairings
+have weighted sum zero. A finite counting argument makes the
+inserted functions sufficiently equidistributed on every set of
+choices giving fixed earlier matrices. This gives a simultaneous
+law in a specially prepared finite experiment. No assertion about
+natural density in the family of all twists ordered by norm is
+used or implied.
+
+\section{First descent and higher forms}\label{h:first}
+\subsection{The preparation from the companion manuscript}
+Here are the facts used from \cite[Theorems 1, 2, 4 and 9,
+and Proposition 7]{Sim}. We give the details of the interface to the
+higher argument so the dependencies and the choices of primes are
+explicit. In Theorem~\ref{h:fixed} first incorporate the preliminary
+twist of \cite[Section 7]{Sim} into the initial curve $A$.
+This twist is locally trivial on the prescribed finite set.
+It gives arbitrarily large pairwise distances of the local
+conditions, preserves the parity and algebra hypotheses, and
+ensures the following property.
+\begin{quote}
+At each nonzero $g\in G$ there is an old odd prime of Frobenius
+$g$ at which every nonzero unramified label with values in $M$
+is excluded by the Kummer conditions on all the twists.
+\end{quote}
+These primes are retained in a set $S$ containing the bad,
+archimedean and dyadic places, the places of ramification of $W$
+and the prescribed places. The ordinary $S$-class group is trivial.
+When $G=1$ the property is vacuous. For Theorem~\ref{h:main} the
+initial curves for Theorem~\ref{h:fixed} are supplied by the
+construction of \cite[Section 7]{Sim}.
+
+We also allow the more general setting of
+\cite[Theorem 9]{Sim} without the displayed exclusion property.
+Write $Z_i\subseteq V\otimes M$ for the systematic subspace of
+classes satisfying the local conditions on $A^i$. In the preceding
+preparation $Z_i=0$. In the general setting suppose the two
+hypotheses of Theorem~\ref{h:fixed} hold, and that the local
+distances and unit dimensions are sufficiently large in the sense
+of \cite[Theorem 9]{Sim} for dimensions $r_{i,1}$. Specify alternating
+forms $D_i$ on $Z_i$ obtained from the initial pairings by the
+restrictions of a \emph{single} symmetric form on $V$ tensored
+with the Weil pairing $J$ on $M$. Suppose for now just that
+$r_{i,1}\ge\dim Z_i$. Use the construction \emph{before}
+prescribing the final pairing in \cite[Theorem 9]{Sim}.
+In its proof the reduced localization dimension to be realized
+is $r_{i,1}-\dim Z_i$, which is nonnegative and has the required
+parity. The capacity inequality in that theorem is needed only
+after forming these intersections, to get an elementary
+Tate--Shafarevich group. Here the first pairing may have a radical.
+Take the maximum of the required bounds
+for the finitely many possible reduced dimensions and allowed
+parities, using \cite[Lemma 8]{Sim}. We obtain the following data.
+
+\begin{enumerate}
+\item There is a fixed finite set of indices, called slots. At each
+slot $s$ choose a fresh odd prime outside $S$ split in $W$, with
+an element $\pi_s$ generating that prime away from $S$. The
+local squareclasses of $\pi_s$ at $S$ and every cross residue
+symbol at another slot are prescribed, compatibly with reciprocity.
+The product of the $\pi_s$ is locally square at $S$. It defines
+the additional common twist. The conditions concern different
+slots only. A slot may be given a finite list of candidate primes,
+with all the prescribed symbols across different slots. All
+candidates are distinct except where explicitly allowing a repeated
+representative of the same slot.
+\item On each resulting tuple, the two-Selmer group modulo the
+torsion Kummer plane has a space of representatives $Y_i$
+of dimension $r_{i,1}$. These are actual $M$-valued characters,
+written in the form
+\begin{equation}\label{h:firstclass}
+          v+\sum_s \ch_{\pi_s}\otimes T_s,\qquad v\in V\otimes M ,
+\end{equation}
+where $\ch_\pi$ denotes the additive quadratic character.
+The coefficients are fixed linear functions of the identified
+representative. The inertia maps $T_s$ vanish on $Z_i$.
+There is a common space $P$ with maps $Y_i\to P$ of kernels $Z_i$,
+whose images $P_i$ are in direct sum. The map given by $T_s$ is
+the restriction to each $P_i$ of a map $P\to M$. Every such map
+occurs as the inertia map of arbitrarily many slots. More precisely,
+the first-descent parameter can be taken sufficiently large that any
+fixed number of repetitions occurs before the array is fixed.
+\item A zero slot is one at which this map is zero. At its prime
+each representative is locally zero. More generally, if the
+representative has zero inertia at a slot then it vanishes locally
+there, since the Kummer plane of a ramified twist of a good curve
+at an odd place is transverse to the unramified plane. In particular
+a representative with zero coefficient at a given slot vanishes
+at \emph{all} its candidate primes. Its expression stays fixed when
+changing that slot, and each candidate can be selected.
+\end{enumerate}
+
+Here $P$ is the quotient of the prescribed localization image
+by its compulsory subspace, and the $P_i$ are the disjoint reduced
+intersections in \cite[Lemma 8 and Theorem 9]{Sim}.
+In the notation of its proof, every vector of $M^{\dim P}$ occurs
+as $z_s$ equally often. This is the source of the assertion about
+inertia maps, which would not follow from the abstract group sizes
+alone. Changing a basis of $P$ just permutes the maps.
+The linear equations of \cite[Section 3]{Sim} identify the spaces
+for every tuple with the stated symbols.
+
+\subsection{Successive images and forms}
+For factor $i$ and tuple $x$, let $A_{i,x}$ be the curve including
+the additional common twist. Define $U_{i,q}(x)\subseteq Y_i$
+to be the image of
+\[
+ 2^{q-1}:\Sel_{2^q}(A_{i,x}/k)\longrightarrow\Sel_2(A_{i,x}/k)
+\]
+modulo the torsion Kummer plane. Thus $U_{i,1}=Y_i$. The torsion
+plane itself lifts through every level using the Kummer classes
+of its rational points. It has dimension two since a fresh ramified
+prime acts on four-torsion by the sign on inertia.
+For $v,w\in U_{i,q}$ take a lift of $v$ at level $q$ and pair
+its Tate--Shafarevich class with that of $w$ by Cassels--Tate.
+Write the result as a bit $B_{i,q,x}(v,w)$.
+Then
+\begin{equation}\label{h:rad}
+ B_{i,q,x}\ \text{is well defined and alternating},\qquad
+                  \rad B_{i,q,x}=U_{i,q+1}(x).
+\end{equation}
+
+Indeed a difference of lifts maps to a class killed by $2^{q-1}$,
+whereas the class of $w$ is a $2^{q-1}$-multiple. Alternation follows
+by using the same higher lift when $v=w$. By Kummer exactness the
+image in the Tate--Shafarevich group is
+$2^{q-1}\Sh[2^q]$, with the free point contribution modulo two
+as kernel after removing the torsion plane. The two-primary group
+modulo its divisible part is finite, by finite two-torsion and
+the structure theorem for cofinitely generated groups, and the
+pairing is perfect there. On a paired cyclic summand of order
+$2^a$ the image is zero for $a<q$, the bit form is perfect for $a=q$,
+and it is zero on the two-torsion for $a>q$. The divisible part
+and the point contribution are present at every level. This proves
+\eqref{h:rad}. In particular a path with dimensions $r_{i,q}$ through
+the zero space at level $L+1$ gives rank zero and exactly $B_i$.
+See also \cite[Definition 4.11 and Example 4.13]{SmI}.
+
+We use the cochain definition for the exact sequence with its
+Kummer conditions
+\begin{equation}\label{h:seq}
+ 0\longrightarrow M\longrightarrow A_{i,x}[2^{q+1}]
+     \xrightarrow{2} A_{i,x}[2^q]\longrightarrow0 .
+\end{equation}
+This computes the preceding pairing by the usual Weil pairing
+identifications with $m=2^q,n=2$ in \cite[Theorem 1.3, Example 1.4 and Definition 3.2]{MS}.
+The local conditions are exact: a local Kummer class has a lift
+by taking the higher Kummer class of the same point, and the
+preimage condition follows by mapping to local $H^1$ of the curve.
+
+
+A history $\mathcal H$ through level $j-1$ specifies the forms on
+each factor with each new domain the preceding radical.
+Write $A_{i,j}=U_{i,j}\cap Z_i$ on such a history. The first
+domains are fixed by the preparation, so $A_{i,1}=Z_i$.
+
+\begin{thm}\label{h:law}
+There are finite experiments, with a size parameter tending
+to infinity, in which the first forms restrict to $D_i$ on
+$Z_i$. At each $1\le j\le L$, for any history $\mathcal H$
+and tuple $B$ of alternating forms on the indicated domains,
+\begin{align}
+ \Pr(\mathcal H,\ B_j=B)
+    &=2^{-d_j}\Pr(\mathcal H,\
+          B_{i,j}|_{A_{i,j}}=B_i'|_{A_{i,j}}\text{ for all }i)+o(1),
+                   \label{h:lawformula}\\
+ d_j&=\sum_i\left(\binom{\dim U_{i,j}}2-
+                     \binom{\dim A_{i,j}}2\right).\nonumber
+\end{align}
+Here $B_j$ is the random tuple and $B_i'$ denotes the $i$-th matrix
+of the specified tuple $B$.
+In particular, fix any first forms restricting to $D_i$ and
+satisfying $\dim A_{i,2}\le1$ on every factor. Every finite
+sequence of subsequent alternating forms on successive radicals
+occurs simultaneously. Its limiting probability including the
+first step is $\prod_{j=1}^L 2^{-d_j}$.
+\end{thm}
+
+For $j=1$ the history is empty. The estimate uses absolute error
+and makes no assumption that a history has positive probability.
+When $\dim A_{i,2}\le1$, alternation forces all subsequent
+restrictions to $A_{i,j}$ to vanish. When several marked vectors
+survive on the same factor, \eqref{h:lawformula} gives no law
+for their mutual entries.
+
+\section{Choosing the primes}\label{h:primes}
+
+\subsection{Local detection}
+Identify the additive character group of each local quadratic
+extension problem with $k_v^\times/k_v^{\times2}$. For $v\in S$,
+$T\in M$ and $\nu\in k_v^\times/k_v^{\times2}$ consider
+\begin{equation}\label{h:read}
+ \ell_{T,v,\nu}(w)=\inv_v(\nu\cup J(T,w_v))\quad\text{in }\F_2 ,
+\end{equation}
+where we identify $\tfrac12\Z/\Z$ with $\F_2$. These functionals
+separate each $Y_i$. Indeed the first representatives have injective
+localization at $S$ by their construction as lifts of a subspace of
+the localization image. Now use nondegeneracy of $J$ and of the
+local Hilbert pairing. Taking bases for $T$ and $\nu$ suffices.
+
+Fix a basis in each $P_i$ and extend their union to a basis of $P$.
+For each $1\le j\le L$, each $i$, coordinate functional $\lambda$
+on $P_i$, and choice in \eqref{h:read} from the fixed lists, write
+$e=(j,i,\lambda,T,v,\nu)$. Extend $\lambda$ by zero on the
+other basis vectors. For each $e$ reserve $j$ zero slots, called
+its prefix, and a slot $a_e$ of inertia map $T\lambda$.
+Take disjoint slots for distinct $e$. Reserve a last zero slot
+$r$ and leave all other slots constant. The required number of
+slots is fixed before the array is chosen and is available by
+Section~\ref{h:first}. Fix the array before growing $m$ below.
+
+For $[m]=\{1,\ldots,m\}$ let
+\[
+                g_e:[m]^{j+1}\longrightarrow\F_2
+\]
+be arbitrary functions, to be chosen in Section~\ref{h:count}.
+Their first argument indexes the $a_e$-slot and the others
+its prefix. We construct all these functions in one experiment.
+Sample the indices of all these slots independently and uniformly.
+If there are no tests the sole tuple is used.
+
+\subsection{Elementary conditions and old pairings}
+Write $G_k=\Gal(\bar k/k)$. In addition to the local classes
+at $S$ and the cross residue symbols, fix the values needed on
+the systematic pairs. For those pairs use the primitive cochains
+of \cite[Theorem 9]{Sim}, unramified outside $S$, for the kernel
+of the cup map $\Sym^2 V\to\Br(k)[2]$. Concretely, for a basis of
+this kernel choose bilinear representatives and primitives of their
+scalar cups. On $G_W$ the primitives are characters, invariant under
+conjugation by $G_k$, by the cochain identity. The change on a pair
+of systematic classes $\alpha,\beta$ is evaluation at
+$\alpha_1\beta_2+\alpha_2\beta_1$ of the sum of the Frobenius
+functionals of the new primes. We keep the individual Frobenius
+data in these fixed fields constant within each slot. Choose allowable
+data in all slots, then adjust the last one by products of squares
+to obtain the forms $D_i$. This uses the comparison and square
+calculation in \cite[Proposition 7 and Theorem 9]{Sim}.
+
+For precision about compatibility, use the elementary ray quotient
+of ideals away from $S$ by the principal ideals away from $S$ with
+generator square at $S$. Its exponent divides two by the $S$-class
+group assumption. Fixing the class of an allowable prime there
+permits an $S$-generator with the desired local squareclasses.
+Together with $W$ and the old primitive data this involves a
+fixed extension unramified outside $S$. Hence the slot data can
+be chosen first in this extension. All quadratic fields given
+by previously chosen prime generators are jointly disjoint from it,
+by their separate ramification. Chebotarev gives arbitrarily many
+candidates for each slot satisfying all the required symbols against
+previous candidates of different slots. The reverse symbols follow
+by reciprocity. The
+$S$-generator squareclass is unique given its local data at $S$,
+by injectivity of localization on the $S$-unit squareclasses.
+
+\subsection{Prefix fields and anchors}
+First choose all constant primes, a prime $r_0$ in the last slot,
+a prime $p_{0,e}$ called the anchor for each $a_e$, and $m+1$
+candidates for each prefix slot including a reference with index
+zero. Respect the elementary symbols and old data for this entire
+list. Write $\pi_{s,t}$ for the generators in a prefix slot $s$,
+with $0\le t\le m$. Only positive indices enter the sampled tuples.
+
+For the prefix of $e$ form the extension
+\[
+ L_e=k\big(\sqrt{\pi_{s,t}/\pi_{s,0}}:
+                   s\text{ in the prefix},\ 1\le t\le m\big),
+ \qquad \Gamma_e=\Gal(L_e/k).
+\]
+Its defining characters are independent by valuations. Let
+$\gamma_{s,t}\in\Gamma_e$ be the dual generators. For a tuple
+$\underline{u}\in[m]^j$ let $\eta_{\underline{u}}$ be the product
+of the sign characters indexed by its selected entries.
+All primes in slots outside that prefix split in $L_e$ since
+the two generators in each ratio have equal residue symbols there.
+
+All places of $S$ split there too. Fix auxiliary Frobenius
+lifts $\Sigma\subset G_k$ at distinct fresh odd primes splitting in
+all $L_e$ and separating $H^1_S(k,M)$, the characters unramified
+outside $S$. This uses at most the dimension of the $S$-unit
+squareclass group. Indeed the compositum of the $L_e$ is disjoint
+from the field of square roots of $S$-units by the distinct
+nonreference valuations. Apply Chebotarev to a basis of the
+dual of the latter squareclass group. In particular candidate
+characters of a given prefix slot have equal values on $\Sigma$.
+The bound for $|\Sigma|$ is independent of $m$.
+
+\subsection{Realizing an arbitrary row}\label{h:row}
+Process the $a_e$-slots one at a time. Fix $e$ and abbreviate
+$L_e,\Gamma_e,p_{0,e}$ by $L',\Gamma,p_0$ respectively.
+Let $R=\F_2[\Gamma]$ with the translation action. Fix a prime
+$\mathfrak P_0$ above $p_0$. For a row indexed by $t\in[m]$
+put
+\begin{equation}\label{h:encode}
+ H_t=\sum_{\underline{v}\in[m]^j}g_e(t,\underline{v})
+                 \prod_s([\gamma_{s,v_s}]-[1])\in R.
+\end{equation}
+The corresponding integral products have the property
+\begin{equation}\label{h:sign}
+ \eta_{\underline{u}}\left(\prod_s([\gamma_{s,v_s}]-[1])\right)
+              =(-2)^j{\bf1}_{\underline{u}=\underline{v}},
+\end{equation}
+extending the sign by linearity. We will use the additional
+factor of two gained when changing an integral lift of $H_t$.
+
+We seek a fresh split prime $p$ of $k$ in $L'$, a prime
+$\mathfrak P$ above it and $\beta_p\in L'^\times$ with
+\begin{equation}\label{h:beta}
+ (\beta_p)^{S_{L'}}=\mathfrak P/\mathfrak P_0,\qquad
+                  \pi_p=\pi_{p_0}\Nm_{L'/k}\beta_p .
+\end{equation}
+Here the superscript means the ideal off the places over $S$.
+We impose the following local conditions.
+\begin{itemize}
+\item Above the place $v$ of $e$ prescribe the tuple of squareclasses
+$\nu H_t$, using the Shapiro coordinate ordering fixed by a
+prolongation at $v$. Above the other places of $S$ prescribe squares.
+At each place of $S$ the representatives can be taken to have
+product \emph{exactly} one. Indeed the augmentation of $H_t$ is
+zero, so take the inverse product of the other entries at the
+last position. All places involved split in $L'$.
+\item Above every prefix candidate, every constant prime, $r_0$,
+the other anchors, all candidates of previously processed slots,
+and the primes of $\Sigma$, prescribe units close to one.
+At $\mathfrak P_0$ prescribe an inverse uniformizer and at the
+other primes over $p_0$ units close to one.
+\end{itemize}
+All approximations are sufficiently close to fix the indicated
+squareclasses. In particular \eqref{h:beta} preserves the
+generator data of $p_0$ at $S$ and its values on $\Sigma$.
+
+There is an additional Frobenius prescription. Let $K/k$ be
+the finite Galois extension carrying the elementary quotient at
+$S$, the old primitive data including $W$, and all the governing
+cocycle extensions already constructed, as described below.
+Include also the quadratic fields of the constant primes, $r_0$,
+the other anchors, candidates of previously processed $a$-slots
+and all prefix primes with one exception. In our own prefix
+include just the references, since the nonreference fields
+then lie in $KL'$. Do not include the generator field of $p_0$
+or the other candidates of the same $a_e$. Each row of this
+slot uses the same $K$. We require Frobenius at $p$ to agree,
+with suitable prolongations, with Frobenius at $p_0$ on $K$.
+
+By induction the earlier governing extensions ramify only at
+$S$, their respective prefix primes, their anchors and their
+own candidates. Thus $K$ is unramified at $p_0$ and at every
+nonreference prime of the present prefix. It follows that
+$K\cap L'=k$, since each nontrivial quadratic subfield of $L'$
+ramifies at one of the latter primes.
+
+\begin{lem}\label{h:ray}
+All these requirements can be met simultaneously, avoiding
+any given finite set of primes for $p$.
+\end{lem}
+\begin{proof}
+Use weak approximation to choose $\beta_0\in L'^\times$ with the
+stated local data. Include any further ramification places of
+$K/k$ with local target one. Take a sufficiently deep
+Galois-invariant ray modulus of $L'$ on the indicated places,
+including real signs. Let $\mathfrak a$ be the ideal of $\beta_0$
+away from this modulus. The ray field $D'/L'$ is abelian and
+$D'/k$ is Galois. Since $\Gal(KL'/L')\simeq\Gal(K/k)$,
+\[
+                     D'\cap KL'\ \subseteq\ L'K^{\rm ab}
+\]
+where $K^{\rm ab}$ is the maximal abelian subextension of $K/k$.
+
+Use arithmetic Frobenius. The action of $\mathfrak a$ on
+$L'K^{\rm ab}/L'$ is that of $p_0$ on $K^{\rm ab}/k$.
+Indeed local reciprocity is compatible with norms. At $S$
+the norms can be made arbitrarily close to one by the product-one
+choice. At the other places in the modulus they are also close to
+one except at $p_0$, where the norm has valuation $-1$ and
+$K/k$ is unramified. Choose the approximations within the relevant
+local Artin kernels at all the other places. The principal idele
+has trivial Artin symbol, giving the assertion. This argument
+retains abelian quotients of higher exponent as well.
+
+Thus the desired action of $\mathfrak a$ on $D'$ and the lift
+of the prescribed Frobenius to $KL'$ fixing $L'$ agree on their
+intersection. Apply Chebotarev over $k$ in the compositum, taking
+a prolongation with the required element. The underlying prime
+$\mathfrak P$ of $L'$ has residue degree one over $p$ and ray
+class $[\mathfrak a]$. Multiply $\beta_0$ by a ray generator
+of $\mathfrak P/\mathfrak a$. This gives \eqref{h:beta} with
+the required local data, including valuation $-1$ at the anchor
+prime and zero at all the other prescribed primes off $S$.
+\end{proof}
+
+\subsection{Local representatives of the cocycles}
+By Shapiro's lemma use the quadratic character of $\beta_p$
+to define a continuous cocycle $\Phi_p:G_k\to R$. Its restriction
+to $G_{L'}$ has as coordinates the conjugates of this character,
+with identity coordinate the character itself. By the governing
+extension we mean that cut out by
+$\sigma\mapsto(\Phi_p(\sigma),\bar\sigma)\in R\rtimes\Gamma$.
+It has at most the ramification just used in the induction.
+The slot conditions are as follows.
+\begin{enumerate}
+\item Above $S$ the restrictions of $\Phi_p$ are zero except at
+$v$, where the restriction is exactly $\nu H_t$ as a character.
+At a tame inertia generator $\tau_p$ for the prolongation in
+Lemma~\ref{h:ray} the value is $[1]$. At the anchor the
+restriction is independent of the row.
+\item The restriction is zero at all constant primes, $r_0$,
+the auxiliary primes of $\Sigma$, and all candidates and anchors
+of other tests. For previously chosen primes this follows from
+local squareness at every prime above them and splitting in $L'$.
+For later choices it follows by matching Frobenius with that
+of their anchors in the earlier governing extensions. Outside
+$S$, the current prefix, $p_0$ and $p$ the cocycle is unramified.
+\end{enumerate}
+In particular the elementary symbols and old conditions hold across
+all the lists, including those for the present prefix by the
+reference fields and splitting in $L'$.
+
+At a prime $z$ of the present prefix, including a reference,
+we need a statement on cocycles. Local squareness above $z$
+shows that the restriction to a decomposition group vanishes on
+its intersection with $G_{L'}$. It therefore inflates from the
+decomposition subgroup of $\Gamma$. On that subgroup $R$ is a
+sum of regular modules, so the restriction is a coboundary
+$(\bar\sigma-1)t_{p,z}$. The homomorphism
+\[
+             G_{L'}\longrightarrow\bigoplus_{p\in a_e}R,
+                     \qquad g\longmapsto(\Phi_p(g))_p
+\]
+is onto. Indeed the conjugates of $\tau_p$ give the entire
+regular basis in the $p$-component and zero in the others, by
+the separate candidate valuations. Choose $g_z$ mapping to the
+entire tuple $(t_{p,z})_p$. Conjugate the prolongation at $z$
+by this one element. For every $p$ the cocycle identity gives
+\[
+       \Phi_p(g_z\sigma g_z^{-1})=
+          \Phi_p(\sigma)+(1-\bar\sigma)\Phi_p(g_z)=0
+                   \qquad(\sigma\text{ in the original local group}).
+\]
+Make these choices before defining signatures. The other tests
+have zero restriction at $z$ for every prolongation, and elementary
+symbols are unchanged by conjugation. Thus the restrictions vanish
+as cochains simultaneously at all the needed prefix primes.
+
+\section{Relations among lifts on a product}\label{h:faces}
+Fix $e=(j,i,\lambda,T,v,\nu)$. Fix every choice outside its $a$-slot
+and prefix, including the last prime. Write this product as
+\[
+ X=\mathcal A\times\prod_{s=1}^j X_s,\qquad
+ x=(p,\underline{u}),\qquad d=j+1,\qquad
+ |\mathcal A|=|X_s|=m .
+\]
+The coordinates are $a$ and the $j$ prefix indices. Work on an arbitrary factor $h$.
+Let $\mathcal T=A^h[2^\infty]$ with its original $G_k$-action.
+Use a common identification of the geometric groups on all these
+twists with $\mathcal T$, so that the action at $x$ is the original
+action multiplied by
+\begin{equation}\label{h:twistsign}
+ \epsilon_x(\sigma)=\epsilon_*(\sigma)
+   (-1)^{\ch_{\pi_p}(\sigma)}\eta_{\underline{u}}(\bar\sigma),
+ \qquad \bar\sigma\in\Gamma_e .
+\end{equation}
+The common sign includes the reference prefix and the frozen slots.
+Write $\co_x$ for the resulting cochain differential. Its restriction
+to $M$ is independent of $x$. At $S$ and every frozen selected prime
+the actions and Kummer conditions coincide across $X$. At any
+selected varying prime this holds across the face fixing its
+coordinate, by equality of the local squareclasses.
+
+\subsection{Normalizations}
+Fix a tame inertia generator at each slot candidate, using those
+already chosen at the $a$-primes. For $1\le q\le j$ let
+$\cV_q(x)$ consist of actual Selmer cocycles at level $q$ which
+vanish on the chosen generator at the first prefix prime of $x$.
+There are exact sequences
+\begin{equation}\label{h:sigseq}
+ 0\longrightarrow\cV_{q-1}(x)\longrightarrow\cV_q(x)
+    \xrightarrow{2^{q-1}} U_{h,q}(x)\longrightarrow0,
+                        \qquad \cV_0(x)=0 .
+\end{equation}
+Indeed this inertia acts by $-1$. The torsion Kummer plane
+evaluates isomorphically to $M$ there, whereas the representatives
+\eqref{h:firstclass} vanish. Subtract the lift of a torsion Kummer
+class to obtain the prescribed representative on reduction. The
+adjusted lift has inertia in $\mathcal T[2^{q-1}]$ because
+its reduction is zero there. This value
+can be removed by a coboundary, whose effect is $-2D$ for
+$D\in\mathcal T[2^q]$. A normalized coboundary has $D\in M$ and
+is zero. The description of the kernel follows by pulling back
+local Kummer conditions under inclusion.
+
+The \emph{signature} of a normalized cocycle is the tuple of
+its values on $\Sigma$ and on the chosen inertia generators at
+\emph{all} selected slots, indexed by slot. The signature is
+injective on $\cV_q(x)$. Indeed for zero signature the character
+$2^{q-1}\phi$ is unramified outside $S$ and zero on $\Sigma$.
+At unselected good odd primes the Kummer conditions are unramified.
+At selected primes the inertia action is by signs, so its values
+on pro-odd inertia add nothing. Thus the character vanishes by
+the choice of $\Sigma$ and we descend on $q$ using
+\eqref{h:sigseq}. The number of possible signatures and of sets
+of such signatures depends on the fixed preparation and $L$,
+but is bounded independently of $m$.
+
+\subsection{A correction cochain}
+A weight $c\in\Z_2^X$, with $\Z_2$ the two-adic integers,
+is a relation if the sum on each coordinate line is zero.
+In particular the sums vanish \emph{integrally}, as in
+\cite[Definition 7.2]{SmI}. We allow any support. On a face $F$
+fixing $t$ coordinates, set $A_F(f)=\sum_{x\in F}c_x f_x$ and
+write $A_X$ for the full sum. When using a face alone we need
+only zero sums on its own lines.
+
+Suppose that on the support of $c$ we have normalized lifts
+$\phi_x\in\cV_q(x)$ of one common signature. Regard their values
+as lying in $\mathcal T[2^j]$. The values of $2^{j-1}\phi_x$ on
+the prefix inertia generators vanish. Its value on the selected
+$a$-inertia is the same $T'$ for all $x$. It is zero if $q<j$
+or $h\ne i$, and lies in $\langle T\rangle$ otherwise. Choose
+$D\in\mathcal T[2^{j+1}]$ with $2^jD=T'$, taking $D=0$ if $T'=0$.
+With tildes denoting coefficientwise lifts by zero and one to
+$\Z_2[\Gamma_e]$, define
+\begin{equation}\label{h:PW}
+ P_x(\sigma)=\eta_{\underline{u}}(\widetilde{\Phi_p(\sigma)})D,
+       \qquad W_x=\phi_x-2P_x .
+\end{equation}
+Here $P_x$ is a cochain, with no cocycle condition imposed.
+
+If there are $f$ free prefix coordinates on $F$, then
+\begin{equation}\label{h:gains}
+ A_F(P)\in 2^f\mathcal T[2^{j+1}],\qquad
+ A_F(\co_x P_x)\in 2^{f+1}\mathcal T[2^{j+1}]
+\end{equation}
+pointwise. For the first assertion keep $p$ fixed and expand
+$\eta_{\underline{u}}(\gamma)$ as a product of signs $1-2b_s$.
+Terms missing a free prefix coordinate vanish by its line sum.
+For the second, before applying $\eta_{\underline{u}}$ the differential
+at $\sigma,\tau$ has the three terms
+\[
+ \widetilde{\Phi_p(\sigma)}D
+ +[\bar\sigma]\widetilde{\Phi_p(\tau)}
+       \epsilon_*(\sigma)(-1)^{\ch_{\pi_p}(\sigma)}\sigma D
+ -\widetilde{\Phi_p(\sigma\tau)}D .
+\]
+The coefficients here are in $\mathcal T[2^{j+1}]$ and independent
+of $\underline{u}$. They vanish modulo twice that module, by the
+cocycle equation for $\Phi_p$ and trivial action on the quotient
+identified with $M$ by $2^j$. The same sign expansion proves
+the extra divisibility.
+
+\begin{lem}\label{h:face}
+For any face $F$ fixing $t$ coordinates, $1\le t\le d$,
+\begin{equation}\label{h:facesum}
+                    2^{t-1}A_F(W)=0 .
+\end{equation}
+This holds using just the lifts and relations in $F$. On the
+whole product $A_X(W)=A_X(\phi)=0$.
+\end{lem}
+\begin{proof}
+For $t=d$ the multiplier kills $\mathcal T[2^j]$. Descend on $t$.
+Partition into faces fixing one more coordinate. By induction
+$\Theta=2^{t-1}A_F(W)$ takes values in $M$. It is a cocycle.
+Indeed, compare its ordinary differential with the sum of the
+twisted differentials. Expand \eqref{h:twistsign} in the free
+coordinates as products of signs $1-2b$. The common sign has no
+effect on $\Theta$. Each term using $\ell\ge1$ coordinates is
+a combination of action terms applied to
+$2^{t+\ell-1}A_{F'}(W)$ on faces fixing those extra coordinates,
+which vanish by induction. What remains is
+$-2^tA_F(\co_xP_x)=0$ by \eqref{h:gains}, since $f\ge j-t$.
+
+The cocycle vanishes on $\Sigma$. The $\phi_x$ have the same
+values there. In $2^t A_F(P)$ either $a$ is free and the identical
+$\Phi_p$-values cancel along its lines, or $a$ is fixed and
+$f=j+1-t$, enough for vanishing by \eqref{h:gains}. The same
+argument on inertia applies at frozen selected primes and at the
+anchor. Away from the indicated support there
+is no ramification.
+
+At a prefix candidate prime $z$ of coordinate $s$ the $\Phi_p$
+restrictions are constant in $p$, so again the correction vanishes
+after summation. The values of $\phi_x$ at its inertia generator
+are $C_s{\bf1}_{x_s=z}$ with $C_s$ a signature entry. These
+cancel unless $s$ alone is free, when $t=j$ and
+$2^{j-1}C_s=0$. At an $a$-candidate $z$ apply the same reasoning
+directly to $W_x$. Its inertia value is
+$(C_a-2D){\bf1}_{p=z}$ since
+$\Phi_p(\tau_z)={\bf1}_{p=z}[1]$, and $2^{j-1}(C_a-2D)=0$.
+This proves $\Theta\in H^1_S(k,M)$ and hence $\Theta=0$.
+
+Summing the faces for $t=1$ gives $A_X(W)=0$.
+Also $2A_X(P)=0$ by the $j$ free prefix coordinates, proving
+the last assertion.
+\end{proof}
+
+\section{Completion and evaluation}
+\begin{lem}\label{h:completion}
+Suppose $c$ is a relation on $X$ with $c_y=1$.
+If every point of the support except $y$ admits a normalized
+level-$q$ lift with a specified signature, so does $y$.
+\end{lem}
+\begin{proof}
+Choose the common correction in \eqref{h:PW} from the given
+signature and put
+\[
+                    \phi_y=-\sum_{x\ne y}c_x\phi_x .
+\]
+This cochain has values in $\mathcal T[2^q]$. We have
+$A_X(\phi)=A_X(W)=0$, the second by \eqref{h:gains}.
+The face identity \eqref{h:facesum} holds on faces missing $y$.
+For faces containing $y$ prove it in increasing order of $t$.
+For $t=1$ subtract the other parallel faces from the full sum.
+For the next step use twice the preceding identity and subtract
+the parallel subfaces missing $y$. This proves every identity
+without assuming a cocycle property at $y$.
+
+The sign expansion from Lemma~\ref{h:face} now gives
+$A_X(\co_x W_x)=0$. Indeed the constant term uses $A_X(W)=0$
+and a term with $\ell$ additional fixed coordinates has a
+multiplier $2^\ell$. By \eqref{h:gains},
+$A_X(\co_x P_x)=0$ as well. Hence $A_X(\co_x\phi_x)=0$,
+which gives $\co_y\phi_y=0$.
+
+At $S$ and the frozen selected primes all the local conditions
+are the same, so the Kummer conditions hold by linearity.
+At a selected varying prime of $y$ fix its coordinate to obtain
+a face $F$ with $A_F(W)=0$. At an $a$-prime
+$2A_F(P)=0$ by the $j$ free prefix coordinates. At a prefix
+prime the restrictions of $\Phi_p$ coincide in $p$, giving
+$A_F(P)=0$ locally by the $a$-line sums. Thus $A_F(\phi)=0$
+on the decomposition group in either case. All twists in $F$
+have the same action and Kummer condition at this prime, so we
+obtain the required condition and the common inertia value,
+using $\sum_{x\in F}c_x=0$. At an unselected varying candidate
+the inertia sum is zero, using the face with that candidate
+and unramifiedness off the face. The remaining good odd primes
+are unramified. The specified values on $\Sigma$ and at fixed slots
+follow from the full sum. This proves normalization and gives
+the entire signature.
+\end{proof}
+
+\begin{prop}\label{h:pair}
+Let $c$ be a relation. On its support suppose the first inputs
+$v_x=2^{q-1}\phi_x$ have normalized lifts of one signature.
+Suppose the second input $w\in U_{h,q}(x)$ has a common
+representative \eqref{h:firstclass} of zero inertia in every
+varying slot, including $a$. Then
+\begin{equation}\label{h:weight}
+ \sum_x c_x B_{h,q,x}(v_x,w)
+       = \ell_{T',v,\nu}(w)\sum_x c_x g_e(x)\quad\text{in }\F_2 .
+\end{equation}
+In particular the sum is zero when $q<j$ or $h\ne i$.
+\end{prop}
+\begin{proof}
+First take global cocycles $F_x$ with values in
+$\mathcal T[2^{q+1}]$, for the actions at $x$, with
+$2F_x=\phi_x$ on cochains. These exist because the obstruction
+in $H^2(k,M)$ vanishes locally everywhere by the Kummer conditions,
+and localization is injective by Brauer reciprocity since
+$M\simeq\mu_2^2$. A discrepancy by a coboundary can be removed by
+lifting the cobounding element. No global Selmer condition is
+asserted for $F_x$.
+
+Consider the cochain $\Delta=A_X(F-P)$, calculated inside
+$\mathcal T[2^{j+1}]$. It takes values in $M$ by $A_X(W)=0$.
+It is a global cocycle. In fact $A_X(\co_x P_x)=0$ by
+\eqref{h:gains}. For the differential of $\Delta$, every
+nonconstant term of the sign discrepancy involves
+\[
+             2^\ell A_{F'}(F-P)=2^{\ell-1}A_{F'}(W)=0
+\]
+on a face fixing $\ell\ge1$ coordinates. The constant sign has
+no effect on $\Delta$.
+
+For each place $u$ take local Kummer lifts $\phi^+_{x,u}$ with
+$2\phi^+_{x,u}=\phi_x|_u$ on cochains, again adjusting by a
+coboundary if necessary. By the definition of the pairing for
+\eqref{h:seq}, the local terms are the invariants of
+$(F_x|_u-\phi^+_{x,u})\cup_J w$. The global primitive in
+\cite[Definition 3.2]{MS} can be zero since $\co_xF_x=0$.
+In the weighted sum subtract the invariant sum of the global
+class $\Delta\cup_J w$, which is zero. We are left at $u$ with
+the cup of $w$ against
+\begin{equation}\label{h:local}
+                  A_X(P)|_u-\sum_x c_x\phi^+_{x,u}.
+\end{equation}
+This expression is an $M$-valued local cocycle. All two-adic
+linear combinations above are on finite two-primary modules.
+
+At $S$ and all frozen selected primes the second term is in
+the first Kummer subgroup. Indeed the local actions and conditions
+coincide, and the sum doubles to zero by $A_X(\phi)=0$. Use the
+preimage condition for Kummer classes. Hence it pairs to zero
+with $w$ by local duality. The first term is zero at all those
+places except possibly $v$, by the construction of the $\Phi_p$.
+At all varying candidates $w$ itself vanishes locally, by the
+zero-inertia property of Section~\ref{h:first}. At the anchor
+$A_X(P)$ vanishes by the $a$-line sums. At this prime and the
+remaining good odd places all terms still to be paired are
+unramified and give zero.
+
+At $v$ we have $\Phi_p|_v=\nu H_t$ for the row $t$ of $p$.
+Lift \eqref{h:encode} directly to the indicated integral expression,
+multiplying pointwise by a zero-one lift of $\nu$. The discrepancy
+from the coefficientwise lift is twice an integral group-ring
+element for each $p$. In the sum it is killed by the $j$ free
+prefix factors, since $2^{j+1}D=0$. Equation \eqref{h:sign}
+therefore gives
+\[
+                   A_X(P)|_v=T'\nu\sum_x c_xg_e(x).
+\]
+Using \eqref{h:read} proves \eqref{h:weight}.
+\end{proof}
+
+\section{Counting simultaneous histories}\label{h:count}
+Fix a history $\mathcal H$ through level $j-1$ with $j\ge1$.
+Write $U_{h,j}$ for the indicated spaces and
+$A_{h,j}=U_{h,j}\cap Z_h$.
+
+\subsection{Detection of a test}
+The dual space of the possible tuples of alternating forms is
+$\bigoplus_h\bigwedge^2 U_{h,j}$. Consider any Fourier test
+\[
+  \xi\in\bigoplus_h\bigwedge\nolimits^2 U_{h,j},
+             \qquad
+  \xi\notin\bigoplus_h\bigwedge\nolimits^2 A_{h,j}.
+\]
+For some $i$ and some coordinate $\lambda$ of $P_i$ the contraction
+$w_*=\iota_\lambda\xi_i$ is nonzero. Indeed the common kernel of
+the coordinates is $A_{i,j}$, so the common kernel on bivectors
+of contraction by them is its exterior square, as seen in a basis
+adapted to $A_{i,j}$. We have $\lambda(w_*)=0$.
+Choose $\ell_{T,v,\nu}$ detecting $w_*$ by \eqref{h:read}.
+This fixes a prepared $e=(j,i,\lambda,T,v,\nu)$.
+
+On factor $i$ at each level through $j$ choose a basis adapted to
+$\ker\lambda$, so at most one vector has nonzero $a$-inertia.
+On the other factors every vector has zero $a$-inertia.
+By alternation each entry can therefore be oriented so its
+second input has zero $a$-inertia. All inputs vanish on the
+prefix inertias. Thus the second input in this orientation is a
+common global character on the slice $X$ of Section~\ref{h:faces},
+by \eqref{h:firstclass}. For the test at level $j$ the total
+coefficient in \eqref{h:weight} is precisely
+$\ell_{T,v,\nu}(w_*)=1$, since $T'=\lambda(v_x)T$ on the tested
+factor at that level. This uses exactly the entries of the
+separate alternating matrices.
+
+\subsection{Closed subsets of the product}
+Call a subset $D\subseteq X$ closed if $y\in D$ whenever a
+relation supported on $D\cup\{y\}$ has coefficient one at $y$.
+Intersect the given history in $X$ with the strata where the
+sets of signatures of all $\cV_q(x)$, for $q\le j$ on all factors,
+are prescribed. There are at most $C$ such disjoint subsets for
+a constant independent of $m$ and the other fixed coordinates.
+
+We claim that each of these subsets is closed. For a point $y$
+as in the definition, Lemma~\ref{h:completion} gives at $y$
+every signature occurring on the subset. Induct on $q$.
+The first space is already fixed. Whenever all domains up through
+$q$ agree, \eqref{h:sigseq} gives equality of the cardinalities
+of the normalized lift groups at that level. By signature
+injectivity and inclusion the signature sets agree. The reduction
+of a signature identifies the same first representative across
+the enlarged subset. Indeed the inertia entries recover its
+projection to $P_h$ by the spanning property. Subtract the chosen
+lift of this projection in \eqref{h:firstclass}. Its values on
+$\Sigma$ are constant in this slice by our auxiliary Frobenius choices. The remaining
+character, unramified outside $S$, is determined by $\Sigma$.
+
+Thus a common signature for a lift of each desired first input
+can be used also at $y$. For $q<j$ apply \eqref{h:weight} to
+the relation including $y$, with the orientations just chosen.
+The right side is zero. Each entry is constant away from $y$
+and the sum of all weights is zero. Since $c_y=1$, the entry at
+$y$ agrees as well. Radicals give the next domains, proving
+the induction. At $q=j$ only equality of signature sets is
+needed. This proves closedness. On each closed stratum and for
+each relation supported on it we now have
+\begin{equation}\label{h:dot}
+  c\cdot\langle \xi,B_j\rangle=c\cdot g_e\quad\text{in }\F_2
+\end{equation}
+by Proposition~\ref{h:pair} at the top level, where $B_j$ denotes
+the tuple of forms.
+
+\subsection{A finite discrepancy estimate}
+Here is the special case of \cite[Proposition 7.9]{SmI} that we
+need. The matrix of line sums over $\Z_2$ has
+$D_0=(j+1)m^j$ rows. A column belongs to the closure of a set
+of columns exactly when it belongs to their $\Z_2$-span.
+This span is a free module of rank at most $D_0$, generated by
+at most $D_0$ of those columns, by reduction modulo two \emph{in
+the span} and Nakayama's lemma. Hence there are at most
+$(1+|X|)^{D_0+1}$ closed subsets. On any such subset a binary
+function annihilating the integral relations is determined by its
+values on those generators, giving at most $2^{D_0}$ functions.
+This argument needs no saturation of the column span in the
+ambient module.
+
+For $C$ disjoint closed sets there are at most
+$\exp(O(CD_0\log(2|X|)))$ choices of the sets and such correction
+functions. Take independent uniform bits for $g_e$ on $X$. For
+each fixed choice the corrected signs on its union are independent
+unbiased signs. The exponential bound for sums of independent
+signs and a union bound give one $g_e$ for which \emph{all} these
+sums are
+\[
+          O\left(\sqrt{C D_0\log(2|X|)|X|}\right)=o(|X|).
+\]
+Choose such a function for each $e$ before \eqref{h:encode}.
+The signature bound was available from the fixed ambient groups.
+Thus the estimate applies even though the actual partition can
+depend on all the functions.
+
+\begin{proof}[Proof of Theorem~\ref{h:law}]
+By \eqref{h:dot} the test differs from $g_e$ on each stratum by
+an admissible correction. The sum of its signs on the history,
+divided by the size of the \emph{whole} slice, is $o(1)$ uniformly
+in the fixed choices. Average over those choices.
+In Fourier inversion on the product of alternating matrix spaces
+the only terms left up to $o(1)$ are the tests in
+$\bigoplus_i\bigwedge^2 A_{i,j}$. Their sum gives exactly the
+right side of \eqref{h:lawformula}, since restriction of
+alternating forms to each subspace is onto. There are finitely many
+histories and tests. At level one the restrictions are the fixed
+$D_i$. If no more than one marked direction survives on each factor,
+the later restrictions are identically zero. Induction proves the
+probability assertion, including positivity for all sufficiently
+large finite $m$.
+\end{proof}
+
+\section{One free prime and a finite menu of twists}
+There is a useful uniformity in Theorem~\ref{h:law}. Fix the initial
+preparation, dimensions $r_{i,1}$, forms $D_i$ and length $L$.
+A path here means a sequence of $L$ steps as in the final
+assertion of that theorem, including the first step. Its weight
+is $\prod_{j=1}^L2^{-d_j}$.
+
+\begin{thm}\label{h:menu}
+For any $\varepsilon>0$ there is a positive-density Chebotarev set
+of prime ideals $\mathfrak l$ of $k$ and a fixed finite list
+of common twists $u_t$ with the following property.
+Each $\mathfrak l$ has an $S$-generator $\pi_{\mathfrak l}$
+in prescribed local squareclasses. For \emph{every} such prime the
+fraction of indices $t$ in the list for which the additional twist
+$u_t\pi_{\mathfrak l}$ realizes a specified path differs from its
+weight by at most $\varepsilon$, simultaneously for all paths.
+The prime is outside the supports of the list away from $S$.
+\end{thm}
+
+\begin{proof}
+Choose the product size $m$ large enough for the uniform error
+in the proof of Theorem~\ref{h:law}, then perform the construction.
+Now vary only the zero slot $r$ that was held constant throughout.
+The first representatives are independent of this slot and vanish
+locally there. Use a single finite Galois extension carrying the
+elementary ray quotient, $W$, the old primitive data, all the
+generator fields of candidates and references of \emph{other}
+slots and all the final governing cocycle extensions. Omit the
+generator field of $r_0$ itself and the auxiliary ray fields used
+to construct the candidates. This extension is unramified at
+$r_0$, and each $\Phi_p$ is zero on its decomposition group.
+
+Choose primes with the Frobenius of $r_0$ in this extension,
+up to conjugacy, and avoid the finitely many primes used elsewhere.
+Use a prolongation giving the indicated element. The generator is
+chosen by the ray condition, with reverse symbols from reciprocity.
+The first domains and prescribed old entries are unchanged. The
+cocycle conditions still hold on replacing $r_0$ by this prime,
+and all representatives have the same values on $\Sigma$ because
+the coefficient of this slot is zero. The matrices themselves may
+change. The discrepancy estimate applies uniformly to all the new
+signature partitions, starting at level one. Taking the list of
+products over all other choices proves the claim.
+\end{proof}
+
+For a prescribed path choose the error less than half its positive
+weight. Summing successes over these primes of norm at most $Y$
+gives $\gg Y/\log Y$ by Chebotarev. Each prime supplies at least
+one distinct twist, since its ramification cannot be supplied by
+the fixed list. The norms of their relative quadratic discriminants
+are bounded by a fixed multiple of $Y$. By taking a limsup over
+the finitely many indices, one \emph{fixed} $t$ works for a set
+of primes of positive upper prime density. The index need not work
+for other paths, and no positive lower density for that individual
+index is deduced.
+
+\section{Realizing the groups}
+\begin{prop}\label{h:marked}
+Suppose the first-descent hypotheses of Section~\ref{h:first}
+hold. Write $s_i=\dim Z_i$, $d_i'=\dim\rad D_i$. For each $i$
+choose $t_i\in\{0,1\}$ with $t_i\le \min(d_i',r_{i,2})$ and
+choose a $t_i$-plane $R_i\subseteq\rad D_i$. The prescribed groups
+and first restrictions $D_i$ can be realized with
+$Z_i\cap 2B_i=R_i$ if
+\begin{equation}\label{h:capacity}
+                 2e_{i,1}\ge s_i+d_i'-2t_i\qquad(i\in V).
+\end{equation}
+This inequality is necessary for that intersection. If $t_i=1$
+one may prescribe the height of its nonzero vector as $b_i-1$
+for any $b_i\ge2$ with $e_{i,b_i}>0$. The twists can be chosen
+with $E(W)=M$ and with the prime variation of
+Theorem~\ref{h:fixed}. All two-primary groups over the intermediate
+fields are finite.
+\end{prop}
+\begin{proof}
+The first alternating quotient of dimension $2e_{i,1}$ must contain
+$Z_i/R_i$ with its induced form. Each basis vector of the radical
+of that space requires a dual direction outside, proving necessity.
+Conversely add one such direction for each radical vector and
+then hyperbolic planes to reach dimension $2e_{i,1}$. Make the
+remaining $r_{i,2}$ dimensions a radical containing precisely $R_i$
+of the old space. This can be done inside the given $Y_i$ by
+extending bases. At the successive levels use pairs of basis vectors
+for each prescribed pair in \eqref{h:targets}, pairing each
+nonsingularly exactly at its designated level and keeping it in
+the radical before then. If $R_i$ is a line use its generator as
+one vector in the designated pair at level $b_i$.
+
+Theorems~\ref{h:law} and \ref{h:menu} realize the resulting path.
+By \eqref{h:rad} the zero final images force rank zero and the
+specified paired groups. In particular $U_{i,j}$ now consists
+exactly of $B_i[2]\cap 2^{j-1}B_i$, proving the height assertions.
+Rank zero over $W$ follows from the character decomposition
+over $\Q$. For a fixed initial curve only finitely many twists
+have extra torsion over $W$. Indeed torsion points of the initial
+curve over extensions of $W$ of degree at most two form a finite
+set by bounded height and Northcott. A torsion point outside $M$
+determines the twisting character over $W$ by its sign action,
+with only finitely many extensions of this character to $k$.
+Discarding exceptions gives $E(W)=M$. All other twists by $V$
+then have the same property.
+
+For $F=W^H$, the list of twisted corestrictions to the ground
+groups followed by summing restrictions acts by $N=[F:k]$ by
+character orthogonality. Its kernel is therefore killed by $N$
+and finite by Selmer finiteness. The ground groups at two are finite,
+so the same is true over $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{h:main} and \ref{h:fixed},
+except for the assertion about upper factors]
+Use the preparation of Section~\ref{h:first} with $Z_i=0$ and
+apply Proposition~\ref{h:marked}. For $J_0\le H\le G$ the restriction
+kernel from $W^H$ to $W^{J_0}$ lies by inflation--restriction in
+$\Hom(H/J_0,M)$. For any nonzero value at $g\in H$ the prepared
+prime for $g$ splits completely in $W^H$, and there the
+unramified label is excluded by the Kummer condition. This proves
+injectivity on the actual groups. At two the reduced statement
+follows by finiteness. At odd primes transfer gives injectivity
+even on reduced groups because the degree is a power of two and
+corestriction preserves divisibility. Use the varying-curve
+construction of \cite[Section 7]{Sim} for Theorem~\ref{h:main}.
+\end{proof}
+
+\section{Upper factors and nonzero kernels}\label{h:upper}
+Continue with $F=W^H$, $N=[F:k]$ and $U=H^\perp$ in the character
+sense. For an index $i$ write
+\[
+ X_F=X_2(E^i/F),\qquad C=\bigoplus_{\eta\in U}X_2(E^{i+\eta}/k),
+   \qquad f:C\longrightarrow X_F .
+\]
+Here $f$ sums restrictions using the twist identifications,
+and $C$ carries the orthogonal sum pairing. Write $P_0=\ker f$.
+
+\begin{prop}\label{h:normalized}
+With the construction of Proposition~\ref{h:marked},
+\begin{align}
+ P_0[2]&=\left\{(z_\eta)\in\bigoplus_{\eta\in U}Z_{i+\eta}:
+                 \sum_\eta z_\eta\in U\otimes M\right\},
+                   \label{h:rel}\\
+ (NX_F,b_N)&\simeq P_0^\perp/(P_0\cap P_0^\perp)
+                     \label{h:quot}
+\end{align}
+as paired groups in the second line, equivariantly for $\Gal(F/k)$,
+acting by $\eta$ on the $\eta$-summand. If at most one $Z_{i+\eta}$
+is nonzero, then $P_0=P_0[2]$ even for marks of positive height.
+\end{prop}
+\begin{proof}
+The argument on two-torsion in \cite[Proposition 10]{Sim}
+gives \eqref{h:rel}. Explicitly, a sum of first representatives
+that becomes Kummer over $F$ agrees with a global torsion Kummer
+class on $E^i$ modulo $U\otimes M$, since $E^i(F)=M$.
+Modulo the compulsory subspace of the localization image at $S$,
+the $P_{i+\eta}$ are in direct sum. All the moving images must
+therefore be zero. The remaining torsion Kummer class is zero
+by directness with $V\otimes M$, also seen at any fresh ramified
+slot. The converse follows by restriction.
+
+If just one component can support the double of a putative
+order-four relation, choose that component as the base curve,
+using its identification over $F$. All the other components of
+the relation are killed by two. Project their $M$-valued
+representatives into $H^1$ of this base curve over $k$.
+They still have order dividing two and their images over $F$
+are unchanged since the twist signs act trivially on $M$.
+Adding them to the order-four component gives an order-four
+element killed by restriction in $H^1$ of the curve. This is
+impossible since that kernel is $\Hom(\Gal(F/k),M)$.
+A relation of order greater than four would yield one of order
+four by taking a multiple. When all the marked spaces are zero, \eqref{h:rel}
+itself implies $P_0=0$.
+
+The adjoint $f^\dagger$ is the list of twisted corestrictions
+\cite[Corollary 4.9]{MSf}. Character orthogonality gives
+$ff^\dagger=N$, and perfectness gives $\im f^\dagger=P_0^\perp$.
+The form $b_N(Nx,Ny)=\langle x,Ny\rangle_{X_F}$ is well defined
+since $X_F[N]$ annihilates $NX_F$. It is perfect by duality and
+alternating by bilinearity. For $u=f^\dagger x,\ w=f^\dagger y$
+we have
+\[
+          b_N(fu,fw)=\langle x,Ny\rangle_{X_F}=\langle u,w\rangle_C .
+\]
+This proves \eqref{h:quot} and equivariance follows from the
+twist identifications.
+\end{proof}
+
+This proves \eqref{h:mult} and finishes Theorems~\ref{h:main}
+and \ref{h:fixed}. In their unmarked setting the description
+is compatible through the entire tower. With compatible twist
+identifications, on the normalized subgroups restriction for
+$F\subset F'$ is inclusion of the indicated direct summands,
+and corestriction is $[F':F]$ times projection. This follows by
+transitivity and injectivity of restriction, since the trace of
+each character nontrivial over $F$ is zero.
+
+\subsection{An obstruction to higher relations}
+In fact, for any order-four relation $x\in P_0$ with
+$2x=(z_\eta)_\eta$, one necessarily has
+\begin{equation}\label{h:four}
+       \sum_\eta z_\eta=0\text{ in }V\otimes M,\qquad
+       \sum_\eta\eta z_\eta=0\text{ in }\Sym^2 V\otimes M .
+\end{equation}
+In addition $z_\eta\in Z_{i+\eta}\cap2B_{i+\eta}$.
+Thus $P_0=P_0[2]$ whenever these equations have only the zero
+solution in the indicated spaces. This holds, for instance, if
+at most two of those intersections are nonzero. Two nonzero
+components would coincide by the first equation, and multiplication
+by the sum of their distinct indices is injective in the symmetric
+algebra.
+
+To prove \eqref{h:four}, represent $x_\eta$ by four-Selmer cocycles
+doubling to the specified $z_\eta$, adjusting by torsion Kummer
+lifts. In the geometric four-torsion of $E^i$ their sum $c$ obeys
+\[
+ c(\sigma\tau)=c(\sigma)+\sigma c(\tau)+
+                          \sum_\eta\eta(\sigma)z_\eta(\tau).
+\]
+On $G_F$ it takes values in $M$ by \eqref{h:rel} and is Kummer
+since $x\in P_0$. Subtract the global two-Kummer character of the
+corresponding point in $E^i(F)=M$. Then $c|_{G_F}=0$ and the rule
+is unchanged. For $g\in G_W$ compare $c(g\sigma)$ with
+$c(\sigma(\sigma^{-1}g\sigma))$. Both correction terms vanish,
+so $c(\sigma)$ is fixed by $G_W$ and hence in $M$. Doubling gives
+the first equation. Now $c(g\sigma)=c(\sigma)$ even for $g\in G_F$,
+so $c$ factors through the elementary abelian quotient $\Gal(F/k)$.
+Set $\tau=\sigma$ in the rule. The resulting homogeneous binary
+quadratic polynomial vanishes at every vector of $G$. Evaluating
+on basis vectors and their pairwise sums proves the second equation.
+
+\subsection{Preserving a prescribed restriction system}
+Suppose a labelled system over the fixed $W/k$ passes the tests
+of \cite[Theorem 1]{Pres}. Use the initial curves from the proof
+there, before the final twist by split primes. In that construction
+the sole possibly nonzero $Z_i$ is $Z_0$, the prescribed kernel
+from $k$ to $W$. Two distinct toric lines at selected primes of
+each relevant Frobenius exclude every nonzero label for a nontrivial
+twist on its field of definition. More precisely over $W^H$
+the prescribed untwisted tests hold whenever $i|_H=0$, and the
+kernel to $W$ vanishes for $i|_H\ne0$. All these local tests
+persist since only split primes are introduced and the old
+places are unchanged. The parity, algebra and large-distance
+conditions are established in \cite[Sections 5--6]{Pres}, with
+arbitrarily many auxiliary primes and infinitely many geometric
+classes. Thus Proposition~\ref{h:marked} preserves the whole
+labelled system while prescribing the higher groups. In particular
+$2e_{0,1}\ge 2\dim Z_0$ always suffices, with no constraint on
+any other $e_{i,a}$. The stronger bound \eqref{h:capacity} uses
+the actual attainable first form. Here in \eqref{h:quot},
+\[
+ P_0=
+ \begin{cases}
+  Z_0\cap(U\otimes M)& i\in U,\\
+  0& i\notin U ,
+ \end{cases}
+\]
+with the first case placed in the $i+\eta=0$ summand.
+
+\begin{proof}[Proof of Theorem~\ref{h:line}]
+For every quadratic extension the indicated line is feasible
+by \cite[Corollary 4]{Pres}. Its only alternating form is zero.
+If $b=1$ take $t_0=0$ and use a first paired plane. If $b>1$
+take $t_0=1$ and let the line survive to level $b$.
+Equation \eqref{h:capacity} holds in either case.
+The preceding construction gives the required kernels and height.
+
+To evaluate \eqref{h:quot}, write $z=2^{b-1}e$ with $e$ of
+order $2^b$. Some $w\in B_0[2^b]$ pairs with $e$ to exact
+order $2^b$. Otherwise $z$ annihilates $B_0[2^b]$, so that
+$z\in2^b B_0$, contrary to its height. Split off this perfect
+plane. Within the plane $\langle z\rangle^\perp$ is generated
+by $e,2w$. Quotienting by $z$ gives precisely the smaller pair,
+with its perfect quotient pairing. This proves the theorem.
+\end{proof}
+
+The same proof works for every feasible system with $Z_0$ a line
+$\langle\chi T\rangle$ over a multiquadratic field. The smaller
+pair occurs exactly when $i\in U$ and $\chi\in U$. In all other
+cases the full sum is obtained. If a line has a generator $z$ of tensor rank two, replace
+$\chi\in U$ by $z\in U\otimes M$. By \cite[Theorem 7]{Pres}, over
+$\Q$ a nontrivial multiquadratic field always admits at least
+one character giving such a pure line system.
+
+\subsection{A formula for all factors larger than the field degree}
+Whenever $P_0=P_0[2]$, put $P_j=P_0\cap 2^{j-1}C$ for $j\ge1$.
+On $P_j/P_{j+1}$ let $b_j$ be the restriction of the level-$j$
+form on $C[2]\cap 2^{j-1}C$, taken modulo the next image. For
+$\ell(D)=\log_2|D|$ we have
+\begin{equation}\label{h:filtered}
+ \ell(2^{j-1}NX_F)=
+  \ell(2^{j-1}C)-\dim P_j-\dim P_{j+1}-\dim\rad b_j .
+\end{equation}
+Indeed $2^{j-1}P_0^\perp$ has index $2^{\dim P_j}$ in
+$2^{j-1}C$ by taking the annihilator of $P_0^\perp+C[2^{j-1}]$.
+Its intersection with $P_0$ is the preimage of $\rad b_j$.
+For $p\in P_j$ a lift through $2^{j-1}$ can be adjusted by
+$C[2^{j-1}]$ to annihilate $P_0$ precisely when it already
+annihilates $P_j$, by perfect duality. This proves
+\eqref{h:filtered} by \eqref{h:quot}. Successive differences give
+all counts of cyclic factors larger than $N$. The argument
+extends the quadratic formula at the end of \cite[Section 8]{Sim}.
+
+More generally, if $P_0$ itself is known but need not be elementary,
+keep the definition of $P_j$ and use the alternating pairing
+$\beta_j(p,p')=\langle u,p'\rangle_C$ on $P_j$ with $2^{j-1}u=p$.
+It is well defined since $p'\in 2^{j-1}C$ and is alternating
+by bilinearity. The same calculation gives
+\[
+  \ell(2^{j-1} NX_F)=\ell(2^{j-1} C)-
+                       \ell(P_j)-\ell(\rad\beta_j).
+\]
+Indeed $\rad\beta_j=P_0\cap 2^{j-1}P_0^\perp$ by the lift
+adjustment just used. This version does not recover $P_0$
+from its two-torsion.
+
+\section{Orders over intermediate fields}
+The prime counts in \cite[Theorem 12]{Sim} remain available with
+the higher groups prescribed. We record the result to distinguish
+the information about order from that about elementary divisors.
+Fix $A$ as in Theorem~\ref{h:fixed} and an initial set $S$ before
+the preliminary twist. Include bad, dyadic, archimedean and ramified
+places and any additional conditions of local triviality.
+For a common twist $u$ locally trivial at $S$ let $a_g$ count the
+primes ramified in $u$ off $S$ of Frobenius $g\ne0$ in $G$.
+
+For a quadratic step $K\subset L'$ let $D(B,L'/K)$ be the sum of
+local codimensions in the Kummer space for $B/K$ of its intersection
+with the Kummer space for the twist by the character of $L'/K$.
+Choose a flag to each $F$ and define $c_i(k)=0$ and
+\[
+ c_i(L')=c_i(K)+c_{i+\lambda}(K)+D(A^i,L'/K)-4
+\]
+where $\lambda\in V$ extends the character of the step.
+\begin{thm}\label{h:orders}
+For any $u$ locally trivial on the initial $S$ and satisfying
+\eqref{h:result},
+$\sum_{g\ne0}a_g g=0$ in $G$ and
+\begin{equation}\label{h:order}
+ \ell(X_2(E^i/F))=\sum_{\eta\in U}\ell(B_{i+\eta})+
+                      c_i(F)+N\sum_{g\notin H}a_g .
+\end{equation}
+Conversely every list of sufficiently large counts satisfying
+the group relation is possible simultaneously with all conclusions
+of Theorem~\ref{h:fixed}. The orders at the quadratic subfields
+for $i=0$ determine the counts once the $B_i$ are fixed.
+\end{thm}
+\begin{proof}
+Pair $u$ by reciprocity with the characters of $G$. Contributions
+at $S$ are trivial. Elsewhere only ramification of $u$ at nonsplit
+primes contributes, giving the group relation. In the quadratic
+order formula of \cite[Lemma 11]{Sim} the two ground terms enter
+only by their orders. This is the two-primary form of the
+Yu--Qiu formula, compare \cite[Theorem 2.1]{Qiu}. Iterating gives
+the stated constants and the sum over the leaf groups. At a new
+ramified twist prime of Frobenius $g\notin H$ exactly one step
+doubles its residue degree. There the two local ramified Kummer
+graphs differ by the identity on $M$, giving distance two instead
+of zero. The number of primes up to that step times its number
+of appearances in the iteration is $N/2$. This gives the last
+term of \eqref{h:order}. If $g\in H$ every step is split.
+
+Conversely choose primes for the list of Frobenius elements in a
+deep ray group at $S$ mapping onto $G$. Lift the list to elements
+of product one by taking the final lift inverse to the product
+of the others. Take distinct primes in their ray classes.
+Their product has a generator locally square at $S$. Use this
+generator as the preliminary twist of Section~\ref{h:first}.
+Large counts ensure the required pairwise distances, dimensions
+and exclusion primes, just as in \cite[Theorem 12]{Sim}.
+The remaining construction uses only split primes. The trivial
+extension needs no counts. Finally the matrix of nonzero characters
+evaluated on nonzero $g$, with entries zero and one as integers,
+is invertible over $\Q$. For $|G|\ge4$ its Gram matrix is $|G|/4$
+times the sum of the identity and the all-ones matrix. For $|G|=2$
+it is $(1)$. Applying \eqref{h:order} at quadratic fields proves
+the recovery.
+\end{proof}
+
+For a quadratic field $W/k$ put $r=\dim(B_0\oplus B_\chi)[2]$
+and $D=D(E,W/k)$. In the unmarked construction the larger cyclic
+factors are obtained by doubling the orders of the ground factors.
+The remaining number of order-two factors is $D-4-r$.
+For Theorem~\ref{h:line} set $r'=r-2{\bf1}_{b=1}$.
+The larger factors now contribute
+$\ell(B_0)+\ell(B_\chi)-2+r'$ to the logarithm of the order,
+so the remaining number of order-two factors is $D-2-r'$.
+For example with $b\ge2$, $B_0=(\Z/2^b\Z)^2$ and $B_\chi=0$
+the entire group upstairs is
+\[
+             X_2(E/W)\simeq(\Z/2^b\Z)^2\oplus(\Z/2\Z)^{D-4}.
+\]
+
+\paragraph{Rational ground field.}
+If one uses the further input \cite[Theorem A]{BT}, then for
+$k=\Q$ finiteness of the two-primary Selmer groups at infinite
+level gives $L(E^i/\Q,1)\ne0$ for every $i$. The usual
+Gross--Zagier--Kolyvagin theorem gives finiteness of the full
+ground Tate--Shafarevich groups. Artin factorization gives
+nonvanishing over intermediate fields, and twisted corestrictions
+give finiteness at odd primes as their joint kernel is killed
+by the degree. The two-primary results do not depend on this input.
+
+\section{Scope and checks}
+We have prescribed the ground groups and all upper factors under
+the indicated hypotheses. We have not classified the factors of
+order at most the field degree for general intermediate fields.
+The uniformity in Theorem~\ref{h:law} is for the finite experiment.
+The contribution of two marked classes surviving together is
+left explicit there. The companion program
+\texttt{check\_higher.py} tests finite identities in the argument.
+It does not verify the existence of the number fields, the
+Selmer calculations over them or the analytic input in the
+preceding paragraph. The author used substantial AI assistance for
+discovery, proof development, review and writing.
+
+\begin{thebibliography}{99}
+\bibitem{BT} A. Burungale and Y. Tian,
+\href{https://arxiv.org/abs/2611.11566}{A rank-zero 2-converse to the
+Gross--Zagier and Kolyvagin theorem for elliptic curves}.
+\bibitem{KY} M. Kim and M. Yu,
+\href{https://arxiv.org/abs/2612.30264}
+{Growth of Tate--Shafarevich groups under quadratic twists}.
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate pairing
+for finite Galois modules}.
+\bibitem{MSf} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2206.13403}{Field change for the
+Cassels--Tate pairing and applications to class groups}.
+\bibitem{Sim} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/d6b5836e55609da606da559f71de3ba698d9dc7a/research-notes/historical-problems/restriction-kernels/boundary.pdf}
+{Prescribing two-primary Tate--Shafarevich groups on simultaneous
+quadratic twists}, working draft, 2 January 2027.
+\bibitem{Pres} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/bc2a118aa3715c32c16c36030cdabc070d0124bd/research-notes/historical-problems/restriction-kernels/prescribed.pdf}
+{Which classes disappear over a prescribed multiquadratic extension?},
+working draft, 2 January 2027.
+\bibitem{Qiu} D. Qiu,
+\href{https://arxiv.org/abs/1003.4393}{On quadratic twists of elliptic
+curves and some applications of a refined version of Yu's formula}.
+\bibitem{SmI} A. Smith,
+\href{https://arxiv.org/abs/2207.05674}
+{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$
+twist families I}.
+\bibitem{SmII} A. Smith,
+\href{https://arxiv.org/abs/2207.05143}
+{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$
+twist families II}.
+\bibitem{Tong} M. Tong,
+\href{https://hexagonmath.org/pdf/2612.04853v1}
+{Universal relations among Cassels--Tate pairings of simultaneous
+quadratic twists}, Hexagon preprint.
+\bibitem{Rijn} R. van Rijn,
+\href{https://hexagonmath.org/pdf/2612.12593v1}
+{Prescribing two-primary Tate--Shafarevich groups with one varying prime},
+Hexagon preprint.
+\end{thebibliography}
+\end{document}

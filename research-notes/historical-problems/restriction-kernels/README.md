@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## Higher powers on all twists of a fixed multiquadratic field
+
+[Higher pairings and prescribed groups](higher.pdf) · [TeX](higher.tex) · [Checks](check_higher.py) · [Expected output](checks_higher.txt)
+
+Fix any multiquadratic extension $W/k$ of number fields, including the trivial one. Assign to **each** character any finite two-primary abelian group admitting a perfect alternating pairing. Theorem 1 constructs one elliptic curve over $k$ with those entire two-primary Tate–Shafarevich groups on the corresponding twists. It has only the four rational two-torsion points over $W$, all restriction maps in the tower are injective, and the theorem also determines every cyclic factor of order greater than the degree over every intermediate field. For a fixed starting curve Theorem 2 requires full rational two-torsion, the stated algebra condition on four-torsion and even Selmer parities. Theorem 9 gives a finite list of auxiliary twists and a set of primes working for all the allowed paths. For one assignment a single frozen list entry works on a set of positive upper prime density.
+
+Theorem 3 gives a different prescription. For any fixed quadratic extension the whole kernel may be a line at **any height allowed by the ground group**. For example, the disappearing class can be four times a class of order eight, even if the group on the opposite twist vanishes. Proposition 11 computes the group of degree multiples with its normalized pairing. Theorem 12 controls simultaneous orders. The proof uses the first-descent construction in [the simultaneous paper](boundary.pdf) and the local preparation in [the fixed-field paper](prescribed.pdf). These are written research proofs. The tests cover the finite identities, including the filtered order and one-line formulas.
+
 ## A finite classification when both fields are fixed
 
 [Prescribed multiquadratic fields](prescribed.pdf) · [TeX](prescribed.tex) · [Local checks](check_prescribed.py) · [Expected output](checks_prescribed.txt) · [Class group checks](prescribed.gp) · [Expected output](prescribed_gp.txt)
@@ -389,6 +397,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_higher.py > actual_higher.txt && diff -u checks_higher.txt actual_higher.txt
 python3 -I check_prescribed.py > actual_prescribed.txt && diff -u checks_prescribed.txt actual_prescribed.txt
 gp -fq prescribed.gp > actual_prescribed_gp.txt && diff -u prescribed_gp.txt actual_prescribed_gp.txt
 python3 -I check_boundary.py > actual_boundary.txt && diff -u checks_boundary.txt actual_boundary.txt
@@ -486,6 +495,7 @@ tectonic descent.tex
 tectonic characters.tex
 tectonic boundary.tex
 tectonic prescribed.tex
+tectonic higher.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
