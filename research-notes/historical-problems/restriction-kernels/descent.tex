@@ -1,0 +1,1371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Km}{\operatorname{Km}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 2 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{2 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\setcounter{tocdepth}{1}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ZZ}{\mathbb Z_p}
+\newcommand{\FF}{\mathbb F_p}
+\newcommand{\EndG}{\operatorname{End}_{\Ga_k}}
+\newcommand{\corf}{\operatorname{cor}}
+\newcommand{\Oc}{\mathcal O}
+\newcommand{\Mfix}{M_*}
+\newcommand{\pA}{\mathfrak a}
+\newcommand{\pP}{\mathfrak P}
+\newcommand{\pQ}{\mathfrak q}
+\newcommand{\Dlt}{\mathfrak D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\rp}{\mathrm{pr}}
+\newcommand{\GLc}{\mathrm{GL}}
+\newcommand{\EM}{\mathcal E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\smallid}{\operatorname{id}}
+\newcommand{\llb}{\langle}
+\newcommand{\rrb}{\rangle}
+\newcommand{\OcF}{\mathcal O_F}
+\newcommand{\tv}{\mathfrak t}
+\newcommand{\Mzero}{M_0}
+\newcommand{\subgp}{\le}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\faith}{\mathrm{faith}}
+\newcommand{\Tdiag}{\mathbf{1}}
+\newcommand{\cD}{\mathscr{D}}
+\newcommand{\Kbar}{\overline K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Endo}{\operatorname{End}}
+\newcommand{\Mat}{\operatorname{M}}
+\newcommand{\NmR}{\operatorname{N}}
+\newcommand{\ZZt}{\Z_2}
+\newcommand{\Tate}{T_2}
+\newcommand{\Kp}{k_+}
+\newcommand{\kbar}{\overline k}
+\newcommand{\GG}{\Gamma}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\bfseries Fields of definition of torsion maps\\in towers of quadratic extensions}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P$ be the maximal pro-two extension of a number field
+$k$. Let $X,Y$ be elliptic curves over $k$ with no rational
+point of order two. If at least one has no complex multiplication,
+all maps $X[2^n]\to Y[2^n]$ defined over $P$, for all $n$
+at once, descend to one finite extension of $k$ in $P$.
+It is abelian or generalized dihedral, with degree bounded
+in terms of $[k:\Q]$ alone. Over $\Q$ degree $64$ suffices
+for all the maps, and degree $32$ suffices for one
+isomorphism at a prescribed level if one exists over $P$.
+Using two fixed curves over varying number fields we
+realize every allowed subgroup over the residual sign
+field. We relate the deepest congruence over $P$ to
+quadratic twists over $k$, and classify the pairs for which
+a fixed loss of precision suffices to lift torsion maps to
+morphisms uniformly over every finite subfield of $P$.
+For $y^2=x^3+2$ and $y^2=x^3+4$ such lifting fails.
+We determine the exact degrees at which their torsion
+becomes isomorphic. Applications include extension groups
+and geometric Brauer groups of product Kummer surfaces.
+\end{abstract}
+
+\section{A single field for all levels}\label{intro}
+Fix a number field $k$, an algebraic closure $\kbar$ and
+two elliptic curves $X,Y$ over $k$. Let $P$ be the union
+of the finite Galois extensions of $k$ of two-power degree
+inside $\kbar$. Its finite subfields over $k$ are exactly
+the fields obtainable by towers of quadratic extensions.
+Indeed the normal closure of a further quadratic step
+is obtained over the previous normal closure by adjoining
+conjugate square roots. The converse follows by refining
+a chain of subgroups in a finite two-group.
+
+Write $\GG_A=\Gal(\kbar/A)$ for $k\subseteq A\subseteq\kbar$
+and use
+\[
+ M_X=X[2],\qquad
+ \HH_n(A)=\Hom_{\GG_A}(X[2^n],Y[2^n])\quad(n\ge1).
+\]
+We take geometric torsion points throughout, so in characteristic
+zero these are also the maps of the finite group schemes over
+$A$. Let $F_n$ be the field of definition of all maps in
+$\HH_n(P)$, that is, the fixed field of their pointwise
+stabilizer in $\GG_k$ under conjugation. This is a finite
+Galois extension in $P$. The inclusions
+$\HH_n(P)\to\HH_{n+1}(P)$ given by precomposing with $[2]$
+and including the values preserve stabilizers. Thus $F_n$
+increase. Put $F=\bigcup_n F_n$.
+
+\begin{thm}\label{main}
+Suppose $X(k)[2]=Y(k)[2]=0$, with at least one of $X,Y$
+non-CM. The extension $F/k$ is finite, abelian or generalized
+dihedral, and
+\begin{equation}\label{intersect}
+       \HH_n(A)=\HH_n(A\cap F)
+                     \qquad(k\subseteq A\subseteq P,\ n\ge1).
+\end{equation}
+Its degree is bounded in terms of $[k:\Q]$ alone. If $k=\Q$
+then $[F:k]\le64$.
+
+More precisely, if $M_X\not\simeq M_Y$ over $k$, all the
+groups in \eqref{intersect} vanish. Otherwise put $\Kp$
+equal to the field cut out by the sign of the common action
+on the three nonzero points. For $Z=X,Y$ let
+\[
+ a_Z=\sup\{j\ge1:\ \GG_{\Kp}\text{ has abelian image on }Z[2^j]\},
+                   \qquad a=\min(a_X,a_Y).
+\]
+Then $1\le a<\infty$ and
+\begin{equation}\label{degree}
+        \Kp\subseteq F,\qquad
+        [F:\Kp]\le 2^{a+2},\qquad
+        [F:k]\le[\Kp:k]\,2^{a+2}.
+\end{equation}
+The group over $\Kp$ embeds into $C_2\times C_{2^{a+1}}$.
+If $\Kp\ne k$ the group
+over $k$ is its semidirect product with $C_2$ acting by
+inversion. The bounds in \eqref{degree} are sharp over
+number fields for every $a$ and either sign field degree.
+No sharpness is claimed for $64$ over $\Q$.
+\end{thm}
+
+In particular the curve and the torsion field need not be
+fixed in the degree bound. The field $F$ itself depends on
+the pair. The theorem concerns the fields of the \emph{maps}.
+The torsion points on which they act can have much larger
+fields of definition. Nor does an arbitrary extension of
+two-power degree qualify for \eqref{intersect}. We give
+examples of this distinction below.
+
+Here is the lifting question which led to the theorem.
+For $d\ge1$ say the pair admits \emph{uniform lifting at depth
+$d$} if for every finite $A$ in $P$ and every $n\ge d$,
+each element of $\HH_n(A)$ agrees on $X[2^{n-d+1}]$ with a
+morphism $X\to Y$ over $A$. Morphisms of elliptic curves
+here preserve the origin.
+
+\begin{thm}\label{dichotomy}
+For arbitrary elliptic curves $X,Y/k$ the following are
+equivalent.
+\begin{enumerate}
+\item $F/k$ is finite.
+\item The pair admits uniform lifting at some depth.
+\item The map on two-adic Tate modules gives an isomorphism
+\[
+  \Hom_P(X,Y)\otimes\Z_2\xrightarrow{\sim}
+          \Hom_{\Gamma_P}(\Tate X,\Tate Y).
+\]
+\end{enumerate}
+They hold except in exactly the following two cases.
+\begin{enumerate}
+\item[\textup{(i)}] Both curves have a $k$-rational point of
+order two.
+\item[\textup{(ii)}] Neither has such a point, both have CM,
+$M_X\simeq M_Y$ over $k$, and $\Hom_P(X,Y)=0$.
+\end{enumerate}
+In case \textup{(ii)}, $F/\Kp$ is infinite and its Galois
+group contains an open subgroup isomorphic to $\Z_2$.
+\end{thm}
+
+\begin{thm}\label{explicit}
+For $X:y^2=x^3+2$ and $Y:y^2=x^3+4$ over $\Q$ case
+\textup{(ii)} occurs. Let $A$ range over finite subfields
+of $P$. The least $[A:\Q]$ for which $X[2^n]\simeq Y[2^n]$
+over $A$ is as follows.
+\[
+\begin{array}{c|c|c}
+ n&\text{arbitrary }A\subset P&\text{Galois }A/\Q\\\hline
+ 1&1&1\\
+ 2,3&2&2\\
+ n\ge4&2^{n-2}&2^{n-1}.
+\end{array}
+\]
+For $n\ge4$ the least Galois field is $F_n$, dihedral over
+$\Q$. At levels four and eight either $\Q(\sqrt{-2})$ or
+$\Q(\sqrt6)$ suffices.
+\end{thm}
+
+Theorem~\ref{twistdistance} computes the improvement over
+ground-field twist congruences from the action on a single
+isomorphism. Theorem~\ref{realization} realizes the group
+and the exceptional behavior in that formula. For the
+connection with extension and Brauer groups see
+Theorem~\ref{brauerthm} and the table in Section~\ref{brauer}.
+
+\subsection{Relation to other questions}
+Faltings' isogeny theorem \cite{Faltings} gives the Tate
+module assertion over any one number field. Zarhin
+\cite{Zarhin} treats infinite cyclotomic extensions.
+Pineda Montoya \cite{Pineda} studies exact lifting loss
+at a given modulus and uniformity as varieties vary over
+fields of bounded degree under an additional point bound.
+Here the degrees of the intermediate fields are unbounded,
+the prime is fixed, and we ask where \emph{all} maps at
+\emph{all} levels are defined. A bound on the degree of $F$
+does not bound the largest level of congruence of two
+nonisogenous curves as the pair varies. In particular we
+make no uniform Frey--Mazur assertion.
+
+Our application is the choice of finite torsion precision
+in a proposed classification of restriction kernels for
+several elliptic curves \cite[Proposition 5]{Joint}. The
+proof below is independent of the global existence arguments
+in that draft. The result on $F/k$ uses the elementary
+centralizer calculation in Section~\ref{centralizer}. The
+bound over $\Q$ additionally uses Frengley's twist congruence
+classification \cite{Frengley} based on \cite{RZB}. We give
+the argument over general number fields first.
+
+\section{Residual planes and primitive maps}\label{residue}
+
+The field of two-torsion has group in $\GL_2(\F_2)=S_3$.
+If $X(k)[2]\ne0$ this group has two-power order, and all
+two-power torsion is defined over $P$. Indeed the kernel of
+reduction from $\GL_2(\Z/2^n)$ to $\GL_2(\F_2)$ is a two-group.
+If $X(k)[2]=0$, the residual image is $C_3$ or $S_3$, and
+the image of $\Gamma_P$ is precisely $C_3$. The index of
+that image is a power of two and $P$ contains the sign
+field.
+
+For a nonzero map of level $2^n$, write its matrix as $2^r$
+times a matrix modulo $2^{n-r}$ with nonzero reduction, using
+compatible Tate bases. Intrinsically this factors the map
+through $[2^r]:X[2^n]\to X[2^{n-r}]$ and includes the values
+back in $Y[2^n]$. The smaller map has exactly the same
+stabilizer. We call a map with nonzero reduction
+\emph{primitive}. If one residual plane is trivial over
+$P$ and the other irreducible, no primitive map exists in
+either direction, so all maps vanish.
+
+Now suppose both planes are irreducible over $P$. Every
+primitive map defined over $P$ is an isomorphism by reduction
+and Nakayama. If a binary isomorphism over $P$ exists, the
+set of such isomorphisms has size three, since the centralizer
+of a three-cycle in $\GL_2(\F_2)$ has order three. The
+pro-two group $\Gal(P/k)$ acts on the set, hence has a fixed
+point. Thus the binary planes are isomorphic already over
+$k$. Conversely in that case their binary Hom over $P$ is
+the four-element field after such an identification. Its
+pointwise stabilizer cuts out exactly $\Kp$, since the odd
+permutations interchange the two three-cycles. In particular
+$F_1=\Kp$.
+
+In Sections~\ref{centralizer}--\ref{cm} assume both planes
+irreducible and fix a binary identification over $k$.
+We write $h$ for an element of $\Gamma_k$ and $h.T$ for
+$\rho_Y(h)T\rho_X(h)^{-1}$ at the level being used.
+The determinants of the two representations are equal by
+the Weil pairing, so for any invertible $T$
+\begin{equation}\label{det}
+                     \det(T^{-1}(h.T))=1.
+\end{equation}
+
+\section{The centralizer and the sign action}\label{centralizer}
+
+For a centralizer over a fixed field compare the corrected
+Appendix~A of \cite{VV}, in particular Proposition~A.3,
+Corollary~A.4 and Remark~A.5. Their liftability condition
+for abelian subgroups is automatic at the abelian levels
+used here, since the groups lie in a quadratic algebra
+whose units lift. We will also need invariance of the
+centralizer on passage from the sign field to $P$.
+
+Fix one of the curves $Z$. Put $O=\Z_2[\omega]$ with
+$\omega^2+\omega+1=0$, $O_n=O/2^n O$, and let $\ov{\phantom{z}}$
+denote the involution $\omega\mapsto\omega^2$. Choose a matrix
+$U$ in the image of $\Gamma_P$ on $\Tate Z$ of order three
+lifting a residual generator. For example start with a lift
+and take powers $4^i$. Modulo each $2^n$ the order divides
+three times a power of two, so the sequence stabilizes
+to an element of order three. The image is closed.
+Since $U-I$ is invertible, $U^2+U+I=0$. A vector nonzero
+modulo two and its image under $U$ give a basis. Consequently
+the centralizer algebra of $U$ at level $2^n$ is $O_n$,
+acting by multiplication with $\omega=U$.
+
+\begin{lem}\label{cent}
+Let $a_Z$ be as above, allowing infinity, and $b=\min(n,a_Z)$.
+Then
+\[
+  \CC_n(Z):=\End_{\Gamma_P}(Z[2^n])
+    =\End_{\Gamma_{\Kp}}(Z[2^n])
+    =(\Z/2^n)I+2^{n-b}O_n.
+\]
+Conjugation on this algebra is trivial over $\Kp$ and is
+the indicated involution on the nontrivial sign coset.
+Moreover $a_Z=\infty$ exactly for CM curves.
+\end{lem}
+
+\begin{proof}
+First suppose the image of $\Gamma_P$ is abelian at level
+$2^j$. It then lies in $O_j^\times$. For $h\in\Gamma_k$
+normality places $\rho_Z(h)U\rho_Z(h)^{-1}$ in the same
+group modulo $2^j$. This is a root of $t^2+t+1$. Its reduction
+is $U$ or $U^2$ according to the sign of $h$. Each is a
+simple root, so the conjugate is precisely the indicated
+power modulo $2^j$. In particular the entire image over
+$\Kp$ centralizes $U$ at that level and is abelian.
+The converse is immediate.
+
+An element commuting with $\Gamma_P$ has the form $xI+yU$
+modulo $2^n$. If $y$ has valuation $r<n$, its commutation is
+equivalent to commutation of $U$ modulo $2^{n-r}$ with that
+image. This is equivalent to abelianity there. This gives
+the algebra formula, including equality over $\Kp$, and
+the action on $2^{n-b}U$ follows from the first paragraph
+at level $2^b$.
+
+If the image over $\Kp$ is abelian at every level, the
+two-adic commutant contains $O$, which implies CM by
+Faltings \cite{Faltings}. Conversely the geometric CM order
+is defined over an extension of degree at most two, since
+its automorphism group has order two. Thus it acts over
+$P$, and its reduction modulo two injects into the binary
+centralizer. Indeed any morphism killing $Z[2]$ factors
+through $[2]$ over its own field of definition. This
+two-dimensional reduction must be all of $\F_4$, giving
+a nonscalar reduction at every level and hence $a_Z=\infty$.
+\end{proof}
+
+Write $Z_n(Z)$ for the units of $\CC_n(Z)$ reducing to $I$
+and of determinant one. In $O_n$ the determinant is the norm
+$z\ov z$.
+\begin{lem}\label{units}
+If $b=n$, then $|Z_n(Z)|=2^{n-1}$. If $b<n$, then
+\[
+ |Z_n(Z)|=2^b
+  \#\{x\in(\Z/2^{n-b})^\times:x^2=1\}\le 2^{b+2}.
+\]
+Equality in the last bound holds for $n-b\ge3$. For $n\ge2$,
+\begin{equation}\label{unitstructure}
+ Z_n(Z)\simeq C_2\times C_{2^{\min(n-2,a_Z+1)}}.
+\end{equation}
+We use $C_1$ for the trivial group.
+\end{lem}
+\begin{proof}
+A norm-one unit at a positive level $j$ has exactly two
+norm-one lifts at level $j+1$. The four candidates differ
+by multiplication by $1+2^j v$ with $v\in\F_4$, changing
+the norm by a factor $1+2^j\Tr_{\F_4/\F_2}v$ at this precision.
+The trace is onto. Start at the identity modulo two if
+$b=n$, and at the scalar roots of unity of order dividing
+two modulo $2^{n-b}$ otherwise. The counts of those roots
+at exponents $1,2$ and $\ge3$ are $1,2,4$, respectively,
+by considering $(x-1)(x+1)$.
+
+For the structure, take
+\[
+ u=\frac{1+4\omega}{1+4\ov\omega}.
+\]
+It has norm one and $\ord_2(u-1)=2$. Successive squaring
+increases this valuation by exactly one at each step. Thus
+its reduction has order $2^{n-2}$ for $n\ge2$. All its
+powers are one modulo four, so adjoining $-1$ gives the
+entire norm-one group reducing to the identity by the
+count for $b=n$. The group $Z_n(Z)$ contains $-1$, hence
+splits as this factor times a subgroup of the cyclic factor.
+The count proves \eqref{unitstructure}.
+\end{proof}
+
+The proof of Lemma~\ref{cent} also identifies the field of
+definition of the full CM order. It is $\Kp$, since an
+automorphism trivial on the order fixes its full binary
+reduction, and an element of $\Gamma_{\Kp}$ commutes with
+the order on the Tate module. Over $\Q$ this field is the
+imaginary quadratic field of complex multiplication. For
+example the action on an invariant differential identifies
+the endomorphism algebra with its image in $\ov\Q$,
+compatibly with the Galois action.
+
+\section{The fields of all maps}\label{fields}
+
+Suppose there is a primitive $T\in\HH_n(P)$. Every element
+of $\HH_n(P)$ is uniquely $Tz$ with $z\in\CC_n(X)$.
+Define
+\[
+           b_h=T^{-1}(h.T)\quad (h\in\GG_k).
+\]
+Since $\GG_P$ is normal, $b_h\in\CC_n(X)^\times$. It
+has norm one by \eqref{det}. It need not reduce to the
+identity on the nontrivial sign coset.
+
+\begin{prop}\label{quotient}
+On $\GG_{\Kp}$ the assignment $h\mapsto b_h$ is a
+homomorphism $\lambda_n$ into $Z_n(X)$, independent of the
+choice of $T$, and
+\[
+              \GG_{F_n}=\ker\lambda_n .
+\]
+When $\Kp\ne k$ every element outside $\Gal(F_n/\Kp)$ in
+$\Gal(F_n/k)$ is an involution acting by inversion on
+$\Gal(F_n/\Kp)$. If no primitive map exists at level $n>1$
+then $F_n=F_{n-1}$.
+\end{prop}
+\begin{proof}
+The rule $b_{gh}=b_g(g.b_h)$ uses conjugation on the
+centralizer. Over $\Kp$ every binary intertwiner commutes
+with the residual action after our identification. Thus
+$b_h\equiv I\bmod 2$ there. Lemma~\ref{cent} gives the
+homomorphism property, and replacing $T$ by $Tz$ for a
+centralizer unit does not change it. Since $F_n$ contains
+$F_1=\Kp$ and all $z$ are fixed over $\Kp$, fixing $T$
+there is equivalent to fixing the entire module. For an
+element $g$ outside $\GG_{\Kp}$ we have
+$b_{g^2}=b_g\ov{b_g}=1$, and the cocycle rule gives the
+inversion action. Finally, if there are no primitive maps
+then all maps come from the preceding level by the
+stabilizer-preserving inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} except for the rational bound]
+By Lemma~\ref{cent}, $a$ is finite. At every level admitting
+a primitive map, apply Proposition~\ref{quotient} and
+Lemma~\ref{units} with $X$ chosen to have $a_X=a$. This
+choice is harmless since inverting the primitive map preserves
+its stabilizer and over $\Kp$ all centralizers are fixed.
+Thus $[F_n:\Kp]\le 2^{a+2}$, also at the remaining levels by
+induction. A nested sequence of finite fields with bounded
+degrees stabilizes, proving \eqref{degree} and the assertion
+on the group. Any map fixed by $\GG_A$ is now fixed by
+both $\GG_A$ and $\GG_F$, which generate the closed subgroup
+$\GG_{A\cap F}$. This proves \eqref{intersect}.
+
+For bounded $[k:\Q]$ the number $a$ is bounded independently
+of the pair. For a non-CM member $Z$ use the uniform
+fixed-prime index bound of Clark and Pollack
+\cite[Theorem 2.3(a)]{CP} over $\Kp$ of degree at most
+$2[k:\Q]$. At level $2^a$ the image lies in $O_a^\times$,
+of size $3\cdot4^{a-1}$, whereas
+$|\GL_2(\Z/2^a)|=6\cdot16^{a-1}$. Thus the index at two
+is at least $2\cdot4^{a-1}$, proving the assertion.
+\end{proof}
+
+All $F_n$ are unramified outside two and the bad primes
+of the curves by good reduction. If $[k:\Q]$ and a set
+of bad primes over a \emph{fixed} $k$ are bounded in
+advance, one can take a common finite field for all such
+pairs over that $k$ by Hermite--Minkowski finiteness.
+
+\section{The CM alternative}\label{cm}
+
+Suppose both curves have CM and the residual planes are
+isomorphic and irreducible. Over $\Kp$ the two-adic images
+lie in $O^\times$ by Lemma~\ref{cent}. The factor
+$1+2O$ in $O^\times=\mu_3\times(1+2O)$ is pro-two.
+Every two-extension of $\Kp$ is contained in $P$, by taking
+its normal closure over $k$. Thus on $\Gamma_P$ the two
+actions are through $\mu_3$. They agree after choosing the
+orientations of the two copies of $O$ to match the residual
+identification. The Tate modules are free of rank one over
+$O$ by the cyclic bases above. There is therefore an integral
+$\Gamma_P$-equivariant isomorphism $T$ of Tate modules. Use
+its reductions in Proposition~\ref{quotient} at each level. This gives
+a single continuous character
+\begin{equation}\label{ratio}
+   \lambda:\Gamma_{\Kp}\longrightarrow
+           U^-=\{u\in1+2O:u\ov u=1\},
+   \qquad \Gamma_{F_n}=\ker(\lambda\bmod 2^n).
+\end{equation}
+
+The group $U^-$ is isomorphic to $C_2\times\Z_2$.
+Indeed $-1$ represents the nontrivial coset modulo $4$
+by Lemma~\ref{units}. On $1+4O$ the two-adic logarithm
+and exponential give inverse isomorphisms with $4O$,
+taking norm one to the trace-zero line. Consequently
+every infinite closed subgroup is open and every finite
+one is contained in $\{\pm1\}$.
+
+\begin{prop}\label{cmlevels}
+In this case $F/k$ is finite exactly when $\Hom_P(X,Y)\ne0$,
+and then $[F:k]\le4$. For any $k\subseteq A\subseteq P$,
+\begin{equation}\label{degreecondition}
+ X[2^n]\simeq Y[2^n]\ \text{over }A
+                   \quad\Longleftrightarrow\quad
+                    F_n\subseteq A\Kp .
+\end{equation}
+The least degree of such an $A$ is $[F_n:\Kp]$. If
+$\Kp\ne k$ and $\Gal(F_n/\Kp)$ contains an element of order
+greater than two, the smallest Galois
+choice over $k$ is $F_n$.
+\end{prop}
+\begin{proof}
+If $F/k$ is finite, $T$ intertwines over $F$ and Faltings
+gives a nonzero morphism there. Conversely, if $\Hom_P(X,Y)$
+is nonzero choose an element not divisible by two in this
+free abelian group. It has invertible reduction by saturation
+and irreducibility, so gives an isomorphism of Tate modules.
+It is defined over a finite subfield of $P$. After adjoining
+$\Kp$, it generates every torsion Hom over the centralizer,
+so $F$ is finite. The assertion on the degree follows from
+\eqref{ratio} and the torsion in $U^-$.
+
+An isomorphism over $A$ is fixed over $A\Kp$, so
+Proposition~\ref{quotient} gives necessity in
+\eqref{degreecondition}. Conversely the image of $\Gamma_A$
+on $F_n$ then meets $\Gal(F_n/\Kp)$ trivially, so is trivial
+or generated by a reflection. In the latter case let $g$
+lift the reflection. To make $Tz$ fixed it suffices to solve
+$z/\ov z=b_g$ in $O_n^\times$. The image of this quotient
+map is the full norm-one group. Indeed the kernel consists
+of the scalar units and the norm is onto by successive
+trace lifting as in Lemma~\ref{units}. This proves sufficiency.
+
+The degree lower bound follows from
+$[A\Kp:\Kp]\le[A:k]$. Take $F_n$ if $\Kp=k$, and the
+field of any reflection otherwise, to obtain equality.
+When the group over $\Kp$ has exponent exceeding two no
+reflection subgroup is normal. Indeed conjugating by a
+rotation of order greater than two changes the reflection.
+The last assertion follows.
+\end{proof}
+
+\section{What bounded precision means}\label{lifting}
+
+We give the connection with lifting, including the boundary
+cases of rational two-torsion. Write
+\[
+  \mathcal L=\Hom_{\Z_2}(\Tate X,\Tate Y),\qquad
+  \mathcal M=\Hom_{\kbar}(X,Y)\otimes\Z_2\ \subseteq\mathcal L.
+\]
+The inclusion is saturated by factorization through $[2]$.
+For any $A$ the fixed submodule of $\mathcal M$ is
+$\Hom_A(X,Y)\otimes\Z_2$, since the action factors through
+a finite group and tensoring with $\Z_2$ preserves kernels.
+
+\begin{lem}\label{compact}
+For a collection of finite fields $A$ over $k$, uniform
+lifting at depth $d$ is equivalent to requiring only that
+the binary reductions of $\HH_d(A)$ come from morphisms
+over $A$ throughout the collection.
+\end{lem}
+\begin{proof}
+One direction takes $n=d$. For $n\ge d$ restrict to $X[2^d]$
+and subtract a morphism agreeing modulo two. The difference
+comes from level $n-1$ by the inclusion of Section~\ref{residue}.
+For $n>d$ apply induction there, multiplying the resulting
+morphism by two to return to the higher level. This gives
+agreement on $X[2^{n-d+1}]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dichotomy}]
+First suppose $F/k$ finite. Every Tate module map equivariant
+over $P$ is then equivariant over $F$ by reduction at all
+levels. Apply the integral form of Faltings' theorem over
+$F$, using saturation for the passage from rational to
+integral coefficients.
+
+Conversely, suppose the Tate assertion holds over $P$ but
+the binary criterion of Lemma~\ref{compact} fails at arbitrarily
+large $d$. Take a sequence $A_j$ of finite subfields of $P$
+and offending matrices lifted arbitrarily to $\mathcal L$,
+with depths tending to infinity. Pass to a subsequence
+converging to $T_\infty$ in $\mathcal L$. This limit is
+$\Gamma_P$-invariant, hence in $\mathcal M$. Pass also
+to a subsequence for which all $\Gamma_{A_j}$ have the
+same image on a fixed finite normal field of definition of
+all geometric morphisms. For each member of this finite
+image, take lifts in $\Gamma_{A_j}$ and pass to convergent
+subsequences in $\Gamma_k$. Their limits fix $T_\infty$ by
+continuity. Since the action on $\mathcal M$ factors through
+the fixed finite image, $T_\infty$ is in
+$\Hom_{A_j}(X,Y)\otimes\Z_2$ for every $j$ in the subsequence.
+Its binary reduction is therefore realized by a morphism
+over $A_j$. This is a contradiction for all sufficiently
+large $j$.
+
+Finally suppose uniform lifting holds at depth $d$. A torsion
+map defined over $P$ is already defined over some finite
+$A$ in $P$. At level $n\ge d$ subtract a morphism over that
+$A$ agreeing on $X[2^{n-d+1}]$. The remainder comes from
+level $d-1$. Thus \emph{all} maps over $P$ are defined over
+the compositum of $F_{d-1}$ and a common finite field of
+definition of $\Hom_P(X,Y)$, taking $F_0=k$. This proves
+the equivalence.
+
+If both curves have a rational point of order two, the
+two-adic representations over $P$ are trivial. The Tate
+Hom then has rank four, while the geometric Hom has rank
+at most two. If only one curve has such a point all the
+torsion maps in question vanish. The cases with both
+residual planes irreducible follow from Section~\ref{residue},
+Theorem~\ref{main} and Proposition~\ref{cmlevels}.
+\end{proof}
+
+The equivalence of the three finiteness statements in this
+proof works verbatim for abelian varieties, with any prime
+in place of two and any algebraic Galois extension in place
+of $P$. The classification of exceptions uses the elliptic
+curve hypotheses and the specific tower.
+
+In particular, when $F/k$ is finite, one can test the optimal
+uniform depth by examining just the intermediate fields of
+$F/k$. Necessity is clear and sufficiency follows from
+\eqref{intersect}. If $\Hom_P(X,Y)=0$ and some primitive
+maps exist, the least depth is one more than the highest
+exponent admitting a primitive map over $P$. For a finite
+list of curves one can take the largest of the finitely
+many required depths for the ordered pairs, provided none
+is exceptional. An exceptional pair obstructs this \emph{uniform}
+choice. For any one fixed finite old extension the choice
+of depth for its finitely many subfields is still possible
+by Faltings and compactness.
+
+\section{How far can a congruence improve?}\label{comparisons}
+
+Suppose the binary planes are isomorphic and irreducible.
+Let $m$ be the greatest $n$ such that a primitive map exists
+over $P$, allowing $m=\infty$. At any such level $n$ fix
+one isomorphism $T$ over $P$. Intertwining identifies the
+centralizers over $P$, so their orders give
+$\min(n,a_X)=\min(n,a_Y)=\min(n,a)$. Put
+\[
+  R_n=\Z/2^n,\qquad d_n=n-\min(n,a),\qquad
+  B_n=\Gal(F_n/\Kp)\ \subseteq Z_n(X).
+\]
+Use Proposition~\ref{quotient} for the embedding of $B_n$.
+
+Always $m\ge a$. At each level $j\le a$ both images over
+$\Kp$ lie in $O_j^\times$, whose subgroup of units reducing
+to one is a two-group. Thus over $P$ only the order-three
+parts remain, and the binary identification lifts in cyclic
+bases as in Section~\ref{cm}. If $a_X\ne a_Y$, the order
+comparison above gives $m=a$. In this case the two curves
+already agree over $P$ through precisely the smaller
+abelian level.
+
+\begin{lem}\label{reflect}
+Suppose $\Kp\ne k$ and $g\in\GG_k\setminus\GG_{\Kp}$.
+There exists an isomorphism in $\HH_n(P)$ fixed by $g$
+if and only if
+\begin{equation}\label{reflecttest}
+                         b_g\equiv1\pmod{2^{d_n}O_n}.
+\end{equation}
+To test whether there exists an isomorphism sent to its
+negative replace $1$ by $-1$.
+For $d_n=0$ both tests are vacuous.
+\end{lem}
+\begin{proof}
+A fixed isomorphism is $Tz$ with $z$ a unit in
+$R_n+2^{d_n}O_n$ and $z/\ov z=b_g$. In the full ring $O_n$
+a unit solution always exists by the norm argument in
+Proposition~\ref{cmlevels}. For $z=x+y\omega$, the valuation
+of $z/\ov z-1$ up to level $n$ is that of $y$, since
+$\omega-\ov\omega$ is a unit. Thus a solution belongs to
+the required ring precisely under \eqref{reflecttest}.
+Its inverse belongs too by the norm formula. The same
+proof works for $-b_g$.
+\end{proof}
+
+\begin{prop}\label{one}
+The least degree over $k$ of a field in $P$ admitting a
+level $2^n$ isomorphism is $|B_n|$ if $\Kp=k$ or some
+$g$ passes \eqref{reflecttest}, and $2|B_n|$ otherwise.
+In the latter case the field must contain $F_n$. If
+$\Kp\ne k$ and the exponent of $B_n$ exceeds two,
+every such field that is Galois over $k$ contains $F_n$.
+
+For $a<\infty$ the least degree is always at most $2^{a+2}$.
+If also $k=\Q$ it is at most $32$.
+\end{prop}
+\begin{proof}
+Within $\GG_{\Kp}$ the stabilizer of any isomorphism
+equals $\GG_{F_n}$. In the quotient over $k$ only a
+reflection subgroup can enlarge this stabilizer. Use
+Lemma~\ref{reflect} and the normality argument of
+Proposition~\ref{cmlevels}. If $|B_n|<2^{a+2}$ then even
+$[F_n:k]\le2^{a+2}$. In the equality case
+$B_n=Z_n(X)$ and $d_n\ge3$. Then $b_g$ belongs to
+$Z_n(X)$ also on the other coset, since it is scalar
+modulo two and of norm one. Multiplying $g$ on the left
+by a suitable member of $\GG_{\Kp}$ makes this ratio one.
+For the rational bound use $a\le3$ or $[F:k]\le4$ as
+proved in Section~\ref{overq}.
+\end{proof}
+
+If $m<\infty$, all lower levels admit the restrictions of
+a single top-level $T$. Since the centralizers at \emph{each}
+level are defined over $\Kp$, one obtains
+\[
+                        F=F_m=\Kp k(T).
+\]
+Here $k(T)$ denotes the field of definition of this map.
+No lifting of centralizer units between levels is required.
+If at least one curve has no CM, $m=\infty$ holds exactly
+when the curves are geometrically isogenous. Indeed the
+finite field $F$ of Theorem~\ref{main} and compactness give
+a Tate module isomorphism over $F$ in this case, and hence
+an isogeny by Faltings. Conversely a generator $\phi$ of
+the rank-one geometric Hom group is defined over at most a
+quadratic extension. Its reduction cannot vanish by
+saturation, hence it has odd degree. Then
+$F=\Kp k(\phi)$ by considering its restrictions at every
+level.
+
+\begin{thm}\label{twistdistance}
+Assume $a,m<\infty$. Let $q$ denote the greatest $j$ at
+which $X[2^j]$ is isomorphic over $k$ to $Y^\chi[2^j]$ for
+some quadratic character $\chi$, including the trivial one.
+Put
+\[
+                 2^t=|B_m/(B_m\cap\{1,-1\})|.
+\]
+If $t>0$, then $q=m-t$. If $t=0$, then $q=m$ with just one exception.
+In this $t=0$ case the value drops to $m-1$ precisely
+when $\Kp\ne k$,
+$m-a\ge3$, and for a lift $g$ of the nontrivial sign and
+a level $2^m$ isomorphism one has
+$b_g\not\equiv\pm1\bmod 2^{m-a}O_m$.
+In particular
+\begin{equation}\label{twistbound}
+                  q\le m\le q+a+1 .
+\end{equation}
+Both the upper bound here and the general degree bound
+for one map in Proposition~\ref{one} are sharp for each
+$a\ge1$.
+\end{thm}
+\begin{proof}
+Any quadratic twist becomes trivial over $P$. At level
+$j\le m$ use the restriction of $T$ from level $m$.
+A twist congruence is equivalent to an isomorphism whose
+ratios for all Galois elements are signs. For $j\ge2$ they
+then form a quadratic character by the cocycle rule. For
+$j=1$ the original binary isomorphism over $k$ works.
+On $\GG_{\Kp}$ the test is precisely that $B_m$ reduce
+to signs modulo $2^j$. On the other coset, if present,
+it is enough in addition to have one lift $g$ with
+$b_g\equiv\pm1\bmod 2^{d_j}O_m$, by Lemma~\ref{reflect}.
+Changing $T$ at level $j$ to arrange this does not change
+the ratios over $\Kp$.
+
+For $m\ge2$ the full group of norm-one units reducing to
+the identity, modulo signs, is cyclic of order $2^{m-2}$.
+Its restriction modulo $2^j$, again modulo signs, has
+kernel of order $2^{m-j}$ for $2\le j\le m$, by the
+generator in Lemma~\ref{units}. Thus the highest level
+passing the first test is $j=m-t$. This also holds at
+$m=1$. The group structure \eqref{unitstructure} gives
+$t\le a+1$.
+
+The second test always passes through $m-1$. Indeed $b_g$
+is scalar modulo $2^{d_m}$ and has norm one. When $d_m>0$
+this scalar squares to one there, hence is a sign modulo
+$2^{d_m-1}$. For $d_m\le2$ it is a sign even at $d_m$.
+This proves the formula including its independence of
+choices. The examples of Section~\ref{sharp} prove
+sharpness.
+\end{proof}
+
+In particular the bound on $m$ is a comparison to a
+ground-field congruence problem. It cannot by itself
+give a uniform bound on either $q$ or $m$ as the curves vary.
+\section{Extension groups and the Brauer group of a product}\label{brauer}
+
+We record consequences for two standard obstructions.
+Let $J=X\times Y$ and $\overline J=J_{\kbar}$. Write
+\[
+  G=\Hom_{\kbar}(X,Y),\qquad
+  L_n=\Hom(X[2^n],Y[2^n])
+\]
+for the geometric groups. We use cohomological Brauer groups,
+and $\Ext^1_A(X,Y)$ for extensions of abelian varieties over
+$A$. Define
+\begin{align*}
+ D_n(A)&=\Br(\overline J)[2^n]^{\Gamma_A},\\
+ I_n(A)&=\im\big(\Br(J_A)[2^n]\longrightarrow
+                             \Br(\overline J)[2^n]\big).
+\end{align*}
+Use $D_\infty(A)$ and $I_\infty(A)$ for the respective
+unions. The distinction between these two groups matters
+even at order two.
+
+\subsection{The comparison over the full tower}
+We recall the Kummer sequence for extensions
+\cite[Section 2, equation (1)]{PR} and the formulas of
+Skorobogatov and Zarhin \cite[Proposition 3.3]{SZ}.
+\begin{gather}
+ 0\longrightarrow\Hom_A(X,Y)/2^n
+    \longrightarrow\HH_n(A)
+    \xrightarrow{\partial_n}\Ext^1_A(X,Y)[2^n]
+    \longrightarrow0 ,\label{ext}\\
+ \Br(\overline J)[2^n]\simeq L_n/(G/2^n),\qquad
+ I_n(A)\simeq\HH_n(A)/(G/2^n)^{\Gamma_A}.\label{brauerformula}
+\end{gather}
+The first display is obtained by applying $\Hom(-,Y)$
+to multiplication by $2^n$ on $X$. All these identifications
+are compatible with passage to algebraic extensions, also by
+taking direct limits from number fields in the extension. In \eqref{brauerformula}
+one takes invariants \emph{after} reduction. For $i\le n$
+the restriction to $X[2^i]$ satisfies
+$\partial_i(f|_{X[2^i]})=2^{n-i}\partial_n(f)$
+by naturality, as in \cite[Lemma 4.1]{Pineda}. In particular
+the least loss $c=d-1$ over each finite $A$ is the least $c\ge0$
+such that $2^c$ annihilates $\Ext^1_A(X,Y)[2^\infty]$.
+Indeed a class of order $2^{c+1}$ witnesses failure already
+at the binary test, and annihilation by $2^c$ implies
+all the required lifting. Finiteness for a number field
+is recalled in \cite[Theorem 2]{PR}.
+
+\begin{thm}\label{brauerthm}
+For every pair of elliptic curves and every $n\ge1$ the
+natural maps give
+\begin{equation}\label{overp}
+             \Ext^1_P(X,Y)[2^n]\simeq I_n(P)=D_n(P).
+\end{equation}
+For $k\subseteq A\subseteq P$ replacing $A$ by $A\cap F$
+preserves $\Ext^1_A(X,Y)[2^\infty]$ by restriction, and
+leaves both $I_n(A)$ and $D_n(A)$ unchanged. If $F/k$
+is finite this reduces all three questions to the subfields
+of a single finite extension.
+\end{thm}
+
+\begin{proof}
+Every element of $P$ has a square root in $P$ by the tower
+description. Thus $\Gamma_P$ has no nontrivial continuous
+finite two-group quotient. If $G$ is zero the claim over
+$P$ follows directly from \eqref{ext}--\eqref{brauerformula}.
+In rank one $\Gamma_P$ fixes $G$ since the action is by
+signs. Then $H^1(\Gamma_P,G/2^n)=0$, as it consists of
+continuous homomorphisms to a finite two-group. Hence
+invariants commute with the quotient in the first formula
+of \eqref{brauerformula}, and the denominators in
+\eqref{ext} and \eqref{brauerformula} coincide over $P$.
+
+In rank two both curves have CM. Their images on the Tate
+modules over $P$ are trivial or cyclic of order three by
+Sections~\ref{residue} and~\ref{cm}. The joint action thus
+factors through a group of odd order, also on $G$ by its
+faithful realization in the module of geometric Tate maps.
+Averaging is exact on the two-primary modules and on
+$G\otimes\Z_2$, so both conclusions again follow. This
+proves \eqref{overp}.
+
+The identity $\HH_n(A)=\HH_n(A\cap F)$ holds even when
+$F/k$ is infinite by the same closed-subgroup argument as
+in Theorem~\ref{main}. It also gives
+$\Hom_A(X,Y)=\Hom_{A\cap F}(X,Y)$ by reduction at all levels.
+For $I_n(A)$ the denominator is the intersection of $G/2^n$
+with $\HH_n(A)$. Finally $\Gamma_F$ fixes every element of
+$D_n(P)$ since \eqref{overp} represents it by a map
+defined over $F$. Thus an element of $D_n(A)$ is fixed
+by both $\Gamma_A$ and $\Gamma_F$. This proves all the
+claims.
+\end{proof}
+
+The same conclusion for $D_n(A)$ holds for the geometric
+Brauer group of the Kummer surface $\Km(J)$ by the
+Galois-equivariant isomorphism of \cite[Proposition 1.3]{SZ}.
+We make no corresponding assertion for the image of
+arithmetic Brauer classes on the Kummer surface at two.
+
+\subsection{The groups and the optimal loss}
+Assume the binary planes are isomorphic and irreducible
+again. Write $s$ for their sign. When $a<\infty$ and
+$m<\infty$, the geometric Hom vanishes. Hence $I_n(A)=D_n(A)$
+for every $A$, and over $P$ or $F$ one has
+\begin{equation}\label{finiteext}
+ \Ext^1_P(X,Y)[2^\infty]\simeq D_\infty(P)
+     \simeq C_{2^m}\times C_{2^a}.
+\end{equation}
+Indeed no map at a higher level has additive order greater
+than $2^m$, and the group at level $m$ is a translate by
+composition of $\CC_m(X)$, whose additive invariants follow
+from Lemma~\ref{cent}. The optimal uniform loss is $m$.
+
+Now suppose $a<\infty$ and $m=\infty$. Let $\chi$ be the
+quadratic or trivial character on the generator $\phi$
+of $G$ in Section~\ref{comparisons}. In the following table
+the characters in the first column are restricted to
+$\Gamma_A$.
+\[
+\begin{array}{c|c|c|c}
+ &\Ext^1_A(X,Y)[2^\infty]&D_\infty(A)&I_\infty(A)\\\hline
+ \chi=s=1 & C_{2^a}&C_{2^a}&C_{2^a}\\
+ \chi=s\ne1 & C_{2^{a+1}}&C_{2^a}&C_{2^a}\\
+ \chi=1,\ s\ne1 &0&C_2&0\\
+ \chi\ne1,\ s=1 &C_2\times C_2&C_2&C_2\\
+ \chi\ne s,\ \chi,s\ne1 & C_2&C_2&0
+\end{array}
+\]
+To prove the table, identify the maps over $P$ with
+$\phi z$ for $z=x+y\omega\in R_n+2^{d_n}O_n$. In the
+geometric quotient the scalar coordinate disappears.
+By \eqref{overp}, $D_n(P)$ consists precisely of the
+remaining coordinate $y\in 2^{d_n}R_n$. The action on it is
+$\chi s$ since $\ov\omega=-1-\omega$. This gives the
+column of geometric invariants. For the other columns,
+invariance of a representative requires $z=\chi(h)z$ for
+$s(h)=1$ and $z=\chi(h)\ov z$ for $s(h)=-1$.
+If $\chi=1$ the scalar coordinate comes from morphisms and
+a nontrivial $s$ forces $y=0$. If $\chi=s\ne1$ the relation
+is $2x=y$. The solutions form a cyclic group of order
+$2^{\min(n,a+1)}$, with every permitted $y$ represented
+once $n>a$. For $n\le a$ the represented subgroup has
+index two. In the remaining cases some element has
+$\chi=-1$ and $s=1$, forcing $2z=0$, with $y=0$ required
+if $s$ is nontrivial. For nontrivial $\chi$ there are no
+nonzero morphisms over $A$. This proves the table by
+\eqref{ext} and \eqref{brauerformula}. In particular the
+optimal uniform loss is $a+1$ precisely when $\chi$ and
+$s$ are both nontrivial on $\Gamma_k$, and $a$ otherwise.
+For the extra digit take the fixed field of $\ker(\chi s)$.
+
+For two CM curves with $\Hom_P(X,Y)\ne0$, an odd-degree
+isogeny over $P$ identifies $\HH_n(P)$ with $O_n$.
+The completed CM order already fills $O$ by reduction
+modulo two and Nakayama. Thus $D_n(P)=0$ for all $n$.
+The optimal loss is zero if $F=\Kp$ and one otherwise.
+Indeed if $\Gamma_{A\Kp}$ acts nontrivially on the
+completed Hom, it contains the negative scalar action by
+\eqref{ratio}, so invariant torsion maps are killed by
+two. If it acts trivially, the remaining action is trivial
+or a reflection $z\mapsto v\ov z$ on $O$, where $v$ has
+norm one. The unit argument in Proposition~\ref{cmlevels}
+and compactness give $v=z_0/\ov z_0$ with $z_0\in O^\times$.
+In this basis invariants lift at every level, since the
+invariants of conjugation on $O_n$ are exactly $R_n$.
+If $F\ne\Kp$, take $A=\Kp$ for failure at level two.
+
+In the exceptional CM case \textup{(ii)} of Theorem~\ref{dichotomy}
+the denominator in \eqref{brauerformula} over $P$ vanishes
+by the same odd-order averaging used in
+Theorem~\ref{brauerthm}. Thus $D_n(P)\simeq O_n$
+additively and the representative is unique. In particular
+$I_n(A)=D_n(A)$ throughout the tower and $F_n$ is the
+smallest field in $P$ fixing $D_n(P)$ pointwise. When the
+curves are geometrically isogenous, $D_n(P)$ has the same
+size $2^{2n}$ as $\Br(\overline J)[2^n]$, so this is the
+field of definition of the entire geometric group, also
+for the associated Kummer surface. The next example has
+this property.
+
+\subsection{Precision for simultaneous restriction kernels}
+For a finite family of curves with no rational two-torsion,
+the criterion in \cite[Proposition 5 and its setup]{Joint}
+asks that, for every ordered pair, the reductions on
+two-torsion of maps at $2^{c+1}$ over old intermediate fields
+come from morphisms there. The maximum of the losses
+just computed, using zero for unequal residual planes, is
+the least $c$ working for \emph{all} finite Galois
+two-extensions and their intermediate fields. It exists
+precisely when no exceptional CM pair occurs. The separate
+common three-cycle assumption in that proposition still
+applies. With that assumption, this supplies its degree
+bound
+\[
+              \log_2[B:N]=(1+2\cdot4^{c+1})[L:k]
+\]
+for the single step there, uniformly in the initial
+two-extension $N/k$ containing the source field $L$.
+A lower bound on $c$ for this criterion gives no lower
+bound on degrees for other constructions of the kernels.
+\section{Two cubics and an infinite dihedral tower}\label{examples}
+
+\begin{proof}[Proof of Theorem~\ref{explicit}]
+Let $E_m:y^2=x^3+m$, $X=E_2$ and $Y=E_4$. Both
+two-division cubics are irreducible with the same splitting
+field $\Q(\omega,\sqrt[3]2)$, where $\omega$ is a primitive
+cube root of unity. Squaring a cube root of $2$ identifies
+the embeddings for the two cubics. This bijection of
+nonzero binary points is linear since $\GL_2(\F_2)=S_3$.
+Here $\Kp=\Q(\omega)$.
+
+Write $u=2^{1/6}$ and let $f:X\to Y$ be the geometric
+isomorphism $(x,y)\mapsto(u^2 x,u^3 y)$. Every geometric
+morphism is a multiple of $f$ by an element of $\Z[\omega]$.
+The whole order acts over $\Kp$ since the automorphism
+of order three is defined there. If a nonzero multiple of
+$f$ were defined over $P$, so would be $f$, by cancellation
+of an isogeny on the group of morphisms. This would require
+$\sqrt[3]2\in P$. Thus the curves are in case (ii).
+
+\smallskip
+\noindent\emph{The character.}
+Use the two-adic CM representation of $E_1$ over $\Kp$,
+written as a unit $b(h)\in O^\times$ for $h\in\GG_{\Kp}$.
+To see that this notation applies, the geometric cubic
+automorphism acts on $\Tate E_1$ with polynomial $t^2+t+1$
+and cyclic reduction. The module is free of rank one over
+$O$. Since $E_1[2]$ splits over $\Kp$, $b(h)\in1+2O$.
+The isomorphisms from $E_1$ to $E_2,E_4$ obtained by
+scaling by $u,u^2$ identify the two characters as
+$b\delta,b\delta^2$ respectively, with $\delta$ the
+sixth-root character $h\mapsto hu/u$ viewed through the
+scaling action.
+Reversing the CM orientation on $Y$ makes
+the reductions agree. With these bases the character of
+\eqref{ratio} is
+\[
+  \lambda(h)=\frac{\ov{b(h)\delta(h)^2}}{b(h)\delta(h)}
+             =\chi_2(h)\frac{\ov{b(h)}}{b(h)},\qquad
+             \chi_2(h)=\frac{h\sqrt2}{\sqrt2}.
+\]
+Indeed $\delta^{-3}$ is precisely this sign.
+Put $q=b\ov b$. This is the cyclotomic character by the
+Weil pairing. Since $\sqrt2=\zeta_8+\zeta_8^{-1}$ we have
+$\chi_2=(-1)^{(q^2-1)/8}$.
+
+\smallskip
+\noindent\emph{The first levels.}
+Write $b=x+y\sqrt{-3}$ with $x,y\in\Z_2$ of opposite
+parity, using $\sqrt{-3}=1+2\omega$ and $b\in1+2O$.
+Thus $q=x^2+3y^2$. Direct reduction of
+$\chi_2\ov b^2/q$, using $4\sqrt{-3}\equiv4\bmod 8O$,
+gives
+\[
+\begin{array}{c|c|c|c}
+(x,y)& q\bmod8&\chi_2&\lambda\bmod 8O\\\hline
+ x\text{ odd},\ 4\mid y&1&1&1\\
+ 4\mid x,\ y\text{ odd}&3&-1&1\\
+ x\text{ odd},\ y\equiv2\bmod4&5&-1&3\\
+ x\equiv2\bmod4,\ y\text{ odd}&7&1&3
+\end{array}
+\]
+All four values of $q$ occur since $\Kp\cap\Q(\zeta_8)=\Q$.
+The character distinguishing the two outputs is that of
+$\sqrt{-2}$. Consequently $F_2=F_3=\Kp(\sqrt{-2})$.
+The two quadratic subfields other than $\Kp$ give the
+two stated optimal choices.
+
+\smallskip
+\noindent\emph{Growth.}
+If $v=\lambda(h)\equiv3\bmod 8O$ then
+$\operatorname{ord}_2(v-1)=1$ and
+$\operatorname{ord}_2(v+1)=2$. Successive squaring gives
+$\operatorname{ord}_2(v^{2^r}-1)=r+2$ for all $r\ge1$.
+Thus the image modulo $2^n$ has order at least $2^{n-2}$
+for $n\ge3$. At level eight it has only two elements.
+There are at most two norm-one lifts per element per
+further level by Lemma~\ref{units}. This proves equality
+and cyclicity. Now apply Proposition~\ref{cmlevels}.
+For $n\ge4$ the smallest degrees are attained by the
+fixed field of a reflection and by $F_n$ respectively.
+In the inverse limit $\Gal(F/\Kp)\simeq\Z_2$ with complex
+conjugation acting by inversion.
+\end{proof}
+
+\subsection{Why two-power degree alone is different}
+Suppose both residual planes are irreducible and isomorphic,
+and at least one of $X,Y$ has no CM. At any level $2^n$
+take the compositum of the two division fields and fix
+a Sylow three-subgroup of its Galois group. This subgroup
+has order three since the joint residual image is $C_3$
+or $S_3$ and the reduction kernel is a two-group. Its fixed
+field has two-power degree. The two modules over it are
+isomorphic by cyclic bases for an order-three generator,
+and the reductions of their intertwining maps fill a
+two-dimensional binary space. Geometric morphisms have
+rank at most one. Thus over fields of two-power degree
+alone there is no uniform lifting depth, even for the
+self-pair of a non-CM curve with irreducible binary image.
+Theorem~\ref{main} uses the tower hypothesis.
+
+\section{A degree bound over the rationals}\label{overq}
+We now complete Theorem~\ref{main}. Take $k=\Q$, suppose
+the binary planes are isomorphic and irreducible, and let
+$Z$ be a non-CM member of the pair. If $\Kp$ is real,
+complex conjugation acts on $\Tate Z$ as $I+2B$, with
+$\Tr B=-1$ and $B^2=-B$. If the image over $\Kp$ modulo
+four were abelian then the reduction of $B$ would be an
+idempotent of trace one in the binary centralizer $\F_4$,
+which is impossible. Thus $a_Z=1$ here.
+
+Suppose $\Kp$ is imaginary. If $a_Z\ge4$, the image over
+$\Kp$ modulo $16$ lies in a nonsplit Cartan subgroup and
+the full image normalizes it by Lemma~\ref{cent}. Thus
+$Z[32]$ is isomorphic to the corresponding torsion on the
+discriminant twist by \cite[Proposition 3.6]{Frengley}.
+One can see the extra level directly. Lift $U$ as before
+and take $I+2U$ modulo $32$. Conjugation by the sign kernel
+fixes this matrix. On the other coset it gives $I+2U^2=
+-I-2U$ modulo $32$.
+
+By \cite[Example 3.8, Table 3.1 and Proposition 3.7]{Frengley}
+and the determination of the rational points on
+$X_{\rm ns}^+(16)$ in \cite[Remark 1.4 of the preprint and Section 8.3]{RZB}, there are
+only two possible non-CM $j$-invariants in this case.
+Representatives from \cite[Theorem 1.3]{Frengley} are
+$y^2+y=x^3+Ax+B$ for
+\[
+\begin{array}{r|r|r}
+ A & B & \text{discriminant square class}\\\hline
+ -3014658660 & 150916472601529 & -2643\\
+ -26668521183591560 & -1676372876256754456631251 & -106123 .
+\end{array}
+\]
+Indeed $-64A^3-27(4B+1)^2$ gives respectively
+$-3^5\cdot 17^{16}\cdot881^3$ and $-7^2\cdot79^{16}\cdot106123^3$.
+Quadratic twisting preserves these square classes.
+Neither sign field is a CM field of an elliptic curve over
+$\Q$, by the class-number-one list \cite[the table in
+Theorem 1.3]{DLR} and the observation after
+Lemma~\ref{units}.
+
+Consequently, if $a=\min(a_X,a_Y)\ge4$, both curves are
+non-CM and the equality of their sign fields forces the
+same $j$-invariant. They are quadratic twists of one another.
+Over the compositum of the twisting field with $\Kp$ the
+twisting isomorphism and every element of $\CC_n(X)$ are
+defined, so $[F:\Q]\le4$ in this case. For $a\le3$,
+\eqref{degree} gives $[F:\Q]\le64$. This proves the claimed
+bound.
+
+\begin{rem}
+For a pair of non-CM twists over $\Q$ the small bound on the
+field of definition is compatible with a substantial lifting
+loss even over the ground field. Frengley's first pair above
+is $32$-congruent but has no nonzero Hom over $\Q$ between
+the curve and its discriminant twist. A field bound and a
+precision bound answer different questions.
+\end{rem}
+
+\section{Realizing the bounds with two fixed curves}\label{sharp}
+
+We can vary the ground field while keeping both curves
+defined over $\Q$. In fact, fix once and for all
+\[
+ X_0:y^2=x^3-x+1,\qquad Y_0:y^2=x^3-x+3 .
+\]
+For integers $1\le a\le m$ write
+\[
+ D_{a,m}=R_m+2^{m-a}O_m,\qquad
+ V_{a,m}=\{z\in D_{a,m}: z\ov z=1,\ z\equiv1\bmod2\}.
+\]
+\begin{thm}\label{realization}
+For every such $a,m$, every subgroup $B\le V_{a,m}$ and
+either degree of the sign field there is a number field
+$k$ over which the pair $X_0,Y_0$ has isomorphic irreducible
+binary planes, $a_X=a_Y=a$ and maximal exponent $m$.
+The image $B_m$ in Section~\ref{comparisons} is exactly
+$B$. In the quadratic sign case we can also prescribe the
+ratio $b_g=v$ for one lift of the nontrivial sign and one
+isomorphism at level $m$, with any $v\in D_{a,m}$ of norm one.
+\end{thm}
+
+\begin{proof}
+\emph{The joint image.}
+The two cubics are irreducible by the rational root test.
+The discriminants are $-16\cdot23$ and $-16\cdot239$
+respectively, with $c_4=48$ in both cases. In particular
+the $j$-invariants are nonintegral and neither curve has CM.
+At every level $2^j$ the joint image over $\Q$ is
+\begin{equation}\label{equal}
+  \{(h_1,h_2)\in\GL_2(R_j)^2:\det h_1=\det h_2\}.
+\end{equation}
+Indeed, at $23$ the second curve has good reduction,
+whereas the first has multiplicative reduction with
+minimal discriminant valuation one. Over the maximal
+unramified local extension, containing the $2^j$-th roots
+of unity, the Tate parameter has valuation one. Adjoining
+its $2^j$-th root therefore has degree $2^j$. The Tate curve
+description \cite[Chapter V]{TateCurve} gives a full
+unipotent subgroup in the first factor alone. A possible
+nonsplit multiplicative twist is unramified. Take a conjugate
+with different fixed line modulo two by binary irreducibility.
+Primitive generators of the two fixed lines form a basis,
+giving the upper and lower elementary subgroups. These
+generate $\SL_2(R_j)$ by elementary elimination over the
+local ring. At $239$ the same argument gives the other
+factor. The Weil pairing and surjectivity of the cyclotomic
+character over $\Q$ now give \eqref{equal}.
+
+\emph{The field.}
+Use bases identifying both modules at level $m$ with $O_m$.
+Let $W$ be multiplication by $\omega$ and $J$ the involution.
+Let $H\le\SL_2(R_m)$ be generated by $W$ and the kernel of
+reduction modulo $2^a$. Then $J$ normalizes $H$ and
+$D_{a,m}$ commutes with $H$. Indeed elements of the latter
+algebra are scalar modulo $2^{m-a}$. The following are
+subgroups of \eqref{equal} with $j=m$.
+\[
+          G_0=\Delta H\cdot(1,B),\qquad
+          G_1=G_0\rtimes\langle(J,vJ)\rangle .
+\]
+Here $\Delta$ is the diagonal embedding. The extra
+generator squares to one by the norm condition, preserves
+$\Delta H$, and acts on $(1,B)$ by inversion. Choose
+$k$ to be the fixed field of $G_0$ or $G_1$ in the joint
+division field at $2^m$. In both cases the subgroup over
+$\Kp$ is $G_0$. Both binary images contain a three-cycle,
+and the two actions on the three nonzero points are
+isomorphic. In the case $G_1$ the outside generator acts
+on each as a transposition, and an identification of the
+three-cycles can be adjusted by a power of the cycle to
+identify these transpositions as well.
+
+The images over $\Kp$ are abelian at level $a$. If $m>a$,
+$W$ fails to commute with $I+2^a e_{12}$ modulo $2^{a+1}$,
+where $e_{12}$ is the upper matrix unit in the basis
+$1,\omega$. If $m=a$, the same witness exists in each
+projection one level up by \eqref{equal}, since it is
+trivial modulo $2^m$. Hence both abelian depths are $a$.
+
+The subgroup $\Delta H$ is normal with two-group quotient
+in either choice of group. The identity map between the
+two chosen bases is therefore defined over $P$. For it the
+ratios over $\Kp$ fill precisely $B$, and the specified lift
+in $G_1$ gives $v$. Finally the image of $\Gamma_P$ at
+level $m$ contains $(W,W)$ since the quotient is a two-group.
+At level $m+1$ take a lift of this pair in $\Gamma_P$.
+Its commutator with $(I+2^m e_{12},I)$, available over $k$
+by \eqref{equal}, lies in $\Gamma_P$ by normality. It is
+nonidentity on the first module and identity on the second.
+This excludes any isomorphism there and proves maximality.
+\end{proof}
+
+Taking $m\ge a+3$ and $B=V_{a,m}$ gives
+$|B|=2^{a+2}$, $t=a+1$. Thus \eqref{degree},
+Proposition~\ref{one} and \eqref{twistbound} are
+simultaneously sharp for each $a$ and either sign.
+In particular the cyclic residual case can have a cyclic
+quartic quotient. Taking instead $B=1$, the quadratic
+sign case and $v=u^{2^{m-a-3}}$ with $u$ from
+Lemma~\ref{units}, we get $\ord_2(v-1)=m-a-1$ and
+$v$ scalar modulo $2^{m-a}$. For the last assertion,
+$u\equiv5\bmod 8O$ and squaring preserves the extra
+digit of scalar precision. Thus $v$ is not a sign
+modulo $2^{m-a}$, realizing the exceptional drop in
+Theorem~\ref{twistdistance}. These fields can have large
+degree over $\Q$. The construction makes no assertion
+of sharpness over a fixed ground field.
+\section*{Proof status and reproduction}
+This is an AI-assisted research draft. The arguments above
+are written proofs. The companion program
+\texttt{check\_descent.py} checks finite ring calculations,
+matrix examples and discriminants. It does not establish
+the number-field or cohomological arguments. The paper
+neither assumes the global existence results of
+\cite{Joint} nor claims formal verification or priority.
+
+\begin{thebibliography}{99}
+\bibitem{CP}
+P.~L. Clark and P. Pollack,
+\href{https://arxiv.org/abs/1705.10401}{Pursuing polynomial
+bounds on torsion}.
+
+\bibitem{DLR} H.~B. Daniels and \'A. Lozano-Robledo,
+\href{https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/Daniels_and_Lozano-Robledo_2.pdf}
+{On the number of isomorphism classes of CM elliptic curves
+defined over a number field}.
+
+\bibitem{Faltings}
+G. Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze
+f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366, with
+\href{https://doi.org/10.1007/BF01388572}{correction}.
+\bibitem{Frengley} S. Frengley,
+\href{https://arxiv.org/abs/2111.05813}
+{Congruences of elliptic curves arising from non-surjective
+mod $N$ Galois representations}.
+
+\bibitem{Joint}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/f3e9d205c8004bd07e92b03763c8731a5d47887c/research-notes/historical-problems/restriction-kernels/joint.pdf}
+{Prescribing restriction kernels for several elliptic curves
+and their quadratic twists}, working draft.
+
+\bibitem{PR}
+M.~A. Papanikolas and N. Ramachandran,
+\href{https://arxiv.org/abs/math/0212050}{Extensions of abelian
+varieties defined over a number field}.
+
+\bibitem{Pineda} S. Pineda Montoya,
+\href{https://hexagonmath.org/pdf/2612.02301v1}{Torsion maps,
+congruence levels and the Frey--Mazur problem for abelian
+varieties}, research draft, Hexagon 2612.02301v1.
+
+\bibitem{RZB}
+J. Rouse and D. Zureick-Brown,
+\href{https://arxiv.org/abs/1402.5997}
+{Elliptic curves over $\Q$ and 2-adic images of Galois}.
+
+\bibitem{TateCurve}
+J.~H. Silverman,
+\href{https://doi.org/10.1007/978-1-4612-0851-8}
+{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics \textbf{151}, Springer (1994).
+
+\bibitem{SZ}
+A.~N. Skorobogatov and Yu.~G. Zarhin,
+\href{https://arxiv.org/abs/0911.2261}
+{The Brauer group of Kummer surfaces and torsion of elliptic curves}.
+
+\bibitem{VV}
+A. V\'arilly-Alvarado and B. Viray,
+\href{https://doi.org/10.1017/fms.2017.16}
+{Abelian $n$-division fields of elliptic curves and Brauer
+groups of product Kummer and abelian surfaces},
+with \href{https://doi.org/10.1017/fms.2020.42}{corrigendum}
+and \href{https://arxiv.org/abs/1606.09240}{corrected Appendix~A}.
+
+\bibitem{Zarhin} Yu.~G. Zarhin,
+\href{https://arxiv.org/abs/1001.3424}
+{Endomorphisms of abelian varieties, cyclotomic extensions and Lie algebras}.
+\end{thebibliography}
+\end{document}

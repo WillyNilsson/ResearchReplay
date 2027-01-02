@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## A single field for all torsion maps
+
+[Fields of definition](descent.pdf) · [TeX](descent.tex) · [Finite checks](check_descent.py) · [Expected output](checks_descent.txt)
+
+A technical question in the proof for several curves leads to an independent result. Fix two elliptic curves with no rational two-torsion over a number field, at least one without complex multiplication. Across **all** towers of quadratic extensions and **all** powers of two, every equivariant map on the torsion is defined over a single finite extension depending on the pair. Over the rationals its degree is at most 64. One isomorphism at a prescribed level, if available anywhere in the tower, needs degree at most 32. The precise general bounds and every permitted subgroup over the sign field occur with the same two curves over varying ground fields. The rational bounds are upper bounds.
+
+Theorem 11 computes the gain in congruence depth over ground-field quadratic twists. Theorem 12 treats extension and Brauer groups. Theorem 2 gives the exceptions to uniform lifting to actual morphisms. In one exception, the pair with equations $y^2=x^3+2$ and $y^2=x^3+4$, the least Galois degree in the tower for an isomorphism on $2^n$-torsion is exactly $2^{n-1}$ for $n\ge4$. This concerns the uniformity of a proof step. It leaves intact the construction for each fixed number field in [the joint paper](joint.pdf).
+
 ## Several elliptic curves and their quadratic twists
 
 [Joint kernels](joint.pdf) · [TeX](joint.tex) · [Finite checks](check_joint.py) · [Expected output](checks_joint.txt)
@@ -357,6 +365,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_descent.py > actual_descent.txt && diff -u checks_descent.txt actual_descent.txt
 python3 -I check_joint.py > actual_joint.txt && diff -u checks_joint.txt actual_joint.txt
 python3 -I check_inflation.py > actual_inflation.txt && diff -u checks_inflation.txt actual_inflation.txt
 python3 -I check_quadratics.py > actual_quadratics.txt && diff -u checks_quadratics.txt actual_quadratics.txt
@@ -445,6 +454,7 @@ tectonic sections.tex
 tectonic quadratics.tex
 tectonic inflation.tex
 tectonic joint.tex
+tectonic descent.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
