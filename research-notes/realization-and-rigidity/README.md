@@ -4,6 +4,18 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Curvilinear projections and coefficients of algebraic cobordism](cobordism/)
+
+A presentation by smooth marked cycles gives integral Chern evaluations. Simultaneous smooth blow-ups of a projection and its target yield factorial bounds, Lazard coefficient comparisons through degree seven and prime-local improvements. The preceding middle pairing argument then extends to sixfolds.
+
+[PDF](cobordism/cobordism.pdf) · [Sources and checks](cobordism/README.md)
+
+### [Middle pairings in positive characteristic](discriminants/)
+
+Two isotropic reductions across a double crossing give additivity of a Witt and determinant defect. Projecting into codimension one yields the formulas for surfaces and fourfolds and a common marked rational algebra on the generalized Tate part of a surface. This verifies the cubic comparison for surface centers.
+
+[PDF](discriminants/discriminants.pdf) · [Sources and checks](discriminants/README.md)
+
 ### [Degree, Galois groups and feasibility of cubical geodesics](geodesics/)
 
 The proposed sharp breakpoint degree at $m$ transitions is $2^m m!$, attained in examples with full symmetric group. A four-cycle shows how interior unit lengths can lower the degree. A second paper gives a criterion for Ardila–Owen–Sullivant Problem 8.2 and a characterization by balanced words in width two without cuts.
