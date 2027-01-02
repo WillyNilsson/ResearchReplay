@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Counting ordinary multiple values of the elliptic Wronskian},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Ordinary multiple values of the elliptic Wronskian}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Sf}{\operatorname{Sym}_{\mathrm{fin}}}
+\newcommand{\Af}{\operatorname{Alt}_{\mathrm{fin}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\dt}{\operatorname{det}}
+\title{\textbf{\color{ink}Counting ordinary multiple values\\ of the elliptic Wronskian}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a complex elliptic curve. We count configurations of $m$
+apparent pairs shared by exactly $m$ generalized Lam\'e equations
+with the same period matrices, with transverse position branches.
+For generic diagonal data the number is
+$2^{m(m-1)}/m!$ up to an exponentially small relative error
+as $m\to\infty$. This approaches the intersection bound for
+arbitrary quadratic morphisms $\PP^{m-1}\to\PP^m$.
+The proof degenerates to a map on signed divisors. Squared
+determinants of sign matrices count its intersections. Additional
+sign choices at the same value are a genuine obstruction to
+counting distinct ordinary points. The first two orders of the
+deformation cannot distinguish them. We compute the third-order
+term and detect its nonvanishing by residues on a finite grid
+in the elliptic curve.
+\end{abstract}
+
+\section{The counting problem}
+Use the marked torus $E=\C/\Lambda$,
+$\Lambda=\Z+\Z\tau$, $\Im\tau>0$. Write $\wp,\zeta,\Sigma$
+for its Weierstrass functions, and give the four half-periods
+$h\in E[2]$ integer weights $n_h\ge0$. We consider the equations
+\begin{align*}
+ y''&=V y,\\
+ V&=B+\sum_h n_h(n_h+1)\wp(z-h)\\
+ &\quad+\sum_{j=1}^m\left\{
+   \tfrac34(\wp(z+p_j)+\wp(z-p_j))
+       +A_j(\zeta(z+p_j)-\zeta(z-p_j))\right\},
+\end{align*}
+with no logarithms at the $2m$ moving poles. An admissible
+configuration has all $2m$ points distinct and away from $E[2]$.
+Their unsigned, unordered positions give an open set in
+$\PP^m$ by taking the binary form
+$Q(X)=\prod_j(X-\wp(p_j))$. For the period matrices use the
+single-valued solutions on $\C$ after multiplying by
+$\sqrt{Q(\wp(z))}$. Prescribe diagonal periods with characters
+$\chi,\chi^{-1}$ and $\chi^2\ne1$.
+
+We use the reconstruction in \cite[\S\S2,3,5]{Inv}. For clarity,
+the position map $q_\chi:\PP^{m-1}\to\PP^m$ has the following
+description. Take meromorphic $f$ with periods $\chi$, poles
+bounded by $m[0]+\sum_h n_h[h]$ and, at each $h$, the first
+$n_h$ odd coefficients of
+$r^{n_h+m{\bf1}_{h=0}} f(h+r)$ zero. The resulting space has
+dimension $m$. The polynomial in $\wp(z)$
+\[
+           f'(z)f(-z)+f(z)f'(-z)
+\]
+defines the map, a base-point-free system of quadrics. Over an
+admissible value, each projective preimage gives a distinct
+potential by taking $f(z)/\sqrt{Q(\wp(z))}$ and its reflection
+as solutions, and all potentials with those data occur this way.
+
+Call an admissible value \emph{ordinary of order $m$} if there
+are exactly $m$ distinct preimages, the map is immersive at each,
+and the $m$ local image hypersurfaces have independent normal
+covectors there. Write $N_m$ for the number of these values.
+We count configurations, with no markings of pairs, choices of
+signs or orderings of the equations.
+
+\begin{thm}\label{main}
+There is an absolute constant $\delta>0$ such that on each fixed
+$E$, for all sufficiently large $m$, every choice of weights
+and generic $\chi$,
+\begin{equation}\label{count}
+  (1-e^{-\delta m})\,\frac{2^{m(m-1)}}{m!}
+     \ \le\ N_m\ \le\ \frac{2^{m(m-1)}}{m!}.
+\end{equation}
+The upper bound holds for every $m\ge1$ and every $\chi^2\ne1$.
+Generic means outside a proper complex analytic subset of the
+character surface for the given $m,E$ and weights. In particular
+the bounds hold on a dense relatively open subset of the unitary
+characters and for a dense set of finite unitary characters.
+\end{thm}
+
+For existence for each $m\ge3$ see \cite[Theorem 3]{Inv}.
+The statement here concerns the number of isolated ordinary
+values. The maximum fiber size, the positive-dimensional multiple
+loci of lower orders and the exceptional characters are separate
+questions.
+
+\subsection{The upper bound and transfer}
+Consider $m$ copies of any quadratic morphism
+$q:\PP^{m-1}\to\PP^m$. At an ordered transverse tuple of preimages
+the product map is transverse to the small diagonal in
+$(\PP^m)^m$. Indeed a common infinitesimal motion would be in
+all $m$ image tangent spaces, hence zero. Each such tuple thus
+persists under independent small projective transformations of
+the targets of the $m$ copies. For general transformations the
+pullback of the diagonal is zero dimensional by transversality
+for a transitive group action. Alternatively, vary all
+transformations in the incidence variety and apply generic
+smoothness, since the total evaluation is submersive.
+The intersection number is
+$2^{m(m-1)}$. In the diagonal class the only monomial that
+survives integration after pullback has hyperplane exponent
+$m-1$ on every factor. Its coefficient is one by pairing with
+one hyperplane on each target. Each pullback multiplies the
+hyperplane class by two. This bounds every finite selection
+of transverse tuples, so bounds their number. Each ordinary
+value accounts for $m!$ of them.
+
+For the converse bound it suffices to realize the required
+number on one character for the fixed weights. Indeed admitting
+at least a given number of ordinary values is an open algebraic
+condition on tuples of quadrics by \cite[Lemma~9]{Inv}. To recall the argument, ordered transverse intersections
+persist, and compactness and local injectivity exclude new
+preimages near each of these values. The condition is constructible
+by incidence, including the exclusion of extra preimages, so
+analytic openness implies Zariski openness. Pull back this
+frame-independent condition along the holomorphic family of
+linear series. Finally the unitary torus is maximally totally
+real and its torsion is dense.
+
+\subsection{Where the main issue arises}
+Take $\alpha\in E$ nontorsion and choose a flat character
+$\chi_0$ with line bundle $\mathcal L=\OO([\alpha]-[0])$.
+For $c\to\infty$ set
+\[
+     \chi_c(\omega)=e^{c\omega}\chi_0(\omega),\qquad
+     f=e^{cz}g,\qquad t=\frac1{2c}.
+\]
+The space of allowed $g$ extends holomorphically to $t=0$ with
+value $H^0(\mathcal L(m[0]))$, as proved by the jet calculation
+in \cite[\S5]{Inv}. The rescaled quadrics are
+\begin{equation}\label{map}
+       g(z)g(-z)+t\big(g'(z)g(-z)+g(z)g'(-z)\big).
+\end{equation}
+At $t=0$, over any admissible value with local coordinates
+$p=(p_1,\ldots,p_m)^t$, lifts are precisely the sign rows $s$
+such that
+\begin{equation}\label{row}
+                s p=\alpha\quad\text{in }E.
+\end{equation}
+This is Abel's theorem for the zero divisor
+$\sum_j [s_jp_j]$ of $g$ as a section. Each branch is smooth
+with normal $s$. Thus an invertible $m$-by-$m$ sign matrix
+$A$ selects $m$ transverse branches at each solution of
+\[
+                         Ap=\alpha{\bf1}.
+\]
+The number of such solutions before imposing admissibility is
+$(\det A)^2$ by the degree on $E^m$.
+
+An extra sign row satisfying \eqref{row} gives another preimage.
+For an ordinary value we must exclude \emph{every} extra row
+at the deformed intersection. We will not assume that a typical
+real affine hyperplane spanned by cube vertices contains no
+other vertices. Instead a weak restriction on short relations
+and a third-order term of \eqref{map} will suffice.
+
+\section{A determinant-weighted set of sign matrices}
+An invertible sign matrix $A$ will be called good if it has
+the following properties.
+\begin{enumerate}
+\item[(i)] For $w=A^{-1}{\bf1}$, every nonzero integer row $b$
+supported on at most three coordinates with $|b_j|\le m^{40}$
+satisfies $bw\ne0$.
+\item[(ii)] No sign occupies more than $3m/4$ entries in any column.
+\item[(iii)] A sign row in the span of at most $3m/4$ rows of $A$
+must be one of those rows or its negative.
+\end{enumerate}
+The powers of $m$ in this proof are chosen for convenience.
+
+\begin{lem}\label{good}
+For some absolute $\gamma>0$, for all sufficiently large $m$,
+\[
+           \sum_{A\ {\rm good}}(\det A)^2
+            \ \ge\ (1-e^{-\gamma m})\,2^{m^2}m! .
+\]
+\end{lem}
+\begin{proof}
+First sample all entries independently and uniformly from
+$\{1,-1\}$. We use the exponential singularity estimate of
+Bourgain, Vu and Wood \cite[Corollary 1.2]{BVW}.
+It allows one fixed nonzero row with all remaining entries
+independent, taking values in a common set of bounded cardinality,
+with individual atom probabilities at most $1/2$. We use it
+also with no fixed rows. In particular singular matrices have
+exponentially small probability.
+
+For a fixed $b$ as in (i), write $X_j$ for column $j$ and choose
+$i$ with $b_i\ne0$. If $bw=0$ then
+\[
+          {\bf1}=\sum_{j\ne i}w_j
+                  \big(X_j-(b_j/b_i)X_i\big).
+\]
+Condition on $X_i$. The matrix formed by the displayed columns
+and $\mathbf1$, transposed, satisfies the quoted hypotheses. The
+ratios have at most two nonzero values across the remaining
+columns, so the common support has bounded size. The singularity
+estimate is uniform, also by \cite[Theorem 1.4]{BVW}.
+There are only polynomially many $b$ to test. Property (ii)
+fails with exponentially small probability by the binomial tail
+bound.
+
+For (iii), consider $k$ specified independent rows and a linear
+combination with all $k$ coefficients nonzero, $2\le k\le3m/4$.
+Choose $k$ pivot columns on which these rows are independent
+and prescribe signs for the resulting combination there. After
+exposing this submatrix the coefficients are determined.
+For any remaining column the probability of hitting either
+sign is at most
+\[
+                  \min\{3/4,C/\sqrt k\}
+\]
+with absolute $C$. The first bound follows by varying two
+nonzero terms, since the four sums take at least three values.
+The second follows by making the coefficients positive by
+sign changes and applying the antichain bound on subsets
+giving a fixed sum. A union bound gives
+\[
+    \sum_{k=2}^{\lfloor3m/4\rfloor}
+         \binom mk^2 2^k\min\{3/4,C/\sqrt{k}\}^{m-k}.
+\]
+For $k$ above a sufficiently large absolute constant the
+exponential from the last factor beats $8^m$. For smaller
+$k$ the prefactor is polynomial. The case $k=1$ always
+satisfies (iii).
+
+Finally $\mathbb E(\det A)^2=m!$ by expansion. The fourth moment
+satisfies
+\[
+           \mathbb E(\det A)^4
+                 \le\prod_{r=1}^m r(r+2)=m!(m+2)!/2 .
+\]
+Indeed in successive orthogonal projections of independent rows
+the squared distance is $X^t P X$ with $P$ a rank-$r$ orthogonal
+projection. The conditional second moment is
+$r^2+2\sum_{i\ne j}P_{ij}^2\le r(r+2)$ by expanding in signs.
+If the previous rows are dependent, the previous volume is
+already zero. Iterate the bound on squared volumes. Thus by
+Cauchy--Schwarz the relative contribution of the bad event
+to the second moment is at most a polynomial times the square
+root of its probability.
+\end{proof}
+
+\subsection{How an extra sign is detected}
+Fix a good $A$ with rows $s^1,\ldots,s^m$. Write $a=dw$ with
+$d>0$ integral and $a$ integral. Vary $\alpha=dr$ with $r\in E$
+and write
+\begin{equation}\label{p}
+                p_j=a_j r+\kappa_j,\qquad
+                \kappa\in\ker(A:E^m\to E^m).
+\end{equation}
+For nontorsion $r$ the positions are admissible by (i), since
+$\kappa$ is torsion. An additional sign row $v$ over this
+configuration must satisfy $va=d$, $v\kappa=0$ in the respective
+groups. Write $u^t=vA^{-1}$. Then
+\[
+     u^t{\bf1}=1,\qquad
+     K=v^t v-A^t\operatorname{diag}(u)A .
+\]
+The diagonal of $K$ vanishes. No row of $K$ is zero. Indeed if
+row $i$ vanished, independence of the $s^l$ would force
+$s^l_i=v_i$ whenever $u_l\ne0$. By (ii) this uses at most
+$3m/4$ rows, so by (iii) $v$ would already be a row or its
+negative. The negative is excluded by $va=d$.
+
+For any expression $T_s$ define the difference
+\begin{equation}\label{difference}
+              [T]=T_v-\sum_l u_l T_{s^l}.
+\end{equation}
+It kills every affine function of the signs and
+$[s_i s_j]=K_{ij}$. Our task is to find an obstruction with
+a nonvanishing quadratic part.
+
+\section{The third-order obstruction}\label{third}
+Let $\eta$ denote the real-linear extension from $\Lambda$ of the
+quasi-periods $\zeta(z+\omega)-\zeta(z)$. Use fixed local lifts
+to $\C$ of $\alpha,p,h$. Choose
+$\chi_0(\omega)=\exp(\lambda_0\omega-\eta(\omega)\alpha)$,
+which gives the required line, and put
+\[
+             \lambda_s=\lambda_0+\eta(sp-\alpha).
+\]
+Here $sp-\alpha$ is a period. This choice makes the common
+character independent of the lifts of the signed divisor,
+by the Legendre relation. For positions $P$ near $p$ let
+$\xi_i=s_i P_i$. In the following functions $\lambda_s$ remains
+fixed as $P$ moves:
+\begin{align}
+ D_i(s,P)&=2\lambda_s-\zeta(2\xi_i)+
+          \sum_{j\ne i}\big(\zeta(\xi_i-\xi_j)-\zeta(\xi_i+\xi_j)\big),
+                      \label{D}\\
+ d_h(s,P)&=\lambda_s+\sum_j \zeta(h-\xi_j)-m\zeta^*(h),
+                      \label{d}\\
+ R_s(P)&=\sum_i D_i(s,P)^2+8\sum_h M_h d_h(s,P)^2,\qquad
+                   M_h=n_h(n_h+1)/2.                  \label{R}
+\end{align}
+Here $\zeta^*(h)$ is $\zeta(h)$ at nonzero half-periods and
+the regular part zero at $h=0$. Each $D_i$ and $d_h$ is
+affine in the signs, for all $P$. Indeed $\lambda_s$ has this
+property, and the difference in \eqref{D} is even in $\xi_i$
+and odd in $\xi_j$.
+
+\begin{prop}\label{obstruction}
+At the unique local transverse continuation of the $m$ branches
+from $A$, a further branch $v$ can occur for arbitrarily small
+nonzero $t$ only if
+\[
+                             [R(p)]=0 .
+\]
+\end{prop}
+\begin{proof}
+The $m$ branches determine analytic positions $P(t)$ near $p$
+by transversality. If an extra lift tending to $v$ occurs along
+a sequence, it continues analytically over the full germ of this
+curve. Indeed the family map from the source with parameter $t$
+to the target with parameter $t$ is a local embedding at that
+preimage. The analytic equation for its image restricts to a
+function of one variable vanishing along the sequence.
+
+\smallskip\noindent
+\textbf{The divisor of a branch.}
+Take one such continued sign row $s$. For small $t$ its section
+$g$ in \eqref{map} has $m$ mobile zeros $b_i$ near $s_i p_i$ and
+$n_h$ zeros near $h$ counted as a section with the pole bound
+$m[0]+\sum_h n_h[h]$. Write these latter zeros as
+$h+\beta_{h,l}$. They are counted with multiplicity, including
+possible zeros at the center. Their elementary symmetric
+functions are holomorphic by local preparation.
+Set $\Delta_h=\sum_l\beta_{h,l}$. The lifted Abel equation is
+\begin{equation}\label{Abel}
+               \sum_i b_i+\sum_h\Delta_h=sp .
+\end{equation}
+The right side uses the original positions, since the divisor
+class of $g$ is independent of $t$ and lifts are continued from
+zero. Its logarithmic derivative is
+\begin{align}
+ L(z)=\frac{g'}{g}(z)
+  &=\lambda_s+\sum_i\zeta(z-b_i)-m\zeta(z)\nonumber\\
+  &\quad+\sum_h\left(\sum_l\zeta(z-h-\beta_{h,l})
+                              -n_h\zeta(z-h)\right).       \label{L}
+\end{align}
+This follows by taking the sigma product with this divisor and
+exponential $e^{\lambda_s z}$. Its multipliers agree with $\chi_0$
+by \eqref{Abel}, so the ratio is constant.
+
+\smallskip\noindent
+\textbf{The fixed sites.}
+In the local coordinate $x=z-h$ write
+\[
+ x^{n_h+m{\bf1}_{h=0}}g(h+x)=U_h(x)\prod_l(x-\beta_{h,l}),
+ \qquad d_h^*=\partial_x\log U_h(0).
+\]
+Here $U_h$ is a holomorphic unit depending on $t$.
+We claim
+\begin{equation}\label{shift}
+ \beta_{h,l}=O(t),\qquad
+ \Delta_h=\frac{M_h}{c+d_h^*}+O(t^4).
+\end{equation}
+For $n=n_h>0$, set $C=c+d_h^*$, $y=Cx$. The required odd
+jets of the cleared $f=e^{cz}g$ vanish. Multiplication by
+an even unit preserves these conditions in both directions.
+Thus one may remove the even part of $\log U_h$ and absorb
+its linear term into $C$. After scaling, the monic polynomial
+$T(y)=\prod_l(y-C\beta_{h,l})$ must make the first $n$ odd
+coefficients of
+\[
+          e^y T(y)\exp\left(\sum_{k\ge3,\ k\ {\rm odd}}
+                                     u_k y^k/C^k\right)
+\]
+vanish, with bounded $u_k$ at every required degree. The
+unperturbed linear system is invertible. In fact if
+$T_0(y)=\sum_{k=0}^n q_k y^k$ is its monic solution, then
+\[
+        \sum_{k=0}^n q_k\, x(x-1)\cdots(x-k+1)
+              =\prod_{l=1}^n(x-(2l-1)),
+\]
+using the empty product for $k=0$. Both sides are monic and
+the odd jet equations are exactly the indicated roots.
+Comparison of the second coefficients gives $q_{n-1}=-M_h$.
+The perturbation of the linear system is $O(C^{-3})$.
+Thus the roots of $T$ are bounded and its second coefficient
+is $-M_h+O(C^{-3})$, proving \eqref{shift}. For $n=0$
+the assertion about the sum is immediate.
+
+\smallskip\noindent
+\textbf{The mobile zeros.}
+At $z=b_i$ expand
+\[
+ L(z)+L(-z)=(z-b_i)^{-1}+D_i^*+E_i^*(z-b_i)+O((z-b_i)^2).
+\]
+At $\xi_i=s_iP_i(t)$ expression \eqref{map} vanishes. Clearing
+the simple pole in $1+t(L(z)+L(-z))$ and solving at $\xi_i$ gives
+\begin{equation}\label{b}
+        b_i=\xi_i+t-t^2D_i^*
+                  +t^3\big((D_i^*)^2+E_i^*\big)+O(t^4).
+\end{equation}
+In particular the first corrections from $\xi_i$ to $b_i$
+and from zero to $\Delta_h$ are independent of $s$.
+
+\smallskip\noindent
+\textbf{Cancellation.}
+In the following displays $D_i,d_h,\xi_i$ are evaluated at
+$P(t)$, keeping its entire motion in the leading terms.
+Expanding \eqref{L} by $b_j=\xi_j+t+O(t^2)$ and
+$\Delta_h=2M_h t+O(t^2)$ yields
+\begin{align*}
+ D_i^*&=D_i+tD_i^{(1)}+O(t^2),\\
+ D_i^{(1)}&=2\sum_j\wp(\xi_i+\xi_j)+4\sum_h M_h\wp(\xi_i-h),\\
+ E_i^*&=-\sum_{j\ne i}\wp(\xi_i-\xi_j)
+                +\sum_j\wp(\xi_i+\xi_j)+O(t),\\
+ d_h^*&=d_h+t d_h^{(1)}+O(t^2),\\
+ d_h^{(1)}&=\sum_j\wp(h-\xi_j)+2\sum_{k\ne h}M_k\wp(h-k).
+\end{align*}
+For the $D_i^{(1)}$ formula the mobile differences have no
+first correction and the mobile sums change by $2t$. The
+two evaluations of each fixed cluster agree to first order
+because $2h$ is a period. For $d_h^{(1)}$ the site's own
+cluster after extracting its polynomial has no first
+correction since $\zeta(x)-1/x=O(x^3)$.
+
+Consequently $d_h^{(1)}$ is independent of the signs, as
+is the constant-order part of $E_i^*-D_i^{(1)}$. In the latter
+the differences and sums of distinct mobile points occur as
+a symmetric pair, with the same coefficient. Using
+\eqref{shift} we also have
+\[
+ \Delta_h=2M_h t-4M_h d_h t^2+
+                 (8M_h d_h^2-4M_h d_h^{(1)})t^3+O(t^4).
+\]
+Substitute this and \eqref{b} into \eqref{Abel}, then take
+the difference \eqref{difference}. Terms up to second order
+cancel \emph{as functions of $P(t)$}, since they are affine
+in the signs. The remaining equation is
+$0=t^3[R(P(t))]+O(t^4)$. This proves the proposition.
+\end{proof}
+
+\section{A residue cannot vanish everywhere}
+Set $Z(z)=\zeta(z)-\eta(z)$, an odd periodic function with a
+simple pole singularity at the lattice, smooth elsewhere.
+Return to \eqref{p}. For fixed $A,\kappa,v$, the obstruction
+$[R(p)]$ is meromorphic in $r$. Indeed on the cover take
+$p_j=a_jr+\kappa_j$ and $\alpha=dr$ with fixed lifts of the
+$\kappa_j$. For every row under consideration, $sp-\alpha$
+is then a constant lattice element, so we may take $\lambda_0=0$
+and all $\lambda_s$ constant. Changing the lifts of the $p_j$
+by periods changes $\lambda_s$ by precisely the quasi-period
+needed to cancel the changes of the zeta terms in \eqref{D}
+and \eqref{d}. A common change in $\lambda_0$ has no effect on
+$[R]$, since its cross terms are affine in the signs.
+This also gives periodicity in $r$.
+
+\begin{lem}\label{residue}
+Suppose $p_i=0$ and all the other pairs form an admissible
+configuration. In the local coordinate $p_i$, the residue of
+$[R(p)]$ is
+\begin{equation}\label{res}
+         (2+16M_0)\sum_{j\ne i} K_{ij}\,Z(p_j).
+\end{equation}
+\end{lem}
+\begin{proof}
+Choose the lift tending to $p_i=0$. Only $D_i$ and $d_0$ can
+have poles. With $U_s=\lambda_s-\sum_{j\ne i}s_j\zeta(p_j)$,
+\[
+      D_i=-\frac{s_i}{2p_i}+2U_s+O(p_i),\qquad
+      d_0=-\frac{s_i}{p_i}+U_s+O(p_i).
+\]
+The coefficient of $p_i^{-2}$ in $R_s$ is $1/4+8M_0$ and
+cancels. At the point in question,
+$\lambda_s=\lambda_0-\eta(\alpha)+\sum_{j\ne i}s_j\eta(p_j)$.
+The constant term in this expression is common to all rows.
+Taking the difference of the simple-pole coefficients
+$-(2+16M_0)s_i U_s$ gives \eqref{res}.
+\end{proof}
+
+\subsection{Testing the residue on a translated grid}
+Choose $i$ with $|a_i|$ maximal. Give the $a_i^2$ solutions of
+$a_i r=-\kappa_i$ equal probability. We show that on this finite
+set, for sufficiently large $m$, one of the residues
+\eqref{res} exists and is nonzero. We use coordinates
+$E\simeq(\R/\Z)^2$ from the marked periods and write $\mu$
+for Haar probability.
+
+\begin{lem}\label{haar}
+For $j,k\ne i$, $j\ne k$, averages of a Lipschitz function $F$
+of $(p_j,p_k)$ on this grid differ from its integral under
+$\mu\otimes\mu$ by at most
+\[
+             O\left(\operatorname{Lip}(F)
+                       \frac{\log m}{m^{25}}\right).
+\]
+The same conclusion holds for one coordinate.
+\end{lem}
+\begin{proof}
+A Fourier character of frequencies $b,b'\in\Z^2$ averages
+to zero unless
+$a_jb+a_kb'\equiv0\bmod |a_i|$ in both coordinates, by
+orthogonality on the translate of the $|a_i|$-torsion grid.
+For frequencies of sup norm at most $m^{25}$ any nontrivial
+such relation would violate (i). In fact each quotient by
+$a_i$ has absolute value at most $2m^{25}$ by the choice of
+$i$. Thus every trigonometric polynomial within those frequency
+bounds has exactly the Haar average. Convolve with the product
+of the one-dimensional Fej\'er kernels of order $m^{25}$.
+The uniform approximation error has the claimed bound, since
+the first absolute moment of the normalized kernel of order
+$N$ is $O(\log N/N)$ by the estimate
+$O(\min(N,(Nx^2)^{-1}))$ for $|x|\le1/2$.
+\end{proof}
+
+Divide the nonzero row $(K_{ij})_{j\ne i}$ by its largest
+absolute entry, giving coefficients $c_j$ with $|c_k|=1$
+at some $k$. Choose a smooth function $H$ supported away from
+zero such that $\int H Z\,\dd\mu=1$, for example by cutting
+off the complex conjugate of $Z$ and normalizing. Put
+$\rho=m^{-6}$. Multiply $Z$ by a smooth even cutoff vanishing
+within $\rho$ of zero and equal to one outside $2\rho$.
+The resulting $Z_\rho$ has mean zero, sup norm $O_E(\rho^{-1})$
+and Lipschitz constant $O_E(\rho^{-2})$. By Lemma~\ref{haar},
+for the grid expectation we obtain
+\begin{equation}\label{test}
+ \mathbb E\left[H(p_k)\sum_{j\ne i}c_j Z_\rho(p_j)\right]
+       =c_k+O_E(m\rho^{-2}\log(m)/m^{25})=c_k+o(1).
+\end{equation}
+All terms with $j\ne k$ have zero product Haar integral, and
+$H Z_\rho=HZ$ for sufficiently large $m$.
+
+Discard the grid points where one of the remaining positions
+is within $2\rho$ of $E[2]$ or two remaining positions are
+within $2\rho$ up to sign. Their probability is
+$O(m^2\rho^2)$, by the same averaging lemma with bumps equal
+to one on the specified neighborhoods, supported on radii
+$3\rho$ and of Lipschitz constant $O(1/\rho)$. Each bump has
+Haar integral $O(\rho^2)$ and the averaging error is smaller.
+The discarded terms affect \eqref{test} by at most
+$O_E(m^3\rho)=o(1)$. On what remains the cutoff is absent
+and the other pairs are admissible. Since $|c_k|=1$, some
+residue is nonzero. This argument uses only one- and two-point
+averages. Its large-$m$ threshold depends on the torus and
+is independent of the four weights.
+
+\section{Counting distinct ordinary values}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix sufficiently large $m$. For each good $A$ fix its $d,a$,
+and consider all $\kappa\in\ker A$ and all possible additional
+sign rows $v$. The residue argument shows that each obstruction
+$[R(p)]$ is a nonzero meromorphic function of $r$.
+Avoid the images of their finitely many zeros and poles under
+the respective maps $r\mapsto dr$. There are finitely many
+choices in total, so a single nontorsion $\alpha$ can be used
+for all of them. For each matrix take one $r$ with $dr=\alpha$
+and enumerate its kernel once.
+
+At each resulting ordered solution of $Ap=\alpha{\bf1}$
+the $m$ selected lifts meet transversely for $t=0$.
+Continue this tuple in \eqref{map}. For all sufficiently
+small nonzero $t$ the value has exactly $m$ preimages. If
+there were additional lifts along a sequence tending to zero,
+they would limit after passage to a subsequence to one of the
+sign lifts of the original value, by compactness in a local
+frame. Local injectivity excludes the selected lifts as
+limits, and Proposition~\ref{obstruction} excludes all the
+others. Admissibility and transversality are open. Again
+there are only finitely many selections, so one sufficiently
+small nonzero $t$ works for all.
+
+We have thus continued at least the number of ordered selections
+in Lemma~\ref{good}. An ordinary value accounts for at most
+$2^m(m!)^2$ of them. Indeed one can order the $m$ pairs and
+orient each pair, in $2^m m!$ ways, and order the $m$ distinct
+preimages in $m!$ ways. For sufficiently small $t$, two
+selections with different limiting ordered data cannot yield
+the same fully marked tuple. Otherwise passing to a limit
+would identify the ordered positions and all the selected
+lifts, hence the matrix and the solution as well. This also
+separates selections of different subsets from an initially
+larger fiber.
+Dividing the lower bound of Lemma~\ref{good} by $2^m(m!)^2$
+gives the left side of \eqref{count}. The transfer argument
+and upper bound in Section~1 conclude the proof.
+\end{proof}
+
+\paragraph{An independent numerical test.}
+The accompanying script \texttt{check\_cubic.py} uses the square
+torus with ten pairs and eleven sign lifts in the product limit.
+It solves the mobile-root and odd-jet equations directly for
+all four weights one and again for all four weights two.
+At $t=10^{-6}$ the relative errors for the cubic coefficient
+along the moving intersection are below $1.3\cdot10^{-4}$
+in both cases. The script also tests the residue independently.
+This example has short integer relations and serves only as a
+check of the local calculation.
+
+\paragraph{Limitations and a further question.}
+The argument is asymptotic and gives no useful small threshold.
+It would be interesting to compute the exact generic count
+for each $m$. Even when all the transverse intersections
+have been separated, the diagonal intersection bound also
+allows contributions from repeated lifts, ramification and
+forbidden configurations. Understanding these contributions
+could distinguish the present projections from general systems
+of quadrics.
+
+\begin{thebibliography}{9}
+\bibitem{BVW}
+J.~Bourgain, V.~H.~Vu and P.~M.~Wood,
+\emph{On the singularity probability of discrete random matrices},
+\arx{0905.0461v1}.
+\bibitem{Inv}
+W.~Nilsson, with substantial AI assistance,
+\emph{A Wronskian inverse for generalized Lam\'e equations and
+the failure of uniqueness},
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/de11f75efd2978b83c42dbeb5510500c16e354d3/research-notes/realization-and-rigidity/apparent/InverseData.pdf}{research draft, revision de11f75}, 2027.
+\end{thebibliography}
+\end{document}

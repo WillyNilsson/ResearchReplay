@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Counting ordinary multiple values of the elliptic Wronskian](multiples/)
+
+The proposed generic count of configurations with exactly $m$ transverse equations approaches $2^{m(m-1)}/m!$ with exponentially small relative error. A third-order calculation distinguishes extra branches sharing the same limiting value. The proof uses the inverse problem below.
+
+[PDF](multiples/Ordinary.pdf) · [Derivation and numerical test](multiples/README.md)
+
 ### [The inverse problem for apparent pairs](apparent/)
 
 A quadratic Wronskian gives a geometric proof of Chen–Kuo–Lin uniqueness for a single apparent pair. With two pairs the draft identifies a sharp cutoff for finite period orders. With $m\ge3$ pairs it constructs $m$ different equations with the same positions and period data, on every torus.
