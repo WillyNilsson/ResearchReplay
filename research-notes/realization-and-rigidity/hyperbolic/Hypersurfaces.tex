@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,tikz,booktabs,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={When trees of Euclidean spaces approximate a Hadamard manifold},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Flat hypersurfaces in Hadamard manifolds}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/#1}{#2}}
+\newcommand{\glue}[1]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/6d378078424c99ffeb1c40cbd455655145a0a648/research-notes/realization-and-rigidity/gluing/Gluing.tex#1}{Gluing, Theorem 1}}
+\newcommand{\epigraph}{\operatorname{epi}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\CR}{\mathcal R}
+\newcommand{\plane}[2]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/78395355aa4fe105c789d28b75b0d0fe1aac7ff0/research-notes/realization-and-rigidity/planes/Planes.tex\#L#1}{#2}}
+\title{\textbf{\color{ink}When trees of Euclidean spaces approximate\\a Hadamard manifold}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M$ be a smooth Hadamard manifold whose curvature operator
+on bivectors has rank at least two everywhere. We characterize
+when all its finite subsets can be approximated arbitrarily well
+by trees of Euclidean spaces glued along closed convex subsets.
+There must be global coordinates in which the metric is
+$|\dd t|^2+J(x,t)^2\dd x^2$, with $x$ scalar and $J$ convex in
+$t$. The converse, even with chains of Euclidean spaces, is the
+flat-slice construction in a companion draft.
+
+The main step is a separator argument with five marked points.
+It puts a totally geodesic flat hypersurface patch inside every
+region of nonzero curvature. The normal is recovered from the
+Ricci tensor. Every open ball of real hyperbolic three-space
+contains a finite obstruction, even for arbitrarily large
+$\ell_q$ products of such trees, for each fixed $1<q<\infty$.
+Separately, spectrality on this space is equivalent to satisfying
+all linear inequalities in $q$-th powers of distances valid for
+tensor spectral points. The companion construction of tensor prices on hyperbolic spaces
+therefore goes beyond this approximation class.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written proofs.
+No priority claim, external peer review or formal verification.
+
+\section{The geometric question}
+
+A \emph{tree of Euclidean spaces} here uses a finite tree with one
+finite-dimensional Euclidean space at each vertex. For each edge
+identify a nonempty closed convex set in either adjacent space
+isometrically with such a set in the other, and take the induced
+length metric. There are no uniform bounds on the number of pieces
+or their dimensions. Each piece stays isometric and convex, and
+the whole is complete $\CAT$ by Reshetnyak gluing~\cite[II.11]{BH}.
+If the underlying tree is a path, call it a \emph{chain}.
+
+We say a metric space $X$ \emph{admits approximation by trees of
+Euclidean spaces} if for every finite $F\subset X$ and $\epsilon>0$
+there is a map $f$ of $F$ to such a tree with
+\begin{equation}\label{approx}
+       (1+\epsilon)^{-1}d_X(a,b)
+          \le d(f(a),f(b))\le(1+\epsilon)d_X(a,b)
+                             \qquad(a,b\in F).
+\end{equation}
+Equivalently one can ask for arbitrarily small additive error on
+each fixed finite subset. The same definition applies to chains.
+
+A Hadamard manifold is a complete simply connected Riemannian
+manifold of nonpositive sectional curvature. We consider smooth
+finite-dimensional manifolds. Our curvature operator
+$\CR_p:\bigwedge^2T_p M\to\bigwedge^2T_p M$ is self-adjoint with
+the convention that its quadratic form on a unit simple bivector
+is the sectional curvature. Its rank here is the dimension of
+its image.
+
+\begin{thm}\label{main}
+Let $M^n$ be a Hadamard manifold with $\rank\CR_p\ge2$ for all $p$.
+The following are equivalent.
+\begin{enumerate}
+\item $M$ admits approximation by trees of Euclidean spaces.
+\item It admits approximation by chains of copies of $\R^n$.
+\item There is a smooth isometry from
+$\R\times\R^{n-1}$ onto $M$ for a metric of the form
+\begin{equation}\label{metric}
+             g=|\dd t|^2+J(x,t)^2\,\dd x^2 ,
+\end{equation}
+where $J$ is smooth and positive and $\Hess_t J\succeq0$.
+\end{enumerate}
+\end{thm}
+
+The implication (3) to (2) is
+\plane{276-L284}{Theorem 4 of the companion paper}~\cite{planes}.
+In that construction the slices of constant $x$ are Euclidean.
+To model the step from $a$ to $a+h$, place the two slices in two
+copies of $\R^{n-1}\times\R$ as the zero-height subspaces and
+glue the copies along the convex epigraph
+$z\ge hJ(a+h/2,t)/2$. The chains obtained by joining successive
+steps along their common slices give the desired limits.
+The implication (2) to (1) is immediate. We prove (1) to (3).
+
+\begin{cor}\label{local}
+If some neighborhood of a point $p$ of a Hadamard manifold
+of dimension at least two admits approximation by trees of
+Euclidean spaces, there is a linear hyperplane $H\subset T_pM$
+with
+\begin{equation}\label{null}
+                  \bigwedge^2 H\ \subseteq\ \ker\CR_p .
+\end{equation}
+No rank assumption is needed here. In particular every open ball
+in $\HH^n$, $n\ge3$, or $\HH^2\times\HH^2$, contains a finite
+set for which \eqref{approx} fails for some $\epsilon>0$.
+\end{cor}
+
+Condition~\eqref{null} is stronger than $\rank\CR_p\le n-1$.
+For example the product $\HH^2\times\HH^2$ has rank two on
+bivectors. To satisfy \eqref{null} both factor projections of $H$
+would have rank at most one by the product curvature formula,
+contradicting $\dim H=3$. For $\HH^n$ the curvature operator is
+negative definite.
+
+\section{A flat separator}
+
+A geodesic triangle is called flat here if its filled Euclidean
+comparison triangle embeds isometrically, taking the three vertices
+to the given ones.
+
+\begin{lem}\label{separator}
+Let $U$ be an open geodesic ball in a Hadamard manifold.
+Suppose $U$ admits approximation by trees of Euclidean spaces.
+If $U$ has five points no three of which form a flat triangle
+in $U$, then it contains a relatively closed geodesically convex
+subset $K$ with the following properties.
+\begin{enumerate}
+\item $K$ is isometric to a convex subset of a Hilbert space.
+\item $U\setminus K$ is disconnected.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Index approximations by finite subsets $F$ of $U$ containing the
+five anchors and integers $m\ge1$, ordered by inclusion and
+increase, using $\epsilon=1/m$. In each approximating tree choose
+one piece for each anchor image that contains that image. Give
+the corresponding five vertices unit weights, adding weights
+if a vertex is used several times.
+
+There is a vertex whose removal leaves every component of weight
+at most two. To see it, move into any adjacent component of weight
+at least three if one exists. After a move the backward component
+has weight at most two, and the tree is finite. Denote the
+Euclidean piece at the stopping vertex by $E_F$, suppressing $m$
+from the notation. Distances can be computed by broken
+lines through the consecutive gluing sets on the unique tree path.
+In fact any excursion off the path can be replaced by a segment
+in the same convex gluing set. Thus if two chosen pieces are in
+different branches after the vertex removal, the distance between
+points in them is at least the sum of their distances to $E_F$.
+In particular a point outside $E_F$ belongs to just one branch,
+even if it is in multiple pieces there.
+
+Take a pointed metric ultralimit at the first anchor along an
+ultrafilter containing every tail. Each fixed point of $U$ is
+represented by its images when present and by the basepoint
+otherwise. The ultralimit contains an isometric copy of $U$ by
+\eqref{approx}. It is $\CAT$, as is seen by taking limits in
+the geodesic comparison inequalities. Thus $U$ remains convex
+by uniqueness of geodesics.
+
+The distances of the first anchor to $E_F$ are uniformly bounded.
+Indeed if its chosen piece is in a branch there is another anchor
+outside the branch, and their mutual distance is bounded.
+Consequently the ultralimit $E$ of these pieces is nonempty.
+Choose the projection of the basepoint as origin in each $E_F$.
+Bounded vectors with inner products given by ultralimits,
+modulo vectors of zero limiting norm, give a real inner product
+space, hence embed into a Hilbert space. Thus $E$ is Euclidean
+in this sense and convex. Distance to $E$ equals the limit of
+distances to the pieces by projecting representatives. A point
+of distance zero to $E$ is represented by its projections, so
+$E$ is closed in the ambient limit.
+
+Put $K=U\cap E$. It is relatively closed and convex.
+At most two of the anchors lie in it. Indeed for any three,
+convexity puts their entire Euclidean triangle inside $U$.
+If $U\setminus K$ were connected, it would be path connected
+as an open set in a manifold. Join at least three remaining
+anchors by finitely many paths in this set. Their union has
+positive minimum distance $\rho$ to $E$ by compactness.
+Sample each path by a finite chain with successive distances
+less than $\rho/3$. For a set of indices in the ultrafilter,
+all these finitely many points are at distance more than
+$2\rho/3$ from $E_F$ and their successive distances are less
+than $\rho/2$. Every chain then stays within a single branch.
+This puts at least three chosen anchors in the same branch,
+contradicting balance.
+\end{proof}
+
+We will use the elementary fact that an isometric embedding of an
+open Euclidean ball into a Riemannian manifold with its distance
+is smooth and totally geodesic. At the center, radial segments
+map to geodesics. Inner products of their initial velocities are
+preserved, by the first-order metric in normal coordinates and
+polarization. Evaluating at an orthonormal basis now shows that
+the initial velocity map is linear. Thus the embedding is locally
+the exponential map applied to a linear isometry. The same
+argument at all points proves the fact.
+
+\begin{prop}\label{patch}
+If an open ball $U$ as in Lemma~\ref{separator} admits the
+approximation and $\CR_p\ne0$ at every $p\in U$, then $U$
+contains a smooth embedded totally geodesic flat hypersurface
+patch.
+\end{prop}
+\begin{proof}
+First find the five anchors. Fix $p\in U$ and a plane in
+$T_p M$ of negative sectional curvature, using nonpositive
+curvature and the fact that sectional curvatures determine the
+curvature tensor. Choose five vectors $v_i$ in that plane with
+no three affinely collinear. For small $h>0$ the points
+$p_i=\exp_p(hv_i)$ have no flat triangle. Indeed in normal
+coordinates at $p$ the initial velocities of segments from $p_i$
+to $p_j$ on $[0,1]$ are $h(v_j-v_i)+O(h^2)$ by smooth dependence.
+Thus the plane of the two sides at any vertex of any triple
+has strictly negative sectional curvature. A flat comparison
+triangle would have a smooth totally geodesic Euclidean interior
+by the preceding fact. Its tangent planes approach the plane of
+the sides at the vertex, as also follows by the same radial
+initial velocity argument on a Euclidean sector. This contradicts
+the curvature there.
+
+Let $K$ be given by Lemma~\ref{separator}. Its affine dimension
+$d$ in the Hilbert space is at most $n$. Otherwise it would
+contain a Euclidean simplex of dimension $n+1$, impossible by
+Hausdorff dimension. In its affine span $K$ has nonempty relative
+interior, since it contains a $d$-simplex. Also $d<n$, since an
+open Euclidean $n$-ball in $K$ would give a flat open subset of
+$U$.
+
+If $d\le n-2$, fix $a\in U\setminus K$. The set of $b\in U$
+such that $[a,b]$ meets $K$ has zero $n$-dimensional volume.
+Indeed it is contained in the image of
+\[
+             K\times[1,\infty)\longrightarrow M,\qquad
+             (q,t)\longmapsto\exp_a(t\exp_a^{-1}q).
+\]
+The map is locally Lipschitz by Cartan--Hadamard, and the domain
+is isometric to a subset of a Euclidean space of dimension
+$d+1<n$ for the Euclidean product distance. For any two points in
+$U\setminus K$, a third point in $U$ outside the two such volume
+zero sets would give a connecting path by convexity of $U$.
+Thus $d=n-1$. An open ball in the relative interior gives the
+required patch.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{local}]
+Where $\CR_p\ne0$, shrink to a region of nonzero curvature
+operator and apply Proposition~\ref{patch} in arbitrarily small
+balls. At a point of a flat patch with tangent plane $H$, the
+curvature endomorphism $R(u,v)$ vanishes on $H$ for $u,v\in H$,
+because the patch is flat and totally geodesic. As a skew-adjoint
+map it then vanishes also on the orthogonal line. This proves
+\eqref{null} there. Taking limits of these tangent planes in
+local orthonormal frames gives \eqref{null} at $p$ by compactness
+of the Grassmannian. If $\CR_p=0$ the conclusion is immediate.
+The examples follow from the computations after the statement.
+\end{proof}
+
+\section{Recovering the foliation from curvature}
+
+Assume (1) of Theorem~\ref{main}. By Corollary~\ref{local} there
+is a hyperplane $H$ satisfying \eqref{null} at each point.
+For a unit normal $\nu$ to $H$ we have an orthogonal decomposition
+\[
+        \bigwedge\nolimits^2T_pM
+               =\bigwedge\nolimits^2H\ \oplus\ (\nu\wedge H).
+\]
+The only possibly nonzero block of $\CR_p$ is on $\nu\wedge H$.
+All vectors there are simple, so this block is negative
+semidefinite. In an orthonormal basis $\nu\wedge e_i$ diagonalizing
+it, let $\lambda_i\le0$ denote its eigenvalues. The Ricci tensor
+in the basis $\nu,e_1,\ldots,e_{n-1}$ has diagonal entries
+\[
+                    \sum_i\lambda_i,\quad
+                       \lambda_1,\ldots,\lambda_{n-1}
+\]
+and no off-diagonal entries by contraction. At least two of
+the $\lambda_i$ are strictly negative. Thus the least eigenvalue
+of the Ricci tensor is simple, and the normal line is determined
+uniquely as that eigenline.
+
+In particular the hyperplanes $H_p$ form a smooth distribution
+$\mathcal H$, since a simple eigenspace of a smooth symmetric
+operator varies smoothly. On the flat hypersurface patches of
+Proposition~\ref{patch} it is precisely the tangent distribution.
+The tensor
+\[
+      (U,V)\longmapsto(\nabla_U V)^{\perp\mathcal H},
+           \qquad U,V\text{ local sections of }\mathcal H,
+\]
+is zero along each such patch. It vanishes everywhere by
+continuity and density of their union. It follows that
+$\mathcal H$ is involutive and its integral leaves, given by
+Frobenius, are totally geodesic. The induced curvature vanishes
+by \eqref{null}.
+
+\begin{lem}\label{leaf}
+The leaves are closed embedded Euclidean hypersurfaces. Their
+leaf space is a smooth line, with quotient map a smooth submersion.
+\end{lem}
+\begin{proof}
+An ambient geodesic tangent to $\mathcal H$ stays tangent for
+all time, by the open and closed condition on the set of such
+times. Openness uses the totally geodesic local leaves. A connected
+curve tangent to this foliation stays in one leaf. Thus each
+leaf is geodesically complete. From any point $p$ of the leaf it
+is precisely $\exp_p(H_p)$ by Hopf--Rinow on the leaf. The ambient
+exponential is a diffeomorphism, so the leaf is closed, embedded
+and simply connected, and it separates $M$ into two open sides.
+With its intrinsic metric the leaf is Euclidean by flatness
+and completeness, and its distances are the ambient ones by
+uniqueness and minimization of ambient geodesics.
+
+For clarity we give details about the quotient topology. A
+short transversal geodesic arc is everywhere transverse and meets
+a leaf at most once, since otherwise the segment between two hits
+would lie in that leaf. The union of the leaves meeting an open
+subarc is open. Indeed this holds first in a foliation box, then
+propagates along any compact leaf path by a finite sequence of
+overlapping boxes. The projection of the arc to the leaf space
+therefore gives an open interval chart. Overlaps are smooth
+because local maps between the transversals, obtained by following
+plaques in a finite sequence of boxes, are smooth with smooth
+inverses. Uniqueness of intersection makes these the actual
+transition maps.
+
+The leaf space is Hausdorff. Join any two distinct leaves by
+a geodesic between points on them. It is transverse throughout
+and hits a third leaf at any interior point. This intermediate
+leaf separates the first two, since the joining segment crosses
+it just once and transversely. Both open sides are unions of
+leaves and give disjoint open neighborhoods in the quotient.
+The quotient map is open by the same box argument as above,
+so the quotient is second countable. It is a connected smooth
+one-manifold without boundary, every point of which separates
+by the two open sides of its leaf. It is therefore diffeomorphic
+to $\R$, and the quotient map is a smooth submersion in the
+specified charts.
+\end{proof}
+
+\section{Global orthogonal coordinates}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Let $x:M\to\R$ be a quotient submersion from Lemma~\ref{leaf}.
+Use the smooth vector field
+\[
+                        W=\frac{\nabla x}{|\nabla x|^2}.
+\]
+It is normal to the leaves and $\dd x(W)=1$. Two trajectories
+started on a common level have constant mutual distance for
+their common interval of definition. Indeed at each time they
+are in the same leaf, so the geodesic joining them is tangent
+to that leaf. The first variation of distance is zero by
+orthogonality at both ends.
+
+Every trajectory exists at all levels. If it approached a finite
+endpoint of its interval in the $x$ coordinate, take a local
+reference trajectory through any point of the leaf at that
+level. On an interval before the endpoint both trajectories
+exist and have constant distance, so the first stays in a
+bounded set. Properness and the continuation theorem for smooth
+ODEs give an extension. The same applies in the other direction.
+
+Choose Euclidean coordinates $t$ on the level $x=0$ and use
+this flow to transport them to all levels. It gives a global
+diffeomorphism by smooth dependence and uniqueness, isometric
+along each leaf. Orthogonality gives \eqref{metric} with
+$J=|W|>0$. For a unit vector $V$ in the $t$ coordinates, the
+sectional curvature of the plane it spans with $W$ is
+\[
+             -\frac{\Hess_t J(V,V)}{J}.
+\]
+This follows directly from \eqref{metric}, or from the Jacobi
+equation along straight lines in each leaf, since $W$ on such
+a line is a normal Jacobi field of length $J$ and the unit
+normal is parallel there. Hence $\Hess_t J\succeq0$, proving (3).
+\end{proof}
+
+\paragraph{Example.}
+The complete metric with $J=1+|t|^2$ from \cite{planes} has
+$n-1$ nonzero curvature eigenvalues, all $-2/(1+|t|^2)$.
+For $n\ge3$ its local geometry is irreducible. Indeed in a
+nontrivial local metric product the simple least Ricci eigenline
+would be in one factor. Its planes with directions from a second
+factor would then be flat, whereas every plane containing that
+line here has strictly negative sectional curvature.
+
+\section{Products with unrestricted numbers of factors}
+
+For $\HH^3$ one might try approximating finite sets by Euclidean
+products of trees of Euclidean spaces. The obstruction persists.
+The reason is a general observation using affine rigidity. It also
+gives a way to test spectrality itself by linear inequalities in
+the \emph{powers} of distances.
+
+Fix $1<q<\infty$ and a class $\mathcal C$ of metric spaces closed
+under positive rescaling. We use \eqref{approx} with targets in
+$\mathcal C$, or with targets finite $\ell_q$ products of members
+of $\mathcal C$. A finite product here can have an arbitrarily
+large number of factors depending on the finite set and tolerance.
+
+\begin{thm}\label{factor}
+Let $U$ be a nonempty geodesically convex open set in a
+positive-dimensional Hadamard manifold. Assume either of the
+following.
+\begin{enumerate}
+\item Parallel transports around loops in $U$ based at one point
+act transitively on its unit tangent sphere.
+\item The same action on the tangent space is irreducible over
+$\R$, and every member of $\mathcal C$ embeds isometrically in
+a $\CAT$ space.
+\end{enumerate}
+If $U$ admits approximation by finite $\ell_q$ products of
+members of $\mathcal C$, it admits approximation by members of
+$\mathcal C$.
+\end{thm}
+
+\begin{proof}
+Fix distinct $a,b\in U$, a countable dense list $(u_j)_{j\ge1}$
+in $U$, and write $d$ for its Riemannian distance. We will
+extract a single factor supporting a nonconstant affine map in
+a limit. For each $F\subset U$ finite containing $a,b$ and
+each $m\ge1$, approximate $F$ by an $\ell_q$ product, writing
+$d_i$ for the factor pseudometrics and $D^q=\sum_i d_i^q$ for
+the resulting distance power. We will take the approximation
+arbitrarily accurate for this fixed $F,m$, with $\epsilon\le1$.
+
+Choose a random factor $i$ with probability
+$d_i(a,b)^q/D(a,b)^q$, omitting zero weights. For
+$\rho_i=d_i/d_i(a,b)$ we have
+\[
+  \mathbb E[\rho_i(a,u_j)^q]\le
+               D(a,u_j)^q/D(a,b)^q\le
+               (4d(a,u_j)/d(a,b))^q
+                  \qquad(u_j\in F).
+\]
+Choose finite positive bounds $B_j$ once and for all, making the
+probability of $\rho_i(a,u_j)> B_j$ at most $2^{-j-2}$
+by Markov's inequality.
+
+For any triple in $F$ with $z$ at parameter $0<t<1$ on $[x,y]$,
+$x\ne y$, define the defect for a pseudometric $r$ by
+\[
+ L(r)=(1-t)^{q-1}r(x,z)^q+t^{q-1}r(z,y)^q
+                    -[t(1-t)]^{q-1}r(x,y)^q .
+\]
+This is nonnegative by the triangle inequality and convexity
+of $s^q$ on $[0,\infty)$. Equality means exactly
+$r(x,z)=t r(x,y)$ and $r(z,y)=(1-t)r(x,y)$ by strict convexity.
+For this triple,
+\[
+   \mathbb E[L(\rho_i)]\le L(D)/D(a,b)^q\longrightarrow0
+\]
+as the approximation improves, since $L(d)=0$. Thus we can
+arrange that the probability of violating $L(\rho_i)\le1/m$
+for even one of the finitely many triples is less than $1/4$.
+There exists a single factor simultaneously satisfying these
+defect bounds and all the $B_j$ bounds for points present.
+
+Use a tail ultrafilter on $(F,m)$ as in Lemma~\ref{separator}.
+The selected $\rho_i$ have an extended limit $\rho$ on every
+pair, with values in $[0,\infty]$. The set of points with
+$\rho(a,\cdot)<\infty$ contains all $u_j$ and is geodesically
+convex. Indeed the endpoints of a segment in this set are at
+finite limiting distance by the triangle inequality. The defect
+bound for any intermediate point forces its two limiting
+distances to the endpoints to be finite as well.
+
+A dense geodesically convex subset of $U$ is all of $U$. Here
+is a local proof. At any $p\in U$ choose $n+1$ tangent vectors
+whose simplex contains zero in its interior, $n=\dim U$.
+For their images under $v\mapsto\exp_p(hv)$ use positive weights
+of sum one to form a point by repeated geodesic interpolation,
+combining the first two with their relative weights and then
+using their sum as weight, and so forth. Apply $h^{-1}\exp_p^{-1}$
+to the result. This expression depends smoothly on the weights,
+the vectors and $h$, also at $h=0$ by smooth division, where
+it gives the weighted Euclidean average. Indeed the differential
+of geodesic interpolation at coincident endpoints is the usual
+weighted sum. The derivative in the weights at $h=0$ is
+invertible in the $n$ free coordinates. By the implicit function
+theorem, for small fixed $h>0$ the point $p$ is still obtained
+for all sufficiently close choices of the vertices, so in
+particular for vertices in the dense subset. This proves the
+claim.
+
+Thus $\rho$ is a finite pseudometric on $U$ with
+$\rho(a,b)=1$. All the defects vanish, so the projection from
+$U$ to its metric quotient for $\rho$ takes every geodesic to
+an affinely parametrized geodesic, possibly constant. By
+Lytchak's local theorem~\cite[Theorem 1.5]{lytchak}, its speed
+on tangent vectors is a family of seminorms $N_p$ invariant
+under parallel transport. No completeness of $U$ is needed for
+that theorem. In case (1) such a family is a constant multiple
+of the Riemannian norm.
+
+In case (2) we check that each $N_p$ is induced by a positive
+semidefinite quadratic form. For any four points of $U$, the
+sum of the squared $\rho$-diagonals is at most the sum of the
+four squared $\rho$-sides, by the $\CAT$ quadrilateral inequality
+in each selected factor and passage to the limit. In exponential
+coordinates at $p$,
+\[
+ \lim_{h\downarrow0}\frac{\rho(\exp_p(hu),\exp_p(hv))}{h}
+                         =N_p(u-v).
+\]
+Indeed $\rho(x,y)=N_x(\exp_x^{-1}y)$ and the seminorm field
+is continuous. Apply the quadrilateral inequality to the
+parallelogram $0,u,u+v,v$ in the limit. This gives
+$N_p(u+v)^2+N_p(u-v)^2\le2N_p(u)^2+2N_p(v)^2$.
+Replacing $u,v$ by $u+v,u-v$ gives the reverse. Polarization
+now supplies the quadratic form, including when singular.
+Its eigenspaces are invariant under the loop action. By
+irreducibility it is scalar, with the same scalar everywhere by
+parallel transport.
+
+In both cases $\rho=d/d(a,b)$. On any given finite set the
+selected, rescaled single factors therefore give the required
+arbitrarily accurate approximations.
+\end{proof}
+
+\begin{cor}\label{product}
+Every nonempty open ball in $\HH^n$, $n\ge3$, contains a
+finite set obstructing approximation by finite $\ell_q$ products
+of trees of Euclidean spaces, for each fixed $1<q<\infty$.
+\end{cor}
+\begin{proof}
+Parallel transport around a small geodesic triangle in any
+totally geodesic two-plane through the basepoint rotates its
+tangent plane by the signed area up to sign, by Gauss--Bonnet,
+and fixes the orthogonal complement. The latter follows also in
+the hyperboloid model by taking constant normal fields to the
+linear three-space defining the plane. These rotations give
+transitivity since the areas range through an interval starting
+at zero and the tangent two-plane is arbitrary.
+Apply Theorem~\ref{factor} and Corollary~\ref{local}.
+\end{proof}
+
+The irreducibility condition matters. For example
+$\HH^2\times\HH^2$ admits approximation by products of two
+chains using $q=2$ and the plane construction in~\cite{planes},
+despite Corollary~\ref{local}.
+
+\section{A separate test for spectrality}
+
+Fix a field $k$. On a finite set of at least two parties, a
+tensor spectral point $P$ is a nonnegative real-valued
+homomorphism preserving zero and one for the tensor semiring
+with direct sum and tensor product grouped by party. It is
+monotone under restriction by local linear maps. Put
+\[
+        r_P(i,j)=\log_2 P(E_{ij}),
+\]
+where $E_{ij}$ is the binary wire $\sum_{u=0}^1 e_u\otimes e_u$
+on $i,j$ padded by scalar factors elsewhere.
+These are pseudometrics. We call a metric space spectral if it
+carries compatible prices on all finite tensor placements, in
+the sense of~\cite{openai}. In particular on each finite subset
+of positive diameter all tensor prices are a common positive
+multiple of $\log_2 P$ for one spectral point $P$, and the wire
+prices are the distances.
+
+By \glue{\#L97-L100}~\cite{gluing} and the limit construction of
+\cite{openai}, approximation by trees of Euclidean spaces implies
+spectrality. The hyperbolic construction of \cite{hyperbolic} together
+with Corollary~\ref{product} shows the failure of the converse,
+even allowing approximation by products for each fixed $q>1$.
+
+\begin{thm}\label{certificate}
+Let $U$ be as in Theorem~\ref{factor}, with irreducible loop
+action, and fix any $1<q<\infty$. The following are equivalent.
+\begin{enumerate}
+\item $U$ is spectral over $k$.
+\item Whenever integers $c_{ij}$ on pairs of $s\ge2$ parties
+satisfy
+\begin{equation}\label{test}
+           \sum_{i<j}c_{ij}r_P(i,j)^q\ \ge\ 0
+                   \quad\text{for every spectral point }P
+                   \text{ on these parties over } k ,
+\end{equation}
+the same inequality holds for the distances of every list of
+$s$ points in $U$.
+\end{enumerate}
+In particular the test applies to $\HH^3$ and to each of its
+open balls. For $q=2$ it uses only linear inequalities in
+squared distances.
+\end{thm}
+
+\begin{proof}
+We record the exact external inputs from~\cite{openai}. The
+\oa{build/prices.tex}{normalization on subsets, placement and
+limits} allow restriction to sublists, grouping coincident sites,
+rescaling and pointed metric ultralimits with compatible prices.
+A scaled $r_P$ on a finite set, after quotient by zero distances,
+is therefore spectral. Conversely a finite list in a spectral
+space gives a scaled $r_P$, allowing scale zero for a constant
+list. By \oa{build/prices.tex}{geodesic extension} and the
+\oa{build/curvature.tex}{curvature theorem}, every spectral
+space embeds in a $\CAT$ space.
+
+Thus (1) implies (2). For the converse fix distinct sites
+$x_1,\ldots,x_s$ in $U$. In $\R^{\binom{s}{2}}$ their table
+$(d(x_i,x_j)^q)_{i<j}$ belongs to the closed convex cone generated
+by all $(r_P(i,j)^q)_{i<j}$. Otherwise a separating real linear
+functional would contradict (2), after rounding each coefficient
+slightly upwards to a rational number and clearing denominators.
+Upward rounding preserves nonnegativity on the generators,
+and can be taken to retain strict negativity on this one table.
+
+Finite nonnegative sums of the generators are precisely powers
+of distances obtained by mapping the list into finite $\ell_q$
+products of scaled finite spectral spaces. For one direction
+use the quotient construction above, multiplying distances by
+the $q$-th root of each coefficient and omitting zero terms. For
+the other direction apply normalization to each list separately.
+Thus (2) gives approximation of $U$ by such products. By
+Theorem~\ref{factor}(2), $U$ admits approximation by individual
+scaled finite spectral spaces. Taking a pointed ultralimit over
+finite subsets and accuracies as in Lemma~\ref{separator}
+carries all the prices simultaneously and gives (1).
+\end{proof}
+
+\paragraph{Why powers greater than one matter.}
+For $q=1$ the linear tests always pass on real hyperbolic space.
+Here is a direct argument. In the hyperboloid model of $\HH^n$,
+$n\ge2$, integrate the cut distance of an oriented hyperplane
+against the invariant measure on its unit spacelike normals
+\[
+              (\sinh t,\cosh t\,\omega),\qquad
+              \cosh^{n-1}t\,\dd t\,\dd\omega,\quad
+                          \omega\in S^{n-1}.
+\]
+This is the absolute volume density induced by the Lorentz form,
+hence invariant. Normals whose hyperplanes meet a given compact
+ball form a compact set, since $|t|$ is the distance from the
+model origin to the hyperplane. Those passing through a fixed
+point have measure zero. The integral is finite, isometry
+invariant, positive on distinct points, and additive along
+segments since a separating hyperplane crosses a segment just
+once almost everywhere. It is therefore a positive constant
+times distance. On a finite list this is a finite nonnegative
+sum of cut distances. Each nontrivial cut is $r_P$ for the
+matrix flattening rank across that cut.
+
+In fact for a fixed finite set with no three points on a
+geodesic, the distance table is an interior point of the cut
+cone. Through any two points take a hyperplane avoiding all
+the others, possible by the no-three condition. A small motion
+realizes all four choices of signs on the pair, fixing the
+other signs, each on an open set of normals of positive measure.
+Indeed the two incidence equations have independent differentials
+there, since the two hyperboloid position vectors are independent
+in the Lorentz orthogonal complement of the normal. The alternating
+sum of the four cut vectors is, up to sign, twice the pair's
+coordinate vector. Thus the cuts occurring with positive measure
+span the full space. Their positive combination is interior.
+Consequently even the powered table for such a fixed set passes
+the cut-cone test for all $q>1$ sufficiently close to one, with
+the neighborhood depending on the set.
+
+\paragraph{A separation consequence.}
+By Corollary~\ref{product}, for any fixed $1<q<\infty$ the
+$q$-power distance table of some finite set in a given open
+ball of $\HH^3$ is outside the closed cone generated by the
+$q$-power tables of trees of Euclidean spaces. The rounding
+argument above yields an integer inequality separating it from
+this cone. By \cite[Theorem~1]{hyperbolic} the same table comes
+from a spectral point up to scaling, so the separating inequality
+fails the universal test in Theorem~\ref{certificate}.
+
+\begin{thebibliography}{9}
+\bibitem{hyperbolic}
+W.~Nilsson, with AI assistance, \emph{Tensor spectral prices on
+real hyperbolic spaces}, companion ResearchReplay draft
+(\texttt{Hyperbolic.tex}), January 2027, Theorem~1.
+\bibitem{BH}
+M.~Bridson and A.~Haefliger,
+\href{https://doi.org/10.1007/978-3-662-12494-9}{\emph{Metric Spaces
+of Non-Positive Curvature}}, Springer, 1999, II.11.
+\bibitem{lytchak}
+A.~Lytchak, \href{https://arxiv.org/abs/1001.0804v1}{\emph{Affine
+images of Riemannian manifolds}}, arXiv:1001.0804v1, 2010,
+Theorem 1.5.
+\bibitem{planes}
+W.~Nilsson, with AI assistance, \plane{1}{\emph{Tensor spectral
+prices on every $\CAT$ plane}}, ResearchReplay draft, January
+2027, Theorem 4.
+\bibitem{gluing}
+W.~Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/6d378078424c99ffeb1c40cbd455655145a0a648/research-notes/realization-and-rigidity/gluing/Gluing.tex}{\emph{Gluing spectral spaces along convex subsets of Euclidean flats}},
+ResearchReplay draft, January 2027, Theorem 1.
+\bibitem{openai}
+OpenAI, \oa{paper.pdf}{\emph{Euclidean geometry in the asymptotic
+spectrum of tensors}}, 24 November 2026.
+\end{thebibliography}
+\end{document}

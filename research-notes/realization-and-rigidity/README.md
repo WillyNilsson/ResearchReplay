@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Tensor spectral prices in all real hyperbolic dimensions](hyperbolic/)
+
+A simultaneous permutation argument for several gluing sets gives prices over every field on real hyperbolic spaces and their finite Euclidean products. A second draft shows why approximation by products of trees of Euclidean pieces cannot give this result, even in a small ball of hyperbolic three-space.
+
+[Hyperbolic PDF](hyperbolic/Hyperbolic.pdf) · [Obstruction PDF](hyperbolic/Hypersurfaces.pdf) · [Sources and checks](hyperbolic/README.md)
+
 ### [Monodromy and lines on self-associated intersections of diagonal quadrics](gale/)
 
 The Gale involution splits the full sign character into two pieces whose ranks differ by $2^g$. A family of lines realizes the smaller piece in dimension $g-2$. The simultaneous monodromy calculation gives a proposed proof of the generalized Hodge conjecture for a very general member and of the rational Hodge conjecture for all its powers in odd dimension. The even-dimensional power question reduces to determinant classes.

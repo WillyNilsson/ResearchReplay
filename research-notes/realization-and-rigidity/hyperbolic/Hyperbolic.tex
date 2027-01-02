@@ -1,0 +1,1437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,tikz,booktabs,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Tensor spectral prices on real hyperbolic spaces},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Spectral prices on hyperbolic spaces}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/#1}{#2}}
+\newcommand{\rh}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ang}{\operatorname{angle}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\N}{\mathbb N}
+\title{\textbf{\color{ink}Tensor spectral prices on real hyperbolic spaces}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a construction of compatible tensor spectral prices
+on every real hyperbolic space and on finite Euclidean products
+of them, over every field. The main tool is a gluing theorem
+for trees of copies of a Hadamard manifold along fixed sets
+of involutions. We adapt OpenAI's tensor permutation argument
+for stars to simultaneous gluing at multiple different
+submanifolds. This uses a common family of placements partitioned
+in a different way at each gluing set.
+
+Gluing along twisted diagonals in a Cartesian square adds a new
+coordinate weighted by the speed of an isometric action.
+Alternating this construction with gluings in Euclidean fibers
+gives iterated warped products. Although their warping functions
+need agree with the hyperbolic ones only near zero, their
+dimensions can be arbitrarily large. A totally geodesic embedding
+then places any prescribed hyperbolic ball in this region of
+agreement by distributing the coordinates over many copies.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written proofs.
+No priority claim, external peer review or formal verification.
+
+\section{Results}
+
+Tensor prices use base two logarithms. Fix any field $k$. On a finite set of at least two
+sites a \emph{spectral point} $P$ of tensors over $k$ is a
+nonnegative-real-valued homomorphism for direct sum and tensor
+product, preserving zero and one and monotone under restriction by
+local linear maps. For products we collect factors at each site.
+A binary \emph{wire} $E_{ij}$ is the tensor
+$\sum_{s=0}^1 e_s\otimes e_s$ at $i,j$, with scalar factors at all
+other sites.
+
+In the terminology of~\cite{euclid}, a metric space $X$ is
+\emph{spectral} if it admits compatible prices on all finite
+placements of tensors. On each finite subset of positive diameter,
+prices of nonzero tensors are $c\log P$ for one spectral point
+and one scale $c>0$, with
+\[
+                         d(i,j)=c\log P(E_{ij}).
+\]
+Prices respect insertion of trivial legs, permutations and
+grouping of legs placed at the same site. A nonzero tensor
+at just one site has price zero. Products of spaces below use
+the square root of the sum of squared distances.
+
+\begin{thm}\label{main}
+Every real hyperbolic space is spectral over $k$, as is every
+finite product of such spaces, allowing different dimensions and
+independent changes of scale.
+\end{thm}
+
+Thus for each finite list in one of these spaces all pairwise
+distances are realized by one spectral point on the wires up
+to common scale. The full result supplies simultaneous prices
+for all finite tensor placements. Our proof proceeds via the
+following family.
+
+\begin{thm}\label{warped}
+Fix $m\ge0$. Let $J_i$ for $1\le i\le m$ be smooth functions
+on $\R$ of the form
+\begin{equation}\label{hinges}
+          J(u)=c+\int_{\R}|u-s|\,\dd\mu(s),
+\end{equation}
+where $c>0$ and $\mu$ is a finite nonnegative measure of compact
+support. For every $l\ge1$ the complete manifold on
+$\R^m\times\R^l$ with iterated metric
+\begin{equation}\label{g}
+       \sum_{i=1}^m\Big(\prod_{j<i}J_j(u_j)^2\Big)\dd u_i^2
+                  +\Big(\prod_{j=1}^m J_j(u_j)^2\Big)|\dd x|^2
+\end{equation}
+is spectral, as are all its finite Cartesian powers.
+\end{thm}
+
+Our geometric gluing theorem uses a finite tree with one copy
+of a complete simply connected nonpositively curved Riemannian
+manifold $X$ at each vertex. Such manifolds are called Hadamard
+manifolds and are smooth and finite dimensional here. At each edge
+$e$ identify the two copies of $L_e=\Fix(\sigma_e)$ pointwise,
+where $\sigma_e$ is an isometric involution of $X$ with nonempty
+fixed set. Require the sets incident to any one vertex to be
+pairwise disjoint. Give the resulting space $T$ its length
+metric. Fixed sets are closed and convex, so the pieces stay
+isometric and the result is complete $\CAT$ by Reshetnyak
+gluing~\cite[II.11]{BH}.
+
+For two probability measures write
+$\|\mu-\nu\|_{\rm TV}=\sup_A|\mu(A)-\nu(A)|$. We assume that
+for every $\epsilon>0$ there is a compactly supported Borel
+probability measure $\lambda$ on the isometry group of $X$
+with
+\begin{equation}\label{invariance}
+       \big\|\lambda-(g\mapsto g\sigma_e)_*\lambda\big\|_{\rm TV}
+                         <\epsilon\qquad\text{for all edges }e .
+\end{equation}
+The group has the topology of uniform convergence on compact sets.
+We will construct the needed measures explicitly.
+
+\begin{thm}\label{glue}
+If every finite Cartesian power of $X$ is spectral and
+\eqref{invariance} holds, then $T$ and every finite Cartesian
+power of $T$ are spectral.
+\end{thm}
+
+\begin{cor}\label{affine}
+Every finite product of finite trees of Euclidean spaces glued
+along full affine subspaces is spectral. The Euclidean dimensions
+can vary and incident subspaces may intersect.
+\end{cor}
+
+\paragraph{Relation to other work.}
+The Euclidean theorem and the spectral space calculus are
+from~\cite{euclid}. OpenAI's
+\rh{13164-L13226}{product of stars theorem}~\cite{rh}
+and especially the
+\rh{13657-L14405}{cube tensor, permutation and selection
+arguments} there are the starting point. We use those ideas over
+trivially valued fields. We do not use the arithmetic conclusions,
+height conditions or simultaneous local choices. Sections
+\ref{cube}--\ref{perm} explain the parts taken from that proof
+and the modifications needed here.
+
+For a single tree of Euclidean pieces, arbitrary closed convex
+gluing sets are already allowed by the companion paper~\cite{gluing}.
+The two-dimensional case of spectrality in Theorem~\ref{main}
+follows also from~\cite{planes}, which treats all $\CAT$ planes.
+The permutation construction here treats products and
+higher-dimensional examples. Its
+hypotheses on the individual pieces and gluing sets are important.
+We do not prove a general product theorem for spectral spaces.
+
+\section{Spectral inputs and a cube estimate}\label{cube}
+
+\subsection{Inputs}
+
+Here are the results we use from~\cite{euclid} and its accompanying
+Lean development. We spell them out to fix the normalization.
+For a finite nonempty set $S$, the price $\delta(S)$ of the binary
+diagonal $\sum_{u=0}^1\bigotimes_{i\in S}e_u$ is called its width.
+For a pair it is the distance. For a finite set of positive
+diameter it is the scale $c$ of the spectral point on those sites.
+\begin{enumerate}
+\item Every Euclidean space is spectral. Spectral spaces are
+closed under rescaling and pointed metric ultralimits. Any
+spectral space embeds, preserving all prices, in a complete
+geodesic spectral space, and each such space is $\CAT$.
+See \oa{build/intro.tex}{the Euclidean existence theorem},
+\oa{build/prices.tex}{limits and geodesic extension}, and
+\oa{build/curvature.tex}{the curvature theorem}.
+\item Prices are convex along simultaneous geodesics. Moving a
+leg of dimension $D$ from $x$ to $y$ costs at most
+$d(x,y)\log D$. The price of a nonzero ordinary tensor sum
+on a fixed set of sites is at most the largest summand price
+plus the width of the sites times the logarithm of the number
+of terms. This follows by restriction from the full direct sum.
+Widths are bounded above by the length of any connecting tree,
+using wires on the tree. We also use strict comparison on a
+fixed finite party set. If one nonzero tensor has strictly
+higher value than another at every spectral point, a fixed
+number of direct-sum copies of its $l$-th power supply the
+other's $l$-th power for all $l$. See
+\oa{build/prices.tex}{the calculus of prices}.
+\item Widths are monotone and intersecting-submodular. Thus
+the increment for inserting a point can only decrease on enlarging
+a nonempty conditioning set. Points on segments between occupied
+points cost nothing to insert, by submodularity and additivity of
+length. In a convex Euclidean chart the width is
+\begin{equation}\label{gaussian}
+         W(S)=\sqrt{2\pi}\,\E\max_{x\in S}\ip{G}{x}
+\end{equation}
+for a standard Gaussian $G$. See the
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/LinearAlgebra/SpectralBooks/IntersectingSubmodularity.lean}{intersecting-submodularity}
+and
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean}{flat law}
+files, and \rh{13782-L13840}{the convex-chart argument}
+in~\cite{rh}.
+\end{enumerate}
+
+We often pass from arbitrarily close finite realizations to a
+spectral space. To do so, index by the finite subsets containing
+a fixed basepoint and the required accuracies, and use an
+ultrafilter containing every tail. A fixed point is represented
+by its finite realizations when present and by the basepoint
+otherwise. The ultralimit then contains the original space and
+one restricts prices to it. In particular closure under unweighted
+Cartesian powers implies closure under positive weighted powers,
+by repeating coordinates, rescaling the whole product and passing
+to a limit.
+
+\subsection{The cube tensor}
+
+The following estimate is the cube construction of
+\rh{13657-L13975}{OpenAI~\cite{rh}, Section 3.3.5}. For clarity,
+we justify its use with arbitrary fields and simultaneous dimension
+choices. Put $N=2^n$.
+
+\begin{lem}\label{capacity}
+Let a spectral space contain a Euclidean $n$-flat. Let $o$ be a
+point on it, and $u_i$ the $N$ vertices with coordinates
+$(\pm r/\sqrt n,\ldots,\pm r/\sqrt n)$ about $o$, for $r>0$.
+There are tensors
+\begin{equation}\label{capacity-form}
+                  V=\sum_{c=1}^D e_c\otimes
+                                      \bigotimes_{i=1}^N v_{ic},
+                  \qquad v_{ic}\in k^d ,
+\end{equation}
+with the first leg at $o$ and the remaining legs at $u_i$, of
+price at least $(1-\epsilon_n)rN\log d$, with
+$\log D\le\epsilon_n N\log d$ and $\epsilon_n\to0$.
+For any finite family of tests at a given $n$ the same $D,d$
+can be used, with $d$ an arbitrarily large power of two.
+\end{lem}
+\begin{proof}
+Rescale to $r=1$. Fix positive integers $a,b$. Write $M$ for the
+supremum of the price of \eqref{capacity-form} divided by $l$,
+for $D=2^{la}$ and $d=2^{lb}$, $l\ge1$. There is an upper bound
+$Nb$ by transport from $o$.
+
+We recall the resource argument. Take the old sites $o,u_i$ and
+finitely many more in the flat, with their price $H$. Add a
+party $y_i$ per vertex and take the tensor $R$ consisting of a
+diagonal of $a$ bits on $o$ and all $y_i$ and a wire of $b$ bits
+from $y_i$ to $u_i$ for each $i$. There is a spectral price
+extending the given old price with $H(R)\le M$.
+Here are details to avoid countability restrictions.
+
+Consider finite positive measures on the compact space of spectral
+points on the enlarged party set. Require that the integral of
+$\log P$ equal $H$ on all nonzero old tensors and have value
+at most $M$ on $R$. These integrands are continuous. If $\Delta$
+is the binary diagonal on the old parties, then
+$\log P(\Delta)+\log P(R)\ge1$ since $\Delta R$ supplies a full
+binary diagonal. Thus the constraints including these two upper
+bounds give a uniform mass bound. By compactness, failure would
+already occur on finitely many tests including those bounds.
+Express equalities by pairs of inequalities. The cone of attainable
+upper bounds for all these signed integrals is closed, again by
+the mass bound. Separating it from the prescribed bounds gives
+a nonnegative linear combination of the tests, nonnegative at
+all spectral points but with negative prescribed bound. Increase
+the coefficients of the two mass tests slightly, to give a
+uniformly positive combination while retaining a negative bound.
+Rational approximation and clearing denominators now give
+nonzero old tensors $A,B$ and an integer $j>0$ such that
+\[
+ P(R^j A)>P(B)\ \text{for all }P,\qquad jM+H(A)<H(B).
+\]
+Here juxtaposition denotes tensor product.
+
+By strict comparison a bounded number of direct-sum copies of
+$(R^j A)^l$ supply $B^l$. The extra parties' maps are covectors
+on each copy. Contracting them on $R^{jl}$ gives exactly the
+format \eqref{capacity-form} at exponent $jl$. On the old
+parties the summands thus have price at most $jlM+lH(A)$.
+The ordinary sum bound contradicts the displayed strict
+inequality for large $l$.
+
+For a measure meeting the constraints, weight it by
+$w/H(\Delta)$ with $w=\log P(\Delta)$ to get a probability.
+When $w=0$ all old log values vanish by transport. For a nonzero
+old tensor $A$ the variable $Z=\log P(A)/w$ now has expectation
+$H(A)/H(\Delta)$. Applying the same statement to the full old
+direct sum $A\oplus1$, using normalization on the old party set
+from~\cite{euclid}, gives
+\[
+           \E\log(1+2^Z)=\log(1+2^{\E Z}).
+\]
+Thus $Z$ is constant almost surely by strict convexity. This
+gives all the old equalities on the support in $\{w>0\}$, by
+continuity for each test separately. The expectation of
+$H(\Delta)\log P(R)/w$ is at most $M$, so some such point
+gives the claimed extension. This support argument applies also
+over uncountable fields.
+
+Enlarge the resulting pseudometric quotient to a geodesic
+spectral space, and exhaust the old flat by the finite tests
+in a pointed ultralimit. The added sites stay bounded by their
+wire terms, giving in a complete $\CAT$ extension
+\begin{equation}\label{resource}
+        a\,\delta(\{o,y_1,\ldots,y_N\})+
+                    b\sum_i d(u_i,y_i)\le M.
+\end{equation}
+
+The geometric estimate of \rh{13841-L13975}{\cite{rh}} is
+\begin{equation}\label{cube-displacement}
+      2\sqrt n-\delta(\{y_i\})\le
+        \frac{2\sqrt n+\sqrt{2\pi}}N\sum_i d(u_i,y_i).
+\end{equation}
+We include the argument. Translate the vertices by a common small vector within
+the flat to $x_i$ so that distance to $y_i$ has a gradient $g_i$
+at $x_i$ and $l_i=d(x_i,y_i)>0$. This is possible by Rademacher's
+theorem. Move each $x_i$ a fraction $h$ toward $y_i$ to $x_i(h)$.
+Write $S_h=\{x_i(h)\}$. By convexity and monotonicity,
+\[
+    \delta(S_0)-\delta(S_1)
+      \le \frac{\delta(S_h\cup S_0)-\delta(S_h)}{h}.
+\]
+Insert the $x_i$ separately on the right, bounding each increment
+by its increment over $S_h$. For that increment one may further
+replace $S_h$ by its contraction toward $x_i(h)$ by factor $Rh$,
+for fixed $R>0$ and small $h$. Indeed the contracted points are
+free to insert before discarding the other points.
+
+In the pointed limit at $x_i$ with scale $1/h$ the original
+flat gives a full Euclidean space and $x_i(h)$ gives a point
+with the distances to it of
+$v_i=l_i(-g_i,\sqrt{1-|g_i|^2})$ in one extra dimension.
+Indeed $\CAT$ comparison with $x_i+hz$ gives the upper bound
+$|z|^2+2l_i\ip{g_i}{z}+l_i^2$ for the limiting squared
+distance. The bounds for $z,-z$ sum to the midpoint lower
+bound, so both are equalities. The flat and the added point span
+a Euclidean convex chart. To see this, for an intermediate
+point $Q$ on a segment from the added point to a point of the
+flat, the function $z\mapsto d(Q,z)^2-|z|^2$ is convex and
+bounded above by its affine Euclidean counterpart, with equality
+at the flat endpoint. Thus the functions agree on the full flat.
+For two such intermediate points, comparison gives the Euclidean
+upper bound. Differences of distances to flat points give the
+reverse, by intersecting the line of the two Euclidean models
+with the flat or taking a limit along a parallel line.
+
+In this model the contracted points are $v_i+R(x_j-x_i)$.
+Indeed as $R$ varies their limiting paths are rays of speeds
+$|x_j-x_i|$, or constants, staying within $l_i$ of the rays
+$R(x_j-x_i)$ by convexity of distance. The asserted parallel
+rays exist in the closure of the Euclidean chart, and convexity
+of distance forces coincidence since the rays start together
+and remain at bounded distance. The width formula now bounds
+the limiting increment divided by $h$ by
+\[
+   \sqrt{2\pi}\,\E\big(-\ip{G}{v_i}
+                     -R\max_j\ip{G}{x_j-x_i}\big)_+ .
+\]
+Let $R\to\infty$. Only the event that $i$ maximizes the Gaussian
+projection contributes, by dominated convergence. This event
+has probability $1/N$. Conditional on it, the Gaussian has a
+mean of length $\sqrt{2n/\pi}$ and covariance bounded by the
+identity, from conditioning the first $n$ entries on their
+signs. Thus each term is at most
+$l_i(2\sqrt n+\sqrt{2\pi})/N$ by Cauchy--Schwarz. Summing and
+letting the translation vanish proves \eqref{cube-displacement},
+since the cube has width $2\sqrt n$.
+
+Choose $b/a$ just above $(2\sqrt n+\sqrt{2\pi})/N$ with relative
+excess tending to zero. Then \eqref{resource} and
+\eqref{cube-displacement} give $M\ge2a\sqrt n=(1-o(1))Nb$
+while $a/(Nb)\to0$. Take near maximizers, with arbitrarily
+small prescribed relative loss for each $n$. Tensor powers
+preserve the form and the ratio of price to $l$, so a common
+multiple of the exponents handles any finite family.
+\end{proof}
+
+\section{One family of placements for several gluing sets}\label{foldings}
+
+We will prove a version of Theorem~\ref{glue} with an extra metric
+space $B$ carried along. Suppose $B$ is nonempty and
+$B\times X^l$ is spectral for every $l\ge1$, with arbitrary
+positive scales on the $X$ factors. We will show that
+$B\times T$ is spectral. This suffices for arbitrary powers of
+$T$, by induction with $B$ itself a product of previously
+constructed copies of $T$ and any number of copies of $X$,
+with arbitrary positive scales. Indeed one can rescale the new
+copy by applying the assertion with $X$ rescaled, and the initial
+hypothesis on all weighted powers follows from that on unweighted
+powers as observed above.
+
+Root the finite tree. Call the disjoint copies of $B\times X$
+its pages, writing a page as $v$ and orienting $e=(v,w)$ toward
+a child $w$. We may take the tree to have at least one edge.
+Choose a point $b_*\in B$ and $p_e\in L_e$ for every edge.
+Each $\sigma_e$ is smooth as an isometry. At a fixed point $p$
+it acts through the exponential map by the differential, an
+orthogonal involution. Thus $L_e$ is the exponential of its
+$+1$ eigenspace and is a smooth totally geodesic submanifold.
+The differential is $-1$ on the normal space.
+
+For each edge we want to identify corresponding points of
+$B\times L_e$ on the two pages. In addition we will impose, for
+$p\in L_e$ and normal unit vectors $a,a'$ at $p$,
+\begin{equation}\label{tests}
+   d\big((b,\exp_p a)_v,(b,\exp_p a')_w\big)=2
+                       \qquad(b\in B).
+\end{equation}
+Subscripts designate the two pages. We will first impose any
+finite list of these distance tests. The label $b$ and the foot
+$p$ need not be the same in different tests.
+
+The next construction arranges the cube configurations of
+Lemma~\ref{capacity} on both ends of all tests, using the same
+list of maps of $X$ for every page. For $n\to\infty$ put
+$N=2^n$ and use the normalized metric on $X^n$ given by
+\[
+           d_n(x,y)^2=n^{-1}\sum_{l=1}^n d_X(x_l,y_l)^2.
+\]
+Let $Z_n=B\times (X^n,d_n)$ and fix any of its spectral prices
+$H_n$.
+
+\begin{lem}\label{fold}
+There is a finite list $f_j:X\to (X^n,d_n)$ of isometric maps
+at each $n$, written $j=1,\ldots,J_n$. For each edge $e$ there
+is a partition of the \emph{same} indices into good groups
+of size $N$ and exceptional singletons, the latter comprising
+a fraction $o(1)$. In each good group there is a second list
+$\wt f_j$ of isometric maps, depending on the edge, with the
+following properties.
+\begin{enumerate}
+\item $d_n(f_j(x),\wt f_j(x))\to0$ for every $x$, uniformly over
+the good groups, indices and edges.
+\item The $\wt f_j$ of a group agree on $L_e$.
+\item For $p\in L_e$ and a unit normal $a$ at $p$, the points
+$\wt f_j(\exp_p a)$ in a good group are the $N$ unit-radius
+cube vertices about $\wt f_j(p)$ in a Euclidean $n$-flat.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Take $\lambda$ in \eqref{invariance} with
+$\epsilon=(nN^3)^{-1}$. On $n$-tuples $g=(g_1,\ldots,g_n)$
+of isometries use the product law $\lambda^n$. Each tuple
+defines the isometric map $x\mapsto(g_l x)_{l=1}^n$. For a
+fixed $e$, associate to a tuple the block of $N$ tuples
+\[
+                  (g_l\sigma_e^{\eta_l})_{l=1}^n ,
+                              \qquad \eta\in\{0,1\}^n.
+\]
+Each of these tuples has law within $n\epsilon$ of $\lambda^n$
+in total variation, by replacing factors one at a time.
+The resulting block of maps has properties (2) and (3), since
+$\sigma_e$ reverses each normal line and $X$ contains the
+complete geodesic with that initial velocity. The product of
+the $n$ translated lines has precisely the required flat metric.
+
+For precision about simultaneous matching, partition the compact
+union of all supports into finitely many Borel cells such that
+tuples in one cell give maps at distance at most $1/n$ on the
+closed radius-$n$ ball of $X$ about a fixed point. This uses
+compactness of the ball. Choose a long list of tuples with
+empirical cell law within $N^{-3}$ of $\lambda^n$. For each
+edge choose a list of blocks of the same total length whose
+pooled cell law is within $N^{-3}$ of its expectation under
+the product law for the initial tuple. These choices are
+possible by the law of large numbers on a finite partition,
+taking a common sufficiently large multiple of $N$. Match tuples
+in the second list to the first within each cell. The unmatched
+fraction is at most $3N^{-3}$. Discard the whole block of every
+unmatched entry, losing at most a fraction $3N^{-2}$. The first
+list gives $f_j$, the matched blocks give $\wt f_j$, and
+all unused indices for this edge are singletons. The matching
+can be carried out independently for every edge.
+\end{proof}
+
+Denote the partition for $e$ by $\calP_e$. At each good group
+$g\in\calP_e$ put a site
+\[
+                   c_{e,g}=(b_*,\wt f_j(p_e))\in Z_n ,
+                                  \qquad j\in g .
+\]
+For a singleton use $f_j$ instead. For each fixed $(b,x)$, the
+distances from $(b,f_j(x))$ to $c_{e,g}$ for all $j\in g$ are
+bounded independently of $n,j,e,g$. For each fixed $p\in L_e$,
+the positions $(b,f_j(p))$ in such a group have diameter tending
+uniformly to zero. The distances \emph{between} different group
+centers need not stay bounded. This is why the letter attached to
+each group below will be placed at its own center.
+
+\section{Independent permutations at the edges}\label{perm}
+
+We now adapt \rh{13976-L14405}{the permutation construction
+of~\cite{rh}}. The changes from one star are the different
+partitions of a common list in Lemma~\ref{fold}, the composition
+of permutations down the tree, and the use of local letter
+sites. We detail how the growth and tensor sum bounds work in
+this setting.
+
+\subsection{The bound from permuted copies}
+
+Consider tensors on finitely many sites of the disjoint pages,
+using grouping as usual. For a fixed $n$, form a list of
+\emph{bundles} indexed by $\beta$, each assigned a folding
+index $j(\beta)\in\{1,\ldots,J_n\}$ and a length $L_\beta\ge1$.
+Let $m=\sum_\beta L_\beta$. In bundle $\beta$ put $L_\beta$
+copies of a tensor $A$ at the folded sites
+\[
+           (b,x)_v\longmapsto (b,f_{j(\beta)}(x))\in Z_n .
+\]
+An index may have many bundles or none.
+
+For every edge $e$ and every group $g\in\calP_e$ take an
+independent letter $\omega_{e,g}$ ranging over a finite nonempty
+alphabet of size $M_{e,g}$. Associated with it is a permutation
+of the bundles in that group, preserving the \emph{individual}
+index $j$ and length. It need not change every bundle. Combine
+these permutations on the disjoint groups to get $\tau_e$.
+Let $\pi_v$ be the identity at the root and set
+\begin{equation}\label{composition}
+                       \pi_w=\tau_e\pi_v \qquad(e=(v,w)).
+\end{equation}
+The rightmost permutation acts first. For each page move its
+legs in bundle $\beta$ together to the slots of bundle
+$\pi_v(\beta)$, preserving the order inside the bundle. This
+defines $A_\omega$ for the tuple of letters $\omega$. Form
+\begin{equation}\label{twist}
+    \calT(A)=\sum_\omega
+       \bigotimes_{e,g} e_{\omega_{e,g}}\otimes A_\omega ,
+\end{equation}
+with the extra legs at their respective $c_{e,g}$. All permutations,
+alphabets and lists are arbitrary subject to these conventions.
+
+Write $D_n\ge1$ for one plus the diameter of all the centers and
+the sites $(b_*, f_j(x_*))$ for a fixed $x_*\in X$. Write
+$K_n$ for one plus $J_n$ plus the total number of groups.
+For a fixed tensor format on the pages, the width of all its
+folded sites and centers is $O(K_nD_n)$ by a spanning tree.
+We consider sequences with $n\to\infty$ and
+\begin{equation}\label{growth}
+       \sum_{e,g}\log M_{e,g}+
+                 K_nD_n\sum_\beta\log(1+L_\beta)=o(m).
+\end{equation}
+For $A\ne0$, let $t(A)$ be the supremum of all subsequential
+limits of $H_n(\calT(A))/m$ along such sequences. Let $t(0)$
+be $-\infty$. One bundle of sufficiently large length and
+trivial alphabets always gives admissible lists.
+
+\begin{lem}\label{bound}
+The bound $t$ is finite and nonnegative on nonzero tensors.
+It is monotone under restriction and satisfies
+\[
+               t(AB)\le t(A)+t(B),\qquad t(A^q)=q\,t(A)
+                                                        \quad(q\in\N_{>0}).
+\]
+For a binary wire $W$ on one page, $t(AW)=t(A)+d(W)$,
+where $d(W)$ is its length there. For a binary wire joining
+copies of a point in $B\times L_e$ on adjacent pages,
+$t(AW)=t(A)$.
+\end{lem}
+\begin{proof}
+Here is a transport bound uniform in $n$ and in the permutations.
+At a reference point $r_j=(b_*,f_j(x_*))$ locally create all
+copies for index $j$. For each edge route the strings to be
+carried downstream from $r_j$ to $c_{e,g}$ and back, where
+$j\in g$. At the center use the letter to permute the strings
+and keep the letter. At each step the strings for every
+descendant page are permuted together until their paths split.
+This produces exactly \eqref{composition}. In the final step
+send each leg from $r_j$ to its folded site. These are tensor
+restrictions using wires. The independent summed letters can
+be created locally at the centers, applying linear maps
+controlled on the basis labels. All wire lengths are bounded
+for a fixed format because $d(r_j,c_{e,g})$ is uniformly
+bounded when $j\in g$. The wire price is therefore $O_A(m)$,
+and nonnegativity follows by entry selection. This construction
+also works for a different starting tensor in each bundle,
+with the same dimensions.
+
+Restrictions on the original pages commute with the permutations.
+For products use two copies of the prescription with the same
+list, matching the two letters locally at each center. For
+powers, a list for $A^q$ is a list for $A$ after multiplying
+the lengths by $q$. In the other direction round each length
+up to a multiple of $q$, then select a nonzero entry on each of
+the added copies. Permutations preserve the extra slots and the
+rounding adds only $o(m)$ copies by \eqref{growth}. The growth
+condition survives both changes.
+
+A wire on one page is permuted as a whole, hence factors out
+of \eqref{twist} with price $m\,d(W)$. For a wire joining two
+copies of $(b,p)$ on $e$, the relative permutation of its
+ends is just $\tau_e$ by \eqref{composition}. For each group
+move the two ends of all copies of this wire to one common
+site among their folded positions, using wires of total cost
+$o(m)$ by the last observation of Section~\ref{foldings}.
+The corresponding letter can be sent there by copying the
+extra leg at $c_{e,g}$ at cost $O_{b,p}(\log M_{e,g})$. Thus
+the required permuted wires can be made from $\calT(A)$ with
+extra price $o(m)$. In the reverse direction select the first
+entry at both ends of all these wires.
+\end{proof}
+
+\subsection{A sum estimate}
+
+\begin{lem}\label{sum}
+For $U,V$ of the same format on a fixed finite set $S$ of page
+sites and any tensor $A$,
+\begin{equation}\label{sumineq}
+        t(A(U+V))\le\max\{t(AU),t(AV)\}+C_S ,
+\end{equation}
+where $C_S$ depends only on the sites, independently of the
+dimensions and of $A$.
+\end{lem}
+\begin{proof}
+Assume the tensors involved are nonzero, omitting any zero terms.
+Expand the $m$ choices of $U$ or $V$ before permuting. Group the
+terms by the numbers $k_\beta$ of $U$ choices in each bundle and
+by the numbers $k_{v,\beta}$ after permutation at each page $v$.
+The number of groups is at most
+$\prod_\beta(1+L_\beta)^{1+\#\text{pages}}$. These are ordinary
+sums on sites of width $O_{A,S}(K_nD_n)$, so \eqref{growth}
+allows us to keep a largest group at cost $o(m)$.
+
+Consider one nonempty group. At the root $k_{v,\beta}=k_\beta$.
+The remaining restrictions on letters are exactly
+\[
+                k_{w,\tau_e(\beta)}=k_{v,\beta}
+                                      \qquad(e=(v,w)).
+\]
+They are separate restrictions on each local alphabet. Choose
+one permitted tuple with permutations $\pi_v^0$. Undo this
+permutation at each page, a local reordering within each folding
+index. The resulting page permutations are
+$(\pi_v^0)^{-1}\pi_v$ and the new edge permutations are
+$(\pi_w^0)^{-1}\tau_e\pi_v^0$. These still depend only on the
+letters of the individual edge groups since $\pi_v^0,\pi_w^0$
+preserve every index. They preserve $k_\beta$ as well as length
+and index.
+
+Use \eqref{twist} twice with these new permutations and letters,
+for $AU$ with lengths $k_\beta$ and for $AV$ with lengths
+$L_\beta-k_\beta$, omitting zero lengths. Their products,
+together with pattern strings, supply the whole group. Indeed,
+for each original bundle choose a bit string of length $L_\beta$
+and weight $k_\beta$, shared by all the sites of $S$. Use the
+permuted strings to interleave the $U$ and $V$ factors in each
+bundle. Sum out the patterns and match the copies of each letter
+locally.
+
+No strings need be sent to additional sites of $A$. Leave the
+$A$ legs in their consecutive blocks of $k_\beta$ and
+$L_\beta-k_\beta$ copies. Indeed for each fixed input pattern
+the corresponding rearrangement of $A$ would permute
+\emph{whole identical tensors} before the page permutations.
+It has no effect, even when some legs of $A$ and $U,V$ share
+a site, since these remain separate tensor factors at that site.
+Thus only the $U,V$ slots require the interleaving. The
+calculation is valid separately for every letter and pattern.
+
+To supply the sum of pattern strings, use the transport
+construction of Lemma~\ref{bound}, starting at each $r_j$ with
+the sum over the allowed bit strings shared by the sites of
+$S$ for each bundle. Only one bit per site per copy travels on
+this fixed tree. The price is at most $mC_S$. The letter
+constraints were already imposed on the alphabets, so independent
+letter creation at the local centers suffices.
+
+On a subsequence suppose $\sum_\beta k_\beta/m\to f$. For
+$f>0$ the first shortened list satisfies \eqref{growth}, so
+the first term divided by $m$ has limsup at most $f\,t(AU)$.
+For $f=0$ it is $o(1)$ by the uniform transport bound. The
+second term is handled with $1-f$. Taking largest groups and
+subsequences proves \eqref{sumineq}.
+\end{proof}
+
+\subsection{The simultaneous normal tests}
+
+Let $F$ be the product of the binary wires for any fixed finite
+list of tests \eqref{tests}, including at least one test if there
+are nontrivial seams. Let $s_e$ be the number of tests at $e$ and
+$s=\sum_e s_e$. By Lemma~\ref{bound} and routing each wire
+through its common foot, $t(F)\le2s$.
+
+\begin{lem}\label{normal}
+We have $t(F)=2s$.
+\end{lem}
+\begin{proof}
+We first explain the construction on a good group of one edge
+$e$ with $s_e>0$. Use the positions of $\wt f_j$ for now.
+Order the $s_e$ tests. Each of the two ends of each test has
+its own cube of $N$ positions in $Z_n$, by Lemma~\ref{fold}.
+Apply Lemma~\ref{capacity} to those $2s_e$ cubes. The origin of
+each cube is at bounded distance from $c_{e,g}$, independently
+of $n$ since the list of tests is fixed. Move the first legs of
+the cube tensors to $c_{e,g}$ at cost $O_F(\log D)=o(N\log d)$
+per tensor, so their prices are still at least
+$(1-o(1))N\log d$. Use common dimensions $D,d$ for
+\emph{all} groups and all edges and take $d$ so large that with
+\[
+                          L=\log(2d)
+\]
+we have $K_nD_n\log(1+L)=o(L)$. This is allowed after fixing
+the finite list of placements for $n$.
+
+For a page end of the edge let $V^{\pm}$ be the product of its
+$s_e$ cube tensors. Its leg at the center is indexed by a
+symbol $c=(c_1,\ldots,c_{s_e})\in\calA=\{1,\ldots,D\}^{s_e}$.
+Its alphabet has $\log|\calA|=o(N\log d)$.
+The original mask argument uses the same cube tensor at every
+end. We must allow different cube tensors, whose high-price
+types need not agree.
+
+For a common large $J$, ordinary summation over at most
+$(1+J)^{|\calA|}$ types gives, for each end, a word type on
+which the restricted tensor $V_*^\pm$ in $(V^\pm)^J$ has price
+at least
+\[
+                   (1-o(1))J s_e N\log d .
+\]
+Indeed the width of the finitely many sites is fixed once
+$n,d,D$ are fixed, so the loss per copy can be made arbitrarily
+small by increasing $J$, uniformly over the finitely many
+groups. Take one word of each chosen type and pair these two
+fixed words position by position. The resulting word has
+symbols in $\calA\times\calA$. Use its fixed joint type
+throughout. Every desired word at either end of its respective
+type can be lifted to a word of this joint type with the
+desired component, simply by permuting the fixed paired word.
+Fix such a lift for each word.
+
+Here is the mask argument of
+\rh{14071-L14186}{\cite{rh}}, with multiple tests on the same
+two pages. A mask $Q$ is a table of bits $Q(a,c)$ for
+$1\le a\le s_e$ and $c\in\calA\times\calA$.
+Write $M$ for the number of masks. For each index $j$ in our
+group, take a bundle of length $L$ for each mask and each of the
+$J$ positions. A letter specifies, independently for each mask
+and end, one desired word of its chosen type. The specification
+is common to all $j$ in the group. The letter size has logarithm
+at most $2MJ\log|\calA|=o(NMJL)$.
+
+For each folding index separately perform the following two
+permutations. At the tail take the occurrence of joint symbol
+$c$ in the fixed word in mask $Q$ to the corresponding occurrence
+of $c$ in the lift of the desired tail word for this mask.
+Match occurrences in order. At the head, first flip the bit
+$Q(a,c)$ for every $a$ and call the resulting mask $Q'$. Send
+the occurrence to the corresponding occurrence of $c$ in the lift
+of the desired head word for $Q'$. These are permutations since
+the flip is a bijection on masks for each $c$, and all the
+lifts have the same joint type. Only their relative permutation
+is needed for $\tau_e$: an identical permutation at both ends
+of the input bundles leaves the product of the wires unchanged.
+
+For fixed $j,a$, let $v^-_{j,a,c}$ and $v^+_{j,a,c}$ denote
+the $d$-vectors in the two cube tensors, using the $a$-th
+coordinate of the tail and head components of the paired symbol
+$c$, respectively. Form
+\[
+             A(Q)=\sum_{c} Q(a,c)
+                        v^-_{j,a,c}(v^+_{j,a,c})^{\mathsf T}.
+\]
+The $L$ wire bits are a wire of dimension $2d$.
+Apply the maps $[A(Q),I_d]$ at a tail output in mask $Q$
+and $[I_d,-A(Q')^{\mathsf T}]$ at a head output in mask $Q'$.
+These maps use only the respective output positions. For a
+matched pair the image matrix is
+\[
+             A(Q)-A(Q')=\pm v^-_{j,a,c}(v^+_{j,a,c})^{\mathsf T},
+\]
+since in row $a$ only the bit at $c$ has changed. The signs
+can be corrected on the letter leg at the center, also in
+characteristic two. The letter specifies exactly the desired
+words, hence can be mapped to the corresponding basis vectors
+for all the center legs. This supplies $M$ copies of
+$V_*^- V_*^+$ from the twisted product on this group. Its
+price is at least $(1-o(1))2s_e NMJL$.
+
+To assemble the groups, use the same number of bundles at
+every index, repeating a mask construction an integral number
+of times with independent letters if needed. More precisely
+take $J$ common and replace each $M$ by a common multiple by
+independent repetition. Use trivial permutations on exceptional
+singletons and for edges without tests. For fixed letters
+the wire product on $e$ depends only on the relative
+permutation $\pi_w\pi_v^{-1}=\tau_e$, and the alphabets at
+different edge groups are independent. Thus the twisted test
+tensor factors as a tensor product over the groups of all the
+edges, even when some legs are at the same sites. In evaluating
+a good group we can move just its test legs from $f_j$ to
+$\wt f_j$ at total cost $o(m)$ across all groups, by
+Lemma~\ref{fold}. The proportion of omitted indices tends to
+zero separately for each edge. Summing the lower bounds gives
+$(2s-o(1))m$.
+
+Finally \eqref{growth} holds. The letter logarithms are
+$o(m)$ by the estimate above, since the finite tree and numbers
+of tests are fixed. The second term divided by $m$ equals
+$K_nD_n\log(1+L)/L$. This proves the claimed equality.
+\end{proof}
+
+\subsection{Selection and the direct sum rule}
+
+For nonzero tensors the following selection argument is as in
+\rh{14262-L14308}{\cite{rh}}. Starting from the bound $b=t$, for
+a nonzero tensor $Y$ replace it by
+\[
+                b^Y(A)=\lim_{l\to\infty}
+                              \big(b(Y^l A)-l b(Y)\big).
+\]
+The limit is decreasing by subadditivity, nonnegative by
+restriction to a nonzero entry of $A$ and homogeneity on powers,
+and at most $b(A)$. Monotonicity passes through the limit.
+For subadditivity on a product use $2l$ copies of $Y$, placing
+$l$ with each factor. For homogeneity on $q$-th powers take
+multiples $ql$ in the limit. The sum estimate
+\eqref{sumineq} passes through the limit by replacing $A$
+there by $Y^l A$. The shifted index gives
+$b^Y(YA)=b(Y)+b^Y(A)$, and any factor on which $b$ already
+adds retains its value and additivity.
+
+Take $F$ first, then well-order the remaining nonzero tensors
+on the disjoint pages and apply this procedure in turn. Use
+coordinatewise decreasing limits at limit ordinals. All
+properties just stated survive, including previously imposed
+additivities and the same sum constants. This uses a set of
+tensors, taking standard coordinate spaces. We obtain a
+nonnegative price $H\le t$ adding on products and satisfying
+$H(F)=2s$. The wire values in Lemma~\ref{bound} are retained
+since they had additivity from the start. In particular
+corresponding labels on each shared set have distance zero,
+and the individual tests all have distance two, by the upper
+bounds through their common feet.
+
+For completeness we verify the spectral point axioms. The
+value of a full diagonal of size $D$ on a finite set $S$ of
+page labels is $w\log D$, $w$ the price of the binary diagonal,
+by comparing powers with powers of two. For nonzero tensors
+$U,V$ on $S$, the $l$-th power of $U\oplus V$ is the direct sum
+over $0\le j\le l$ of
+$\binom lj$ copies of $U^j V^{l-j}$, after local reordering.
+It therefore has price at least the largest of
+\[
+                 jH(U)+(l-j)H(V)+w\log\binom lj .
+\]
+For the upper bound pad each block with zeros and use the
+ordinary sum inequality by repeated bisection, at cost
+$C_S\lceil\log(l+1)\rceil$. Divide by $l$ and pass to the
+limit. For $w>0$ the binomial theorem gives
+\[
+             H(U\oplus V)=w\log(2^{H(U)/w}+2^{H(V)/w}),
+\]
+and for $w=0$ it gives the maximum. All values on nonzero
+tensors are then spectral prices: if $w>0$ exponentiate
+$H/w$ and give zero tensor value zero, using monotonicity and
+product additivity. If $w=0$, all nonzero prices on $S$ vanish
+by the rank bound. These observations also justify the treatment
+of zero tensors throughout.
+
+The wire costs are a pseudometric by restriction, and moving
+a leg costs at most distance times its log dimension, since
+a wire of any size transports it. We may therefore identify
+labels at zero distance, preserving all prices. Extend to a
+complete geodesic spectral space by~\cite{euclid}. To impose
+all tests \eqref{tests}, use a pointed ultralimit over increasing
+finite test lists. Each given label stays a bounded distance
+from a fixed root label by the page distances and common points,
+and the imposed tests persist. We now have all the pages
+isometrically placed in one $\CAT$ space.
+
+\section{Recovering distances}\label{geometry}
+
+\begin{lem}\label{tangent}
+At each $p\in L_e$ and $b\in B$, the two copies of $X$ with
+this $b$ have the following infinitesimal geometry in the
+ambient space. Write a tangent vector at $p$ as $(u,a)$,
+with $u$ tangent to $L_e$ and $a$ normal. The limiting distance
+between $(u,a)$ on the first side and $(u',a')$ on the second,
+at scale $1/h$ via $\exp_p(h\,\cdot)$ as $h\downarrow0$, is
+\begin{equation}\label{book}
+                  \sqrt{|u-u'|^2+(|a|+|a'|)^2}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Take any such pointed ultralimit. Each copy gives its Euclidean
+tangent space and they agree on the tangential subspace.
+For any two unit normal rays across the pages, \eqref{tests}
+forces their concatenation to be a geodesic through $p$ out
+to unit length. Thus in the limit they give a whole line.
+With these rays fixed, for any common tangential translate $u$,
+the two rays over $u$ also give a line. Indeed their points at
+signed parameters $s$ project onto the line over zero at
+parameter $s$. For $s\ne0$ this is the unique nearest point
+on the corresponding half-line by the page metric, hence on
+the full line by convexity. Projection is nonexpanding in
+$\CAT$ spaces, so across the two rays the distance over $u$
+is at least the sum of the radii, also an upper bound through
+their common origin. For different $u,u'$ compare two points
+on the corresponding lines while shifting both signed parameters
+by the same amount. Their distance is convex and bounded on
+the whole real line by $|u-u'|$ plus the difference in signed
+parameters in absolute value. Thus it is constant, and by
+shifting onto one side it has the stated value. This works
+for any choices of directions. Zero normal vectors are immediate
+from either page metric. Since every such ultralimit gives the
+same result, the limit exists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{glue}]
+For fixed $b\in B$ take a shortest path in the tree of copies
+of $X$. It consists of segments in the successive pieces of
+the tree path, crossing shared sets in order. Indeed excursions
+off the tree path can be replaced by segments in the same
+convex shared set. The minimum over crossing points exists
+by properness of $X$ and finiteness of the path. Suppress
+any zero length endpoint segments. Incident sets are disjoint,
+so crossings occur at distinct times.
+
+The placed segments form a local geodesic. At a crossing $p$,
+the two unit tangent vectors pointing away from $p$ have
+opposite tangential components along $L_e$, by first variation
+of the sum of lengths on this smooth submanifold. Their normal
+components thus have equal lengths. By Lemma~\ref{tangent}
+the distance between points a short arclength $h$ out along
+the two segments is $2h+o(h)$. Convexity of distance from the
+common start forces equality $2h$ throughout the common range,
+so there is no corner. Local geodesics in a $\CAT$ space are
+geodesics~\cite[II.1]{BH}. Thus each whole copy of $T$ at fixed
+$b$ has exactly its required metric.
+
+For two different $b,b'$ one needs the product distance.
+Every such geodesic segment in $T$ extends to a complete line.
+To see this, extend the initial and final segments indefinitely
+in their own copies of $X$. At each former endpoint the extension
+is locally a geodesic, and the same local-to-global argument
+applies in $T$. For a line $\gamma$ obtained this way the
+curves $s\mapsto(b,\gamma(s))$ and
+$s\mapsto(b',\gamma(s))$ are therefore ambient lines. Compare
+them at any fixed difference in their parameters while translating
+both parameters simultaneously. The distance is convex and
+bounded above by that parameter difference in absolute value
+plus $d_B(b,b')$, so it is constant. Translate far enough that
+both points lie in the same final piece. Its product formula
+gives exactly the desired distance. The case of equal $T$
+coordinates already holds in one page.
+
+Restricting the prices to this isometric copy proves the assertion
+with the extra factor $B$. As explained at the beginning of
+Section~\ref{foldings}, induction now gives all powers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{affine}]
+First take a finite tree, with all pieces $\R^d$ in common
+coordinates and each edge identifying two copies of one affine
+subspace. This suffices, since we can enlarge all pieces to the
+same dimension and identify the coordinates recursively starting
+at a root. Isometries between affine subspaces extend to ambient
+isometries after enlargement, and the path formula preserves all
+original distances.
+
+Each edge subspace is the fixed set of reflection reversing
+its whole normal space. To check \eqref{invariance} choose a
+random affine isometry $x\mapsto Qx+v$, with $Q$ Haar on the
+orthogonal group and $v$ independently uniform in a ball of
+radius $R$. Right composition by any fixed isometry multiplies
+$Q$ on the right and changes $v$ by a uniformly bounded shift
+given $Q$. The total variation error tends to zero as
+$R\to\infty$ by comparison of translated balls.
+
+If incident subspaces intersect, add one Euclidean coordinate
+and replace each edge subspace by its copy at height $\eta m_e$,
+with $m_e$ distinct integers and the original sites at height
+zero. Then the incident sets are disjoint. Along any fixed
+tree path the distance changes by at most
+$2\eta\sum_e |m_e|$ by moving the crossing points in either
+direction. Thus Theorem~\ref{glue} and a limit as $\eta\to0$
+give the unperturbed result using Euclidean existence.
+For a product of different trees one may join their underlying
+trees by additional edges at single points. Each original tree
+embeds isometrically in the new one. Use the corresponding
+Cartesian power and restrict to the requested product.
+\end{proof}
+
+\section{Adding a coordinate with the speed of a translation}\label{new-coordinate}
+
+Let $Y$ be a Hadamard manifold. Let $g_t$ be a smooth free
+isometric action of $(\R,+)$ on $Y$, and let $J(y)>0$ be
+the speed at $t=0$ of $t\mapsto g_t y$. Write $g_Y$ for the
+Riemannian metric of $Y$.
+
+\begin{thm}\label{add}
+If all finite Cartesian powers of $Y$ are spectral, then the
+manifold $Y\times\R$ with metric
+\begin{equation}\label{addmetric}
+                         g_Y+J(y)^2\,\dd t^2
+\end{equation}
+is spectral, as are all its finite Cartesian powers.
+\end{thm}
+
+\begin{proof}
+Use $X=Y\times Y$ with distances divided by $\sqrt2$. Take
+the isometric embeddings and involutions
+\[
+           D_t(y)=(g_t y,g_{-t}y),\qquad
+           \sigma_t(u,v)=(g_{2t}v,g_{-2t}u).
+\]
+The image of $D_t$ is the fixed set of $\sigma_t$, and these
+images are disjoint for distinct $t$ by freeness. For finitely
+many $t$ the condition \eqref{invariance} holds. Indeed use
+a random isometry $(u,v)\mapsto(g_s u,g_{-s}v)$ composed with
+a swap or the identity, with equal probabilities and independent
+of a uniform $s$ on $[-R,R]$. Right composition by $\sigma_t$
+interchanges the two choices and shifts $s$ by $\pm2t$, with
+total variation error tending to zero.
+
+Take levels $t_i=t_0+ih$ in a fixed bounded interval, with
+$h>0$ decreasing to zero. Use one copy of $X$ for each step
+and join successive copies along $D_{t_i}(Y)$ at their common
+level. This is precisely Theorem~\ref{glue}. Between two
+chosen levels $t_i<t_l$, the distance between the placed
+points is the minimum over $y_{i+1},\dots,y_{l-1}$ of
+\begin{equation}\label{chain-length}
+       \sum_{j=i}^{l-1} d_X(D_{t_j}(y_j),D_{t_{j+1}}(y_{j+1})).
+\end{equation}
+We show convergence to distance in \eqref{addmetric}.
+
+The map $(y,t)\mapsto D_t(y)$ has pullback metric
+\eqref{addmetric}. The two mixed terms cancel since the two
+orbit velocities have opposite signs after translating back.
+Hence \eqref{chain-length} at its minimum is at most the length
+of every path between the endpoints in \eqref{addmetric}, by
+taking crossings of successive levels in order.
+
+For the converse consider candidate paths of bounded cost.
+All the intermediate points $D_{t_j}(y_j)$ remain in a fixed
+bounded subset of $X$ by the triangle inequality in that space.
+Since the $t_j$ stay bounded, the $y_j$ are contained in a
+compact subset of $Y$. Put $d_j=d_Y(y_j,y_{j+1})$ and let
+$\ell_j$ be the corresponding term of \eqref{chain-length}.
+Displacing the second endpoint by its orbit for time $h$
+shows $d_j\le\ell_j+O(h)$. Thus $\sum_j d_j=O(1)$.
+
+Uniformly on this compact range,
+\begin{equation}\label{stepestimate}
+      \ell_j^2=d_j^2+h^2 J(y_j)^2+O(h^2 d_j+h^4).
+\end{equation}
+Indeed, for $y=y_j$, $z=y_{j+1}$, the left side is
+\[
+             \tfrac12\big(d_Y(y,g_h z)^2+d_Y(y,g_{-h}z)^2\big).
+\]
+Squared distance is smooth on the product of a Hadamard manifold
+with itself. The expression is even in $h$, and the quadratic
+coefficient is $J(y)^2$ at $z=y$, proving the estimate.
+It follows by division by the sum of lengths, using a positive
+lower bound on $J$, that
+$\ell_j=\sqrt{d_j^2+h^2J(y_j)^2}+O(hd_j+h^3)$.
+In \eqref{addmetric} go along the $Y$ geodesic from $y_j$
+to $y_{j+1}$ at constant speed with $t$ varying linearly.
+Its length differs from the same frozen square root by
+$O(hd_j)$ since $J$ is Lipschitz on the compact range.
+Thus the total interpolated length is at most the cost in
+\eqref{chain-length} plus $O(h)$, proving convergence.
+
+Within one level the base distances are exact. For any finite
+list use nearest levels to its given coordinates, moving
+endpoints by $O(h)$ in \eqref{addmetric}. The argument gives
+convergence for all pairs, also in any fixed finite power by
+taking coordinatewise products of the approximants. Passing to
+the spectral limit proves the assertion.
+\end{proof}
+
+\section{Gluing in Euclidean fibers}\label{fiber}
+
+For Riemannian manifolds $B,Z$ and a smooth positive function
+$F$ on $B$, write $B\times_F Z$ for the warped product with
+metric $g_B+F^2 g_Z$.
+
+\begin{lem}\label{hess}
+Let $B,Z$ be Hadamard manifolds, allowing a point. Suppose
+$F$ is smooth and convex along geodesics on $B$, with a
+positive lower bound. Then $B\times_F Z$ is a Hadamard
+manifold. If $J$ is smooth, positive and convex on the line,
+then $(b,u)\mapsto F(b)J(u)$ is convex on $B\times_F\R$.
+\end{lem}
+\begin{proof}
+Completeness follows by the lower bound and local equivalence
+of metrics. Simple connectivity is immediate. Recall the warped
+product calculation. For lifted vector fields $U,V$ on $B$ and
+$P,Q$ on $Z$, the Koszul formula gives
+\[
+  \nabla_U V=\nabla^B_U V,\qquad
+  \nabla_U P=\nabla_P U=F^{-1}(UF)P,\qquad
+  \nabla_P Q=\nabla^Z_P Q-F\ip{P}{Q}_Z\nabla^B F .
+\]
+Consequently the curvature numerator on $U+P,V+Q$ is
+\begin{align*}
+ &R_B(U,V,V,U)+F^2 R_Z(P,Q,Q,P)
+              -F^2|\nabla^B F|^2|P\wedge Q|_Z^2\\
+ &\quad-F\big(\nabla^2 F(U,U)|Q|_Z^2+
+             \nabla^2 F(V,V)|P|_Z^2
+                      -2\nabla^2 F(U,V)\ip{P}{Q}_Z\big).
+\end{align*}
+Here $R(U,V,V,U)$ is sectional curvature times squared area.
+The last parenthesis is nonnegative, by expanding $P,Q$ in
+orthonormal coordinates on $Z$ and using the nonnegative Hessian
+on $B$. For the last claim, the same connection formulas give
+the Hessian of $FJ$ on $B\times_F\R$. Its base block is
+$J\nabla^2 F$, its mixed block is zero, and its
+$\partial_u,\partial_u$ entry is $F(J''+J|\nabla^B F|^2)$.
+\end{proof}
+
+Define for $b,b'\in B$, $s\ge0$,
+\[
+       D_F(b,b';s)=d_{B\times_F\R}\big((b,0),(b',s)\big).
+\]
+This is continuous, and if $Z$ is a Hadamard manifold then
+\begin{equation}\label{fiberformula}
+ d_{B\times_F Z}\big((b,z),(b',z')\big)
+                       =D_F(b,b';d_Z(z,z')) .
+\end{equation}
+For one direction apply the $1$-Lipschitz function
+$d_Z(z,\cdot)$ on the fiber to paths, leaving the base unchanged.
+The resulting path length is no greater, by the speed formula
+almost everywhere. Conversely take a minimizing geodesic in
+$B\times_F\R$. Its real coordinate goes monotonically from
+$0$ to $s=d_Z(z,z')$, since $F^2$ times the real velocity is
+constant by the geodesic equations. Replace this coordinate
+by the corresponding point of a unit speed segment from
+$z$ to $z'$, with a constant point for $s=0$.
+
+\begin{lem}\label{fiber-tree}
+Let $B,F$ be as in Lemma~\ref{hess}. Assume
+$B\times_F\R^l$ and every finite Cartesian power of it are
+spectral for every $l\ge1$. Let $T$ be a finite tree of
+Euclidean spaces joined along full affine subspaces.
+The space of pairs $(b,z)$ in $B\times T$ with distance
+\begin{equation}\label{fiber-tree-distance}
+                           D_F(b,b';d_T(z,z'))
+\end{equation}
+is spectral, as are all its finite Cartesian powers.
+\end{lem}
+\begin{proof}
+As in Corollary~\ref{affine}, use copies of a common $\R^l$
+and the same coordinates on each shared affine subspace $L_e$.
+First assume the incident subspaces disjoint. Use the same
+tree, replacing every piece by $B\times_F\R^l$ and gluing
+along $B\times_F L_e$. Each such set is fixed exactly by the
+fiber reflection that reverses the normal space of $L_e$,
+acting trivially on $B$. These are isometries of the warped
+product, and the random affine isometries from the proof of
+Corollary~\ref{affine} acting on the fibers give
+\eqref{invariance}. Lemma~\ref{hess} and Theorem~\ref{glue}
+give spectrality of the glued space and all its powers.
+
+Its distance is exactly \eqref{fiber-tree-distance}.
+The proof of \eqref{fiberformula} applies to a path broken
+in the pieces. For the lower bound use distance in the whole
+tree $T$ from the initial fiber point as the $1$-Lipschitz
+function on each Euclidean piece. For the upper bound lift
+the monotone real coordinate to the minimizing broken line
+in $T$, crossing the successive subspaces in order. This also
+proves the metric formula for intersecting incident subspaces.
+For these one uses the disjoint perturbations of
+Corollary~\ref{affine} in an extra Euclidean fiber coordinate.
+The fiber distances converge for any fixed representatives
+and $D_F$ is continuous, giving the result by a limit.
+\end{proof}
+
+\subsection{Two-dimensional fiber approximation}
+
+\begin{lem}\label{surface}
+Let $J$ satisfy the assumptions of Theorem~\ref{warped}.
+Every finite subset of the surface $\dd u^2+J(u)^2\dd x^2$
+admits arbitrarily accurate distance approximation by finite
+chains of Euclidean planes glued along full lines.
+\end{lem}
+\begin{proof}
+We first take a finite positive sum
+$J(u)=c+\sum_{\alpha=1}^k w_\alpha|u-s_\alpha|$.
+For one horizontal step of size $h$ use $k+1$ successive
+Euclidean planes. In the first one, use two parallel incoming
+and outgoing lines separated by $hc$, with the same coordinate
+$u$ on both. In plane $\alpha$ for $1\le\alpha\le k$ take
+two lines meeting at parameter $s_\alpha$ with their positive
+directions making angle $hw_\alpha$. Join each outgoing line
+to the next incoming line by the identity of the full
+$u$ coordinate. Repeat this chain of planes for a grid of
+$x$ levels, also joining successive steps along their common
+line. All pieces here are complete planes and all gluing
+sets are full lines, even for points far from the
+intersection parameters.
+
+The single-stage lengths from $u$ to $v$ are
+\[
+   \sqrt{(v-u)^2+(hc)^2},\qquad
+   \sqrt{\cos^2(hw_\alpha/2)(v-u)^2+
+         4\sin^2(hw_\alpha/2)\big((u+v)/2-s_\alpha\big)^2}.
+\]
+The second expression follows by resolving along the angle
+bisector and its perpendicular. For sufficiently small $h$
+each length is at least $|u-v|/2$. Consequently all
+intermediate parameters for a chain of bounded cost stay in
+a bounded interval and have bounded total variation.
+
+For one complete step from $a$ to $b$, let $V$ denote the
+total variation of the successive parameters. Write
+$J_0=c$, $J_\alpha(u)=w_\alpha |u-s_\alpha|$. In each stage
+replace the length by
+$\sqrt{(v-u)^2+h^2J_\alpha(a)^2}$. The error for the whole
+step is $O(hV+h^3)$ on the bounded interval, by the Lipschitz
+property of the Euclidean norm and the sine and cosine expansions.
+The sum of the replaced lengths is at least
+\[
+                        \sqrt{(b-a)^2+h^2J(a)^2}
+\]
+by the triangle inequality. Equality is obtained in this
+frozen expression by allocating the increments of $u$ in
+proportion to $J_\alpha(a)$, with total variation $|b-a|$.
+
+For a lower bound on the chain distance interpolate the two
+coordinates linearly in each step. The length in the surface
+differs from the frozen expression by $O(h|b-a|)$, so the
+summed errors tend to zero over a bounded interval of $x$.
+For the upper bound take a piecewise smooth path of bounded
+length on the surface, and mark successive first crossings of
+the grid levels in order. On each subpath let $V'$ be its total
+variation of $u$. Its length is at least the Euclidean norm of
+the integral of $(\dot u,J(u)|\dot x|)$, hence at least
+\[
+     \sqrt{(b-a)^2+h^2\big(J(a)-C V'\big)_+^2}
+       \ \ge\ \sqrt{(b-a)^2+h^2J(a)^2}-ChV'
+\]
+with $C$ a Lipschitz constant of $J$. Allocate the stage
+increments as above. Summing and taking the infimum over
+paths gives convergence. Endpoints on the same level have
+their exact vertical distance, and arbitrary endpoints may
+again be rounded to nearby levels.
+
+Finally approximate $\mu$ by finite sums of atoms by moving
+each point in its compact support a distance at most
+$\epsilon$ to a chosen mesh. The error in $J$ is uniformly at
+most $\epsilon\mu(\R)$ on the entire real line. Since $J\ge c>0$,
+the metrics converge with multiplicative errors tending to one.
+Thus finite atomic approximations followed by sufficiently
+fine horizontal subdivisions give the claimed approximations.
+\end{proof}
+
+\subsection{Iteration}
+
+\begin{proof}[Proof of Theorem~\ref{warped}]
+Begin with $B$ a point and $F=1$. At each stage $B$ is a
+Hadamard manifold and $F$ a smooth geodesically convex function
+with positive lower bound. We maintain the property
+\[
+  \text{all powers of } B\times_F\R^l
+            \text{ are spectral for every } l\ge1.
+\]
+It holds initially by Euclidean existence. For one step choose
+the next $J=J_i$ from \eqref{hinges}, and put
+\[
+              C=B\times_F\R,\qquad G(b,u)=F(b)J(u).
+\]
+By Lemma~\ref{hess}, $C$ is Hadamard, $G$ is convex and its
+positive lower bound follows from those of $F,J$.
+
+First consider the identity of Riemannian metrics
+\[
+          C\times_G\R =
+                 B\times_F\big(\R\times_J\R\big).
+\]
+The two-dimensional fiber $\R\times_J\R$ is Hadamard by
+Lemma~\ref{hess}. Approximate any finite list of its points
+as in Lemma~\ref{surface}. Because of \eqref{fiberformula}
+and continuity of $D_F$, the resulting finite distances on the
+right are approximated by those of Lemma~\ref{fiber-tree}.
+This works on any fixed finite power by taking one common
+approximation to all required fiber points. The maintained
+property and the limit construction give spectrality of
+$C\times_G\R$ and all its powers.
+
+For $l\ge1$, translation in the first Euclidean coordinate of
+$C\times_G\R^l$ is a smooth free isometric action, of speed
+$G$ at every point. The manifold is Hadamard by
+Lemma~\ref{hess}. Theorem~\ref{add} therefore increases $l$
+by one while preserving spectrality of all finite powers.
+This establishes the maintained property for $C,G$. Iterating
+gives exactly \eqref{g}.
+\end{proof}
+
+\section{Real hyperbolic space in all dimensions}
+
+The important feature of Theorem~\ref{warped} is that the
+number of coordinates is unrestricted. A warping function
+that equals $\cosh$ only near zero will suffice.
+
+\begin{lem}\label{cosh}
+There is a smooth function $J$ as in \eqref{hinges} with
+$J(u)=\cosh u$ whenever $|u|\le1/2$.
+\end{lem}
+\begin{proof}
+Take
+\[
+            J_0(u)=e^{-1}+
+                 \tfrac12\int_{-1}^1 |u-s|\cosh s\,\dd s.
+\]
+On $(-1,1)$ its second derivative is $\cosh u$, it is even,
+and $J_0(0)=1$. Thus it equals $\cosh u$ there. Convolve with
+an even nonnegative smooth probability density $\rho$ supported
+in $(-1/2,1/2)$ and divide by $\int\rho(s)\cosh s\,\dd s$.
+This preserves the representation with a positive constant
+and gives the desired function by the addition law of $\cosh$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the upper half-space model of $\HH^{m+1}$ write the metric as
+\[
+                     \frac{\dd z^2+\sum_{i=1}^m\dd x_i^2}{z^2},
+                              \qquad z>0.
+\]
+Introduce coordinates recursively by
+\begin{equation}\label{fermi}
+     z_0=z,\qquad u_i=\operatorname{arsinh}(x_i/z_{i-1}),
+      \qquad z_i=\sqrt{z_{i-1}^2+x_i^2},\qquad v=\ln z_m .
+\end{equation}
+These are global smooth coordinates since
+$x_i=z_i\tanh u_i$ and $z_{i-1}=z_i/\cosh u_i$.
+A direct substitution gives
+\[
+ \frac{\dd z_{i-1}^2+\sum_{j\ge i}\dd x_j^2}{z_{i-1}^2}
+       =\dd u_i^2+\cosh^2(u_i)
+                 \frac{\dd z_i^2+\sum_{j>i}\dd x_j^2}{z_i^2}.
+\]
+Thus in these coordinates the hyperbolic metric is
+\eqref{g} with $J_i=\cosh$ and the final one-dimensional
+coordinate $v$. By Theorem~\ref{warped} and Lemma~\ref{cosh}
+we have, for every $m$, a complete spectral Hadamard metric
+on this same coordinate space agreeing with it on
+\begin{equation}\label{band}
+                       |u_i|<1/2\qquad(1\le i\le m).
+\end{equation}
+
+Fix a closed bounded ball $A\subset\HH^{d+1}$ with $d\ge1$.
+In upper half-space coordinates $(x,z)$ there is a finite
+bound $M$ for $\max_j |x_j|/z$ on $A$ by compactness.
+Choose an integer $N$ so large that
+$M/\sqrt N<\sinh(1/2)$ and set $m=dN$. Use the embedding
+\[
+      (x,z)\ \longmapsto\
+         \left(\underbrace{x/\sqrt N,\ldots,x/\sqrt N}
+                      _{N\ \mathrm{copies}},\, z\right)
+                                \quad\text{into }\HH^{m+1}.
+\]
+This is a totally geodesic isometry onto its image since the
+horizontal map is a linear isometry and vertical half-spaces
+over linear subspaces are totally geodesic. Every point of
+$A$ maps into \eqref{band}: all the successive denominators
+$z_{i-1}$ in \eqref{fermi} are at least $z$, while each
+horizontal entry has absolute value at most $Mz/\sqrt N$.
+
+Every hyperbolic segment between two points of the image of
+$A$ stays in that image by convexity. It is therefore also a
+geodesic of the spectral metric, which agrees in an open
+neighborhood of the segment. Since the latter metric is
+Hadamard this geodesic minimizes globally there. This proves
+exact agreement of distances on $A$, including their ambient
+minimization. All finite Cartesian powers of $A$ inherit
+spectrality from the same construction.
+
+Finally every finite list in a fixed power of $\HH^{d+1}$
+lies in a power of one such ball. Passing to the spectral
+limit gives the full power. Lower-dimensional hyperbolic
+spaces occur as totally geodesic sections, and independent
+scales follow by the weighted powers argument. This proves
+the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The proof uses the real hyperbolic metric and its iterated
+one-dimensional warping formula. It gives no general
+spectrality criterion for Hadamard manifolds, nor a formula
+for a spectral point on arbitrary tensors realizing a given
+finite list.
+
+\begin{thebibliography}{9}
+\bibitem{BH}
+M.~Bridson and A.~Haefliger,
+\href{https://doi.org/10.1007/978-3-662-12494-9}{\emph{Metric Spaces
+of Non-Positive Curvature}}, Springer, 1999, II.1 and II.11.
+\bibitem{euclid}
+OpenAI, \oa{paper.pdf}{\emph{Euclidean geometry in the asymptotic
+spectrum of tensors}}, 24 November 2026. The source and Lean links above use commit
+\texttt{0364b3e06d1c3b910103}%
+\allowbreak\texttt{58658966a9ae79491f15}.
+\bibitem{rh}
+OpenAI, \rh{13164-L14405}{\emph{The Riemann hypothesis for elliptic
+curves over $\mathbb Q$ and their symmetric powers}},
+19 December 2026, Section 3.3, same revision. We use only
+the cited tensor arguments.
+\bibitem{gluing}
+W.~Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/6d378078424c99ffeb1c40cbd455655145a0a648/research-notes/realization-and-rigidity/gluing/Gluing.tex}{\emph{Gluing spectral spaces along convex subsets of Euclidean flats}},
+ResearchReplay draft, January 2027, Theorem 1.
+\bibitem{planes}
+W.~Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/78395355aa4fe105c789d28b75b0d0fe1aac7ff0/research-notes/realization-and-rigidity/planes/Planes.tex}{\emph{Tensor spectral prices on every $\CAT$ plane}},
+ResearchReplay draft, January 2027.
+\end{thebibliography}
+\end{document}
