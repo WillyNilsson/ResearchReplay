@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [How many spectral points does a network cost?](diamonds/)
+
+The depth $k$ diamond has optimum $\sqrt{k+1}$ with a single point and $k+1$ with $2^k$ points. An exact finite game gives sharp support scales for fixed fractions and a repeated transition profile near full value. General recursive cycles give rate-distortion laws on weighted paths.
+
+[PDF](diamonds/Diamonds.pdf) · [Source and checks](diamonds/README.md)
+
 ### [Elliptic periods and inverse Heun branches](branches/)
 
 One divergent high-energy period determines the full period map up to rescaling and translation of energy. A second paper gives joint differential independence of distinct inverse branches over gamma functions of algebraic arguments, including different sheets over the same multiplier. It treats mixed derivatives under explicit rank conditions.

@@ -1,0 +1,1124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,xcolor,hyperref}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Rate-distortion laws for spectral certificates on recursive cycles},
+pdfauthor={Willy Nilsson}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\oi}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/#1}{#2}}
+\newcommand{\lean}[2]{\oi{lean/OAI/LinearAlgebra/SpectralBooks/#1.lean}{#2}}
+\newcommand{\otex}[2]{\oi{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/#1.tex}{#2}}
+\newcommand{\xusec}[2]{\href{https://github.com/SofiaXu/beyond-cut-bounds/blob/1efcbd13397abcb662b2092a05e1cd0e713a1a0c/paper/sections/#1.tex}{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diam}{diam}
+\title{\textbf{\color{ink}Rate-distortion laws for spectral certificates\\on recursive cycles}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many spectral points does it take to certify a prescribed
+fraction of a tensor conversion cost? On the depth-$k$ diamond
+network with antipodal demands, the full value is $k+1$, one point
+gives $\sqrt{k+1}$, and exact certification requires $2^k$ points.
+For every $0<v<1$ the minimum support for a fraction $v$ is
+\[
+  \Theta_v\!\left(\sqrt{k}\,
+          \exp\left(k\left[\log2-H_{\rm bin}((1-v)/2)\right]\right)\right)
+\]
+with natural logarithms. We obtain finite bounds by comparison
+with simple random walks. The leading constant for subexponential
+support tending to infinity is also determined. Near full value we
+find repeated transitions with a piecewise linear limiting profile.
+In particular the optimum is explicit at every depth for
+$s\ge 2^k/3$.
+
+More generally, on recursive even cycles we identify the limiting
+trade-off with the rate-distortion function of an arbitrary finite
+source on a weighted path. The finite optimization over sums of
+$s$ spectral tables is exactly a game of $s$ predictable vector
+sums in the Euclidean plane. Reshetnyak majorization bounds even
+arbitrary $\CAT$ components by this game. Conversely the game gives
+plane placements with just one active component on each supply edge.
+The results apply over every field.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written proofs.
+No priority claim, external peer review or formal verification.
+The arguments use recent spectral results specified in
+Section~\ref{framework}. They do not require a gluing theorem for
+spectral spaces.
+
+\section{Costs and support}\label{framework}
+
+Let $G$ be a finite connected graph with nonnegative edge prices $p_e$,
+and let $b_f\ge0$ be demands on unordered pairs of its vertices. A
+\emph{spectral point} on the vertices over a field $\mathbb F$ is a
+normalized nonnegative real semiring homomorphism on tensors up to
+mutual restriction, monotone under local linear maps. The operations
+are direct sum and tensor product with factors collected at each site.
+If $W_{xy}$ is a binary wire (the $2\times2$ identity between $x,y$
+and scalar factors elsewhere), a \emph{spectral table} has entries
+$d(x,y)=c\log_2 F(W_{xy})$ for a common spectral point $F$ and $c\ge0$.
+Allow zero tables. Write
+\begin{equation}\label{opt}
+ \CC_s=\sup\left\{ \sum_f b_f\sum_{a=1}^s d_a(f):
+                 \sum_{a=1}^s d_a(e)\le p_e\quad(e\in E(G))\right\},
+ \qquad
+ \CC_\infty=\sup_{s\ge1}\CC_s ,
+\end{equation}
+where the $d_a$ are spectral tables. One may discard zero weights
+and combine repeated points. The \emph{support} counts points of
+positive weight.
+
+We use two inputs.
+\begin{enumerate}
+\item By OpenAI's Euclidean existence and curvature theorems
+\cite{openai}, every placement in the Euclidean plane gives a single
+spectral table of its distances. Conversely a spectral table is
+realized by a placement in a geodesic $\CAT$ space. This uses the
+metric quotient at zero distances and the geodesic extension
+theorem. Repeated sites in a placement are allowed by grouping.
+See the pinned \otex{intro}{theorem statements},
+\otex{prices}{price calculus and extensions}, and
+\otex{curvature}{curvature proof}.
+\item For integer $b_f$ take the tensor product of $b_f$ binary
+wires per pair. Its log-price for a point is the indicated sum by
+multiplicativity. Thus $\CC_\infty$ is the exact asymptotic network
+cost of this target by Xu's \xusec{02-framework}{rate and
+finite-certificate theorems}~\cite{xu}. This is the infimum of
+price-weighted supply log-dimensions per copy under exact local
+linear restriction in blocks. Xu gives attainment of the dual with
+at most $|E(G)|$ points. Rational demands may be cleared by a
+common scale. For arbitrary real coefficients we simply study
+\eqref{opt}.
+\end{enumerate}
+All logarithms below are natural unless a base is displayed.
+
+\subsection{The diamond example}
+
+Start with one edge of length one. Replace each edge by two
+parallel paths of two edges each, with half the old length on each
+new edge. Repeat for $k$ rounds. The final supply graph has $4^k$
+edges, each with cap $2^{-k}$. Demand one on the original endpoints
+and $2^{-j}$ on the new opposite pair $u,v$ in each of the $4^j$
+replacements at depth $j$, $0\le j<k$. The maximum possible
+contribution at each depth is one by the triangle inequality.
+Write $N=k+1$. For $s\ge1$ put
+\[
+ S_N=\epsilon_1+\cdots+\epsilon_N,\qquad
+ Z_{s,N}=\max_{1\le a\le s}|S_N^{(a)}|,
+\]
+where the $\epsilon_j$ are independent uniform signs and the
+superscripts indicate independent copies. Let
+\[
+ \psi(v)=\tfrac12\big[(1+v)\log(1+v)+(1-v)\log(1-v)\big]
+        =\log 2-H_{\rm bin}((1-v)/2),\qquad 0\le v\le1,
+\]
+with $H_{\rm bin}(p)=-p\log p-(1-p)\log(1-p)$ and $0\log0=0$.
+
+\begin{thm}[Diamonds]\label{diam}
+For the stated diamond network the following bounds hold.
+\begin{align}
+  &\CC_1=\sqrt N,\qquad \CC_\infty=N,\qquad
+            \min\{s:\CC_s=N\}=2^k, \label{exact}\\
+  &\E Z_{s,N}\le\CC_s,\qquad
+    \cosh(\lambda \CC_s)\le 1+s\big((\cosh\lambda)^N-1\big)
+                                                \quad(\lambda>0), \label{cosh}\\
+  &(\CC_s-h)_+^3\le s\,\E(|S_N|-h)_+^3
+                                                   \quad(h\ge0).\label{tail}
+\end{align}
+For every fixed $0<v<1$,
+\begin{equation}\label{fixed}
+ \min\{s:\CC_s\ge v N\}
+                 =\Theta_v\big(\sqrt{N}\exp(N\psi(v))\big).
+\end{equation}
+If $\log s\to\infty$ and $\log s=o(N)$ then
+$\CC_s\sim\sqrt{2N\log s}$. For $\log s/N$ in a compact
+subinterval of $(0,\log 2)$ put $v_N=\psi^{-1}(\log s/N)$. Then
+\begin{equation}\label{second}
+    \CC_s=N v_N-\frac{\log N}{2\psi'(v_N)}+O(1).
+\end{equation}
+\end{thm}
+
+In particular the gap from one point to the full certificate
+already grows as $\sqrt{\log n}$ on these series-parallel graphs
+with $n=2+2(4^k-1)/3$ vertices. For example, to reach half the full
+value takes $\Theta(\sqrt{\log n}\,n^{\psi(1/2)/\log 4})$ points,
+even if each point is replaced by any $\CAT$ placement of one's
+choice. At $k=1$ the example reduces after scaling to Xu's four-cycle.
+
+\subsection{Relation to earlier work}
+Xu asks for the minimum certificate support in
+\xusec{07-open-problems}{Section 7.3(1a)} of~\cite{xu}. For five sites
+the draft~\cite{single} gives an exact semialgebraic test for the
+minimum support, and a sharp $\sqrt2$ ratio between one point and
+the full cost. The graphs and obstruction here have classical
+antecedents. Newman and Rabinovich~\cite{NR} and Lee and
+Naor~\cite{LN} use diamond anti-edges for distortion lower bounds.
+The one-point upper bound in \eqref{exact} is also immediate by
+the quadrilateral summation in \cite[Lemma 2.2]{LN} with the
+$\CAT$ quadrilateral inequality. Regev~\cite{reg} uses recursive
+even cycles, explicit binary labels realizing all edges and
+antipodal pairs, and entropy to prove dimension bounds in
+$\ell_1$. His labels give the full-value construction here for
+uniform edge lengths. His dimension argument already connects
+the problem of recovering a letter from its prefix and a coordinate
+to binary entropy.
+
+The issue in \eqref{opt} is how much total weighted demand survives
+when the number of components is restricted. An individual
+spectral point need not be a line coordinate or even a Euclidean
+table. The finite game below identifies the optimum for arbitrary
+$\CAT$ components with one using Euclidean \emph{planes}. It
+leads to both sides of \eqref{fixed}, including the polynomial
+factor, and to an exact limiting rate-distortion law. Throughout,
+the objective concerns only the specified demands. No embedding
+claim for every distance of the shortest-path metric is needed.
+
+\section{Recursive cycles and a finite game}\label{game}
+
+Fix an integer $d\ge2$, a positive probability vector
+$p=(p_1,\ldots,p_d)$ and positive numbers $w_1,\ldots,w_{d-1}$
+of sum one. Start from an oriented root edge $xy$ with length
+$\ell=1$. At each replacement an edge $e=xy$ of length $\ell_e$
+gives a cycle made of the paths
+\[
+  x=u_0,u_1,\ldots,u_d=y,\qquad
+  x=v_0,v_1,\ldots,v_d=y .
+\]
+Orient both paths from $x$ to $y$. Give length $\ell_e p_i$ to
+the two children
+\[
+          u_{i-1}u_i,\qquad v_{d-i}v_{d+1-i}\qquad(1\le i\le d).
+\]
+Call $i$ their letter. Internal vertices in distinct replacements
+are new and distinct. Retain only depth-$k$ edges as supply edges,
+with their lengths as caps. Demand one on the root pair and
+$2^{-j}w_h$ on the antipodal pair $u_h,v_{d-h}$ at every
+replacement of a depth-$j$ edge, for $1\le h<d$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.85cm, every node/.style={font=\small}]
+\definecolor{clay}{HTML}{B45322}
+\draw[very thick,sea] (0,0) -- node[above left] {$p_1$}
+  (1.7,1.35) -- node[above] {$p_2$} (4.1,1.35)
+  -- node[above right] {$p_3$} (5.8,0);
+\draw[very thick,sea] (0,0) -- node[below left] {$p_3$}
+  (1.7,-1.35) -- node[below] {$p_2$} (4.1,-1.35)
+  -- node[below right] {$p_1$} (5.8,0);
+\draw[clay,dashed,thick] (1.7,1.35) -- (4.1,-1.35)
+    (4.1,1.35) -- (1.7,-1.35);
+\draw[clay,densely dotted,thick] (0,0) -- (5.8,0);
+\foreach \x/\y/\loc/\lab in {0/0/left/x,1.7/1.35/above/u_1,4.1/1.35/above/u_2,5.8/0/right/y,1.7/-1.35/below/v_1,4.1/-1.35/below/v_2}
+ {\fill[ink] (\x,\y) circle (2pt) node[\loc=2pt] {$\lab$};}
+\node[anchor=west,align=left,text=ink] at (6.6,0)
+ {One replacement for $d=3$.\\[2pt]
+ \textcolor{sea}{Solid sides} show length fractions.\\
+ \textcolor{clay}{Dashed chords} carry new demands.\\
+ \textcolor{clay}{Dotted chord} is the old pair.};
+\end{tikzpicture}
+\end{center}
+
+A random edge at depth $j$ is obtained by descending from the root,
+choosing at every step a fresh letter with distribution $p$ and a
+fresh independent fair choice of path. Thus each edge $e$ there
+has probability $2^{-j}\ell_e$. For one table normalize lengths
+inside a replacement at $e$ by dividing by $\ell_e$. Denote the
+normalized old length by $m(e)=d(x,y)/\ell_e$ and the new score by
+\[
+       D(e)=\sum_{h=1}^{d-1} w_h d(u_h,v_{d-h})/\ell_e ,
+\]
+using $d(\cdot,\cdot)$ for the table in this formula. The total
+contribution of that table is
+\begin{equation}\label{normscore}
+       m(\text{root})+\sum_{j=0}^{k-1} \E D(e_j).
+\end{equation}
+The total across all tables is at most $k+1$. Indeed the sum of
+tables is bounded by the assigned lengths on all edges by induction
+from the leaves, and each antipodal pair has a path of length
+$\ell_e$ along the cycle.
+
+Let $I_1,\ldots,I_k$ be independent letters with law $p$. Set
+\[
+  \sigma_h(i)=
+  \begin{cases}
+     1 & i\le h,\\
+    -1 & i>h .
+  \end{cases}
+\]
+For each $1\le a\le s$ start at a fixed unit vector
+$Y_0^a$ in $\R^2$. After seeing $I_1,\ldots,I_j$, choose unit
+vectors $g_{j,h}^a\in\R^2$, $1\le h<d$, and update by
+\begin{equation}\label{move}
+      Y_{j+1}^a=Y_j^a+\sum_{h=1}^{d-1} w_h
+                         \sigma_h(I_{j+1})\,g_{j,h}^a .
+\end{equation}
+All $s$ components see the \emph{same} letters. Define the game value
+\begin{equation}\label{value}
+         \V_s=\max \E\max_{1\le a\le s}\norm{Y_k^a},
+\end{equation}
+over the indicated choices, each depending only on past letters.
+A maximum exists by finiteness of the decision tree and compactness
+of circles. The initial directions do not matter by rotation.
+
+\begin{thm}[Exact game]\label{finite}
+On the recursive cycle network,
+\[
+      \CC_s^{\rm planes}=\CC_s=\CC_s^{\CAT}=\V_s ,
+\]
+where the superscripts restrict to placements in Euclidean planes
+or allow placements in arbitrary geodesic $\CAT$ spaces, respectively.
+There is an optimum in planes at which \emph{each supply edge}
+is tight and has nonzero length in exactly one component.
+Moreover $\CC_\infty=k+1$ and the least support attaining it is
+$d^k$.
+\end{thm}
+
+\begin{proof}[Upper bound by the game]
+Use Reshetnyak's majorization theorem~\cite{res,AKP} at each
+replacement in each component. The $2d$ points in cyclic order
+can be placed in the plane with the same consecutive distances
+and with no smaller distances between any pair. Indeed connect
+consecutive points in the $\CAT$ space by geodesics. A majorizing
+convex plane figure has a distance-nonincreasing map to that space
+preserving boundary lengths. A boundary subarc corresponding to
+a geodesic must be straight, with the same endpoint distance.
+Zero sides are removed and their labels duplicated afterwards.
+One or two remaining points can be handled directly.
+
+Fix one replacement and suppress the component index. Divide all
+plane coordinates by $\ell_e$. With tildes denoting the resulting
+points, put
+\[
+  A_i=(\tilde u_i-\tilde u_{i-1})/p_i,\qquad
+  B_i=(\tilde v_{d+1-i}-\tilde v_{d-i})/p_i.
+\]
+Thus $\norm{A_i}$ and $\norm{B_i}$ are exactly the child lengths
+$m(e_{j+1})$ in their own units. Each of the two vector sums
+$\sum_i p_i A_i,\sum_i p_i B_i$ equals $\tilde y-\tilde x$.
+Consequently
+\begin{align}
+  \tilde y-\tilde x&=\sum_i p_i (A_i+B_i)/2,\label{plus}\\
+  \tilde u_h-\tilde v_{d-h}
+       &=\sum_i p_i\,\sigma_h(i)(A_i+B_i)/2 .\label{minus}
+\end{align}
+Given the game state $Y_j$, rotate the whole configuration so that
+$\tilde y-\tilde x$ points in its direction when both are nonzero.
+Choose $g_{j,h}$ in the direction of the chord in \eqref{minus},
+arbitrarily for a zero chord. Taking dot products gives
+\begin{align*}
+ \norm{Y_j}m(e_j)+D(e_j)
+ &\le \ip{Y_j}{\tilde y-\tilde x}
+          +\sum_h w_h\ip{g_{j,h}}{\tilde u_h-\tilde v_{d-h}}\\
+ &=\sum_i p_i
+    \Big\langle Y_j+\sum_h w_h\sigma_h(i)g_{j,h},
+                                  (A_i+B_i)/2\Big\rangle\\
+ &\le \E\big[\norm{Y_{j+1}}m(e_{j+1})\mid e_j\big].
+\end{align*}
+Here the edge records its full ancestry. This gives choices that
+may also depend on past path bits.
+
+Start with $\norm{Y_0}=1$, iterate the inequality and add over
+components. By \eqref{normscore} and the leaf caps, the total is
+bounded above by
+\[
+       \E\sum_a \norm{Y_k^a}m_a(e_k)
+                  \le \E\max_a\norm{Y_k^a}.
+\]
+Conditioning the last expression on the entire sequence of path
+bits leaves the letters independent with law $p$. With those bits
+fixed the choices are admissible in \eqref{value}. This proves
+$\CC_s^{\CAT}\le\V_s$. In particular no consistency between the
+auxiliary majorizing polygons at different edges is required.
+\end{proof}
+
+\begin{proof}[Plane construction]
+Fix a strategy. For each terminal word choose an index $a$ maximizing
+$\norm{Y_k^a}$. Put $Z^a$ equal to the unit vector in the direction of
+$Y_k^a$ at that index, with any unit vector for a tie at norm zero.
+Take $Z^b=0$ at other indices $b$. For the letter history
+$\mathcal F_j$ through time $j$ put
+\[
+            r_j^a=\E[Z^a\mid\mathcal F_j].
+\]
+In each component realize $r_j^a$ as the normalized oriented
+increment along every edge with the given letter history, irrespective
+of path bits. Start at the root and put both $A_i$ and $B_i$ equal
+to the corresponding child vector $r_{j+1}^a$. Both paths have
+the required endpoint displacement since
+$\sum_i p_i r_{j+1}^a(i)=r_j^a$. Thus assigning positions to the
+new vertices works successively in a single plane per component.
+Each final edge has the promised tightness.
+
+In \eqref{normscore} bound the root norm below by pairing with
+$Y_0^a$, and each new chord norm below by pairing with $g_{j,h}^a$.
+Now \eqref{minus} gives the chord vector as the conditional mean
+of $\sigma_h(I_{j+1})Z^a$ given $\mathcal F_j$. The resulting
+sum over all components is
+\[
+          \sum_a \E\ip{Y_k^a}{Z^a}
+                       =\E\max_a\norm{Y_k^a}.
+\]
+This proves $\CC_s^{\rm planes}\ge\V_s$. Together with the two
+spectral inclusions in Section~\ref{framework} it proves the
+equalities.
+\end{proof}
+
+\begin{proof}[Full support]
+Each step increases the norm by at most one. For each of the $d^k$
+words reserve one component. At a node of its word with prescribed
+next letter $i$, take $g_{j,h}=\sigma_h(i)Y_0$. This gives norm
+$k+1$ on that word. Conversely a component attaining norm $k+1$
+at a word must have every signed unit vector in every update
+equal to $Y_0$ along that word. Here we use positivity of every
+$w_h$. At the first position where two words differ these
+requirements conflict for some $h$. Thus one component covers at
+most one word. Since every word has positive probability and the
+game attains its maximum, $s\ge d^k$ is necessary. For the upper
+construction the plane placements reduce to cuts. At a given
+depth all the displacement of one component in a noncollapsed
+replacement is concentrated on a single letter, on both paths.
+\end{proof}
+
+\section{Binary increments}\label{binary}
+
+In the diamond case $d=2$, $p_1=p_2=1/2$, the updates are
+$Y_{j+1}=Y_j+\epsilon_{j+1}g_j$ for predictable unit vectors and
+independent fair signs. For $R_j=\norm{Y_j}$ this means exactly
+\begin{equation}\label{radial}
+     R_{j+1}^2=R_j^2+1+2\epsilon_{j+1}b_j,\qquad
+          |b_j|\le R_j,\qquad R_0=1 .
+\end{equation}
+One chooses $g_j$ with dot product $b_j$ against $Y_j$. In
+particular, $\E R_k^2=N$. Thus one component has value at most
+$\sqrt N$, attained by $b_j=0$ at every step. This and
+Theorem~\ref{finite} prove \eqref{exact}.
+
+The finite game also gives an exact, though potentially large,
+computation. Enumerate assignments of terminal words to the $s$
+components. For each assignment maximize the expected norm of the
+assigned component. Taking the maximum over assignments recovers
+\eqref{value}. For a fixed assignment this is a second-order cone
+program. Use variables $t=R_j^2$ at nodes of each component, root
+value $1$, child values $t+1\pm2b$, and constraints $b^2\le t$.
+At a leaf use a nonnegative reward $r$ with $r^2\le t$ for the
+assigned component. Maximizing their weighted sum gives the
+required value by \eqref{radial}.
+
+\begin{lem}[Walk comparison]\label{walk}
+If $f$ is even, twice continuously differentiable, and $f''$ is
+convex, then every component of a diamond strategy satisfies
+\[
+                        \E f(R_k)\le \E f(S_N).
+\]
+\end{lem}
+\begin{proof}
+The even convex function $f''$ is nondecreasing on the positive
+half-line. Hence $x f''(x)\ge f'(x)$ there, showing by
+differentiation that $t\mapsto f(\sqrt t)$ is convex for $t>0$
+and by continuity also at zero. In \eqref{radial} the two possible
+squared radii are symmetric about $R_j^2+1$. The conditional
+expectation of $f(R_{j+1})$ is therefore largest at $|b_j|=R_j$,
+where it is
+\[
+             (Lf)(R_j),\qquad (Lf)(x)=\tfrac12[f(x+1)+f(x-1)] .
+\]
+The operator $L$ preserves the test class. Iteration gives
+$L^kf(1)=\E f(1+S_k)=\E f(S_N)$ by symmetry and evenness.
+\end{proof}
+
+Apply the lemma to $f(x)=\cosh(\lambda x)$ and
+$f(x)=(|x|-h)_+^3$. On $[0,\infty)$ these functions are convex
+and nondecreasing. Thus Jensen's inequality for the winning norm
+and the estimate
+$f(\max_a R_k^a)-f(0)\le\sum_a(f(R_k^a)-f(0))$
+give the upper bounds \eqref{cosh} and \eqref{tail}.
+For the lower bound choose the $g_j^a$ independently and uniformly
+from $\{Y_0^a,-Y_0^a\}$, independently of the letters and before
+play. Conditional on the letters the terminal norms are independent
+copies of $|1+S_k|$, distributed as $|S_N|$. Some deterministic
+choice does at least as well as this average. The lower bound
+already uses only line placements.
+
+\subsection{The support needed for a fixed fraction}
+
+Write $T_N(h)=\Prb\{|S_N|\ge h\}$. Uniformly for $h/N$ in a
+compact subinterval of $(0,1)$, Stirling's bounds give
+\begin{equation}\label{stir}
+       T_N(h)\asymp N^{-1/2}\exp(-N\psi(h/N)),
+       \qquad
+       \E(|S_N|-h)_+^3\le C T_N(h).
+\end{equation}
+Indeed round up to the nearest admissible walk value. The
+positive tail starts with mass
+$2^{-N}\binom{N}{(N+m)/2}$ at that value $m$. The ratio of
+successive masses starting at $m$ is
+$(N-m)/(N+m+2)$ and then decreases. It is uniformly bounded
+away from one. The total mass and its cubic excess moment are
+therefore bounded by constants times the first mass. Rounding
+changes the exponential by a bounded factor.
+
+Suppose $\CC_s\ge v N$ and take $h=vN-1$ in \eqref{tail}.
+Equation~\eqref{stir} gives $s\ge c\sqrt N\exp(N\psi(v))$.
+For the reverse inequality take $h=vN+1$ and
+$s=\lceil B\sqrt N\exp(N\psi(v))\rceil$. For $0\le t\le vN/2$,
+\eqref{stir} and the positive lower bound for $\psi'$ on the
+relevant interval give
+\[
+       s T_N(h-t)\ge c B e^{c' t}.
+\]
+It follows from independence that
+\[
+       \Prb\{Z_{s,N}<h-t\}\le\exp(-c B e^{c' t}).
+\]
+For $vN/2<t\le h$ use the same upper bound evaluated at $vN/2$.
+Integrating gives $\E(h-Z_{s,N})_+\le1$ for $B$ sufficiently
+large and $N$ large. Thus $\CC_s\ge vN$. All constants can be
+chosen uniformly as $v$ varies in a compact subinterval of
+$(0,1)$. This proves \eqref{fixed}.
+
+For $\log s/N$ in a compact subinterval of $(0,\log 2)$ the same
+uniform bounds give
+\[
+           \log s=N\psi(\CC_s/N)+\tfrac12\log N+O(1).
+\]
+Indeed $\CC_s/N$ lies in a fixed interior interval by first
+applying \eqref{fixed} at two fixed fractions bracketing the
+range. Use the lower support bound at $\CC_s/N$ and the upper
+one at a slightly larger fraction, then take the latter down
+to $\CC_s/N$. Taylor expansion about $v_N$ gives \eqref{second}.
+
+\subsection{Subexponential support}
+
+As $\cosh\lambda\le e^{\lambda^2/2}$, \eqref{cosh} gives
+\[
+                \CC_s\le\sqrt{2N\log(2s)}.
+\]
+Let $L=\log s\to\infty$ with $L=o(N)$. For any fixed
+$0<\eta<1$, put $h=(1-\eta)\sqrt{2NL}$. Summing the admissible
+masses in $[h,h+N/h]$ and using Stirling gives
+\[
+       T_N(h)\ \ge\ c\,(\sqrt N/h)
+                                  \exp(-N\psi(h/N)).
+\]
+In fact the number of such masses is of order $N/h$, and
+$N\psi(m/N)-N\psi(h/N)=O(1)$ on that interval because
+$\psi'(u)=O(u)$ near zero and $h^2/N\to\infty$.
+Since $\psi(u)=u^2/2+O(u^4)$, one has
+$N\psi(h/N)=((1-\eta)^2+o(1))L$. Thus $sT_N(h)\to\infty$ and
+$Z_{s,N}\ge h$ with probability tending to one.
+Letting $\eta$ decrease to zero proves the remaining claim of
+Theorem~\ref{diam}.
+
+\section{How the last units of value are gained}\label{endgame}
+
+Continue with the binary network. The regime $\log s=k\log 2-o(k)$
+requires more precision than a limiting fraction of the full cost.
+In this section put
+\[
+  M=2^k,\qquad \alpha=2(2-\sqrt2),\qquad \beta=3-\alpha .
+\]
+Let $\Phi$ be the continuous polygonal function through the four
+points
+\[
+   (0,2),\quad (1/3,1),\quad (1/2,\alpha/2),\quad (1,0),
+\]
+extended by zero on $[1,\infty)$. We will see the same function
+repeated at successive support scales.
+
+\begin{thm}[Near full value]\label{near}
+For every $k\ge1$ and $s\ge1$,
+\begin{equation}\label{endpoint}
+          N-\CC_s\ge\Phi(s/M),
+          \qquad\text{with equality whenever }s\ge M/3.
+\end{equation}
+Let $r=r(k)\ge0$ be integral with $r=o(k)$.
+\begin{enumerate}
+\item If $s\binom{k}{r}/M\to\theta\in(0,\infty)$, then
+\begin{equation}\label{critical}
+                       N-\CC_s=2r+\Phi(\theta)+o(1).
+\end{equation}
+\item If $s\binom{k}{r}/M\to\infty$ and
+$s\binom{k}{r-1}/M\to0$, then
+\begin{equation}\label{plateau}
+                       N-\CC_s=2r+o(1),
+\end{equation}
+where $\binom{k}{-1}=0$.
+\end{enumerate}
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=8.2cm,y=1.45cm, every node/.style={font=\small}]
+\draw[->,ink] (0,0) -- (1.21,0) node[right] {$\theta$};
+\draw[->,ink] (0,0) -- (0,2.38) node[above] {$\Phi(\theta)$};
+\draw[densely dashed,black!45] (0,1) -- (1/3,1) -- (1/3,0)
+      (0,0.58578644) -- (0.5,0.58578644) -- (0.5,0);
+\draw[very thick,sea] (0,2) -- (1/3,1) -- (0.5,0.58578644) -- (1,0) -- (1.15,0);
+\foreach \x/\lab in {0/0,0.33333333/\frac13,0.5/\frac12,1/1}
+  \node[below=2pt] at (\x,0) {$\lab$};
+\foreach \y/\lab in {2/2,1/1,0.58578644/2-\sqrt2}
+  \node[left=3pt] at (0,\y) {$\lab$};
+\foreach \x/\y in {0/2,0.33333333/1,0.5/0.58578644,1/0}
+  \fill[sea] (\x,\y) circle (2.1pt);
+\node[anchor=west,align=left,text=ink] at (0.56,1.63)
+  {Excess loss above $2r$\\at support scale $2^k/\binom{k}{r}$.};
+\end{tikzpicture}
+\end{center}
+
+For example, $\CC_s$ at depth two for $s=1,2,3,4$ is respectively
+$\sqrt3,1+\sqrt2,2+1/\sqrt2,3$. For large $k$, support of order
+$2^k/k$ already gives value within a bounded additive error of the
+full cost. When $s\sim 2^k/(2k)$ the loss tends to $4-\sqrt2$.
+
+\subsection{One strategy and its best words}
+
+For one component write
+\[
+        L_j=j+1-R_j,\qquad L=L_k=N-R_k .
+\]
+These losses are nonnegative and nondecreasing along each word by
+the triangle inequality. We use \emph{sums} over all $M$ binary
+words in this subsection.
+
+\begin{lem}\label{payoff}
+For every strategy and $0\le\lambda\le2$,
+\begin{equation}\label{hinge}
+ \sum_{\text{words}}(\lambda-L)_+
+      \le Q(\lambda):=\max\{\lambda,2\lambda-\alpha,3\lambda-3\}.
+\end{equation}
+For $k\ge2$ all three alternatives can be realized on one, two
+or three marked words, respectively, in the sense that their
+total losses are $0,\alpha,3$.
+\end{lem}
+\begin{proof}
+Any two words have summed losses at least $\alpha$. Indeed let
+the first difference occur after $j$ common letters. At the split
+the two radii have sum at most $2\sqrt{(j+1)^2+1}$ by
+\eqref{radial}. Their summed losses are therefore at least
+$2(j+2-\sqrt{(j+1)^2+1})\ge\alpha$.
+
+We next show
+\begin{equation}\label{three}
+                 \sum_{\text{words}}(2-L)_+\le3 .
+\end{equation}
+For $j\ge1$ put
+\[
+        f_j(t)=\max\{0,t-j+1, 2\sqrt{t^2+1}-2j\}.
+\]
+Suppose a prefix at time $j$ has radius $t\le j+1$, and its two
+children have radii $u,v$. Then
+\[
+        u^2+v^2=2(t^2+1),\qquad |t-1|\le u,v\le t+1 .
+\]
+We claim that
+\[
+                    f_{j+1}(u)+f_{j+1}(v)\le f_j(t).
+\]
+Call the last two terms in the maximum the linear and the doubled
+terms. If one child contributes zero use $u,v\le t+1$ and
+$\sqrt{(t+1)^2+1}\le\sqrt{t^2+1}+1$. Two linear terms are bounded
+by the doubled term at the parent by Cauchy. Two doubled terms
+give at most $4(\sqrt{t^2+2}-j-1)$, again bounded by the doubled
+term at the parent. Indeed
+$2\sqrt{t^2+2}-\sqrt{t^2+1}$ is increasing, and at $t=j+1\ge2$
+is at most $t+2/t\le j+2$.
+
+For a doubled term at $u$ and a linear term at $v$ we need
+\[
+         2\sqrt{u^2+1}+v\le 2\sqrt{t^2+1}+j+2 .
+\]
+If $t\le4$ the left side is at most $\sqrt{10t^2+15}$ by
+Cauchy. The difference $\sqrt{10t^2+15}-2\sqrt{t^2+1}$ is
+increasing, and at $t=2,3,4$ it is respectively less than
+$3,4,5$. Use $t\le\min(j+1,4)$. If $t\ge4$ then
+$2\sqrt{2t^2+3-v^2}+v$ is nonincreasing for $v\ge t-1$ on
+its domain, since $5(t-1)^2\ge2t^2+3$. Its value at $v=t-1$
+corresponds to $u=t+1$. There the linear child term is
+$t-1-j\le0$, and the other term is bounded as in the
+one-child case. This proves the claim.
+
+The terminal payoff $(2-L)_+$ is bounded by $f_k(R_k)$.
+Summing up the tree leaves only the first two radii $u,v$,
+with $u^2+v^2=4$. The same linear, doubled and mixed estimates
+at this last step give
+\[
+       f_1(u)+f_1(v)\le
+          \max\{2\sqrt2,\ 4\sqrt3-4,\ \sqrt{25}-2\}=3.
+\]
+This proves \eqref{three}. If $m\ge3$ words contribute positively
+in \eqref{hinge}, their sum is at most
+$3-m(2-\lambda)\le3\lambda-3$. The cases $m=1,2$ follow from
+nonnegativity and the two-word estimate.
+
+For the constructions, a single prescribed word can be predicted
+perfectly by collinear moves. Two words with opposite first signs
+can use an orthogonal first move and then correct collinear moves
+on each separate history. Their losses are both $\alpha/2$.
+For three words use first radii $\sqrt3,1$ by taking dot
+product $1/2$ in \eqref{radial}, interchanging the signs if
+necessary. In the first branch choose a second move orthogonal
+to the current vector, giving radius $2$ on both children.
+In the other branch choose the second move along the prescribed
+sign of one word, also giving radius $2$. After the second step
+predict each marked continuation perfectly. These three losses
+are all one.
+\end{proof}
+
+Since
+\[
+       \Phi(\theta)=\max_{\lambda\in\{0,\alpha,\beta,2\}}
+                         \big(\lambda-\theta Q(\lambda)\big),
+\]
+summing \eqref{hinge} over the $s$ components and using the winning
+component at each word proves the lower bound in \eqref{endpoint}.
+For $M/2\le s\le M$, partition the words into $M-s$ pairs of
+opposite first signs and $2s-M$ singletons. Give each set its
+own strategy as in the lemma. For $M/3\le s\le M/2$ use $T=M-2s$
+triples and $3s-M$ pairs. Here $T$ is even. For half the triples
+choose two words in the positive first branch with opposite
+second signs, and for half do the same in the negative branch.
+There are enough words since $T/2\le M/4$ whenever $T>0$.
+Each branch has equally many unused words. Use them to supply
+the opposite singleton in each triple and one of each sign in
+each pair. This realizes the requisite losses and proves equality
+in \eqref{endpoint}, the case $s\ge M$ being immediate.
+
+\subsection{The upper bound on rewards at the smaller scales}
+
+Suppose now that $r=o(k)$ is a nonnegative integer and write
+$B=\binom{k}{r}$. We claim that for each fixed $0\le\lambda\le2$
+and uniformly over a single strategy,
+\begin{equation}\label{critone}
+          B^{-1}\sum_{\text{words}}(2r+\lambda-L)_+
+                               \le Q(\lambda)+o(1).
+\end{equation}
+This will apply to all $s$ components even though their best words
+can be different. The factor $B$ counts possible errors of prediction.
+The issue is to obtain its sharp coefficient when one can change
+directions in the plane.
+
+Fix $\eta>0$. Put
+\[
+ h=N-2r-\lambda,\qquad
+ \varphi(x)=x_++\eta x_+^2,\qquad
+ G_j(t)=\E\varphi(t+S_{k-j}-h),
+\]
+where $S_0=0$. We first show that for $k$ sufficiently large,
+at any state $A\le R_j=t\le j+1$, $j<k$, with
+$A=10+1/(2\eta)$,
+\begin{equation}\label{super}
+      \E[G_{j+1}(R_{j+1})\mid\mathcal F_j]\le G_j(R_j).
+\end{equation}
+Here $\mathcal F_j$ denotes the sign history. As in
+Lemma~\ref{walk}, we only need convexity of $G_{j+1}(x)$ as
+a function of $x^2$ on $[t-1,t+1]$. At the finitely many
+knots the derivative has upward jumps. Away from knots the
+condition $xG_{j+1}''(x)\ge G_{j+1}'(x)$ is, for $m=k-j-1$,
+\begin{equation}\label{excess}
+  \E[x+S_m-h\mid x+S_m>h]\le x-1/(2\eta)
+\end{equation}
+when the conditioning event is nonempty. If $m\le h-1/(2\eta)$
+this is immediate from $S_m\le m$. Otherwise $m=k-o(k)$ for
+fixed $\eta$, and $x\le j+2$ gives
+$h-x\ge m-2r-\lambda\ge m/2$ for large $k$.
+The first positive excess in this tail is at most two, and
+successive masses have ratios at most $1/3$. Thus the left side
+of \eqref{excess} is at most
+$\sum_{l\ge0}(2+2l)3^{-l}<6$. This suffices since $x\ge A-1$.
+Convexity follows, and using the extreme dot products in
+\eqref{radial} gives \eqref{super}.
+
+Fix an integer $J>A+10$. The words for which $R_j<A$ at some
+$j\ge J$ contribute $o(B)$ to the sum in \eqref{critone}.
+Indeed, at such a prefix the payoff $(R_k-h)_+$ is bounded by
+$(R_k-h+1)_+^3$. For large $k$, $h>1$. Apply the proof of
+Lemma~\ref{walk} from this prefix with the shifted cubic test.
+The sum over its continuations is at most
+\[
+   2\sum_{l=0}^{k-j}\binom{k-j}{l}
+                            [2(r-l)+A+\lambda-j]_+^3 .
+\]
+Here we used $|R_j+S_{k-j}|\le A+|S_{k-j}|$ and symmetry.
+Positive terms have $q=r-l>(j-A-\lambda)/2$. For $q\ge1$,
+\begin{equation}\label{ratio}
+         \frac{\binom{k-j}{r-q}}{B}
+            \le\left(\frac{r}{k-r+1}\right)^q
+\end{equation}
+with a zero numerator for an impossible index.
+Taking all $2^j$ prefixes and summing over $j\ge J$, the
+total divided by $B$ is bounded by a constant depending on $A$
+times
+\[
+             \sum_{q\ge1}(q+1)^3
+                  \left(\frac{4r}{k-r+1}\right)^q=o(1).
+\]
+In fact for a given $q$ we only sum $2^j$ up to $j<2q+A+2$.
+
+For the other words iterate \eqref{super} from time $J$, discarding
+a history on falling below $A$. This is allowed by nonnegativity
+of every $G_j$. Multiplying by the number of words, their total
+payoff is bounded by
+\[
+  \sum_{\text{prefixes of length }J}\ 
+     \sum_{l=0}^{k-J}\binom{k-J}{l}
+               \varphi(2(r-l)+\lambda-L_J).
+\]
+Terms $l>r$ vanish even at $\lambda=2$. Those with $l<r$ give
+$o(B)$ by \eqref{ratio} and fixed $J$. The $l=r$ terms divided
+by $B$ sum to at most $(1+2\eta)Q(\lambda)$ by
+Lemma~\ref{payoff} on the prefixes. Taking $\eta$ down to zero
+proves \eqref{critone}.
+
+Summing \eqref{critone} over components, using the best one at
+each word and then maximizing over $\lambda\in\{0,\alpha,\beta,2\}$
+gives
+\[
+     N-\CC_s\ge 2r+\Phi(\theta)-o(1)
+                 \qquad\text{if }sB/M\to\theta\in(0,\infty).
+\]
+For \eqref{plateau} the same lower bound with just $2r-o(1)$
+follows directly by \eqref{tail} at height $N-2r$. For $r\ge1$
+the cubic expectation there is at most a constant times
+$\binom{k}{r-1}/M$ by the geometric ratio bound as in
+\eqref{ratio}, using $N=k+1$. When $r=0$ the lower bound is
+automatic.
+
+\subsection{Covering the continuations}
+
+A collinear strategy with a fixed prescribed sign word has loss at
+most twice the number of incorrect predictions, by taking the
+projection on its starting vector. Take $b$ such strategies with
+independent uniformly random words. If $E$ denotes the least error
+count at any fixed input, then for every integer $a\ge0$ with
+$r+a\le k$,
+\begin{equation}\label{reserve}
+    \Prb(E>r+a)\le\exp\left(-\frac bM\binom{k}{r+a}\right).
+\end{equation}
+For $bB/M\ge c>0$ the sum of these bounds for $a\ge1$ is $o(1)$
+when using monotonicity of the probability for $a> k/4$. Indeed
+for $1\le a\le k/4$ the ratio $\binom{k}{r+a}/B$ tends to
+infinity for each fixed $a$, and is at least $2^a$ for all large
+$k$ since $r=o(k)$. Beyond this interval keep the probability
+bound at $\lfloor k/4\rfloor$. Thus the expected loss is at most
+$2r+2+o(1)$, uniformly at every input. When $bB/M\to\infty$ the
+term $a=0$ also tends to zero, giving $2r+o(1)$ and finishing
+\eqref{plateau} after averaging.
+
+Assume $sB/M\to\theta\in(0,\infty)$. Fix $0<\theta'<\theta$
+with $\theta'\le1$. In accordance with the graph of $\Phi$,
+choose nonnegative fractions $\gamma_0,\gamma_1,\gamma_2,\gamma_3$
+of sum one with
+\[
+  \sum_{m=1}^3\frac{\gamma_m}{m}=\theta',
+  \qquad 2\gamma_0+\tfrac{\alpha}{2}\gamma_2+\gamma_3=\Phi(\theta').
+\]
+We will arrange for a fraction close to $\gamma_m$ of the words
+to use a strategy with $m$ marked two-bit prefixes, for
+$m=1,2,3$. The fraction $\gamma_0$ is left to the independent
+strategies of \eqref{reserve}.
+
+For each $m=1,2,3$ fix a strategy on two steps with $m$ marked
+prefixes as in Lemma~\ref{payoff}. The marked losses are all
+\[
+                    d_1=0,\qquad d_2=\alpha/2,\qquad d_3=1,
+\]
+respectively. Take all four translations of this marked set by
+coordinatewise sign multiplication, translating the strategy too.
+Multiplying an input sign by a fixed sign can be absorbed into the
+direction of that step, and future choices can use the translated
+history. Each prefix belongs to $m$ of these translated sets,
+counted with multiplicity. For each translation take
+\[
+                    b_m=\left\lfloor
+                     \frac{\gamma_m 2^{k-2}}{m B}
+                         \right\rfloor
+\]
+copies. This uses at most $\theta'M/B$ components. Reserve
+$\lfloor c M/B\rfloor$ further independent random sign words
+as in \eqref{reserve}, with $0<c<\theta-\theta'$. There is room
+for all these choices for large $k$, since
+$\log B=o(k)$ by the binomial bound.
+
+Take $J\to\infty$ slowly enough that $(r+1)J/k\to0$, and put
+$n=k-2-J$. After each marked prefix in each copy predict the
+next $n$ signs by independent fair guesses fixed in advance,
+all moves along the direction of the vector reached at time two,
+with signs chosen according to the guesses. At each history of
+length $k-J$, retain the copies which marked the initial prefix
+and guessed exactly $r$ of those $n$ signs incorrectly. For a
+fixed such history the number of retained copies of type $m$
+has a binomial law of mean
+\[
+             m b_m\,2^{-n}\binom nr
+                        =(\gamma_m+o(1))2^J.
+\]
+Indeed $\binom nr/B\to1$ by $(r+1)J/k\to0$. Its variance is at
+most its mean, so the count divided by $2^J$ differs from
+$\gamma_m$ by $o(1)$ in mean absolute value, uniformly over
+histories.
+
+Use the retained copies to cover distinct $J$-sign continuations
+of the given history, discarding excess copies if necessary.
+This discards only an expected $o(2^J)$ copies since the target
+fractions sum to at most one. For each assigned continuation,
+use its signs to choose the last $J$ collinear directions on
+that copy, still aligned with the same time-two vector.
+This is a permissible strategy. The assignments are made for
+each possible past history in advance, and no copy at a given
+history is asked to predict two different continuations.
+A covered word of type $m$ has loss at most $2r+d_m$ by
+projection. The expected fractions covered by these types are
+$\gamma_m+o(1)$. Uncovered words use the independent reserve,
+whose expected loss is at most $2r+2+o(1)$ even conditional on
+the assignments. Subtracting $2r$ on every word before averaging
+gives
+\[
+               N-\CC_s\le 2r+\Phi(\theta')+o(1).
+\]
+Here some deterministic strategy does at least as well as the
+average. Let $\theta'$ approach $\min(\theta,1)$, using continuity.
+This proves \eqref{critical} and completes Theorem~\ref{near}.
+
+\section{Rate-distortion for a weighted path}\label{rd}
+
+For letters $i,l\in\{1,\ldots,d\}$ write
+\[
+  \Delta(i,l)=\sum_{\min(i,l)\le h<\max(i,l)} w_h,\qquad
+  r(i,l)=1-2\Delta(i,l)=\sum_h w_h\sigma_h(i)\sigma_h(l).
+\]
+Thus $\Delta$ is distance along a path with edge lengths $w_h$.
+For a source $I$ with law $p$, let
+\[
+    B(R)=\max\{ \E r(I,J):\ \MI(I;J)\le R \},\qquad R\ge0,
+\]
+where $J$ takes values on the same path and $\MI$ is mutual
+information in nats. The maximum ranges over all channels from
+$I$ to $J$. This is the reward formulation of the classical
+rate-distortion function~\cite{Shannon}. By compactness,
+continuity of finite-alphabet entropy and convexity of mutual
+information in the channel, $B$ is continuous, nondecreasing
+and concave. For continuity at zero take convergent subsequences
+of optimizing channels. For positive rates one may also mix with
+an independent channel. Positivity of every $w_h$ gives $B(R)=1$
+exactly for $R\ge\Ent(p)$, where $\Ent$ denotes entropy.
+
+\begin{thm}[Limiting profile]\label{profile}
+For the network of Section~\ref{game}, if $k\ge1$ then
+\begin{equation}\label{rdub}
+      \CC_s\le k B((\log s)/k)+\sqrt{k+1}+\frac{\sqrt k}2 .
+\end{equation}
+For fixed $p,w$ and $(\log s)/k\to R\ge0$,
+\begin{equation}\label{rdlimit}
+                       \frac{\CC_s}{k+1}\ \longrightarrow\ B(R).
+\end{equation}
+For $R=\infty$ the limit is also one. For each fixed
+$B(0)<v<1$ the minimum support for a fraction $v$ obeys
+\begin{equation}\label{rdsupport}
+ \lim_{k\to\infty}\frac1k\log\min\{s:\CC_s\ge v(k+1)\}
+   =\min\{ \MI(I;J):\ \E\Delta(I,J)\le(1-v)/2\}.
+\end{equation}
+\end{thm}
+
+\begin{proof}[Converse]
+Take a maximizing strategy in Theorem~\ref{finite}. For
+$F(y)=\sqrt{k+\norm y^2}$ and $\norm z\le1$, concavity of
+the scalar square root gives
+\[
+          F(y+z)\le F(y)+\ip{y/F(y)}{z}
+                                     +\frac1{2\sqrt{k}}.
+\]
+Thus, since $F(Y_0^a)=\sqrt{k+1}$, for each component
+\[
+  \norm{Y_k^a}\le \sqrt{k+1}+\frac{\sqrt k}2
+       +\sum_{j=0}^{k-1}\sum_{h=1}^{d-1}
+            w_h c^a_{j,h}\sigma_h(I_{j+1}),\qquad
+ c^a_{j,h}=\ip{Y_j^a/F(Y_j^a)}{g_{j,h}^a}\in[-1,1].
+\]
+The important property is that $c^a_{j,h}$ is predictable
+for each fixed index $a$.
+
+Let $A$ be a winning index at the terminal word, chosen by a
+deterministic tie rule. Condition at time $j$ on $(I_1,\ldots,I_j,A)$.
+The best conditional expected value of
+$\sum_h w_h c_h\sigma_h(I_{j+1})$ over $|c_h|\le1$ is
+$\sum_h w_h|\E(\sigma_h(I_{j+1})\mid I_1,\ldots,I_j,A)|$.
+It is achieved by $c_h=\sigma_h(J_{j+1})$ with $J_{j+1}$ a
+median of the conditional law of $I_{j+1}$. Indeed
+$\E\sigma_h=2\Prb(I_{j+1}\le h)-1$ under that law. The
+conditional value is consequently the expectation of the reward
+$r(I_{j+1},J_{j+1})$.
+
+Choose an independent uniform time $T\in\{1,\ldots,k\}$.
+Then $I_T$ has law $p$, and by data processing, independence
+and the chain rule,
+\[
+ \MI(I_T;J_T)
+ \le\MI(I_T;T,I_1,\ldots,I_{T-1},A)
+ =\frac1k\MI((I_1,\ldots,I_k);A)
+ \le\frac{\log s}{k}.
+\]
+The expected total reward is at most $kB((\log s)/k)$. Applying
+the preceding estimate at the winning index gives \eqref{rdub}.
+\end{proof}
+
+\begin{proof}[Construction]
+For any list of $s$ words $l^a\in\{1,\ldots,d\}^k$ use the
+fixed directions $g_{j,h}^a=\sigma_h(l^a_{j+1})Y_0^a$. Taking
+the signed projection on $Y_0^a$ yields
+\[
+         \CC_s\ge 1+\E\max_a\sum_{t=1}^k r(I_t,l^a_t).
+\]
+For $R=0$ a constant median suffices. For $R>0$ take any channel
+with information $L<R$, reward $\rho$, and output law $\pi$.
+Under $k$ independent copies of its joint law, the following
+event has probability tending to one for any $\eta>0$:
+\[
+  k^{-1}\sum_t r(I_t,J_t)\ge\rho-\eta,\qquad
+  \sum_t\log\frac{\Prb(J_t\mid I_t)}{\pi(J_t)}
+                          \le k(L+\eta).
+\]
+This follows from the law of large numbers on the joint support.
+Hence, outside a set of input words of probability tending to
+zero, the conditional probability of this event is at least
+$1/2$. Drawing an independent output word with law $\pi^k$ then
+has probability at least $\tfrac12\exp(-k(L+\eta))$ of attaining
+the desired reward. Choose $\eta$ with $L+\eta<R$. Among $s$
+independent draws the chance of failing tends to zero, averaged
+also over the input. Since rewards are bounded, some deterministic
+list has expected average reward at least $\rho-\eta-o(1)$.
+Approximation by channels with $L<R$ gives \eqref{rdlimit}.
+If $R=\infty$ use Theorem~\ref{finite} directly.
+
+For \eqref{rdsupport} observe that $B$ is strictly increasing
+up to $\Ent(p)$. A channel below full reward can be improved by
+mixing with the identity channel at any strictly larger available
+rate. Thus for $B(0)<v<1$ the right side is the unique $R$ with
+$B(R)=v$. Applying \eqref{rdlimit} at slightly smaller and
+larger rates proves the assertion.
+\end{proof}
+
+\begin{cor}[Nearly linear support]\label{almostlinear}
+For every sufficiently small fixed $\epsilon>0$ there is a family
+of recursive cycle networks with $n\to\infty$ vertices such that
+a fraction $1-\epsilon$ of the full cost requires
+\[
+        s\ \ge\
+        n^{\,1-(\log 2+o_{\epsilon\downarrow0}(1))/\log(1/\epsilon)}
+\]
+points for all sufficiently large $n$ in that family. The data
+can be taken rational.
+\end{cor}
+\begin{proof}
+Put $L=\log(1/\epsilon)$, take
+$d=\lfloor 1/(\epsilon L^2)\rfloor$ and use uniform $p,w$.
+The number of vertices is
+$n=2+(2d-2)((2d)^k-1)/(2d-1)$. A channel attaining reward
+$1-\epsilon$ or higher has error probability
+$\alpha=\Prb(I\ne J)\le\epsilon(d-1)/2\le1/(2L^2)$.
+Conditioning on the error indicator gives
+\[
+   \Ent(I\mid J)\le H_{\rm bin}(\alpha)+\alpha\log(d-1)=o(1)
+\]
+as $\epsilon\downarrow0$. This also excludes an independent
+channel for small $\epsilon$. Apply \eqref{rdsupport}. At fixed
+$\epsilon$ the limiting support exponent in $n$ is at least
+$(\log d-o_{\epsilon\downarrow0}(1))/\log(2d)$.
+Since $\log d=L-2\log L+o(1)$, the result follows, absorbing an
+arbitrarily small positive error at sufficiently large $k$ into
+the indicated term.
+\end{proof}
+
+For a biased source the distinction between exact and approximate
+support is substantial. The full value still requires $d^k$
+points. To obtain a fraction tending to one, the minimum possible
+limiting exponential rate is $\Ent(p)$ by
+Theorem~\ref{profile}. For a uniform binary source the channel
+bound reduces to $\psi(v)$ in \eqref{rdsupport}, by conditioning
+on the error bit and using independent symmetric flips for
+attainment. Theorem~\ref{diam} gives the more precise prefactor.
+
+\section{Limitations}
+The exact game uses antipodal demands and equal length fractions
+on opposite sides of every replacement. The upper proof needs
+the consecutive distances in the majorizing polygon, and the
+construction uses the reflected equality in \eqref{minus}. Neither
+proof gives plane optimality for arbitrary demands or caps on the
+same underlying graph. The bounds for diamonds leave the exact
+leading constant in $\CC_s/\sqrt{k}$ for a fixed integer $s>1$
+undetermined. The finite optimization over terminal assignments
+is not asserted to run in polynomial time.
+
+The companion scripts \texttt{diamonds.py} and \texttt{critical.py}
+check the vector identities, plane reconstruction, small support
+examples and scalar estimates with rational arithmetic. In particular
+all $4{,}140$ partitions of the eight terminal words at depth three
+are checked against the one-component lower bounds on loss. These
+finite calculations are separate from the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{AKP}
+S.~Alexander, V.~Kapovitch and A.~Petrunin,
+\href{https://arxiv.org/abs/1701.03483v4}{\emph{An invitation to
+Alexandrov geometry: $\CAT$ spaces}}, arXiv:1701.03483v4,
+Proposition 4.2 and Theorem 4.4.
+\bibitem{LN}
+J.~R.~Lee and A.~Naor,
+\href{https://arxiv.org/abs/math/0407520}{\emph{Embedding the
+diamond graph in $L_p$ and dimension reduction in $L_1$}},
+arXiv:math/0407520.
+\bibitem{NR}
+I.~Newman and Y.~Rabinovich, \emph{A lower bound on the distortion
+of embedding planar metrics into Euclidean space},
+Discrete Comput. Geom. \textbf{29} (2003), 77--81.
+\bibitem{single}
+W.~Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/tree/75d0d936d6d9ecf646c8dc6e027d3bb940a360af/gln-research/applications/single}{\emph{Every five-point $\CAT$ metric is a spectral wire metric}},
+ResearchReplay draft, December 2026.
+\bibitem{openai}
+OpenAI, \oi{preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+24 November 2026. See the pinned inputs in Section~\ref{framework}.
+\bibitem{reg}
+O.~Regev,
+\href{https://arxiv.org/abs/1108.1283v3}{\emph{Entropy-based
+bounds on dimension reduction in $L_1$}}, arXiv:1108.1283v3,
+Sections 1 and 3.
+\bibitem{res}
+Yu.~G.~Reshetnyak, \emph{Inextensible mappings in a space of
+curvature no greater than $K$}, Siberian Math. J. \textbf{9}
+(1968), 683--689.
+\bibitem{Shannon}
+C.~E.~Shannon, \emph{Coding theorems for a discrete source with
+a fidelity criterion}, IRE Nat. Conv. Rec. \textbf{7} (1959),
+part 4, 142--163.
+\bibitem{xu}
+Y.~Xu, \href{https://certxiv.org/abs/certxiv:2612.00137v3}{\emph{Beyond
+Cut Bounds for Tensor Conversion on Networks}}, version 3, 2026.
+See the pinned \xusec{02-framework}{duality theorems} and
+\xusec{07-open-problems}{open problems}.
+\end{thebibliography}
+\end{document}
