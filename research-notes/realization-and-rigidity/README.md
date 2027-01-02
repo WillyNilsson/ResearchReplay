@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Elliptic periods and inverse Heun branches](branches/)
+
+One divergent high-energy period determines the full period map up to rescaling and translation of energy. A second paper gives joint differential independence of distinct inverse branches over gamma functions of algebraic arguments, including different sheets over the same multiplier. It treats mixed derivatives under explicit rank conditions.
+
+[One-period rigidity](branches/jumps.pdf) · [Branch independence](branches/branches.pdf) · [Sources and checks](branches/README.md)
+
 ### [Cyclic interpolation and local cobordism coefficients](interpolation/)
 
 An integral approach to Annala's Conjecture 1.1 for all Noetherian local rings, including mixed characteristic. Cyclically permuted tuples specialize to jets. The resulting quotient gives divisibility at every prime for smooth classes in the additive theory. Combined with [smooth generation](derived/), this is a proposed proof for both universal precobordism and cobordism.

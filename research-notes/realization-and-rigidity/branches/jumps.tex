@@ -1,0 +1,689 @@
+% Research draft. Build with pdflatex three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{mathrsfs}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=22pt,headsep=13pt]{geometry}
+\usepackage{xcolor,hyperref,bookmark,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{1E3447}
+\definecolor{link}{HTML}{125D76}
+\definecolor{rulecolor}{HTML}{A4B8C0}
+\hypersetup{
+  pdftitle={Rigidity from one elliptic period},
+  pdfauthor={Willy Nilsson, with substantial AI assistance},
+  pdfsubject={Finite Borel jumps for the four-pole Schrödinger equation},
+  colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Rigidity from one elliptic period}}
+\fancyhead[R]{\small\color{ink}Willy Nilsson}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathbb K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\pp}{\partial}
+\newcommand{\gamm}{\Gamma}
+\DeclareMathOperator{\rank}{rank}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\renewcommand{\Re}{\Real}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\baselinestretch}{1.05}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{link}\textsc{Research draft}\enspace$\cdot$\enspace January 2027}\par
+  \vspace{8pt}
+  {\fontsize{20}{25}\selectfont\bfseries\color{ink}Rigidity from one elliptic period}\par
+  \vspace{6pt}
+  {\large Finite Borel jumps for the four-pole Schrödinger equation}\par
+  \vspace{10pt}
+  {\large Willy Nilsson}\par
+  \vspace{2pt}
+  {\small With substantial AI assistance. No claim of priority or independent verification.}
+\end{center}
+
+\begin{abstract}
+A single divergent Riccati period of a four-pole elliptic
+Schrödinger equation determines all its formal periods.
+We allow the lattice, the marked cycle and the energy coordinate
+to be unknown. Even an additive and a multiplicative error whose
+Borel transforms are regular on all but finitely many rays leave
+only a spatial rescaling and a translation in squared energy.
+The proof gives the full pole and logarithm at any finite distance
+along a lattice ray, without assuming infinite-ray summability in
+irrational directions. We include error bounds for differentiated
+finite Laplace integrals and for inverse periods.
+\end{abstract}
+
+\section{Periods, traces and area}
+\label{sec:area}
+
+Take $\Lambda=\mathbf Z A+\mathbf Z B$ with $A\ne0$, $B=A\tau$, $\Im\tau>0$. Use
+\begin{equation}\label{ode}
+ y''=(k^2+u)y,\qquad
+ u=c+\sum_{e\in\frac12\Lambda/\Lambda}
+                    (\mu_e^2-\tfrac14)\wp_\Lambda(z-e).
+\end{equation}
+All parameters are complex. Use the fixed labels in lattice
+coordinates when $\tau$ varies. The formal Riccati solution and
+its periods are
+\begin{equation}\label{period}
+ R'+R^2=k^2+u,\quad R=k+O(k^{-1}),\qquad
+                 p_T=\int_T R\,dz=kT+f_T .
+\end{equation}
+Their coefficients include the integrals of the KdV hierarchy.
+For the setting of four half-period translates see
+\cite[\S7]{gv}. Here the prime denotes a spatial derivative.
+Each coefficient of $R\,dz$ has zero residue at every pole by
+local evenness of $u$, as in \cite[\S1]{energy}. Consequently the
+periods are additive in the cycle. Extend the maps real-linearly
+in $T$ to the plane. They are odd in $k$ since
+$R(k)+R(-k)$ is an exact logarithmic derivative with a formal
+primitive.
+
+For a negative-power tail $f$ use the Borel transform
+\begin{equation}\label{borel}
+             f(k)=\sum_{n\ge1}f_n k^{-n},\qquad
+       \widehat f(\xi)=\sum_{n\ge1}
+                     f_n\frac{\xi^{n-1}}{(n-1)!}.
+\end{equation}
+Write $\mathcal A$ for the field of formal Laurent series whose
+tail transform is a holomorphic germ at zero continuing on every
+finite radial segment off some finite set of rays. See
+Section~\ref{sec:field} below. It contains all convergent Laurent
+series. For a primitive lattice vector $W$ put $a_e=-2\cos(\pi\mu_e)$
+and let $P_W$ be the sum of the two products $a_e a_{e+W/2}$
+over the two unordered pairs. Its label is one of the three
+nonzero classes modulo $2\Lambda$. Put $D=\sum_e a_e^2+\prod_e a_e$.
+
+\begin{theorem}\label{main}
+Consider two inputs \eqref{ode} with nonzero marked cycles
+$T_j\in\Lambda_j$. Assume for the first that
+$(P_A,P_B,P_{A+B},D)\ne0$, equivalently its ordinary period
+expansion diverges. Suppose
+\[
+           p_{1,T_1}(k)-r(k)\,p_{2,T_2}(\chi(k))\in\mathcal A,
+\qquad
+         r,\chi\in\mathcal A,\quad r\ne0,\quad\chi(k)=ak+O(1),
+                      \quad a\ne0.
+\]
+Then $\Lambda_1$ and $a\Lambda_2$ are commensurable, $r$ is a
+nonzero rational constant and $T_1=raT_2$. For some $d\in\C$,
+\[
+ \boxed{\quad\chi(k)^2=a^2 k^2+d,\qquad
+           p_{1,T}(k)=p_{2,T/a}(\chi(k))\quad(T\in\C).\quad}
+\]
+In particular the additive difference in the hypothesis vanishes.
+The actual traces agree on every common period in these rescaled
+coordinates after the indicated energy change.
+\end{theorem}
+
+For example one may take $a=r=1$ and $\chi(k)=k$.
+Then an ordinary finite truncation error or a convergent Laurent
+error in comparing two periods forces exact equality of the periods
+in all directions. The implication uses an infinite tail, without
+claiming a fixed finite number of coefficients suffices. The two
+lattices in the result need not have been marked in the same basis.
+For a convergent input the conclusion would fail, since any
+convergent difference belongs to $\mathcal A$.
+
+The proof of Theorem~\ref{main} is in Section~\ref{sec:one}.
+It uses the two-period rigidity result of \cite{energy}.
+Sections 1--5 give the Borel singularities and finite jumps.
+Section 6 includes an endpoint estimate for inversion useful
+also in studying inverse monodromy.
+
+\paragraph{The trace coordinates.}
+For a lattice cycle $T\ne0$, take the entire trace $X_T(k)$ of
+translation along a pole-free straight translate of $T$, now as a
+function of $k$ instead of $k^2$. A multiple $nT$ uses the trace
+of the $n$th power. By the strip lemma of \cite[\S1]{energy},
+the choice of translate does not affect the trace. On smaller
+sectors of $\Re(kT)>0$ let $p_T^{\rm act}$ be the logarithm of
+the large multiplier, with full expansion $p_T$. The same lemma
+gives it by a Laplace integral along the $T$-ray for sufficiently
+large $\Re(kT)$. In particular $X_T=2\cosh p_T^{\rm act}$ there.
+Write $[T,W]$ for the oriented intersection number extended
+real-linearly, with $[A,B]=1$.
+
+For an oriented basis $V,W$ set $x=X_V$, $y=X_W$, $z=X_{V+W}$, $z'=X_{W-V}$. We use the classical Fricke relations
+
+\begin{equation}
+ \begin{aligned}
+ \Phi(x,y,z)&=x^2+y^2+z^2-xyz+P_V x+P_W y+P_{V+W}z+D-4=0,\\
+                       z+z'&=xy-P_{V+W}.
+ \end{aligned}
+\end{equation}
+
+To check the signs, descend by the involution of the torus. The descended scalar solutions have exponents $1/4\pm\mu_e/2$ at a branch value. Twisting the local monodromies by $i$ gives determinant one and trace $a_e$. This twist exists since $i^4=1$. The row of two half-periods separated by $W/2$ determines the pairing for the sphere curve of slope $W$. Its two inverse images are generic straight translates of $W$ and $-W$. The twist of the two-point loop is $-1$, so its sphere trace is $-X_W$. A basis pair and its two diagonals form the two adjacent triangles in the slope description of the four-holed sphere. Thus (4) follows from the usual cubic and edge relations, as in Maloni, Palesi and Tan \cite[\S\S2.2--2.3 and 2.8--2.10]{mpt}. Repeated edge moves yield every primitive trace as a polynomial of a basis triple and the four parameters. Resonant exponents are included by holomorphic dependence of traces.
+
+For the basis $A,B$ let $J_{k,\tau}(x,y)=x_k y_\tau-x_\tau y_k$, with $A$ fixed. The following area identities fix both the normalization and the formal constraint used later.
+
+\begin{equation}
+ \boxed{\,J_{k,\tau}(x,y)=A^2 k\,\Phi_z,\qquad
+                 J_{k,\tau}(p_A,p_B)=A^2 k.\,}
+\end{equation}
+
+Here is a direct proof. First take a smooth affine cubic. Such parameters contain a nonempty open set. At $a=(1,0,0,0)$ one has $P=0,D=1$, and the critical points of $\Phi$ have value $-3$ or $1$. The projective cubic is also smooth at infinity since a nonvertex of the boundary triangle has a nonzero partial of $xyz$, and a vertex has nonzero partial in the homogenizing variable. The residue form $dx\wedge dy/\Phi_z$ is regular on a smooth affine cubic, using cyclic charts. Its expression is invariant in any oriented basis. The shear $(V,W)\mapsto(V,V+W)$ replaces $(x,y)$ by $(x,z)$ and the denominator by $-\Phi_y$, by (4). Rotation $(V,W)\mapsto(W,-V)$ reverses the numerator and denominator. These generate all oriented changes.
+
+In each direction of $k$ choose an oriented basis with both real parts $\Re(kV),\Re(kW)$ positive, with strict margins in a sector. A finite cover suffices. For example, choose a primitive $V$ of positive real part and add multiples of it to a complement. The formal period additivity implies that after division by $\exp(p_V^{\rm act}+p_W^{\rm act})$ the denominator in that basis is one to every inverse order. The numerator has the formal expansion $J_{k,\tau}(p_V,p_W)$ after the same division, by uniform asymptotics and Cauchy estimates. Its leading part is $k(VW_\tau-WV_\tau)=A^2 k$ with error $O(1/k)$. The entire pullback coefficient therefore equals $A^2 k$ by Liouville. This gives the first identity on the smooth open set, hence everywhere by continuation in the couplings. Comparison of asymptotic series gives the second. The argument also permits a holomorphic added constant depending on $\tau$ and on the couplings.
+
+\section{The conic factor}
+
+For fixed $y=b+b^{-1}$ write $Q=y^2-4$ and abbreviate $a=P_V$, $d=P_W$, $c_1'=P_{V+W}$. Define
+
+\[
+ x_0=\frac{2a+yc_1'}Q,\qquad z_0=\frac{ya+2c_1'}Q,\qquad
+ a_\pm=\frac{z_\pm-z_0-b^{-1}(x-x_0)}{b-b^{-1}},
+ \qquad z_+=z,\quad z_-=z' .
+\]
+
+Then $x-x_0=a_++a_-$, $z-z_0=ba_++b^{-1}a_-$. Completing the square in (4) gives
+
+\begin{equation}
+ \begin{aligned}
+ a_+a_-&=H_W(b^{-1}),\\
+ H_W(u)&=1+\frac{dy+D}{Q}
+           +\frac{a^2+(c_1')^2+yac_1'}{Q^2},
+       \quad y=u+u^{-1},\quad Q=y^2-4 .
+ \end{aligned}
+\end{equation}
+
+This rational function is holomorphic near $u=0$ with value one. It depends only on the class of $W$ since exchanging the other two labels has no effect. Set
+$c_{m,W}=[u^m]\log H_W(u)$. In particular
+
+\begin{equation}
+                c_{1,W}=P_W,\qquad c_{2,W}=D-P_W^2/2.
+\end{equation}
+
+The factor itself is known in length-twist coordinates. Indeed
+$Q^2 H_W=\prod_{\{e,f\}}(y^2+a_e a_f y+a_e^2+a_f^2-4)$, the product over the separating pairs. Compare Hollands and Kidwai \cite[(7.16)--(7.27)]{hk}, with their $f_L=-y$ and $f_j=a_j$. Their $N$ is (6). The purpose of the calculation below is to identify the singularities of the actual high-energy Borel germs with the couplings fixed.
+
+\section{On a tube around one finite ray segment}
+
+Using (3), write
+$\mathscr B_T=\widehat f_T$ and
+$\mathscr E_{m,W}=\widehat{\exp(-m f_W)-1}$.
+The latter is holomorphic on a strip about the full line $\mathbf R W$, with at most exponential growth on a thinner strip. Indeed the strip lemma gives this for $\mathscr B_W$, and the exponential uses the convolution series
+$\sum_{n\ge1}(-m)^n\mathscr B_W^{*n}/n!$ with the simplex bounds in \cite[\S2]{energy}. On the positive ray its Laplace integral for large $\Re(kW)$ is exactly $\exp(-m(p_W^{\rm act}-kW))-1$ by absolute convergence.
+
+\begin{theorem}\label{tube}
+Fix a primitive $W$, a positive noninteger $a_0$, and $M=\lfloor a_0\rfloor$. On a sufficiently thin convex tube about $[0,a_0 W]$ there is a holomorphic $G$ such that as germs at zero
+
+\begin{equation}
+ \mathscr B_T(\xi)=G(\xi)+
+ \frac{[T,W]}{2\pi i}\sum_{m=1}^M c_{m,W}
+       \left(
+           \frac{1}{\xi-mW}+
+           \mathscr E_{m,W}(\xi-mW)\log(1-\xi/(mW))
+       \right).
+\end{equation}
+
+The branches of the logarithms start at zero. This supplies continuation to either side of the ray. For parameters near a fixed basepoint we can use a common tube around the base segment and a jointly holomorphic $G$, with the points $mW$ and the analytic coefficients allowed to move.
+
+\end{theorem}
+\begin{proof} Take a complement with $[V,W]=1$, replacing $V$ by $V+nW$ with $n$ large, so for $R>a_0+1$ fixed we have
+$W/V=\alpha+i\beta$, $\beta>0$, $|\alpha|<1/(4R)$. Put $\varepsilon=2R\beta$. In the lower half of the $kV$-plane introduce three cuts $kV=(t-i)r$, $r>0$, with $t=\varepsilon,0,-\varepsilon$ in clockwise order. On the middle two sectors $|t|\le\varepsilon$ one has
+$q(t)=\Re(kW)/r=\beta+\alpha t$ between $\beta/2$ and $3\beta/2$.
+
+In the four pieces use, respectively,
+
+\[
+        p_V^{\rm act},\quad \log a_+,\quad
+          -\log a_-,\quad -p_{-V}^{\rm act},
+              \qquad b=\exp p_W^{\rm act}
+\]
+
+outside a sufficiently large disk. Reflect oddly to the upper half-plane. All pieces have formal expansion $p_V$. To see this in the middle, take $t\ge0$ and let $d_+=\exp p_{W+V}^{\rm act}$. Then $|d_+|\asymp |b|e^{tr}$, $x_0,z_0=O(1/|b|)$, and $|x|=O(e^{tr})$ by (9) of \cite{energy}. Thus
+
+\[
+ \frac{b a_+}{d_+}
+    =\frac{1+d_+^{-2}-z_0/d_+-(x-x_0)/(bd_+)}{1-b^{-2}}
+        =1+O(e^{-2q(t)r}).
+\]
+
+Take the small logarithm of this ratio and use formal additivity. For $t\le0$ apply the same check to $a_-$ with $W-V$ and $z'$. The estimates hold with a smaller positive exponent on slightly enlarged sectors about $t=0$, since $\Re(k(W\pm V))$ stays positive there with a margin and the bound on $x$ uses $e^{|t|r}$. Hence the clockwise change on the central cut is exactly $-\log H_W(e^{-p_W^{\rm act}})$, with the branch fixed by decay. On the outer right cut put $a_*=\exp p_V^{\rm act}$. The identity
+
+\[
+  (a_+-a_*)\left(1-\frac{1}{a_* a_+}\right)
+                 =-x_0-\frac{H_W-1}{a_+}
+\]
+
+gives a log change $O(e^{-(\varepsilon+q(\varepsilon))r})$. The other outer change is $O(e^{-(\varepsilon+q(-\varepsilon))r})$ by the negative orientation.
+
+Call these clockwise changes $\Delta$. Integrate each sectorial correction times $k^{n-1}$ between an inner circle and a large outer circle, with the leading term $kV$ subtracted. The outer integrals have the limit $2\pi i$ times the common coefficient of $k^{-n}$. The radial sides contribute minus the clockwise change integrated outward. Summing with weights $\xi^{n-1}/(n-1)!$ gives the identity near zero
+
+\[
+ \mathscr B_V(\xi)=E(\xi)+\frac{1}{2\pi i}
+                \sum_{\rm cuts}\int_{\rm cut} e^{k\xi}\Delta(k)\,dk ,
+\]
+
+where the inner circle gives an entire $E$ and the six rays are outward. On $\xi=sW$, $0\le s\le a_0$, all but the lower central cut still have strict exponential decay. On the lower outer cuts the margin is
+$\varepsilon+(1-s)q(\pm\varepsilon)>0$. Expand the lower central change through $m=M$ as
+$-\sum_{m=1}^M c_{m,W}e^{-m p_W^{\rm act}}+O(e^{-(M+1)\beta r})$. The remainder has a strict margin too.
+
+For each retained term choose $L>a_0+1$. The longitudinal Laplace identity at the start of this section permits writing
+
+\[
+      e^{-m(p_W^{\rm act}-kW)}
+        =1+\int_0^{LW} e^{-k\eta}\mathscr E_{m,W}(\eta)\,d\eta
+                                     +O(e^{-L\beta r}/r)
+\]
+
+on the lower central cut $kV=-ir$. Its error again gives a holomorphic term on the tube. For $d_*=\xi-mW$, starting the ray at $k_0$, the integral before multiplying by $-c_{m,W}/(2\pi i)$ is thus, up to a holomorphic function,
+
+\[
+        -\frac{e^{k_0d_*}}{d_*}
+        +\int_0^{LW}
+          \frac{\mathscr E_{m,W}(\eta)e^{k_0(d_*-\eta)}}{\eta-d_*}
+                       \,d\eta .
+\]
+
+This follows by absolute integration near $\xi=0$. Subtract
+$\mathscr E_{m,W}(d_*)$ in the numerator of the integral. The divided difference is holomorphic including on the diagonal. The explicit residual integral is
+$\mathscr E_{m,W}(d_*)\big(\log(L-d_*/W)-\log(-d_*/W)\big)$.
+Only the second logarithm is singular on the tube, and as a germ at zero it is $\log m+\log(1-\xi/(mW))$. This proves (8) for $V$. Real linearity and regularity of $\mathscr B_W$ there give the formula for $T$.
+
+To check dependence on the parameters, freeze the six spectral rays at the basepoint. Every strict margin in this proof persists after shrinking the polydisk and the tube. The logarithm estimates at the middle cut were on overlapping sectors. In the longitudinal formula the integration segment moves with $W$ inside a common strip, or one can parameterize it by $sW$ for real $s$. All integrals for the remainders converge locally uniformly. The divided difference extends jointly over its moving diagonal. This proves the parameter assertion. \end{proof}
+
+In a direction irrational for $\Lambda$, $\mathscr B_T$ instead continues holomorphically on a neighborhood of any compact segment from zero. Indeed two independent $U_1,U_2\in\Lambda$ can be chosen with $|\Im(\overline{U_j}\xi)|<\delta$ at its endpoint. The small linear forms of the pigeonhole argument in \cite[\S3]{energy} can be taken arbitrarily small. For irrational slope they are nonzero and cannot all be on a single lattice line. Apply the strip lemma to the two periods and use linearity. Choose strict inequalities for the fixed segment, so this conclusion also holds locally in the parameters.
+
+\section{Divergence and the lattice of first singularities}
+
+Call an input \emph{divergent} when
+$(P_A,P_B,P_{A+B},D)\ne(0,0,0,0)$. Every nonzero lattice cycle then has a divergent ordinary expansion. If some $P$ is nonzero, use a transverse $W$ in that class and (7)--(8). If all three vanish, use $2W$ with $D\ne0$. At the first active point the pole term cannot be canceled by the log term. Conversely, if all four vanish, (6) gives $H_W=1$ and $x_0=z_0=0$. All the cut changes in \S3 vanish exactly, including the outer ones by the displayed identity for $a_+-a_*$. Thus the pieces glue to a convergent expansion at infinity. This can be done for any primitive $V$ by using a sufficiently small positive $\varepsilon$ with its chosen complement, since no long tube is needed.
+
+For a divergent input form the group $\Gamma$ generated by the first singular points along straight rays for the pair of Borel transforms in any basis. Use a point where at least one member first becomes singular. Then
+
+\[
+\begin{array}{l|c}
+\text{Active classes, meaning }P\ne0&\Gamma\\\hline
+\text{At least two}&\Lambda\\
+\text{Only the class of }U&2\Lambda+\mathbf ZU\\
+\text{None}&2\Lambda
+\end{array}
+\]
+
+For the first line two active classes supply a basis. For the second, primitive representatives of the active class span the displayed index-two lattice, using $U,U+2V$ for a complement. For either inactive class (6) is even as a function of $u$, so its first singularity must lie at an even multiple. For the third line every first singular point on a lattice ray is at twice its primitive vector. Formula (8) covers each rational direction up to any fixed length, and the strip argument covers the irrational ones. Thus equality of formal two-component period maps implies equality of these groups.
+
+\section{The finite displacement formula}
+
+\begin{proposition}\label{displacement}
+Write $\mathcal L_b$ for the finite Laplace integral of the negative-power tail from $0$ to $b$ along the segment, adding the polynomial part literally. Fix $W_*$ equal to $W$ at the base parameters. Let $t=\Re(kW_*)\to+\infty$ in any fixed smaller sector of $\Re(kW_*)>0$. For the cutoff $a_0$ of \S3 choose
+
+\[
+                 b_\pm=(a_0\pm i\epsilon)W_*
+\]
+
+with $\epsilon>0$ sufficiently small for the tube and the error rate below. Keep the two paths fixed when varying the parameters. Put $p_T^\pm=\mathcal L_{b_\pm}p_T$. For any fixed $a_1$ with $M<a_1<a_0$ we have
+
+\begin{equation}
+ \boxed{\quad p_T^+-p_T^-=
+          -[T,W]\sum_{m=1}^M c_{m,W}\exp(-m p_W^-)
+                                  +O(e^{-a_1t}).\quad}
+\end{equation}
+
+The formula holds after any fixed finite number of parameter or spectral differentiations, and permits evaluation at spectral points $k+o(|k|)$ after differentiation. The displacement at a shifted spectral point uses that same point in every term. More generally one may take any $a_1<a_0$ by choosing $\epsilon$ and the parameter neighborhood sufficiently small. The constants need only hold for the chosen ray, cutoff and derivative orders.
+
+\end{proposition}
+\begin{proof}Deform the two outgoing segments around the points of (8), using slits along $W$ and connectors near $a_0 W$. The upper outgoing path and lower returning path are clockwise. Each pole contributes $-2\pi i$ times its residue, and the upper minus lower jump of the logarithm is $-2\pi i$. Hence the pole and slit together give the displayed coefficient times
+
+\[
+ e^{-mkW}\left(1+\int_0^{(a_0-m)W}e^{-k\eta}
+                         \mathscr E_{m,W}(\eta)\,d\eta\right).
+\]
+
+The longitudinal sum identifies this with $\exp(-m p_W^{\rm act})$ to the required accuracy. The connectors have rate strictly greater than $a_1$ after shrinking $\epsilon$ and the polydisk. Indeed $|kW_*|/t$ stays bounded, so the real exponential cost of moving either endpoint from $a_0 W_*$ is as small a fraction of $t$ as required. A shift of $k$ by $o(|k|)$ adds only $o(t)$ to this cost. The same longitudinal sum for $f_W$, which is regular across the segment, gives $p_W^-=p_W^{\rm act}+O(e^{-a_1t})$. Use a slightly larger exponent before taking derivatives. Cauchy estimates in fixed parameter disks and bounded spectral disks prove the differentiated statement. On an irrational ray the two evaluations differ only by a connector error by the last paragraph of \S3.
+\end{proof}
+
+All the jumps in (9) have a common transverse direction. In particular the linear combination defining $p_W$ is unchanged by the displayed displacements. The formula is a finite comparison, so no limit in the number of cuts is used.
+
+\section{Products and inverse periods at a finite endpoint}
+
+Use a spectral variable $Z$, $\Re(b Z)\ge c|Z|$ with $c>0$, and any finite number of Laurent series whose tail transforms are holomorphic along the whole segment to $b$. They are holomorphic on a common thin convex neighborhood of that segment by taking a sufficiently small tube. The finite integral $\mathcal L_b$ recovers their full Laurent asymptotics. On polynomial expressions, evaluation at the individual transforms differs from the transform of the expression by
+
+\begin{equation}
+                   O((1+|Z|)^N e^{-\Re(b Z)})
+\end{equation}
+
+for some finite $N$. For a product of tails this follows by convolution on the segment. The omitted triangle has sum of segment fractions at least one. Multiplication by $Z$ is a constant term and a Borel derivative, with the same bound by integration by parts. Iteration proves (10). Differentiation in $Z$ acts by $-\xi$ under the integral for a tail. A fixed translation by $c_0$ acts by $e^{-c_0\xi}$. The polynomial parts in both rules are treated literally.
+
+\begin{proposition}[Reversion at a finite endpoint]\label{reversion}
+Let $p(Z)=Z+f(Z)$ and $q(Z)=\lambda Z+g(Z)$ with $f,g=O(Z^{-1})$ and tail transforms holomorphic along the whole segment to $b$. For fixed $c_0$ define
+
+\[
+        K(Z)=p^{-1}(Z+c_0),\qquad Q(Z)=q(K(Z)).
+\]
+
+Their tail transforms continue along the segment, and
+
+\begin{equation}
+ \begin{aligned}
+ \mathcal L_b K&=K_b+O(e^{-\Re(b Z)}),\\
+ \mathcal L_b Q&=(\mathcal L_b q)(K_b)+O(e^{-\Re(b Z)}),
+        \qquad K_b=(\mathcal L_b p)^{-1}(Z+c_0) .
+ \end{aligned}
+\end{equation}
+
+The inverse here is the one near $Z+c_0$. These conclusions include fixed finite orders of differentiation for holomorphic families with common continuation neighborhoods.
+
+\end{proposition}
+\begin{proof}Take $c_0=0$ by translation. Put $h=g-\lambda f$, so $Q=\lambda Z+h(K)$. Use (6) of \cite{energy} for $K$ and the Lagrange--Bürmann identity
+
+\[
+             h(K)=h+\sum_{n\ge1}\frac{(-1)^n}{n!}
+                            \partial_Z^{\,n-1}(h'f^n).
+\]
+
+Normal convergence on the compact Borel segment follows by the same convolution estimates as there. For the finite transforms of $f,h$ the corresponding analytic inverse expansions converge as well. In fact for a multiplier $|\nu|\le 2$, the equation $u+\nu(\mathcal L_b f)(u)=Z$ has a unique simple solution in the unit disk about $Z$ for large $Z$, by Rouché and the uniform $O(1/|Z|)$ bound on the disk. Its Taylor expansion in $\nu$ may be evaluated at one.
+
+In each term the difference between the two procedures is the part of a product cube where the sum of segment fractions exceeds one. Let $M_0\ge1$ bound the two tail transforms and $s=\Re(b Z)$. For the $n$th term of the inverse the bound is
+
+\[
+ \frac{M_0^n |b|^n(n|b|)^{n-1}}{n!}\,
+                e^{-s+s_0}s_0^{-n} \qquad(s\ge s_0>0).
+\]
+
+Indeed $e^{-s\sum t_j}\le e^{-s+s_0} e^{-s_0\sum t_j}$ on the omitted part and one can integrate over the entire positive orthant. The factor $(n|b|)^{n-1}$ bounds the derivatives of the product. For the $h'f^n$ term replace $M_0^n|b|^n$ by $M_0^{n+1}|b|^{n+2}$, $n|b|$ by $(n+1)|b|$, and $s_0^{-n}$ by $s_0^{-n-1}$. These bounds sum to $O(e^{-s})$ on choosing $s_0$ sufficiently large. This proves (11). The same estimates on parameter polydisks and bounded disks in $Z$ justify all indicated derivatives by Cauchy's formula.
+\end{proof}
+
+\section{A formal coefficient field}
+\label{sec:field}
+
+For a fixed finite set $S$ of rays let $\mathcal A_S$ consist of Laurent series in $Z^{-1}$ whose tail Borel transform is holomorphic near zero and continues along every finite segment from zero outside $S$. This is a differential field. Products and spectral derivatives were handled in \S6. For reciprocals, remove the leading monomial and use the convolution expansion for the inverse of $1+u$, $u=O(Z^{-1})$. On any compact thin tube where $|\widehat u|\le M_0$, the $n$th convolution power is bounded by $M_0^n|\xi|^{n-1}/(n-1)!$. Thus the expansion converges normally there. Put $\mathcal A=\bigcup_S\mathcal A_S$.
+
+A formal polynomial relation over $\mathcal A_S$ has the bound (10) on each side of a jump after separate finite evaluation, including the inverse substitutions in (11). This follows because the zero germ continues as zero and all products have the error (10). Its coefficients have only connector errors between the two lateral segments when the central ray avoids $S$. One must reapply (10) whenever using another formal relation at a smaller exponential scale. Having a zero Laurent expansion alone does not provide the needed error at that scale.
+
+
+\section{One period with unknown energy and lattice}
+\label{sec:one}
+
+We first record composition at a fixed finite endpoint. Let
+$g,h=O(k^{-1})$ have transforms regular on the segment from zero
+to $b$ and let $\zeta(k)=k+c_0+h(k)$. Then $g\circ\zeta$ has the
+same regularity and
+\begin{equation}\label{composition}
+       \mathcal L_b(g\circ\zeta)
+             =(\mathcal L_b g)(\mathcal L_b\zeta)
+                            +O(e^{-\Re(bk)})
+\end{equation}
+on smaller sectors of $\Re(bk)>0$. Indeed translation by $c_0$
+is exact, so take $c_0=0$ after translating $g$. Expand
+$g(k+h)$ by Taylor's formula. Its Borel series is the sum of
+\[
+           \frac1{n!}\big((-\xi)^n\widehat g\big)
+                                       *\widehat h^{*n}.
+\]
+It converges normally on a sufficiently thin compact tube by
+the convolution bound in Section~\ref{sec:field}. In finite
+evaluation replace each convolution simplex by the full product
+cube. On the omitted part the exponential costs at most
+$e^{-\Re(bk)}$. The remaining factors on the cube, including the
+integration lengths, are bounded by $C^{n+1}/n!$ for a fixed $C$.
+The resulting series on the cubes gives exactly the right side
+of \eqref{composition} without the error term, by expanding the
+exponential in the integral. The leading linear term of a period
+composes exactly. This also proves closure of $\mathcal A$ under
+the indicated substitutions, since only a finite union of ray
+sets is excluded.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First scale the second problem. Replacing $\Lambda_2$ by
+$a\Lambda_2$ and $u_2(z)$ by $a^{-2}u_2(z/a)$ preserves the
+four-pole form. It replaces its period in direction $T$ at
+energy parameter $k$ by the original period in direction $T/a$
+at $ak$. Thus replace $T_2$ by $aT_2$ and $\chi$ by $\chi/a$.
+In these conventions write
+\[
+                     \chi(k)=k+c_0+O(k^{-1}).
+\]
+The character parameters and divergence for the second input
+are unchanged. It too must be divergent. Otherwise the composed
+period would belong to $\mathcal A$ by convergence and
+\eqref{composition}, while the first period has singularities
+on infinitely many rays by Section 4.
+
+Exclude the finitely many exceptional directions of $\chi,r$
+and the additive difference, and their opposites. Choose a
+remaining primitive ray of the first lattice transverse to
+$T_1$ with a first active term at $\omega=mW$. Here $W$ is
+primitive and $m$ is the least positive index with $c_{m,W}\ne0$.
+There are infinitely many such rays by Section 4, and the same
+index works on the opposite ray. We claim the second input also
+has a first active term at the very same point, for its period
+$T_2$ in our rescaled coordinates.
+
+To prove this claim, take $kW\to+\infty$ real. Use two lateral
+endpoints just beyond the nearer of the two first active points,
+or beyond the sole one if the second period has none. Their
+distance along the ray is chosen short enough not to include a
+second point from either input. More precisely choose a cutoff
+strictly between consecutive candidate distances, avoiding the
+discrete sets of all positive multiples of the primitive periods
+on this ray, and then choose the lateral separation small.
+If the direction is irrational for the second input, its Borel
+transform is regular along the segment by Section 3. If the
+direction is parallel to $T_2$, its intersection factor is zero.
+In either case there is no second contribution.
+
+Apply (9) on both sides of the comparison using (10) and
+\eqref{composition}. The two evaluations of each of the three
+coefficients $\chi,r$ and the difference itself differ by only a
+connector error. In evaluating the second jump we can thus use
+$k'=\mathcal L_{b_-}\chi$ on both sides. Indeed the derivative
+of the displaced period is bounded near $k'=k+c_0+O(1/k)$ by
+the finite Laplace integral, and $k'-k$ is bounded.
+All errors can be taken exponentially smaller than the first
+contribution, including after multiplication by any fixed power
+of $k$. A lone first jump has a nonzero constant times the
+leading exponential, possibly multiplied by $r$ with nonzero
+Laurent leading term. Thus it cannot be alone, proving the claim.
+
+Write $\omega=mW=m'W'$ for the matched first points, and
+$C_1=[T_1,W]_1 c_{m,W,1}$, $C_2=[T_2,W']_2 c_{m',W',2}$,
+using the respective lattice intersections. They are nonzero.
+Divide the comparison by $-e^{-k\omega}$ and take the complete
+formal expansion. This gives
+\begin{equation}\label{match}
+ C_1\exp\big(-p_{1,\omega}(k)+k\omega\big)
+  =r(k) C_2\exp\big(-p_{2,\omega}(\chi(k))+k\omega\big).
+\end{equation}
+The exponentials of Laurent series with constant terms in this
+formula are ordinary formal units. In particular $r=r_0+O(1/k)$
+with $r_0\ne0$. At the opposite point both $C_j$ change sign
+and both exponential arguments change sign. Multiplying the two
+identities forces $r^2=r_0^2$, hence $r=r_0$. Removing constant
+terms in \eqref{match} and taking the formal logarithm then gives
+\begin{equation}\label{matched}
+                p_{1,\omega}(k)
+                    =p_{2,\omega}(\chi(k))-c_0\omega .
+\end{equation}
+
+Two independent matched points prove commensurability and imply
+\eqref{matched} for every complex $\omega$ by real linearity.
+It remains to show that $c_0=0$. Choose a basis $U,V$ of the
+second lattice and put
+\[
+           F=p_{2,V}-(V/U)p_{2,U}.
+\]
+This is a nonzero odd series of negative degree. Indeed $p_{2,U}$
+has regular tail transform along the $U$-ray while $p_{2,V}$
+has a singularity there. For the latter, $H_U$ in (6) cannot
+be identically one. Equating coefficients after multiplying
+$H_U-1$ by $(y^2-4)^2$ gives first $P_U=D=0$, then zero product
+and zero sum of squares for the two other $P$'s, contrary to
+divergence. Now (8) gives the singularity at the first nonzero
+log coefficient. By \eqref{matched}, $F(\chi(k))$ is odd.
+Consequently
+\[
+                    F(\chi(k))=F(-\chi(-k)).
+\]
+Two substitutions with leading term $k$ giving the same value
+of $F$ agree. Indeed in their difference the first nonzero
+difference of the inputs would be multiplied, to leading order,
+by the nonzero leading term of $F'$. Hence $\chi$ is odd and
+$c_0=0$.
+
+Apply \cite[Theorem~1]{energy} to the resulting equality of the
+two full period maps. We obtain $\chi^2=k^2+d_0$ and exact
+equality of the traces on every common period with that energy
+translation. The initial hypothesis reduces to
+$p_{1,T_1}-r_0p_{1,T_2}\in\mathcal A$. On every active ray
+outside a finite set its singularity coefficient therefore
+vanishes, so
+\[
+                    [T_1,W]_1=r_0[T_2,W]_1
+\]
+for two independent $W$ by (8). This gives $r_0\in\R$ and
+$T_1=r_0 T_2$ by nondegeneracy. Commensurability makes $r_0$
+rational. Undoing the initial rescaling gives the theorem.
+\end{proof}
+
+\section{Coefficient extraction to a fixed radius}
+
+Write $b_{n,T}=[k^{-n}]f_T$ for $n>0$. For a nonzero lattice
+point $\omega=mW$ with $W$ primitive and $m>0$ put
+\[
+  C_\omega=\frac{[T,W]c_{m,W}}{2\pi i},\qquad
+  A_{\omega,j}=[k^{-j}]\exp(-m f_W),\quad A_{\omega,0}=1 .
+\]
+Choose $R_*$ not the length of a lattice vector. Then for fixed
+$R_*>0$ one has
+\begin{equation}\label{coefficient}
+\frac{b_{n+1,T}}{n!}
+ =-\!\!\sum_{0<|\omega|<R_*}
+     C_\omega\left(\frac1{\omega^{n+1}}+
+        \int_0^{(R_*/|\omega|-1)\omega}
+         \frac{\mathscr E_{m,W}(\eta)}{(\omega+\eta)^{n+1}}\,d\eta
+          \right)+O(R_*^{-n}).
+\end{equation}
+In fact the radial germs in Section 3 define a single branch on
+the disk slit radially outwards from all active points. This follows
+by continuation along the straight segments, with their holomorphic
+neighborhoods ensuring agreement nearby. Formula (8) gives boundary
+values on both sides of each slit, including where several terms
+contribute along one direction. Enlarge the coefficient contour
+to the circle, with detours along the two sides. The poles give
+negative residues, and the upper minus lower jump of the logarithm
+is $-2\pi i$ in ray coordinates. This proves \eqref{coefficient}.
+The outer arcs are bounded by compactness, including the two lateral
+limits at each slit. The small circles about the poles have no
+limiting contribution from the logarithmic terms.
+
+In the divergent case take $R$ the first active radius and
+$R_*>R$ just before any further active radius. For fixed $J\ge0$,
+\begin{equation}\label{darboux}
+  \frac{b_{n+1,T}}{n!}=
+     -\sum_{|\omega|=R}\frac{C_\omega}{\omega^{n+1}}
+       \sum_{j=0}^J\frac{A_{\omega,j}\omega^j}
+               {n(n-1)\cdots(n-j+1)}
+             +O(R^{-n}n^{-J-1}),
+\end{equation}
+using denominator one for $j=0$. Insert the Taylor expansion of
+$\mathscr E_{m,W}$ at zero, with remainder $O(|\eta|^J)$.
+The beta integral of $t^{j-1}(1+t)^{-n-1}$ for $t=\eta/\omega$
+gives the indicated factors. Contributions bounded away from zero
+are exponentially smaller, so the estimate also applies when
+leading terms from different directions cancel.
+
+\paragraph{Example.}
+Take invariants $g_2=4,\ g_3=0$, periods $L,iL$ with
+$L=\sqrt2\,K(1/2)$ in elliptic parameter convention, and
+$u=(4\wp+1)/9$. With $T=-iL$, the nearest active points are
+$\omega=\pm2L$, since $P=0$, $D=3$. For even $n$ normalize by
+dividing $b_{n+1,T}/n!$ by $-2C_{2L}(2L)^{-n-1}$.
+The table shows absolute errors of \eqref{darboux} on this scale.
+\begin{center}
+\begin{tabular}{c r r r r}
+\hline
+$n$ & normalized value & $J=0$ & $J=3$ & $J=6$\\
+\hline
+32 & 1.04046238 & $0.04046$ & $1.77\cdot10^{-5}$ & $1.65\cdot10^{-5}$\\
+64 & 1.01997344 & $0.01997$ & $1.78\cdot10^{-7}$ & $1.29\cdot10^{-9}$\\
+112 & 1.01135892 & $0.01136$ & $2.22\cdot10^{-8}$ & $1.79\cdot10^{-11}$\\
+\hline
+\end{tabular}
+\end{center}
+The accompanying calculation uses integer Riccati polynomials and
+exact rational reductions of the moments of $\wp$, then 90 decimal
+digits for the complete integrals. These are point estimates,
+with no interval enclosure.
+
+\newpage
+\paragraph{Context and scope.}
+The symplectic interpretation of (5) has a substantial history.
+For fixed double-pole biresidues compare
+\cite[Theorem~3.1 and Corollary~3.1]{bk}. The proof here fixes
+the signs in these trace coordinates and extends the polynomial
+identity by continuity. The length-twist factor in (6) and its
+two resolutions are explicit in \cite[\S7.2]{hk}. Their \S11.3
+discusses Borel-summed Voros periods and inversion of the
+accessory. For rational slopes and the two pairs of branch points
+on the massless four-flavor torus see \cite[\S10.7]{gmn}.
+For logarithmic jumps and complementary periods in polynomial WKB
+see \cite[\S\S3.0--3.1]{ddp}. The analytic input established here
+is (8)--(11) for this fixed-coupling high-energy problem, with
+enough uniformity for differentiated inverse periods.
+Theorem~\ref{main} concerns equality of period maps. It does not
+claim uniqueness of the potential with a given period map.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bk} M.~Bertola and D.~Korotkin,
+\emph{WKB expansion of Yang-Yang generating function and Bergman
+tau-function}, \arx{1910.07140v3}.
+\bibitem{ddp} E.~Delabaere, H.~Dillinger and F.~Pham,
+\href{https://www.numdam.org/item/AIF_1993__43_1_163_0.pdf}
+{\emph{R\'esurgence de Voros et p\'eriodes des courbes
+hyperelliptiques}}, Ann. Inst. Fourier \textbf{43} (1993), 163--199.
+\bibitem{gmn} D.~Gaiotto, G.~W.~Moore and A.~Neitzke,
+\emph{Wall-crossing, Hitchin systems, and the WKB approximation},
+\arx{0907.3987v2}.
+\bibitem{gv} M.-P.~Grosset and A.~P.~Veselov,
+\emph{Elliptic Faulhaber polynomials and Lam\'e densities of states},
+\arx{math-ph/0508066v1}.
+\bibitem{hk} L.~Hollands and O.~Kidwai,
+\emph{Higher length-twist coordinates, generalized Heun's opers,
+and twisted superpotentials}, \arx{1710.04438v1}.
+\bibitem{mpt} S.~Maloni, F.~Palesi and S.~P.~Tan,
+\emph{On the character variety of the four-holed sphere},
+\arx{1304.5770v1}.
+\bibitem{energy} W.~Nilsson, \emph{Energy rigidity for two
+elliptic periods}, companion research draft, January 2027,
+\S\S1--4.
+\end{thebibliography}
+\end{document}
