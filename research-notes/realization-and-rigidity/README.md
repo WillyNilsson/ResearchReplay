@@ -4,6 +4,18 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Cyclic covers, cobordism coefficients and middle pairings](cyclic/)
+
+A tame cyclic argument gives a comparison with the Lazard ring in every degree over fields after inverting the characteristic exponent. An independent double-point argument works at two in all characteristics. Combined with specialization, it gives Witt classes away from the characteristic and fixed determinant formulas for middle cohomology in every even dimension.
+
+[PDF](cyclic/cyclic.pdf) · [Sources and checks](cyclic/README.md)
+
+### [Corank-two fibers of generic projections](corank/)
+
+The singularity after a length-three modification is transversely the cone over the Grassmannian of two-planes in five-space. Two explicit sequences of smooth blow-ups give a common model, extending the integral marked cycle range through dimension nine.
+
+[PDF](corank/corank.pdf) · [Sources and checks](corank/README.md)
+
 ### [Curvilinear projections and coefficients of algebraic cobordism](cobordism/)
 
 A presentation by smooth marked cycles gives integral Chern evaluations. Simultaneous smooth blow-ups of a projection and its target yield factorial bounds, Lazard coefficient comparisons through degree seven and prime-local improvements. The preceding middle pairing argument then extends to sixfolds.
