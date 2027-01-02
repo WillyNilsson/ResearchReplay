@@ -174,6 +174,32 @@ def degrees():
     return hits
 
 
+def first_quadratic():
+    # Keep the old comparison separate from the bound for exact kernels.
+    # An empty batch contributes zero. The first step for each generator
+    # is over k, even when the previous normal field has grown.
+    cases = 0
+    for length in range(5):
+        for orders in product(range(1, 7), repeat=length):
+            normal = 0
+            raw = 0
+            for a in orders:
+                leaf = 1
+                cost = 0
+                for level in range(a):
+                    cost += (3 if level else 1)*leaf
+                    leaf *= (4 if level else 2)
+                check((cost, leaf) == (2*4**(a-1)-1, 2*4**(a-1)))
+                check(2**a-1 <= cost < 4**a-1)
+                if a == 2:
+                    check(2**cost == 128 and 2**(4**a-1) == 32768)
+                normal += cost
+                raw += 2**a-1
+            check(raw <= normal == sum(2*4**(a-1)-1 for a in orders))
+            cases += 1
+    return cases
+
+
 def main():
     cases, weak, strong = stabilizers()
     print("D8 action and coefficient tests:", cases)
@@ -183,6 +209,7 @@ def main():
     print("Pairs of old subgroup prescriptions tested:", pairs)
     print("Attainable pairs before and after the extra endomorphism:", *counts)
     print("Degree recurrences:", degrees())
+    print("Batches with quadratic first steps:", first_quadratic())
     print("All finite tests passed.")
 
 

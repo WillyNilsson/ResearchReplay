@@ -4,6 +4,8 @@ Willy Nilsson · Research drafts with substantial AI assistance · 2 January 202
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
 
+**Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
+
 ## Every old field of a given multiquadratic extension
 
 [Prescribed Tate–Shafarevich kernels over multiquadratic fields](inflation.pdf) · [TeX](inflation.tex) · [checks](check_inflation.py)
@@ -34,7 +36,7 @@ With the initial extension free to be chosen, Theorems 6 and 8 work for **every*
 
 **Start here for the fixed-field result.** For every elliptic curve over a number field, the proposed classification in Theorem 1 says that precisely the finite two-primary subgroups stable under ground-field endomorphisms occur as the full restriction kernel in a Galois two-extension. Over the rationals the endomorphism condition is automatic. No assumption on rank, torsion image or finiteness of the Tate–Shafarevich group is used. The upper Galois group may vary. [Fixing that group as well](biquadratic.pdf) can obstruct a prescribed diagram.
 
-Theorem 2 allows a given initial Galois two-extension and a whole chain of kernels upstairs. Theorem 6 tests simultaneous prescriptions over several old fields by taking one stable span and pulling it back. Theorem 9 gives infinite towers with finite local degrees and the Northcott property. Old classes outside the chosen subgroup survive, even though the entire two-primary group in the limit is divisible. The last statement distinguishes two ways of taking quotients by divisible elements.
+Theorem 2 allows a given initial Galois two-extension and a whole chain of kernels upstairs. The updated Theorem 5 improves the upper bound for a single generator of order four from 32,768 to 128 in the full symmetric and geometric cyclic cubic cases over the initial field, using [the independent quadratic step](quadratics.pdf). Theorem 6 tests simultaneous prescriptions over several old fields by taking one stable span and pulling it back. Theorem 9 gives infinite towers with finite local degrees and the Northcott property. Old classes outside the chosen subgroup survive, even though the entire two-primary group in the limit is divisible. The last statement distinguishes two ways of taking quotients by divisible elements.
 
 This is a research draft, with proof dependencies. For the quadratic detection and its extension see [ramified](ramified.pdf) and Sections 2–4 of the present draft. The other cases use [dihedral](dihedral.pdf), [cyclic cubic](cubic.pdf) and the [quartic incidence estimates](incidence.pdf). The infinite construction additionally uses [the lifting draft](lift.pdf). The accompanying program checks stabilizer conditions, simultaneous prescriptions and degree recurrences. The proofs have not been independently refereed or formally verified.
 
@@ -341,6 +343,8 @@ For example, in cyclic quartic extensions the three tests of full two-rank, fixe
 Read the [literature and scope note](LITERATURE.md) before citing these drafts. No general finiteness conjecture on Tate–Shafarevich groups is assumed. The proofs are written arguments under review. These are not peer-reviewed papers, priority determinations or complete formal proofs.
 
 ## Reproduction
+
+On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP calculations sequentially and compares the output with the recorded files. Use `python3 -I replay.py --only check_fixedtop.py` for one program. The optional command `python3 -I replay.py --build` also rebuilds the listed manuscripts in temporary directories, using Tectonic's local cache, and compares their extracted layout text with the supplied PDFs. Populate that cache first if needed. The text comparison can depend on the font bundle and tool versions. The January 2 replay used Python 3.13.5, PARI/GP 2.19.1, Tectonic 0.17.0 and Poppler pdftotext 25.07.0. These tests cover finite calculations and typesetting. They do not verify the written proofs.
 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 

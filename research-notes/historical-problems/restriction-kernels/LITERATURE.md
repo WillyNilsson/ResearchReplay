@@ -18,6 +18,8 @@ Selective comparison, 2 January 2027 UTC. References identify prior inputs and r
 
 ## Exact kernels at a fixed base
 
+[Bruin, Theorem 1.2 and the proof of Corollary 1.3](https://arxiv.org/pdf/math/0209162#page=2) gives quadratic towers splitting specified classes. Taking normal closures already splits a class of order \(2^a\) in a Galois two-extension of degree at most \(2^{2^a-1}\), by the binary tree action. Composita split finite lists. Thus the existence of a two-extension killing a list is old. [Section 7](https://arxiv.org/pdf/math/0209162#page=15) also provides examples of different effects on classes. For the related visibility questions see the comparison above.
+
 [The fixed-field draft](fixedtop.pdf) prescribes the actual subgroup that becomes trivial and its simultaneous image modulo divisibility, allowing the group of the Galois two-extension to vary. [González-Avilés](https://arxiv.org/abs/1803.03574) treats kernels and norms. [Shiga](https://arxiv.org/abs/2411.12316) studies the cokernel and growth, [Creutz](https://arxiv.org/abs/1010.3349) potential locally trivial classes, [Kim and Yu](https://arxiv.org/abs/2612.30264) large direct factors, and [Graham](https://hexagonmath.org/pdf/2612.00109v2) invariant parts over cyclic extensions under additional hypotheses. These answer different questions. [Mazur and Rubin](https://arxiv.org/abs/1503.04642) address Diophantine stability of points. The infinite result also involves the field properties studied by [Checcoli and Fehm](https://arxiv.org/abs/2005.10609). The comparisons are a literature screen and do not establish priority.
 
 ## Cyclic cubic action and division of labels
