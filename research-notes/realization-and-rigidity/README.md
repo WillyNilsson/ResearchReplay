@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Jet spaces and integral coefficients of smooth cobordism](jets/)
+
+The characteristic-prime calculation uses an action on jets of length $p$, its degeneration to additive translation and an intersection supported on the zero section. It yields an integral comparison for the smooth cycle presentation over fields. The passage to derived generators requires a separate argument.
+
+[PDF](jets/jets.pdf) · [Sources and checks](jets/README.md)
+
 ### [Local coefficients of derived algebraic cobordism](local/)
 
 A degree-by-degree reduction from equicharacteristic regular local rings to finitely generated fields after inverting the characteristic exponent. The cyclic-cover draft supplies the field calculation. A separate integral argument assumes three explicit forms of projective resolution and factorization over the prime field.
