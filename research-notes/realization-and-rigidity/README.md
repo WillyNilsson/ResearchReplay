@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Confluent Heun equations and two-harmonic Hill operators](hill/)
+
+The second exponential scale of critical trace values determines what happens when the usual leading term vanishes. The two applications concern continuation of confluent accessory parameters and growth of individual spectral projections, including a sharp threshold for their angle averages.
+
+[Confluent PDF](hill/confluent.pdf) · [Hill PDF](hill/hill.pdf) · [Sources and checks](hill/README.md)
+
 ### [Which permutation groups occur in the inverse Floquet problem?](signs/)
 
 A classification for complex and real periodic Schrödinger potentials. In the complex case any joint sign rule invariant under cyclic shifts and reversal occurs. In the real case just three types remain. The paper also gives the least spectral genus needed to realize each group and the extremizers for a fixed number of orbits.

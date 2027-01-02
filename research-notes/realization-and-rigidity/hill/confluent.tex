@@ -1,0 +1,856 @@
+% Companion research draft. Build with pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=22pt,headsep=13pt]{geometry}
+\usepackage{xcolor,hyperref,bookmark,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{1E3447}
+\definecolor{link}{HTML}{125D76}
+\definecolor{rulecolor}{HTML}{A4B8C0}
+\hypersetup{
+  pdftitle={Inverse monodromy for confluent Heun equations},
+  pdfauthor={Willy Nilsson, with substantial AI assistance},
+  pdfsubject={Canonical solutions, critical values and accessory parameters},
+  colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Inverse monodromy for confluent Heun equations}}
+\fancyhead[R]{\small\color{ink}Willy Nilsson}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sfm}{\mathfrak S_{\rm fin}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\renewcommand{\Re}{\Real}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{link}\textsc{Research draft}\enspace$\cdot$\enspace January 2027}\par
+  \vspace{8pt}
+  {\fontsize{21}{26}\selectfont\bfseries\color{ink}Inverse monodromy for confluent Heun\\equations and their degenerations}\par
+  \vspace{10pt}
+  {\large Willy Nilsson}\par
+  \vspace{2pt}
+  {\small With substantial AI assistance. No claim of priority or independent verification.}
+\end{center}
+
+\begin{abstract}
+Fix the parameters of a confluent Heun equation apart from its accessory
+parameter. Continuing the logarithm of the separating multiplier gives
+every finite permutation of the inverse sheets, or independent finite
+permutations in two parity classes. The distinction has a finite
+polynomial test. The proof computes the exponentially small high
+critical values by matching solutions at irregular ends of a cylinder
+and using an exact quadratic identity. It covers the regular pair with
+one irregular singularity and several equations with two irregular
+singularities. A vanishing trigonometric factor can replace the usual
+scale by its square before exact gap closure occurs.
+\end{abstract}
+
+\section{Equations and result}
+
+The question in \cite[p.~10, after (2.9)]{bb} concerns whether the
+different accessory parameters giving the same monodromy eigenvalues
+are connected by analytic continuation in the exponent. The regular
+Heun problem is studied in \cite{sheets}. Here we treat their confluent
+equation at any fixed $t\ne0$, along with the remaining mass decouplings
+in \cite[\S2.3]{jp}. We use the elementary continuation argument in
+\cite[\S4]{sheets}. The finite test in Section~\ref{sec:square} also
+uses its fixed-resonance theorem. The high critical value calculation
+itself is independent of that paper.
+
+All parameters are complex and $t\ne0$. Let $k$ count the parameters
+$r_j$ in one of the following families.
+
+\paragraph{I. Two regular points.}
+Set $\mu_t=r_1+r_2$, $\mu_0=r_1-r_2$, $c_j=(\mu_j^2-1)/4$. Use
+\begin{equation}
+ Y''=\left(\frac{c_0}{z^2}+\frac{c_t}{(z-t)^2}
+       -\frac{\mathcal E}{z(z-t)}+R(z)\right)Y,\qquad
+ R(z)=\begin{cases}
+           1/4+r_3/z,&k=3,\\
+           1/z,&k=2.
+       \end{cases}                                                \label{eq:I}
+\end{equation}
+For $k=3$ this is precisely \cite[(1.1c)]{bb} with
+$(\theta_0,\theta_t,\theta_*)=(\mu_0/2,\mu_t/2,r_3)$.
+Put
+\[
+ p^2=-\mathcal E+c_0+c_t+\tfrac14+
+       \begin{cases}
+            -t^2/32-r_3 t/2,& k=3,\\
+            -t/2,& k=2 .
+       \end{cases}
+ \qquad E=-4\pi^2 p^2 .
+\]
+Let $X(E)$ be the negative of the trace around $0,t$.
+
+\paragraph{II. Two irregular ends.}
+Choose independently for each end either $V(w)=w$ or
+$V(w)=w^2/4+r w$, counting one parameter for each choice of the
+second kind. Thus $0\le k\le2$. Put $E=-4\pi^2 p^2$ and let $X(E)$
+be the trace for displacement $2\pi\ii$ of
+\begin{equation}
+       f''(\xi)=\big(p^2+V_+(e^\xi)+V_-(t e^{-\xi})\big)f(\xi).
+                                                                    \label{eq:II}
+\end{equation}
+The case $k=0$ includes the Mathieu equation up to a change of variable.
+
+In either case study the inverse sheets
+\begin{equation}
+                              X(E)=2\cosh S .                       \label{eq:inverse}
+\end{equation}
+For the sign convention of \cite{bb}, take
+$S=2\pi\ii(\sigma-\tfrac12)$ in~\eqref{eq:I}. Use closed loops in
+the $S$-plane avoiding the preimages of $\pm2$ and the critical values
+of $X$. Choose a large positive real base $R_0$. Label the sheets
+by $n\in\Z$ using
+\[
+       E_n=K_n^2,\qquad K_n=R_0+2\pi\ii n+O(1/|R_0+2\pi\ii n|).
+\]
+
+\begin{theorem}\label{thm:group}
+The permutation group of these inverse sheets is the full finitary
+symmetric group $\sfm(\Z)$ unless $X+2$ is the square of an entire
+function. In the square case it is
+$\sfm(2\Z)\times\sfm(2\Z+1)$. Fewer than two integral $r_j$
+guarantee the full group. Section~\ref{sec:square} gives a finite
+test in the other cases.
+\end{theorem}
+
+Here and below $\sfm(I)$ consists of permutations moving only finitely
+many elements of $I$. To state the critical value formula, for $N\ge1$
+write
+\[
+  \eps=(-1)^N,\qquad
+  \gamma_j=\cos\big(\pi(r_j-N/2)\big),\qquad
+  s=\#\{j:\gamma_j=0\},\qquad
+  \rho=\frac{e^{4-k}t}{2^k N^{4-k}} .
+\]
+Thus $s$ counts the integral parameters when $N$ is odd and the
+parameters in $\tfrac12+\Z$ when $N$ is even.
+
+\begin{theorem}\label{thm:critical}
+The high critical energies are simple, with one $E_N^*=-4\pi^2 p_N^2$
+for each sufficiently large positive integer $N$, where
+$p_N=N/2+O(N^{-2})$. Their values are $X(E_N^*)=2\eps+\eps D_N$
+with
+\begin{equation}
+ \boxed{\displaystyle
+ D_N=
+ \begin{cases}
+  2^k\big(\prod_j\gamma_j\big)\rho^N(1+O(1/N)),&s=0,\\[2pt]
+  \big(2^{k-2}\prod_{\gamma_j\ne0}\gamma_j\big)^2
+                   \rho^{2N}(1+O(1/N)),&s=1,\\[2pt]
+  0,&s\ge2.
+ \end{cases}}                                                     \label{eq:main}
+\end{equation}
+For $s\le1$ the two nearby roots in $p$ of
+$X(-4\pi^2p^2)=2\eps$ are simple and differ by
+$\pm\sqrt{D_N}/\pi\,(1+O(1/N))$. For $s\ge2$ they coincide.
+\end{theorem}
+
+For example, the second line of \eqref{eq:main} treats one vanishing
+factor at high odd or even resonance. A leading approximation proportional
+to the product of all the $\gamma_j$ would miss the splitting there.
+The parameters in the theorem are fixed as $N$ tends to infinity.
+
+\section{Cylinder coordinates and the free comparison}
+
+In family I put
+\[
+ z=\tfrac{t}{2}(1+\cosh\xi),\qquad
+ f(\xi)=Y(z)/\sqrt{z'},\qquad a=t/4 .
+\]
+Then $(z')^2=z(z-t)$, and
+\begin{equation}
+ \begin{split}
+ f''&=\big(p^2+V(a e^\xi)+V(a e^{-\xi})+W(\xi)\big) f,\\
+ W(\xi)&=\frac{\mu_t^2-1/4}{4\sinh^2(\xi/2)}
+                  -\frac{\mu_0^2-1/4}{4\cosh^2(\xi/2)} .
+ \end{split}                                                       \label{eq:cyl}
+\end{equation}
+Here $V(w)=w^2/4+r_3 w$ for $k=3$ and $V(w)=w$ for $k=2$.
+Indeed the Schwarzian contribution is
+$1/4+3/(4\sinh^2\xi)$. A vertical segment of length $2\pi\ii$
+in the right half-plane projects to a loop around $0,t$ with a sign
+change of $\sqrt{z'}$, giving the specified $X$.
+
+For either family let $C$ act on solutions on the right half-plane by
+$(Cf)(\xi)=f(\xi+2\pi\ii)$. Thus $\det C=1$ and $\tr C=X(E)$.
+The trace is entire in $E$. With $K=2\pi\ii p$ one has
+\begin{equation}
+               X(K^2)=2\cosh K+O(e^{|\Re K|}/|K|^2)                 \label{eq:free}
+\end{equation}
+uniformly in angle. To check this, write the coefficient as $p^2+U$
+on a fixed vertical segment. The free propagator over fraction
+$0\le h\le1$ of the segment, in coordinates $(f,f'/p)$, has norm
+$O(e^{h|\Re K|})$. Each perturbation in variation of constants costs
+$O(1/|K|)$. The term linear in $U$ in the trace vanishes by cyclicity
+and $\int U\dd\xi=0$ on the segment. Indeed the exponentials have
+nonzero frequencies and the two terms in $W$ are derivatives of
+periodic functions. Summing the higher iterates proves \eqref{eq:free}.
+
+Fixed derivatives of the error obey the same bound by Cauchy's
+estimate. Rouch\'e's theorem on small circles around $K=\pi\ii N$
+therefore gives the critical point count and locations of
+Theorem~\ref{thm:critical}, and counts two nearby roots of the
+equation with trace $2\eps$. Off the disks and at large $|K|$ the
+derivative has no other zeros. Opposite disks correspond to the same
+energies. What remains is to measure an effect smaller than any
+inverse power of $N$.
+
+\section{Solutions normalized at an irregular end}\label{sec:end}
+
+Write $[u,v]=uv'-u'v$, using the derivative in the coordinate
+increasing toward the end. Consider
+\begin{equation}
+        f''=\big(p^2+V(a e^\xi)+R_*(e^{-\xi})\big)f,\qquad
+          R_*(0)=0,\quad a\ne0,                                    \label{eq:end}
+\end{equation}
+where $R_*$ is holomorphic near zero. Choose a logarithm of $a$ and set $w=a e^\xi$,
+with $\log w=\xi+\log a$.
+
+\begin{lemma}\label{lem:end}
+There is a pair $u,v$ holomorphic in $p$ with $[u,v]=1$ and
+$[C^{-1}u,v]=d$, where $C$ denotes translation by $2\pi\ii$ in
+the end coordinate. The following table gives $d$ and a function
+$Y(p)$.
+\[
+ \begin{array}{c|c|c}
+  V(w)&d&Y(p)\\ \hline
+  w^2/4+r w&-e^{2\pi\ii r}&
+       e^{\pi\ii(r-1/2+p)}(4p/(ea))^{2p}\\[2pt]
+  w&0& e^{\pi\ii(-1/2+2p)}(4p^2/(e^2 a))^{2p}
+ \end{array}
+\]
+Uniformly for $p=N/2+O(1)$ as $N\to+\infty$ there are constants
+$L_u,L_v$ depending on $p$ with $2p L_u L_v=Y(p)$ such that
+\begin{equation}
+    f(\xi)=L_f e^{-p\xi}(1+O(1/N)),\qquad
+    f'(\xi)=-p L_f e^{-p\xi}(1+O(1/N)),\qquad f=u,v .              \label{eq:WKB}
+\end{equation}
+These estimates apply on fixed bounded vertical segments sufficiently
+far out at the end. They persist along a fixed finite horizontal
+segment to the left on which the remaining coefficient is regular.
+The powers in the table use the chosen logarithm of $a$ and the
+logarithm of $p$ near the positive ray.
+\end{lemma}
+
+\begin{proof}
+First suppose $V(w)=w^2/4+r w$. Take $u$ with
+\[
+            u\sim e^{-w/2} w^{-r-1/2},
+                       \qquad -\pi/2\le\arg w\le\pi/2,
+\]
+as $|w|\to\infty$ with $p$ fixed. We include the boundary rays.
+To construct it put $w^{1/2}u=e^{-w/2}w^{-r}(1+h)$.
+Differentiating now in $w$ gives
+\[
+          h''-(1+2r/w)h'=D(w)(1+h),\qquad D(w)=O_p(w^{-2}).
+\]
+On the closed right half-plane outside a large disk solve
+\[
+ h'(w)=-\int_0^\infty e^{-s}(1+s/w)^{-2r}D(w+s)(1+h(w+s))\dd s,
+ \qquad h(w)=-\int_0^\infty h'(w+s)\dd s .
+\]
+These two formulas composed give a contraction on bounded functions
+holomorphic in the interior and continuous on the boundary. Indeed
+$|w+s|\ge (|w|+s)/\sqrt2$ and the power grows at most polynomially
+in $s$. Thus $h'=O_p(w^{-2})$ and $h=O_p(w^{-1})$. The construction
+is locally uniform and holomorphic in $p$. Uniqueness and ordinary
+continuation give the same solution on overlapping parameter domains.
+
+Use the same construction at $-w$ with $r$ replaced by $-r$ and the
+tail changed accordingly. Multiply by $e^{\pi\ii(r-1/2)}$ to get
+\[
+        v\sim e^{w/2}w^{r-1/2},\qquad
+                           \pi/2\le\arg w\le3\pi/2 .
+\]
+The two asymptotics and their derivatives on $\arg w=\pi/2$ give
+$[u,v]=1$ exactly, since the Wronskian in $\xi$ is constant.
+On $\arg w=3\pi/2$ the solution $C^{-1}u$ has the first asymptotic
+with the logarithm lowered by $2\pi\ii$, giving
+$[C^{-1}u,v]=e^{2\pi\ii(r+1/2)}$.
+
+We next compute the large $p$ amplitude. Work on the ray $w=x>0$,
+$x\ge x_0$ with $x_0$ fixed sufficiently large. Use differentiation
+in $\log x$ and put
+\[
+ q(x)=\sqrt{p^2+x^2/4+r x+R_*(a/x)},\qquad q_0=\sqrt{p^2+x^2/4},
+\]
+taking the roots with positive real parts. For $p=N/2+O(1)$,
+$\Re q\ge c(N+x)$ for some $c>0$. Choose a primitive $\phi$ of
+$q$ in $\log x$ with $\phi-x/2-r\log x\to0$ at infinity. Then
+\[
+                 g=(2q)^{-1/2}e^{-\phi}
+\]
+has the desired normalization and satisfies
+$g''=(q^2+J)g$ with $J=-q''/(2q)+3(q')^2/(4q^2)$.
+The following bounds hold uniformly.
+\[
+          |J|\le C\frac{x^2+x+1}{(N+x)^2},\qquad
+          \int_{x_0}^\infty \left|\frac{J}{q}\right|
+                                      \frac{\dd x}{x}=O(1/N).
+\]
+Indeed the first two logarithmic derivatives of $q^2$ are
+$O(x^2+x+1)$. Variation of constants using $g$ and
+$(2q)^{-1/2}e^\phi$ gives $u/g=1+O(1/N)$. Explicitly the ratio
+satisfies a Volterra equation from infinity with correction
+\[
+  -\int_x^\infty
+     \left(1-e^{-2(\phi(y)-\phi(x))}\right)
+                 \frac{J(y)}{2q(y)}\,\frac{u(y)}{g(y)}
+                       \frac{\dd y}{y}.
+\]
+The kernel has norm $O(1/N)$, and after differentiation and division
+by $q(x)$ the same bound holds. This solution agrees with the
+previously chosen $u$ by the normalization and vanishing Wronskian
+of two recessive solutions.
+
+To evaluate $\phi$ at fixed $x$, use
+\[
+  \phi=q_0+p\log\frac{x}{2(p+q_0)}
+          +r\left(\log p+\operatorname{arsinh}\frac{x}{2p}\right)
+          +O(1/N).
+\]
+The displayed terms have the prescribed normalization at infinity
+and logarithmic derivative $q_0+r x/(2q_0)$. The integral of the
+remainder in the derivative is $O(1/N)$ by
+\[
+ \left|q-q_0-\frac{r x}{2q_0}\right|
+       \le C\left(\frac{x^2}{(N+x)^3}+\frac1{x(N+x)}\right).
+\]
+Thus at fixed $x$ we have
+$\phi=p+p\log(x/(4p))+r\log p+O(1/N)$. This gives
+\[
+ L_u=(2p)^{-1/2}(4p/(ea))^p p^{-r},\qquad
+ L_v=(2p)^{-1/2}(4p/(ea))^p p^{r}e^{\pi\ii(r-1/2+p)}
+\]
+by the same calculation at $-w>0$. The derivative estimate follows
+as well. The bounds propagate on fixed vertical segments by variation
+of constants with the free propagator, since $\Im p$ stays bounded.
+Along a fixed segment to the left the same argument works after
+dividing by the growing envelope $|L_f e^{-p\xi}|$. More precisely
+the perturbation in coordinates $(f,f'/p)$ is $O(1/N)$ there and
+the free propagator in the direction of decreasing real part has
+norm at most the ratio of the two envelopes. This proves
+\eqref{eq:WKB}.
+
+For $V(w)=w$, use $\xi'= \xi/2$, $w'=4\sqrt a\,e^{\xi'}$ and
+$p'=2p$ in the first case with $r=0$. The tail becomes
+$4R_*(e^{-2\xi'})$. Multiply both solutions by $\sqrt2$ to restore
+the unit Wronskian in $\xi$. Now $C^{-1}$ shifts $\xi'$ by
+$-\pi\ii$, so $C^{-1}u$ is proportional to $v$ by uniqueness
+of the recessive solution on the opposite ray. Substitution gives
+the second row of the table.
+\end{proof}
+
+\section{An exact identity for the trace}
+
+Write $x=X(E)$. In the basis $u,v$ at the right end, Lemma~\ref{lem:end}
+gives
+\[
+  C=\begin{pmatrix}x-d&b\\ c&d\end{pmatrix},
+  \qquad bc=dx-d^2-1 .
+\]
+Indeed $[C^{-1}u,v]$ is the upper left entry of $C^{-1}$.
+We derive directly the elementary character relations needed below.
+For the wider context of generalized Fricke surfaces for Painlev\'e~V,
+see \cite[\S5, especially (66)--(68)]{klimes}.
+
+\subsection*{Family I}
+
+Continue each solution from the right half-plane to the left through
+the gap $-\pi<\Im\xi<0$, and denote its extension there by $f_L$.
+Set $(Jf)(\xi)=f_L(-\xi)$. This is an operator on solutions by the
+evenness of \eqref{eq:cyl}, and $\det J=-1$ by the Wronskian.
+We have
+\[
+ A=\tr J=-2\ii\cos(\pi\mu_t),\qquad
+ B=\tr(CJ)=2\ii\cos(\pi\mu_0).
+\]
+In fact $J$ is the clockwise half-turn about $0$ and $CJ$ evaluates
+at $-\xi-2\pi\ii$, a counterclockwise half-turn about $-\pi\ii$.
+Their respective local exponents are $1/2\pm\mu_t$ and
+$1/2\pm\mu_0$. These computations extend to resonant exponents by
+holomorphic dependence.
+
+Write $J=\left(\begin{smallmatrix}y&h\\ j&A-y\end{smallmatrix}\right)$.
+Set $\chi=1$, $z_1=bj$, $z_2=ch$. Then
+\begin{equation}
+ \begin{split}
+ z_1+z_2&=B-dA-(x-2d)y,\\
+ z_1 z_2&=(dx-d^2-1)G,\qquad G=\chi+Ay-y^2 .
+ \end{split}                                                       \label{eq:algebra}
+\end{equation}
+The large coordinate is $y=[Ju,v]$. At $\xi=R+\pi\ii/2$ with $R$
+large fixed, evaluate $u_L(-\xi)$ by propagating leftwards from
+$R-\pi\ii/2$ along a pole-free segment. Lemma~\ref{lem:end} gives
+$Ju\sim L_u e^{p\xi}$ with logarithmic derivative asymptotic to
+$p$, whereas $v\sim L_v e^{-p\xi}$ with logarithmic derivative
+asymptotic to $-p$. In the notation of that lemma, with $a=t/4$,
+\begin{equation}
+                      y=-Y(p)(1+O(1/N)).                           \label{eq:yI}
+\end{equation}
+
+\subsection*{Family II}
+
+Use also the pair at the left end, denoted $U,V$, in the variable
+$-\xi$. Take $a=1$ for the right end and $a=t$ for the left.
+Denote the corresponding entries of the lemma by $d,Y_+$ and
+$d_-,Y_-$. Let
+\[
+       (U,-V)=(u,v)P,\qquad
+       P=\begin{pmatrix}l&m\\ n&v_0\end{pmatrix},\qquad \det P=1 .
+\]
+The minus sign takes account of the opposite Wronskian orientation.
+The upper left entry of $P^{-1}CP$ is $d_-$ since the translation
+has reversed direction. Put
+\[
+ \chi=0,\quad A=1,\quad B=d_-,\quad
+ y=l v_0,\quad z_1=bnv_0,\quad z_2=-clm .
+\]
+Matrix multiplication gives precisely \eqref{eq:algebra}, using
+$mn=y-1$. At $\xi=0$ we have $l=[U,v]$ and $v_0=[u,-V]$.
+Both end estimates propagate to this point. Their products give
+\begin{equation}
+                   y=Y_+(p)Y_-(p)(1+O(1/N)).                      \label{eq:yII}
+\end{equation}
+
+\subsection*{The common conic calculation}
+
+For either family $y$ is large and nonzero throughout
+$|p-N/2|\le1/4$ for large $N$. Put
+\[
+       a_j=-\frac{z_j+dG/y}{y},\qquad
+       x_0=\frac{B+dA}{y}+\frac{2d\chi}{y^2}.
+\]
+Then \eqref{eq:algebra} gives
+\begin{align}
+  x&=x_0+a_1+a_2,\qquad a_1 a_2=F,\nonumber\\
+  F&=(1-A/y-\chi/y^2)(1-dB/y-\chi d^2/y^2).                       \label{eq:conic}
+\end{align}
+The cancellation that will govern the critical value is
+\begin{equation}
+ \begin{split}
+ F-(1-\eps x_0/2)^2 &= L/y+M/y^2,\\
+ L&=(\eps d-1)(A-\eps B),\qquad
+ M=-\chi(d-\eps)^2-(B-dA)^2/4 .
+ \end{split}                                                       \label{eq:cancel}
+\end{equation}
+
+\section{Critical values and permutations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+By \eqref{eq:free} and \eqref{eq:conic}, on the boundary of
+$|p-N/2|\le1/4$ the two values $a_j$ are within $O(N^{-2})$ of
+$e^{\pm 2\pi\ii p}$ in some order. The latter values stay separated
+there. The order can be chosen consistently around the boundary
+by continuity, and the same estimates then hold inside by the maximum
+principle. Indeed the $a_j$ are holomorphic by construction. Take
+$a_1$ to be the one near $e^{2\pi\ii p}$. With the square root of
+$F$ near one, set
+\[
+  w=\log\frac{a_1}{\eps\sqrt F}
+       =2\pi\ii(p-N/2)+O(N^{-2}),\qquad
+  g=x_0+2\eps(\sqrt F-1).
+\]
+In a smaller disk $w'=2\pi\ii+O(N^{-2})$. We have
+\[
+            x=2\eps+g+2\eps\sqrt F\,(\cosh w-1).
+\]
+If $L=M=0$ then $g=0$ identically by \eqref{eq:cancel}, so the
+critical point near $N/2$ occurs at $w=0$ and has value $2\eps$.
+Otherwise take $(\ell,c)=(1,L)$ for $L\ne0$, and $(2,M)$ when
+$L=0$. Rationalization gives
+$g=\eps c y^{-\ell}(1+O(1/y))$. Equations \eqref{eq:yI} and
+\eqref{eq:yII} imply $y'/y=O(\log N)$ on a smaller disk, by
+Cauchy's estimate on the relative error and direct differentiation
+of the leading terms. Thus $g'=O((\log N)|y|^{-\ell})$.
+At the critical point $p_N=N/2+O(N^{-2})$ differentiation shows
+\[
+      w(p_N)=O((\log N)|y(p_N)|^{-\ell}),\qquad
+      D_N=c\, y(N/2)^{-\ell}(1+O(1/N)).
+\]
+Here replacing $y(p_N)$ by $y(N/2)$ costs relative
+$O((\log N)/N^2)$. Also $x''(p_N)=-8\pi^2\eps+O(1/N^2)$
+and the third derivative is bounded. Taylor expansion on the
+scale $\sqrt{D_N}$ proves the asserted splitting.
+
+For clarity we give the phase check in the coefficient. Write
+$y(N/2)=Y_0\,\rho^{-N}(1+O(1/N))$. The table in
+Lemma~\ref{lem:end} gives
+\[
+\begin{array}{c|c|c}
+\text{Family}& k&Y_0\\\hline
+\text{I}  & 3 & \ii e^{\pi\ii(r_3+N/2)}\\
+\text{I}  & 2 & \ii\eps\\
+\text{II} & 2 & -\eps e^{\pi\ii(r_1+r_2)}\\
+\text{II} & 1 & -\eps e^{\pi\ii(r_1+N/2)}\\
+\text{II} & 0 & -1
+\end{array}
+\]
+For family I, $A-\eps B=-4\ii\eps\gamma_1\gamma_2$.
+For any quadratic end with parameter $r_j$,
+$1-\eps d=2\eps e^{\pi\ii(r_j+N/2)}\gamma_j$,
+and for a linear end $1-\eps d=1$.
+Hence $L/Y_0=2^k\prod_j\gamma_j$. When this vanishes, in
+family I the condition $A=\eps B$ gives
+$M=-(d-\eps)^2(1+A^2/4)$, while $d=\eps$ gives
+$M=-(B-\eps A)^2/4$. In family II we have
+$M=-(d_--d)^2/4$. Substitution gives in both families
+\[
+ \frac M{Y_0^2}=
+ \begin{cases}
+  (2^{k-2}\prod_{\gamma_j\ne0}\gamma_j)^2,&s=1,\\
+  0,&s\ge2.
+ \end{cases}
+\]
+This proves \eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+At least one parity has $s\le1$ since $k\le3$.
+For each such parity the high critical values are isolated, distinct
+and attained at only one critical energy. Indeed successive moduli
+of the displacements from $2\eps$ in that parity have ratio tending
+to zero by \eqref{eq:main}, and opposite parities have different
+limits. The trace is entire with the uniform estimate
+\eqref{eq:free}. These are exactly the hypotheses used in
+\cite[\S4]{sheets}. To recall the argument, every loop fixes all
+sufficiently large labels by comparison with the free equation, and
+there are no finite asymptotic values. For every high index $N$
+of a splitting parity, an isolated simple critical point supplies
+a transposition of any prescribed labels at distance $N$. The path
+to it starts along a vertical translate chosen to bring the two
+free roots near $\pi\ii N$ after a possible sign reversal in $K$.
+Thus if odd indices split we get the full group. If only even indices
+split we get at least the two independent parity factors. They are
+preserved by the sign of $\sqrt{X+2}/(2\cosh(S/2))$ when an entire
+square root exists. Otherwise an odd-order zero over $-2$ and a
+simple zero over $2$ give two reflections of the exponent whose
+product translates by an odd number of periods. Closing vertically
+in the right half-plane mixes the factors, giving the full group.
+\end{proof}
+
+\section{Mass parameters and the square test}\label{sec:square}
+
+We first give the dictionary to the small-$t$ spectral problem of
+\cite[Theorem~3]{sheets}. This will also allow us to put the two
+chosen integral parameters at the regular end whenever there are
+at least two.
+
+\subsection*{The decoupled equations}
+
+Take upper slots $1,2$ and lower slots $3,4$ in
+\cite[(2.19)]{jp} with $\hbar=1$. The upper slots correspond to
+positive steps in the Laurent recurrence. For this calculation only,
+write $r_i=m_i+\tfrac12$ using the slot index. Denote by $P_+,P_-$
+the products of the temporary masses in omitted upper and lower
+slots. Set $x=z/P_+$ and $q=t/(P_+P_-)$ and send the temporary
+masses to infinity as in \cite[\S2.3]{jp}. Before the limit the
+operator, multiplied by $x(x-q)(x-1)$, is
+\begin{equation}
+ \begin{split}
+ x A(D)+\frac qx B(D)&-(1+q)D^2+q(m_1+m_2-m_3-m_4)D
+                                     -q S_0+(q-1)u,\\
+ A(v)&=(v-m_1)(v-m_2),\qquad B(v)=(v+m_3)(v+m_4),\\
+ S_0&=m_1m_2+m_3m_4,\qquad D=x\partial_x=z\partial_z .
+ \end{split}                                                       \label{eq:mass}
+\end{equation}
+Here $u$ denotes the accessory parameter in this gauge.
+Interchanging the two pairs by $x\mapsto q/x$ does not change the trace.
+For at least one omission these are the two possibilities.
+
+\begin{itemize}
+\item Keep both lower slots, and either the first upper slot alone
+or no upper slot. Write $\delta=1$ or $0$ accordingly. In monic
+second-order form the limiting first derivative coefficient is
+\[
+           P(z)=\delta+\frac1z-\frac{t(m_3+m_4)}{z(z-t)}
+\]
+and the coefficient of order zero is
+\[
+   -\frac{\delta m_1+(1-\delta)}{z}
+       -\frac{t m_3m_4}{z^2(z-t)}+\frac{u}{z(z-t)}
+\]
+with $\delta m_1=0$ if the slot is absent.
+Removing the first derivative gives \eqref{eq:I} with lower
+parameters $r_3,r_4$ in the roles of the first two $r$'s there
+and $r_1$ as the last parameter if retained.
+Indeed the new potential is $P'/2+P^2/4$ minus the order-zero
+coefficient. The accessory parameter is
+\[
+      \mathcal E=u+c_0+c_t+\tfrac14+\delta t(m_3+m_4)/2 ,
+\]
+so $p^2\to-u$ as $t\to0$.
+The residues of $P$ at $0,t$ sum to one, so the trace before the
+gauge change equals the negative sphere trace used in family I.
+\item Keep at most one slot on each side. Let $\delta_\pm=1$ or $0$
+record whether it is present. In the coordinate $\xi=\log z$,
+after changing the overall sign the coefficient of $D$ is
+$\delta_+ z-\delta_- t/z$. Removing it with the single-valued
+multiplier $\exp((\delta_+z+\delta_-t/z)/2)$ gives family II
+with $p^2=-u-\delta_+\delta_-t/2$ and the parameter of each retained
+slot on its corresponding quadratic end.
+\end{itemize}
+This proves the asserted correspondence. In particular with masses
+fixed, the roots near each fixed resonance at small $t$ obey
+\cite[Theorem~3]{sheets}. That theorem counts, at index $N$, the
+retained $r_i$ in
+$\{-(N-1)/2,-(N-1)/2+1,\ldots,(N-1)/2\}$.
+The two roots coincide exactly when this count is at least two,
+for all sufficiently small $0<|t|$ depending on $N$.
+
+\subsection*{Exchanging a slot across the two sides}
+
+For \eqref{eq:mass} at $0<|q|<1$, choose an upper slot $i$ and
+a lower slot $j$. Make the simultaneous substitutions
+\begin{equation}
+ m_i'=-1-m_j,\quad m_j'=-1-m_i,\qquad
+             u'=u+\frac{q(S_0-S'_0)}{1-q} .                        \label{eq:swap}
+\end{equation}
+They preserve the annular trace. To see this directly expand a
+Floquet solution on $|q|<|x|<1$ in powers $x^v$ with
+$v\in\alpha+\Z$. For generic $\alpha$ multiply its coefficient
+at $v$ by $g(v)$, with nonzero initial value and
+\[
+                \frac{g(v+1)}{g(v)}
+                           =\frac{v+1+m_j}{v-m_i}.
+\]
+This ratio is exactly $A'(v)/A(v)$ where a prime now denotes the
+new parameters, and its reciprocal is $B'(v+1)/B(v+1)$.
+The diagonal in \eqref{eq:mass} is unchanged by \eqref{eq:swap}.
+Both $g$ and $1/g$ have at most polynomial growth on the lattice,
+so the transformation preserves convergence on compact subannuli.
+The determinant of annular monodromy is one by the residue
+calculation in \cite[\S5]{sheets}. The trace is nonconstant in $u$
+by the free comparison there. We therefore have equality of the
+traces first at generic multipliers and then for every $u$ by
+analyticity.
+
+The trace equality passes to the decoupled limits. For a fixed $t$
+one can take the trace along a circle $|z|>|t|$ of fixed radius
+in the intervening annulus once the temporary upper masses are
+large. The coefficients converge uniformly along this circle.
+On the transformed side one may choose the circle in its own scaled
+coordinate, since the original annular trace does not depend on
+the radius. The needed consequences of \eqref{eq:swap} are as follows.
+\begin{itemize}
+ \item In family I with $k=3$, any two retained parameters can be put
+in the regular pair. A swap across the sides negates the two $r$
+parameters it exchanges. The limiting scale $t$ is unchanged, and
+$u$ changes by a constant since $q(S_0-S'_0)$ has a finite limit.
+ \item In family II with $k=2$, retain slots 1 and 3. Swap slot 1
+with the omitted slot 4 before the limit. The transformed omission
+products satisfy $P'_+P'_-/ (P_+P_-)\to-1$. Thus the resulting
+equation is family I with $k=2$, at $-t$, with lower parameters
+$r_3,-r_1$ in the slot notation. Here $u'\to u+t$.
+\end{itemize}
+These affine changes in energy preserve the question of an entire
+square.
+
+\subsection*{Two local polynomials}
+
+Suppose at least two parameters are integral. Choose the two integral
+ones of smallest absolute values $a\le b$, counting repetitions,
+and arrange them in the regular pair by the preceding rule. Use
+$t$ for the resulting nonzero scale and $\mathcal E$ for the resulting
+accessory parameter. Thus $d_0=|\mu_0|$ and $d_1=|\mu_t|$ are
+$b-a,a+b$ in some order.
+In the local calculation use $x=z/t$. The normal potential becomes
+\[
+     \frac{c_0}{x^2}+\frac{c_t}{(x-1)^2}
+       -\frac{\mathcal E}{x(x-1)}+t^2 R(tx).
+\]
+At $x=j$, $j=0,1$, write this as
+\[
+         \frac{d_j^2-1}{4 v^2}+\sum_{\ell\ge1}W_\ell v^{\ell-2},
+                  \qquad v=x-j .
+\]
+For $d=d_j>0$ put $f_0=1$ and compute
+\[
+    R_n=\sum_{\ell=1}^n W_\ell f_{n-\ell},\qquad
+                   f_n=\frac{R_n}{n(n-d)}\quad (1\le n<d).
+\]
+Take $A_j$ to be $R_d$ normalized to be monic in $\mathcal E$.
+For $d=0$ put $A_j=1$. The degree is $d$, since $W_1$ has
+slope $\pm1$ in $\mathcal E$.
+
+\begin{proposition}\label{prop:test}
+For every $t\ne0$, $X+2$ is the product of $A_0 A_1$ with an
+entire square in the indicated affine coordinate. Thus the two
+parity groups occur precisely when the polynomial $A_0 A_1$ is a
+square. For sufficiently small nonzero $t$ with all $r_j$ fixed,
+this occurs precisely when two $r_j$ vanish.
+\end{proposition}
+
+\begin{proof}
+We detail the argument to account for collisions at arbitrary $t$.
+At a regular point $j$ the monodromy is
+$-(-1)^{d_j} I+A_j N_j$, with $N_j$ traceless and holomorphic
+in energy and locally in $t$, in a common frame. Indeed the
+displayed recurrence is the Frobenius recurrence at exponent
+$(1-d)/2$. For $d>0$ the exceptional step gives the coefficient
+$R_d/d$ of the larger normalized solution times $\log v$. Choosing
+the free coefficient at that step zero gives a holomorphic local
+basis with nonzero Wronskian. For $d=0$ just subtract the scalar
+part. Since $d_0+d_1=2b$ is even, taking the negative trace of
+the product gives
+\[
+                         X+2=-A_0 A_1\tr(N_0 N_1).
+\]
+Hence the quotient is entire, with no restriction on multiplicities.
+
+At $t=0$ the equation in $x$ is hypergeometric with exponent
+difference $\nu$ at infinity, $\nu^2=1+4(c_0+c_t-\mathcal E)$.
+The limiting trace equals $2\cos(\pi\nu)$.
+For the polynomial at a chosen point of difference $d>0$ let
+$d'$ denote the other difference. The limiting zeros satisfy
+\[
+                    \nu^2=(1-d+d'+2j)^2,\quad 0\le j<d .
+\]
+Indeed placing that point at $0$ and factoring the powers
+$x^{(1-d)/2}(1-x)^{(1-d')/2}$ gives Gauss parameters
+$(1-d-d'\pm\nu)/2$ and $1-d$. The obstruction is proportional to the
+product of the two rising factorials of length $d$ of the first
+parameters. Reversing the index gives the displayed set.
+All these $\nu$ are odd with $|\nu|<2b+1$.
+
+Near $t=0$ the two zeros counted with multiplicity at each positive
+odd index $N$ persist in separate small disks around $p=N/2$.
+This holds simultaneously for all $N$. For large $N$ use
+\eqref{eq:free}, uniform since the coefficient on the fixed vertical
+segment in \eqref{eq:cyl} stays bounded after subtraction of $p^2$.
+For the remaining bounded region use compact convergence. There
+are no other zeros up to $p\mapsto-p$. By the fixed-resonance test
+above, for $N<2b+1$ they are simple, and for $N\ge2b+1$ they
+coincide for sufficiently small nonzero $t$ at each fixed $N$.
+This last conclusion also holds simultaneously. Indeed the squared
+difference of the two roots in any given high disk is holomorphic
+throughout a common neighborhood by contour integration of the first
+two power sums. It vanishes on a smaller neighborhood and hence
+identically. The polynomial product of degree $2b$ lies in the low
+disks by its limiting roots. It divides the trace difference, so
+accounts exactly for the $2b$ simple roots. All zeros of the quotient
+therefore have even order for small nonzero $t$.
+
+This property persists on any compact path in $t\ne0$. Indeed
+on a connected relatively compact neighborhood of the path,
+\eqref{eq:free} is uniform and polynomial roots are bounded.
+All sufficiently large circles $|E|=\pi^2(n+1/2)^2$ are free of
+quotient zeros. The monic polynomial formed from the zeros inside
+any such circle has holomorphic coefficients, by the argument
+principle and Newton identities. The condition of being a square
+is polynomial in these coefficients, by solving for the monic
+square root from the leading end. It persists by the identity
+theorem along paths from the small-$t$ neighborhood.
+Letting $n$ increase proves the result by the square-root criterion
+on the plane.
+\end{proof}
+
+\clearpage
+\section{Comparison and scope}
+
+For two irregular ends the equations also give familiar Hill
+operators. With $\xi=2\ii x$ the potential of the associated
+operator $-\partial_x^2+v$ is
+$-4(V_+(e^{2\ii x})+V_-(t e^{-2\ii x}))$, with eigenvalue $4p^2$.
+For the trigonometric polynomials with four harmonics, compare the
+nonvanishing sine and cosine factors in
+\cite[Proposition~26 and Theorem~27]{dm}. For the Mathieu case
+the spectral gap alone is known with far more relative terms,
+see for example \cite{ana}. The case of steps $-2,4$ at odd
+frequencies gives a delayed splitting. A different direct proof,
+a spectral projection estimate and a weighted walk sum appear
+in \cite{walks}.
+
+Here the high critical values give isolated transpositions and a
+global permutation statement in the logarithmic eigenvalue plane.
+All parameters are held fixed except the accessory parameter.
+The result does not construct continuations of the nonlinear
+integral-equation contours in \cite{bb}, or require any claim
+about a partition function.
+
+\subsection*{Finite checks}
+
+The accompanying symbolic check tests the conic algebra, phases
+and gauge formulas. A numerical illustration in the mass gauge
+solves the finite Fourier determinant equation and its derivative
+in the accessory parameter simultaneously, using 245 decimal digits.
+Here are ratios of the measured displacement to the leading
+prediction in \eqref{eq:main} at $t=1$ for odd indices.
+The parameters are in the order of Section~1.
+
+\begin{center}
+\begin{tabular}{cclrrr}
+\hline
+Family & $k$ & Parameters & $N=7$ & $N=13$ & $N=19$\\
+\hline
+I & 3 & $0.36,-0.29,0.27$ & 0.96409 & 0.98028 & 0.98643\\
+I & 3 & $0,-0.29,0.27$ & 0.86244 & 0.92326 & 0.94682\\
+I & 3 & $0.36,-0.29,0$ & 0.89064 & 0.93948 & 0.95818\\
+I & 2 & $0,-0.29$ & 0.86603 & 0.92600 & 0.94882\\
+II & 2 & $0.36,-0.29$ & 0.96804 & 0.98202 & 0.98757\\
+II & 1 & $0$ & 0.86785 & 0.92603 & 0.94875\\
+II & 0 & None & 0.93054 & 0.97110 & 0.98146\\
+\hline
+\end{tabular}
+\end{center}
+Increasing the Fourier tails from 58 to 74 indices at each end
+leaves these entries unchanged at the precision shown. The
+calculation gives point estimates without interval bounds.
+Neither check is used in the proofs.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{ana} B.~Anahtarci,
+\emph{High-index asymptotics of Mathieu spectral gaps and splittings},
+\arx{2610.12751v1}.
+\bibitem{bb} J.~Baerman, G.~Bonori, G.~Ravazzini and J.~Teschner,
+\emph{Solving Heun's Equation Through a Non-Linear Integral Equation},
+\arx{2612.11899v2}.
+\bibitem{dm} P.~Djakov and B.~Mityagin,
+\emph{Asymptotic formulas for spectral gaps and deviations of Hill and
+1D Dirac operators}, \arx{1309.1751v1}.
+\bibitem{jp} S.~Jeong and T.~Pedroni,
+\emph{Split Heun functions via blown-up surface defects},
+\arx{2607.24920v2}.
+\bibitem{klimes} M.~Klime\v{s},
+\emph{Wild monodromy of the fifth Painlev\'e equation and its action
+on wild character variety: an approach of confluence}, \arx{1609.05185v4}.
+\bibitem{sheets} W.~Nilsson, \emph{Continuation of Heun accessory
+parameters}, companion research draft, January 2027, Sections~4--5.
+\bibitem{walks} W.~Nilsson, \emph{A walk sum and an antiperiodic
+Hill gap}, companion research draft, January 2027.
+\end{thebibliography}
+\end{document}
