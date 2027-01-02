@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Hadamard limits of CAT(0) cube complexes](cubes/)
+
+An explicit analytic metric realizes a finite cubing in an asymptotic cone with uniform error control. The argument gives a convex program for distances, vanishing of the Izeki–Nayatani invariant and equality of Wang and scalar spectral gaps. A separate application gives tensor prices using the hyperbolic paper.
+
+[PDF](cubes/Cubical.pdf) · [Source and checks](cubes/README.md)
+
 ### [A cubic intersection criterion for Kottwitz cohomology](cubic/)
 
 A proposed equivalence between a normalized Kottwitz comparison and simultaneous rationality of individual cubic forms, up to similarity, on the generalized Tate part of selected rational varieties of Picard number two. The arithmetic comparison and the rationality of these forms remain conjectural.

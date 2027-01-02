@@ -1,0 +1,666 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,tikz,booktabs,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Hadamard limits, barycenters and tensor prices on CAT(0) cube complexes},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Hadamard limits of cube complexes}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/#1}{#2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sn}{\mathcal N}
+\newcommand{\calC}{\mathcal C}
+\title{\textbf{\color{ink}Hadamard limits, barycenters and tensor prices\\
+on $\CAT$ cube complexes}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite $\CAT$ cube complex
+with $n$ hyperplanes embeds isometrically in an asymptotic cone
+of a complete real analytic Hadamard manifold of dimension $n$
+and bounded sectional curvature. We give explicit metrics and
+a uniform additive error bound. The proof uses a formula
+for intrinsic cubical distance as a maximum over probability
+laws on sets of pairwise noncrossing hyperplanes. The same
+formula gives a finite convex optimization problem and a
+normed space containing the cubing isometrically.
+
+A consequence is vanishing of the Izeki--Nayatani invariant
+for complete $\CAT$ cube complexes, and equality of their Wang
+spectral gaps with the scalar ones. Separately, using the
+coordinate addition theorem of a companion paper, we propose
+that every $\CAT$ cube complex admits compatible tensor spectral
+prices over every field.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written proofs.
+No priority claim, external peer review or formal verification.
+
+\section{Results}
+
+The metric on a cubical complex is the intrinsic length metric
+of Euclidean cubes with unit sides. We allow a fixed positive
+length for each hyperplane in place of one, using that length
+for the edges dual to it. In this case the underlying
+combinatorial complex is still required to be a $\CAT$ cubing,
+meaning it is simply connected with flag links. A Hadamard
+manifold is a complete simply connected Riemannian manifold of
+nonpositive sectional curvature.
+
+\begin{thm}\label{geometry}
+For every finite $\CAT$ cube complex $Q$ with $n\ge1$
+hyperplanes there are a complete real analytic Hadamard
+metric $g$ of bounded sectional curvature on $\R^n$, and an
+embedding $\iota$ of $Q$ as a union of coordinate boxes, with
+\begin{equation}\label{estimate}
+  d_Q(p,q)-n/\lambda\le
+        \lambda^{-1}d_g\big(\lambda\iota(p),\lambda\iota(q)\big)
+                   \le d_Q(p,q)
+\end{equation}
+for every $p,q\in Q$ and $\lambda>0$.
+Thus $Q$ embeds isometrically in an asymptotic cone of this
+manifold. One may arrange $-1\le K_g\le0$ by an overall
+rescaling and corresponding coordinate change if the constant
+$n$ in the error term is enlarged by a factor depending on $n$.
+\end{thm}
+
+An asymptotic cone here is a pointed metric ultralimit at the
+origin with distances divided by scales tending to infinity.
+A closed finite-point distance inequality valid for all
+Hadamard manifolds, invariant under a common rescaling, holds
+on every $\CAT$ cubing. This follows by the finite reduction
+in Section~\ref{infinite} below. One consequence concerns the comparison
+of barycenters with Euclidean ones.
+
+\begin{thm}\label{flex}
+Let $X$ be the metric completion of a $\CAT$ cubing with
+at least two points. Its Izeki--Nayatani invariant vanishes,
+and its Wang spectral gap equals the scalar spectral gap for
+every finite connected weighted graph with at least two
+vertices.
+\end{thm}
+
+For comparison, Toyoda~\cite[end of Section 3]{toyoda} records
+the bound $\delta(X)\le1/2$ of Fujiwara--Toyoda~\cite{ft}
+for complete $\CAT$ cube complexes. We make no claim that this
+is the best previous estimate. Theorems~\ref{geometry}
+and~\ref{flex} use no assertions on tensor spectra.
+
+Fix any field $k$. A tensor spectral point $P$ on a finite set
+of at least two parties is a nonnegative-valued semiring
+homomorphism preserving zero and one and monotone under local
+linear restrictions. Addition is direct sum and multiplication
+is tensor product grouped by party. A metric space is
+\emph{spectral} in the sense of~\cite{euclid} if it admits
+compatible prices on finite tensor placements. On each finite
+subset of positive diameter, the prices of all nonzero tensors
+must have the form $c\log_2 P$ with common $c>0$ and one spectral
+point $P$. The distances are the prices of the binary wires
+$E_{ij}=\sum_{a=0}^1 e_a\otimes e_a$ between the respective
+sites, with scalar factors at all other sites. Prices are
+unchanged by grouping at the same site, permutations and padding
+with trivial factors, and vanish on nonzero tensors at a single
+site.
+
+\begin{thm}\label{spectral}
+Assume the coordinate addition theorem of~\cite[Theorem 11]{hyp}.
+Every $\CAT$ cube complex as above is spectral over $k$, as
+is its metric completion. The individual manifolds $g$ of
+Theorem~\ref{geometry} are spectral as well, together with all
+their finite Cartesian powers using the Euclidean product distance.
+\end{thm}
+
+In particular on any finite set of distinct sites in a cubing
+we obtain one $P$ with $d(i,j)=c\log_2 P(E_{ij})$ simultaneously.
+Examples include Euclidean orthant spaces defined by a flag
+simplicial complex, such as the tree space of
+Billera--Holmes--Vogtmann~\cite{BHV}. We explain this case
+at the end.
+
+\section{Coordinates and the ambient metric}
+
+\subsection{Coordinates on a finite cubing}
+
+We use the poset with inconsistent pairs of
+Ardila--Owen--Sullivant~\cite[Theorem 2.5 and standard
+embedding in Section 2]{AOS}. Choose a base vertex. Order the
+hyperplanes in a \emph{reverse} linear extension of the poset,
+so that a predecessor comes later. Let $L_i>0$ be their lengths.
+Then $Q$ is the subset of $\prod_{i=1}^n[0,L_i]$ determined
+by
+\begin{equation}\label{cubical}
+          x_i>0\quad\Longrightarrow\quad x_j=a_{ij}
+           \qquad(i<j,\ i,j\text{ noncrossing}),
+\end{equation}
+where $a_{ij}=L_j$ if $j$ is a predecessor of $i$, and
+$a_{ij}=0$ if they are inconsistent. The origin is the base
+vertex. Indeed the coordinates reaching their upper endpoint
+describe completed elements of an order ideal, and those
+strictly between their endpoints may vary simultaneously when
+all predecessors are completed and the support is consistent.
+This is the standard embedding with the individual coordinates
+multiplied by $L_i$. Each cell has the Euclidean metric on its
+free coordinates. A crossing pair is free together in some
+cell, whereas a noncrossing pair is never free together.
+
+All distances in $Q$ are intrinsic. They are the infima of
+lengths of paths broken into finitely many segments in cells.
+
+\subsection{Triangular metrics}
+
+Write $I_j=\{i<j:i,j\text{ noncrossing}\}$. For a parameter
+$\lambda>0$ and a block dimension $d=1$ or $2$, use
+$x_i\in\R^d$ and set recursively
+\begin{equation}\label{rec}
+   F_j(x)^2=1+\lambda^2\sum_{i\in I_j}F_i(x)^2|x_i|^2,\qquad
+   g_{\lambda,d}^{(j)}=\sum_{i=1}^j F_i(x)^2|\dd x_i|^2 .
+\end{equation}
+Take positive square roots. The coefficients of the metric are
+polynomials, and $F_j$ depends only on the earlier blocks.
+The construction uses just the noncrossing pairs and the order.
+In particular it does not depend on which $a_{ij}$ is zero.
+Denote by $g_{\lambda,d}$ the final metric, and write
+$g=g_{1,1}$. The diagonal coordinate scaling $S_\lambda(x)=\lambda x$
+gives
+\begin{equation}\label{scaling}
+                g_{\lambda,1}=\lambda^{-2} S_\lambda^*g .
+\end{equation}
+
+\begin{lem}\label{geometry-d}
+Every metric in \eqref{rec} is Hadamard. For $\lambda=1$
+the sectional curvatures are bounded in absolute value by a
+constant depending only on the number of blocks and their
+dimensions.
+\end{lem}
+
+\begin{proof}
+First take $d=2$. Each metric is complete since $F_i\ge1$
+and its topology is Euclidean. The step from $j-1$ to $j$
+is a warped product with warping $F_j$ and a Euclidean
+two-plane. To see convexity of $F_j$, take the preceding
+manifold times an extra Euclidean line. Simultaneously rotate
+each block in $I_j$ at angular speed $\lambda$ and translate
+the line at speed one. This is a free isometric action of
+$\R$ since the earlier weights depend only on block norms.
+Its speed is exactly $F_j$. Along a geodesic the speed of an
+isometric action is the norm of a Jacobi field, hence convex
+in nonpositive curvature. Indeed for a nonzero such field $V$
+and unit geodesic velocity $U$,
+\[
+      |V|(|V|)''=|\nabla_U V|^2-((|V|)')^2-R(V,U,U,V)
+                   \ \ge\ 0 .
+\]
+There are no zeros here because of the translating component.
+Thus $F_j$ is geodesically convex on the preceding manifold.
+
+Recall that in a warped product $M\times_F\R^d$ the curvature
+numerator on vectors $(U,P),(V,Q)$ is
+\begin{align*}
+  &R_M(U,V,V,U)-F^2|\nabla F|^2|P\wedge Q|^2\\
+  &\quad-F\big(\Hess F(U,U)|Q|^2+\Hess F(V,V)|P|^2
+                         -2\Hess F(U,V)\ip{P}{Q}\big) .
+\end{align*}
+Here the fiber norms in the formula are Euclidean. This follows
+from the Levi-Civita connection on lifted fields
+\[
+  \nabla_U V=\nabla^M_U V,\qquad
+  \nabla_U P=\nabla_P U=F^{-1}(UF)P,\qquad
+  \nabla_P Q=\nabla^{\R^d}_P Q-F\ip{P}{Q}\nabla^M F .
+\]
+The Hessian term in parentheses is nonnegative by contracting
+in each fiber coordinate. Induction therefore proves nonpositive
+curvature, starting with the first plane.
+
+For the boundedness assertion take $\lambda=1$. At stage $j$
+monotonically enlarge a constant $C$ depending on $j$ so that
+\[
+       |\nabla F_j|+\|\Hess F_j\|\le C F_j
+\]
+on the preceding manifold, and all the functions
+$q_i=F_i^2|x_i|^2$, $i\le j$, on the enlarged manifold satisfy
+\[
+          |\nabla q_i|+\|\Hess q_i\|\le C(1+q_i).
+\]
+These estimates follow inductively. Given the earlier bounds
+on $q_i$, those for $F_j$ follow from
+$F_j^2=1+\sum_{i\in I_j}q_i$ by differentiation, as $F_j\ge1$.
+For any earlier $q_i$ the gradient is unchanged, and the only
+additional Hessian block is its vertical part, given on unit
+vertical vectors by $\ip{\nabla q_i}{\nabla\log F_j}$.
+For $q_j$ first use a component $h=F_j x_{j,a}$.
+It satisfies $|\nabla h|\le1+C|h|$. The base Hessian is
+$x_{j,a}\Hess F_j$, the mixed block vanishes, and the vertical
+block is $h|\nabla\log F_j|^2$ times the vertical metric, by
+the same connection formulas. Hence $\|\Hess h\|\le C'|h|$,
+which gives the claimed bounds for $q_j$ on summing squares.
+The curvature formula now bounds all sectional curvatures by
+induction, since an ambient unit vector has fiber component of
+Euclidean norm at most $1/F_j$.
+
+For $d=1$ restrict each two-plane to a diameter. This is an
+isometric totally geodesic submanifold: it is the fixed set of
+simultaneously reflecting the two-planes across these lines,
+hence convex by uniqueness of geodesics. Its intrinsic metric
+is exactly \eqref{rec} with scalar blocks.
+\end{proof}
+
+\section{A distance formula and a smooth lower bound}\label{paths}
+
+\subsection{Laws on noncrossing sets}
+
+The following formula also works for the intrinsic metric
+$d_{Q,p}$ when each cell is given its coordinate $\ell_p$ norm,
+$1<p<\infty$. Our main application is $p=2$.
+
+\begin{thm}\label{distance}
+For $a,b\in Q$ set $\Delta_i=|a_i-b_i|$. Then
+\begin{equation}\label{law}
+       d_{Q,p}(a,b)=
+         \max_{\mathcal L}\sum_{i=1}^n
+                    \Delta_i\,\Pr_{\mathcal L}(i\in C)^{1-1/p},
+\end{equation}
+where $\mathcal L$ ranges over probability laws of random
+sets $C$ of pairwise noncrossing hyperplanes. In particular
+this intrinsic metric is the restriction to $Q$ of a norm
+distance on the ambient coordinate space.
+\end{thm}
+\begin{proof}
+For any law let $r_i=\Pr_{\mathcal L}(i\in C)$ and
+$w_i=r_i^{1-1/p}$. A set $A$ of pairwise crossing hyperplanes
+meets each $C$ in at most one element, so
+$\sum_{i\in A} r_i\le1$. By H\"older's inequality the linear
+functional
+\[
+             x\longmapsto\sum_i \operatorname{sgn}(b_i-a_i) w_i x_i
+\]
+is $1$-Lipschitz on each cell and hence globally for the
+intrinsic metric. This proves one bound in \eqref{law}.
+
+For the other direction assume $a\ne b$. Use only the active
+set $S=\{i:\Delta_i>0\}$, which does not change the maximum
+since every $C$ may be intersected with $S$. On the active
+coordinates there is a precedence order. More precisely let
+$U_i$ be the set of points of $Q$ on the $b_i$ side of the
+midpoint of $a_i,b_i$ in coordinate $i$, using strict
+inequality. Put $i\prec j$ when $U_i\supsetneq U_j$.
+Crossing pairs are incomparable since the two coordinates can
+vary freely together in a cell. For each noncrossing pair
+$i<j$ in $S$, the rule \eqref{cubical} implies exactly one
+of $a_i,b_i$ is positive, since otherwise $a_j=b_j=a_{ij}$.
+If $b_i>0$, then $b_j=a_{ij}$ and $U_i\subset U_j$.
+The inclusion is strict, since at the endpoint $b$ one may
+move back to $a$ by a continuous path, and coordinate $j$
+cannot leave $b_j$ until coordinate $i$ has reached zero.
+If $a_i>0$ the reversed relation $U_j\subsetneq U_i$ holds
+by the same constraint. Thus the noncrossing subsets of $S$
+are exactly the chains of this order. A schedule which completes
+each predecessor before starting its successor respects
+\eqref{cubical} when moving each coordinate monotonically from
+$a_i$ to $b_i$. Constraints involving a constant coordinate
+hold by their validity at the endpoints.
+
+Let $D$ denote the maximum and choose a maximizing law, which
+exists by compactness. Every $r_i$ on $S$ is positive:
+otherwise assigning a small mass $\eta$ to the singleton $i$
+gains a term of order $\eta^{1-1/p}$ while reducing the old
+terms by at most $O(\eta)$. Put
+\[
+                            t_i=\Delta_i r_i^{-1/p}.
+\]
+Varying the law infinitesimally toward the point mass on any
+chain $C$ and differentiating the objective gives
+\[
+                 \sum_{i\in C}t_i\le\sum_i r_i t_i=D.
+\]
+Now move each active coordinate at constant absolute speed
+$r_i^{1/p}$ for time $t_i$, starting at the latest completion
+time of its predecessors or at zero if none. The finishing time
+of each coordinate is the maximum sum of durations along a
+chain ending there, by induction. All finish by $D$. Coordinates
+moving simultaneously form an antichain and therefore are
+pairwise crossing. Their speeds have $\ell_p$ norm at most one.
+The path is piecewise linear in the cells and reaches $b$
+by time $D$, as required. Finally the right side of
+\eqref{law} is a maximum of weighted $\ell_1$ seminorms
+of $b-a$, including all singleton tests, hence a norm.
+\end{proof}
+
+\paragraph{Finite optimization.}
+For context, algorithms for Euclidean cubical geodesics include
+those of~\cite{AOS,hayashi}. In \eqref{law} the feasible
+marginals $r_i$ on $S$ have a flow description. Use the directed
+acyclic graph of $\prec$, a source with arcs to all elements
+and a sink with arcs from all elements. Include a direct
+source-to-sink arc. Each chain is a source-to-sink path,
+so the $r_i$ are exactly the throughputs of a nonnegative
+unit flow, by elementary path decomposition. For $p=2$
+maximize $\sum_i\Delta_i w_i$ under these linear constraints
+and $0\le w_i$, $w_i^2\le r_i$. This gives a second-order
+cone program with $O(n^2)$ variables and constraints. The
+schedule above recovers a minimizing path from an optimum.
+
+\subsection{An ambient calibration}
+
+View $Q$ in the scalar coordinates by \eqref{cubical} and use
+this inclusion as $\iota$. Write $d_\lambda$ for the distance
+of $g_{\lambda,1}$. On any path inside a cell of $Q$, if
+$x_j$ is free to vary then $x_i=0$ for every $i\in I_j$,
+by \eqref{cubical}. Thus $F_j=1$ for every varying coordinate.
+The length on a cell is exactly Euclidean, proving
+\[
+                         d_\lambda(a,b)\le d_Q(a,b)
+                                        \qquad(a,b\in Q).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{geometry}]
+For a maximizing law in Theorem~\ref{distance} with $p=2$
+take $w_i=\sqrt{\Pr(i\in C)}$. On all of $\R^n$ use the smooth
+function
+\[
+    f(x)=\sum_i \operatorname{sgn}(b_i-a_i) w_i
+                                   \sqrt{x_i^2+\lambda^{-2}} .
+\]
+The dual norm of its differential for \eqref{rec} satisfies
+\[
+         |\nabla f|^2
+           \le \mathbb E\sum_{j\in C}
+                   \frac{\lambda^2 x_j^2}{1+\lambda^2 x_j^2}
+                   \frac1{F_j(x)^2}.
+\]
+For each pairwise noncrossing $C$, in the \emph{original}
+index order of \eqref{rec}, all earlier elements of $C$
+belong to $I_j$ when $j\in C$. Hence
+\[
+                F_j(x)^2\ \ge\
+                 \prod_{\substack{i\in C\\i<j}}(1+\lambda^2 x_i^2) .
+\]
+This follows by induction from \eqref{rec}, expanding the
+product by its last selected factor. The inner sum is therefore
+at most
+\[
+                      1-\prod_{j\in C}(1+\lambda^2 x_j^2)^{-1}
+                  \ \le\ 1
+\]
+by telescoping. Thus $f$ is $1$-Lipschitz on the ambient
+manifold. Since $\sqrt{s^2+\lambda^{-2}}-s\in[0,1/\lambda]$
+for $s\ge0$, we obtain
+\[
+         d_\lambda(a,b)\ge f(b)-f(a)
+                   \ge d_Q(a,b)-\lambda^{-1}\sum_i w_i
+                   \ge d_Q(a,b)-n/\lambda .
+\]
+This and \eqref{scaling} prove \eqref{estimate}. The origin is a
+vertex of $Q$, so the representatives $S_\lambda(\iota(a))$
+are at bounded scaled distance from it and determine the
+desired points in the asymptotic cone.
+Lemma~\ref{geometry-d} gives the curvature bound. If $A\ge1$
+is sufficiently large, $A^2 S_{1/A}^*g$ has curvatures in
+$[-1,0]$. This replaces $\lambda$ by $\lambda/A$ in the
+scaled distance formula, with error bound $An/\lambda$ and
+unchanged asymptotic cone conclusion.
+\end{proof}
+
+\section{Finite reduction}\label{infinite}
+
+\begin{lem}\label{reduction}
+Any finite set of points of a $\CAT$ cubing lies in a finite
+$\CAT$ subcubing isometric for the intrinsic Euclidean length
+metrics, also with lengths depending on the hyperplane.
+\end{lem}
+\begin{proof}
+Recall the median description of a cubing
+\cite[Sections 8 and 10, especially Theorem 10.3]{roller}.
+Vertices have binary coordinates recording the sides of each
+hyperplane. They are distinguished by these coordinates, and
+the number of coordinates in which two vertices differ is
+their graph distance. The coordinatewise majority of any
+three vertices is a vertex, their median. Graph intervals are
+determined by keeping the coordinates common to the endpoints.
+Cubes are the finite coordinate subcubes in this vertex set.
+
+Choose a finite list $V$ of vertices including all vertices of
+some cubes covering the given points. Take the vertices $C$
+satisfying all side choices common to $V$. Only finitely many
+hyperplanes separate vertices in $V$, so $C$ is finite, and it
+is closed under graph intervals by the coordinate description.
+Each vertex $x$ of the whole cubing has a nearest vertex $z$
+in $C$ for graph distance. For $w\in C$, the median of $x,z,w$
+belongs to $C$ and lies in the interval from $x$ to $z$,
+so is $z$ by minimality. It follows that $z$ retains the
+coordinate of $x$ on each hyperplane separating $V$, by
+choosing $w$ on the same side as $x$. All other coordinates
+are fixed. In particular $z$ is unique and the projection
+is simply coordinate deletion followed by insertion of the
+fixed coordinates.
+
+The subcomplex on $C$ is a cubing by the median description,
+since $C$ is interval closed and its cubes are exactly the
+ambient ones it contains. The projection extends on each
+cube by the indicated orthogonal coordinate projection onto
+a cube in this subcomplex. It decreases lengths, including
+with the positive weights per hyperplane, and is a retraction.
+This proves the claimed metric equality.
+\end{proof}
+
+\section{Barycentric comparison}
+
+\begin{proof}[Proof of Theorem~\ref{flex}]
+Theorems on the cubical metric may be applied to finite
+subcubings with any fixed positive lengths per hyperplane.
+They are complete $\CAT$ by the same link condition and
+simple connectivity. By Lemma~\ref{reduction} the whole
+cubing is a geodesic $\CAT$ space: any two points lie in a
+finite isometric subcubing, and the squared midpoint
+inequality with any third point follows in a common finite
+isometric subcubing, including that midpoint. The completion
+is complete $\CAT$.
+
+Theorem~\ref{geometry} and Lemma~\ref{reduction} give an
+isometric embedding of the completion $X$ into a pointed
+ultralimit of Hadamard manifolds, possibly of varying dimensions.
+Index the approximation by finite subsets $A$ of $X$ containing
+a fixed basepoint and integers $m\ge1$. At stage $(A,m)$
+approximate each member of $A$ by a point of the cubing
+within $1/m$, and use Theorem~\ref{geometry} in a common finite
+subcubing to accuracy $1/m$. Point the rescaled manifolds at
+the images of the basepoint and use an ultrafilter containing
+every tail. Each point of $X$ is represented by its
+approximations when present and by the basepoint otherwise.
+The ultralimit is $\CAT$ by passing the geodesic comparison to
+the limit. Taking an ambient completion if necessary, it
+contains $X$ as a closed convex subset by uniqueness of
+geodesics.
+
+For a finite probability measure
+$\mu=\sum_i t_i\delta_{p_i}$ on $X$, let $b$ minimize
+$\sum_i t_i d(p_i,b)^2$. This barycenter exists and is unique
+by completeness and the squared midpoint inequality. It is
+also the ambient barycenter since projection to $X$ does not
+increase distances to its points. We claim there is a
+$1$-Lipschitz map $V$ of $X$ into a Hilbert space with
+\begin{equation}\label{radial}
+       \norm{V(p)}=d(b,p)\quad(p\in X),\qquad
+                   \sum_i t_i V(p_i)=0 .
+\end{equation}
+In each manifold take
+the barycenter $b_*$ of the chosen representatives of the $p_i$
+with weights $t_i$. The barycenters stay at bounded distance
+from the chosen origins by comparison of the minimizing sum
+with its value at the origins. In the limit they minimize
+the sum against every represented point, then also against
+points of the completion by continuity. Their limit is
+therefore $b$.
+
+In each manifold the inverse exponential map at $b_*$
+is $1$-Lipschitz by nonpositive sectional curvature, preserves
+the radial distance, and sends the chosen representatives to
+vectors summing to zero with weights $t_i$ by first variation.
+Take the Hilbert ultralimit of these tangent spaces, using
+ultralimits of inner products on bounded vectors and factoring
+out zero norm. The induced map on $X$ has \eqref{radial}.
+
+For measures with support of size at least two, the
+Izeki--Nayatani invariant
+\cite[Definition 5.1]{in} takes the infimum of
+\[
+           \frac{\norm{\sum_i t_i v_i}^2}{\sum_i t_i\norm{v_i}^2}
+\]
+over Euclidean vectors with $\norm{v_i}=d(b,p_i)$ and
+$\norm{v_i-v_j}\le d(p_i,p_j)$, then the supremum over
+the measures. The finite span of the $V(p_i)$ in
+\eqref{radial} gives value zero for each measure.
+
+In particular for a finite connected graph with symmetric
+nonnegative edge weights $a_{ij}$ and $m_i=\sum_j a_{ij}$
+the Wang gap in the convention of
+\cite[Definition 1.1]{toyoda} is the infimum, over nonconstant
+lists $p_i\in X$, of
+\[
+         \frac{\frac12\sum_{i,j}a_{ij}d(p_i,p_j)^2}
+                         {\sum_i m_i d(b,p_i)^2},
+         \qquad t_i=\frac{m_i}{\sum_j m_j}.
+\]
+Applying \eqref{radial} and the scalar inequality in each
+Euclidean coordinate gives the scalar gap as a lower bound.
+The reverse follows by rescaling any finite scalar list into
+a nondegenerate geodesic segment in $X$. Its barycenter also
+lies in the segment by projection. This is the usual
+flexibility argument of \cite[Proposition 5.3]{in}.
+\end{proof}
+
+\section{The tensor spectral input}
+
+We state exactly the part of the companion paper used below.
+If every finite Cartesian power of a Hadamard manifold $Y$ is
+spectral, and a smooth free isometric action of $\R$ on $Y$
+has speed function $f$, then all finite Cartesian powers of
+$Y\times_f\R$ are spectral~\cite[Theorem 11]{hyp}. We also
+use Euclidean existence and the
+\oa{build/prices.tex}{closure under rescaling, pointed
+ultralimits and completion} from~\cite{euclid}. In particular
+if all finite subsets of a space have arbitrarily accurate
+distance realizations in spectral spaces, the whole space is
+spectral. To see it, direct the realizations by finite subsets
+containing a fixed basepoint and increasing accuracies and
+take a pointed ultralimit along an ultrafilter containing every
+tail. The space embeds via representatives whenever present,
+filled by the basepoint otherwise. Restrict prices from the
+limit. These inputs are the only use of spectral results in
+this note.
+
+\begin{proof}[Proof of Theorem~\ref{spectral}]
+Induct on the number of blocks with $d=2$ in \eqref{rec},
+starting with the ordinary plane. Suppose all powers of the
+preceding manifold $M$ are spectral. So are all powers of
+$M\times\R$: the extra line is a subspace of a further copy
+of $M$, since $M$ is positive-dimensional Hadamard.
+The free isometric action on $M\times\R$ in the proof of
+Lemma~\ref{geometry-d} has speed $F_j$, independent of the
+auxiliary real coordinate. By the spectral input just stated,
+all powers of
+\[
+             (M\times\R)\times_{F_j}\R
+                      \ \cong\ (M\times_{F_j}\R)\times\R
+\]
+are spectral. Restricting to auxiliary coordinate zero gives
+this for $M\times_{F_j}\R$. Its new real coordinate admits
+translation of speed $F_j$. Applying the input once more gives
+the full next block $M\times_{F_j}\R^2$, with all powers.
+Both intermediate manifolds are Hadamard by the same curvature
+calculation as in Lemma~\ref{geometry-d}. Restricting to the
+totally geodesic scalar blocks gives the assertion about $g$.
+
+Theorem~\ref{geometry} now proves spectrality for a finite
+cubing, with a single vertex being immediate. Lemma~\ref{reduction}
+and the limit construction give the result for every cubing.
+Completion preserves the prices.
+\end{proof}
+
+\paragraph{Example.}
+Let $\calC$ be a finite flag simplicial complex on $n$ vertices.
+The union of positive Euclidean orthants
+\[
+          \{x\in[0,\infty)^n:\supp(x)\in\calC\}
+\]
+with its intrinsic length metric is spectral. One can use the
+finite cubing where $0\le x_i\le R$ and the only constraints
+are conflicts at nonedges, since a clique is a simplex.
+Coordinate truncation at $R$ retracts the full space to that
+cubing without increasing lengths. This includes the orthants
+indexed by pairwise compatible tree splits in
+Billera--Holmes--Vogtmann space~\cite{BHV,AOS}.
+Extra unconstrained coordinates cause no difficulty.
+
+\paragraph{Scope.}
+The proof gives particular ambient manifolds tailored to the
+cubing. It does not imply spectrality of general Hadamard
+manifolds or general $\CAT$ polyhedral complexes. The geometric
+inequality \eqref{estimate} requires neither the spectral
+gluing theorem nor any tensor result.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AOS}
+F.~Ardila, M.~Owen and S.~Sullivant,
+\href{https://arxiv.org/abs/1101.2428v1}{\emph{Geodesics in
+$\CAT$ cubical complexes}}, arXiv:1101.2428v1, 2011.
+\bibitem{BHV}
+L.~Billera, S.~Holmes and K.~Vogtmann,
+\href{https://doi.org/10.1006/aama.2001.0759}{\emph{Geometry
+of the space of phylogenetic trees}}, Advances in Applied
+Mathematics 27 (2001), 733--767.
+\bibitem{ft}
+K.~Fujiwara and T.~Toyoda,
+\href{https://doi.org/10.1090/S0002-9939-2011-11343-1}{\emph{Random groups have fixed points on $\CAT$ cube complexes}},
+Proc. Amer. Math. Soc. 140 (2012), 1023--1031.
+\bibitem{hayashi}
+K.~Hayashi, \href{https://arxiv.org/abs/1710.09932v2}{\emph{A
+polynomial time algorithm to compute geodesics in $\CAT$
+cubical complexes}}, arXiv:1710.09932v2.
+\bibitem{in}
+H.~Izeki and S.~Nayatani,
+\href{https://arxiv.org/abs/math/0410019v1}{\emph{Combinatorial
+harmonic maps and discrete-group actions on Hadamard spaces}},
+arXiv:math/0410019v1, 2004.
+\bibitem{hyp}
+W.~Nilsson, with AI assistance, \href{https://github.com/WillyNilsson/ResearchReplay/blob/a7acafb1ea45f983bcbf337decf914ff2a413af1/research-notes/realization-and-rigidity/hyperbolic/Hyperbolic.pdf}{\emph{Tensor spectral prices
+on real hyperbolic spaces}}, companion research draft, January
+2027, Theorem 11 (adding a coordinate with the speed of a
+translation).
+\bibitem{euclid}
+OpenAI, \oa{paper.pdf}{\emph{Euclidean geometry in the asymptotic
+spectrum of tensors}}, 24 November 2026.
+\bibitem{roller}
+M.~Roller, \href{https://arxiv.org/abs/1607.07747}{\emph{Poc
+Sets, Median Algebras and Group Actions}}, revised 1999,
+arXiv:1607.07747.
+\bibitem{toyoda}
+T.~Toyoda, \href{https://arxiv.org/abs/1102.0729v4}{\emph{Fixed
+point property for a $\CAT$ space which admits a proper
+cocompact group action}}, arXiv:1102.0729v4, 2015.
+\end{thebibliography}
+\end{document}
