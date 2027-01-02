@@ -1,0 +1,941 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Degree and monodromy of cubical geodesics},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Degree and monodromy of cubical geodesics}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Gm}{\mathbf C^\times}
+\newcommand{\bd}{\partial}
+\newcommand{\df}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\acy}{\operatorname{ac}}
+\newcommand{\gd}{\operatorname{gd}}
+\title{\textbf{\color{ink}Degree and monodromy of cubical geodesics}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A shortest path through a prescribed sequence of Euclidean cubes
+can have algebraic breakpoints. We propose the sharp bound
+$2^m m!$ for the degree of the breakpoint tuple at $m$ internal
+transitions, with equality and full symmetric Galois group in
+examples using only unit cubes. The general count for independent
+squared displacements is $2^m$ times a number of bipolar
+orientations. We give the correction for displacements in the
+ground field.
+
+For a connected graph of interior events with both boundary
+edges at each event, we obtain full symmetric monodromy even
+with fixed positive interior coefficients. A connected partition
+formula and a criterion on reciprocal linear spaces measure the
+loss of degree under specialization. In particular, interior
+unit lengths can change the answer from $224$ to $216$. The
+example of degree eight of Ardila, Owen and Sullivant occurs at
+two transitions.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written proofs.
+No claim of priority, formal verification or external peer review.
+
+\section{The questions and the answers}
+
+Ardila, Owen and Sullivant~\cite[\S8]{AOS} study the algebraic degree
+of breakpoints of a geodesic in a $\mathrm{CAT}(0)$ cubical complex.
+Their Proposition~8.5 gives an example with Galois group $S_8$,
+following rational and multiquadratic cases. We treat a fixed
+sequence of cells traversed strictly. The degree is over the
+function field of the input parameters. Special rational inputs
+can have smaller degree.
+
+Here is the model, with the geometric details in Section~\ref{geom}.
+There are $m+1$ successive open time intervals between events
+$0,1,\ldots,m+1$. Each changing coordinate, called a job, is
+active from event $i$ to event $j$ for some $i<j$. Draw an edge
+$e=ij$, retaining parallel jobs. Each internal event has an incoming
+and an outgoing edge. Every edge is on a directed path from
+$0$ to $m+1$. Write $G$ for this graph. For example, intervals
+represent a poset by declaring $ij$ below $kl$ if $j\le k$.
+The maximal antichains then give the successive maximal cells,
+as in the ascending antichain setting of~\cite{AOS}.
+
+Let $\Delta_e>0$ denote the amount traversed and $c_e=\Delta_e^2$.
+For times $0=t_0<t_1<\cdots<t_{m+1}=1$ write
+$l_e=t_j-t_i$. We study the critical points of
+\begin{equation}\label{energy}
+            E(t)=\sum_{e=ij}\frac{c_e}{l_e},
+\qquad     \sum_{e:\,j=v}\frac{c_e}{l_e^2}
+         = \sum_{e:\,i=v}\frac{c_e}{l_e^2}
+                         \quad (1\le v\le m).
+\end{equation}
+Only roots with all $l_e\ne0$ count. A strict solution gives
+at event $v$ on a continuing job $i<v<j$ the fraction
+$(t_v-t_i)/(t_j-t_i)$ of its displacement. Breakpoint data here mean these fractions,
+or actual positions with endpoint coordinates and box lengths
+in the input field. Additional freely varying origins and lengths
+can be parametrized independently of the displacements. In a unit cubing
+each job strictly between the two boundary events has
+$\Delta_e=1$. Boundary jobs can have variable displacements.
+
+Write $b(G)$ for the number of acyclic orientations of the
+underlying graph with unique source $0$ and unique sink $m+1$.
+Parallel edges in such an orientation agree. Let $K$ be the
+space of flows, with conservation imposed only at the internal
+vertices. Among the coordinate forms on $K$, let $h$ denote
+the number of distinct proportionality classes. Set
+$s(G)=|E(G)|-h$.
+
+\begin{thm}\label{general}
+For arbitrary $G$ as above the following hold.
+\begin{enumerate}
+\item Over independent $c_e$ the number of complex solutions
+of \eqref{energy} is $2^m b(G)$, all simple for generic input.
+The incidence is irreducible. Over independent $\Delta_e$ the
+degree of the full time tuple on the positive branch is
+$2^{m-s(G)}b(G)$.
+\item For breakpoint coordinates with independent displacements,
+first split at each event crossed by no continuing job. Multiply
+the preceding time degrees for the resulting blocks, renumbering
+events and computing $s,b$ within each block.
+\item For fixed positive interior coefficients, or any positive
+specialization over a characteristic-zero real input field containing
+the displacements, a strict breakpoint tuple has degree at most
+$2^m b(G)\le 2^m m!$.
+\end{enumerate}
+\end{thm}
+
+Now take a simple connected graph $H$ on $1,\ldots,m$,
+$m\ge2$, oriented by index for \eqref{energy}. Use its edges
+as the interior jobs, with positive coefficients $c_{ij}$,
+and attach edges from $0$ and to $m+1$ at every vertex, with
+coefficients $A_i$ and $B_i$. Parallel jobs may be combined
+by adding their coefficients. Denote the number of acyclic
+orientations of $H$ by $\acy(H)$.
+
+\begin{thm}\label{mono}
+For this graph with both boundary jobs at every vertex, let $N$
+be the generic number of complex solutions of \eqref{energy}
+in the boundary parameters, keeping the positive interior
+coefficients fixed.
+\begin{enumerate}
+\item The geometric monodromy is $S_N$ over the boundary
+coefficients and also over the boundary displacements. The
+breakpoint tuple on any strict branch has degree $N$.
+Already the position on the job $0m$ at event $1$ generates
+this field.
+\item One has $N\le 2^m\acy(H)$ with equality for general
+interior coefficients and for every choice on a tree. The
+criterion for equality for arbitrary fixed coefficients is given
+in Theorem~\ref{base}. A cycle of four vertices can give
+$N=216$ instead of $224$.
+\item With unit cubes, for every $m\ge1$ there are straight
+ascending antichain posets with breakpoint degree $2^m m!$
+and Galois group $S_{2^m m!}$. For the path $1,\ldots,m$
+and just one job per edge, $m\ge2$, the degree is
+$2^{2m-1}$ with full symmetric group.
+\end{enumerate}
+\end{thm}
+
+The maximum here is in terms of the number of transitions.
+The construction attaining it allows many jobs. It makes no
+assertion about the optimal bound in a fixed dimension or for
+a fixed number of jobs.
+
+\paragraph{Related methods.}
+The time equations are a flow version of the zero-tension
+condition in~\cite[Lemma 5.1]{AOS}. We use the classical
+real-chamber argument for logarithmic master functions, and
+a tropical scaling closely related to the affine matroid
+critical point theorem of Ardila-Mantilla, Eur and
+Penagui\~ao~\cite[Theorem 1.2]{AEP}. Our proof of the count
+is included to isolate the factor from taking powers and the
+effect of square roots. The reciprocal spaces in the specialized
+count are those of Proudfoot and Speyer~\cite{PS}. For different
+critical equations involving powers and reciprocal spaces,
+see Eur, Fife, Samper and Seynnaeve~\cite{EFSS}.
+The question here is exact degree and monodromy. Algorithms
+for approximation, including Hayashi's polynomial-time
+method~\cite{Hayashi}, address a different aspect of complexity.
+
+\section{From cubes to events}\label{geom}
+
+In the order-ideal model of a finite poset~\cite[\S2]{AOS},
+a job can be positive only after all its predecessors have
+reached their upper endpoints. Its coordinate varies between
+zero and a chosen length, one for unit cubes. A cell varies
+incomparable jobs simultaneously in a Euclidean box. These
+are $\mathrm{CAT}(0)$ complexes. More generally one can work
+in the order-ideal interval between opposite vertices of a
+cubical interval, with the appropriate coordinate orientations.
+Our degree statements concern changing coordinates, deleting
+any constant ones.
+
+For the interval presentation $ij<kl$ when $j\le k$, the
+antichains are exactly the sets of open intervals having a
+common time. Indeed pairwise intersection for open intervals
+implies joint intersection for a finite set. Every internal
+event loses and gains a job. Consequently the maximal
+antichains are precisely the active sets on the $m+1$ successive
+time intervals. To check maximality, the interval immediately
+after event $i$ has a job starting at $i$ and one ending
+at $i+1$. Thus its active set cannot be contained in that
+of a different interval. The corresponding maximal cells
+occur in order from bottom to top. In particular any
+order-ideal path visiting them all in order has the indicated
+active sets. The ideals of started jobs are the successive
+prefixes by starting event, so these are ascending antichain
+posets as in~\cite[\S8]{AOS}.
+
+In a strict traversal each job moves on the intervals where
+it is active and is in the interior of its coordinate segment
+between starting and finishing. Jobs meeting the boundary
+can start or end partway along their coordinate. With event
+times prescribed, the least energy on the unit time interval
+is \eqref{energy}, by Cauchy--Schwarz on each job. Equality
+requires constant speed on that job. Varying the event times
+gives exactly the displayed equations. Equivalently, on an
+arbitrary strict cell sequence with the indicated active
+intervals, a constant-speed shortest path is linear inside
+each cell. It keeps its velocity in every continuing coordinate
+by varying the crossing point in that coordinate. The squared
+speed on each stage is the same. This gives \eqref{energy}
+even if the original precedence constraints allow other cell
+sequences.
+
+For the interval presentation, every positive ordered solution
+is a global geodesic. Here is a direct calibration, also a
+special case of the flow argument of~\cite{Cube}. The numbers
+$y_e=c_e/l_e^2$ form a positive flow. Its value $D^2$ equals the
+sum across every stage, so the proposed path has constant speed
+$D$. A linear functional with coefficients $\sqrt{y_e}/D$
+has norm at most one on every cell since any active set there
+is contained in a stage. The increment along the proposed path
+is $D$. This proves optimality. Moreover the Hessian of
+\eqref{energy} on ordered times has quadratic form
+\[
+           2\sum_{e=ij}c_e\frac{(v_j-v_i)^2}{l_e^3},
+                        \qquad v_0=v_{m+1}=0 .
+\]
+This is positive definite by connectivity. Any strict solution
+is unique in the ordered chamber and persists on a real open
+set of input parameters. With freely chosen lengths one can
+realize any strict times by taking any positive flow $y$ and
+$\Delta_e=l_e\sqrt{y_e}$. For a unit cubing we will check the
+endpoint restrictions separately.
+
+\paragraph{What can be seen at the breakpoints.}
+Split at each internal event without a continuing job. Within
+one resulting block, every consecutive pair of time intervals
+is crossed by some common job. The ratio of their durations
+is the ratio of the two increments of that job. Hence the
+breakpoint tuple recovers all times normalized within each
+block, and conversely these normalized times give all
+breakpoints. For different blocks the normalized equations
+are independent. Conversely one may concatenate the minimizing
+paths with block durations proportional to their lengths.
+The concatenation has constant speed and satisfies all the
+equations. This explains the splitting in Theorem~\ref{general}.
+
+\section{Counting the roots}
+
+Put $n=|E(G)|$. Let $L\subset\C^n$ be the space of edge
+differences of arbitrary vertex potentials, temporarily with
+no prescribed terminal difference. Its dimension is $m+1$.
+Let $K\subset\C^n$ be the flow space defined above, of
+dimension $n-m$. Use a superscript $\circ$ for intersection
+with the coordinate torus. For $p\ge1$ an integer consider
+\begin{equation}\label{power}
+     x_e^p y_e=c_e,\qquad x\in L^\circ,\quad y\in K^\circ,
+     \qquad (x,y)\sim(\alpha x,\alpha^{-p} y).
+\end{equation}
+The quotient on the left is smooth and irreducible of
+dimension $n$, by fixing one coordinate of $x$ to be one.
+The condition of vanishing terminal difference cuts out a
+proper subvariety, so is absent for generic $c$. Thus we
+can instead fix the terminal difference to be one, recovering
+times uniquely.
+
+\begin{lem}\label{scaling}
+The generic degree in \eqref{power} is $p^m$ times the generic
+degree for $p=1$.
+\end{lem}
+\begin{proof}
+We detail a valuation proof. Use $c_e=a_e z^{w_e}$ over the
+field of Puiseux series in $z$ with algebraically closed
+characteristic-zero constant field containing independent
+indeterminates $a_e$. Choose integral $w_e$ avoiding the finitely
+many ties specified below. These parameters give a generic
+fiber because the $c_e$ are algebraically independent over
+$\Q$. It is enough to count Puiseux solutions by the
+Newton--Puiseux theorem.
+
+For each of $L,K$ in a proposed solution choose a basis of
+coordinate forms greedily in \emph{decreasing} valuation
+of their values, breaking ties by index. For a dependent
+coordinate, express its form in the preceding pivot basis.
+Its valuation equals the smallest valuation of a pivot
+occurring with nonzero coefficient. Indeed the pivot order
+gives one inequality and the ultrametric inequality the other.
+Assign the coordinate to the last such pivot. A pivot is
+assigned to itself. This gives assignments $P(e)$ and $Q(e)$
+on the two sides. Write $u_i,v_j$ for the pivot valuations.
+Then
+\[
+                  p u_{P(e)}+v_{Q(e)}=w_e .
+\]
+Join the two pivots for each edge $e$ in a bipartite graph.
+It has $n+1$ vertices and $n$ edges. A cycle, including a
+parallel pair, would give a vanishing alternating sum of
+distinct $w_e$. Avoid all such equalities, so the graph is a
+tree. Along an even path the alternating sum gives a difference
+of two $p u$ or of two $v$. Avoiding all nonempty alternating
+ties also makes all pivot valuations on each side distinct.
+
+Normalize the first pivot on the $L$ side to one. The tree
+now gives unique values for $p u$ and $v$. The possible
+pairs of ordered pivot lists and their assignments are the
+same for $p=1$ and $p>1$. In fact, for any lists the tree
+determines the order of the pivot valuations independently
+of $p$, and determines the valuation of each dependent
+coordinate by the last pivot occurring in its expression.
+Rerunning the greedy rules with the fixed tie convention
+therefore has the same outcome. Only lists consistent with
+these rules are retained.
+
+Scale each pivot variable by removing its determined power
+of $z$. In each coordinate the last pivot is now the unique
+leading term up to its nonzero linear coefficient. The
+initial equations have the form
+\[
+        U_{P(e)}^{\,p} V_{Q(e)}=a'_e,\qquad a'_e\ne0,
+\]
+with one $U$ fixed to one. Root the tree at that pivot.
+There is exactly one choice upon arriving at a $V$ and
+exactly $p$ choices upon arriving at a new $U$. These $p^m$
+solutions are simple by the same triangular ordering. Each
+lifts uniquely by the formal implicit function theorem
+after clearing valuation denominators. Conversely every
+solution gives such a list and a lift, and is counted only once
+by our tie rule. This proves the factor and the finiteness.
+\end{proof}
+
+For $p=1$ choose positive generic real $c_e$. The equations
+are the critical point equations of $\sum c_e\log|l_e|$ on
+each real chamber. Every complex root is real. Contracting
+the equations with the imaginary parts of the times gives
+$\sum c_e(\imath_e)^2/|l_e|^2=0$ after taking imaginary
+parts and changing sign, where $\imath_e$ is the imaginary
+part of $l_e$. The logarithmic function has strictly negative
+definite Hessian on every chamber. It has a unique critical
+point on any bounded chamber, tending to $-\infty$ at its
+boundary, and no critical point on an unbounded chamber.
+Indeed a nonzero recession direction makes all the absolute
+differences nondecreasing and at least one strictly increasing.
+
+Orient the edges by increasing times. An internal source
+can be moved indefinitely to the left, and an internal sink
+to the right. Conversely the unique prescribed source and
+sink bound all times between zero and one and the chamber
+exists by topological ordering. Thus there are $b(G)$
+bounded chambers. This proves the independent coefficient
+count. In matroid terminology the bounded chamber count
+corresponds to adjoining the terminal edge and deconing
+there. The tropical intersection for the first power in
+Lemma~\ref{scaling} is the graphic instance of~\cite[Theorem
+1.2]{AEP}. In particular the count for the logarithmic
+problem is classical.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{general}]
+The incidence in \eqref{power} is irreducible, with a zero
+dimensional generic fiber of the asserted size for $p=2$.
+To pass to $\Delta_e$ adjoin square roots of $c_e$.
+Over the function field of the incidence, normalized to
+terminal difference one, this adjoins square roots of the
+linear forms $y_e$ on $K$. Two proportional forms are equal
+since they evaluate to zero or one on unit path flows and
+every edge belongs to a path. Distinct nonproportional forms
+are square-class independent by taking the order along
+each of their hyperplanes in $K$. This holds over $\Q$
+as well as $\C$. Thus adjoining the displacements has
+degree $2^h$ over the incidence field and degree $2^n$
+over the independent coefficient field. Taking the degree
+in the compositum gives $2^{m-s(G)}b(G)$. In particular the
+positive branch has this degree. The choices of signs give
+the other components after base change. The same argument
+for separate blocks gives geometrically irreducible components
+on chosen signs, so the degrees multiply over disjoint
+parameter sets.
+
+At specialized positive data any strict time solution is
+simple by the Hessian calculation. Its coordinates are
+algebraic over the input field since it is an isolated
+algebraic point. Every conjugate is again simple and off
+the excluded hyperplanes. By the implicit function theorem
+they persist simultaneously at nearby generic input. Their
+number cannot exceed the independent coefficient count.
+Every bipolar orientation has a topological ordering with
+the two terminals fixed, so $b(G)\le m!$. This proves all
+assertions.
+\end{proof}
+
+\section{Symmetric monodromy with both boundary jobs}\label{monosec}
+
+Fix $H$ and positive interior coefficients as in
+Theorem~\ref{mono}. On the open set $U\subset\C^m$ where
+$t_i\ne0,1$ and adjacent times are distinct, put
+\[
+ R_i(t)=\sum_{j\sim i}\frac{\sigma_{ij}c_{ij}}{(t_i-t_j)^2},
+ \qquad
+ \sigma_{ij}=\sgn(i-j),\qquad c_{ji}=c_{ij}.
+\]
+The equations are
+\begin{equation}\label{F}
+        F_i=\frac{A_i}{t_i^2}-\frac{B_i}{(1-t_i)^2}
+                                      +R_i(t)=0 .
+\end{equation}
+The incidence $Z$ is smooth irreducible of dimension $2m$,
+since the equations solve for all $A_i$. With $J=(\bd
+F_i/\bd t_j)$, the diagonal entries $z_i=J_{ii}$ can be
+used as free fiber coordinates. Indeed the coefficient
+determinant for $F_i,z_i$ in $A_i,B_i$ is
+$-2/(t_i^3(1-t_i)^3)$. The off-diagonal entries $w_{ij}$
+of the symmetric matrix $J$ depend only on $t$ and are
+nonzero exactly on the edges of $H$. Thus the projection
+$\pi:Z\to\C^{2m}$ to the parameters is dominant and
+generically finite, with invertible differential whenever
+$\det J\ne0$.
+
+\subsection{Pairs of solutions}
+
+Consider distinct solutions $t,u$ over the same parameters.
+At vertex $i$ the two rows in $A_i,B_i$ are independent
+unless
+\[
+          u_i=t_i\quad\text{or}\quad
+          u_i=\rho(t_i),\qquad \rho(t)=\frac{t}{2t-1}.
+\]
+In fact their odds $t_i/(1-t_i)$ and $u_i/(1-u_i)$ must
+agree up to sign for dependence. Suppose the exceptional
+set of vertices is $D$. On prescribing the two choices
+there the space of pairs of times has dimension $2m-|D|$
+before compatibility, and the parameter fiber has dimension
+$|D|$ if nonempty. Compatibility requires
+\begin{equation}\label{compat}
+               t_i^2 R_i(t)=u_i^2 R_i(u)\qquad(i\in D).
+\end{equation}
+If $D$ is nonempty and proper, an edge across its boundary
+makes at least one of these identities a genuine condition,
+by varying the adjacent free $u_j$. If $D$ is all vertices
+with mixed choices, there is an edge across the two choices.
+The pole at $t_i=t_j$ on the left is absent on the right
+generically on that divisor. With all choices $\rho$ the
+summand for $j$ on the right is multiplied relative to the
+left by $(2t_j-1)^2$, so again equality is not automatic.
+All identical choices $u_i=t_i$ give the excluded diagonal.
+
+Consequently only the open set with independent rows at every
+vertex can dominate. It is irreducible since it is a graph
+over an open set of pairs of times. As soon as $N\ge2$,
+this proves double transitivity by the correspondence between
+monodromy orbits and components of the generic fiber product.
+
+\subsection{A simple branch}
+
+The divisor $\mathcal R=\{\det J=0\}\subset Z$ is irreducible.
+Indeed over $\C(t)$ the determinant is multiaffine with top
+monomial $\prod z_i$. A factorization would partition the
+variables. Coefficients missing just one variable are zero,
+so coefficients missing two from different parts would also
+vanish. Those coefficients are $-w_{ij}^2$, contradicting
+connectivity. No extra vertical factor is possible because
+the top coefficient is one. The generic corank is one,
+and a kernel vector $v$ generically has all entries nonzero.
+For instance one can prescribe any $v$ with nonzero entries by
+taking $z_i=-\sum_{j\ne i} w_{ij}v_j/v_i$. A direct reason
+for the generic assertion is that each diagonal cofactor is
+a nonzero polynomial of lower degree, so is generically
+nonzero on the determinant divisor.
+
+We check that the generic singularity is a fold, meaning
+that in local analytic coordinates the map squares one
+coordinate while preserving the others. The kernel direction
+at fixed parameters has time component $v$. The required
+condition is
+\begin{equation}\label{third}
+           \sum_{i,j,k} v_i v_j v_k
+                     \frac{\bd^2 F_i}{\bd t_j\bd t_k}\ne0 .
+\end{equation}
+Indeed this pairs the second derivative in the kernel
+direction with the cokernel of $J$. Solving all regular
+equations first leaves a simple quadratic critical point
+in one variable, with a transverse parameter since the
+parameter derivative of $F$ has full row rank. This gives
+the stated local form by the implicit function theorem and
+completing the square analytically.
+
+To check \eqref{third}, prescribe the kernel with $v_i=1$
+at one vertex and all other entries tending to zero at the
+same rate with fixed nonzero ratios. Then $z_i\to0$, and
+all other $z_j$ grow at most inversely with this rate. Only
+the $iii$ term survives, evaluated with $F_i=z_i=0$.
+This last rational function of $t$ is nonzero. Near a generic
+collision with one neighbor, $\bd_i^2 R_i$ has a pole of order
+four whereas $A_i,B_i$ determined by $F_i=z_i=0$ have poles
+of order at most three. The parametrization by $t,[v]$ covers
+the dense corank-one locus with nonzero kernel coordinates.
+Thus the calculation proves the generic fold assertion.
+In particular $N\ge2$, and the closure $\mathcal B$ of the
+branch image is a hypersurface.
+
+At a general point of $\mathcal B$ the normal in the parameter
+coordinates has pairs
+\begin{equation}\label{normal}
+              \left(\frac{v_i}{t_i^2},-\frac{v_i}{(1-t_i)^2}\right).
+\end{equation}
+This follows by differentiating $F=0$ and multiplying by
+$v^T$. In particular $\mathcal B$ is not any coordinate
+hyperplane. A second ramification point over a general point
+of $\mathcal B$ would be general in the same irreducible
+ramification divisor, and hence have proportional normal.
+Thus at every vertex the second times equal $t_i$ or
+$\rho(t_i)$. But $t$ is generic on $\mathcal R$ in the
+sense that $\mathcal R$ dominates $U$. The all-vertex
+case of \eqref{compat} leaves only the identical times.
+So the ramification divisor is generically one-to-one
+over its image.
+
+\subsection{No simultaneous ramification at infinity}
+
+For a transposition one must also rule out other sheets
+escaping over $\mathcal B$. Close $Z$ in
+$(\PP^1)^m\times\C^{2m}$. The boundary outside $U$ is closed
+and has dimension at most $2m-1$. Its image is closed by
+properness. Suppose an image component were $\mathcal B$.
+At a general image point choose boundary times $u_i=[a_i:b_i]$
+with affine coordinate $a_i/b_i$. At fixed $u$ the following
+translations, independently for each $i$, stay in the boundary:
+\[
+      (A_i,B_i)\longmapsto
+      (A_i,B_i)+\lambda\big(a_i^2,(b_i-a_i)^2\big).
+\]
+In fact the translations preserve the equations on $U$
+and extend continuously in each local projective chart by
+taking regular representatives. Thus they preserve its
+closure, fixing the times. Their directions must be tangent
+to $\mathcal B$, since a general point is on no other
+component of the boundary image. By \eqref{normal},
+\[
+          \frac{a_i^2}{t_i^2}
+                   =\frac{(b_i-a_i)^2}{(1-t_i)^2}.
+\]
+It follows again that $u_i=t_i$ or $\rho(t_i)$. At generic
+$t$ all these choices are finite, different from zero and
+one, and distinct at neighboring vertices. This contradicts
+the boundary condition.
+
+Consequently near a general branch point there is just one
+fold, all other inverse images are regular, and the proper
+closure introduces no extra sheets. A small loop gives a
+transposition. Double transitivity conjugates it to every
+transposition, proving that the group is $S_N$.
+
+Passing to independent square roots of the boundary parameters
+leaves a normal subgroup, still containing a transposition
+since the simple branch meets the parameter torus. Thus the
+full group survives. The conclusion also holds for nonempty
+bundles of parallel boundary jobs with independent
+displacements. First extend by additional independent
+displacements, all but one in each bundle. The remaining
+displacement is a square root of the total coefficient less
+the sum of the added squares. The same normal subgroup
+argument applies since these radicands do not vanish at a
+general point over $\mathcal B$.
+
+For $m\ge2$ every event is crossed by some job. More
+particularly the position on $0m$ at event $1$ determines
+$t_1/t_m$. This ratio separates a generic pair of sheets,
+since the dominant open pair incidence is a graph over an
+open set of freely variable times $t,u$. Hence it generates
+the degree-$N$ field. The geometric group being the full
+symmetric group implies the same arithmetic group over a
+rational coefficient field when the fixed data are rational.
+This proves part 1 of Theorem~\ref{mono}.
+
+\section{Specialization and connected partitions}
+
+With the interior coefficients fixed, for any connected
+induced graph on $C\subseteq\{1,\ldots,m\}$ of size $k\ge2$
+write $R^C$ for the same force vector as $R$ with only
+neighbors in $C$. Define $d_C$ as the degree of the map
+\begin{equation}\label{internal}
+      \{u\in\C^C:\ u_i\ne u_j\text{ on edges}\}/\C\mathbf 1
+            \ \longrightarrow\ 
+         \Big\{z\in\C^C:\sum_i z_i=0\Big\},\qquad u\mapsto R^C(u).
+\end{equation}
+This map is dominant and generically finite. In fact at real
+strictly ordered $u$ the negative Jacobian is a graph
+Laplacian with positive edge weights $2c_{ij}/|u_i-u_j|^3$.
+It is nonsingular modulo constants. For a singleton set put
+$d_C=1$.
+
+\begin{prop}\label{partition}
+For arbitrary fixed positive interior coefficients,
+\begin{equation}\label{formula}
+           N=\sum_{\mathcal P}\ \prod_{C\in\mathcal P} 2 d_C,
+\end{equation}
+where $\mathcal P$ ranges over set partitions into connected
+induced subgraphs.
+\end{prop}
+
+\begin{proof}
+Multiply all interior coefficients by $\epsilon^2$ and take
+generic boundary parameters. This is equivalent to dividing
+the latter by $\epsilon^2$ and does not change $N$. Count
+solutions over Puiseux series as in Lemma~\ref{scaling}.
+Abbreviate
+\[
+             P_i(T)=A_i/T^2-B_i/(1-T)^2.
+\]
+
+No time tends to zero. If any did, group together all with
+the same leading term $\alpha\epsilon^r$, $r>0$, as one
+of them. Sum the equations over this group, cancelling
+internal forces. Differences with outside times have order
+at most $r$ in $\epsilon$, so after multiplication by
+$\epsilon^{2r}$ all outside forces vanish in the limit.
+This would give $\sum A_i=0$ on the group. The same argument
+at one, using $1-t_i$, would give $\sum B_i=0$. For a
+diverging group use $r<0$ and multiply by the same
+$\epsilon^{2r}$, giving $\sum(A_i-B_i)=0$. These
+contradict genericity.
+
+Each connected component $C$ of a common limiting time $T$
+must therefore satisfy
+\begin{equation}\label{aggregation}
+                       \sum_{i\in C}P_i(T)=0
+\end{equation}
+by summing over the component. Each such equation has two
+simple roots for general parameters, and disjoint nonempty
+sets have disjoint root pairs. Hence the equal-limit blocks
+are connected.
+
+In each block choose a reference vertex $i_0$ and set
+$u_i=(t_i-t_{i_0})/\epsilon$. The internal forces in the
+scaled equations become exactly $R^C_i(u)$. Their targets
+have limits $-P_i(T)$, which are generic subject to sum
+zero. Indeed, keeping fixed the sums of $A$ and $B$ in this
+block, one can vary the individual $A_i$ freely subject to
+their sum, while $T$ stays fixed. This works for either
+aggregate root and for every block at once. The map
+\eqref{internal} is finite \'etale over a dense open subset
+of its target. By properness over this open, the scaled
+offsets have finite limits in its domain and give one of
+$d_C$ distinct choices. This step excludes finer collisions
+and additional escaping scales.
+
+Conversely choose a partition and all the indicated limits.
+Use variables $t_{i_0}$ and the $u_i$ other than the reference
+in each block. Use as equations the block sum and all but
+the reference force equation. They extend regularly to
+$\epsilon=0$ at the chosen point. The limiting Jacobian is
+block triangular with the simple derivatives in
+\eqref{aggregation} and the invertible reduced Jacobians
+of \eqref{internal} on the diagonal. Each choice lifts
+uniquely. This proves \eqref{formula}.
+\end{proof}
+
+\subsection{The source of the degree loss}
+
+For a connected induced subgraph $H[C]$, denote by $T_C(x,y)$
+its Tutte polynomial. A \emph{complex equilibrium} on it
+means $u_i\in\C$ with adjacent values distinct and
+$R_i^C(u)=0$ for all $i$.
+
+\begin{thm}\label{base}
+For $k=|C|\ge2$,
+\begin{equation}\label{upper}
+               d_C\ \le\ 2^{k-1} T_C(1,0),
+\end{equation}
+with equality precisely when no connected induced subgraph
+on at least two vertices inside $C$ admits a complex
+equilibrium. The same absence condition on $H$ characterizes
+$N=2^m\acy(H)$. It holds for general coefficients and for
+all choices on forests.
+\end{thm}
+
+\begin{proof}
+Let $X_C$ be the projective reciprocal linear space obtained
+by taking the closure of
+\[
+           [x_{ij}]_{ij\in E(H[C])}
+               =\big[1/(u_j-u_i)\big]_{i<j,\,ij\in E(H[C])}.
+\]
+It has dimension $k-2$. Its degree is $T_C(1,0)$ by
+Proudfoot--Speyer~\cite[Lemma 2 and Theorem 4]{PS}. The homogeneous quadrics
+\[
+             Q_i(x)=\sum_{j\sim i,\ j\in C}
+                            \sigma_{ij}c_{ij}x_{ij}^2
+\]
+use the same $x_{ij}$ for both orientations of an edge.
+Their sum is zero. They give a generically finite rational
+map from $X_C$ to $\PP^{k-2}$ by \eqref{internal}. Its
+degree is $d_C/2$, since a general projective solution
+lies in the torus and there are two scalings to attain
+a prescribed nonzero affine target.
+
+Intersecting with $k-2$ general quadrics of this system gives
+the bound, with strict loss if there is any base point. For
+clarity, at each step intersect the retained cycle properly
+with a general member, then discard components contained in
+the base locus. The degree doubles before discarding, by
+B\'ezout. The retained components are always the closure of
+the intersection outside the base locus with its cycle
+multiplicities. If the base locus has a component of maximum
+dimension $b$, either positive degree has already been
+discarded or that component must occur by the time the
+intersection has dimension $b$. Thus a nonempty base locus
+forces strict loss. With empty base locus equality follows
+immediately. When $k=2$ the space is a point with nonzero
+quadrics and $d_C=2$.
+
+By~\cite[Proposition 5]{PS}, supports on a reciprocal linear
+space are flats, and on a fixed support we have the torus
+part of the reciprocal of the projected linear space.
+Graphic flats are unions of the full edge sets on their
+connected components, and projection allows arbitrary
+potentials on each such component. Thus a common zero of
+the quadrics gives an equilibrium on a connected induced
+subgraph with at least one edge. Conversely any such
+equilibrium gives a base point by setting the coordinates
+on all other edges equal to zero.
+
+For a fixed connected graph on $h\ge2$ vertices, potential
+tuples modulo translation and scale have dimension $h-2$.
+For each tuple with adjacent values distinct, equilibrium
+imposes $h-1$ independent linear conditions on the edge
+coefficients by the incidence rank. Hence general coefficients
+avoid equilibria on all the finitely many induced subgraphs.
+On a tree, a leaf already prevents equilibrium.
+
+For general interior coefficients the number of roots with
+generic boundary data is that of Theorem~\ref{general}.
+Here $b(G)=\acy(H)$ because all boundary orientations are
+forced and all acyclic interior orientations work. In
+\eqref{formula} all terms are positive and general
+coefficients maximize every $d_C$ simultaneously. Any
+equilibrium already lowers the term from the partition
+with a single block. This proves the total criterion.
+\end{proof}
+
+\subsection{An explicit loss on cycles}
+
+Take $H$ to be a simple cycle on $m\ge3$ vertices. Traverse
+it in either direction and let $a$ edges agree with increasing
+index and $b=m-a$ disagree. With interior coefficients one put
+\[
+  q(a,b)=
+     \begin{cases}
+       \tfrac12\binom{a}{a/2}\binom{b}{b/2}
+                  &\text{if both }a,b\text{ are even},\\
+        0&\text{otherwise}.
+     \end{cases}
+\]
+Then the number and group are
+\begin{equation}\label{cycle}
+             N=2^m(2^m-2)-4q(a,b),\qquad S_N .
+\end{equation}
+Indeed, every proper connected induced subgraph is a tree.
+On the full cycle, at a base point the squares $x_e^2$ form
+a circulation in the increasing-index orientation. Hence
+up to overall scaling they equal $+1$ on the forward edges
+and $-1$ on the backward edges. This forces full support.
+In the torus, the single relation on the reciprocal space is
+$\sum_e \sigma_e/x_e=0$, with $\sigma_e=1$ on forward and
+$-1$ on backward edges. The choices $\pm1$ and $\pm\sqrt{-1}$
+must balance separately, giving $q(a,b)$ points projectively.
+Each is smooth on the reciprocal space. The full set of
+force quadrics has injective differential on its projective
+tangent space there, since squaring is \'etale on the
+projective torus and the projective circulation space is
+a point. Thus $m-2$ general members cut each base point
+simply. The loss is $q(a,b)$ in projective degree, twice
+that in $d_{[m]}$ and four times that in \eqref{formula}.
+The general number uses $\acy(H)=2^m-2$, as claimed.
+
+For instance take edges $12,13,24,34$. There are two base
+points and the degree falls from $224$ to $216$. This can
+be seen with actual unit cubes and one of every boundary
+job. Take
+\[
+             (t_1,t_2,t_3,t_4)
+                 =(1/20,49/100,51/100,19/20).
+\]
+Choose $B_1=1/4$, $A_4=1/4$, $A_2=1/4$, $B_3=1/4$,
+solving \eqref{F} for the complements. All the resulting
+coefficients lie strictly between zero and one, as can
+be checked by substitution. Thus a real open set of
+strict inputs exists. Only the generic degree on this
+open set is asserted.
+
+
+\paragraph{Reproducible root certificates.}
+The accompanying program \texttt{check\_geodesics.py} gives a
+separate test of the two lower bounds. In cyclic vertex order
+$1,2,4,3$ use
+\[
+           A=(2,3,7,13),\qquad B=(19,17,5,23)
+\]
+and the signed cyclic coefficients $10^{-24}(1,1,-1,-1)$
+or $10^{-24}(1,1,-1,-2)$. The sign records only edge
+orientation. Multiplying all coefficients by $10^{24}$ gives
+the equivalent problems with interior coefficients one, or
+one except for the doubled last job. For these algebraic
+tests there is no restriction on the size of the boundary
+coefficients.
+
+Approximate roots are predicted from the blocks in
+\eqref{formula}. The direct acceptance check takes place
+in the original four time coordinates. With the maximum
+over coordinates of $|\Re z|+|\Im z|$ as norm, the program
+uses a Gaussian rational center $t$ and matrix $M$ in each
+ball of radius $r=10^{-36}$. It checks
+$\|MF(t)\|<r/2$ and $\|I-MJ(x)\|<1/2$ throughout the
+ball. For the latter, a term $c/l(x)^2$ of a component,
+with affine denominator and linear part of coefficient
+$1$-norm $\alpha$, has second derivative bounded there by
+\[
+       6|c|\alpha^2\left(\frac{a}{1-\alpha r a}\right)^4,
+               \qquad a=\|1/l(t)\|,\qquad \alpha r a<1 .
+\]
+This follows by the geometric series and submultiplicativity.
+The contraction $x\mapsto x-MF(x)$ gives a simple root in
+each ball since $MJ$ is invertible there. Rational comparisons
+give $216$ and $224$ pairwise disjoint balls respectively.
+These checks do not certify a Galois group.
+
+\section{Attainment in unit cubes}
+
+For the path $1,\ldots,m$ all internal coefficients are one.
+Take $t_1=1/(4m)$, $t_m=1-1/(4m)$, with the intervening
+times equally spaced, of step $h$. At the middle vertices
+the two interior terms cancel, so take $A_i=t_i^2/4$,
+$B_i=(1-t_i)^2/4$. At the first vertex take
+\[
+             B_1=(1-t_1)^2/4,\qquad
+             A_1=t_1^2(1/4+1/h^2),
+\]
+and reverse the choices at the last. All are strictly
+between zero and one since $h>1/(2m)$. This realizes
+strict endpoints in unit cubes. The tree case of
+Theorem~\ref{base} proves $N=2^m 2^{m-1}$, with group given
+by Section~\ref{monosec}. For $m=2$, label the five jobs
+$01,02,12,13,23$ in that order. The covering relations
+on the labels are $1<3$, $1<4$, $2<5$, $3<5$, exactly
+the example of~\cite[Proposition 8.5]{AOS}.
+
+Next take $H$ complete. Its acyclic orientations are the
+$m!$ linear orders. Choose positive integral interior
+coefficients in the nonempty Zariski open of
+Theorem~\ref{base}, possible by Zariski density of the
+positive integral grid. Realize each coefficient by that
+many parallel unit jobs. Choose any strictly ordered
+times. Equations~\eqref{F} can be solved for positive
+$A_i,B_i$, by taking the two positive terms sufficiently
+large with prescribed difference. Choose enough parallel
+boundary jobs to realize these totals as sums of squares
+of displacements strictly between zero and one. They
+are independent input coordinates, since the jobs on the
+first and last stages range freely in their cells. The
+calibration proves straightness, and the Hessian gives
+an open set. Section~\ref{monosec} now supplies the
+degree and the full symmetric group in the unit model.
+
+For $m=1$ use jobs $01,01,12,02$. The continuing job
+records the time $\sqrt A/(\sqrt A+\sqrt B)$, with $A$
+the sum of two independent squares and $B$ one square.
+It has degree two and group $S_2$. This completes the
+proof of Theorem~\ref{mono}.
+
+\paragraph{Rational endpoints.}
+The full groups and degrees in the unit examples can also
+be attained at rational input. In the strict real open set,
+take a small box about a rational point $p$ avoiding the
+exceptional algebraic loci for the generic description of
+the cover. Substitute each parameter $x_i=p_i+1/T_i$.
+This is birational. By Hilbert irreducibility (see~\cite{Serre}) in its integral
+form one can specialize the $T_i$ to integers retaining the
+generic Galois group and avoiding any prescribed proper
+algebraic subset. In particular one can require every
+$|T_i|$ to exceed a fixed bound, excluding just finitely
+many coordinate hyperplanes. Apply this to a primitive
+element of the splitting field, also avoiding the
+discriminants and denominators in both directions between the
+primitive element and the roots, including the expressions
+for differences and for the recovered times. The resulting input lies in
+the box, and the breakpoint coordinate on the actual
+geodesic is one of the conjugate roots. This argument gives
+existence, without a bound on the rational heights.
+
+\paragraph{Scope.}
+Theorems~\ref{general} and~\ref{mono} use different inputs.
+Independent edge lengths are useful for the count, whereas
+unit cubes impose special interior constants. For a general
+poset or a general event graph lacking one of the boundary
+jobs at some vertices, the paper gives no complete
+classification of the specialized Galois group. The
+condition that a given sequence can be traversed strictly
+is also separate from counting complex solutions.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AEP}
+F.~Ardila-Mantilla, C.~Eur and R.~Penagui\~ao,
+\emph{The tropical critical points of an affine matroid},
+\arx{2212.08173v3}, Theorem 1.2.
+\bibitem{AOS}
+F.~Ardila, M.~Owen and S.~Sullivant,
+\emph{Geodesics in $\mathrm{CAT}(0)$ cubical complexes},
+\arx{1101.2428v1}, especially Sections 2, 4, 5 and 8.
+\bibitem{EFSS}
+C.~Eur, T.~Fife, J.~A.~Samper and T.~Seynnaeve,
+\emph{Reciprocal maximum likelihood degrees of diagonal
+linear concentration models}, \arx{2011.14182v2}.
+\bibitem{Hayashi}
+K.~Hayashi, \emph{A polynomial time algorithm to compute
+geodesics in $\mathrm{CAT}(0)$ cubical complexes},
+\arx{1710.09932v2}.
+\bibitem{Cube}
+W.~Nilsson, with AI assistance, \href{https://github.com/WillyNilsson/ResearchReplay/blob/68666e7bec4c2a33d0ff0c5207cea6bca3b0e3d7/research-notes/realization-and-rigidity/cubes/Cubical.pdf}{\emph{Hadamard limits, barycenters and tensor prices on
+$\mathrm{CAT}(0)$ cube complexes}}, companion research draft,
+January 2027, Section 3.
+\bibitem{PS}
+N.~Proudfoot and D.~Speyer, \emph{A broken circuit ring},
+\arx{math/0410069v2}, Lemma 2, Theorem 4 and Proposition 5.
+\bibitem{Serre}
+J.-P.~Serre, \emph{Topics in Galois Theory}, second edition,
+A K Peters, 2008, Chapter 3.
+\end{thebibliography}
+\end{document}

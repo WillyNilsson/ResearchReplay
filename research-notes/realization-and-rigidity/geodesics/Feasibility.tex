@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,tikz,booktabs,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Which maximal cells can a cubical geodesic visit?},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cell sequences of cubical geodesics}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{\textbf{\color{ink}Which maximal cells can a cubical geodesic visit?}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a criterion for Problem 8.2 of Ardila, Owen and
+Sullivant. For a prescribed valid sequence of maximal cells
+in a finite poset cubing, introduce ordered event times at
+the changes of cell. Feasibility is decided by bipartite flow
+conditions at the events, with rates set by reciprocal squares
+of time differences. The endpoints have been eliminated.
+For ascending antichain posets, each flow condition reduces
+to a comparison of two sums. There are at most $k-3$ free
+time variables for a sequence of $k\ge3$ cells. Every ascending
+antichain poset with at most four maximal cells is straight.
+The five-cell obstruction of Ardila, Owen and Sullivant shows
+sharpness. In width two we obtain a linear test on binary
+words, reducing to balance when consecutive maximal antichains
+always intersect.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written
+proofs. No priority claim, external peer review or formal verification.
+
+\section{Posets and events}
+
+For a nonempty finite poset $P$ use the unit cubing
+\[
+  X_P=\big\{x\in[0,1]^P:x_j>0\Longrightarrow x_i=1
+                                       \text{ whenever }i<_{P}j\big\}
+\]
+with its intrinsic Euclidean length metric. This is the
+$\CAT$ cubical complex of the poset without inconsistent
+pairs~\cite[Section 2]{AOS}. Each maximal antichain $M$
+gives a maximal cube, with free coordinates in $M$, ones
+strictly below $M$, and zeros elsewhere. All maximal cubes
+are obtained this way. The bottom and top cubes correspond
+to $\min P$ and $\max P$.
+
+A valid sequence in the sense of~\cite[Definition 4.2]{AOS}
+has maximal antichains $M_1,\ldots,M_k$ with strictly
+increasing ideals $I_r=\downarrow M_r$, such that
+\[
+  I_1=M_1,\qquad I_k=P,\qquad I_r\setminus I_{r-1}\subseteq M_r
+                                                       \quad(r>1).
+\]
+In particular $M_1=\min P$ and $M_k=\max P$. We say the
+sequence is \emph{realized} when a geodesic from the relative
+interior of the bottom cube to that of the top cube visits
+the relative interiors of exactly these maximal cubes in order.
+We also explain the variant allowing additional visits.
+An \emph{ascending antichain poset} here means the ideals
+of \emph{all} maximal antichains are linearly ordered. It is
+\emph{straight} when a geodesic visits all their relative
+interiors. These are the questions of~\cite[Problem 8.2]{AOS}.
+We justify the endpoint convention after Lemma~\ref{flows}.
+
+An element incomparable to every other occurs in every
+maximal antichain and gives an independent unit interval factor.
+Delete all such elements. A geodesic projects to a geodesic
+up to a constant change of speed in a Euclidean product, and
+one can lift a geodesic by keeping those coordinates fixed in
+$(0,1)$. Their deletion therefore preserves realizability.
+The one-cell case is immediate, so in what follows $k\ge2$,
+and no element is both minimal and maximal.
+
+Each coordinate $i$ occurs in a consecutive interval of
+stages, say
+\[
+               i\in M_r \quad\Longleftrightarrow\quad s_i<r\le t_i,
+                       \qquad 0\le s_i<t_i\le k .
+\]
+Indeed, it enters at the first ideal containing it, and
+ceases to be maximal only when a successor has entered.
+In particular $i<_{P}j$ implies $t_i\le s_j$.
+Call $i$ an \emph{endpoint coordinate} if $s_i=0$ or $t_i=k$,
+and \emph{internal} otherwise. Write $D$ for the set of internal
+coordinates. At event $r$, $0<r<k$, define a bipartite graph by
+\[
+ E_r=\{i:t_i=r\},\qquad S_r=\{j:s_j=r\},\qquad
+           i\sim j\ \Longleftrightarrow\ i<_{P}j
+                   \quad(i\in E_r,\ j\in S_r).
+\]
+The two sides are nonempty. Every vertex has a neighbor
+since a coordinate removed or added must be comparable
+to some coordinate of the other maximal antichain, and
+coordinates common to both are incomparable with it.
+
+\begin{thm}[Event test]\label{test}
+The sequence is realized if and only if there are times
+$u_0<\cdots<u_k$ satisfying the following conditions.
+Set
+\[
+              h_i=(u_{t_i}-u_{s_i})^{-2}.
+\]
+At every event, for every subset $A$ of either side of
+its graph, with neighbor set $N(A)$, require
+\begin{equation}\label{hall}
+              \sum_{i\in A\cap D} h_i
+                         \ \le\ \sum_{j\in N(A)}h_j .
+\end{equation}
+The inequality must be strict whenever
+$A\cup N(A)$ contains an endpoint coordinate.
+
+If $k\ge3$, one can set $u_0=u_1=0$ and $u_{k-1}=u_k=1$
+in this test, keeping $u_1<\cdots<u_{k-1}$. Interpret any
+resulting infinite rate as $+\infty$ on the right. Only the
+$k-3$ intermediate times remain.
+\end{thm}
+
+For an ascending antichain poset list all maximal antichains in
+their ideal order. This list is valid. In fact, for
+$i\in I_r\setminus I_{r-1}$ choose a maximal antichain
+containing $i$. Its ideal contains $i$, so contains $I_r$.
+It follows that $i$ is still maximal in $I_r$. Every
+incomparable pair occurs together in some maximal antichain,
+so every event graph of this list is complete bipartite.
+
+\begin{cor}[Straightness]\label{ascending}
+An ascending antichain poset is straight precisely when the
+times of Theorem~\ref{test} can be chosen so that at every event
+\begin{equation}\label{sums}
+        \sum_{i\in E_r\cap D} h_i\le\sum_{j\in S_r}h_j,\qquad
+        \sum_{j\in S_r\cap D} h_j\le\sum_{i\in E_r}h_i .
+\end{equation}
+Both inequalities must be strict if $E_r\cup S_r$ contains
+an endpoint coordinate. Otherwise the internal rates balance
+exactly.
+\end{cor}
+\begin{proof}
+For a complete bipartite graph it suffices to test each
+entire side in~\eqref{hall}. A geodesic visiting all maximal
+cells must do so in their ideal order, as proved below.
+\end{proof}
+
+All denominators in the strict-time test are positive, so
+real quantifier elimination gives a decision procedure.
+One can also keep flows for a polynomial-size system of
+equations and inequalities of degree at most three, as in
+Lemma~\ref{flows}. We claim no polynomial time bound in general.
+
+\section{Conservation of squared speeds}
+
+\begin{lem}\label{flows}
+Every geodesic between the indicated endpoint interiors has
+a valid sequence of visited maximal cubes. A prescribed valid
+sequence is realized precisely when there are times
+$u_0<\cdots<u_k$, rates $f_i>0$, and nonnegative numbers
+on the edges of each event graph such that
+\begin{equation}\label{rates}
+ \begin{aligned}
+           f_i (u_{t_i}-u_{s_i})^2 &= 1 &&(i\in D),\\
+           f_i (u_{t_i}-u_{s_i})^2 &< 1 &&(i\notin D),
+ \end{aligned}
+\end{equation}
+and the edge numbers incident to any vertex $i$ sum to $f_i$.
+The rates are the squared coordinate speeds when the path
+is parameterized on $[u_0,u_k]$.
+\end{lem}
+\begin{proof}
+We give the chain argument of~\cite[Theorem 5]{cubes} in the
+needed form. For fixed endpoints $x,y$ put
+$\Delta_i=y_i-x_i$, positive for every $i$ by our deletion
+of independent factors. For a probability law on chains of
+$P$ write $r_i$ for the probability of containing $i$. Then
+\[
+             x'\longmapsto\sum_i\sqrt{r_i}\,x'_i
+\]
+is $1$-Lipschitz. In each cell its free coordinates form an
+antichain, whose $r_i$ sum to at most one. Taking lengths of
+piecewise linear paths in cells proves the assertion. Thus
+\[
+              d(x,y)\ge L:=\max\sum_i\Delta_i\sqrt{r_i}
+\]
+over all chain laws. The maximum exists by compactness, and at
+an optimum all $r_i>0$, since mixing a small mass $\eta$ on
+a missing singleton gains order $\sqrt{\eta}$ and costs only
+$O(\eta)$. Put $d_i=\Delta_i/\sqrt{r_i}$. Differentiation
+toward the point mass at a chain $C$ gives
+\[
+           \sum_{i\in C}d_i\le\sum_i r_i d_i=L.
+\]
+Equality holds on every chain of positive probability by
+averaging.
+
+Move coordinate $i$ at speed $\sqrt{r_i}$ for time $d_i$,
+starting when all its predecessors have finished, or at
+zero for a minimal element. Its finishing time is the longest
+duration sum over chains ending there. All finish by $L$,
+each order constraint is respected, and the speed on each
+linear segment is at most one since the moving coordinates
+form an antichain. This constructs a unit-speed minimizing
+path, hence the unique geodesic. Every chain of positive
+probability runs from time zero to time $L$ without gaps,
+because its disjoint motion intervals already have total
+length $L$. It contains a minimal and a maximal element
+since a chain attaining $L$ cannot be extended.
+
+Between successive distinct start or finish times, the
+moving coordinates are a maximal antichain. Indeed every
+coordinate belongs to a chain of positive probability, so
+each inactive one is comparable to a moving one on that
+chain. The moving coordinates are exactly those with values
+strictly between zero and one there. The ideals consist
+of coordinates already started, with all new ones moving.
+Every interior event has both a start and a finish by the
+gapless chain property. This proves validity, including
+strict increase of ideals. At an event the interior coordinates
+are just those continuing through it, a proper subset of the
+preceding maximal antichain. Hence no extra maximal cube
+is visited in its relative interior at a single time.
+
+Set $f_i=r_i$ and take $u_r$ to be the event times with
+$u_0=0$ and $u_k=L$. Formula~\eqref{rates} follows because
+$\Delta_i=1$ for internal coordinates and
+$0<\Delta_i<1$ for endpoint coordinates. Send the probability
+of each chain across every event where one element of it
+finishes and the next starts. This gives the required edge
+numbers.
+
+Conversely, from feasible times and rates set
+$\Delta_i=\sqrt{f_i}(u_{t_i}-u_{s_i})$. Start minimal
+coordinates at $1-\Delta_i$ and other coordinates at zero.
+Move coordinate $i$ at speed $\sqrt{f_i}$ on
+$[u_{s_i},u_{t_i}]$ and keep it constant otherwise.
+The order constraints hold by $t_i\le s_j$ for $i<_{P}j$.
+The resulting endpoint in the top cube has value
+$\Delta_i$ for maximal coordinates and one elsewhere.
+The maximal cubes are visited exactly as required.
+
+By conservation,
+$F=\sum_{i\in M_r} f_i$ is the same at every stage, and the
+speed is $\sqrt F$. The edge numbers decompose into a law
+on chains with marginals $f_i/F$. Start at a minimal $i$
+with probability $f_i/F$, and when $i$ finishes continue to
+$j$ with probability equal to its edge number divided by $f_i$.
+The rates at starting vertices give the marginals by induction.
+The chain lower bound for this law is
+\[
+          \sum_i \Delta_i\sqrt{f_i/F}
+             =\frac1{\sqrt F}\sum_i f_i(u_{t_i}-u_{s_i})
+             =\sqrt F (u_k-u_0).
+\]
+This equals the length of the constructed path.
+\end{proof}
+
+If a geodesic visits both the bottom and top interiors,
+orient it from the former to the latter. Truncating there
+does not lose any other interior visits. Indeed, after deleting
+independent factors, the segment between these points starts
+by strictly increasing every minimal coordinate. Its backward
+extension therefore stays in the bottom cube. As long as
+all minimal coordinates are less than one, all others must
+be zero, and linear motion in that cube can only decrease
+the minimal coordinates going backward. The argument at the
+top cube is symmetric. This justifies the endpoint convention.
+
+If additional visits between those prescribed are allowed,
+apply the test to all valid sequences containing the specified
+one as a subsequence. There are finitely many, each of length
+at most $|P|$ by strict ideal increase. Lemma~\ref{flows}
+proves necessity and sufficiency for this variant as well.
+
+\section{Eliminating the endpoints}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+For fixed times in Lemma~\ref{flows}, an internal vertex
+has prescribed rate $h_i$ at every event where it occurs.
+An endpoint coordinate occurs at exactly one event, with
+an independently adjustable rate in $(0,h_i)$. Thus each event
+can be treated separately.
+
+On a bipartite graph $E,S$, nonnegative edge numbers with
+incident sums in closed intervals $[\ell_i,b_i]$,
+$0\le \ell_i\le b_i$, exist exactly when
+\begin{equation}\label{closed}
+         \sum_{i\in A}\ell_i\le \sum_{j\in N(A)} b_j
+                        \qquad(A\subseteq E\text{ or }A\subseteq S).
+\end{equation}
+For clarity, add a vertex $w$, use arcs $w\to E$ and $S\to w$
+with those intervals, and orient the graph edges $E\to S$
+with arbitrary nonnegative flow. A circulation is feasible
+when on every cut the entering lower bounds sum to at most
+the outgoing upper bounds. This follows from max-flow
+min-cut by subtracting lower bounds and routing the resulting
+imbalances from an extra source to an extra sink. For
+a cut set excluding $w$, finite outgoing capacity requires
+the selected vertices of $S$ to include all neighbors of
+the selected vertices $A$ of $E$. The strongest test takes
+exactly $N(A)$, giving~\eqref{closed}. Taking complements
+for cut sets containing $w$ gives the other side.
+
+Use $[\ell_i,b_i]=[h_i,h_i]$ for internal vertices and
+$[\varepsilon,h_i-\varepsilon]$ for endpoint coordinates
+with a common $\varepsilon>0$. Feasibility for some sufficiently
+small positive $\varepsilon$ is precisely the open interval
+requirement, since there are finitely many vertices. Each
+condition~\eqref{closed} then reduces at $\varepsilon=0$
+to~\eqref{hall}. It tightens for positive $\varepsilon$ exactly
+when $A\cup N(A)$ contains an endpoint coordinate. This proves
+the strictness rule by finiteness of the tests.
+
+Finally, increasing $u_0$ up to $u_1$ and decreasing $u_k$
+down to $u_{k-1}$ only enlarges capacities on the right of
+\eqref{hall}. Every condition affected is strict. Hence if
+the tests pass in this limit, they still pass on moving
+these two times slightly outward, with any infinite capacity
+replaced by a sufficiently large finite one. For $k\ge3$
+a common translation and positive rescaling now give the
+normalization stated in the theorem.
+\end{proof}
+
+\section{Sharp tests for short lists}
+
+For $k=2$ every valid sequence is realized, since every
+event coordinate is an endpoint coordinate and no event
+vertex is isolated. For $k\ge3$ use the normalization of
+Theorem~\ref{test}. The first and last events impose no
+conditions. At the first event all ending vertices have
+infinite capacity and zero lower bound, and the last event is
+symmetric. Thus any valid sequence of three cells is realized.
+
+For $k=4$ the sole remaining event is $r=2$, with
+$u_2=x\in(0,1)$. Every ending vertex has capacity $x^{-2}$
+and every starting vertex has capacity $(1-x)^{-2}$.
+For an ascending antichain poset take $x$ with
+\[
+               |E_2|x^{-2}=|S_2|(1-x)^{-2}
+\]
+if there are no endpoint coordinates at this event.
+More generally replace each endpoint contribution to the
+counts by $1/2$ on the respective side, then solve the
+same equation. Each weighted count is positive and this
+choice satisfies~\eqref{sums}. This proves straightness
+through four maximal cells.
+
+For an arbitrary valid sequence of four cells the test
+instead consists of linear inequalities in
+$z=(x/(1-x))^2>0$. They are
+\[
+        |A\cap D|\le z|N(A)|\quad(A\subseteq E_2),\qquad
+        z|A\cap D|\le |N(A)|\quad(A\subseteq S_2)
+\]
+with the strictness rule of Theorem~\ref{test}.
+For example, take the disjoint union of two posets, each an
+ordinal sum of four antichains, of sizes $(1,1,1,1)$ and
+$(1,1,2,1)$. The sequence taking equal layer indices in
+the two posets is valid. The two components at event $2$
+would force $z=1$ and $z=1/2$ respectively. Hence the exact
+sequence cannot be realized.
+
+\subsection{Five maximal cells}
+
+\begin{prop}\label{five}
+Suppose an ascending antichain poset has exactly five maximal
+cells. Put
+\[
+ a=|E_2\cap D|,\qquad e=|S_3\cap D|,\qquad
+ b=|S_2\cap E_3|,\qquad c=|S_2|-b,\qquad d=|E_3|-b.
+\]
+It is straight precisely when
+\begin{equation}\label{five-test}
+                      b>0\quad\text{or}\quad ae<cd.
+\end{equation}
+\end{prop}
+\begin{proof}
+Only events 2 and 3 need testing. For this calculation set
+$u_0=u_1$, $u_4=u_5$ as in Theorem~\ref{test} and choose
+the scale so $u_3-u_2=1$. Put $x=u_2-u_1>0$ and $y=u_4-u_3>0$.
+
+At each of the two events,~\eqref{sums} is equivalent to
+balancing the rates exactly after multiplying each endpoint
+capacity by a freely chosen factor in $(0,1)$. This follows
+by intersecting the two possible intervals of sums, which
+are open intervals or singletons according to the presence
+of endpoint coordinates. All $b$ coordinates running from
+event 2 to event 3 are internal. Thus for counts
+$A,E,C,H$ of $E_2,S_3,S_2\setminus E_3,E_3\setminus S_2$
+respectively, counting each internal vertex as one and each
+endpoint vertex with its adjustable factor, the test becomes
+\[
+             \frac A{x^2}= b+\frac C{(1+y)^2},\qquad
+             \frac E{y^2}= b+\frac H{(1+x)^2}.
+\]
+
+If $b>0$, any such counts work. Solving the first equation
+for $x$ gives a continuous positive function of $y\ge0$
+bounded above by $\sqrt{A/b}$. Solving the second for $y$
+and composing gives a continuous self-map of $[0,\sqrt{A/b}]$
+with a positive fixed point.
+If $b=0$, both $C,H$ are positive. We need
+$x=\sqrt{A/C}(1+y)$ and $y=\sqrt{E/H}(1+x)$. This is
+possible precisely when $AE<CH$. The infima of $A,E$
+are $a,e$, while the suprema of $C,H$ are $c,d$, and all
+adjustments are independent. This proves~\eqref{five-test}.
+\end{proof}
+
+For the example of~\cite[Example 8.1]{AOS} the covers are
+$1<2$, $2<4$, $2<5$, $3<5$, $5<6$. The maximal antichains
+in order are
+\[
+  \{1,3\},\quad\{2,3\},\quad\{3,4\},\quad\{4,5\},\quad\{4,6\}.
+\]
+Here $a=e=c=d=1$ and $b=0$, giving the obstruction at equality
+in~\eqref{five-test}. Thus the bound of four cells is sharp.
+
+\section{Two tests for longer lists}
+
+\subsection{Single-stage coordinates}
+
+\begin{prop}\label{coercive}
+If an ascending antichain poset has a coordinate occurring
+in just that stage for each of the stages $3,\ldots,k-2$,
+then it is straight.
+\end{prop}
+\begin{proof}
+Assume $k\ge5$. Use the normalization in Theorem~\ref{test}.
+Give every internal coordinate weight $w_i=1$ and every
+endpoint coordinate weight $w_i=1/2$. Minimize
+\[
+             \mathcal E(u)=\sum_{i:\ u_{s_i}\ne u_{t_i}}
+                       \frac{w_i}{u_{t_i}-u_{s_i}}
+\]
+over $0=u_1<u_2<\cdots<u_{k-2}<u_{k-1}=1$, with $u_0=u_1$
+and $u_k=u_{k-1}$. The terms omitted throughout are those
+confined to the very first or last stage. At every boundary
+point some gap closes. The hypothesis gives a term diverging
+for the gaps in stages $3,\ldots,k-2$. For the gap in stage
+2 use any coordinate ending at event 2, and for that in
+stage $k-1$ use any coordinate starting at event $k-2$.
+Thus the minimum is attained in the open simplex.
+Differentiating in each variable equates incoming and outgoing
+weighted rates at its event, giving~\eqref{sums}.
+\end{proof}
+
+\subsection{Single exchanges and width two}
+
+Suppose the poset is ascending, with every change of maximal
+antichain either a \emph{cut}, when the consecutive antichains
+are disjoint, or a \emph{single exchange}, when one coordinate
+leaves and one enters. This includes every ascending poset
+of width at most two. Separate the sequence into blocks at
+the cuts. In each block connect the two coordinates exchanged
+at every change. The resulting chains of coordinates, including
+singletons, partition that block's coordinates. We call them
+tracks. Each track contains precisely one coordinate in each
+stage of the block.
+
+\begin{prop}\label{linear}
+Under these assumptions straightness is equivalent to the
+following linear feasibility problem. Choose positive stage
+durations $\delta_r$ and a positive number $\theta_T$ for
+each track $T$. For every coordinate $i$ in track $T$, impose
+\[
+          \sum_{s_i<r\le t_i}\delta_r
+                          \quad\begin{cases}
+                               =\theta_T & (i\in D),\\
+                               <\theta_T & (i\notin D).
+                          \end{cases}
+\]
+\end{prop}
+\begin{proof}
+At a single exchange the rates agree by Lemma~\ref{flows}.
+Take $\theta_T$ to be the reciprocal square root of the common
+rate along $T$, and $\delta_r=u_r-u_{r-1}$. These satisfy the
+conditions.
+
+Conversely, from a solution, in each block separately multiply
+all its durations and all its $\theta_T$ by the same number
+\[
+                    \left(\sum_{T\text{ in block}}\theta_T^{-2}
+                    \right)^{1/2}.
+\]
+After this change the rates $\theta_T^{-2}$ sum to one on
+every stage. Set $f_i$ equal to its track's new rate and
+use the cumulative new times. Then~\eqref{rates} holds.
+The exchange graphs inside a block have only one edge.
+At cuts the graph is complete bipartite, and both sides have
+total rate one. Assign each cut edge the product of its
+two rates. Lemma~\ref{flows} applies.
+\end{proof}
+
+All inequalities with a strict positive slack can be required
+to have slack at least one, since the system is homogeneous.
+The resulting linear program has polynomial size in the
+given list. This addresses existence of an interior visit
+to every maximal cube. Rationality of breakpoints for fixed
+rational endpoints in width two is studied in
+\cite[Proposition 8.4]{AOS}.
+
+\section{Width two and balanced words}\label{words}
+
+For a block of width two name the two tracks $A,B$.
+Record the single exchanges as a word of length $m$ in
+these letters, naming the track that changes. Write $a_h$
+for the number of $A$'s among the first $h$ letters,
+$0\le h\le m$. Call an end of the block \emph{fixed}
+when it abuts a cut, and \emph{free} when it is a global
+endpoint. A word is \emph{balanced} if any two contiguous
+subwords of equal length differ by at most one in their
+numbers of $A$'s.
+
+\begin{thm}\label{word}
+A width-two block passes the linear test of
+Proposition~\ref{linear} if and only if there are $0<\alpha<1$
+and $\rho$ satisfying
+\begin{equation}\label{floor}
+           a_h<h\alpha+\rho<a_h+1\qquad (0\le h\le m),
+\end{equation}
+with the following extra conditions at fixed ends:
+\[
+ \rho=\alpha\quad\text{if the left end is fixed},\qquad
+ (m+1)\alpha+\rho=a_m+1\quad\text{if the right end is fixed}.
+\]
+In particular, for an ascending antichain poset of width two
+with no cuts, straightness is equivalent to balance of its
+word. When both ends of a block are fixed the slope is
+forced to be $(a_m+1)/(m+2)$.
+\end{thm}
+\begin{proof}
+Normalize $\theta_A+\theta_B=1$ and put $\alpha=\theta_B$.
+By Proposition~\ref{linear} each track's exchanges lie on
+a time grid
+\[
+           T_A(j)=x_A+(j-1)\theta_A,\qquad
+           T_B(j)=x_B+(j-1)\theta_B .
+\]
+Time zero is the beginning of the block, and
+$0<x_i\le\theta_i$ is the first grid time on track $i$.
+At a fixed left end $x_i=\theta_i$. At a free left end
+take $x_i<\theta_i$. At a fixed right end the two next
+grid times after the recorded exchanges coincide at that
+end. A free right end occurs strictly between the last
+exchange and both next grid times. A track with no exchange
+has its first grid time at or beyond the right end, with
+the same rules. These descriptions are equivalent to the
+full and partial durations in Proposition~\ref{linear}.
+
+For each prefix with $a_h$ exchanges on $A$ and $h-a_h$
+on $B$, the two previous grid times precede the two next
+ones. This amounts to
+\[
+  T_A(a_h)<T_B(h-a_h+1),\qquad
+  T_B(h-a_h)<T_A(a_h+1).
+\]
+The two inequalities are exactly~\eqref{floor} for
+$\rho=x_B-x_A+\theta_A$. The fixed-end rules give the two
+additional equalities in the theorem. Conversely, if the
+left end is free, every $0<\rho<1$ is obtained from
+$0<x_i<\theta_i$, since $x_B-x_A$ ranges over
+$(-\theta_A,\theta_B)$. If it is fixed use the prescribed
+first times. The prefix inequalities enforce precisely
+the required exchange order. End the block at the next
+common grid time for a fixed right end, or at any strictly
+intermediate time for a free one.
+
+For free ends, eliminating $\rho$ from~\eqref{floor} gives
+\[
+             \frac{a(U)-1}{|U|}<\alpha<
+             \frac{a(U)+1}{|U|}
+\]
+for each nonempty contiguous subword $U$, where $a(U)$
+counts its $A$'s. This implies balance. Conversely, if
+balance holds but the interval intersection is empty, choose
+$U,V$ minimizing $n+m'$ with $n=|U|$, $m'=|V|$ and
+\[
+             \frac{a(U)-1}{n}\ge\frac{a(V)+1}{m'} .
+\]
+This choice exists since each lower bound is less than one
+and each upper bound positive. Equal lengths violate balance.
+If $n>m'$, delete the first $m'$ letters of $U$. Their
+$A$-count is at most $a(V)+1$, so the displayed inequality
+holds for the shorter $U$. If $m'>n$, delete the first
+$n$ letters of $V$, removing at least $a(U)-1$ occurrences
+of $A$. Again the inequality persists. These contradictions
+prove the converse.
+\end{proof}
+
+A width-one block is a single stage and always passes.
+Thus~\eqref{floor} gives a test for every ascending
+antichain poset of width at most two, by applying it block
+by block. For instance the five-cell example above has the
+word $AABB$, with the two factors $AA$ and $BB$ witnessing
+failure of balance.
+
+\paragraph{Counting exchange words.}
+For completeness, with two free ends the number of admissible
+words of length $m$ on named tracks is the classical count
+for finite Sturmian factors~\cite{mignosi},
+\[
+               1+\sum_{q=1}^m(m+1-q)\varphi(q),
+\]
+where $\varphi$ is Euler's totient. We include the count
+to describe the size of the family surviving the test.
+In this count a track with no exchange is allowed. It gives
+an independent coordinate, which can be assigned a strictly
+positive traversal shorter than one. Every binary exchange
+word specifies a poset of the kind counted. Start with two
+coordinates and replace the named one at each exchange.
+Order the resulting intervals of stages by strict precedence
+of disjoint intervals. Pairwise intersecting intervals have
+a common stage, so the successive pairs are exactly the
+maximal antichains, with increasing ideals.
+
+Indeed, the open regions into which the lines
+$\rho+h\alpha=j$, $1\le h\le m$, $j\in\Z$, divide the open
+unit square correspond to words by~\eqref{floor}. The floors
+give a word because successive floors increase by zero or one,
+and each word determines a convex region. When $h$ is added
+there are $h$ new segments. Their distinct intersection
+points with older segments occur at the reduced fractions
+$\alpha=p/q\in(0,1)$ with $q<h$ and $q\nmid h$, once per
+fraction. Indeed $(h-h')\alpha$ must be integral for some
+$1\le h'<h$, and $h\alpha$ must be nonintegral to admit
+$\rho\in(0,1)$. Counting pieces of the new segments therefore
+adds
+\[
+               h+\sum_{\substack{q<h\\q\nmid h}}\varphi(q)
+                 =\sum_{q=1}^h\varphi(q)
+\]
+regions, as $\sum_{q\mid h}\varphi(q)=h$. Summation proves
+the formula.
+
+With only the left end fixed,~\eqref{floor} has $\rho=\alpha$
+and the slopes are divided by reduced fractions in $(0,1)$ of
+denominator at most $m+1$. Thus there are
+$\sum_{q=1}^{m+1}\varphi(q)$ words. Reversal gives the same
+count with only the right end fixed. With both ends fixed,
+$\alpha$ has the form $p/(m+2)$ and its first $m+1$ positive
+multiples must be nonintegral. There are exactly
+$\varphi(m+2)$ words.
+
+\paragraph{Scope.}
+The general criterion uses the finite poset and the unit
+edge lengths, with no geometric search over endpoint cells.
+It still involves nonlinear time inequalities outside the
+cases simplified above. For fixed positive coordinate lengths
+$L_i$, the same argument gives Theorem~\ref{test} with
+$h_i=L_i^2/(u_{t_i}-u_{s_i})^2$ by replacing the traversals
+of length one in Lemma~\ref{flows} by traversals of length $L_i$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AOS}
+F.~Ardila, M.~Owen and S.~Sullivant,
+\href{https://arxiv.org/abs/1101.2428v1}{\emph{Geodesics in
+$\CAT$ cubical complexes}}, arXiv:1101.2428v1, 2011.
+\bibitem{cubes}
+W.~Nilsson, with AI assistance,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/68666e7bec4c2a33d0ff0c5207cea6bca3b0e3d7/research-notes/realization-and-rigidity/cubes/Cubical.pdf}{\emph{Hadamard
+limits, barycenters and tensor prices on $\CAT$ cube complexes}},
+ResearchReplay, January 2027, Theorem 5.
+\bibitem{mignosi}
+F.~Mignosi, \href{https://doi.org/10.1016/0304-3975(91)90172-X}{\emph{On the number of factors of Sturmian words}},
+Theoretical Computer Science 82 (1991), 71--84.
+\end{thebibliography}
+\end{document}

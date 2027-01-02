@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Degree, Galois groups and feasibility of cubical geodesics](geodesics/)
+
+The proposed sharp breakpoint degree at $m$ transitions is $2^m m!$, attained in examples with full symmetric group. A four-cycle shows how interior unit lengths can lower the degree. A second paper gives a criterion for Ardila–Owen–Sullivant Problem 8.2 and a characterization by balanced words in width two without cuts.
+
+[Degree PDF](geodesics/GeodesicDegree.pdf) · [Feasibility PDF](geodesics/Feasibility.pdf) · [Sources and root certificates](geodesics/README.md)
+
 ### [Hadamard limits of CAT(0) cube complexes](cubes/)
 
 An explicit analytic metric realizes a finite cubing in an asymptotic cone with uniform error control. The argument gives a convex program for distances, vanishing of the Izeki–Nayatani invariant and equality of Wang and scalar spectral gaps. A separate application gives tensor prices using the hyperbolic paper.
