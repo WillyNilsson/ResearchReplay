@@ -6,6 +6,14 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## The characters of a prescribed extension
+
+[Quadratic characters](characters.pdf) · [TeX](characters.tex) · [Finite checks](check_characters.py) · [Expected output](checks_characters.txt)
+
+Fix the entire Galois extension $W/k$ and vary the elliptic curve. For almost every positive integer in the Kramer–Rohrlich family over the rationals, every locally soluble quadratic character of every subgroup of the Galois group, multiplied by one marked point of order two, is detected modulo twice the Tate–Shafarevich group. A progression makes all the characters locally soluble. Restriction, transfer and conjugation agree on these marked classes with the usual maps on characters. This controls the marked part of the restriction kernel. Additional classes could disappear.
+
+Theorems 2 and 7 give a rule for the possible simultaneous Cassels–Tate pairings in the broader family with a specified cyclic four-isogeny. With no finite ramification it uses just the involutions of the group and the ground diagonal. In general there is a finite test at each ramified finite place. For example, with group $C_4\times C_2$ and no finite ramification, full marking forces even the ground form to vanish. Marking only the restrictions of ground characters allows every alternating ground form. The tests cover the orbit rule on eight groups, local identities and the family equations. These are written proofs.
+
 ## A single field for all torsion maps
 
 [Fields of definition](descent.pdf) · [TeX](descent.tex) · [Finite checks](check_descent.py) · [Expected output](checks_descent.txt)
@@ -365,6 +373,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_characters.py > actual_characters.txt && diff -u checks_characters.txt actual_characters.txt
 python3 -I check_descent.py > actual_descent.txt && diff -u checks_descent.txt actual_descent.txt
 python3 -I check_joint.py > actual_joint.txt && diff -u checks_joint.txt actual_joint.txt
 python3 -I check_inflation.py > actual_inflation.txt && diff -u checks_inflation.txt actual_inflation.txt
@@ -455,6 +464,7 @@ tectonic quadratics.tex
 tectonic inflation.tex
 tectonic joint.tex
 tectonic descent.tex
+tectonic characters.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

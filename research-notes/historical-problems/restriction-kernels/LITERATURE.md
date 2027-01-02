@@ -2,6 +2,12 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Prescribed characters over a fixed extension
+
+[Kramer (1983)](https://doi.org/10.1090/S0002-9939-1983-0715850-1) and [Rohrlich (1996), pp. 103–107](https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1806607487279198210-1806607487279198210-a4ddcd8e1c6c88e3514052fc73c9345d.pdf) are direct antecedents. The semistable family and the use of pairs of prime sets belong to that work. Rohrlich embeds regular representations of arbitrarily high multiplicity for a fixed Galois extension of the rationals. [Fisher, Proposition 2.9](https://www.dpmms.cam.ac.uk/~taf1000/papers/ctp.pdf) already explains detection modulo twice the group through isogeny descent. The quaternion evaluation in [the character draft](characters.pdf) uses [Fisher, Section 4 and Lemma 5.1](https://arxiv.org/pdf/2208.14977v1#page=6).
+
+Compare [Huang and Liang, Section 5](https://arxiv.org/abs/2312.11204) for a family with a common quadratic splitting field in genus one and [Kim and Yu, Proposition 3.5](https://arxiv.org/abs/2612.30264) for changing a pairing under twisting. A single prescribed quadratic splitting field or a large subgroup alone would be a weak priority claim. The points to check here are density-one detection for a prescribed list of old characters, the simultaneous pairing rule over every intermediate field and its realization with detection. The rule concerns a marked two-isogeny extending to a cyclic four-isogeny. The estimates on the whole group in the other papers are separate.
+
 ## Torsion maps throughout the pro-two tower
 
 [The descent draft](descent.pdf) uses and extends several fixed-field calculations.
