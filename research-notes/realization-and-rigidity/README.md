@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Many unitary Lamé equations on one explicit torus](lame/)
+
+For every integer $n\ge2$, take the nome $163i/(200n(n+1))$. A proposed proof gives at least $1+\lceil n/2\rceil$ distinct unitary accessory parameters there, the lower inequality in Chou, Wang and Wu's Conjecture 1.4. The proof combines a degree argument, horizontal trace estimates and rational interval computations. The general upper bound remains open.
+
+[PDF](lame/Unitary.pdf) · [Proof and certificates](lame/README.md)
+
 ### [How many spectral points does a network cost?](diamonds/)
 
 The depth $k$ diamond has optimum $\sqrt{k+1}$ with a single point and $k+1$ with $2^k$ points. An exact finite game gives sharp support scales for fixed fractions and a repeated transition profile near full value. General recursive cycles give rate-distortion laws on weighted paths.
