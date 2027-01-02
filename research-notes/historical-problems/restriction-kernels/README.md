@@ -6,6 +6,16 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## Full rational two-torsion over a prescribed quadratic extension
+
+[Manuscript](labelled.pdf) · [TeX](labelled.tex) · [Finite checks](check_labelled.py) · [Expected output](checks_labelled.txt)
+
+For a prescribed quadratic extension $W/k$, impose $E[2]$ rational over $k$, $E(W)=E[2]$ and finiteness of the two-primary Tate–Shafarevich group upstairs. Theorem 1 proposes the exact criterion for a finite symplectic two-group $X$ with involutive isometry $\sigma$ to occur with that action. Write $h=\dim X^\sigma/(1+\sigma)X$. Require the alternating condition $\langle x,\sigma x\rangle=0$ for every $x$ and $h\ge R-4$, where $R$ counts the places with unavoidable positive local Kummer distance. Over the rationals count distinct primes dividing the field discriminant and add one for an imaginary field. One family per extension suffices. For example, take twists of $y^2=x(x-1)(x-3)$ for $W=\mathbb Q(\sqrt{145})$.
+
+Theorem 3 prescribes both labelled restriction kernels and every mixed relation, both ground groups, the pairing, both restrictions and transfers, and the action, with the exact order upstairs. When both kernels have every label there is one further first-pairing test. Theorem 4 treats an input twist family subject to the stated algebra hypothesis. Proposition 5 reconstructs and counts diagrams over a given upper group. Section 14 gives the possible values of $h$ in each family covered by the theorem. The estimates use a finite menu for the lower bound on twist counts. A single fixed auxiliary choice gives positive **upper** prime density per target.
+
+This paper uses several earlier working drafts in this folder. The arithmetic proof is written, with finite computational checks and no end-to-end formal verification or claim of priority.
+
 ## Which paired groups with involution occur over a given quadratic extension?
 
 [Manuscript](involutions.pdf) · [TeX](involutions.tex) · [Finite checks](check_involutions.py) · [Expected output](checks_involutions.txt)
@@ -427,6 +437,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_labelled.py > actual_labelled.txt && diff -u checks_labelled.txt actual_labelled.txt
 python3 -I check_involutions.py > actual_involutions.txt && diff -u checks_involutions.txt actual_involutions.txt
 python3 -I check_ray.py > actual_ray.txt && diff -u checks_ray.txt actual_ray.txt
 python3 -I check_uniform.py > actual_uniform.txt && diff -u checks_uniform.txt actual_uniform.txt
@@ -532,6 +543,7 @@ tectonic higher.tex
 tectonic uniform.tex
 tectonic ray.tex
 tectonic involutions.tex
+tectonic labelled.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
