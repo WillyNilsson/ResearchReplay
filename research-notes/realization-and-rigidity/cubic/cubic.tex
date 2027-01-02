@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143952}
+\definecolor{accent}{HTML}{096659}
+\usepackage{fancyhdr,hyperref}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+pdftitle={A cubic intersection criterion for Kottwitz cohomology},
+pdfauthor={Willy Nilsson}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} A cubic intersection criterion}
+\fancyhead[R]{\small\color{ink} The Kottwitz comparison}
+\fancyfoot[L]{\footnotesize\color{ink} Research draft\enspace /\enspace January 2027}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bQ}{\overline{\Q}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\oo}{\mathbf1}
+\newcommand{\bH}{\mathbf H}
+\newcommand{\Kt}{\operatorname{Kt}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\VecSpace}{\operatorname{Vec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\crys}{\mathrm{crys}}
+\newcommand{\Af}{\A_f}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\W}{\mathcal W}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tate}{\mathsf T}
+\newcommand{\IC}{\mathsf C}
+\newcommand{\IK}{\mathsf K}
+\newcommand{\IR}{\mathsf R}
+\newcommand{\ID}{\mathsf{Diag}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Hpk}{\operatorname{H}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\bfseries RESEARCH DRAFT\quad / \quad JANUARY 2027}
+\par\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par
+\vspace{2mm}
+{\noindent\LARGE\bfseries\color{ink} A cubic intersection criterion\\[2pt] for Kottwitz cohomology\par}
+\vspace{3mm}
+{\noindent\large Willy Nilsson\par}
+\smallskip
+\noindent{\small With substantial AI assistance from ChatGPT and Codex. No priority claim.}
+\vspace{3mm}
+
+\begin{abstract}
+Let $k=\overline{\F}_p$. We propose a reduction of the graded version of Scholze's Kottwitz cohomology question to rationality of individual cubic forms. For each smooth connected center $Z\subset\PP^{3r}_k$ with $0<\dim Z<r$, blow up $Z$ and consider the cubic $x\mapsto\int x^3$ on the generalized Tate part of $H^{2r}(r)$. The criterion asks for a common rational form up to similarity at all finite places, independently for each such blow-up. There are no marked classes and no prescribed maps between different varieties. We recover the generalized Tate rings, mark divisors by projective bundles, and encode diagrams by disjoint graphs. A relative descent argument using Honda--Tate lines passes from the generalized Tate part to all cohomology. The reduction uses neither the standard conjectures nor the Tate conjecture. The rationality of the cubics remains open.
+\end{abstract}
+
+\section{Statement}\label{intro}
+
+Fix $k=\overline{\F}_p$. Throughout, varieties used to define pure cohomology are smooth and projective over $k$. At a finite prime $v$ write $H_v$ for geometric étale cohomology with coefficients in $\Q_v$ if $v\ne p$ and rational crystalline cohomology in isocrystals over $k$ if $v=p$. A Tate twist $(1)$ has weight $-2$.
+
+For $X$ choose a model over $\F_q$ and let $\pi_q$ act by the Frobenius correspondence, including the Tate factor in a twist. In $H_v^{2j}(X)(j)$ take the sum of \emph{generalized} eigenspaces for roots of unity. This is a rational summand by the Frobenius polynomial, and after increasing $q$ we can use just the generalized eigenspace for $1$. At $p$ take additionally the fixed vectors of the semilinear isocrystal operator $\Phi$ on this summand. It has slope zero, so this is the usual equivalence with $\Q_p$-vector spaces. Write
+\[
+             \Tate_v^j(X),\qquad \Tate_v(X)=\bigoplus_j\Tate_v^j(X)
+\]
+for the resulting spaces over $\Q_v$. We call these the generalized Tate spaces. The definition retains any nontrivial Jordan blocks of the linear correspondence $\pi_q$. We do not assume these spaces are spanned by algebraic cycles.
+
+We use the following version of \cite[Conjecture~9.5]{Sch}.
+\begin{description}[leftmargin=2em]
+\item[$(\IK)$] There is a Weil cohomology on smooth projective varieties over $k$ with values in the category $\Kt_\Q$ of representations of the Kottwitz gerbe. At every finite place it is tensor isomorphic to $H_v$ in the local category $\Kt_{\Q_v}$, with ordinary vector spaces included in slope zero at $v\ne p$. The real localization is pure of grade $i$ in degree $i$.
+\end{description}
+The real grading is a stated normalization. We obtain the comparison of the conjecture, and use the normalization for the converse. Our convention on the real grade and the localizations is given in Section~\ref{bands}. The finite comparisons include the structural maps, products, traces and classes of all rational cycles. No positivity at infinity is prescribed.
+
+For a connected $3r$-fold $Y$ put
+\[
+             C_{v,Y}(x)=\int_Y x^3,\qquad x\in\Tate_v^r(Y).
+\]
+Here is the proposed criterion.
+\begin{description}[leftmargin=2em]
+\item[$(\IC)$] For each $Y=\Bl_Z\PP^{3r}_k$ with $Z$ smooth and connected, $0<\dim Z<r$, there is a homogeneous cubic $C_Y$ on a finite-dimensional rational vector space $V_Y$ such that at every finite $v$ there are a linear isomorphism $g_v:V_Y\otimes\Q_v\to\Tate_v^r(Y)$ and a scalar $a_v\in\Q_v^\times$ with
+\[
+                          C_{v,Y}(g_v x)=a_v C_Y(x).
+\]
+\end{description}
+
+\begin{theorem}\label{criterion}
+Conditions $(\IK)$ and $(\IC)$ are equivalent. One can restrict $r$ in $(\IC)$ to any fixed unbounded set of positive integers. The forward implication gives $a_v=1$ even for all connected smooth projective $3r$-folds.
+\end{theorem}
+
+In particular the test varieties in the reverse implication are rational, of Picard number two by the blow-up formula. The input in $(\IC)$ is only a single polynomial up to change of variables and scaling for each test variety. The same polynomial over $\Q$ must work at all finite places. Separate rational models depending on $v$ are a different condition.
+
+\paragraph{Strategy.}
+The following are intermediate equivalent conditions. A common rational model of a diagram means spaces, maps and tensors over $\Q$ with isomorphisms of the entire diagram after extending scalars to each $\Q_v$.
+\begin{description}[leftmargin=3.9em]
+\item[$(\IR)$] For each connected $X$ the finite-dimensional commutative algebras $\Tate_v(X)$ have a common rational model, without a given grading.
+\item[$(\ID)$] Each finite diagram of the $\Tate_v^j(X)$, with maps induced by rational correspondences, external products and cycle classes, has a common rational model.
+\end{description}
+Sections~\ref{cubic}--\ref{diagrams} prove $(\IC)\Rightarrow(\IR)\Rightarrow(\ID)$. We make the comparisons simultaneous in Section~\ref{simultaneous}. The arithmetic argument of Sections~\ref{bands}--\ref{extension} extends the comparison from the generalized Tate spaces to a functor as in $(\IK)$. The last step works on the category modulo the joint kernels of the actual finite cohomologies. It does not replace the action of a correspondence by its semisimplification.
+
+\paragraph{Related work.}
+Scholze formulates the Kottwitz comparison in \cite[\S9]{Sch}. Under the full Tate conjecture the description by Langlands--Rapoport and Milne leads to the comparison as explained in \cite[\S14]{Iak}. We use the same map of character groups. Our use of the neutral subcategory is related to Milne's theorem on quotients of Tannakian categories \cite{Quot}. The category on which we need the extension need not be abelian. For inverse systems of gerbes see \cite{Gerbes} and the companion note \cite{Descent}.
+
+Voisin, Charles and Schreieder used blow-ups to recover configurations and cohomology rings \cite{Voi,Cha,Schr}. Hu and Zhang \cite{HZ} use such constructions to exhibit a smooth projective variety over $k$ whose full $\ell$-adic cohomology algebra admits no rational form. Their obstruction encodes a quaternion algebra acting on a two-dimensional $H^1$. Our test concerns a different subspace, where a $\Q$-valued comparison is consistent with the Kottwitz grading. We use a cubic on one degree and recover arbitrary finite diagrams of this subspace. Van Dobben de Bruyn \cite{vDdB} relates independence of homological equivalence to independence of Betti numbers for open varieties. His Remark~4.9 also notes the reduction from cycles to divisor products by the Chern character and the splitting principle. Here rational forms must preserve actual multiplication and morphisms as well as ranks.
+
+\section{The cubic and the ring}\label{cubic}
+
+\subsection{The generalized Tate summand}
+
+The characteristic polynomials of Frobenius are common to the theories by \cite{Del,KM}. Distinct degrees before twisting have distinct weights. Polynomial interpolation using all multiplicities gives simultaneous rational projectors onto each degree. It then gives the projector to the indicated union of generalized eigenspaces. Enlarging the field of definition replaces $\pi_q$ by a power and leaves the projector unchanged in every realization. An isomorphism between models over $k$ descends after a finite extension, and so does every finite list of correspondences. This proves independence of the model and naturality, using the twists to match degrees.
+
+A product of generalized eigenvectors belongs to the generalized space for the product of their eigenvalues. The pairing into top degree after the twists is Frobenius invariant and pairs generalized spaces only for reciprocal eigenvalues. The sum for roots of unity thus has a perfect Poincaré pairing. At $p$, $\Phi^{[\F_q:\F_p]}$ on the model is the linear Frobenius action. On the indicated summand the valuations of its eigenvalues are zero, so the slope-zero assertion and preservation of ranks, tensors and duality follow by Dieudonné--Manin. In particular
+\begin{itemize}[leftmargin=1.6em]
+\item the dimensions of $\Tate_v^j(X)$ are independent of $v$,
+\item $\Tate_v(X)$ is a graded commutative algebra in the ordinary sign-free sense, with a perfect trace pairing,
+\item rational cycle classes belong to their indicated summands, and pullback, proper pushforward and external product restrict, with the usual degree shifts.
+\end{itemize}
+If $X$ is connected of dimension $n$, the degree-zero and top pieces are both one-dimensional. For $v\ne p$, cup product with an ample divisor satisfies hard Lefschetz on $\Tate_v(X)$ by the usual theorem and naturality of the projectors. Later we use this statement at just one such prime to recover gradings over all the fields.
+
+We will use the projective bundle and blow-up formulas in these rings. In the projective bundle case, if $t=c_1(\mathcal O(1))$ in the quotient convention, then
+\begin{equation}\label{pb}
+ \Tate_v(\PP_X(V))=
+ \Tate_v(X)[t]\big/\big(t^b-c_1(V)t^{b-1}+\cdots+(-1)^b c_b(V)\big)
+\end{equation}
+for a vector bundle $V$ of rank $b$. For a blow-up along a smooth center $Z$ of codimension $c$ the additional summands are the images of
+\begin{equation}\label{bl}
+  \iota_a(x)=j_*\big(\xi^{a-1}\rho^*x\big),\qquad 1\le a\le c-1,
+\end{equation}
+where $j:E\hookrightarrow Y$ is the exceptional divisor, $\rho:E\to Z$ the projection, and $\xi=c_1(\mathcal O_E(1))=-j^*[E]$. The map raises the normalized degree by $a$. The formulas follow by applying the ordinary formulas, which also hold for Chow motives \cite{Man}, and then taking the summands. Indeed all maps are algebraic with the indicated twists. The self-intersection formula reads $j^*j_*z=-\xi z$.
+
+\subsection{Reading an ungraded ring from a cubic}
+
+\begin{lemma}\label{recover}
+Condition $(\IC)$ implies $(\IR)$.
+\end{lemma}
+\begin{proof}
+Fix $Z$ connected of dimension $n>0$. Embed it in $\PP^{3r}$ for any sufficiently large permitted $r>n$, and write $Y$ for the blow-up. Put $R_v=\Tate_v(Z)$, $c=3r-n$ and $h$ the pullback of a hyperplane class. There is a vector space isomorphism
+\[
+  \Q_v\oplus R_v\longrightarrow\Tate_v^r(Y),\qquad
+          (t,x)\longmapsto t h^r+\sum_{j=0}^{n}\iota_{r-j}(x_j),
+       \qquad x=\sum_j x_j.
+\]
+Indeed $1\le r-j\le c-1$. Mixed terms with $h^r$ vanish since $h^r$ restricts to zero on $Z$. Two applications of self-intersection give
+\[
+ \int_Y\iota_{r-i}(x_i)\,\iota_{r-j}(y_j)\,\iota_{r-k}(z_k)
+ =\int_E \xi^{3r-1-i-j-k}\rho^*(x_i y_j z_k).
+\]
+Put $s_l=\rho_*(\xi^{c-1+l})$ and $s=\sum_{l=0}^n s_l$. We have $s_0=1$, so $s$ is a unit. The polarized cubic, normalized to take the original value on the diagonal, is therefore
+\begin{equation}\label{frobalg}
+     B_v(u,v',w)=\lambda_v(uv'w),\qquad
+     \lambda_v(t,x)=t+\int_Z sx
+\end{equation}
+on the product algebra $A_v=\Q_v\times R_v$. The trace pairing for $\lambda_v$ is nondegenerate.
+
+Let $B$ be the polarization of a common rational cubic as in $(\IC)$. Choose $e$ rational such that $B(e,-,-)$ is nondegenerate. Such $e$ exists since its determinant polynomial is nonzero at the local unit under an identification, and $\Q$ is infinite. Define a product over $\Q$ by
+\begin{equation}\label{unital}
+                      B(e,x\circ y,z)=B(x,y,z).
+\end{equation}
+Under each local identification, $e$ maps to a unit $u$ of $A_v$ by the nondegeneracy in \eqref{frobalg}. The product is $x\circ y=u^{-1}xy$ in these coordinates. Division by $u$ identifies this algebra with $A_v$. The scalar in $(\IC)$ cancels. In particular the product over $\Q$ is associative with unit $e$.
+
+The two local factors of $A_v$ are geometrically local algebras. For $R_v$ this follows from connectedness and the nilpotence of its positive-degree ideal. Their dimensions are different, since $n>0$. Thus over an algebraic closure of $\Q$ the rational algebra has two local factors of different dimensions, as may be checked after further extension to an algebraically closed realization field. Both idempotents descend to $\Q$ by uniqueness. The larger factor is a rational model of $R_v$. For $n=0$ the ring is the ground field.
+\end{proof}
+
+\subsection{The grading is recoverable}
+
+\begin{lemma}\label{filtration}
+In $(\IR)$ one can ask for common models by graded algebras.
+\end{lemma}
+\begin{proof}
+Write $n=\dim X$ and let $R$ be a rational model of its rings. The nilradical $\mathfrak m$ of $R$ becomes the positive-degree ideal at every $v$, since the formation of the nilradical commutes with separable field extension here. For $L\in\mathfrak m$ write $N$ for multiplication by $L$. Choose $L$ rational maximizing simultaneously the ranks of $N^b$ for $1\le b\le n+1$. The conditions of maximal rank are finitely many nonempty Zariski open conditions, and these maxima are unchanged by extension of the field.
+
+In the actual local algebra $R_v=\Tate_v(X)$ put
+\[
+               W_s R_v=\bigoplus_{n-2j\le s}R_v^j .
+\]
+Then $N W_s\subset W_{s-2}$. For $b\ge 1$ this gives
+\[
+            \rk N^b\le \dim (R_v/W_b)+\dim W_{-b}.
+\]
+At an étale prime, an ample class achieves equality for all $b$ by hard Lefschetz. Indeed the map on each string of grades $d,d-2,\ldots,-d$, in $W$-indices, has rank $\max(d+1-b,0)$, exactly the contribution on the right. The dimensions on the right are common at all primes. Hence the chosen $L$ achieves equality at every prime. In particular $N^b(W_b)=W_{-b}$, and $N^b$ induces an isomorphism $\gr_b^W\to\gr_{-b}^W$.
+
+The filtration descends because it is the weight filtration of $N$. Explicitly,
+\begin{equation}\label{wf}
+                 W_s=\sum_{\substack{i,j\ge0\\ i-j\le s}}
+                     \ker N^{i+1}\cap\operatorname{im} N^j .
+\end{equation}
+For inclusion from right to left, write a vector as $N^j x$ with $N^{i+j+1}x=0$. On graded pieces of index $\ge i+j+1$ this power acts injectively by the isomorphisms just proved. Thus $x\in W_{i+j}$. For equality of dimensions, the right side depends only on the Jordan block lengths, determined by the ranks, and in a centered string of length $d+1$ it consists of the positions $l$ with $d-2l\le s$, counting from $l=0$. These give the required dimensions as seen at the étale prime.
+
+Use \eqref{wf} over $\Q$. The inclusions $W_sW_t\subset W_{s+t-n}$ descend as well. The associated graded, giving $\gr_{n-2j}^W$ degree $j$, supplies the required graded model since the local filtrations came from the actual gradings. This argument needs no prior hard Lefschetz result at $p$.
+\end{proof}
+
+\section{Making divisor classes recoverable}\label{markers}
+
+\begin{proposition}\label{marking}
+Assume $(\IR)$. For every connected smooth projective $X$ and every ordered finite list of line bundles on $X$ there is a common graded rational model of $\Tate_v(X)$ with their specified first Chern classes.
+\end{proposition}
+\begin{proof}
+Write $n=\dim X$, let $D_1,\ldots,D_s$ denote the divisor classes and put $D_0=0$. Take $M>n$ with $M\ge3$ and
+\[
+              B=X\times\PP^M,\qquad h=c_1(\mathcal O_{\PP^M}(1)),
+                         \qquad D_i'=D_i+h .
+\]
+Let $b_0,\dots,b_s$ be distinct integers greater than $n+M+1$, in increasing order. For each $i$ form the projective bundle of the sum of $b_i-1$ trivial lines and the line with class $D_i'$ given by the construction. Take their fiber product over $B$, denoted by $P$. It is smooth, projective and connected. By \eqref{pb} its ring is
+\begin{equation}\label{marker}
+   \Tate_v(P)=A_v[t_0,\ldots,t_s]\big/
+                     \big(t_i^{b_i}-D_i't_i^{b_i-1}\big)_{i=0}^s ,
+       \qquad A_v=\Tate_v(X)[h]/(h^{M+1}).
+\end{equation}
+Obtain an abstract graded rational model of this algebra by Lemma~\ref{filtration}. We will recover the classes needed for $X$ without assuming the presentation is marked in the model.
+
+First, the subspace $A_v^1$ is precisely the set of degree-one elements $z$ with $z^{n+M+1}=0$. This holds on the base by dimension, and if a $t_i$ coefficient is nonzero its corresponding pure power survives by freeness in \eqref{marker}. For this and the following intrinsic linear spaces we use descent over an algebraic closure. A set cut out by rational equations that becomes a linear subspace there is Galois stable and descends. All the descriptions we give are valid after arbitrary algebraically closed field extensions. They can thus be checked on the actual local presentations.
+
+In the algebra generated by the degree-one part, quotient by the ideal generated by $A_v^1$. The result is the truncated polynomial ring on the $t_i$ with $t_i^{b_i}=0$. Indeed monomials with the indicated bounds are free already over $A_v$. The individual lines of the $t_i$ in this quotient are distinguished. Inductively the $i$-th line is the unique line outside the span of earlier ones whose elements have $b_i$-th power zero. Any later coefficient would leave its pure power. If the $i$-th coefficient and an earlier one are nonzero, a term $t_i^{b_i-1}t_j$ survives. Thus these lines descend with their labels.
+
+Choose a rational lift $z_i$ of a generator of each such line. Locally it has the form $z_i=a_i t_i+u_i$ with $a_i\ne0$, $u_i\in A_v^1$. Let $b=b_i$. There is a unique monic homogeneous relation of degree $b$ for $z_i$ with coefficients in the algebra generated by $A_v^1$, by freeness of $1,z_i,\ldots,z_i^{b-1}$ over that algebra. Its coefficients descend by linear algebra. Add the coefficient of degree $b-1$ in the polynomial, divided by $b$, to $z_i$. The resulting centered element is
+\[
+                      w_i=a_i(t_i-D_i'/b).
+\]
+Its relation begins with $w_i^b+c_2w_i^{b-2}+c_3w_i^{b-3}$, where
+\[
+           c_2=-\frac{b-1}{2b}(a_i D_i')^2,\qquad
+           c_3=-\frac{(b-1)(b-2)}{3b^2}(a_i D_i')^3 .
+\]
+Multiplication by $(D_i')^2$ is injective on $A_v^1$. In a product $(h+D_i)^2(\beta h+x)$ with $x\in\Tate_v^1(X)$, the coefficients of $h^3,h^2$ recover first $\beta$ and then $x$. Therefore the equation
+\[
+                    c_2\delta_i=\frac{3b}{2(b-2)}c_3,\qquad
+                    \delta_i\in A_v^1
+\]
+has a unique solution, namely $a_i D_i'$. This gives rational elements $\delta_i$ and $w_i+\delta_i/b$, the latter corresponding to $a_i t_i$.
+
+Quotient the full graded ring by the ideal generated by these last elements. This recovers the full base algebra $A_v$ even if its degree-one part does not generate it. We have $\delta_0=a_0 h$, and the degree-one subspace coming from $X$ is recognized by the equation $z^{n+1}=0$. Rescale each $\delta_i$ rationally so that its image modulo this subspace equals the image of $\delta_0$. Subtracting $\delta_0$ now gives classes locally identified with $a_0D_i$. Finally quotient by $(\delta_0)$. At every place, follow the resulting local isomorphism with the graded automorphism multiplying degree $j$ by $a_0^{-j}$. All the original classes are then matched exactly.
+\end{proof}
+
+The use of $c_3$ as well as $c_2$ in this argument avoids any choice of square roots. The extra projective space and the index $0$ ensure that only one common scale must be removed.
+
+\section{Encoding a finite diagram}\label{diagrams}
+
+\subsection{The factors of a product}
+
+Let $Y=\prod_{i=1}^s X_i$ be a product of connected smooth projective varieties with projections $p_i$. Choose very ample classes on the factors and denote their pullbacks by $H_i$. Write $n_i=\dim X_i$. Suppose the graded ring $\Tate_v(Y)$ with the $H_i$ has a common rational model.
+
+\begin{lemma}\label{factors}
+In this model the individual subalgebras $p_i^*\Tate_v(X_i)$ are defined over $\Q$. Specifically they are the spans of the $H_i$-powers applied to the spaces
+\begin{equation}\label{ker}
+        \ker\big(H_i^{n_i-2r+1}:\Tate_v^r(Y)\longrightarrow
+                   \Tate_v^{n_i-r+1}(Y)\big),\qquad 0\le 2r\le n_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $v\ne p$ apply the ordinary Künneth decomposition in degree $2r$, before passing to the generalized Tate part. A term with positive degree off $X_i$ has degree at most $2r-1$ on $X_i$. Hard Lefschetz makes the power in \eqref{ker} injective there. The kernel therefore consists exactly of the primitive classes pulled back from $\Tate_v^r(X_i)$. The resulting strings give the whole subalgebra, since the decomposition is compatible with Frobenius and its twists.
+
+At $p$ the dimension of \eqref{ker} is the same by the common marked model, hence equals
+$\dim\Tate_p^r(X_i)-\dim\Tate_p^{r-1}(X_i)$ with the negative-degree space zero. Already on $X_i$ the kernel has at least this dimension by duality on its target. Its pullback is injective, for example by a section of $p_i$, and lies in \eqref{ker}. Thus the kernel equals that pullback. The dimensions of the spans of the resulting strings are common by the same model, and those of the factor subalgebras are common by the Frobenius polynomials. This proves equality at $p$ as well.
+\end{proof}
+
+Keeping the non-Tate Künneth terms in the first step of the proof is important. In general $\Tate_v(Y)$ is larger than the tensor product of the $\Tate_v(X_i)$.
+
+\subsection{Disjoint graphs}
+
+\begin{proposition}\label{graphs}
+Under $(\IR)$ every finite diagram of the graded rings $\Tate_v(X_i)$, pullbacks by specified morphisms of varieties and specified divisor classes has a common rational model.
+\end{proposition}
+\begin{proof}
+Use distinct indices for the source and target of each morphism. For a self map include a second copy and the identity map between the copies. All varieties may be assumed connected. For each arrow $f:X_i\to X_j$ let $g_f:X_i\hookrightarrow Y$ be its graph in these two factors, with fixed points in the others. Choose a large $N$ and distinct points $t_f\in\PP^N(k)$. Blow up $Y\times\PP^N$ along the disjoint smooth centers $(g_f,t_f)(X_i)$, obtaining $U$. Take $N$ large enough that the codimension $c_f$ of each such center satisfies
+\[
+                               c_f>n_i+1 .
+\]
+Use Proposition~\ref{marking} on $U$ with the exceptional divisors $E_f$, the hyperplane class $h$ from $\PP^N$, the $H_i$ and the pullbacks of all the requested divisors. We write $E_f$ also for its cohomology class.
+
+Put $R=\Tate_v(U)$. The quotient
+\begin{equation}\label{quot}
+                   R\big/\big(hR+\Ann_R(h)\big)=\Tate_v(Y)
+\end{equation}
+recovers the product ring. In fact $h$ annihilates all exceptional summands and acts on the base as the variable in $\Tate_v(Y)[h]/(h^{N+1})$. On this last ring its annihilator is the ideal generated by $h^N$. By Lemma~\ref{factors} we have the indicated factor subalgebras with their divisor classes.
+
+For each graph multiplication by $E_f$ induces a map
+\begin{equation}\label{graph}
+              \rho_f:\Tate_v(Y)\longrightarrow E_f R/E_f^2R .
+\end{equation}
+After the degree shift by one this map is restriction to $g_f(X_i)$. To verify the assertion, multiplication by $E_f$ on the base gives the first exceptional summand $\iota_1$ of the restricted class. The restriction of the base onto the center is surjective, using the factor $X_i$. Hence each exceptional summand of that center consists of products of a base class with a positive power of $E_f$, by \eqref{bl} and self-intersection. The other centers are disjoint. It follows that multiplication modulo $E_f^2R$ kills the ideal in \eqref{quot}. Moreover $E_f^2R$ has no component in the first exceptional summand. In degrees below $c_f$ this follows by the blow-up formula, since the exceptional index only increases there. In degrees at least $c_f$ that first summand is zero by $c_f>n_i+1$. Thus \eqref{graph} has exactly the asserted description.
+
+Its restriction to the factor subalgebra $p_i^*\Tate_v(X_i)$ is a linear isomorphism onto the target. Compose its inverse with the restriction to $p_j^*\Tate_v(X_j)$. Under the factor identifications this is $f^*$. All the operations in this construction are on the marked rational model and so realize the entire diagram over $\Q$.
+\end{proof}
+
+\subsection{Cycles and correspondences}
+
+\begin{corollary}\label{finite}
+Condition $(\IR)$ implies $(\ID)$.
+\end{corollary}
+\begin{proof}
+A finite list of rational cycle classes can be encoded by a finite list of vector bundles and their Chern classes. This follows from the Chern character isomorphism $K_0(X)_\Q\to\CH^*(X)_\Q$ for smooth projective varieties \cite{Ful}. Add to the diagram the projective bundles of those bundles, their projections and their tautological divisor classes. In \eqref{pb} the coefficients are uniquely determined by the ring, the pullback and the class $t$. Indeed $1,t,\ldots,t^{b-1}$ are a free basis over the pullback subalgebra. Solving this linear system gives rational representatives of all required Chern classes, hence of the cycles.
+
+For a connected factor the integration functional on the top piece is determined by the degree of the top power of its marked very ample divisor, with $\int 1=1$ in dimension zero. Thus proper pushforwards are recovered as adjoints of pullbacks for perfect trace pairings. For a correspondence, include its class on the product and the two projections. Pullback, multiplication by that class and pushforward recover its action. The same projections and multiplication recover the external product. All enlargements for a fixed finite diagram are finite. Disconnected varieties are treated by direct sums.
+\end{proof}
+
+\section{Making the models simultaneous}\label{simultaneous}
+
+We give the inverse-limit argument in the form needed here. There is a genuine issue with choosing arbitrary rational comparisons on an increasing sequence. For example, on local multiplicative groups a tower of squaring maps gives multiplication by two on valuations. Translated images can then impose nested congruences specifying a $2$-adic integer outside $\Z$. We allow rational changes of transition maps.
+
+\begin{lemma}\label{tower}
+Suppose a countable chain of comparison problems over $\Q$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The rational solutions up to isomorphism at a fixed level matching the given local data form a finite nonempty set. Restriction takes solution classes to solution classes.
+\item The automorphism group of a rational solution is a linear algebraic group over $\Q$. At each finite place the isomorphisms to the prescribed local solution form a nonempty torsor of local points under this group. Restriction is algebraic on isomorphisms, with the local solutions and their transition isomorphisms already fixed.
+\end{enumerate}
+Then rational solutions, rational transition isomorphisms and all the local isomorphisms can be chosen compatibly.
+\end{lemma}
+\begin{proof}
+Choose compatible rational classes by compactness of the product of the finite sets. Every finite list of compatibility conditions is met by restricting a solution at a sufficiently high level. Fix rational representatives $a_n$ and preliminary transition isomorphisms. Write $G_n=\Aut(a_n)$, $P_n=\prod_{v<\infty}G_n(\Q_v)$, and $I_n$ for the product of the local isomorphism sets from $a_n$ to the prescribed solutions. Give these unrestricted products their product topologies. The spaces $I_n$ are right torsors for $P_n$. We have continuous maps $f_n:I_{n+1}\to I_n$ equivariant for the induced rational group homomorphisms.
+
+The spaces $I_n/\overline{G_n(\Q)}$ are compact Hausdorff. Indeed, after a choice of origin in the torsor, use Borel's class number theorem \cite[Theorem~5.1]{Bor} in the form $G_n(\Af)=C G_n(\Q)$ with $C$ compact. The restricted product maps continuously and densely to $P_n$. Its image in $P_n/\overline{G_n(\Q)}$ is dense and is also the image of $C$, hence closed. This proves the assertion. The quotient spaces therefore have a compatible family of points, again by the finite intersection property. Choose representatives $i_n\in I_n$. We have
+\[
+                         i_n\in\overline{f_n(i_{n+1})G_n(\Q)} .
+\]
+
+Give $I_j$ a compatible complete metric $d_j$, possible for a countable product of locally compact second countable groups and their torsor spaces. Modify the transitions successively. At step $n$ write $F_{j,n}:I_n\to I_j$ for the composites of the already modified maps, $1\le j\le n$, including the identity. Choose $g_n\in G_n(\Q)$ so that
+\[
+     d_j\big(F_{j,n}(f_n(i_{n+1})g_n),\,F_{j,n}(i_n)\big)<2^{-n}
+               \qquad(1\le j\le n).
+\]
+This is possible by continuity and the closure statement. Use $f_n(-)g_n$ as the modified transition, by changing the rational isomorphism at this step. It leaves all later preliminary maps unchanged. For fixed $j$ the points $F_{j,n}(i_n)$ now form a Cauchy sequence. The limits commute with the modified transitions by continuity, giving the required isomorphisms at all finite places.
+\end{proof}
+
+\begin{lemma}\label{all}
+Under $(\ID)$ there is a \emph{single} common rational model of all the diagrams in $(\ID)$, with simultaneous local comparisons.
+\end{lemma}
+\begin{proof}
+There are countably many varieties, cycles and morphisms to consider on a skeleton, since $k$ is countable. Exhaust the diagram by finite lists of spaces, tensors and maps. At each level rational models are tuples of tensors in fixed dimensions. Their automorphism groups are closed subgroups of products of general linear groups. Isomorphism spaces are defined by finitely many conditions. Models matching the same local tensors become isomorphic over $\bQ$, since they are isomorphic after some field extension.
+
+For completeness the number of rational classes matching all finite places is finite. Given one model with group $G$, such classes inject into the kernel of
+\[
+             H^1(\Q,G)\longrightarrow\prod_{v<\infty}H^1(\Q_v,G)
+\]
+by the torsors of isomorphisms. This kernel is finite for a linear algebraic group. Here is a reduction to the connected reductive case. In the finite component group, locally trivial cocycles are unramified outside its ramification set and define, together with the action, fields of bounded degree by using the finite semidirect product. There are finitely many by Hermite--Minkowski and local finiteness of extensions of bounded degree. Twist by one class in each nonempty fiber of this projection. We may then lift to $H^1(\Q,G^\circ)$, with $G$ replaced by its twist. Outside a fixed finite set every such lift is locally trivial. Indeed there the component map is onto on local points by good reduction, Lang's theorem on the components and Hensel lifting. The kernel on $H^1$ from the identity component is then trivial. Passage from the connected group to its reductive quotient is injective on $H^1$ since twists of unipotent groups in characteristic zero have trivial $H^1$. The remaining finiteness follows from finiteness of local $H^1$ at the omitted places, and \cite[Theorem~6.8]{Bor} applied after twisting.
+
+Apply Lemma~\ref{tower}. The rational transition isomorphisms glue the spaces and maps by choosing a stage containing each and transporting any finite operation to a common higher stage. All the identities in the local diagram thus hold in the rational model.
+\end{proof}
+
+\section{The character groups and the neutral category}\label{bands}
+
+\subsection{The joint homological category}
+
+Use $\M$ for the pseudo-abelian category of rational correspondences with twists modulo the intersection of the kernels of all the $H_v$ on morphisms, $v<\infty$. The ordinary degree projectors are in this category by the interpolation above. Use the parity change of symmetry multiplying the geometric symmetry on degrees $i,j$ by $(-1)^{ij}$. Thus the realized symmetry is ordinary tensor symmetry. The convention for the Lefschetz object is $\LL=h^2(\PP^1)=\oo(-1)$.
+
+Write $W$ for the group of germs of Weil numbers at $p$ \cite{Milne94,Iak}. A representative over $q=p^a$ has absolute value $q^{m/2}$ at every complex embedding for some integer weight $m$ and is a unit at every finite place away from $p$. Passing to $q^b$ replaces the representative by its $b$-th power. In the direct limit roots of unity disappear, so $W$ is torsion-free. In additive notation
+\begin{equation}\label{wg}
+                   W=\Z e\oplus W_0
+\end{equation}
+where $e$ is the weight-one germ represented by $p$ over $p^2$, and $W_0$ is the group of weight-zero germs. This splitting is Galois equivariant. The group $W_0$ is uniquely divisible, by taking roots, and complex conjugation acts on it by $-1$.
+
+After splitting the coefficient fields of the Frobenius polynomials, there are projectors in $\M$ with extended coefficients for each germ, by grouping the generalized eigenspaces of $\pi_q$. They commute with all morphisms, are preserved by larger finite fields of definition and are permuted by Galois on the labels. Tensor product adds labels. These assertions are tested in the realizations. After extending coefficients we use all embeddings of the finite coefficient field to check identities. Indeed the matrix of the embeddings on a basis is invertible. This gives a central action of the protorus $P$ of character group $W$. Write $\M_0$ for the full category with only the trivial germ. Its objects have weight zero.
+
+\begin{lemma}\label{neutral}
+Condition $(\ID)$ gives a symmetric tensor functor
+\[
+                        f:\M_0\longrightarrow\VecSpace_\Q
+\]
+with simultaneous tensor comparisons to the actual $H_v$ on $\M_0$, using the slope-zero equivalence at $p$.
+\end{lemma}
+\begin{proof}
+Every object of $\M_0$ is a summand of a sum of the germ-zero projectors on $h^{2j}(X)(j)$. Indeed project to the germ-zero part of the ambient sum of homogeneous pieces, which commutes with the summand projector. The spaces for the ambient pieces are exactly $\Tate_v^j(X)$. Lemma~\ref{all} realizes all rational correspondences between them over $\Q$. The relations in $\M$ hold because they hold in the local models. Take sums and images of idempotents. This is a functor because equalities of compressed correspondences in $\M$ are respected at every finite place and hence in the common rational model.
+
+The exterior product of two ambient pieces is a direct summand of the indicated piece for the product variety, cut out by the exterior product of their two projectors. The external product map of the diagram identifies the tensor product of the rational spaces with this summand, as can be checked after scalar extension. This gives the tensor constraints. Naturality, symmetry, unit and associativity follow by the same test using the simultaneous comparisons, including the unit class of the point.
+\end{proof}
+
+\subsection{Lines in every germ}
+
+We need actual homogeneous lines after allowing algebraic coefficients. Their existence uses only the classical Honda--Tate theorem on abelian varieties.
+
+\begin{lemma}\label{lines}
+Let $\lambda\in W$. After a finite extension of the coefficient field there is a tensor-invertible object of germ $\lambda$ and rank one in $\M$ with extended coefficients and summands. One can use an ambient rational object whose germs are all conjugate to $\lambda$.
+\end{lemma}
+\begin{proof}
+Choose a representative $\alpha$ over $q$ of weight $w$. Multiply by $q^b$ to make $\pi=q^b\alpha$ integral of positive weight $m=w+2b$. It is a Weil $q^m$-number of weight one. Take a simple abelian variety $A$ over $\F_{q^m}$ in the corresponding isogeny class \cite[Théorème~1]{HT}. Its endomorphism algebra over this field is a division algebra with center $\Q(\pi)$, and a maximal subfield $L$ containing the center has degree $2\dim A$ over $\Q$ by the dimension formula there. It acts by correspondences on $h^1(A)$.
+
+After splitting $L$ each embedding projector has rank one. For instance the traces of the field elements are rational, and thus the multiplicities of the embeddings are equal by their linear independence and Galois conjugacy. Their sum is $2\dim A$. These ranks are the same in every realization by the trace formula. Choose an embedding giving $\pi$ for the Frobenius, and let $U$ be the resulting line. Then $U^{\otimes m}\otimes\LL^{-b}$ has germ $\lambda$, since passing from $q$ to $q^m$ raises $\pi$ to the $m$-th power in the germ comparison. The line is invertible by evaluation against its dual, with inverse identities checked in all realizations. Finally keep only the union of the conjugate germ spaces in the rational ambient object. The projector onto this union is rational by Galois descent.
+\end{proof}
+
+\subsection{Localizing the Kottwitz characters}
+
+We record explicitly the convention used from \cite[\S\S6--8,10--14]{Kot} and \cite[\S\S7--8,14]{Iak}. Let $\D$ be the band of the global Kottwitz gerbe. There is a quotient $\D\to P$, given on characters by
+\begin{equation}\label{ktlabels}
+ \lambda=[\alpha]\longmapsto
+           \sum_{w\mid p}[K_w:\Q_p]\frac{v_w(\alpha)}a[w]
+                          -\sum_{w\mid\infty}m[w] .
+\end{equation}
+Here $\alpha$ has weight $m$ over $p^a$, $v_w(p)=1$, and $K$ is a sufficiently large totally imaginary Galois number field containing $\alpha$. The local degrees at $p$ can be enlarged to make the coefficients integral. This is a degree-zero divisor on places by the product formula. It gives a character of $\D$ since the transition on a place is the sum of the places above it weighted by their relative local degrees. The map is injective on characters since a unit of absolute value one at every complex embedding is a root of unity.
+
+Choose compatible localizations of the Kottwitz gerbes and places above the rational places. The finite-place character is the coefficient at the chosen place divided by its local degree. At infinity take the real grade to be the negative of the coefficient at a complex place. Inverting the grade in this convention preserves the rule $J^2=(-1)^i$ on the graded complex spaces with antilinear $J$. The labels of \eqref{ktlabels} are then
+\[
+             0\quad(v\ne p,\infty),\qquad
+             v_w(\alpha)/a\quad(v=p),\qquad
+             m\quad(v=\infty).
+\]
+We use the local isocrystal equivalence for which the finite character is the slope. At $p$ the slopes agree with the indicated labels on the generalized Frobenius spaces, by the description of $\Phi^{a}$ on the model. This calculation uses the individual valuations even when the conjugate places have different slopes.
+
+For a finite-rank Galois-stable lattice
+\[
+              \Lambda=\Z e\oplus\Lambda_0\subset W,\qquad
+              \Lambda_0\subset W_0 ,
+\]
+let $S_\Lambda$ be the torus of character group $\Lambda$ and $\K_\Lambda$ the pushforward of the Kottwitz gerbe to this torus. Its representations are the global Kottwitz representations with characters in $\Lambda$ via \eqref{ktlabels}. Indeed after splitting this is just descent of representations along the quotient of bands. The compatible localizations can also be chosen on a countable increasing tower of these finite stages. At each stage the class compatibility is localization of the fundamental class \cite[\S7]{Kot}. The isomorphism classes of local gerbe maps with that band map form a nonempty torsor under local $H^1$ of the target torus, hence a finite set. Take a compatible system of classes by compactness, then transition isomorphisms on the chain. We work with any such fixed localizations.
+
+\section{Extending a comparison across all weights}\label{extension}
+
+Write $\M_\Lambda$ for the full subcategory of $\M$ with all its germs in $\Lambda$. Fix $f$ as in Lemma~\ref{neutral}. An extension problem at this stage asks for a symmetric tensor functor from $\M_\Lambda$ to vector bundles on $\K_\Lambda$ with the given germ action and with a specified tensor identification on $\M_0$ with $f$. Here a vector bundle with trivial band action is an ordinary vector space by descent. An isomorphism of solutions must respect the identification. The same problem can be considered after extension of the ground field.
+
+\begin{lemma}\label{rel}
+The extension problem has a solution over a finite Galois extension of $\Q$, and its gerbe has band $S_\Lambda$. More explicitly, on a sufficiently large common splitting field all solutions are isomorphic, the automorphism group relative to $f$ is $S_\Lambda$, and the obstruction to rational descent lies in $H^2(\Q,S_\Lambda)$. The local $H_v$ with the comparisons of Lemma~\ref{neutral} solve the localized problem at every finite place.
+\end{lemma}
+\begin{proof}
+Choose a finite Galois extension $E$ splitting the torus and neutralizing its gerbe. After choosing a point of the latter, its representations are $\Lambda$-graded vector spaces. Enlarge $E$ to include the data for Lemma~\ref{lines} for a basis $\lambda_1,\ldots,\lambda_d$ of $\Lambda$. The lines $L_i$ of those germs then belong to the scalar extension of $\M_\Lambda$ after taking summands. All germ projectors in this category are split over $E$, since the torus is split. The neutral part after extension and summands is the extension with summands of $\M_0$, by projecting the ambient objects to their neutral part.
+
+Choose ordered tensor words $L_\lambda$ in $L_i$ and their duals realizing each $\lambda$, with $L_0=\oo$. There are coherent isomorphisms
+\[
+                 L_\lambda\otimes L_\mu\simeq L_{\lambda+\mu}
+\]
+by reordering and evaluation. The compatibility identities can be checked in the realized lines for every coefficient embedding. There ordinary symmetry is used, and choosing a nonzero vector in each basis line and the dual vector in its dual makes all these isomorphisms the identity in the resulting bases. This includes the symmetry identities.
+
+For an object $X$ homogeneous of germ $\lambda$, assign in grade $\lambda$ the space
+\begin{equation}\label{relformula}
+                       f_E(X\otimes L_{-\lambda}) .
+\end{equation}
+On morphisms use the same formula, and extend by direct sums over the germ pieces. The coherent isomorphisms just given, together with the tensor law of $f_E$, make this an extension. Conversely any extension has one-dimensional values on the $L_i$. Given isomorphisms on those lines between two extensions, its neutral identification and \eqref{relformula} force a unique tensor isomorphism on every homogeneous piece. These choices do give the isomorphism, by the same coherence. Thus the automorphisms are exactly multiplication by a scalar character $\Lambda\to E^\times$ on the homogeneous pieces. This description also works after further field extension, and the Galois action is the ordinary one on $S_\Lambda$ because Galois permutes the germ labels.
+
+For clarity, choose isomorphisms from the Galois conjugates of the solution over $E$ to it. The defects of the cocycle condition belong to $S_\Lambda(E)$ and define a $2$-cocycle. Its class over $\Q$ is the obstruction. Vanishing allows one, after finite enlargement, to correct the isomorphisms by a torus cochain and descend all the vector bundles and all the maps. Once a rational solution exists, isomorphism classes of solutions form a torsor under $H^1(\Q,S_\Lambda)$ by the same descent argument. All the isomorphisms on a splitting field were determined by the finitely many basis lines. No finiteness of the set of morphisms in $\M_\Lambda$ is needed.
+
+At $v$ pullback by the local Kottwitz gerbe map gives an equivalence between the extension problem over $\Q_v$ and the corresponding one with the prescribed localized labels. This statement can be checked after neutralization. The local realization still has all the individual germ projectors as morphisms after coefficient extension. Thus it can be regraded by those labels even when their localized characters coincide. Any tensor isomorphism respects the projectors, so the regrading is unique with the prescribed action. The equivalence descends. Only the finite torus quotient generated by the localized labels is needed on the local side, since the maps and representations are trivial on the kernel of that quotient. The actual local realizations have exactly the required labels by \eqref{ktlabels}, and their neutral parts have the fixed comparison with $f$.
+\end{proof}
+
+\begin{lemma}\label{torusext}
+The relative gerbe in Lemma~\ref{rel} has a rational solution. Moreover, on an increasing sequence of lattices exhausting $W$, one can choose rational solutions with transition isomorphisms and simultaneous isomorphisms to the prescribed local solutions at every finite place.
+\end{lemma}
+\begin{proof}
+Write $S=S_\Lambda=\G_m\times S_0$ by \eqref{wg}. The obstruction in $H^2(\Q,S)$ vanishes at every finite place. Its split component therefore vanishes by Brauer reciprocity, since the base has just one real place. Also $H^2(\R,S_0)=0$. Indeed on the cocharacter lattice complex conjugation acts by $-1$, so $S_{0,\R}$ is a product of norm-one circles. The norm on their complex points is onto the real points, giving the vanishing by cyclic cohomology. This uses no real comparison on $f$.
+
+We recall the injectivity of localization on $H^2(\Q,S_0)$ in this case. Let $L/\Q$ be a totally imaginary Galois splitting field with group $\Gamma$, let $Y=X_*(S_0)$, and let $c$ be a complex conjugation. With $C_L$ the idèle class group, use
+\[
+ 1\longrightarrow S_0(L)\longrightarrow S_0(\A_L)
+       \longrightarrow Y\otimes C_L\longrightarrow1 .
+\]
+Under local and global Tate--Nakayama, the map on $H^1$ from the middle to the last term is
+\[
+        \bigoplus_v\widehat H^{-1}(\Gamma_w,Y)
+                     \longrightarrow\widehat H^{-1}(\Gamma,Y),
+\]
+the sum of corestrictions \cite[\S1.5 and \S6]{Kot}. In degree $-1$ these are the natural maps on coinvariants restricted to the kernels of the norm maps. The real summand alone surjects since $1+c$ kills $Y$. Thus $H^2(\Gamma,S_0(L))$ injects into $H^2(\Gamma,S_0(\A_L))$. A globally defined locally trivial class in $H^2(\Q,S_0)$ splits over $L$ by Brauer--Hasse--Noether for the split torus. By Hilbert 90 it comes from the relative group, with trivial relative local restrictions. These detect its image on the adèles by Shapiro and the vanishing of the unramified integral $H^2$ outside a finite set. For the latter, on an unramified splitting extension the norm of the torus is onto on integral points by Lang's theorem and Hensel lifting for its smooth connected kernel. This proves injectivity and gives a rational solution.
+
+We next show that passing up the lattice tower and then restricting kills all the relevant $H^1$ ambiguities, including those of the local identifications on the neutral part. Take a countable increasing sequence $\Lambda_n=\Z e\oplus\Lambda_{n,0}$ exhausting $W$, and write $S_n=S_{\Lambda_n}$. For a fixed $n$, take $d$ divisible by the degree of a splitting field of $S_n$ and choose $m\ge n$ with $d^{-1}\Lambda_{n,0}\subset\Lambda_{m,0}$, using divisibility in \eqref{wg}. The transition
+\[
+               H^1(F,S_m)\longrightarrow H^1(F,S_n)
+\]
+is zero for $F=\Q$ and for all $F=\Q_v$. On the split factor this follows from Hilbert 90. On the other factor the transition factors through multiplication by $d$ on the target torus, and $d$ kills its $H^1$ by restriction and corestriction.
+
+Restriction of solutions uses the subcategory of representations with the smaller character lattice and is equivariant for these maps on the bands. In particular any rational solution at level $m$ restricts to a solution at level $n$ whose finite local isomorphism classes are all the prescribed ones. We do not need an integrality hypothesis on the previously chosen comparisons of $f$. At level $n$ the set of rational solution classes with these finite prescriptions is thus nonempty and finite. For finiteness use the $H^1$ kernel argument in Lemma~\ref{all}, or observe that the images from all sufficiently high levels form a single stabilized class and restrict to those classes. Apply Lemma~\ref{tower} with the relative groups $S_n$. On isomorphism torsors restriction is algebraic, acting on the basis lines by the corresponding characters. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+Assume $(\IC)$. By Lemmas~\ref{recover} and \ref{filtration}, Proposition~\ref{marking} and Corollary~\ref{finite} we have $(\ID)$. Apply Lemmas~\ref{neutral}, \ref{rel} and \ref{torusext}. Since every object has only finitely many germs, the compatible extensions give a tensor functor
+\[
+                              \M\longrightarrow\Kt_\Q
+\]
+with the actual finite local comparisons, simultaneously on all objects and morphisms. Every new tensor identity is checked at a common stage. Apply the functor to the degree pieces, the geometric structural maps and the cycle classes, restoring the Koszul rule. This gives Weil cohomology, with the identities from correspondences or, equivalently, tested after a faithful finite localization. At infinity the grading is the cohomological one by \eqref{ktlabels}. This gives $(\IK)$.
+
+Conversely, assume $(\IK)$. The rational germ-zero projector on $h^{2r}(Y)(r)$ is defined by a correspondence. All its identities hold in the global theory because they hold in the finite theories and localization on Kottwitz representations is faithful after splitting. Consider the image of the projector. All its finite local labels are zero, at $p$ by slope zero, and all its real labels are zero by the required grading. Hence its global band action is trivial. Indeed after splitting, every Galois conjugate of a character occurring there also occurs. Localization of all the conjugates reads the coefficients at all places of a finite Galois field representing the character. Every coefficient is zero.
+
+A representation with trivial band action is an ordinary rational vector space. The triple product followed by the trace gives a rational cubic on it, with exactly the prescribed localizations. This works for every connected smooth projective $3r$-fold and requires no scaling. The converse and all the asserted equivalences follow.
+\end{proof}
+
+\section{Consequences and limits}
+
+\begin{corollary}\label{betti}
+If $(\IC)$ holds at $p$, then the compactly supported étale Betti numbers of every separated scheme of finite type over any algebraically closed field of characteristic $p$ are independent of $\ell\ne p$.
+\end{corollary}
+\begin{proof}
+The comparisons give the same kernel on rational cycle classes for every finite prime, by faithfulness of the localizations. Apply \cite[Theorem~1 and Remark~4.8]{vDdB}.
+\end{proof}
+
+The proof separates two kinds of requirements. The geometric one is rationality of individual cubics, up to similarity, with no markings. The arithmetic part needs only the simultaneous comparison on the neutral category and uses invertible lines after coefficient extension. It does not require the category of numerical motives to capture all homological correspondences. No real positivity is used. Conversely, requiring the real grade to agree with cohomological degree ensures that the germ-zero objects in a global comparison give ordinary rational vector spaces. Without that requirement the argument excluding characters supported only over infinity does not apply.
+
+An immediate class of positive examples consists of centers $Z$ for which all the $\Tate_v^j(Z)$ are spanned over $\Q_v$ by the rational cycles. In this case take numerical bases and their duals. They give bases of the generalized Tate spaces by the perfect pairing and the spanning hypothesis. Products, integration and the Segre classes in \eqref{frobalg} are then rational by intersection numbers. This case by itself does not establish $(\IC)$ for arbitrary centers.
+
+The file \texttt{check\_cubic.py} illustrates the algebraic reconstructions in finite examples, including the scalar ambiguity in \eqref{unital} and the recovery of the individual marked divisor classes. Such checks do not prove the comparison criterion or the conjectural rationality of all the cubics.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bor} A.~Borel, \emph{Some finiteness properties of adele groups over number fields}, Publ. Math. IHÉS 16 (1963), 5--30. \href{https://www.numdam.org/item/PMIHES_1963__16__5_0/}{Text}.
+\bibitem{Cha} F.~Charles, \emph{Conjugate varieties with distinct real cohomology algebras}, J. Reine Angew. Math. 630 (2009), 125--139.
+\bibitem{Del} P.~Deligne, \emph{La conjecture de Weil II}, Publ. Math. IHÉS 52 (1980), 137--252.
+\bibitem{Ful} W.~Fulton, \emph{Intersection theory}, second ed., Springer, 1998.
+\bibitem{HZ} R.~Hu and S.~Zhang, \emph{Non-liftable varieties via étale cohomology rings}, \href{https://arxiv.org/abs/2607.18588}{arXiv 2607.18588}.
+\bibitem{Iak} S.~Iakovenko, \emph{Representations of the Kottwitz gerbes}, \href{https://arxiv.org/abs/2205.06510}{arXiv 2205.06510}.
+\bibitem{KM} N.~Katz and W.~Messing, \emph{Some consequences of the Riemann hypothesis for varieties over finite fields}, Invent. Math. 23 (1974), 73--77.
+\bibitem{Kot} R.~Kottwitz, \emph{$B(G)$ for all local and global fields}, \href{https://arxiv.org/abs/1401.5728}{arXiv 1401.5728}.
+\bibitem{Man} Yu.~I.~Manin, \emph{Correspondences, motifs and monoidal transformations}, Math. USSR Sb. 6 (1968), 439--470.
+\bibitem{Milne94} J.~S.~Milne, \emph{Motives over finite fields}, Motives (Seattle, WA, 1991), Proc. Sympos. Pure Math. 55, Part 1 (1994), 401--459. \href{https://www.jmilne.org/math/articles/1994aP.pdf}{Author's copy}.
+\bibitem{Gerbes} J.~S.~Milne, \emph{Gerbes and abelian motives}, \href{https://arxiv.org/abs/math/0301304}{arXiv math/0301304}.
+\bibitem{Quot} J.~S.~Milne, \emph{Quotients of Tannakian categories}, \href{https://arxiv.org/abs/math/0508479}{arXiv math/0508479}.
+\bibitem{Descent} W.~Nilsson, \emph{Kottwitz realizations and the finite objects in numerical motives}, AI-assisted research draft, January 2027, especially Lemma~13.
+\bibitem{Sch} P.~Scholze, \emph{$p$-adic geometry}, \href{https://arxiv.org/abs/1712.03708}{arXiv 1712.03708}, \S9.
+\bibitem{Schr} S.~Schreieder, \emph{Multiplicative sub-Hodge structures of conjugate varieties}, Forum Math. Sigma 2 (2014), e1.
+\bibitem{HT} J.~Tate, \emph{Classes d'isogénie des variétés abéliennes sur un corps fini (d'après T.~Honda)}, Séminaire Bourbaki, Exp.~352 (1968/69), 95--110. \href{https://www.numdam.org/item/SB_1968-1969__11__95_0/}{Text}.
+\bibitem{vDdB} R.~van Dobben de Bruyn, \emph{The equivalence of several conjectures on independence of $\ell$}, Épijournal de Géométrie Algébrique 4 (2020), Art.~16. \href{https://arxiv.org/abs/1808.00119}{arXiv 1808.00119}.
+\bibitem{Voi} C.~Voisin, \emph{On the homotopy types of compact Kähler and complex projective manifolds}, Invent. Math. 157 (2004), 329--343.
+\end{thebibliography}
+\end{document}
+

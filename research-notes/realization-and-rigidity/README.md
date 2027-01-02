@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [A cubic intersection criterion for Kottwitz cohomology](cubic/)
+
+A proposed equivalence between a normalized Kottwitz comparison and simultaneous rationality of individual cubic forms, up to similarity, on the generalized Tate part of selected rational varieties of Picard number two. The arithmetic comparison and the rationality of these forms remain conjectural.
+
+[PDF](cubic/cubic.pdf) · [LaTeX](cubic/cubic.tex) · [Sources and checks](cubic/README.md)
+
 ### [Tensor spectral prices in all real hyperbolic dimensions](hyperbolic/)
 
 A simultaneous permutation argument for several gluing sets gives prices over every field on real hyperbolic spaces and their finite Euclidean products. A second draft shows why approximation by products of trees of Euclidean pieces cannot give this result, even in a small ball of hyperbolic three-space.
