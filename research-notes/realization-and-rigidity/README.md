@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [The inverse problem for apparent pairs](apparent/)
+
+A quadratic Wronskian gives a geometric proof of Chen–Kuo–Lin uniqueness for a single apparent pair. With two pairs the draft identifies a sharp cutoff for finite period orders. With $m\ge3$ pairs it constructs $m$ different equations with the same positions and period data, on every torus.
+
+[PDF](apparent/InverseData.pdf) · [Proof and checks](apparent/README.md)
+
 ### [Many unitary Lamé equations on one explicit torus](lame/)
 
 For every integer $n\ge2$, take the nome $163i/(200n(n+1))$. A proposed proof gives at least $1+\lceil n/2\rceil$ distinct unitary accessory parameters there, the lower inequality in Chou, Wang and Wu's Conjecture 1.4. The proof combines a degree argument, horizontal trace estimates and rational interval computations. The general upper bound remains open.
