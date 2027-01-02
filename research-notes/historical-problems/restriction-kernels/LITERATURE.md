@@ -1,6 +1,10 @@
 # Literature and scope
 
-Selective comparison, 1 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
+Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
+
+## Prescribed multiquadratic extensions and visibility
+
+[Bruin](https://arxiv.org/pdf/math/0209162#page=2) already splits individual binary classes and iterates. [Fisher, Theorem 1.2](https://arxiv.org/pdf/2605.31488#page=2) makes any two binary classes visible in one abelian surface. [Banwait, Caro and Chidambaram, Theorem 1.6](https://arxiv.org/pdf/2601.21519#page=4) obtain a minimal object in the visibility category for one class. The [multiquadratic draft](inflation.pdf) prescribes the entire visible subgroup at every intermediate field using one Weil restriction. Its dimension can be large. The proof uses the earlier simultaneous detection, independent transfers and neutral lifts, and does not settle the analogous normal two-extension question for every prescribed non-elementary group.
 
 ## How many independent quadratic fields isolate one class?
 

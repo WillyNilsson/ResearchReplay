@@ -1,8 +1,16 @@
 # Direct summands and restriction kernels of Tate–Shafarevich groups
 
-Willy Nilsson · Research drafts with substantial AI assistance · 1 January 2027 UTC
+Willy Nilsson · Research drafts with substantial AI assistance · 2 January 2027 UTC
 
 A genus-one curve may have a point over every completion of a number field and still have no point over the field itself. These drafts ask which such failures can be removed together by extending the field, and when all the other failures can be preserved.
+
+## Every old field of a given multiquadratic extension
+
+[Prescribed Tate–Shafarevich kernels over multiquadratic fields](inflation.pdf) · [TeX](inflation.tex) · [checks](check_inflation.py)
+
+Fix a multiquadratic extension \(W/k\) in advance and any elliptic curve. Every closed system of finite two-primary losses on **all** its intermediate fields occurs after a common change \(D/k\), disjoint from \(W\). The compositum \(WD/k\) is Galois of two-power degree and \(WD/D\) can be everywhere unramified. The result also controls the quotients by divisible classes. Theorem 1 combines [the case without rational two-torsion](sections.pdf) with the case proved here, which also handles finite lists of curves each having rational two-torsion.
+
+For more general two-groups Theorem 2 confines any excess to a specified subgroup of the old binary classes. It gives exact results under a good-prime inertia test and for additional groups with compatible complex multiplication, including a dihedral group of order eight. A single Weil restriction realizes the exact visible subgroups over the old fields. This is a result after changing the bottom field. The [fixed-bottom obstruction](biquadratic.pdf) still applies.
 
 ## Exact kernels at degree two and independent fields
 
@@ -337,6 +345,7 @@ Read the [literature and scope note](LITERATURE.md) before citing these drafts. 
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_inflation.py > actual_inflation.txt && diff -u checks_inflation.txt actual_inflation.txt
 python3 -I check_quadratics.py > actual_quadratics.txt && diff -u checks_quadratics.txt actual_quadratics.txt
 python3 -I check_sections.py > actual_sections.txt && diff -u checks_sections.txt actual_sections.txt
 python3 -I check_fixedtop.py > actual_fixedtop.txt && diff -u checks_fixedtop.txt actual_fixedtop.txt
@@ -421,6 +430,7 @@ tectonic cubic.tex
 tectonic fixedtop.tex
 tectonic sections.tex
 tectonic quadratics.tex
+tectonic inflation.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
