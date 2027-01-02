@@ -2,6 +2,10 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Local quadratic norms with full two-torsion
+
+[The local paper](dyadic.pdf) uses [Kramer's norm identity](https://doi.org/10.1090/S0002-9947-1981-0597871-8), also in [Morgan–Paterson, Lemma 4.3](https://arxiv.org/pdf/2011.04374#page=9). The [Kramer–Tunnell formula](https://www.numdam.org/item/CM_1982__46_3_307_0/) and [Česnavičius–Imai](https://arxiv.org/abs/1504.02546) concern the parity for a given curve. The proposed criterion instead minimizes the dimension for a fixed quadratic extension with the two-torsion rational. The comparison is preliminary. No priority claim is made.
+
 ## Paired diagrams with labelled kernels
 
 [The new draft](labelled.pdf) uses [Kramer's norm and intersection formulas](https://doi.org/10.1090/S0002-9947-1981-0597871-8), including the sum of the two first pairings on the common Selmer group. See [Morgan–Paterson, Section 4](https://arxiv.org/pdf/2011.04374#page=9). Their [Section 6](https://arxiv.org/pdf/2011.04374#page=18) gives important generic vanishing and Galois-module conclusions over the rationals. Compare [Morgan–Smith on adjunction](https://arxiv.org/pdf/2206.13403#page=14), [Qiu on Yu's formula](https://arxiv.org/pdf/1003.4393#page=8), [Evink, Theorem 1.3](https://arxiv.org/pdf/2405.09337#page=2) for the exact quotient by all two-torsion in an extreme case, and [Graham, Section 5](https://hexagonmath.org/pdf/2612.00035v1#page=6) for the signed norm identities and a fixed elementary summand. The size inequality is already accessible by first descent.

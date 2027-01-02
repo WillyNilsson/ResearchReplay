@@ -6,6 +6,16 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## A local norm criterion at primes above two
+
+[Manuscript](dyadic.pdf) · [TeX](dyadic.tex) · [Finite checks](check_dyadic.py) · [Expected output](checks_dyadic.txt)
+
+For a fixed quadratic extension $L=K(\sqrt w)$ of a dyadic local field, minimize the binary dimension of $E(K)/N E(L)$ over elliptic curves with all two-torsion rational. Theorem 1 gives a closed test for zero. Otherwise the minimum is one. This computes the remaining contributions to $R$ in [the paired diagram criterion](labelled.pdf) without a search over curves.
+
+Write $e=v_K(2)$ and $f$ for the residue degree. Zero occurs for unramified extensions and for ramified unit classes of maximal depth $r>e$. For $r=e$ it occurs precisely when $f=2$, $w$ agrees with $-1$ modulo squares and units of depth $e+1$, and either $e=1,5$ or $e=3$ with residue $2/\pi^3=1$. No other cases occur. The simultaneous-full condition on both labels is stronger than rationality of the two-torsion. Sections 7–9 give more detailed distance and pairing results under this condition, including the complete joint list at $r=e=3$. The cross pairing test in Section 1 works with arbitrary two-torsion.
+
+The proof is written. The finite checks include singular fibers of 768 constructed models in three fields modulo $\pi^7$. No formal verification or independent human review is claimed.
+
 ## Full rational two-torsion over a prescribed quadratic extension
 
 [Manuscript](labelled.pdf) · [TeX](labelled.tex) · [Finite checks](check_labelled.py) · [Expected output](checks_labelled.txt)
@@ -437,6 +447,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_dyadic.py > actual_dyadic.txt && diff -u checks_dyadic.txt actual_dyadic.txt
 python3 -I check_labelled.py > actual_labelled.txt && diff -u checks_labelled.txt actual_labelled.txt
 python3 -I check_involutions.py > actual_involutions.txt && diff -u checks_involutions.txt actual_involutions.txt
 python3 -I check_ray.py > actual_ray.txt && diff -u checks_ray.txt actual_ray.txt
@@ -544,6 +555,7 @@ tectonic uniform.tex
 tectonic ray.tex
 tectonic involutions.tex
 tectonic labelled.tex
+tectonic dyadic.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex
