@@ -6,6 +6,16 @@ A genus-one curve may have a point over every completion of a number field and s
 
 **Start with [the fixed-field paper](fixedtop.pdf) or [the guide to the main theorems](GUIDE.md).** The guide separates the case of a specified Galois group from the case of a specified bottom field. It includes the counterexample over the rationals, a map of proof dependencies and [the comparison with earlier work](LITERATURE.md).
 
+## A quartic obstruction to divisibility of the ground kernel
+
+[Manuscript](cross.pdf) · [TeX](cross.tex) · [Finite checks](check_cross.py) · [Expected output](checks_cross.txt)
+
+For a prescribed multiquadratic field extension and rational two-torsion, Theorem 1 computes the sum of two mixed Cassels–Tate entries on labelled classes. Over the rationals it is independent of the curve and computed by quartic residue symbols. Over a general number field independent dyadic classes can change it even when the local first Kummer images on all twists agree.
+
+Theorem 2 gives the additional condition for prescribing the **injection** of the whole ground kernel into the two-torsion of any given paired ground group while retaining a feasible system of labelled kernels and prescribing arbitrary paired groups on all other ground twists. In particular, for a free choice of injection the dimension must fit and the number of elementary pairs must be at least the ceiling of one quarter of the minimum cross rank. For $\mathbb Q(\sqrt{17},\sqrt{89})$ the maximal kernel cannot consist entirely of doubles. Replacing $89$ by $353$ permits simultaneous divisibility by any fixed power of two as the group varies.
+
+Theorem 8 describes the exact joint changes of the first forms on all twists when the old local models are held and all other nonsplit places have good reduction. Theorem 11 gives simultaneous orders for sufficiently large counts, including the zero-increment result with a prepared starting curve. The realization statements use earlier working drafts here, particularly [the witnessed prime theorem](ray.pdf) and [the higher path construction](uniform.pdf). The symbol calculation is independent of those realization results. No formal certification or independent human review is claimed.
+
 ## A local norm criterion at primes above two
 
 [Manuscript](dyadic.pdf) · [TeX](dyadic.tex) · [Finite checks](check_dyadic.py) · [Expected output](checks_dyadic.txt)
@@ -447,6 +457,7 @@ On a trusted checkout, `python3 -I replay.py` runs the listed Python and PARI/GP
 From this directory, with Python 3.10 or later, PARI/GP 2.19.1, and Tectonic with the necessary fonts and packages available, run
 
 ```sh
+python3 -I check_cross.py > actual_cross.txt && diff -u checks_cross.txt actual_cross.txt
 python3 -I check_dyadic.py > actual_dyadic.txt && diff -u checks_dyadic.txt actual_dyadic.txt
 python3 -I check_labelled.py > actual_labelled.txt && diff -u checks_labelled.txt actual_labelled.txt
 python3 -I check_involutions.py > actual_involutions.txt && diff -u checks_involutions.txt actual_involutions.txt
@@ -556,6 +567,7 @@ tectonic ray.tex
 tectonic involutions.tex
 tectonic labelled.tex
 tectonic dyadic.tex
+tectonic cross.tex
 tectonic profiles.tex
 tectonic density.tex
 tectonic bydiscriminant.tex

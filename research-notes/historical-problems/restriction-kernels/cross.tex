@@ -1,0 +1,1745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{174965}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\g}{\mathcal G}
+\newcommand{\Sh}{\mathrm{Sha}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cdg}{\operatorname{cdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\ltbr}{\Br_{\mathrm{lt}}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}Willy Nilsson \enspace / \enspace Arithmetic geometry}
+\fancyhead[R]{\small\color{blue}Research draft \enspace / \enspace 2 Jan 2027}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\author{Willy Nilsson}
+\date{2 January 2027 UTC \quad$\cdot$\quad AI-assisted working draft}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\cores}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathfrak S_p}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divi}{\mathrm{div}}
+\newcommand{\frob}{\operatorname{Frob}}
+\newcommand{\ram}{\operatorname{ram}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\X}{\mathbf X}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\bS}{\overline S}
+\newcommand{\ov}{\overline}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Endo}{\operatorname{End}}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Question}
+
+\newcommand{\Art}{\operatorname{Art}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\mc}{\mathcal}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\sg}{\operatorname{sig}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\nulli}{\operatorname{null}}
+\newcommand{\co}{\mathrm d}
+\newcommand{\ch}{\chi}
+\newcommand{\sel}{\operatorname{Sel}}
+\newcommand{\bx}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\err}{\operatorname{err}}
+
+\newcommand{\GG}{\mathfrak G}
+\newcommand{\frp}{\mathfrak p}
+\newcommand{\ffr}{\mathfrak r}
+\newcommand{\FF}{\mathfrak P}
+\newcommand{\RR}{\mathfrak R}
+\newcommand{\chb}{\mathfrak b}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\II}{\mathrm I}
+\newcommand{\Mtwo}{\mathfrak{sl}_2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\w}{\omega}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Lmap}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\up}{\underline{u}}
+\newcommand{\vp}{\underline{v}}
+
+\newcommand{\recp}{\operatorname{rec}}
+\newcommand{\Ar}{\operatorname{Art}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\sy}{\operatorname{Sym}}
+\newcommand{\sqc}{\mathfrak s}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\sh}{\mathrm{sh}}
+\title{A quartic obstruction to divisibility of\\
+Tate--Shafarevich restriction kernels}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $W/k$ be a fixed multiquadratic extension of number
+fields. For elliptic curves with rational two-torsion we
+study the first Cassels--Tate form on the classes killed
+by restriction. Certain sums of two entries are forced.
+Over the rationals they are products of local fourth-power
+residue symbols and do not depend on the curve. Over
+a general number field independent dyadic characters
+can change the answer, even with identical local two-Selmer
+conditions. We give a formula using only ordinary halves
+of local points. On combining the calculation with earlier
+realization theorems, these sums are the only obstructions
+to prescribing the entire first form while preserving all
+the labelled kernels. This gives sharp bounds on the number
+of elementary pairs required in the ground group, allows
+prescription of the remaining cyclic factors, and is
+compatible with varying all intermediate orders. The
+necessity and the symbol calculation are independent of
+the realization results.
+\end{abstract}
+
+\section{The obstruction and its converse}
+Let $k$ be a number field and let $G=\Gal(W/k)$ be an
+elementary abelian two-group. Put
+\[
+ V=G^\vee=\Hom(G,\F_2)\subseteq k^\times/k^{\times2},
+ \qquad F_H=W^H\quad(H\le G).
+\]
+Use additive notation for characters. Fix a binary
+plane $M$ with alternating form $J$ and basis $e_1,e_2$
+with $J(e_1,e_2)=1$. Work with labelled curves
+\[
+ A:y^2=x(x-a)(x-b),\qquad c=b-a,\qquad abc\ne0,
+ \qquad T_0=e_1,\quad T_a=e_2,\quad T_b=e_1+e_2,
+\]
+where $T_d=(d,0)$ and $A[2]$ is identified with $M$.
+We write $A^i$ for the quadratic twist indexed by $i\in V$,
+with the natural labels, and $X(A/F)=\Sh(A/F)[2^\infty]$.
+Pairing values killed by two will be bits, with $1/2$
+corresponding to $1$.
+
+Let $Z_H(A)$ consist of homomorphisms $H\to M$ whose
+inflations belong to $\Sel_2(A/F_H)$. These subspaces have
+meaning even for curves of positive rank. Put
+\begin{equation}\label{c:uz}
+ Z=Z_G(A)\subseteq V\otimes M,\qquad
+ U=\{\alpha\in V:\alpha M\subseteq Z\}.
+\end{equation}
+Let $D_A$ denote the alternating form on $Z$ obtained by
+inflation, projection to $\Sh$ and the Cassels--Tate pairing.
+For any alternating bit form $D$ on $Z$ set
+\begin{equation}\label{c:cross}
+ R_D(\alpha,\beta)=D(\alpha e_1,\beta e_2)
+                       +D(\alpha e_2,\beta e_1)
+                              \quad(\alpha,\beta\in U).
+\end{equation}
+This form is alternating and independent of the chosen
+basis by bilinearity and determinant one. Write $R_A=R_{D_A}$.
+
+\begin{thm}\label{c:invariant}
+For $\alpha,\beta\in U$ use representatives in $k^\times$.
+Suppose their images are linearly dependent at every
+completion. Then, with multiplicative Hilbert symbols,
+\begin{equation}\label{c:local}
+ (-1)^{R_A(\alpha,\beta)}=\prod_v
+ \begin{cases}
+  (\sqrt\alpha,\beta)_v &\alpha_v=0,\\
+  (\alpha,\sqrt\beta)_v &\beta_v=0,\\
+  (\alpha,\sqrt{\alpha/\beta})_v &\alpha_v=\beta_v\ne0.
+ \end{cases}
+\end{equation}
+Only dyadic places of local degree greater than one can
+fail this dependence. Where the two classes are independent use instead the
+factor in \eqref{c:half} below, computed from the local
+curve. The resulting formula is valid without the
+dependence assumption. In particular over $\Q$ the form
+is fixed by the squareclasses alone.
+\end{thm}
+
+For instance take $k=\Q$, $W=\Q(\sqrt{17},\sqrt{89})$ and
+require $Z=V\otimes M$. The mixed entry $R_A(17,89)$ is
+one. Thus the four-dimensional restriction kernel under
+the hypotheses below cannot lie in $2X(A/\Q)$, however
+large the group. Replacing $89$ by $353$ removes this
+obstruction. Both maximal kernel systems exist.
+
+\subsection{Prescribing a marked subgroup}
+For the converse we impose the hypotheses
+\begin{equation}\label{c:hyp}
+ A[2]=M,\qquad \rk A(W)=0,\qquad
+ A(W)[2^\infty]=M,\qquad |X(A/W)|<\infty .
+\end{equation}
+In this class $Z_H(A)$ labels the entire kernel from
+$F_H$ to $W$. Indeed use inflation--restriction for $A(W)$,
+whose odd part has zero positive cohomology. The local
+conditions are exactly the Kummer conditions. The kernel
+from $F_H$ to $F_J$ for $J\le H$ consists of the labels
+vanishing on $J$, by restriction.
+These descriptions also hold on quotienting by the
+maximal divisible subgroups, since the two-primary groups
+are finite by restriction and the kernel on quotients is
+killed by the degree.
+
+Take as input a system $(Z_H)$ passing the finite field
+and local tests in \cite[Theorem 1]{Pres}, recalled in
+Section~\ref{c:prepare}. The notation $Z,U$ will refer
+to \eqref{c:uz} for this system. For each passing set
+of local models compute $R$ by Theorem~\ref{c:invariant},
+using the models at independent dyadic places. Let
+$\mathcal R$ be the resulting set of forms. The local
+tests can be refined to give this finite list. Over $\Q$
+it is a singleton.
+
+A paired group means a finite abelian two-group with a
+perfect alternating pairing to $\Q/\Z$. It is a sum
+of hyperbolic pairs. Write
+\[
+ B_i\simeq\bigoplus_{j\ge1}(\Z/2^j\Z)^{2e_{i,j}},
+ \quad n_i=\sum_j e_{i,j},\qquad i\in V .
+\]
+Call an order-two hyperbolic pair elementary.
+On $B_i[2]$ let $D_{B_i}$ be the restriction of the pairing
+in bits. Its rank is $2e_{i,1}$ and its radical is
+$B_i[2]\cap 2B_i$.
+
+\begin{thm}\label{c:main}
+Fix $W/k$, a passing system, all the paired groups $B_i$
+and a linear injection $\iota:Z\to B_0[2]$. There is a curve $E$
+satisfying \eqref{c:hyp} with the entire prescribed system
+and paired isomorphisms
+\[
+             X(E^i/k)\simeq B_i\quad(i\in V)
+\]
+taking the ground labels to $\iota$ if and only if
+\begin{equation}\label{c:test}
+                      R_{\iota^*D_{B_0}}\in\mathcal R .
+\end{equation}
+Without a specified injection the exact conditions are
+\begin{equation}\label{c:capacity}
+       2n_0\ge\dim Z,\qquad
+       4e_{0,1}\ge\min_{R\in\mathcal R}\rk R .
+\end{equation}
+There is no further restriction on the other groups.
+
+In the affirmative case one can take $E(W)=M$, with
+infinitely many distinct non-CM geometric classes.
+Over $F_H$ all twists $E^i$ with $i|_H\ne0$ can
+simultaneously have zero kernel to $W$, while the others
+have exactly $Z_H$. The choice of any passing local
+models giving the required $R$ can be respected up to
+arbitrary finite precision and local square scaling.
+\end{thm}
+
+For a fixed $R\in\mathcal R$ the possible ranks of the first form
+on the kernel itself are precisely
+\begin{equation}\label{c:interval}
+  2s,\qquad \left\lceil\frac{\rk R}{4}\right\rceil
+               \le s\le\left\lfloor\frac{\dim Z}2\right\rfloor ,
+\end{equation}
+when the ground group may vary. Every alternating form
+with that cross form occurs. Thus every ground label
+can simultaneously be made a multiple of an arbitrarily
+high fixed power of two exactly when $0\in\mathcal R$.
+In particular \eqref{c:capacity} distinguishes the two
+rational examples above with $B_0=(\Z/4)^4$.
+
+\subsection{Inputs and scope}
+The trace calculation in Sections~\ref{c:trace}--\ref{c:ex}
+uses local duality and the cochain description of the
+pairing \cite{MS}. It gives a necessary obstruction even
+without the realization technology. The sufficiency
+direction uses the earlier research drafts
+\cite{Pres,Sim,Hig,Uni,Ray}. In particular it uses the
+first-space and higher-pairing constructions, as well as
+the simultaneous prime theorem with specified norm
+witnesses. We state the inputs below, so that the symbol
+calculation can be read separately.
+
+\section{Tracing two four-Kummer lifts}\label{c:trace}
+Use $\alpha,\beta\in U$. For every completion the image
+$U_v$ in local squareclasses is totally isotropic for the
+scalar Hilbert form. Indeed pair $\alpha e_1$ against
+$\beta e_2$ inside the self-annihilating local Kummer
+condition. In particular
+\[
+  (\alpha,\beta)_v=(\alpha,-1)_v=(\beta,-1)_v=1
+\]
+since $(x,x)_v=(x,-1)_v$. The dimension bound in
+Theorem~\ref{c:invariant} follows from nondegeneracy and
+the local squareclass dimensions $0,1,2$ and $2+[k_v:\Q_2]$
+at complex, real, odd and dyadic places respectively.
+
+Fix lifts of $e_1,e_2$ to a $\Z/4$-basis of $A[4]$, and
+write its action as $I+2\rho$. We write the four-Weil
+pairing additively using the primitive fourth root given
+by this basis. Then $\rho$ is a matrix of bit characters
+and
+\[
+                      \tr\rho=\kappa=[-1]
+\]
+by the cyclotomic determinant. A bit vector multiplied by
+two is regarded as a four-torsion vector in the basis.
+Use normalized inhomogeneous cochains and let $A_\alpha$
+be the $\{0,1\}$ lift of $\alpha$. For $j=1,2$ choose a
+global cocycle
+\[
+            h_j=A_\alpha\widetilde e_j+2c_j
+\]
+doubling to $\alpha e_j$, where $\widetilde e_j$ denotes
+the basis lift. Such cocycles need not satisfy the local
+four-Selmer conditions. They exist since the obstruction
+in $H^2(k,M)$ vanishes locally by four-Kummer lifts and
+hence globally by Brauer injectivity. Equality on doubles
+holds on cocycles because $M$ is constant.
+At each completion make the analogous choices
+$h_{j,v}^+$ that are local Kummer lifts. For either
+choice, global or local, the addition carry gives
+\[
+  \co c_j=(\alpha I+\rho)\cup(\alpha e_j),\qquad
+  \co t_\alpha=\kappa\cup\alpha,\qquad
+  t_\alpha=c_1^1+c_2^2
+\]
+with superscripts denoting components. Denote the local
+trace by $t_{\alpha,v}$. The first Cassels--Tate pairing
+formula \cite[Definition 3.2 and Example 1.4]{MS} gives
+\begin{equation}\label{c:moment}
+ R_A(\alpha,\beta)=
+  \sum_v\inv_v((t_\alpha-t_{\alpha,v})\cup\beta_v).
+\end{equation}
+Indeed use the two mixed entries of the pairing for
+$0\to M\to A[4]\xrightarrow{2}M\to0$. Each global lift
+is itself a cocycle, so the extra global primitive in the
+formula may be zero. The differences from local lifts
+give $M$-characters, and the two pairings with $e_2,e_1$
+select just the indicated components. Changing the local
+Kummer lifts adds first Kummer classes to the differences,
+with zero effect by isotropy. This uses exactness on local
+conditions, equivalently $P\in2A(k_v)$ when its first
+Kummer class is zero. Any global primitive $t_\alpha$ of
+$\kappa\cup\alpha$ works by reciprocity. A local change of
+basis congruent to the identity modulo two adds a scalar
+multiple of $\alpha_v$ to the trace, also harmless.
+
+\subsection{Eliminating the global cochain}
+Write $h$ for the fourth-root Kummer cocycle of the
+representative $\alpha$ in $\mu_4$. There is a cyclic
+character $\ell:G_k\to\Z/4$ lifting $\alpha$. Indeed the
+obstruction $\alpha\cup\alpha$ is everywhere zero locally
+and hence zero globally. For the trivial class take
+$\ell=0$.
+Identifying $\mu_4$ with the fourth roots in exponent
+notation, use
+\[
+        h=A_\alpha+2u,\qquad \ell=A_\alpha+2w,\qquad
+        t_\alpha=(h-\ell)/2=u+w.
+\]
+We have $\co u=(\alpha+\kappa)\cup\alpha$ and
+$\co w=\alpha\cup\alpha$, as required for the trace.
+At each place add the bit
+$\ell(\recp_v\beta)/2$ to the summand of \eqref{c:moment}.
+This is defined because $(\alpha,\beta)_v=1$, and the
+sum of all adjustments is zero by global reciprocity.
+
+If $\alpha_v=0$ take zero local lifts. Then $h/2$ is the
+Kummer character of $\sqrt\alpha$ and the adjustment
+cancels the $\ell$ term. This is the first row of
+\eqref{c:local}. If $\beta_v=0$ the unadjusted bit is
+zero and the adjustment is $\alpha(\recp_v\sqrt\beta)$,
+the second row.
+
+\begin{lem}\label{c:diag}
+If $\alpha_v=\beta_v$, the unadjusted bit equals
+$\ell(\recp_v\alpha)/2$.
+\end{lem}
+\begin{proof}
+Drop the subscript $v$ and write $u_j=c_{j,v}^j$ for the
+two local components. With $A_\alpha A_\alpha$ denoting
+$A_\alpha(\sigma)A_\alpha(\tau)$, the four-Weil cup
+$h_{1,v}^+\cup h_{2,v}^+$ is
+\[
+ A_\alpha A_\alpha+
+ 2\{u_1\cup\alpha+\alpha\cup u_2+
+                       (\alpha\rho_{22})\cup\alpha\}.
+\]
+Inside braces the products without a cup are pointwise.
+The last term comes from the action on the second factor.
+The invariant is zero by local four-Kummer isotropy.
+Since $\co u_2=(\alpha+\rho_{22})\cup\alpha$, the braces
+equal
+\[
+ t_{\alpha,v}\cup\alpha+\alpha\cup\alpha
+                                      +\co(\alpha u_2+u_2).
+\]
+In fact for a bit cochain $q$ with $\co q=x\cup\alpha$,
+expansion gives
+$\co(\alpha q+q)=\alpha\cup q+q\cup\alpha+
+(\alpha x)\cup\alpha$.
+Meanwhile
+\[
+ h\cup\ell=A_\alpha A_\alpha+
+                 2\{t_\alpha\cup\alpha+\co(\alpha w)\},
+\]
+by the same identity with $x=\alpha$. Subtract the
+four-Weil cup and use that $\alpha\cup\alpha$ is a
+coboundary. The result represents the inclusion of
+$(t_\alpha-t_{\alpha,v})\cup\alpha$ into four-torsion
+of the Brauer group. Local reciprocity computes the
+invariant of $h\cup\ell$ as $\ell(\recp_v\alpha)/4$ up to
+sign. The numerator is even, giving the asserted bit.
+\end{proof}
+
+After adjustment this gives the third row of
+\eqref{c:local} since
+$\ell(\recp_v(\alpha/\beta))/2=
+\alpha(\recp_v\sqrt{\alpha/\beta})$. The choice of sign
+of any local square root is immaterial by self-isotropy.
+
+\subsection{Independent local characters}
+Suppose $\alpha_v\ne0$. Write $F=k_v$, $K=F(\sqrt\alpha)$.
+Choose $y\in K^\times$ of norm $\beta$, possible by
+isotropy. Choose $P_j\in A(F)$ with Kummer class
+$\alpha_v e_j$, and choose $Q_j$ with $2Q_j=P_j$.
+They are defined over $K$ because the Kummer classes
+restrict to zero. Use points avoiding the roots and
+infinity, possible by local constancy.
+Put $L_A=(x(Q_1)-a)x(Q_2)$. The adjusted local sign is
+\begin{equation}\label{c:half}
+                   (\sqrt\alpha\,L_A,y)_K .
+\end{equation}
+Indeed, on $G_K$ the trace $t_{\alpha,v}$ is a character.
+If $2R_j=Q_j$, the four-Kummer cocycle $\sigma R_j-R_j$
+there is the ordinary two-Kummer cocycle of $Q_j$.
+In the basis $T_0,T_a$ the two coordinates are
+$([x-a],[x])$, with the difference convention at a root.
+The trace is therefore the class of $L_A$. Restrict
+$t_\alpha-t_{\alpha,v}$ to $G_K$ and evaluate on
+$\recp_K y$. By norm compatibility this gives its
+evaluation downstairs on $\recp_F\beta$. Now $h/2$
+restricts to the class of $\sqrt\alpha$, and
+$(\ell|_{G_K}/2)(\recp_K y)$ cancels the adjustment.
+This proves \eqref{c:half} including independence of the
+norm solution. The two signs of $\sqrt\alpha$ in this
+formula also agree since $(\beta,-1)_v=1$.
+This completes the proof of Theorem~\ref{c:invariant}.
+
+\section{Examples and size of the obstruction}\label{c:ex}
+\subsection{The rational formula}
+Take $k=\Q$. By self-isotropy the squarefree representatives
+are positive with all odd prime factors $1\bmod4$, since
+they are sums of two squares. Write
+$\alpha=gm,\ \beta=gn$, where $g=\gcd(\alpha,\beta)$.
+For a square unit at odd $p\equiv1\bmod4$ let
+$(x/p)_4$ be the sign given by $x^{(p-1)/4}\bmod p$.
+For $x\equiv1\bmod8$ use
+$(x/2)_4=(-1)^{(x-1)/8}$, read modulo $16$.
+Then
+\begin{equation}\label{c:q}
+ (-1)^{R_A(\alpha,\beta)}
+   =\prod_{p\mid m}( \beta/p)_4
+      \prod_{p\mid n}(\alpha/p)_4
+      \prod_{p\mid g}\big((m/n)/p\big)_4 .
+\end{equation}
+All numerator units are local squares by dependence.
+At odd $p$ dividing $\alpha\beta$ the three rows of
+\eqref{c:local} evaluate the Legendre symbol of the unit
+square root. Outside these primes all odd factors are one.
+At two, odd inputs have class $1$ or $5$, so the relevant
+symbols involve only a trivial or unramified character
+against a unit if both are odd. For an even input the
+class is $2$ or $10$ and its pairing with the unit root
+$r$ is $(-1)^{(r^2-1)/8}$. This proves \eqref{c:q}.
+At a shared prime the ratio $m/n$ cannot in general be
+replaced by $mn$ in a single factor, since the extra
+square can change the quartic sign.
+
+For $\alpha=17$ we have
+\[
+\begin{array}{c|rr|c}
+ q&17^{(q-1)/4}\bmod q&q^4\bmod17&R_A(17,q)\\\hline
+ 89&88&1&1\\
+ 257&1&16&1\\
+ 281&280&16&0\\
+ 353&1&1&0
+\end{array}
+\]
+All four pairs give maximal systems by
+\cite[Corollary 3]{Pres}. In each case both primes
+are $1\bmod8$ and each is square at the other.
+
+The reciprocal quartic symbols are classical. For
+coprime inputs compare the R\'edei symbol
+$[\alpha,\beta,-1]$ in \cite[Theorem 10.1]{Ste}.
+In particular this expression should not be read
+as a new reciprocity law.
+On congruent number curves, Xu's
+\cite[Theorem 4.8, (46)--(47)]{Xu} already gives the
+prime-pair cross entries for two families built from
+pairwise quadratic-residue primes $1\bmod8$. In those
+matrices $Y_{ij}+Y_{ji}=b_{ij}+b_{ji}$ because the
+triple-symbol terms are symmetric. Our question concerns
+arbitrary curves with the required labels, and the converse
+for complete restriction systems. For variation within
+a quadratic twist family compare \cite{Tong,Rijn}.
+
+\begin{prop}\label{c:any}
+For any alternating bit matrix on $r$ generators, there are
+distinct primes $p_1,\ldots,p_r$ congruent to $1\bmod8$
+such that the full labelled system over
+$\Q(\sqrt{p_1},\ldots,\sqrt{p_r})/\Q$ is possible and
+its cross matrix is the prescribed one.
+\end{prop}
+\begin{proof}
+Suppose some primes have been chosen. For the next prime
+$q$ require splitting in $K=\Q(\zeta_{8\prod p_j})$.
+This forces $(q/p_j)_4=1$. The classes of $\sqrt{p_j}$
+are independent modulo squares of $K$. Otherwise $K$
+contains a real fourth root of a nonempty squarefree
+product of the primes. Its field has degree four by
+Eisenstein and is not normal, impossible in an abelian
+extension. Hence in $K(\sqrt[4]{p_j}:j)/K$ all signs of
+the fourth roots are free. Use Chebotarev over $\Q$ to
+prescribe them, with Frobenius trivial on $K$.
+These signs are conjugacy invariant since the fourth
+roots of unity are in $K$, and give $(p_j/q)_4$.
+All the prime pairs are mutual quadratic residues.
+Now use \cite[Corollary 3]{Pres} and \eqref{c:q}.
+\end{proof}
+
+\subsection{The curve matters at an independent dyadic pair}
+Use the field from the noncyclic example of \cite{Pres}.
+Take a primitive cube root $\zeta$,
+\[
+ k=\Q(\zeta),\qquad \alpha=-1,\qquad \beta=1+4\zeta,\qquad
+ W=k(\sqrt\alpha,\sqrt\beta).
+\]
+At the unique dyadic place $F=\Q_2(\zeta)$ has residue field
+$\F_4$. Here $\alpha$ is ramified and $\beta$ gives the
+nontrivial unramified extension by the equation $x^2+x=\zeta$.
+Compare the two local models
+\[
+          (a,b)=(-1,\zeta),\qquad (a,b)=(1,-\zeta).
+\]
+The two torsion Kummer matrices in coordinates
+$([x-a],[x])$ are respectively
+\[
+   \alpha\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+   \alpha\begin{pmatrix}1&1\\1&0\end{pmatrix}
+\]
+in additive squareclass notation, since $\zeta$ is a square.
+Both give $\alpha M$. For any twist by an element of $V$,
+the roots $a',b'$ still reduce to $1,\bar\zeta$.
+At $x=t/4$ with $t$ a unit, the three factor classes are
+\[
+      [t],\quad[t]+s_{a'}\beta,\quad[t]+s_{b'}\beta,\qquad
+ s_R=\operatorname{Tr}_{\F_4/\F_2}(\bar R/\bar t).
+\]
+Indeed the class of $1+4d$ is given by the residue trace.
+Every nonzero pair of trace bits occurs. Choose
+$[t]=(s_{a'}+s_{b'})\beta$ with that residue by using
+a root of unity and if needed $\beta$. The cubic value is
+square, giving all of $\beta M$. The torsion matrices change
+by the twisting class times $I$ and remain invertible in
+the $\alpha$ component.
+By dimension the local images equal $V_v\otimes M$
+on all four twists of either model.
+
+In \eqref{c:half} use $K=F(i)$, $i^2=-1$, and
+$y=1+2i\zeta^2$ of norm $\beta$. The following halves
+give the requested data. At a root $d$ the two abscissae
+of halves are $d\pm\sqrt{(d-d_1)(d-d_2)}$ with $d_1,d_2$
+the other roots, by taking a tangent through the root.
+\[
+\begin{array}{c|cc|cc}
+ (a,b)&P_1& x(Q_1)-a &P_2&x(Q_2)\\\hline
+ (-1,\zeta)&T_b&-\zeta^2+i&T_0&i\zeta^2\\
+ (1,-\zeta)&T_a&i\zeta&T_b&-\zeta+i
+\end{array}
+\]
+The two first entries $iL_A$ in the symbol have classes
+$[\zeta^2-i]$ and $[\zeta-i]$. Let $\pi=1-i$.
+Then $2=i\pi^2$ and $\pi^4=-4$. Divide the entries
+by $\zeta,\zeta^2$ respectively to write them as
+$1+\pi x$, with $\bar x=\bar\zeta^2,\bar\zeta$ respectively.
+On the other side
+\[
+  \frac{y}{(1+\pi\zeta)^2}=
+  \frac{1-\pi^2\zeta^2}{(1+\pi\zeta)^2}
+     =1+\pi^3 z_0,\qquad \bar z_0=\bar\zeta .
+\]
+The Hilbert bit is the absolute trace of $\bar x\bar z_0$.
+Indeed for $s=\pi x$ and $t=\pi^3 z_0$, Steinberg gives
+$(1+s,1+t)=(1+st/(1+s),-s(1+t))$.
+The first entry on the right is square or unramified
+according to that trace, and the second has odd valuation.
+The dyadic bits are therefore zero and one.
+
+The odd prime of norm $13$ generated by $\beta$ gives
+bit one, since a square root of $-1$ is a nonsquare in
+$\F_{13}$. Every other odd factor is one because both
+inputs are units. At infinity the field is complex.
+The two global bits are thus $1$ and $0$ in that order.
+As in \cite{Pres}, the maximal system passes for the
+first model. All two-Kummer data needed at the dyadic
+place agree for the second model, since all intermediate
+labels are restrictions of soluble ground labels and all
+ground images coincide. The three Artin values are zero
+by pairing the torsion columns with $V_v\otimes M$.
+The same choices at the remaining places work. Thus
+both bits occur for the same full system upon globalization.
+This example uses the two displayed curves as local models,
+without asserting the global hypotheses for their bare
+equations.
+
+\section{Linear algebra of the prescribed form}\label{c:linear}
+Write $Y=V\otimes M$. Denote the spaces of alternating and
+symmetric bilinear forms by $\Alt$ and $\sy$ respectively.
+In particular $\sy$ allows nonzero diagonals. Consider
+\[
+  \mathcal D=\Alt(V)\otimes\sy(M)+\sy(V)\otimes\langle J\rangle
+                                  \ \subseteq\Alt(Y).
+\]
+
+\begin{lem}\label{c:linearlemma}
+The image of $\mathcal D$ on $Z$ is exactly the kernel
+of $D\mapsto R_D$ on $\Alt(Z)$.
+\end{lem}
+\begin{proof}
+In the splitting $Y=V\oplus V$ an alternating form has
+two alternating diagonal blocks and mixed blocks $B,B^t$.
+The elements of $\mathcal D$ are precisely those with
+$B=B^t$. Thus in $\bigwedge^2Y$ the annihilator of
+$\mathcal D$ consists of the bivectors with contraction
+matrices
+\[
+   \begin{pmatrix}0&L\\L&0\end{pmatrix},
+      \qquad L:V^\vee\to V\text{ alternating}.
+\]
+Indeed testing against the two diagonal blocks kills
+those bivector blocks. Testing against every symmetric
+$B$ makes the remaining mixed coefficient matrix
+symmetric with zero diagonal.
+
+A bivector belongs to $\bigwedge^2 Z$ exactly when the
+image of contraction lies in $Z$, as seen by extending
+a basis. Here the image is $\im L\otimes M$, so one
+needs precisely $\im L\subseteq U$. These $L$ are exactly
+$\bigwedge^2 U$ and their tests are the entries
+\eqref{c:cross}. Taking annihilators again proves the
+lemma.
+\end{proof}
+
+\begin{lem}\label{c:ranks}
+For a specified alternating form $R$ on $U$, the ranks
+of forms on $Z$ with $R_D=R$ are given by
+\eqref{c:interval}. Some such form is a pullback by
+an injection into $B_0[2]$ exactly when
+$2n_0\ge\dim Z$ and $4e_{0,1}\ge\rk R$.
+\end{lem}
+\begin{proof}
+Writing a rank-$2s$ form as a sum of $s$ wedges of
+covectors, each wedge $\varphi\wedge\psi$ contributes
+\[
+          \varphi_1\wedge\psi_2+\varphi_2\wedge\psi_1,
+     \qquad \varphi_j(\alpha)=\varphi(\alpha e_j)
+\]
+to the cross form, of rank at most four.
+For sufficiency split $U$ into paired planes for $R$
+and a radical. Take two planes at a time. In dual
+coordinates $a',b',c',d'$ with
+$R=a'\wedge b'+c'\wedge d'$ a single wedge
+\[
+           (a'_1+c'_2)\wedge(d'_1+b'_2)
+\]
+works, where subscripts here place covectors on the
+two copies of $U$. For the other possible ranks in this
+block, use the two planes separately. On a single plane
+take zero diagonal blocks and mixed matrix either
+\[
+        \begin{pmatrix}0&1\\0&0\end{pmatrix}
+             \quad\text{or}\quad
+        \begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+These realize ranks two and four and work also on an
+unpaired last plane. Each radical coordinate gives
+a binary plane of rank zero or two freely. A complement
+of $U\otimes M$ in $Z$ is unrestricted. Adding ranks
+in orthogonal sums fills the entire even interval.
+
+Write $n=\dim Z$. If $e_{0,1}\le\lfloor n/2\rfloor$,
+realize rank $2e_{0,1}$ and put the radical into the
+two-torsion of the higher pairs, possible by dimension.
+Otherwise realize maximal even rank. The possible single
+radical direction can occupy a line in an unused
+elementary plane. This proves both assertions.
+\end{proof}
+
+\begin{cor}\label{c:joint}
+Fix the group $B_0$, the cross form $R$, and let $d=\dim Z$,
+$k_1=e_{0,1}$. With a free choice of injection the exact
+range of half-ranks $s$ of the first form is
+\[
+ \max\{\lceil\rk R/4\rceil,\ d-2n_0+k_1\}\le s\le
+                        \min\{\lfloor d/2\rfloor,k_1\}.
+\]
+More precisely let $m_j$ count dimensions of ground labels
+divisible by $2^{j-1}$, so $m_1=d$. At any of these
+half-ranks the possible nonincreasing lists of nonnegative
+integers with eventual value zero satisfy exactly
+\[
+     2s\le d-m_2\le k_1+s,\qquad
+              m_j-m_{j+1}\le2e_{0,j}\quad(j\ge2).
+\]
+\end{cor}
+\begin{proof}
+Choose the first form on $Z$ as in Lemma~\ref{c:ranks}.
+The $s$ nondegenerate planes use $s$ elementary pairs
+on projection to the elementary part. Of the radical,
+$d-2s-m_2$ dimensions must project to an isotropic
+space in the remaining $k_1-s$ planes. The rest of the
+radical injects into the higher part, with at most
+$2e_{0,j}$ dimensions in each grade. These constraints
+are sufficient by choosing independent vectors in the
+indicated summands. Eliminating $m_2$ using
+$m_2\le2(n_0-k_1)$ gives the stated interval.
+\end{proof}
+
+\section{Changing all the first forms at once}\label{c:change}
+We prove a stronger statement for a fixed choice of local
+conditions. No Selmer dimension or separation hypotheses
+are needed here. Let $S$ contain the archimedean and dyadic
+places and every place ramified in $W/k$. At each $v\in S$
+choose a labelled local model with nonzero differences
+$(a_v,b_v,c_v)$, $a_v+c_v=b_v$. We require the following.
+\begin{itemize}
+\item At the finite places of $S$ keep the differences
+in sufficiently small open neighborhoods of the given
+ones, allowing common multiplication by a local square.
+At real places keep their signs.
+\item At all nonsplit places outside $S$ require good
+reduction. Here and below a place is called split if
+it splits completely in $W/k$.
+\end{itemize}
+Write $\Ar_v$ for local reciprocity into $G$.
+For $i\in V$, $H\le G$ let $Z_{i,H}=Z_H(A^i)$,
+and $D_{i,H}$ be the first form on these labels over $F_H$.
+The restrictions of $i$ exhaust $H^\vee$. The spaces
+$Z_{i,H}$ are fixed by these requirements. At good
+nonsplit places off $S$ the labels are unramified and
+automatically Kummer. At split places they vanish locally.
+The local continuity used at $S$ is detailed below.
+
+\begin{thm}\label{c:variation}
+Such curves exist exactly when
+\begin{equation}\label{c:artzero}
+             \sum_{v\in S}\Ar_v(t_v)=0
+                         \qquad(t=a,b,c).
+\end{equation}
+Starting with any such curve, all the changes possible
+simultaneously are the following.
+\begin{enumerate}
+\item For every $H<G$, every $D_{i,H}$ is unchanged.
+\item On the ground fields, add to $D_{i,G}$ the restriction
+to $Z_{i,G}$ of one common member of $\mathcal D$, arbitrary
+in that space.
+\end{enumerate}
+One can require either common shift of the ground
+two-Selmer parities, the full trace-zero subspace in
+the four-torsion image over $W$ in the sense of
+\eqref{c:image} below, and infinitely many geometric
+classes. These are assertions about the forms on Selmer
+labels. They do not require \eqref{c:hyp}.
+\end{thm}
+
+\subsection{Local comparison}
+At an odd place of good reduction the three differences have
+one common even valuation. Indeed on a good equation after
+completing the square they are units by the discriminant,
+and a change of equation scales differences by a square.
+Thus reciprocity proves the necessity of \eqref{c:artzero}.
+
+Compare two models $A,A'$ as in the theorem, with
+$d_t=t'/t$. At $v\in S$ take roots $r_{t,v}^2=d_t$
+obtained by the common scaling factor times the square root
+close to one, or the positive root at real places. In
+particular $[r_{t,v}]$ is independent of $t$, shrinking
+the neighborhoods if needed. At complex places use any
+roots. Choose global geometric square roots $R_t$ of $d_t$
+and write
+\[
+           R_t=(-1)^{\epsilon_{t,v}}r_{t,v}
+\]
+under chosen prolongations.
+
+In the basis $T_0,T_a$ the action on four-torsion has
+matrix $I+2\rho_A$ with
+\[
+ \rho_A=
+ \begin{pmatrix}[-a]&[-ac]\\{[ab]}&[a]\end{pmatrix}.
+\]
+This is the two-torsion Kummer matrix on the root points.
+Put $Y_a=T_b,Y_b=T_a,Y_c=T_0$ and
+\[
+ N_t u=J(u,Y_t)Y_t,\qquad
+ B_t(u,v)=J(N_tu,v),\qquad \ell_t=\langle Y_t\rangle .
+\]
+The three $B_t$ form a basis of $\sy(M)$, with sum $J$.
+Here and below the same comparison works on any one
+twist of both curves, using the same representative for
+the twisting class. The three ratios $d_t$ do not change.
+
+Choose an isomorphism $I_0:A[4]\to A'[4]$ of geometric
+groups as follows. To halve a root point at $e$ with
+other roots $e',e''$ use
+\[
+           (e+uv,uv(u+v)),\qquad u^2=e-e',\quad v^2=e-e''.
+\]
+The tangent goes through the root point. Flipping $u$
+adds $T_{e''}$ and flipping $v$ adds $T_{e'}$, by the chord
+formula. Fix a square root of $-1$. Use it with fixed
+roots of $a,b,c$ to take $u,v$ at $0$ from $-a,-b$ and
+at $a$ from $a,-c$. Use the same choices multiplied by
+$R_t$ for $A'$. Match the two resulting bases. Flipping
+the root of $t$ changes the basis by $N_t$ on the doubles.
+For $\chi_t$ the character of $d_t$, this gives
+\begin{align}
+  \sigma I_0(P)-I_0(\sigma P)&=\sum_t\chi_t(\sigma)N_t(2P),
+     \label{c:gact}\\
+  I_v(P)-I_0(P)&=\sum_t\epsilon_{t,v} N_t(2P)
+      \quad (v\in S),\label{c:lact}
+\end{align}
+where $I_v$ uses $r_{t,v}$ and the differences on the
+left are identified with elements of $M$.
+
+The $I_v$ carry the local four-Kummer conditions into
+one another. Remove the common square scaling by the
+corresponding curve isomorphism. For close models at a
+finite place choose representatives $P$ of the finitely
+many classes modulo four and fourth divisions $Q$ over
+a common finite Galois extension. Continue $P$ on the
+nearby model by smoothness and $Q$ by \'etaleness of
+multiplication by four.
+The differences $\sigma Q-Q$
+continue by uniqueness to precisely the torsion points
+given by the displayed formulas. The image sizes agree
+since $|A(F)/4A(F)|=|A(F)[4]|\,|4|_F^{-1}$ for the local
+field $F$ with module-normalized absolute value. Apply
+multiplication by four first on an open additive subgroup
+and then on the finite quotient. This gives equality.
+At a real place continue along the straight segment of
+the ordered-root chamber, using positive roots throughout.
+The same argument works over every completion of every
+$F_H$, on every twist and also for two in place of four.
+One may choose common neighborhoods throughout since
+there are only finitely many local problems.
+
+\section{A scalar comparison and its diagonal}\label{c:scalar}
+Let $d\in k^\times$ be locally square on $S$, with chosen
+roots $r_v$ there and a global geometric root $R$.
+Write $\chi=[d]$, $R=(-1)^{\epsilon_v}r_v$, and assume
+$v(d)=2m_v$ at all nonsplit $v\notin S$.
+For $x\in V$ take bit cochains $\Gamma_d(x)$ linearly
+in $x$, satisfying
+\[
+                        \co\Gamma_d(x)=\chi\cup x .
+\]
+This is possible since the obstruction is locally zero.
+At $S$ the first entry vanishes, at split places the second
+vanishes, and at remaining places both are unramified.
+At $S$ the cochain restricts to a character. At a nonsplit
+$v\notin S$ it restricts to a character on inertia.
+Let $g_v\in G$ be Frobenius at such a place and choose a
+generator $\tau_v$ of tame inertia modulo squares.
+
+Set, in bits,
+\begin{align}
+  L_d(x,y)&=
+   \sum_{v\in S}\inv_v((\Gamma_d(x)_v+\epsilon_v x_v)\cup y_v)
+     \notag\\
+   &\hspace{10mm}
+   +\sum_{v\notin S,\ g_v\ne0}
+               \Gamma_d(x)(\tau_v)y(g_v).
+                                                \label{c:L}
+\end{align}
+Here the subscript $d$ includes the chosen local roots.
+The sum has finite support by continuity. Its value
+does not depend on the solution of the cochain equation
+by reciprocity, since the difference is a global
+character. Changing $R$ to its negative has no effect
+by reciprocity for $x,y$. The signs also take care of
+prolongations, as detailed below.
+
+\begin{lem}\label{c:diag2}
+$L_d$ is symmetric. With $[\ ,\ ]_v$ the bit Hilbert
+symbol,
+\begin{equation}\label{c:diagonal}
+ L_d(x,x)=\sum_{v\in S}[r_v,x]_v+
+            \sum_{v\notin S,\ g_v\ne0}m_v x(g_v).
+\end{equation}
+\end{lem}
+\begin{proof}
+Suppose $x\ne0$. Let $K/k$ be its quadratic field.
+Since $[d,x]_v=0$ everywhere, choose $\lambda\in K^\times$
+with norm $d$, by the quadratic norm theorem. We describe
+a useful cochain for this norm, first in general.
+
+Suppose $P/k$ is elementary abelian of group $C$,
+$x$ factors through $C$ and $d=\eta^2 N_{P/k}\lambda$.
+Choose $\xi_g^2=g\lambda$ for $g\in C$, with
+$\eta\prod_g\xi_g=R$. Define
+\begin{equation}\label{c:moment2}
+ (-1)^{u_g(\sigma)}=\frac{\sigma\xi_{\bar\sigma^{-1}g}}{\xi_g},
+ \qquad
+ \Gamma_d(x)(\sigma)=
+    \sum_{g\in C}u_g(\sigma)x(g)+\chi(\sigma)x(\bar\sigma).
+\end{equation}
+The $u_g$ form a cocycle for the regular permutation
+action, with sum $\chi$. Thus the first moment has
+differential $x\cup\chi$. The correction switches the
+order of the cup. Changing the roots by a sign vector
+$(s_g)$ changes the moment by $(\sum_g s_g)x$. This
+is the same bit that measures the sign change of their
+product.
+
+Apply this formula with $P=K$ and $\eta=1$. At $v\in S$
+with $x_v\ne0$, write $\lambda=r_v t/t'$ by Hilbert 90,
+where the prime denotes conjugation over $k_v$. Equivalently
+$\lambda=u t^2$ with $u=r_v/Nt\in k_v^\times$.
+The two local roots $t\sqrt u,t'\sqrt u$ have product
+$r_v$, and their two cocycle entries both equal $[u]$.
+Consequently
+$\Gamma_d(x)_v+\epsilon_v x_v=[u]$ and the local diagonal
+is $[u,x]_v=[r_v,x]_v$. At a nonsplit $v\notin S$ with
+$x(g_v)=1$, the quadratic field is unramified inert.
+Both conjugates of $\lambda$ have valuation $m_v$ there.
+The two inertia entries are therefore $m_v\bmod2$, giving
+the asserted term. All other terms vanish. The diagonal
+is linear in $x$, so bilinearity in characteristic two
+gives symmetry.
+\end{proof}
+
+\subsection{Comparison of first pairings}
+We claim that the simultaneous change on the ground is
+given by the restriction of
+\begin{equation}\label{c:changeform}
+             L=\sum_{t=a,b,c} L_{d_t}\otimes B_t .
+\end{equation}
+By \eqref{c:diagonal} the three symmetric matrices in
+this sum have the same diagonal, since the local root
+classes and the integers $m_v$ are common. Subtract
+the same symmetric matrix with that diagonal from each
+of them. What remains is alternating, and $\sum B_t=J$.
+Thus $L\in\mathcal D$. The restricted changes need not
+determine $L$ uniquely. For example, changing all three
+root orientations at a single real place adds its local
+Hilbert form tensored with $J$, which vanishes on each
+space of soluble labels.
+
+For a proof on a given ground twist, take $z,z'\in Z_{i,G}$.
+Choose a global four-lift $h$ of $z$ on the first curve
+as in Section~\ref{c:trace}. Use on the other curve
+\[
+           h'=I_0 h+\sum_t N_t\Gamma_{d_t}(z),
+\]
+where the cochains are applied coordinatewise. Equation
+\eqref{c:gact} gives precisely the differential needed
+to make $h'$ a cocycle. Pair the differences between
+global and local lifts against $z'$ as in \eqref{c:moment}.
+At $S$ take corresponding local lifts via $I_v$.
+Equation \eqref{c:lact} then gives the first sum of
+\eqref{c:L} on pairing by $B_t$. At a split place $z'$
+is zero. At an odd nonsplit place off $S$, the torsion
+and local lifts are unramified on both curves. The
+difference of the two discrepancies is an $M$-character,
+whose inertia comes just from the $\Gamma$ terms, since
+$I_0$ is the identity on the common $M$. The second
+label is unramified. Pairing with it evaluates the tame
+inertia bit, giving the second sum in \eqref{c:L}.
+This proves \eqref{c:changeform}. Notice that no single
+$N_tz_v$ was assumed locally Kummer.
+
+Over $F_H$ with $H<G$, extend the two labels linearly
+to $G$. No solubility for these extensions is required.
+Use the cochains $\Gamma$ on the extended labels and
+restrict to $F_H$ to compare the two four-lifts over
+$F_H$. At $v\in S$, each scalar local term comes by
+restriction from the corresponding term of \eqref{c:L}
+over $k_v$. To check prolongations, for $s,\sigma\in G_k$
+we have
+\[
+ \Gamma_d(x)(s\sigma s^{-1})-\Gamma_d(x)(\sigma)
+       =\chi(s)x(\sigma)+\chi(\sigma)x(s).
+\]
+The second term vanishes at $S$ and the first is canceled
+by the change of $\epsilon_v$ by $\chi(s)$. Thus summing
+the local invariants above $v$ gives $[F_H:k]$ times the
+base term, hence zero. At an odd nonsplit place off $S$
+with $g_v\in H$ all completions of $F_H$ are $k_v$,
+and the inertia value is unchanged by conjugation since
+both characters are unramified. Again the sum is zero.
+If $g_v\notin H$ the places split in $W/F_H$, so the
+second label is locally zero. This proves the claimed
+invariance.
+
+\section{Producing the changes}\label{c:make}
+We spell out the analytic input used in this section.
+For three nonzero local targets at $S$ satisfying $a+c=b$,
+let $\xi_t$ be their ideles, one off $S$. Fix a ray
+unit group $\mathcal U$ over $W$, with positive signs
+at all real places, congruences supported above $S$,
+and full units at other finite places. Let $\mathfrak B_t$
+be fractional ideals of $W$ away from $S$, viewed also
+as ideles with components one over $S$. Assume
+\begin{equation}\label{c:ray}
+ \xi_t N\mathfrak B_t=b_t N u_t,
+ \qquad b_t\in k^\times,\quad u_t\in\mathcal U ,
+\end{equation}
+where $N=N_{W/k}$. By \cite[Theorem 1]{Ray} we can
+obtain triples $a'+c'=b'$ simultaneously as
+\[
+  t'=b_t N z_t,\qquad
+  (z_t)\mathfrak B_t=\mathfrak P_t,\qquad
+  z_t\in W^\times,\quad (z_t)_S\in\mathcal U_S .
+\]
+They approximate the targets at the finite places of
+$S$, approximate the archimedean targets after division by
+a common positive scale (a local square), and in particular
+preserve the real signs. Each $t'$ has one
+simple prime outside $S$, the prime under $\mathfrak P_t$.
+These three primes are split in $W/k$, can avoid any
+finite set and have distinct rational prime norms.
+This is the witnessed version of the prime theorem.
+Keeping the elements $z_t$ rather than only the prime
+ideals is important for \eqref{c:moment2}.
+
+To start, \eqref{c:artzero} gives
+$\xi_t=b_t N h_t$ with $h_t$ an idele of $W$, by
+global reciprocity for the abelian extension $W/k$
+\cite[Chapter V]{Mil}. By approximation multiply $h_t$
+by a principal idele to meet the ray conditions over
+$S$, changing $b_t$ accordingly. Take $\mathfrak B_t$
+with valuations opposite to those of $h_t$ off $S$.
+Then $u_t=h_t\mathfrak B_t$ meets \eqref{c:ray}.
+This proves the initial existence in Theorem~\ref{c:variation}.
+In particular this construction of an initial model does
+not need an additional sieve on a conic.
+
+\subsection{The prescribed matrix}
+Now fix a curve $A$ already satisfying the requirements
+of Section~\ref{c:change}. Enlarge $S$ temporarily to include the full divisor
+support of each of the three differences. This makes them
+units everywhere outside $S$. Prescribe close approximation
+also at the added places. At any nonsplit one this retains
+good reduction, so the extra prescription preserves all the
+same label spaces. Take the old triple itself as
+local target at $S$.
+Write the desired element of $\mathcal D$ as
+$\sum_t L_t\otimes B_t$ with $L_t$ symmetric of common
+diagonal $x\mapsto x(f)$, $f\in G$. This is possible
+because the three $B_t$ sum to $J$. Then
+$L_t+f\otimes f$ is alternating. Choose a set $Q$ of
+fresh odd good primes of nonzero Frobenius $g_q$ and
+bits $e_{tq}$ such that
+\begin{equation}\label{c:bits}
+ \sum_{q\in Q} e_{tq}g_q=0,\qquad
+ L_t+f\otimes f=\sum_{q\in Q} e_{tq}g_q\otimes g_q.
+\end{equation}
+Indeed use Chebotarev and the triples $g,h,g+h$,
+whose contributions give $g\otimes h+h\otimes g$.
+We may reuse a prime in several columns. If $f\ne0$
+choose a further fresh odd prime $q_*$ of Frobenius $f$.
+
+Choose a deep upper ray modulus at $S$ and all real signs,
+so that components of its ray units have square roots
+close to one at finite places above $S$. Choose a lower
+modulus $\mathfrak n$ at $S$, including the conductor of
+$W/k$ and all real signs, so deep that squares of the
+lower ray units at $S$ are local norms of upper ray
+units. This is possible by openness, or by taking powers
+of sufficiently deep diagonal units.
+For each nonempty column of bits take one new prime $p_t$
+of $k$ so that
+\[
+           (\eta_t)=p_t\prod_{q\in Q}q^{e_{tq}},
+               \qquad \eta_t\equiv1\bmod\mathfrak n .
+\]
+Use the inverse ray class and avoid the earlier primes.
+By \eqref{c:bits} and the conductor condition $p_t$ splits
+in $W$. For an empty column use $\eta_t=1$ and omit $p_t$.
+
+Extend the exceptional set for \eqref{c:ray} to $S'$
+by these primes, $Q$, and $q_*$ if present. At the added
+places keep the old unit targets except at $q_*$, where
+the target is the old triple times the square of a local
+uniformizer. These are all good local models. For column
+$t$ choose $\lambda_t^0\in W^\times$ by approximation.
+Require the following valuations over $S'\setminus S$,
+with zero at all conjugate primes other than the chosen one
+and zero at the other columns' $p$-primes.
+\[
+ \begin{array}{c|c}
+  \text{one chosen prime above}& v(\lambda_t^0)\\\hline
+  q\in Q&e_{tq}\\
+  q_*&1\\
+  p_t&2
+ \end{array}
+\]
+Require also the upper ray conditions at the old $S$.
+For \eqref{c:ray} take
+\[
+ \mathfrak B_t=(\lambda_t^0)^{S'_W},\qquad
+ b_t=t\eta_t^{-2}N\lambda_t^0,
+\]
+where the superscript means the part away from $S'_W$.
+Above $q\in Q$ the residue degree is two, giving valuation
+$2e_{tq}-2e_{tq}=0$ downstairs. At $q_*$ one gets two,
+and at $p_t$ one gets zero by splitting. All these targets
+therefore agree in valuation with $b_t$.
+At the new places unit norms are onto, using full unit
+groups there. At the old places the target divided by
+$b_t$ is a norm of upper ray units by construction. Off
+$S'$ the valuation agreement follows by the choice of
+$\mathfrak B_t$ and unit norms are again onto.
+Thus \eqref{c:ray} supplies a triple with
+\[
+  t'/t=\eta_t^{-2}N\lambda_t,\qquad
+  \lambda_t=\lambda_t^0 z_t .
+\]
+The only valuation of $\lambda_t$ outside $S'$ is one
+above its fresh split prime.
+
+Use \eqref{c:moment2} over $W/k$ with $\eta=\eta_t^{-1}$.
+At the old finite places take the square roots of the
+$g\lambda_t$ close to one. They form a locally equivariant
+tuple by uniqueness. At real places take positive roots
+on the real components and conjugate roots in pairs on
+the complex components. The same equivariance holds.
+The product times $\eta_t^{-1}$ gives exactly the chosen
+local root close to one or positive. The local cocycle
+of this tuple is zero. Comparing with the global roots
+in \eqref{c:moment2} gives $\Gamma_{d_t}(x)_v=
+\epsilon_{t,v}x_v$, canceling the term of \eqref{c:L}
+at every old place.
+
+At $q\in Q$ with $e_{tq}=1$, on a tame generator
+the cocycle $(u_g)$ is the indicator of one coset of
+$\{0,g_q\}$. Indeed precisely the conjugates with odd
+valuation contribute, and the extension is unramified
+there. The sum of its entries is zero and the moment
+is $x(g_q)$. The same applies with $f$ at $q_*$ in every
+column. No other nonsplit prime contributes. Equation
+\eqref{c:L} now gives exactly $L_t$. The common
+valuation two at $q_*$ is essential for obtaining the
+diagonal with good reduction.
+
+\subsection{Image and parity}
+At the three simple coefficient primes just obtained the
+inertia matrices of the new curve $A'$ are the three $N_t$.
+Since these primes split in $W$, we obtain
+\begin{equation}\label{c:image}
+ \rho_{A'}(\Gal(\bar k/W))\supseteq
+                     \mathfrak{sl}_2(\F_2).
+\end{equation}
+In fact the three rank-one matrices span this space.
+In particular their unital algebra is $\End M$.
+
+Relative two-Selmer parity \cite{KMR,KY} shows that the
+ground parities have changed by at most one common bit.
+The local distances between twists did not change.
+If needed, change this bit without altering the first
+forms. Take $\varepsilon=N\mu$ for $\mu\in W^\times$
+close to one above all controlled places, positive at
+real embeddings, except that it is to be a nonsquare
+unit at one place above a chosen simple coefficient prime
+and square at the others above that prime. Off these
+controlled places require just one simple prime in the
+divisor, over a fresh split prime of good odd reduction.
+Include all old and new bad places in the control. To
+obtain $\mu$, approximate first and then replace its
+outside ideal by one prime in its upper ray class.
+Take a Galois-invariant modulus and apply Chebotarev to
+the ray field over $k$ using a lift fixing $W$. Choose
+the prime over $k$ with the specified Frobenius by
+selecting the appropriate prolongation. A ray generator
+then makes the replacement.
+Twist by $\varepsilon$. At the chosen multiplicative prime
+the unramified nonsquare twist has distance one by the
+Tate formula of \cite[Section 3]{Pres}. At the fresh good
+prime the ramified twist has distance two, as the new
+torsion Kummer columns have independent inertias. At all
+other places the distance is zero. Both primes split
+in $W$, so every ground parity flips. The three inertia
+matrices at the simple coefficient primes persist. Apply
+\eqref{c:moment2} with $\lambda=\mu$, $\eta=1$ for each
+ratio. As above, the terms at the old $S$ cancel, and
+there is no nonsplit valuation away from $S$. Hence
+the first forms are unaltered. Choosing the three simple
+primes successively outside previous supports gives
+infinitely many distinct $j$-invariants, as $j$ has
+negative valuation there. Such curves are non-CM.
+This proves Theorem~\ref{c:variation}.
+
+\section{Choosing the local models}\label{c:prepare}
+Take $S_*$ containing the archimedean places, the places
+over two and the ramification of $W/k$. For each $v\in S_*$
+fix $w$ above $v$ and write $G_v$ for its decomposition
+group. At a local curve $A_v$ let $\mathcal B_{v,L}$
+consist of the $M$-labels on $L\le G_v$ that are Kummer
+when inflated over $W_w^L$. Let $\mathcal L_v$ denote
+a local two-Kummer image, and let $\partial(P,Q)$ be
+$\dim P-\dim(P\cap Q)$ for two such images. Use
+\[
+  C_g=\{z(g):z\in Z_{\langle g\rangle}\}\quad(g\ne0),
+ \qquad G_t=\spn\{g\ne0:C_g\subseteq\ell_t\}.
+\]
+The following are the tests of \cite[Theorem 1]{Pres}.
+Require closure of $(Z_H)$ under restriction and choose
+models at $S_*$ such that
+\begin{align}
+ Z_H&=\{z:H\to M\text{ linear}:\ z(g)\in C_g\ (0\ne g\in H),
+       \notag\\
+   &\hspace{39mm} z|_{H\cap G_v}\in\mathcal B_{v,H\cap G_v}
+                               \ (v\in S_*)\},\label{c:labels}\\
+ p_*(i)&=\sum_{v\in S_*}
+     \partial(\mathcal L_v(A_v),\mathcal L_v(A_v^i))
+                          \bmod2\quad\text{is linear in }i,\label{c:par}\\
+ r_t&=\sum_{v\in S_*}\Ar_v(t_v)\in G_t\qquad(t=a,b,c).
+                                                     \label{c:Art}
+\end{align}
+Here the subscript $t$ in $G_t$ is one of the three
+differences. The decomposition groups carry place
+subscripts.
+
+\subsection{Necessity and finiteness}
+For clarity, the first test is restriction to the local
+decomposition groups. Outside $S_*$ a local group is
+cyclic and the condition at its generator is included
+by $C_g$. Under \eqref{c:hyp} all ground twists have
+even two-Selmer dimension. The parity comparison with
+the trivial twist gives \eqref{c:par}, since outside
+$S_*$ each local contribution is a multiple of $i(g_v)$.
+For \eqref{c:Art}, at $g_v\ne0$ outside $S_*$ pair the
+unramified labels in $C_{g_v}$ against the torsion columns.
+The image of
+\[
+  \begin{pmatrix}j&j+l\\j+k'&j\end{pmatrix},\qquad
+        (j,k',l)=(v(a),v(b),v(c))\bmod2 ,
+\]
+must be orthogonal to $C_{g_v}$. Checking the three
+lines shows that an odd $v(t)$ requires
+$C_{g_v}\subseteq\ell_t$. This proves \eqref{c:Art}
+by reciprocity.
+
+Use the finite lists in \cite[Section 3]{Pres}. At
+independent dyadic places refine them to include the signs
+\eqref{c:half}. Here is why the refinement is finite.
+For a potentially multiplicative curve the Tate formula
+in that reference gives projection modulo the toric line
+of dimension at most one. This excludes $U_v\otimes M$
+for $\dim U_v\ge2$. The remaining models, normalized by
+square scaling, translation and ordering, lie in a compact
+bounded range with all root differences bounded away from
+zero. Indeed if the closest difference has valuation $n$
+more than the smallest valuation, $n>4v(2)$ would give
+negative $j$-valuation by the root formula for $j$.
+The smallest valuation may be normalized to zero or one.
+On each remaining branch with the required Kummer
+conditions, \eqref{c:half} is locally constant and can
+be evaluated on a finite covering by balls. For example
+choose ordinary witnesses $P_j$ with nonzero ordinates,
+and choose their halves also away from the roots.
+The required squareclasses at both levels are open.
+Continue the points keeping their first abscissae fixed
+and then continue their halves by the implicit function
+theorem. Such balls can be certified by the strict
+Hensel inequalities for the point equations and the
+halving map, shrinking also to preserve all nonzero
+squareclasses. Equivalently enumerate approximate
+witnesses at increasing precision over the base and the
+quadratic local field. For the halves use the equation
+$x(2Q)=x(P_j)$, whose derivative in the abscissa is nonzero
+in the field, since
+doubling is \'etale and both points are away from the
+branch locus. Choose the sign of the ordinate afterward.
+The inequalities hold uniformly on a sufficiently small
+coefficient ball for every valid choice of witnesses.
+The finite list of initial Kummer conditions allows
+discarding the other branches first, so compactness
+ensures termination of refinement. The norm solution
+in \eqref{c:half} is fixed independently of the models
+and can likewise be found by local approximation.
+There is no assertion of a small running time.
+
+\subsection{Local places of prescribed Frobenius}
+Identify $p_*$ with an element of $G=V^\vee$.
+For any sufficiently large integers $c_g\ge0$ indexed
+by $g\ne0$, subject to
+\begin{equation}\label{c:counts}
+                    \sum_{g\ne0} c_g g=p_*\quad\text{in }G,
+\end{equation}
+we complete the local conditions by adding precisely
+$c_g$ nonsplit odd places of Frobenius $g$ outside $S_*$
+at which the distance for the unramified twist is one.
+All will be multiplicative. Such counts exist by taking
+large even counts and adjusting a single parity when
+necessary. Primes of the required types are available
+by Chebotarev.
+At one such place prescribe a collision of valuation
+$d>0$ in column $t$, meaning $v(t)=d$ and the other
+two differences are units. The third root gives the
+toric line $\ell_t$. One can choose split or nonsplit
+multiplicative reduction by making the difference from
+the common residue of the pair to the third root a
+square or nonsquare unit. The Kummer images on the
+two forms have distance one. For split multiplicative
+reduction the permitted unramified directions are exactly
+$\ell_t$ and for nonsplit they are $M$ if $d$ is even
+and $\ell_t$ otherwise. Indeed the split Tate parameter
+has valuation $2d$ and is square by rational two-torsion.
+Call its root $h$ and the unramified character $u$.
+Writing $D$ for local squareclasses, $Y$ for the toric
+point and $T$ for the other basis point, the two Kummer
+images are
+\[
+           D Y,\qquad
+           \langle uY,\ [h]Y+uT\rangle
+\]
+by \cite[Section 3]{Pres}. Their intersection is
+$\langle uY\rangle$.
+
+For each $t$ write $r_t$ as a sum of distinct nonzero
+$g$ with $C_g\subseteq\ell_t$. For each summand take
+a split multiplicative condition of valuation one in
+column $t$ at a separate place. This cancels all three
+Artin entries. At each $g$ express $C_g$ as an
+intersection of zero, one or two lines, with the empty
+intersection equal to $M$. Add split multiplicative
+conditions of valuation two imposing those lines.
+Next add two nonsplit multiplicative conditions of
+valuation two with distinct lines at each $g$.
+Use further nonsplit conditions of the latter type
+to reach the requested numbers. Four available places per $g$ suffice
+if redundant conditions are omitted. Indeed two or three
+distinct odd columns already force both local intersections
+to zero. A single odd column leaves a line on both sides,
+so at most one more condition on each side is needed.
+Without odd columns at most two on each side are needed.
+The separation used in the next section can require more.
+
+At the resulting finite set $S$, the total Artin sums
+are zero, so Theorem~\ref{c:variation} applies. At every
+$g\ne0$ the untwisted unramified tests off $S_*$
+give precisely $C_g$ and the opposite tests give zero.
+Hence \eqref{c:labels} realizes all $Z_H$. If $i|_H$
+is nontrivial, a label of $A^i/F_H$ must vanish on the
+entire affine hyperplane $i(g)=1$ in $H$. This hyperplane
+spans $H$, so the label is zero. The parity comparison
+and \eqref{c:counts} make all ground parities equal,
+and we may make them even. The product distance for
+twists $i\ne j$ is at least
+\[
+                        \sum_{(i+j)(g)=1}c_g .
+\]
+Thus we can make all required distances arbitrarily large
+simultaneously. Enlarging $S$ further by good primes for
+use in first descent allows one to kill the ideal class
+group away from $S$ and increase the dimension of the
+$S$-unit squareclass group.
+
+\section{Realizing the paired groups}\label{c:real}
+We specify precisely the remaining inputs. The first
+preparation of \cite[Theorem 9]{Sim}, in the form used
+in \cite[Section 2]{Hig} and \cite[Theorem 3]{Uni},
+starts with a full-two-torsion curve with even ground
+Selmer dimensions, \eqref{c:image}, and sufficiently large
+pairwise local distances and $S$-unit dimension. The bounds
+in this step depend only on $|V|$ and the requested first
+dimensions. The set $S$ used for these results includes
+all bad places and has trivial class group outside it.
+One may enlarge the preceding set of controlled places
+to include all the new split primes.
+
+For first dimensions $2n_i\ge\dim Z_{i,G}$, this preparation
+identifies the first Selmer spaces modulo torsion for the
+constructed twists with spaces of dimension $2n_i$
+containing the labels. A path consists of alternating forms
+on these first spaces, then forms on their radicals, and
+so on. The admissibility requirement at level one is
+that the restrictions to the label spaces are the initial
+forms plus the restrictions of one symmetric form on $V$
+tensored with $J$. We shall use zero for this additional
+change. At higher levels the simultaneous path theorem
+\cite[Theorem 3]{Uni} requires injectivity of the sum map
+from the exterior squares of the surviving label spaces
+after level one to $\bigwedge^2(V\otimes M)$. This is
+automatic with labels on only one twist. Under these
+conditions the paths are attainable by one common twist
+locally trivial at $S$ and ramified elsewhere only at split
+primes. With final radical zero one obtains rank zero,
+finite two-primary groups, and exactly the points $M$
+over $W$, as in \cite[Sections 8--9]{Hig} and
+\cite[Section 10]{Uni}.
+
+\begin{proof}[Proof of Theorem~\ref{c:main}]
+Necessity follows from Section~\ref{c:prepare} and
+Theorem~\ref{c:invariant}. For sufficiency choose passing
+models giving the required $R$. Take the local conditions
+constructed in Section~\ref{c:prepare}, and an initial
+curve as in Theorem~\ref{c:variation}. Its form on $Z$
+has this $R$. By Lemma~\ref{c:linearlemma} and the same
+variation theorem we can change that form to the actual
+pullback $\iota^*D_{B_0}$, retaining the conditions,
+\eqref{c:image} and even parities. The other ground
+twists have no labels.
+
+Identify the first spaces with $B_i[2]$ carrying $Z$
+to $\iota(Z)$ on the first one. Use the filtration
+\[
+  Y_{i,j}=B_i[2]\cap 2^{j-1}B_i,\qquad
+  D_{i,j}(z,z')=\langle \widetilde z,z'\rangle,\quad
+          2^{j-1}\widetilde z=z,\quad z,z'\in Y_{i,j}.
+\]
+The value is independent of the lift since $z'$ is
+divisible by $2^{j-1}$. On splitting off hyperbolic
+planes the form is alternating with radical $Y_{i,j+1}$.
+These are admissible paths, and they terminate by the
+largest exponent among the groups (take at least one
+level). Apply the stated path theorem. The identification
+of the resulting two-torsion respects the full filtration
+and the forms, so extends to a paired isomorphism by
+\cite[Section 10, lifting lemma]{Uni}. This last step
+preserves the specified injection itself, including all
+heights and higher pairings.
+All labels persist over all intermediate fields. At
+controlled places the final twist is locally square.
+Elsewhere, only split places can acquire bad reduction,
+and the labels vanish there. The final twist leaves the
+$j$-invariant unchanged, so infinitely many geometric
+classes are available. At a finite prescribed place
+the equations agree with the requested model up to
+the initial precision and square scaling.
+
+For an unmarked prescription use Lemma~\ref{c:ranks}.
+It gives exactly \eqref{c:capacity}. Its argument also
+gives \eqref{c:interval}, since any alternating form
+embeds into a sufficiently large elementary symplectic
+space. For simultaneous divisibility by $2^m$, $m\ge1$,
+use only pairs of order $2^{m+1}$ on the ground when
+$R=0$. Conversely divisibility even by two forces $R=0$.
+\end{proof}
+
+The proof gives a common final preparation for any finite
+list of compatible labelled assignments with fixed first
+dimensions and exponent bound for a fixed prepared initial
+curve, the same local conditions and the same admissible
+first restrictions. This is the one-prime
+conclusion of \cite{Uni}, including positive upper prime
+density per target along a common sequence of intervals.
+We do not claim a positive lower density for a single
+choice of all auxiliary data.
+
+Moreover, in the situation of Theorem~\ref{c:variation}
+with equal ground two-Selmer parities, sufficient
+separation and labels on just one ground twist, the same proof realizes compatible paired targets
+while retaining the marked first forms over every $F_H$
+with $H<G$. Indeed the final twist still satisfies the
+local conditions of that variation theorem. The latter
+statement concerns pairings on labels. It does not fix
+the whole higher groups over the intermediate fields.
+
+\begin{cor}\label{c:allmarks}
+Fix the local setup of Theorem~\ref{c:variation} and
+suppose \eqref{c:artzero} holds. Use any reference curve
+given there. Assume the ground parities agree
+and the pairwise distances at $S$ are sufficiently large
+as above. For every $i\in V$ give a paired target $B_i$
+and an injection $\iota_i:Z_{i,G}\to B_i[2]$. Suppose,
+with $A_i=\iota_i^{-1}(2B_i)$, that the natural map
+\[
+  \bigoplus_i\bigwedge\nolimits^2 A_i
+                \longrightarrow \bigwedge\nolimits^2(V\otimes M)
+\]
+is injective. This last assumption is automatic for
+elementary targets. Then the targets with their injections
+are possible under \eqref{c:hyp} and the given local
+requirements if and only if a common $L\in\mathcal D$
+solves the linear equations
+\[
+    \iota_i^*D_{B_i}=D_{i,G}+L|_{Z_{i,G}}\qquad(i\in V)
+\]
+relative to the reference curve. Every solution of the
+arithmetic problem gives exactly the reference forms
+on the labels at every $H<G$.
+\end{cor}
+\begin{proof}
+Necessity and the final assertion follow from
+Theorem~\ref{c:variation}. For sufficiency use that
+theorem to realize the common change with even parities
+and \eqref{c:image}. Apply the same path construction
+as for Theorem~\ref{c:main}, mapping all label spaces
+by the specified injections. The surviving labels after
+the first step are exactly $A_i$, which gives the required
+exterior-square condition.
+\end{proof}
+
+\section{Simultaneous orders over the intermediate fields}
+The preceding construction allows a precise description
+of the range of orders away from the boundary where some
+prime counts are small. Fix the data at $S_*$ passing
+\eqref{c:labels}--\eqref{c:Art}, and the injection
+in Theorem~\ref{c:main} with the corresponding $R$.
+For any realization under \eqref{c:hyp} preserving the
+local data, put
+\[
+ c_g=\sum_{\substack{v\notin S_*\\ g_v=g}}
+  \partial\big(\mathcal L_v(E),\mathcal L_v(E^{u_v})\big),
+               \qquad 0\ne g\in G,
+\]
+where $u_v$ is the unramified nontrivial local character.
+The summands belong to $\{0,1,2\}$ and vanish at good
+places. Our construction uses only weight one at the new
+nonsplit bad places.
+
+Write $\ell(B)=\log_2|B|$. For each $F=F_H$ choose a
+flag of quadratic steps from $k$ to $F$. For a step
+$K\subset L$ let $\lambda\in V$ restrict to its
+defining character over $K$. Sum the local distances for
+the twists $i$ and $i+\lambda$ over $K$ only at places
+over $S_*$, using the given local curves base changed
+to $K$. Call this sum $\partial_*(i,L/K)$. Set
+\[
+ d_i(k)=0,\qquad
+ d_i(L)=d_i(K)+d_{i+\lambda}(K)+\partial_*(i,L/K)-4 .
+\]
+
+\begin{thm}\label{c:orders}
+Every such realization satisfies \eqref{c:counts}, and,
+writing $N=[F:k]$ and $V_F=H^\perp\subseteq V$,
+\begin{equation}\label{c:ordersformula}
+ \ell(X(E^i/F))=\sum_{\eta\in V_F}\ell(B_{i+\eta})
+          +d_i(F)+\frac{N}{2}\sum_{g\notin H} c_g .
+\end{equation}
+Conversely every sufficiently large list obeying
+\eqref{c:counts} occurs with all the conclusions of
+Theorem~\ref{c:main}, including the injection. More
+precisely it suffices to have each $c_g\ge4$ and, for all
+$i\ne j$, sufficiently large
+\[
+  \sum_{v\in S_*}\partial(\mathcal L_v(A_v^i),\mathcal L_v(A_v^j))
+                           +\sum_{(i+j)(g)=1}c_g
+\]
+for the first preparation of Section~\ref{c:real}.
+The quadratic subfield orders on the original curve
+already recover all the counts given the ground orders
+and the local data.
+\end{thm}
+\begin{proof}
+The relative parity formula gives \eqref{c:counts}. For
+a quadratic step use the two-primary order formula of
+\cite[Lemma 11]{Sim}. It adds the two downstairs logarithms
+and the sum of all local distances, then subtracts four.
+Compare \cite[Theorem 2.1]{Qiu} for the full order formula.
+The proof of the two-primary lemma still applies if the
+finite point group has an odd part. The only point groups
+that enter are modulo two, identified with $M$ by
+\eqref{c:hyp} over all the fields and twists of the step.
+In particular the two torsion Kummer planes below still
+meet trivially, by restricting to $L$ and then using
+the difference $\lambda I$.
+
+At $v\notin S_*$ with $g_v\notin H$ exactly one step
+$K\subset L$ doubles the residue degree. Before this
+step all $[K:k]$ completions equal $k_v$. Afterward the
+other steps split locally. The step occurs $[F:L]$
+times in the recursion, possibly with different twists.
+These can at most exchange the two local Kummer spaces,
+so the contribution is $[K:k][F:L]=N/2$ times the
+original weight. For $g_v\in H$ there is no contribution.
+This proves \eqref{c:ordersformula}.
+Sufficiency follows by taking the indicated counts
+in Section~\ref{c:prepare} and applying
+Section~\ref{c:real}. The formula thus makes $d_i(F)$
+independent of the flag or extensions of the step
+characters. For $0\ne\chi\in V$ subtract the first two
+terms on the right in \eqref{c:ordersformula} from the
+logarithm for $i=0$ and $F$ the quadratic subfield of
+character $\chi$. The result $\Delta_\chi$ satisfies
+\[
+  \Delta_\chi=\sum_{\chi(g)=1}c_g,\qquad
+  c_g=-\frac2{|G|}\sum_{\chi\ne0}(-1)^{\chi(g)}
+                                       \Delta_\chi .
+\]
+This is character orthogonality on $G$.
+\end{proof}
+
+There is an exact version including zero increments from
+a prepared starting curve. In the local setup of
+Theorem~\ref{c:variation} start with an actual reference
+curve and take the entire set $S$ as $S_*$. Suppose that
+the separation, equal parities and
+vanishing on every twist with $i|_H\ne0$ have already
+been achieved. Retain the same labelled system and
+prescribe any compatible ground targets as before.
+Then $p_*=0$ and every nonnegative list with
+$\sum c_g g=0$ is possible. Indeed in this case add only
+nonsplit multiplicative conditions of valuation two,
+one for each requested increment. They impose no new
+condition on the original labels and the opposite
+labels already vanish. All three Artin sums remain zero
+and no distance decreases. Apply
+Theorem~\ref{c:variation} to the enlarged set and then
+the same path construction. This establishes sharpness
+for the orders relative to the given local starting data.
+
+\subsection{Which factors are fixed?}
+In the construction of Theorem~\ref{c:main}, put
+\[
+ C=\bigoplus_{\eta\in V_F}B_{i+\eta},\qquad
+ P=\begin{cases}
+  \iota(Z\cap(V_F\otimes M))\subseteq B_0&i\in V_F,\\
+  0&i\notin V_F .
+ \end{cases}
+\]
+With $X_F=X(E^i/F)$ one has
+\begin{equation}\label{c:top}
+       (NX_F,b_N)\simeq P^\perp/(P\cap P^\perp),\qquad
+       b_N(Nx,Ny)=\langle x,Ny\rangle_{X_F}.
+\end{equation}
+This is the one-marked-factor case of
+\cite[Proposition 11]{Hig}. Its proof uses the direct sum
+of the first intersections in the preparation of \cite{Sim},
+which is retained in \cite{Uni}. To recall the argument,
+the kernel of the sum of twisted restrictions from $C$ on
+two-torsion consists of the labels whose sum is in
+$V_F\otimes M$. All nonlabel components must vanish by
+the direct sum. There is only one possible nonzero label
+summand. An order-four relation would double to a nonzero
+relation on this single summand, which is excluded by the
+order-four obstruction of \cite[Section 9]{Hig}.
+The kernel is therefore $P$. The adjoint of the sum of
+restrictions has image $P^\perp$, and summing restrictions
+after the adjoint gives multiplication by $N$. This proves
+\eqref{c:top}, including its pairing.
+
+Consequently every cyclic factor of order greater than
+$N$ is fixed in these constructions, even as the counts
+vary. At quadratic level let $C'=P^\perp/(P\cap P^\perp)$
+and $s=\dim C'[2]$. Lift each factor of $C'$ to one of
+twice the order and add exactly
+\[
+              \frac{\ell(X_F)-\ell(C')-s}{2}
+\]
+elementary pairs. For $N>2$ the order alone need not
+distinguish the smaller cyclic factors. No classification
+of those factors in general is asserted here.
+
+\section*{Scope of the checks}
+The accompanying \texttt{check\_cross.py} tests finite
+identities used in the cochain arguments, the restricted
+spaces of forms, rank bounds, symbol examples and
+intermediate-field counts. These checks do not prove
+the global existence statements. The arithmetic arguments
+are written proofs relying on the indicated papers,
+including several working drafts. This manuscript was
+developed with substantial AI assistance in mathematics,
+testing and writing. It has not been independently
+peer-reviewed or formally verified. The literature
+comparison is preliminary and no priority claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{KY} M. Kim and M. Yu,
+\href{https://arxiv.org/abs/2612.30264}
+{Growth of Tate--Shafarevich groups under quadratic twists}.
+\bibitem{KMR} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}
+{Disparity in Selmer ranks of quadratic twists of elliptic curves}.
+\bibitem{Qiu} D. Qiu,
+\href{https://arxiv.org/abs/1003.4393}{On quadratic twists of elliptic
+curves and some applications of a refined version of Yu's formula}.
+\bibitem{Mil} J. S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory},
+Chapter V.
+\bibitem{MS} A. Morgan and A. Smith,
+\href{https://arxiv.org/abs/2103.08530}{The Cassels--Tate pairing
+for finite Galois modules}.
+\bibitem{Sim} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/d6b5836e55609da606da559f71de3ba698d9dc7a/research-notes/historical-problems/restriction-kernels/boundary.pdf}
+{Prescribing two-primary Tate--Shafarevich groups on simultaneous
+quadratic twists}, working draft, 2 January 2027.
+\bibitem{Pres} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/bc2a118aa3715c32c16c36030cdabc070d0124bd/research-notes/historical-problems/restriction-kernels/prescribed.pdf}
+{Which classes disappear over a prescribed multiquadratic extension?},
+working draft, 2 January 2027.
+\bibitem{Hig} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/b32df19ff1486b040fec983a233245d91c98c71c/research-notes/historical-problems/restriction-kernels/higher.pdf}
+{Prescribing higher two-primary groups on a fixed space of quadratic
+twists}, working draft, 2 January 2027.
+\bibitem{Uni} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/92735faab8907b8eda8008f424506c77cfb547f2/research-notes/historical-problems/restriction-kernels/uniform.pdf}
+{One varying prime for a prescribed family of twists and the
+heights of disappearing classes}, working draft, 2 January 2027.
+\bibitem{Ray} W. Nilsson,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/92735faab8907b8eda8008f424506c77cfb547f2/research-notes/historical-problems/restriction-kernels/ray.pdf}
+{Three prime elements with prescribed Frobenius over a number field},
+working draft, 2 January 2027.
+\bibitem{Ste} P. Stevenhagen,
+\href{https://arxiv.org/abs/1806.06250}{R\'edei reciprocity,
+governing fields, and negative Pell}.
+\bibitem{Tong} M. Tong,
+\href{https://hexagonmath.org/pdf/2612.04853v1}
+{Universal relations among Cassels--Tate pairings of simultaneous
+quadratic twists}, Hexagon preprint.
+\bibitem{Rijn} R. van Rijn,
+\href{https://hexagonmath.org/pdf/2612.12593v1}
+{Prescribing two-primary Tate--Shafarevich groups with one varying prime},
+Hexagon preprint.
+\bibitem{Xu} S. Xu,
+\href{https://arxiv.org/abs/2609.03238v2}{Representation Defects
+and Cassels Pairings for Congruent Number Curves.
+R\'edei Symbols and Governing Fields}, preprint, version 2.
+\end{thebibliography}
+\end{document}

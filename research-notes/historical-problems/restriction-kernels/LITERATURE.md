@@ -2,6 +2,12 @@
 
 Selective comparison, 2 January 2027 UTC. References identify prior inputs and related questions. A search can miss earlier proofs or work using other terminology.
 
+## Mixed first pairings on the labelled kernel
+
+[The quartic obstruction](cross.pdf) uses [Morgan–Smith, Definition 3.2 and Example 1.4](https://arxiv.org/pdf/2103.08530v3#page=11) and standard quadratic norm and reciprocity arguments. Reciprocal quartic symbols are classical. See [Stevenhagen, Theorem 10.1](https://arxiv.org/abs/1806.06250). [Xu, Theorem 4.8, equations (46)–(47)](https://arxiv.org/pdf/2609.03238v2#page=18) already gives the mixed prime-pair sum for two families of congruent number curves, since the extra terms are symmetric. The proposed advance is a formula independent of the model at dependent places, a genuine independent dyadic exception, and a converse for whole labelled systems with a sharp elementary-pair requirement. This comparison does not establish priority.
+
+For variation in twist families compare [Tong](https://hexagonmath.org/pdf/2612.04853v1#page=3), [van Rijn](https://hexagonmath.org/pdf/2612.12593v1#page=1) and the related entries below. Theorem 8 here also changes all three root differences and describes exactly the allowed first changes for the specified local setup. The use of a simultaneous prime theorem with norm witnesses is detailed in [ray.pdf](ray.pdf). Compare [Qiu, Theorem 2.1](https://arxiv.org/pdf/1003.4393#page=8) for the quadratic order formula.
+
 ## Local quadratic norms with full two-torsion
 
 [The local paper](dyadic.pdf) uses [Kramer's norm identity](https://doi.org/10.1090/S0002-9947-1981-0597871-8), also in [Morgan–Paterson, Lemma 4.3](https://arxiv.org/pdf/2011.04374#page=9). The [Kramer–Tunnell formula](https://www.numdam.org/item/CM_1982__46_3_307_0/) and [Česnavičius–Imai](https://arxiv.org/abs/1504.02546) concern the parity for a given curve. The proposed criterion instead minimizes the dimension for a fixed quadratic extension with the two-torsion rational. The comparison is preliminary. No priority claim is made.
