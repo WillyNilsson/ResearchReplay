@@ -1,0 +1,925 @@
+% Research draft. Build with pdflatex three times.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=22pt,headsep=13pt]{geometry}
+\usepackage{xcolor,hyperref,bookmark,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{1E3447}
+\definecolor{link}{HTML}{125D76}
+\definecolor{rulecolor}{HTML}{A4B8C0}
+\hypersetup{
+  pdftitle={Differential independence of gamma functions},
+  pdfauthor={Willy Nilsson, with substantial AI assistance},
+  pdfsubject={Poles, periodic coefficients and specialization on a curve},
+  colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Differential independence of gamma functions}}
+\fancyhead[R]{\small\color{ink}Willy Nilsson}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .35pt\hfill}}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{\thesection.}{.45em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus .6ex minus .3ex}{.7ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathbb K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\pp}{\partial}
+\newcommand{\gamm}{\Gamma}
+\DeclareMathOperator{\rank}{rank}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\renewcommand{\Re}{\Real}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\baselinestretch}{1.05}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\color{link}\textsc{Research draft}\enspace$\cdot$\enspace January 2027}\par
+  \vspace{8pt}
+  {\fontsize{20}{25}\selectfont\bfseries\color{ink}Differential independence of gamma functions}\par
+  \vspace{6pt}
+  {\large Poles, periodic coefficients and specialization on a curve}\par
+  \vspace{10pt}
+  {\large Willy Nilsson}\par
+  \vspace{2pt}
+  {\small With substantial AI assistance. No claim of priority or independent verification.}
+\end{center}
+
+\begin{abstract}
+Let $k$ be the field of one-periodic meromorphic functions of $\nu$
+on $\C$. We give a rank formula for the differential transcendence
+degree over $k(\nu)$ of gamma functions of arguments algebraic over
+$k(\nu)$. The same test applies over $k(\nu)$ to arguments algebraic
+over $k(f)$, where $f$ is any meromorphic function with $f'$ algebraic
+over $k(f)$. This addresses a case of a question of Di Vizio and
+Pellarin and includes exponential and elliptic arguments. On compact
+complex curves the formula uses only rational affine relations among
+the arguments. The proof separates singularities of Stirling series
+after ramified substitution. Passing to trigamma functions permits
+specialization on any infinite set of distinct points of a curve.
+\end{abstract}
+
+\section{The rank test}
+
+Write $K=k(\nu)$, $k$ as above. The variable $\nu$ is transcendental
+over $k$, by translating a polynomial relation through every integer.
+The derivation is $\dd/\dd\nu$. Algebraic functions are taken as
+analytic germs at common ordinary points. Work in a common finite
+extension as needed, and write $\bar k$ for the elements algebraic
+over $k$. Differential independence means algebraic independence
+of all the functions and all their successive derivatives.
+
+We state the test for nonconstant arguments $g_1,\ldots,g_s$
+algebraic over $K$. Constant arguments where the gamma function is
+finite may be discarded. Separate the arguments into two kinds.
+
+\begin{enumerate}
+\item For $g_i\notin\bar k$ use the equivalence relation
+\[
+           g_i-qg_j\in\bar k \quad\text{for some }q\in\Q^\times.
+\]
+\item For $g_i\in\bar k$ use the equivalence relation
+\[
+           g_i-qg_j\in\C \quad\text{for some }q\in\Q^\times.
+\]
+In this second kind discard a class if the monic minimal polynomial
+over $k$ of a representative has entire coefficients.
+\end{enumerate}
+
+For each remaining class take a common $F$ so that
+\[
+                g_i=n_i F+c_i,\qquad
+                   n_i\in\Z\setminus\{0\}.
+\]
+The offsets belong to $\bar k$ in the first kind and to $\C$ in
+the second. This is possible by clearing denominators in rational
+multiples of one representative. Give each class its own columns
+indexed by offsets modulo $\Z$. The row of $g_i$ has the following
+entries, with other entries zero.
+\begin{equation}\label{rows}
+\begin{array}{c|c|c}
+ &\text{columns, }0\le j<|n_i|&\text{entry}\\\hline
+ n_i>0 &(c_i+j)/n_i &+1\\
+ n_i<0 &(1-c_i+j)/|n_i| &-1
+\end{array}
+\end{equation}
+Only finitely many columns occur. Use a zero row for a discarded class.
+
+\begin{theorem}\label{periodic}
+The differential transcendence degree over $K$ generated by the
+$\Gamma(g_i)$ is the rational rank of \eqref{rows}.
+In particular the functions are differentially independent exactly
+when the rows are independent.
+\end{theorem}
+
+For example, all the functions
+\[
+       \Gamma(\nu),\quad\Gamma(\sqrt 2\,\nu),\quad
+       \Gamma(\nu^2),\quad\Gamma(\nu^2+1/\nu),\quad
+       \Gamma\big((\nu+\sin(2\pi\nu))^{1/3}\big)
+\]
+are jointly differentially independent over $K$. Each argument lies
+outside $\bar k$, as one sees with the coefficients in $k$ held fixed
+and $\nu$ treated as an indeterminate. The exponents of the leading
+terms in that indeterminate separate the classes except for the first
+two and the middle two. In the first pair the ratio is irrational.
+In the middle pair the difference $1/\nu$ still lies outside $\bar k$.
+
+The offset rule includes nonconstant periodic offsets. For
+$p\in k$, the three arguments $\nu+p$, $\nu+p+1/2$ and $2\nu+2p$
+give rank two. A pole in $p$ itself gives another example.
+If $p\in k$ is nonconstant and entire, $\Gamma(p)$ belongs to $k$.
+If $p$ has a pole then $\Gamma(p)$ is differentially transcendental
+over $K$. In the second case the essential behavior over the pole is
+what matters.
+
+We will also prove the following separate result.
+\begin{theorem}\label{compact}
+Let $g_i$ be nonconstant meromorphic functions on a connected compact
+Riemann surface $C$. Over its field of meromorphic functions, use any
+nonzero meromorphic derivation. The same rank formula holds, with
+equivalence given by $g_i-qg_j\in\C$, constant offsets, and no
+discarded classes.
+\end{theorem}
+
+Thus, for instance, the test applies to arbitrary algebraic arguments
+over $\C(z)$ with algebraic branches fixed as germs. One may use
+$\C(z)$ itself as base field by algebraicity.
+
+\subsection{An extension to invariant fields}
+
+The same proof will work with a group of automorphisms in place
+of integer translations. Let $B$ be a connected Riemann surface,
+$M$ its field of meromorphic functions, $G$ a group of holomorphic
+automorphisms of $B$ and $k=M^G$ the fixed field. Use a nonzero
+meromorphic derivation $D$ with $Dk\subset k$. In the test for
+discarding a class, replace entire by holomorphic on $B$.
+
+\begin{theorem}\label{general}
+Let $g_1,\ldots,g_s$ be nonconstant analytic germs algebraic over
+$M$. Suppose the differential field $k\langle g_1,\ldots,g_s\rangle$
+has \emph{ordinary} transcendence degree at most one over $k$.
+Then the differential transcendence degree of the $\Gamma(g_i)$
+over $k$ is the rank of \eqref{rows}.
+\end{theorem}
+
+This includes any list algebraic over $k(f)$ with $f$ algebraic
+over $M$ and $Df$ algebraic over $k(f)$. Indeed the algebraic
+closure of $k(f)$ is then closed under differentiation, by
+implicit differentiation of separable polynomials. Conversely,
+if any member of a list in Theorem~\ref{general} is transcendental
+over $k$, it can serve as such an $f$.
+
+Taking $B=\C$ and $G$ the integer translations gives
+Theorem~\ref{periodic}, as adjoining $\nu$ is a differentially
+algebraic extension. The rank over $K=k(\nu)$ now also applies
+to lists algebraic over $k(f)$ in either of the following
+examples.
+\begin{itemize}
+\item $f=e^{a\nu}$ where $e^a$ has infinite multiplicative order.
+\item $f=\wp_\Lambda(\nu)$ for a lattice containing no nonzero
+integer.
+\end{itemize}
+In both cases $f$ is transcendental over $k$, since the integral
+translates of $f$ form an infinite set. The differential equation
+is first order in each case. Thus, for example,
+$\Gamma(f),\Gamma(f^2),\Gamma(f^2+1/f)$ are differentially
+independent over $K$ for either choice of $f$. In general the
+ordinary transcendence-degree hypothesis is on the \emph{whole}
+list over $k$.
+
+\paragraph{Context.}
+Di Vizio and Pellarin \cite[Theorem~A]{dvp} prove differential
+independence over $K$ for $\Gamma(\nu-\zeta_i)$ with
+$\zeta_i\in\bar k$ distinct modulo integers. This is a case of
+Theorem~\ref{periodic}. Their Question~D asks about arguments
+\emph{differentially} algebraic over $K$. We treat arguments
+\emph{algebraic} over $K$, allowing arbitrary algebraic dependence
+on $\nu$ and the periodic coefficients. Theorem~\ref{general} also
+treats a class of first-order differential equations over $k$.
+Recent work on translates
+includes \cite{wy} on difference independence and \cite{mmy}
+on joint derivatives of translates of zeta and gamma. Our arguments
+concern functions, with no conclusions about their special values
+at prescribed points.
+
+\paragraph{Proof outline.}
+A pole of an argument gives jumps of the Stirling series at
+integer multiples of its leading coefficient times $2\pi\ii$.
+We keep only finitely many at a time. When arguments share these
+points, their polynomial parts and finally their tails separate
+the associated operations on polynomial relations. We use this
+calculation on derivatives of trigamma. It gives a local test
+even on an arbitrary sequence approaching a pole, once we allow
+both choices of reflection. This yields Theorem~\ref{compact}
+and an analogous test along arbitrary sequences on a compact
+curve. The proof of Theorem~\ref{general} specializes the
+invariant coefficients on an orbit to get exactly such a sequence.
+
+\subsection{Reduction to independence}
+
+We recall the elementary reductions. For $n>0$ the identities used
+are
+\begin{align*}
+ \Gamma(z+1)&=z\Gamma(z),&
+ \Gamma(z)\Gamma(1-z)&=\pi/\sin(\pi z),\\
+ \Gamma(nz)&=(2\pi)^{(1-n)/2}n^{nz-1/2}
+                  \prod_{j=0}^{n-1}\Gamma(z+j/n).
+\end{align*}
+The elementary factors after substitution are differentially
+algebraic over the base field. A discarded class indeed contributes
+zero, as proved in Section~\ref{sec:periodic}. Thus the desired
+functions are products of differentially algebraic factors and
+monomials in the column functions $\Gamma(F+c)$, with exponents
+given by \eqref{rows}.
+
+It suffices to prove joint differential independence of the column
+functions. Here we use two basic facts. First, adjoining differentially
+algebraic elements preserves differential independence, by additivity
+of differential transcendence degree in towers. Second, monomials in
+a differentially independent tuple have differential transcendence
+degree the rank of their exponents. Indeed, complete a maximal
+independent set of rows to a square integer matrix of nonzero
+determinant. The adjugate formula recovers powers of all original
+variables from the new ones. The full new tuple must therefore be
+differentially independent, and the remaining rows are algebraic
+after taking powers. These arguments also show independence of the
+choice of common $F$ in the test.
+
+For Theorem~\ref{compact} the column arguments satisfy
+\begin{equation}\label{sep}
+ i\ne j,\quad g_i-qg_j\in\C,\quad q\in\Q^\times
+       \quad\Longrightarrow\quad q=1,\quad g_i-g_j\notin\Z .
+\end{equation}
+Indeed this is automatic across classes, and within a class one
+has a common nonconstant summand and distinct offsets modulo $\Z$.
+The columns for Theorem~\ref{general} also satisfy \eqref{sep}.
+In the first kind, within a class the common summand lies outside
+$\bar k$. We reuse $g_i$ for the column arguments below.
+
+\subsection{Why two derivatives suffice}
+
+Write
+\begin{equation}\label{trigamma}
+      T_j(z)=\left(\frac{\dd}{\dd z}\right)^j\log\Gamma(z),
+                         \qquad j\ge2.
+\end{equation}
+These are single-valued meromorphic functions, starting with
+trigamma. Replacing $\Gamma(g)$ by $T_2(g)$ preserves differential
+rank jointly for any finite list of the arguments considered here.
+Indeed, after adjoining the arguments and their derivatives, put
+$W=\Gamma(g)$. Then
+\[
+                D\left(\frac{DW}{W\,Dg}\right)=(Dg)T_2(g).
+\]
+Thus $T_2(g)$ belongs to the differential field generated by $W$,
+and conversely $W$ is differentially algebraic over the field with
+$T_2(g)$ adjoined. All arguments in our tests are themselves
+differentially algebraic over the base field. The chain rule
+$D T_j(g)=(Dg) T_{j+1}(g)$ also identifies the successive jets of
+$T_2(g)$ with the list \eqref{trigamma} at $g$, by an invertible
+triangular change over the enlarged coefficient field.
+
+By reflection one may first replace any subset of the arguments
+by $1-g_i$. This preserves differential rank since the sine factors
+are differentially algebraic. In particular a dependence of a
+column list gives, for \emph{each} such choice, a nonzero polynomial
+relation on the corresponding $T_j$ lists. The coefficients may
+be taken in the differential field generated by the arguments over
+the base, by the chain rule just given. We will use all these
+finitely many relations at once.
+
+\section{Finite Laplace integrals at a ramified pole}
+\label{sec:laplace}
+
+We give details of the analytic tool, since the argument must
+separate terms much smaller than an arbitrary fixed inverse power.
+Use $Y\to\infty$ and a positive integer $d$, and set $X=Y^d$.
+For negative-power tails put
+\[
+     f(Y)=\sum_{n\ge1}f_nY^{-n},\qquad
+     \B_d f(\xi)=\sum_{n\ge1}f_n
+                  \frac{\xi^{n/d-1}}{\Gamma(n/d)}.
+\]
+Use the ramified coordinate $\xi^{1/d}$ near zero. We require
+$\xi^{1-1/d}\B_d f$ to be a holomorphic germ in this coordinate.
+For a finite set $S$ of rays in the ordinary $\xi$-plane let
+$\RR_d(S)$ consist of formal Laurent series in $Y^{-1}$ whose
+tail transforms have this property and continue along every finite
+radial segment off $S$, on each lift. Write $\RR_d^0=\RR_d(\varnothing)$.
+All convergent Laurent series belong to $\RR_d^0$. Moreover
+\begin{equation}\label{inclusion}
+          d'>d\quad\Longrightarrow\quad
+                     \RR_{d'}(S)\subset\RR_d^0 .
+\end{equation}
+In fact the coefficients for order $d'$ are bounded by
+$C_0^{n+1}\Gamma(n/d')$ for some $C_0$, and division by $\Gamma(n/d)$
+gives infinite radius in the ramified coordinate.
+
+For a fixed lifted radial segment from $0$ to $b$ with continuation,
+let $\LL_b$ add the polynomial part literally to
+\[
+                   \int_0^b e^{-X\xi}\B_d f(\xi)\dd\xi .
+\]
+Use compatible argument lifts with
+$|\arg b+d\arg Y|\le\pi/2-\delta$, $\delta>0$.
+Put $s=\Re(bX)$. Taylor expansion at zero and the elementary gamma
+integral give the full Laurent asymptotics. A term of the form
+$O(e^{-s+o(s)})$ below may absorb any fixed power of $|Y|$.
+All bounds are on closed subsectors with a positive angular margin.
+
+\begin{lemma}\label{operations}
+The classes $\RR_d(S)$ are differential fields. Along any fixed
+segment as above, finite Laplace evaluation respects sums, products
+and differentiation up to $O(e^{-s+o(s)})$. The same holds for
+exponentiation of negative-power tails. For finitely many inputs
+this applies to each fixed polynomial expression in their jets.
+Coefficient germs regular on a central segment have evaluations on
+two sufficiently close lateral segments differing by
+$O(e^{-\min(s_+,s_-)+o(|X|)})$, where $s_\pm=\Re(b_\pm X)$.
+\end{lemma}
+
+\begin{proof}
+Products of tails correspond to convolution on the segment by the
+beta integral. On a thin angular neighborhood of the segment one
+may use $C_0|\xi|^{1/d-1}$ as a bound for each transform, including
+the ramified germ at zero. An $m$-fold convolution is bounded by
+\[
+      (C_0\Gamma(1/d))^m
+                   |\xi|^{m/d-1}/\Gamma(m/d).
+\]
+Thus reciprocals after removal of the leading monomial, and
+exponentials of tails, use normally convergent series, with the
+factor $\xi^{1-1/d}$ understood at zero. In finite evaluation
+the omitted part of a product cube has segment fractions
+$0\le t_j\le1$ with $\sum t_j>1$. Its exponential is bounded by
+$e^{-s}$ there. Integrating the absolute bounds on the full cube
+costs at most $C_1^m$, sufficient also for the exponential series
+with $1/m!$.
+
+Multiplication by $X$ on a tail is differentiation in $\xi$ after
+removing the first $d$ terms, which become a polynomial. Integration
+by parts has only an upper endpoint error for the remaining tail.
+The first $d$ monomials use the gamma integral with exponentially
+small truncation error. Any power of $Y$ can be built from powers
+of $X$ and negative monomials. Differentiation in $X$ on tails
+acts by $-\xi$ under the integral, and
+$\pp_Y=dY^{d-1}\pp_X$. These arguments prove the algebra and
+evaluation assertions. The last assertion follows by joining the
+two endpoints by a short straight connector, using the common
+germ and a small arc at zero whose integral tends to zero.
+\end{proof}
+
+\begin{lemma}[Substitution]\label{substitution}
+Let $f(X)=O(X^{-1})$ be an ordinary Laurent tail in $X^{-1}$ whose
+ordinary Borel transform $F$ continues on a neighborhood of the
+segment to $b$. Suppose $h(Y)=O(Y^{-1})$ is convergent. Then
+$f(X+Xh(Y))$ has an order-$d$ transform continuing along the lifted
+segment and
+\begin{equation}\label{composition}
+   \LL_b\big(f(X+Xh(Y))\big)
+       =\int_0^b e^{-(X+Xh(Y))\xi}F(\xi)\dd\xi
+                                  +O(e^{-s+o(s)}).
+\end{equation}
+The same conclusion holds after any fixed number of derivatives,
+and for holomorphic families on smaller parameter disks when the
+hypotheses and continuation neighborhoods are uniform.
+\end{lemma}
+
+\begin{proof}
+Put $H=\B_d h$. Taylor expansion in $Xh$ gives the transformed
+series
+\begin{equation}\label{series}
+    \sum_{m\ge0}\frac{\pp_\xi^m G_m}{m!},\qquad
+    G_m=H^{*m}*\big((-\xi)^mF(\xi)\big),\qquad G_0=F .
+\end{equation}
+Only finitely many $m$ enter any given formal power, since the
+$m$th term in the original substitution is $O(X^{-1}Y^{-m})$.
+On a thin neighborhood swept out by segments to nearby endpoints,
+including a small ramified disk at zero, the convolution bound gives
+\[
+       |G_m(\xi)|\le C_2^{m+1}
+                   \frac{|\xi|^{m+m/d}}{\Gamma(1+m/d)} .
+\]
+Apply Cauchy's estimate on circles of radius $\rho|\xi|$ for a
+fixed sufficiently small $\rho>0$. On a slightly smaller
+neighborhood the resulting bound on $\pp_\xi^mG_m/m!$ is
+$C_3^{m+1}|\xi|^{m/d}/\Gamma(1+m/d)$, proving normal convergence.
+All derivatives of order $<m$ of $G_m$ vanish at zero.
+
+Integrate each term by parts $m$ times. At the upper endpoint
+the total absolute error is bounded by
+\[
+ e^{-s}\sum_{m\ge1}
+       \frac{C_4^{m+1}}{\Gamma(1+m/d)}
+       \sum_{j=0}^{m-1}\frac{j!}{m!}|X|^{m-1-j}
+                   =O(e^{-s+o(s)}).
+\]
+Indeed put $l=m-j$ and use $j!/m!\le1/l!$ and
+$\Gamma(1+m/d)\ge\Gamma(1+l/d)\Gamma(1+j/d)$ by log convexity.
+The double sum without $e^{-s}$ is then bounded by a constant times
+$\sum_{l\ge1}(C_5|X|)^l/(l!\Gamma(1+l/d))$ for large $|X|$.
+For any $\eps>0$, $C_5^l/\Gamma(1+l/d)\le C_\eps\eps^l$,
+giving the required subexponential estimate.
+
+The remaining integrals have factor $X^m/m!$. Passing to full
+product cubes has a total error bounded, for $1\le s_0\le s$, by
+\[
+ C_6 e^{-s+s_0}\sum_{m\ge0}
+       \frac{(C_6|X|s_0^{-1/d})^m}{m!}.
+\]
+In fact on the omitted part use
+$e^{-s\sum t_j}\le e^{-s+s_0} e^{-s_0\sum t_j}$.
+Each $H$ integral costs at most $C_7 s_0^{-1/d}$, and the last
+factor $(-\xi)^mF(\xi)$ costs at most $C_7^{m+1}$ on the segment.
+Take $s_0=\sqrt s$.
+
+On the full product cubes the series sums to the right side of
+\eqref{composition} with $h$ replaced by $\LL_b h$. For a convergent
+Laurent tail the order-$d$ transform is of at most exponential
+growth at infinity, by grouping its terms by residue modulo $d$.
+The full ray integral equals the convergent tail by absolute
+termwise evaluation for large $|Y|$. Thus
+$\LL_b h=h+O(e^{-s+o(s)})$, proving \eqref{composition}. The same
+bounds on slightly larger neighborhoods give the differentiated
+versions by Cauchy's estimates, on fixed parameter disks and, for
+example, disks of fixed radius in $Y$.
+\end{proof}
+
+All estimates in this section concern fixed finite segments. We do
+not impose infinite-ray growth conditions on general members of
+$\RR_d(S)$. In particular, if a polynomial in formal series vanishes
+and all its inputs continue on a given segment, its separately
+evaluated value is $O(e^{-s+o(s)})$ by Lemma~\ref{operations}.
+This observation will be applied anew after every algebraic
+operation that produces another formal relation.
+
+\section{Separating Stirling series}
+\label{sec:formal}
+
+Let $L(z)$ denote the Stirling tail, the formal correction in
+\[
+ \log\Gamma(z)\sim (z-\tfrac12)\log z-z+\tfrac12\log(2\pi)+L(z).
+\]
+Its ordinary Borel transform is
+\begin{equation}\label{binet}
+               \left(\frac1{e^\xi-1}-\frac1{\xi}
+                       +\frac12\right)\frac1{\xi}.
+\end{equation}
+Indeed this is Binet's first formula \cite[5.9.10\_2]{dlmf} and
+expansion at zero. The ordinary Stirling asymptotics hold on closed
+subsectors of $|\arg z|<\pi$ \cite[5.11.1]{dlmf}, with fixed
+derivatives by Cauchy's estimates.
+
+\begin{proposition}\label{stirling}
+Suppose $g_i(Y)=a_iY^d+O(Y^{d-1})$, $a_i\ne0$, are convergent
+Laurent series at infinity, with the same $d>0$, satisfying
+\eqref{sep} as germs. Then the formal series
+\begin{equation}\label{vars}
+       V_{i,j}=L^{(j)}(g_i)\qquad(j\ge2)
+\end{equation}
+are algebraically independent over $\RR_d^0$. The derivatives are
+taken in the argument before substitution.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{substitution} with $f(X)=L(a_iX)$ the formal series
+$L(g_i)$ belongs to $\RR_d(S)$ for $S$ the finite union of the
+rays through $2\pi\ii m a_i$, $m\in\Z\setminus\{0\}$.
+The ordinary transform for $L(a_iX)$ is \eqref{binet} evaluated at
+$\xi/a_i$ and divided by $a_i$. It has simple poles at precisely
+these points for index $i$, with residue $1/(2\pi\ii m)$.
+
+Fix a ray in $S$, with unit direction $w$. Choose $A>0$ not equal to
+the modulus of any pole and use lateral endpoints
+$b_\pm=(A\pm\ii\eps)w$ with $\eps>0$ small. Take $X=Y^d$ on a
+ray with $\arg(wX)$ sufficiently close to zero and put $t=\Re(wX)$.
+For any rate $A_1<A$ we can make $\eps$ small enough to obtain
+\begin{equation}\label{disp}
+  (\LL_{b_+}-\LL_{b_-})L(g_i)
+     =-\sum_{m:\ 2\pi\ii m a_i\in(0,Aw)}
+              \frac{e^{-2\pi\ii m g_i(Y)}}{m}
+                    +O(e^{-A_1 t}).
+\end{equation}
+Here $(0,Aw)$ denotes the open radial segment. The upper outgoing
+path and lower returning path are clockwise. Use
+\eqref{composition}, deform the ordinary integrals and take residues.
+On the connector the replacement of $X$ by $g_i/a_i$ costs only
+$e^{o(t)}$. The endpoint errors have the stated rate too, allowing
+a strict margin. This proves \eqref{disp}. We can replace $g_i$ by $g_i+u$ for
+bounded $u$, without changing the leading coefficient or the
+retained poles. Differentiating $j$ times in $u$ at zero gives
+the corresponding displacement of $V_{i,j}$, multiplying each
+summand by $(-2\pi\ii m)^j$. Lemma~\ref{substitution} supplies
+the uniformity for this use of Cauchy's formula.
+
+Use a polynomial ring on \eqref{vars} through any fixed derivative
+order $J$, over $\RR_d^0$. Let $I$ be the ideal of relations at
+the formal point. Write $g_i^+$ for the polynomial of strictly
+positive powers in $g_i$. For each occurring polynomial
+$P=2\pi\ii m g_i^+$ put
+\[
+ D_P=-\sum_{(i,m):\,2\pi\ii m g_i^+=P}
+ \frac{e^{-2\pi\ii m(g_i-g_i^+)}}{m}
+            \sum_{j=2}^J (-2\pi\ii m)^j\pp_{V_{i,j}} .
+\]
+These derivations have convergent Laurent coefficients, acting only
+on the polynomial variables.
+
+We claim that every $D_P$ preserves $I$. Indeed the displacement
+on these variables is the action of
+\[
+                   \exp\left(\sum_P e^{-P}D_P\right)
+\]
+through the retained poles, since the derivations are translations.
+For $H\in I$, evaluation at either lateral endpoint has error
+$O(e^{-A_1t})$ and its coefficients differ between sides by at
+most this amount. Use a rate $A_1$ strictly larger than all
+retained pole moduli, retaining a little extra margin to absorb
+polynomial factors. The convergent Laurent coefficients of the
+$D_P$ may be used at their actual values, since their finite
+evaluations differ only by endpoint errors. Take the difference
+of the two evaluations, expanding the action on the minus evaluation.
+The Taylor expansion on the polynomial is finite.
+
+Order the distinct $P$ by decreasing size of $|e^{-P}|$, choosing
+the ray of $Y$ slightly generically so that each successive ratio
+tends to zero faster than any power of $|Y|$. This is possible
+because a difference of two distinct $P$ has positive degree.
+Proceed in this order. A product of already established derivations
+applied to $H$ is again in $I$. Its evaluated value therefore has
+the endpoint error anew and the entire term can be discarded,
+whatever its exponential rate. Every other term except the current
+linear term is negligible to all Laurent orders after division by
+the current exponential. Thus the full Laurent series of $D_P H$
+at the formal point vanishes. This proves the claim by induction.
+The small lateral separation may depend on the finitely many
+coefficients of each relation. Increasing $A$ and taking all rays
+proves the claim for every $P$.
+
+It remains to separate the variables in a common $D_P$. Group
+the polynomials $g_i^+$ by proportionality over $\Q^\times$.
+In one such group write
+\[
+           g_i^+=r_i P_0,\qquad
+           g_i=r_i P_0+c_i+h_i,\qquad
+      r_i\in\Z\setminus\{0\},\quad c_i\in\C,\quad h_i=O(Y^{-1}).
+\]
+Use the derivations for $P=2\pi\ii l P_0$, $l=1,2,\ldots$, omitting
+zero sums. Only indices with $r_i\mid l$ enter and $m=l/r_i$.
+Multiply by $l$. On each residue class of $l$ modulo
+$M=\operatorname{lcm}_i|r_i|$ this gives, after application to a
+fixed $H\in I$ and evaluation at the formal point, a vanishing
+sequence of exponential polynomials over $\C((Y^{-1}))$. In the
+progression index its bases are
+\[
+                    \exp\big(-2\pi\ii M(c_i+h_i)/r_i\big).
+\]
+Distinct bases separate. Indeed a sufficiently high power of the
+shift minus one base kills that base times a bounded-degree polynomial,
+and is invertible on bounded-degree multiples of any other base.
+
+In particular we can separate all groups with different tails
+$h_i/r_i$. Within a common tail group \eqref{sep} forces all $r_i$
+equal, and the $c_i$ are distinct modulo $\Z$. Combining the
+residue classes now gives the relation in this group for every
+$m$ of one sign. Up to a common nonzero factor it reads
+\[
+ \sum_i e^{-2\pi\ii m c_i}
+     \sum_{j=2}^J(-2\pi\ii m)^j\pp_{V_{i,j}} H
+                      \ \bigg|_{\rm formal}=0.
+\]
+Separate the distinct bases again. Comparing coefficients in
+$m$ now shows that all partial derivatives of $H$ vanish at the
+formal point. Thus $I$ is stable under every partial derivative.
+In characteristic zero a nonzero polynomial of least degree in
+such a proper ideal is impossible.
+\end{proof}
+As a consequence, for finitely many possibly different positive pole
+orders, the full list \eqref{vars} is algebraically independent over
+the field of convergent Laurent series in $Y^{-1}$. In fact, for
+the smallest order $d$, all larger-order series lie in $\RR_d^0$
+by \eqref{inclusion}. Apply Proposition~\ref{stirling}, then repeat
+with the remaining orders.
+
+\section{Testing relations near a pole}
+
+Let $g_i$ be meromorphic germs in $1/Y$ at zero, all with poles
+there, satisfying \eqref{sep}. Write $g_i^*=g_i$ or $1-g_i$,
+choosing independently for the different indices. Fix a direction
+for $Y\to\infty$ and choose the signs so that the leading terms
+of $g_i^*$ lie in the closed right half-plane on this ray. For
+arguments differing by a constant use the same choice. This last
+provision keeps \eqref{sep}, since no other pair can differ by a
+constant after reflection. All the $g_i^*$ stay in closed
+subsectors of $|\arg z|<\pi$ on a narrow sector about the ray.
+
+\begin{lemma}\label{local}
+With these signs, any nonzero polynomial in the $T_j(g_i^*)$,
+$j\ge2$, with coefficients meromorphic in $1/Y$ at zero, is
+asymptotic on the sector to $cY^m$ for some nonzero $c\in\C$ and
+$m\in\Z$. Consequently it cannot vanish along any sequence going
+to infinity in that sector.
+\end{lemma}
+\begin{proof}
+For $j\ge2$ the $j$th derivative of
+$(z-1/2)\log z-z$ is rational. Thus $T_j(g_i^*)$ has a full
+Laurent expansion equal to $L^{(j)}(g_i^*)$ plus a convergent
+Laurent series. By Section~\ref{sec:formal}, including its final
+consequence for different orders, these expansions are
+algebraically independent over the convergent Laurent field.
+The leading term of the nonzero formal result proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{compact}]
+Use the column reduction, and induct on the number of column
+arguments satisfying \eqref{sep}. Suppose there is differential
+dependence. Choose a pole of one of the arguments on $C$.
+Take a reciprocal local coordinate $Y$ there. Reflect the arguments
+having poles there according to Lemma~\ref{local}, leaving the
+others unchanged. There must be a nonzero polynomial relation in
+the resulting $T_j$ lists by Section~1, with coefficients
+meromorphic on $C$. This relation holds by continuation everywhere
+off the argument poles. The compositions are single-valued
+meromorphic there.
+
+The arguments bounded at the chosen point give meromorphic
+coefficients in $1/Y$, even if an argument tends to a pole of
+gamma. The bounded sublist is differentially independent by
+induction, so by \eqref{trigamma} and its rank argument the
+polynomial in the unbounded list retains a nonzero coefficient.
+Indeed an identity on the local branch would give one on the
+surface. Now Lemma~\ref{local} gives a contradiction.
+\end{proof}
+
+\begin{corollary}\label{samples}
+Let $g_i$ be nonconstant meromorphic functions on a connected
+compact Riemann surface $C$, satisfying \eqref{sep}. For each of
+the finitely many reflection choices $g_i^*=g_i$ or $1-g_i$,
+take a nonzero polynomial with coefficients meromorphic on $C$
+in the corresponding $T_j(g_i^*)$, $j\ge2$. Then the evaluations
+of these polynomials cannot vanish simultaneously at infinitely
+many distinct points of $C$ where all are defined.
+\end{corollary}
+\begin{proof}
+Take a hypothetical sequence of common zeros accumulating at a point
+of $C$, with directions converging in a local coordinate. If all
+arguments are bounded there, the unreflected relation is an identity
+by meromorphicity, contradicting Theorem~\ref{compact}. Otherwise
+take the reflection choices of Lemma~\ref{local} for the unbounded
+arguments on the limiting ray and leave the bounded ones unchanged.
+Theorem~\ref{compact} on the bounded sublist again ensures a
+nonzero polynomial in the remaining variables over the local
+meromorphic field. Lemma~\ref{local} rules out the sequence.
+\end{proof}
+
+\section{Specialization on an orbit}
+\label{sec:periodic}
+
+We prove Theorem~\ref{general}, hence also Theorem~\ref{periodic}.
+We use two elementary properties of analytic germs algebraic over
+$M$. They can be continued along paths on $B$ avoiding a discrete
+set of poles of coefficients and zeros or poles of a discriminant.
+At any exceptional point the branches have convergent Laurent
+expansions in a finite ramified coordinate, by local normalization
+of algebraic curves. Equivalently, on a small punctured disk go to
+a finite cover killing the permutation of the branches. A root
+bound for the monic polynomial gives at most a pole at the center.
+These facts apply simultaneously to any finite number of the germs.
+Along a given continuation the additional points to avoid for gamma
+or its logarithmic derivatives are at most countable and locally
+discrete away from the original exceptional set. At a regular point
+a nonconstant analytic argument can meet a prescribed integer only
+at isolated points, and only finitely many integers are relevant
+on a compact subset of a regular chart.
+
+\subsection{Columns outside the algebraic closure of the fixed field}
+
+Renumber the columns of the first kind as $g_i$. Thus
+\begin{equation}\label{strong}
+ \begin{split}
+   &g_i\notin\bar k\quad\text{for all }i,\\
+   &i\ne j,\quad q\in\Q^\times,\quad g_i-qg_j\in\bar k
+          \quad\Longrightarrow\quad q=1,\quad g_i-g_j\notin\Z .
+ \end{split}
+\end{equation}
+Suppose this nonempty list of gamma functions is differentially
+dependent over $k$. For each choice of reflection take a nonzero
+relation on the $T_j$ lists as in Section~1. All the coefficients
+and arguments belong to a common finite extension of $k(f)$, where
+$f$ is transcendental over $k$ and algebraic over $M$. Indeed
+we can take any original argument outside $\bar k$, since taking
+the column arguments only introduces algebraic extensions of the
+differential field in the hypothesis.
+
+Write the finite extension by a primitive element as
+\[
+           k(T)[u],\qquad p(T,u)=0,\qquad T=f ,
+\]
+where $p$ is monic irreducible in the second variable.
+The formal derivation $\pp_T$ fixing $k$ is useful here.
+Its constants in this extension are precisely the elements
+algebraic over $k$. Indeed the monic minimal polynomial of a
+constant has constant coefficients, by differentiating it and
+using minimality, and the constants of $k(T)$ are $k$.
+
+Choose $b\in B$ generically and evaluate the invariant coefficients
+at $b$, leaving $T$ as an indeterminate. This gives
+$p_b(T,u)\in\C(T)[u]$. We can impose the following conditions.
+\begin{enumerate}
+\item The polynomial $p_b$ is squarefree in $u$ and the rational
+descriptions of the arguments and relation coefficients specialize.
+A fixed nonzero coefficient from each relation stays nonzero on
+every irreducible component.
+\item On the smooth compact curve of each component the specialized
+arguments are nonconstant and satisfy \eqref{sep}.
+\end{enumerate}
+
+Indeed a nonzero rational expression in $T$ over $k$ remains nonzero
+after specialization outside a countable exceptional set in $B$,
+by taking one nonzero coefficient in each of its numerator and
+denominator. For an element of the finite extension use the nonzero
+norm to preserve nonvanishing on every component. Preserve also
+the discriminant of $p$. Apply this to the chosen coefficients,
+all necessary denominators and
+\[
+     \pp_T g_i,\qquad
+     \pp_T(g_i-qg_j)\ \text{when nonzero},\qquad
+     g_i-g_j-m\quad(i\ne j,\ m\in\Z).
+\]
+Specialization commutes with the formal derivation where we use it,
+by implicit differentiation of the separable polynomial. This
+proves the second assertion using \eqref{strong}. In particular
+the constants that occur after specialization need not equal
+their original offsets as functions on $B$.
+
+\paragraph{Infinitely many distinct samples.}
+Let $a$ be the monic minimal polynomial of $f$ over $M$.
+Its translates under $G$ are again irreducible over $M$.
+There are infinitely many distinct translates, since otherwise
+their product is a monic polynomial over $k$ vanishing on $f$.
+Choose $\sigma_n\in G$ so the polynomials $a\circ\sigma_n$,
+where composition acts on coefficients, are distinct for
+$n=1,2,\ldots$. By nonvanishing of pairwise resultants, for
+generic $b$ these polynomials at $b$ have pairwise disjoint root
+sets. There are only countably many exclusions here.
+
+We may also impose that $\sigma_n b$ be ordinary for the finite
+algebraic list for every $n$ and that every branch of every
+argument there avoid $\Z$. For the latter, evaluating its monic
+irreducible polynomial over $M$ at any fixed integer gives a
+nonzero meromorphic function. We similarly avoid poles of all
+the coefficients in the formulas. The further exclusions are
+countable. If needed, at all these samples avoid degeneracies upon
+substituting $T=f$ into the rational functions used above. A
+nonzero element of $k(T)$ is nonzero at $f$ by transcendence,
+so its norm to $M$ from $M(f)$ gives the same countable
+avoidance.
+
+Continue all original germs and relations simultaneously to
+$\sigma_n b$. A path avoiding the exceptional points exists.
+Indeed a connected surface remains path connected upon removal
+of a countable set, by joining through coordinate disks and using
+two-segment detours in each disk. Analytic continuation keeps
+all polynomial relations valid. At the endpoint each invariant
+coefficient has its value at $b$, and the continued $f$ gives
+a value $T_n$ among the roots of $a\circ\sigma_n$ at $b$. Thus
+all the specialized relations hold at a point of the specialized
+algebraic curve over $T_n$. The $T_n$ are pairwise distinct.
+No hypothesis about the permutation of the algebraic branches
+along the paths is required.
+
+Some irreducible component contains infinitely many of these
+points. Passing to its smooth compact model gives an infinite
+set of common zeros of the specialized polynomials for all the
+reflection choices, contradicting Corollary~\ref{samples}.
+This proves the assertion for \eqref{strong}.
+
+\subsection{Columns algebraic over the fixed field}
+
+Let $g$ be a nonconstant element of $\bar k$. Let $p$ and $P$
+be its monic minimal polynomials over $M$ and $k$, respectively.
+The distinct $G$-translates of $p$ all divide $P$ over $M$.
+Their product is invariant and has $g$ as a root, so it equals
+$P$ by irreducibility over $k$. If all coefficients of $P$ are
+holomorphic on $B$, all its branches are locally bounded, by the
+monic root bound. Therefore
+\[
+                        \prod_{g_*}(U-\Gamma(g_*)),
+\]
+over all roots of $P$, has meromorphic coefficients on $B$.
+Indeed the local factors are meromorphic in finite ramified
+coordinates, even over negative integral arguments, and symmetry
+gives descent. These coefficients belong to $k$ by invariance of
+the root sets. Thus $\Gamma(g)$ is algebraic over $k$, proving
+the discard rule.
+
+If some coefficient of $P$ has a pole, a translate of $p$ has a
+coefficient with a pole. Thus $p$ itself has a coefficient with
+a pole somewhere on $B$. Some local branch of $g$ then has a
+pole in a finite ramified coordinate. It is accessible from the
+chosen germ by continuation. Indeed the continuation group over
+the regular set acts transitively on the roots of $p$. Otherwise
+the polynomial on one orbit would give a proper factor over $M$,
+using local Laurent expansions on finite covers to extend its
+single-valued coefficients meromorphically. This argument also
+shows that the discard criterion is independent of the representative
+of a class, since a rational affine change by constants with
+nonzero slope preserves the existence of an accessible pole.
+
+\begin{proof}[Conclusion of Theorem~\ref{general}]
+Induct on the number of remaining columns of the second kind,
+allowing an arbitrary list of the first kind. The case without
+columns of the second kind was proved by specialization. Otherwise
+suppose there is dependence and take the relations in the $T_j$
+for all reflection choices. Continue simultaneously to a neighborhood
+of an accessible pole of a second-kind argument. As above, the path
+can avoid the other singularities of the finite list. It can be
+perturbed off the additional countable set while preserving the
+desired branch, by working in a finite chain of its regular charts
+up to a punctured neighborhood of the pole.
+
+Use a common ramified coordinate, in which all arguments and
+relation coefficients are meromorphic. Apply Lemma~\ref{local}
+with a choice of ray in the reciprocal coordinate and the corresponding
+choice of signs for the unbounded arguments. Leave bounded arguments
+unchanged. Their $T_j$ lists are meromorphic here and algebraically
+independent over the coefficient field by induction and
+Section~1, since that field is differentially algebraic over $k$.
+Continuation in reverse would carry a relation back to the original
+germs. Thus after absorbing the bounded arguments into the coefficients,
+the polynomial in the unbounded list is nonzero.
+Condition \eqref{sep} still holds for that original sublist,
+again by analytic continuation in reverse. Lemma~\ref{local}
+gives the required contradiction. The column reduction concludes
+the proof.
+\end{proof}
+
+\newpage
+\paragraph{Checks.}
+The accompanying exact calculation tests 1,080 signed subdivisions
+of the rows and 7,056 monomial substitutions in \eqref{series}.
+For four arguments sharing proportional polynomial parts it also
+tests the separation step in Proposition~\ref{stirling} for six
+orders of trigamma and its derivatives, obtaining rank 24 on
+24 columns. A separate numerical check evaluates the two-pole
+contours of \eqref{disp} for both signs of the ray. These are
+finite checks of individual calculations. The proofs use none
+of the numerical output.
+
+\paragraph{Scope.}
+The rank is a differential rank of functions. It gives no
+arithmetic independence of their values. The one-dimensional
+specialization in Theorem~\ref{general} uses the ordinary
+transcendence-degree bound, and global continuation uses
+algebraicity over $M$. The general case of
+\cite[Question~D]{dvp} remains outside the scope of the proof.
+The rank test uses exact identities among input functions.
+It need not decide such identities from numerical data.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{dvp} L.~Di Vizio and F.~Pellarin,
+\emph{The Carlitz module and an Ax-Lindemann-Weierstrass theorem
+related to Euler's gamma function}, \arx{2508.21237v2}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.5}{\S5.5},
+\href{https://dlmf.nist.gov/5.9.E10_2}{5.9.10\_2} and
+\href{https://dlmf.nist.gov/5.11.E1}{5.11.1}.
+\bibitem{mmy} Z.~Ma, D.~Marques and X.~Yao,
+\emph{Joint algebraic independence of translated derivatives
+of the Riemann zeta and Gamma functions}, \arx{2612.46876v1}.
+\bibitem{wy} Q.~Wang and X.~Yao,
+\emph{Difference independence of the Euler gamma function},
+\arx{2303.02767v1}.
+\end{thebibliography}
+\end{document}

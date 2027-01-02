@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Differential independence of gamma functions](gamma/)
+
+A rank formula over the full field of one-periodic meromorphic functions with the argument variable adjoined. This addresses the algebraic case of Di Vizio and Pellarin’s Question D and extends to arguments from first-order differential equations under a joint transcendence-degree hypothesis. The proof uses finite Laplace integrals and specialization on a compact curve.
+
+[PDF](gamma/gamma.pdf) · [LaTeX](gamma/gamma.tex) · [Sources and checks](gamma/README.md)
+
 ### [Confluent Heun equations and two-harmonic Hill operators](hill/)
 
 The second exponential scale of critical trace values determines what happens when the usual leading term vanishes. The two applications concern continuation of confluent accessory parameters and growth of individual spectral projections, including a sharp threshold for their angle averages.
