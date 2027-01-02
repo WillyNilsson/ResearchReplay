@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem,xcolor,hyperref,bookmark,fancyhdr}
+\definecolor{ink}{HTML}{153A56}
+\definecolor{sea}{HTML}{006553}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Local coefficients of derived algebraic cobordism},
+pdfauthor={Willy Nilsson with substantial AI assistance}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Local coefficients of derived algebraic cobordism}
+\fancyhead[R]{\small Willy Nilsson}\fancyfoot[C]{\thepage}
+\ifdefined\pdfinfoomitdate \pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid \pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=15\fi
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\A}{\mathbf A}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Laz}{\mathbb L}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cycle}[3]{[#1\longrightarrow #2\,;\,#3]}
+\newcommand{\groupA}{\mathcal A}
+\newcommand{\draft}[3]{\href{https://github.com/WillyNilsson/ResearchReplay/blob/#1/research-notes/realization-and-rigidity/#2}{\emph{#3}}}
+\title{\textbf{\color{ink}Local coefficients of derived algebraic cobordism}}
+\author{Willy Nilsson\\[-1pt]\small With substantial AI assistance from ChatGPT and Codex}
+\date{Research draft \quad January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose two results on Annala's coefficient conjecture.
+First, a comparison over finitely generated fields implies the
+same comparison over every equicharacteristic regular local
+ring after inverting the characteristic exponent. The key
+geometric input is a finite correspondence used by Panin for
+the Grothendieck--Serre conjecture. Applying the reduction
+to a companion calculation gives a comparison in all degrees.
+
+Second, under explicit hypotheses on projective resolutions
+and weak factorization over the prime field we give an
+integral argument. It uses a presentation of ordinary Chow
+groups by smooth schemes with line bundle markings, and
+an integral form of the algebraic Spivak argument. This route
+is independent of the cyclic-cover calculation. The geometric
+hypotheses are taken from a December 2026 announcement and
+are not verified here.
+\end{abstract}
+
+\noindent\textit{Status.} Research draft with proposed written
+proofs. No external peer review, priority claim or formal
+verification. The two sets of dependencies are kept separate.
+
+\section{Statements}
+
+Let $k$ be a prime field of characteristic exponent $e$ and
+$R$ a regular Noetherian local ring containing $k$. We use
+$\Omega^*(S)$ for the cohomology in Annala's published
+\emph{Algebraic Spivak's theorem and applications}~\cite{Ann},
+Section 2.3. We write $\Omega^*(R)$ for its value at $\Spec R$.
+Its coefficients come with a map
+\[
+                 \lambda_R:\Laz^*\longrightarrow\Omega^*(R)
+\]
+from the Lazard ring, in cohomological grading, compatible
+with pullbacks. Annala's Conjecture~1.1 asks if the map is
+an isomorphism for \emph{all} local Noetherian rings.
+The map is injective by~\cite[Proposition 2.23]{Ann}.
+Here all local rings under discussion are regular and
+contain a field. We use the geometric bivariant theory.
+For the separate question on the diagonal of the motivic
+spectrum $\mathrm{MGL}$ see, for example,~\cite{MGL}.
+
+\begin{thm}[Reduction to fields]\label{transfer}
+Fix an integer $i$. Suppose $\lambda_K$ is surjective in
+degree $i$ after inverting $e$, for every finitely generated
+field extension $K/k$. Then
+\[
+                \Laz^i[1/e]\ \xrightarrow{\ \sim\ }\
+                            \Omega^i(R)[1/e].
+\]
+\end{thm}
+
+\begin{cor}\label{tame}
+With the field calculation of~\cite[Theorem 2]{Cyclic}, the
+coefficient map is an isomorphism in all degrees after
+inverting $e$. In particular no resolution announcement is
+needed for this route. Independently of that calculation,
+the conclusion in degrees $0,-1,-2$ follows from
+\cite[Corollary 4.17]{Ann}. Positive cohomological degrees
+also vanish after that inversion.
+\end{cor}
+
+Theorem~\ref{transfer} treats the given degree separately,
+without using comparison in any other degree. In the first
+application, injectivity, the orientation, homotopy invariance
+and the presentation of the theory are inputs from Annala.
+The field calculation in~\cite{Cyclic} uses the marked
+cycle calculus of~\cite{Marked}. It remains a separate
+research draft.
+
+Here are the hypotheses for the integral route, only over
+the prime field $k$ of positive characteristic. By a variety
+we mean a separated finite type scheme over $k$. We need only
+quasiprojective ones.
+\begin{description}[leftmargin=2em]
+\item[(R)] For an integral variety $Y$ and a closed nowhere
+dense set $B$ containing its singular locus there is a
+projective birational morphism from a smooth variety,
+isomorphic off $B$, with reduced inverse image of $B$
+a simple normal crossings divisor.
+The empty divisor is allowed.
+\item[(E)] For a reduced integral closed subvariety of a
+smooth integral variety there is a projective birational
+modification of the ambient variety, itself smooth, with
+smooth strict transform, isomorphic over the regular
+part of the subvariety.
+\item[(W)] For a blow-up of a nonzero ideal on a smooth
+integral variety with smooth source there is a factorization
+over its target into blow-ups and blow-downs in smooth
+centers, with smooth intermediate varieties projective
+over the target.
+\end{description}
+For (R) the reduced inverse image is required to be simple
+normal crossings, with smooth components over the field.
+Compare~\cite[Section 2.2.1, Theorem B(ii), and Theorem
+J(ii),(iv), pp.~17, 20--21]{Overview}. The hosting page
+\cite{Announcement} explicitly cautions about the accompanying
+expositions. We use (R), (E), (W) as hypotheses and do not
+infer their validity from the exposition.
+
+\begin{thm}[Conditional integral comparison]\label{integral}
+Assume (R), (E), (W) for $k=\F_p$. For every regular
+Noetherian local ring $R$ containing $k$,
+\[
+                 \lambda_R:\Laz^*\ \xrightarrow{\ \sim\ }\
+                                        \Omega^*(R).
+\]
+Under the same assumptions, for every quasiprojective
+$k$-scheme $X$ the smooth marked cycle group $\groupA_d(X)$
+of Section~\ref{marked} is canonically isomorphic to
+$\CH_d(X)$, integrally.
+\end{thm}
+
+The integral argument needs no extension of (W) to an
+imperfect field, even when $R$ is itself an imperfect field.
+It uses regular models only over the prime field. The
+assertion about ordinary Chow groups uses a particular
+homological presentation. We make no assertion about
+singular schemes' cohomology being generated by classes
+of projective derived local complete intersections.
+
+\section{Spreading cycles and relations}\label{spread}
+
+We record the precise finite-presentation steps. We use
+connective derived schemes, with Tor amplitudes in homological
+degrees. Derived pullbacks are understood throughout. For
+affine schemes with classical coordinate rings these are
+computed by derived tensor products. In particular with one
+flat leg the pullback of a classical square is classical.
+
+\begin{lem}\label{descend}
+\leavevmode
+\begin{enumerate}
+\item Let $A=\varinjlim A_j$ be a filtered colimit of
+Noetherian rings with $A$ Noetherian, all of finite Krull
+dimension. Every cohomology class in $\Omega^i(A)$ is a
+pullback of one at some stage.
+\item For $X$ smooth integral affine over a field with
+function field $K$, equality of two classes of $\Omega^*(X)$
+over $K$ holds already over some dense open in $X$. The
+same finite descent applies to a filtered union of field
+extensions.
+\end{enumerate}
+Both assertions are preserved by localization of coefficients.
+\end{lem}
+
+\begin{proof}
+We give details, especially for the branch relation which
+uses maps that are not regular embeddings. The generators for
+cohomology are projective quasismooth $V\to S$ with $S$
+the base, by~\cite[Definitions 2.10--2.14]{Ann}.
+Such a map factors through a closed embedding into $\PP^n_S$
+by~\cite[Theorem 2.17]{Base}. The embedding is quasismooth
+by the cotangent triangle since the ambient space is smooth
+over $S$. It is a derived regular embedding, locally a
+derived zero scheme of a finite list of functions, by
+\cite[Proposition 2.2]{Ann}. The same description works for
+the projective quasismooth families over $\PP^1_S$ used in
+the relations.
+
+Here and below the local presentation may be taken on a
+finite affine open cover of the projective ambient, refining
+also by opens disjoint from the support. To recall why this
+description spreads, take principal opens in the standard
+affine charts. A finite cover persists at a sufficiently
+late stage since its closed complement has closed image
+under projective space and is of finite presentation,
+or directly by the homogeneous ideal criterion for a cover.
+On each open the algebra of a derived zero scheme is a
+finite homotopy pushout of polynomial algebras over the
+coordinate ring. Its construction and all the displayed
+functions descend to a finite stage.
+
+For clarity on gluing, a map from a finite homotopy colimit
+of polynomial algebras into a filtered colimit of derived
+algebras is detected at finite stages, including homotopies.
+This follows first for polynomial algebras by evaluation
+on finitely many generators, then from commutation of
+filtered colimits with finite homotopy limits of spaces.
+The same applies after inverting finitely many functions.
+Use the finite diagram of nonempty intersections of members
+of the cover, ordered by inclusion of index sets. Descent
+for a finite open cover can use this diagram, by gluing
+two opens at a time. On it the equivalences between the
+local presentations, their inverses and the coherence data
+therefore descend. More explicitly, its nerve has only
+finitely many nondegenerate simplices, and a finite list
+of simplices and their compatibilities in the mapping spaces
+descends by the same filtered colimit property. This gives
+a derived closed subscheme of the descended projective
+ambient. The virtual rank is read off from the local
+presentations, omitting empty charts. This proves part 1.
+
+The same argument spreads maps and identifications among
+such schemes, using finite affine refinements on source
+and target. It applies also to line bundles, sections, and
+homotopies of sections, by local trivializations. Now take
+a finite witness to the equality in part 2 using the
+presentation of~\cite[Definitions 2.10 and 2.14]{Ann}.
+The disjoint unions, double point data, virtual Cartier
+divisors on the family and identifications of their sum
+with the specified fiber spread by these rules. In this
+description a virtual Cartier divisor has its line bundle
+and section and is the derived zero scheme of the section.
+
+For the decomposition relation a map is given from $V$ to
+the stack classifying two line bundles with sections and
+a nullhomotopy of their product. After trivializing the
+bundles the local target over $S$ is the node
+\[
+             D=\Spec_S\cO_S[x,y]/(xy).
+\]
+Indeed the derived vanishing of the universal product
+coincides with this equation. Its branches $D_1,D_2$ and
+their intersection $D_{12}$ are smooth over $S$, the
+last being the origin. Here $D_{12}$ is the simultaneous
+zero scheme in the ambient plane. We must spread the
+condition that the derived branch pullbacks
+$V_i=V\times_D^{\mathbf R}D_i$ are quasismooth over $S$.
+
+The complex $L_{V/D}$ is perfect of amplitude in $[0,2]$
+by transitivity. On a branch its pullback is
+$L_{V_i/D_i}$. At any geometric point in a branch the
+latter has amplitude in $[0,1]$ if $V_i$ is quasismooth
+over $S$, again by transitivity using smoothness of $D_i/S$.
+The two branches see all geometric points of $V$. Thus over
+the field the relative complex has amplitude in $[0,1]$
+everywhere. After spreading the data, the same amplitude
+condition holds after shrinking. Indeed the condition is
+open for a perfect complex, and the bad locus on the
+finitely many affine charts, empty generically, disappears
+after shrinking by finite presentation. This can be seen
+by reducing the matrices of a local finite free complex at
+residue fields and testing ranks. The same test applies to
+extension fields. The maps to $D$ are locally of finite
+presentation in the derived sense, also seen by expressing
+them as maps of two finitely presented algebras over the
+base on each affine chart. Thus the spread branch pullbacks
+and the pullback of $D_{12}$ are quasismooth, by base
+change and composition. This also ensures finite local
+presentations for identifying them with other terms of
+the witness.
+
+Finally the formal group law terms truncate. To handle
+changes of truncation in spreading, first descend the finite
+geometric diagrams, then choose a truncation valid on this
+model by nilpotence of first Chern classes
+\cite[Theorem 3.15]{Base}. A sufficiently long finite truncation
+is valid on the field as well. Importantly
+the decomposition relations are imposed in \emph{precobordism},
+where this nilpotence and the coefficient law already hold,
+before imposing any decomposition relations. The coefficients
+may be represented by fixed cycles from the universal base.
+Consequently the finite witness in precobordism can use the
+new truncation. Equality in precobordism itself is witnessed
+using just disjoint unions and finitely many double point
+relations, already handled above. This avoids any assumption
+of a bound on truncations uniform in the stages. Localization
+of coefficients requires only clearing one denominator in a
+finite witness.
+\end{proof}
+
+\section{Removing supports near a point}\label{support}
+
+We give the local step separately. Write $\Lambda$ for either
+$\Z[1/e]$ or $\Z$ and use a subscript $\Lambda$ for tensoring
+with it. Assume that for every smooth affine $k$-variety $S$
+pullback to $\A^1_S$ induces an isomorphism on
+$\Omega^*_\Lambda$. For $\Z[1/e]$ this follows from
+\cite[Proposition 2.17 and Corollary 4.22]{Ann}, by passing
+from homology to cohomology on smooth schemes. Indeed the
+Poincar\'e duality identifications intertwine pullback
+and smooth Gysin pullback by the fundamental class
+identity~\cite[Proposition 2.21]{Ann}.
+
+\begin{lem}\label{panin}
+Let $X$ be smooth integral affine over $k$, and suppose
+$\alpha\in\Omega^*(X)_\Lambda$ is zero on a dense open.
+For any finite set of closed points, $\alpha$ vanishes on
+an open neighborhood of that set.
+\end{lem}
+\begin{proof}
+Assume positive dimension since the field case is immediate.
+Choose a nonzero $f\in k[X]$ such that $D(f)$ lies inside
+the given dense open and $f$ vanishes at all the indicated
+points. Multiplying by an additional nonzero function
+achieves the second condition. Write $U$ for the semilocal
+scheme of $X$ at these closed points. Apply
+\cite[Theorem 5.1, in particular (a$'$), (d), (e)]{Pan}
+with the split torus $\Gm$. The group scheme data may be
+forgotten. We get a diagram
+\[
+             \A^1_U \ \xleftarrow{\ \sigma\ }\ W\
+                          \xrightarrow{\ q\ } X
+\]
+with $\sigma$ finite surjective, $W$ smooth of relative
+dimension one over $U$, and fibers at zero and one satisfying
+\[
+           W_0=\delta(U)\amalg W'_0,\qquad
+           q\delta=\mathrm{can}:U\to X,\qquad
+           q(W'_0\cup W_1)\subset D(f).
+\]
+Here $\delta$ is a section over $U$ sitting over zero.
+In Panin's result the avoided locus is the zero set of a
+multiple of $q^*f$, so this implication is in the required
+direction.
+
+All the data may be taken over a sufficiently small affine
+open neighborhood $S$ of the indicated points in $X$.
+Indeed a finite algebra, the maps, the idempotent giving
+the disjoint union, and the inverses of $q^*f$ on the two
+specified pieces spread by finite presentation. Smoothness
+with the stated relative dimension holds after shrinking by
+openness and constructibility. The map $\sigma$ is finite
+flat. One can first check it over $U$ by miracle flatness,
+or spread and use that both schemes are smooth over $k$
+of the same pure dimension and the map is finite. At closed
+points the regular systems of parameters of the target
+pull back to systems of parameters and hence regular
+sequences on the source, which suffices by the local
+flatness criterion. It is also a local complete intersection
+morphism of virtual relative dimension zero by factoring
+through the graph between smooth schemes.
+
+Let $i_0,i_1:S\to\A^1_S$ be the two sections. Then
+\[
+      i_0^*\sigma_!(q^*\alpha)
+           =i_1^*\sigma_!(q^*\alpha)\quad\text{in }\Omega^*(S)_\Lambda
+\]
+since both pullbacks invert affine-line pullback.
+Here $\sigma_!$ is the projective quasismooth pushforward
+in cohomology. By flatness the derived fibers are the
+ordinary fibers. Formula~\cite[Proposition 2.20(2)]{Ann}
+identifies each side with the pushforward from the
+corresponding fiber. The right side vanishes and only
+$\delta(S)$ contributes on the left. Its contribution is
+$\alpha|_S$. The other fiber pieces need not be smooth.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{transfer} and Corollary~\ref{tame}]
+Since $k$ is perfect and $R$ regular, $k\to R$ is a regular
+map. By Popescu's theorem~\cite{Pop}, $R$ is a filtered
+colimit of smooth finitely presented $k$-algebras. By
+Lemma~\ref{descend}(1), our class comes from a smooth affine
+$X$ at some stage. We can keep just one connected component
+since $\Spec R$ is connected, making $X$ integral. Choose
+a closed specialization $x$ of the image of the closed
+point of $\Spec R$. The map factors through any open
+neighborhood of $x$ by stability of opens under generalization.
+
+Take $K=k(X)$. Subtracting the image of a Lazard class makes
+the class zero over $K$ by hypothesis. By
+Lemma~\ref{descend}(2) it vanishes on a dense open, and
+Lemma~\ref{panin} gives vanishing on a neighborhood of $x$.
+This proves surjectivity on $R$, and injectivity was recalled
+above. The applications follow directly from the stated
+field results, with the vanishing for $i>0$ coming from
+\cite[Corollary 4.15]{Ann}.
+\end{proof}
+
+This argument works also for a connected regular Noetherian
+semilocal $R$ containing $k$. Choose one closed specialization
+for each maximal ideal and use the simultaneous form of
+Lemma~\ref{panin}. No identification with a cohomology theory
+satisfying a localization exact sequence is used.
+
+\section{Smooth marked cycles over a base}\label{marked}
+
+From here onwards assume (R), (E), (W) over $k=\F_p$.
+We keep integral coefficients. For a quasiprojective
+$k$-scheme $X$, define $\groupA_d(X)$ on generators
+\[
+           \cycle{Y}{X}{L_1,\ldots,L_m},\qquad \dim Y=d+m.
+\]
+Here $Y$ is smooth quasiprojective of pure dimension, the
+map is projective, and the markings are an unordered list
+of line bundles on $Y$. Impose additivity for disjoint
+unions, multilinearity under tensor product of markings
+and the section relation
+\[
+   \cycle{Y}{X}{\beta,\cO(D)}
+                =\cycle{D}{X}{\beta|_D}
+\]
+for a smooth effective Cartier divisor, allowing the empty
+divisor. The notation $\beta$ denotes remaining markings.
+Write $[Y\to X]$ for an unmarked class. There are pushforwards
+along projective maps and an exterior product. There is a
+homomorphism
+\begin{equation}\label{ch}
+   \groupA_d(X)\longrightarrow\CH_d(X),\qquad
+    \cycle{Y}{X}{L_1,\ldots,L_m}\longmapsto
+          f_*\left(\prod_i c_1(L_i)\cap[Y]\right),
+\end{equation}
+where $f:Y\to X$. The relations hold by ordinary intersection
+theory. The following elementary reductions include some
+details because the bases need not be proper over $k$.
+
+\begin{lem}\label{bundles}
+In these groups the following rules hold over a perfect
+field, without (R), (E), (W).
+\begin{enumerate}
+\item Unmarked sources generate in nonnegative degrees.
+The negative groups vanish.
+\item A projective bundle of positive relative dimension
+over a smooth source, with all markings pulled from that
+source, gives zero.
+\item Blowing up a smooth source in a smooth center of
+positive codimension preserves a class with markings pulled
+back.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Over an infinite field, write markings as differences of very
+ample bundles and cut successively by smooth divisors, using
+Bertini on smooth locally closed subvarieties. All the
+resulting sources are projective over $X$. A marking
+on a smooth zero-dimensional scheme gives zero. This proves
+part 1.
+
+For parts 2 and 3 we spell out the relative version of
+\cite[Section 2]{Marked}. First $[\PP^r]=0$ over the point
+for $r>0$ by~\cite[Lemma 4]{Marked}. Recall the short
+argument. On $\PP^r$ let $F$ be the rank-$r$ kernel of
+$\cO^{r+1}\to\cO(1)$. On its full flag bundle $B$ use
+the line factors of $F$, with classes $x_i$, in subbundle
+order. Mark by $\tau$, the product of the top relative
+hyperplane powers in the tower choosing the flag by
+successive quotient lines. In $B\times\PP^r$, cutting by
+the $r$ classes $\xi-x_i$ in turn, where $\xi$ is the
+second hyperplane, cuts out $B$. Each cut is the smooth
+projective bundle on the quotient by the next subline.
+Expand with the extra markings $\tau$. The $\xi^r$ term
+cancels the left side, the intermediate terms vanish by
+induction on $r$, and the last is $[\PP^r]$ times the
+integer $(-1)^r\deg_B(\tau\prod x_i)=1$. Here an absolute
+zero-dimensional marked class is its degree times the point.
+Indeed the first reduction takes it to points and a finite
+separable extension is cut out on $\PP^1$ by a minimal
+polynomial, giving its degree by multilinearity. The
+ordinary flag bundle formula computes the integer as
+$(-1)^r\deg_{\PP^r} c_r(F)$.
+
+For any smooth center $Z\subset Y$ compare the two fibers at
+$1$ and $0$ of $\Bl_{Z\times0}(Y\times\PP^1)$. Their divisor
+classes agree. The second consists of the ordinary blow-up
+and the projective completion of the normal bundle. Both
+are smooth and have multiplicity one. The section and
+linearity rules therefore say the value on $Y$ is the sum
+of these two values with the markings pulled back.
+
+Prove part 2 for fiber products of projective bundles with
+one positive-dimensional factor by induction on the base
+dimension. We may blow up the base in smaller smooth centers:
+the comparison just proved and smooth base change give an
+error which is such a product over the center. For the
+positive-dimensional factor $\PP_Y(E)$ of rank $r>1$
+use quotient notation and twist to get a presentation
+$\cO^M\twoheadrightarrow E$. Its kernel admits a filtration
+by lines after such base blow-ups. Indeed for any bundle
+$F$ of rank greater than one take a general map $F\to L$
+for a sufficiently positive twist $L$. Its zero scheme is
+empty or smooth of the expected codimension by first-jet
+generation and the rank count. First-jet generation follows
+by multiplying a generating system for an ample twist of
+$F^\vee$ by sections of a very ample bundle. On blowing up
+the zero scheme we have a quotient onto $L(-D)$ with $D$
+the exceptional divisor. Iterate on the kernel.
+
+Cutting by these $M-r$ sublines in the trivial projective
+bundle and expanding as before, every term contains
+$[\PP^{M-1-j}]$ for $0\le j\le M-r$. All vanish. This
+proves part 2 and hence part 3 by the fiber comparison.
+
+Over a finite field any finite separable extension has
+transfer by viewing sources over the original field. It
+preserves smoothness, and transfer after pullback multiplies
+by the degree by the point computation. Pass to the union
+of the extensions of degrees $s^j$ for a fixed prime $s$.
+Any required relation there, including a finite expression
+by unmarked generators, descends to a finite step by finite
+presentation. Thus a power of $s$ kills the discrepancy
+or gives an expression for that multiple. Use two different
+primes and B\'ezout's identity. This proves all three rules.
+\end{proof}
+
+\subsection{Projective models}
+
+A projective birational morphism of integral varieties is
+a blow-up of a nonzero ideal when the target is quasiprojective.
+Indeed, embed the source over the target in projective space,
+take the coordinates of the rational section over the generic
+point and clear their poles by a common line bundle. One
+can do the latter by taking a sufficiently ample twist of
+the coherent denominator ideal. The graph closure is the
+blow-up of the ideal of the resulting coordinate sections,
+as is seen on the charts given by their ratios. It is the
+given integral source.
+
+It follows from (R) and (W) that two smooth integral sources
+projective over $X$ and birational over $X$ have the same
+class. Resolve the graph closure in their fiber product.
+Both projections are projective birational and hence admit
+the required factorizations. All intermediate varieties
+remain projective over $X$, and Lemma~\ref{bundles} applies.
+
+For a smooth integral $(d+1)$-dimensional $T$ projective
+over $X$ there is a homomorphism
+\[
+       D\longmapsto \cycle{T}{X}{\cO_T(D)}
+\]
+on Weil divisors. There is a useful stronger consequence.
+If $g:T'\to T$ is projective birational with $T'$ smooth,
+then for every divisor $D'$ on $T'$,
+\begin{equation}\label{transport}
+ \cycle{T'}{X}{\cO_{T'}(D')}
+      =\cycle{T}{X}{\cO_T(g_*D')}.
+\end{equation}
+For a smooth blow-up subtract the pullback of the pushed
+divisor. The difference is a sum of exceptional divisors,
+each having zero value by the section rule and
+Lemma~\ref{bundles}. A smooth divisor center gives an
+isomorphism. For the factorization (W) push divisors
+forward at forward blow-ups and pull them back when
+traversing a blow-up backwards. At every step the divisor
+pushed down to $T$ is unchanged since all morphisms are
+over $T$ and pushforward undoes pullback on divisors.
+This proves~\eqref{transport} in both directions along
+the whole zigzag.
+
+\begin{lem}\label{simple}
+Let $Z$ be smooth integral projective over $X$, of dimension
+$d$. A smooth integral model $Y$ projective over $X$ of a
+finite extension $L/k(Z)$, compatible with the map to $X$
+generically, satisfies
+\[
+             [Y\to X]=[L:k(Z)]\,[Z\to X].
+\]
+\end{lem}
+\begin{proof}
+First suppose the extension is generated by a single element.
+Take in $T=Z\times\PP^1$ the reduced closure of the
+corresponding closed point of $\PP^1_{k(Z)}$.
+This is a prime divisor $D$ of relative generic degree
+$b=[L:k(Z)]$. By (E) make its strict transform $D'$ smooth.
+It is a model of $L$, birational to $Y$ over $X$.
+By~\eqref{transport} and the section relation,
+\[
+           [Y\to X]=[D'\to X]=\cycle{T}{X}{\cO_T(D)}.
+\]
+The projective bundle Picard formula gives
+$\cO_T(D)=\cO(b)\otimes p^*M$ with $p:T\to Z$.
+The pulled-back marking has zero value and the hyperplane
+gives $[Z\to X]$, proving the formula. No separability
+of the point is required.
+
+An arbitrary finite extension is a tower of extensions by
+single generators. The same divisor construction with (E)
+gives smooth projective models over the preceding variety
+at each step. Apply the formula successively and use
+birational invariance on the final model.
+\end{proof}
+
+\begin{proof}[Proof of the Chow assertion of Theorem~\ref{integral}]
+For each integral closed $Z\subset X$ of dimension $d$
+assign the class of any smooth projective resolution of $Z$
+over $X$. This is independent of the model. If $Y$ is any
+smooth integral $d$-fold projective over $X$ with image $Z$,
+the class is the degree times this assigned class when the
+map is generically finite. If $\dim Z<d$, choose a
+transcendence basis of $k(Y)/k(Z)$. Apply Lemma~\ref{simple}
+over the product of a resolution of $Z$ and
+$\PP^{d-\dim Z}$. This product represents the rational
+intermediate field and has zero class by
+Lemma~\ref{bundles}. Thus the assignment inverts proper
+pushforward on unmarked generators.
+
+It respects rational equivalence. Given an integral closed
+$(d+1)$-fold $T\subset X$ and a nonconstant rational function,
+resolve the graph closure over $\PP^1$ by (R), taking as
+boundary the singular locus and the supports over zero and
+infinity. Its principal divisor on the smooth model is a
+linear combination of smooth prime divisors. Their sum
+with these coefficients has zero class by multilinearity
+and the section relation. Projecting to $T$ gives the
+principal divisor of the original function by the
+pushforward formula for divisors, also for nonnormal $T$.
+The just-proved degree and contraction rules identify its
+assigned class with this zero sum. Constants are immediate.
+The resulting map from Chow groups is inverse to \eqref{ch}
+by generation. Nilpotents cause no change, since smooth
+sources factor through the reduction and cycle groups
+use integral closed subschemes.
+\end{proof}
+
+\section{Integral generation and local coefficients}\label{resolution}
+
+Write $\Omega_d^k(X)$ for Annala's bordism of $X$ graded
+by virtual relative dimension over $k$, as in
+\cite[Section 4]{Ann}. In particular for $X$ smooth of
+pure dimension $n$ we have $\Omega^i(X)=\Omega_{n-i}^k(X)$.
+Here we need only the following consequence of (R).
+
+\begin{prop}\label{generate}
+Assume (R) over $k=\F_p$. For a quasiprojective derived
+$k$-scheme $X$, $\Omega_d^k(X)$ is integrally generated by
+classes of smooth $d$-dimensional $k$-schemes projective
+over $X$. Consequently these groups vanish in negative
+degrees. Restriction to an open is surjective, and affine-line
+pullback is an isomorphism in cohomology on smooth affine
+$k$-schemes.
+\end{prop}
+\begin{proof}
+We indicate the exact change to the proof of Annala's
+algebraic Spivak theorem~\cite[Section 4.2]{Ann}. Take a
+quasiprojective quasismooth derived source $V$ and a closed
+embedding into an open $U\subset\PP^n_k$, as in Section 4.1
+there. Write $\overline V_{\cl}$ for the closure of the
+classical truncation in $\PP^n_k$. The classical deformation
+space used in Construction 4.4 is
+\[
+       M=\Bl_{\{\infty\}\times\overline V_{\cl}}
+                    (\PP^1\times\PP^n_k)
+\]
+with Cartier exceptional divisor $E$. Use the convention
+that the distinguished modified fiber is at $\infty$.
+The variety $M$ is integral, smooth outside the support
+of $E$, and unchanged near the fiber over zero. Apply
+(R) with boundary the support of $E$. Thus in Construction
+4.8 the alteration is replaced by a projective modification
+$\pi:W\to M$ with $W$ smooth, $W_0=\PP^n_k$ unchanged and
+$E'=\pi^*E$ a divisor with smooth normal-crossing components
+and positive multiplicities. Empty sources can be omitted.
+
+After restricting to $U$, equation (2) of~\cite[Section
+4.2]{Ann} now reads, with $i$ the embedding of $V$ and
+$s$ the zero section of the projective completion of its
+normal bundle,
+\[
+   1_{V/k}=i^![U\xrightarrow{\rm id}U]
+       =s^![\,E'|_U\longrightarrow\PP(N_{V/U}\oplus\cO)\,].
+\]
+The two pullbacks from $W$ used here really are ordinary
+Cartier divisors because the defining equations pull back
+to nonzerodivisors on the integral $W$. Their comparison
+with the derived deformation uses Lemmas 4.2 and 4.6 there,
+just as in Construction 4.8. The equality of the two section
+pullbacks in Lemma 4.2 follows integrally from the projective
+bundle formula. In Lemma 4.10, the zero-section Gysin map is computed by a top Chern class
+and projective pushforward, the snc relations express the
+input in terms of Chern expressions on the smooth
+intersections of components, and Proposition 3.6 expresses
+one Chern class at a time by regular cycles. The field is
+perfect, so these cycles are smooth. Iterate on their sources
+by the projection formula to handle products. This gives the desired expression
+for $1_{V/k}$, without a division by an alteration degree or
+any correction from the fiber over zero. Push forward to
+$X$ for the asserted generation, as in the proof of
+\cite[Theorem 4.12]{Ann}.
+
+For an open immersion into $X$, extend any such smooth
+cycle by taking the closure of its embedded source in
+projective space over the classical truncation of $X$,
+then apply (R) isomorphically over the original smooth
+open. For this step it suffices to take the singular locus
+as the boundary on each integral component. Composing with
+the truncation map gives the required projective map to $X$.
+Open restriction is ordinary base change and recovers
+the original class. Thus restriction is surjective.
+The projective bundle argument in the proof of
+\cite[Corollary 4.22]{Ann} now applies integrally. On the affine
+chart of $\PP^1_X$ the positive hyperplane marking restricts
+to zero, leaving only pullbacks. The zero section splits
+the pullback. Apply duality on smooth $X$ as above.
+\end{proof}
+
+\begin{proof}[Integral local assertion of Theorem~\ref{integral}]
+Use all three hypotheses. Put $\Laz_j=\Laz^{-j}$ for
+$j\ge0$. There is a surjection
+\begin{equation}\label{quotient}
+  \CH_d(X)\ \simeq\ \groupA_d(X)\ \twoheadrightarrow\
+     \Omega_d^k(X)\Big/\sum_{j>0}\Laz_j\Omega_{d-j}^k(X)
+\end{equation}
+for a classical quasiprojective $X$. On smooth cycles use
+the first Chern classes of the markings and push forward.
+The section relation holds by the ordinary zero locus for
+a smooth effective Cartier divisor, and the formal group
+law becomes additive in this quotient. Surjectivity follows
+from Proposition~\ref{generate}. Only surjectivity is used.
+
+For smooth integral affine $X$ of dimension $n$ and a
+finite set of closed points, we show that every class of
+$\Omega_d^k(X)$ restricts on some neighborhood of the set
+to a Lazard multiple of the fundamental class. Induct on
+$d$ starting with vanishing for $d<0$. A generator of
+the left side of \eqref{quotient} for $d<n$ has an actual
+representative in bordism supported over a proper closed
+subset, using a resolution. It vanishes on a neighborhood
+of the given points by the integral form of
+Lemma~\ref{panin} under Proposition~\ref{generate} and
+duality for $X$. For $d=n$ use the fundamental class,
+and for $d>n$ the Chow group is zero. After subtracting
+the indicated representatives, the remainder is a finite
+sum of positive Lazard multiples of smaller homological
+degrees, which have the asserted description by induction.
+Intersect the finitely many neighborhoods. This proves
+the local statement for smooth affine models.
+
+Finally spread a given class on $R$ by Popescu and
+Lemma~\ref{descend}(1), exactly as in the proof of
+Theorem~\ref{transfer}. Use the result just proved at a
+closed specialization of the image of its closed point.
+This proves surjectivity and finishes the argument.
+As before it works for connected regular semilocal rings.
+\end{proof}
+
+\paragraph{Limitations and checks.}
+The support removal uses homotopy invariance only on smooth
+affine varieties. It gives no such invariance on arbitrary
+singular bases. The integral route in positive characteristic
+uses resolution twice, in the cycle comparison and in the
+generation argument. Merely having a proper alteration of
+unknown degree prime to some primes does not supply these
+steps. Nothing here treats general mixed-characteristic
+local rings or the $p$-primary part independently of the
+listed geometric hypotheses. The crucial checks are on the
+two fibers of Panin's correspondence, the descent of the
+branch condition in Lemma~\ref{descend}, and the multiplicity
+one at the unmodified fiber of the deformation space.
+No finite simulation or formalization is offered as a test
+of these general arguments.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Ann}
+T.~Annala, \href{https://doi.org/10.2140/gt.2023.27.351}{\emph{Algebraic
+Spivak's theorem and applications}}, Geom. Topol. 27 (2023),
+351--396. Numbering here refers to this published version.
+\bibitem{Base}
+T.~Annala, \emph{Base independent algebraic cobordism},
+\arx{2012.08814v2}, especially Theorems 2.17 and 3.15.
+\bibitem{Pan}
+I.~Panin, \emph{Nice triples and Grothendieck--Serre's conjecture
+concerning principal bundles over reductive group schemes},
+\arx{1707.01756v1}, Theorem 5.1.
+\bibitem{Pop}
+The Stacks Project, \href{https://stacks.math.columbia.edu/tag/07GC}{Tag
+07GC}, Popescu's theorem.
+\bibitem{Marked}
+W.~Nilsson, with AI assistance, \draft{2fcc095b1407886d04966716ba64b686b725f0e2}{cobordism/cobordism.pdf}{Curvilinear projections and coefficients of algebraic cobordism},
+research draft, January 2027, Section 2.
+\bibitem{Cyclic}
+W.~Nilsson, with AI assistance, \draft{467934c8b8f20a03004e2a8a809e4b18b7411768}{cyclic/cyclic.pdf}{Cyclic covers, cobordism coefficients and middle pairings},
+research draft, January 2027, Theorem 2.
+\bibitem{MGL}
+X.~Chen and H.~Ding, \emph{Comparison of Lazard ring and diagonal
+of algebraic cobordism}, \arx{2612.15456v1}.
+\bibitem{Announcement}
+\href{https://www.math.ias.edu/~bhatt/resolutions/index.html}{\emph{Resolutions}},
+announcement and accompanying expositions, 6 December 2026,
+updated 8 December 2026.
+\bibitem{Overview}
+\href{https://www.math.ias.edu/~bhatt/resolutions/overview-2026-12-07.pdf}{\emph{An overview of the Resolution Lean project}},
+7 December 2026 version.
+\end{thebibliography}
+\end{document}

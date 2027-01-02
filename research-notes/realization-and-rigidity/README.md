@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Local coefficients of derived algebraic cobordism](local/)
+
+A degree-by-degree reduction from equicharacteristic regular local rings to finitely generated fields after inverting the characteristic exponent. The cyclic-cover draft supplies the field calculation. A separate integral argument assumes three explicit forms of projective resolution and factorization over the prime field.
+
+[PDF](local/Local.pdf) · [Source and dependencies](local/README.md)
+
 ### [Cyclic covers, cobordism coefficients and middle pairings](cyclic/)
 
 A tame cyclic argument gives a comparison with the Lazard ring in every degree over fields after inverting the characteristic exponent. An independent double-point argument works at two in all characteristics. Combined with specialization, it gives Witt classes away from the characteristic and fixed determinant formulas for middle cohomology in every even dimension.
