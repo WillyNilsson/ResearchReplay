@@ -4,6 +4,12 @@
 
 These are separate investigations. Each draft states its hypotheses and identifies the earlier results it uses. Finite tests cover specific algebraic steps. The arguments remain open to independent review. There is no claim of priority or formal verification.
 
+### [Which permutation groups occur in the inverse Floquet problem?](signs/)
+
+A classification for complex and real periodic Schrödinger potentials. In the complex case any joint sign rule invariant under cyclic shifts and reversal occurs. In the real case just three types remain. The paper also gives the least spectral genus needed to realize each group and the extremizers for a fixed number of orbits.
+
+[PDF](signs/Signs.pdf) · [LaTeX](signs/Signs.tex) · [Sources and checks](signs/README.md)
+
 ### [Tensor spectral prices on every CAT(0) plane](planes/)
 
 Every finite subset of a complete CAT(0) space homeomorphic to the plane can be approximated arbitrarily closely by a chain of Euclidean planes glued along convex sets. The companion gluing theorem then gives compatible tensor prices on the whole space, including the full hyperbolic plane at all scales.
